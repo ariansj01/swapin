@@ -133,7 +133,7 @@ function render_head(string $title = '', string $desc = '', array $seo = []): vo
         $gtm_noscript = <<<NOSCRIPT
 <!-- Google Tag Manager (noscript) -->
 <noscript>
-<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GLQN3HL"
+<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M9CJP9RT"
 height="0"
 width="0"
 style="display:none;visibility:hidden"></iframe>
@@ -154,7 +154,7 @@ dl=l!='dataLayer'?'&l='+l:'';
 j.async=true;
 j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
 f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5GLQN3HL');
+})(window,document,'script','dataLayer','GTM-M9CJP9RT');
 </script>
 <!-- End Google Tag Manager -->
 GTM;
