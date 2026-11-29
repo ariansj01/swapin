@@ -62,15 +62,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $uid = (int)$user['id'];
     if ($action === 'join') {
         rate_limit_ip_or_fail('club_join', 20, 3600);
-        $res = clubs_join($clubId, $uid, !empty($club['require_approval']), (int)($_POST['listing_id'] ?? 0));
+        $res = clubs_join($clubId, $uid, !empty($club['require_approval']));
         $_SESSION['club_flash'] = empty($res['ok'])
             ? ($res['error'] ?? 'عضویت ناموفق بود.')
             : ((($res['status'] ?? '') === 'pending')
-                ? 'درخواست عضویت ارسال شد. مدیر کلاب آگهی و مشخصات شما را بررسی می‌کند.'
+                ? 'درخواست عضویت ارسال شد. مدیر کلاب آن را بررسی می‌کند.'
                 : 'به کلاب پیوستید.');
-    } elseif ($action === 'follow') {
-        $on = clubs_follow_toggle($clubId, $uid);
-        $_SESSION['club_flash'] = $on ? 'کلاب را دنبال می‌کنید.' : 'دنبال کردن لغو شد.';
     } elseif ($action === 'chat') {
         if (!$state['member']) {
             $_SESSION['club_flash'] = 'برای ارسال پیام باید عضو کلاب باشید.';
@@ -83,7 +80,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$state['member']) {
             $_SESSION['club_flash'] = 'برای پیشنهاد معاوضه باید عضو کلاب باشید.';
         } else {
-            $offerId = (int)($state['listing_id'] ?? 0);
+            $offerId = (int)($_POST['offer_listing_id'] ?? 0);
+            if ($offerId <= 0) {
+                $offerId = (int)($state['listing_id'] ?? 0);
+            }
             $res = clubs_send_swap_offer((int)($_POST['target_listing_id'] ?? 0), $uid, $offerId);
             $_SESSION['club_flash'] = empty($res['ok']) ? ($res['error'] ?? 'ارسال پیشنهاد ناموفق بود.') : 'درخواست معامله ارسال شد.';
         }
@@ -104,14 +104,12 @@ $onlineCount = $isPrivateLocked ? 0 : clubs_online_count($clubId);
 $members = ($tab === 'members' && !$isPrivateLocked) ? clubs_members_list($clubId, 40) : [];
 $pendingJoins = clubs_can_manage($state) ? clubs_pending_joins($clubId) : [];
 $myListings = $user ? clubs_user_listings((int)$user['id']) : [];
-$joinListing = ($state['member'] && (int)$state['listing_id'] > 0) ? clubs_owned_listing((int)$state['listing_id'], (int)$user['id']) : null;
 $joinLabel = $state['member'] ? 'عضو هستی' : ($state['pending'] ? 'در انتظار تأیید' : 'عضویت در کلاب');
 $createUrlParams = ['club' => $clubId];
 if (!empty($club['category_id'])) {
     $createUrlParams['prefill_cat'] = (int)$club['category_id'];
 }
 $createUrl = APP_URL . '/listings/create?' . http_build_query($createUrlParams);
-$joinCreateUrl = $createUrl;
 $cssVer = @filemtime(__DIR__ . '/../src/css/clubs-club.css') ?: time();
 $mentionListings = array_slice($listings, 0, 20);
 $myClubs = $user ? clubs_memberships_for_user((int)$user['id']) : [];
@@ -192,7 +190,11 @@ render_navbar($user);
     <p>برای دیدن آگهی‌ها، اعضا و گفت‌وگوی کلاب باید عضو شوید.<?= $state['pending'] ? ' درخواست عضویت شما در انتظار تأیید مدیر است.' : '' ?></p>
     <?php if (!$state['pending']): ?>
       <?php if ($user): ?>
-      <button type="button" class="clubs-btn-navy" data-open-join="<?= $clubId ?>">عضویت در کلاب</button>
+      <form method="POST" style="display:contents">
+        <?= csrf_field() ?>
+        <input type="hidden" name="action" value="join">
+        <button type="submit" class="clubs-btn-navy">عضویت در کلاب</button>
+      </form>
       <?php else: ?>
       <a class="clubs-btn-navy" href="<?= h($loginUrl) ?>">ورود و عضویت</a>
       <?php endif; ?>
@@ -271,14 +273,16 @@ render_navbar($user);
                 <a class="clubc__view" href="<?= h(listing_url($l)) ?>">مشاهده جزئیات</a>
                 <?php if ((int)($l['user_id'] ?? 0) === (int)($user['id'] ?? 0)): ?>
                 <span class="clubc__view">آگهی شما</span>
-                <?php elseif ($state['member'] && $joinListing): ?>
-                <button type="button" class="clubc__swap" data-open-swap="<?= (int)$l['id'] ?>" data-swap-title="<?= h($l['title']) ?>">پیشنهاد مبادله</button>
                 <?php elseif ($state['member']): ?>
-                <button type="button" class="clubc__swap" data-open-join="<?= $clubId ?>">انتخاب آگهی پیوستن</button>
+                <button type="button" class="clubc__swap" data-open-swap="<?= (int)$l['id'] ?>" data-swap-title="<?= h($l['title']) ?>">پیشنهاد مبادله</button>
                 <?php elseif ($user): ?>
-                <button type="button" class="clubc__swap" data-open-join="<?= $clubId ?>">پیشنهاد مبادله</button>
+                <form method="POST" style="display:contents">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="action" value="join">
+                  <button type="submit" class="clubc__swap">عضویت در کلاب</button>
+                </form>
                 <?php else: ?>
-                <a class="clubc__swap" href="<?= h($loginUrl) ?>">پیشنهاد مبادله</a>
+                <a class="clubc__swap" href="<?= h($loginUrl) ?>">عضویت در کلاب</a>
                 <?php endif; ?>
               </div>
             </div>
@@ -359,34 +363,36 @@ render_navbar($user);
       <div class="clm__top">
         <button type="button" class="clm__close" data-swap-close aria-label="بستن"><i class="bi bi-x-lg"></i></button>
       </div>
-      <h2 class="clm__title">تأیید درخواست معامله</h2>
-      <p class="clubs-profile__about">درخواست معاوضه با آگهی‌ای که هنگام پیوستن به کلاب انتخاب کردید ارسال می‌شود.</p>
-      <?php if ($joinListing): ?>
-      <div class="clubp-swap-card">
-        <?php if (!empty($joinListing['thumb'])): ?>
-        <img src="<?= h(UPLOAD_URL . $joinListing['thumb']) ?>" alt="">
-        <?php endif; ?>
-        <div>
-          <strong><?= h($joinListing['title']) ?></strong>
-          <div class="fs-sm text-muted">کالای ورود شما به کلاب</div>
-        </div>
-      </div>
-      <form method="POST">
+      <h2 class="clm__title">پیشنهاد مبادله</h2>
+      <?php if ($myListings): ?>
+      <p class="clubs-profile__about">آگهی خودت را برای این مبادله انتخاب کن.</p>
+      <form method="POST" class="club-join-pick">
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="swap">
         <input type="hidden" name="target_listing_id" id="club-swap-target" value="0">
-        <button class="clm__join" type="submit">تأیید و ارسال درخواست</button>
+        <div class="club-join-pick__list">
+          <?php foreach ($myListings as $ml): ?>
+          <label class="club-join-pick__item">
+            <input type="radio" name="offer_listing_id" value="<?= (int)$ml['id'] ?>" required>
+            <?php if (!empty($ml['thumb'])): ?>
+            <img src="<?= h(UPLOAD_URL . $ml['thumb']) ?>" alt="">
+            <?php else: ?>
+            <span class="club-join-pick__ph"><i class="bi bi-image"></i></span>
+            <?php endif; ?>
+            <span><?= h($ml['title']) ?></span>
+          </label>
+          <?php endforeach; ?>
+        </div>
+        <button class="clm__join" type="submit">ارسال پیشنهاد مبادله</button>
       </form>
       <?php else: ?>
-      <p>ابتدا یک آگهی برای عضویت انتخاب کنید.</p>
+      <p class="clubs-profile__about">برای پیشنهاد مبادله باید حداقل یک آگهی فعال داشته باشید.</p>
+      <a class="clm__join" href="<?= h($createUrl) ?>">ثبت آگهی جدید</a>
       <?php endif; ?>
     </div>
   </div>
 </div>
 
-<?php
-require __DIR__ . '/_join_modal.php';
-?>
 <script>
 (function () {
   const swapModal = document.getElementById('club-swap-modal');

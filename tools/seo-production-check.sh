@@ -505,6 +505,27 @@ else
 fi
 
 # --------------------------------------------------
+# 8a. /support — یک نسخهٔ کانونیکال، بدون حلقهٔ ریدایرکت (ممیزی P0)
+# --------------------------------------------------
+# «/support» پوشهٔ واقعی است؛ اگر به «/support/» ۳۰۱ شود و قاعدهٔ حذف اسلش
+# انتهایی «/support/» را به «/support» برگرداند، حلقهٔ بی‌پایان می‌سازد.
+# نسخهٔ کانونیکال نباید ۳۰۱ باشد (۲۰۰ برای کاربر واردشده، ۳۰۲ به لاگین برای مهمان).
+code=$(status_code "$BASE/support")
+if [ "$code" = "301" ]; then
+    fail "/support issues 301 (redirect loop with /support/): $code"
+else
+    pass "/support is not a 301 redirect (canonical version): $code"
+fi
+
+code=$(status_code "$BASE/support/")
+loc=$(redirect_url "$BASE/support/")
+if [ "$code" = "301" ] && [ "${loc%/}" = "$BASE/support" ]; then
+    pass "/support/ redirects directly to /support (single hop)"
+else
+    fail "/support/ redirect incorrect: status=$code location=$loc"
+fi
+
+# --------------------------------------------------
 # 8b. Sitemap URLs must not carry comma-encoded junk (%D8%8C)
 # --------------------------------------------------
 bad_comma="$(printf '%s\n' "${sitemap_urls[@]}" | grep -Fi '%D8%8C' | head -n1 || true)"

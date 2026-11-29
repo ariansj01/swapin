@@ -954,7 +954,7 @@ function clubs_managers(int $clubId): array {
 
 function clubs_user_state(?array $user, int $clubId): array {
     $uid = (int)($user['id'] ?? 0);
-    $state = ['member' => false, 'pending' => false, 'following' => false, 'role' => '', 'owner' => false, 'listing_id' => 0];
+    $state = ['member' => false, 'pending' => false, 'role' => '', 'owner' => false, 'listing_id' => 0];
     if ($uid <= 0 || $clubId <= 0) {
         return $state;
     }
@@ -967,10 +967,6 @@ function clubs_user_state(?array $user, int $clubId): array {
             $state['pending'] = $row['status'] === 'pending';
             $state['listing_id'] = (int)($row['listing_id'] ?? 0);
         }
-    } catch (Throwable) {}
-    try {
-        $fol = DB::fetch('SELECT id FROM club_follows WHERE club_id = ? AND user_id = ?', [$clubId, $uid]);
-        $state['following'] = (bool)$fol;
     } catch (Throwable) {}
     return $state;
 }
@@ -1008,15 +1004,16 @@ function clubs_owned_listing(int $listingId, int $userId): ?array {
 
 function clubs_join(int $clubId, int $userId, bool $requireApproval, int $listingId = 0): array {
     clubs_ensure_tables();
-    if ($listingId <= 0 || !clubs_owned_listing($listingId, $userId)) {
-        return ['ok' => false, 'error' => 'برای پیوستن باید یکی از آگهی‌های فعال خود را انتخاب کنید.'];
+    // آگهی اختیاری است؛ فقط اگر آگهی معتبر کاربر بود ذخیره می‌شود
+    if ($listingId > 0 && !clubs_owned_listing($listingId, $userId)) {
+        $listingId = 0;
     }
     $existing = DB::fetch('SELECT id, status FROM club_members WHERE club_id = ? AND user_id = ?', [$clubId, $userId]);
     if ($existing) {
         if ($existing['status'] === 'banned') {
             return ['ok' => false, 'error' => 'امکان عضویت در این کلاب وجود ندارد.'];
         }
-        if (db_has_column('club_members', 'listing_id')) {
+        if ($listingId > 0 && db_has_column('club_members', 'listing_id')) {
             DB::update('club_members', ['listing_id' => $listingId], 'id = ?', [(int)$existing['id']]);
         }
         return ['ok' => true, 'status' => $existing['status']];
@@ -1028,7 +1025,7 @@ function clubs_join(int $clubId, int $userId, bool $requireApproval, int $listin
         'role'    => 'member',
         'status'  => $status,
     ];
-    if (db_has_column('club_members', 'listing_id')) {
+    if ($listingId > 0 && db_has_column('club_members', 'listing_id')) {
         $row['listing_id'] = $listingId;
     }
     DB::insert('club_members', $row);
@@ -1253,17 +1250,6 @@ function clubs_touch_presence(int $userId): void {
     try {
         DB::query('UPDATE users SET last_seen = NOW() WHERE id = ?', [$userId]);
     } catch (Throwable) {}
-}
-
-function clubs_follow_toggle(int $clubId, int $userId): bool {
-    clubs_ensure_tables();
-    $row = DB::fetch('SELECT id FROM club_follows WHERE club_id = ? AND user_id = ?', [$clubId, $userId]);
-    if ($row) {
-        DB::query('DELETE FROM club_follows WHERE id = ?', [(int)$row['id']]);
-        return false;
-    }
-    DB::insert('club_follows', ['club_id' => $clubId, 'user_id' => $userId]);
-    return true;
 }
 
 function clubs_member_listing_ids(int $clubId): array {

@@ -52,15 +52,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $uid = (int)$user['id'];
         if ($action === 'join') {
             rate_limit_ip_or_fail('club_join', 20, 3600);
-            $res = clubs_join($clubId, $uid, !empty($postedClub['require_approval']), (int)($_POST['listing_id'] ?? 0));
+            $res = clubs_join($clubId, $uid, !empty($postedClub['require_approval']));
             $_SESSION['club_flash'] = empty($res['ok'])
                 ? ($res['error'] ?? 'عضویت ناموفق بود.')
                 : ((($res['status'] ?? '') === 'pending')
-                    ? 'درخواست عضویت ارسال شد. مدیر کلاب آگهی و مشخصات شما را بررسی می‌کند.'
+                    ? 'درخواست عضویت ارسال شد. مدیر کلاب آن را بررسی می‌کند.'
                     : 'به کلاب پیوستید.');
-        } elseif ($action === 'follow') {
-            $on = clubs_follow_toggle($clubId, $uid);
-            $_SESSION['club_flash'] = $on ? 'کلاب را دنبال می‌کنید.' : 'دنبال کردن لغو شد.';
         } elseif ($action === 'chat') {
             $statePost = clubs_user_state($user, $clubId);
             if (!$statePost['member']) {
@@ -78,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $stats = $club ? clubs_stats($club) : ['members' => 0, 'posts' => 0, 'trades' => 0, 'views' => 0];
-$state = $club ? clubs_user_state($user, (int)$club['id']) : ['member' => false, 'pending' => false, 'following' => false];
+$state = $club ? clubs_user_state($user, (int)$club['id']) : ['member' => false, 'pending' => false];
 $viewerIsAdmin = function_exists('is_admin_user') && is_admin_user($user);
 // کلاب خصوصی: محتوای اعضا برای غیرعضو نمایش داده نمی‌شود
 $hubClubLocked = $club && (($club['privacy'] ?? 'public') === 'private') && empty($state['member']) && !$viewerIsAdmin;
@@ -102,8 +99,6 @@ $title = $club ? ($club['name'] . ' | کلاب‌های سواپین') : (($acti
 $canonical = $hubUrl;
 $cssVer = @filemtime(__DIR__ . '/../src/css/clubs-page.css') ?: time();
 $loginUrl = APP_URL . '/auth/login?redirect=' . urlencode($_SERVER['REQUEST_URI'] ?? '/clubs');
-$myListings = $user ? clubs_user_listings((int)$user['id']) : [];
-$joinCreateUrl = APP_URL . '/listings/create' . ($club ? ('?club=' . (int)$club['id']) : '');
 $bannerTitle = (string)($adBanner['title'] ?? '');
 $bannerSub = (string)($adBanner['subtitle'] ?? '');
 if ($bannerTitle === '') {
@@ -214,19 +209,15 @@ render_navbar($user);
       <?php if ($state['member'] || $state['pending']): ?>
       <button class="clubs-btn-navy" type="button" disabled><?= h($joinLabel) ?></button>
       <?php else: ?>
-      <button type="button" class="clubs-btn-navy" data-open-join="<?= (int)$club['id'] ?>"><?= h($joinLabel) ?></button>
-      <?php endif; ?>
-      <form method="POST">
+      <form method="POST" style="display:contents">
         <?= csrf_field() ?>
-        <input type="hidden" name="action" value="follow">
+        <input type="hidden" name="action" value="join">
         <input type="hidden" name="club_id" value="<?= (int)$club['id'] ?>">
-        <button class="clubs-btn-ghost<?= $state['following'] ? ' is-on' : '' ?>" type="submit">
-          <i class="bi bi-plus-square"></i> <?= $state['following'] ? 'در حال دنبال کردن' : 'دنبال کردن' ?>
-        </button>
+        <button class="clubs-btn-navy" type="submit"><?= h($joinLabel) ?></button>
       </form>
+      <?php endif; ?>
       <?php else: ?>
       <a class="clubs-btn-navy" href="<?= h($loginUrl) ?>">عضویت در کلاب</a>
-      <a class="clubs-btn-ghost" href="<?= h($loginUrl) ?>"><i class="bi bi-plus-square"></i> دنبال کردن</a>
       <?php endif; ?>
 
       <?php if ($previewMembers): ?>
@@ -265,7 +256,16 @@ render_navbar($user);
             <?php if ($adBanner || !$user): ?>
             <a class="clubs-banner__cta" href="<?= h($bannerHref !== '' ? $bannerHref : '#') ?>"><?= h($bannerCta) ?></a>
             <?php elseif ($club): ?>
-            <button type="button" class="clubs-banner__cta" data-open-join="<?= (int)$club['id'] ?>" <?= ($state['member'] || $state['pending']) ? 'disabled' : '' ?>><?= h($bannerCta) ?></button>
+              <?php if ($state['member'] || $state['pending']): ?>
+              <button type="button" class="clubs-banner__cta" disabled><?= h($bannerCta) ?></button>
+              <?php else: ?>
+              <form method="POST" style="display:contents">
+                <?= csrf_field() ?>
+                <input type="hidden" name="action" value="join">
+                <input type="hidden" name="club_id" value="<?= (int)$club['id'] ?>">
+                <button type="submit" class="clubs-banner__cta"><?= h($bannerCta) ?></button>
+              </form>
+              <?php endif; ?>
             <?php endif; ?>
           <?php endif; ?>
           <?php if ($club): ?>
@@ -281,11 +281,18 @@ render_navbar($user);
       <?php if ($club): ?>
       <div class="clubs-mjoin">
         <?php if ($user): ?>
-        <button type="button" class="clubs-btn-navy" data-open-join="<?= (int)$club['id'] ?>" <?= ($state['member'] || $state['pending']) ? 'disabled' : '' ?>><?= h($joinLabel) ?></button>
-        <form method="POST"><?= csrf_field() ?><input type="hidden" name="action" value="follow"><input type="hidden" name="club_id" value="<?= (int)$club['id'] ?>"><button class="clubs-btn-ghost<?= $state['following'] ? ' is-on' : '' ?>" type="submit"><?= $state['following'] ? 'در حال دنبال کردن' : 'دنبال کردن' ?></button></form>
+        <?php if ($state['member'] || $state['pending']): ?>
+        <button type="button" class="clubs-btn-navy" disabled><?= h($joinLabel) ?></button>
+        <?php else: ?>
+        <form method="POST" style="display:contents">
+          <?= csrf_field() ?>
+          <input type="hidden" name="action" value="join">
+          <input type="hidden" name="club_id" value="<?= (int)$club['id'] ?>">
+          <button type="submit" class="clubs-btn-navy"><?= h($joinLabel) ?></button>
+        </form>
+        <?php endif; ?>
         <?php else: ?>
         <a class="clubs-btn-navy" href="<?= h($loginUrl) ?>">عضویت در کلاب</a>
-        <a class="clubs-btn-ghost" href="<?= h($loginUrl) ?>">دنبال کردن</a>
         <?php endif; ?>
       </div>
       <?php endif; ?>
@@ -528,8 +535,7 @@ render_navbar($user);
       <div class="clm__thumbs" id="clm-thumbs"></div>
       <div class="clm__actions">
         <div class="clm__deal"><i class="bi bi-arrow-left-right"></i> نوع معامله: <b id="clm-mode"></b></div>
-        <a class="clm__join" id="clm-enter" href="#" hidden>ورود به کلاب</a>
-        <button type="button" class="clm__join" id="clm-join-btn" data-open-join="0"><i class="bi bi-people"></i> پیوستن به کلاب</button>
+        <a class="clm__join" id="clm-enter" href="#" hidden><i class="bi bi-people"></i> ورود به کلاب</a>
         <button type="button" class="clm__ghost" id="clm-save" data-listing-id="0"><i class="bi bi-bookmark"></i> ذخیره آگهی</button>
         <button type="button" class="clm__ghost" id="clm-share"><i class="bi bi-share"></i> اشتراک‌گذاری</button>
       </div>
@@ -636,12 +642,7 @@ render_navbar($user);
     document.getElementById('clm-club-members').textContent = c.members || '۰';
     document.getElementById('clm-club-posts').textContent = c.posts || '۰';
     document.getElementById('clm-club-go').href = c.url || '#';
-    const joinBtn = document.getElementById('clm-join-btn');
     const enterBtn = document.getElementById('clm-enter');
-    if (joinBtn) {
-      joinBtn.setAttribute('data-open-join', String(c.id || 0));
-      joinBtn.hidden = !!c.isMember;
-    }
     if (enterBtn) {
       enterBtn.href = c.url || '#';
       enterBtn.hidden = !(c.url);
@@ -714,5 +715,4 @@ render_navbar($user);
 })();
 </script>
 <?php
-require __DIR__ . '/_join_modal.php';
 render_footer();
