@@ -1348,17 +1348,6 @@ render_user_panel_open($user, 'trades');
           <?php endforeach; ?>
         </div>
       </section>
-
-      <section class="trade-room__timeline-card trade-room__support">
-        <h3 class="trade-room__card-title">
-          <i class="bi bi-headset"></i>
-          نیاز به کمک دارید؟
-        </h3>
-        <p class="trade-room__muted">این معامله به‌صورت گروهی در حال انجام است.</p>
-        <div class="trade-room__cta-row">
-          <a href="<?= APP_URL ?>/support" class="btn btn-primary w-100">تماس با پشتیبانی</a>
-        </div>
-      </section>
     </aside>
 
       <div class="trade-room__content">
@@ -1428,64 +1417,79 @@ render_user_panel_open($user, 'trades');
 
           <?php elseif ($tab === 'prepare'): ?>
             <h3 class="trade-room__card-title"><i class="bi bi-clipboard-check"></i> آماده‌سازی</h3>
-            <div class="trade-room__action">
-              <h4>کارمزد و پذیرش شرایط</h4>
-              <p>با یک اقدام، کارمزد هر دو معامله‌ی خود (کالایی که می‌گیرید و کالایی که پس می‌دهید) پرداخت و شرایط معامله پذیرفته می‌شود.</p>
-              <div class="trade-room__meta-box" style="margin: var(--sp-4) 0;">
-                <?php foreach ($mtBoard['members'] as $m): ?>
-                  <?php $mtMemberReady = (int)($m['fee_paid'] ?? 0) && !empty($mtSignedByMember[(int)$m['id']]); ?>
-                  <div class="trade-room__meta-line">
-                    <span><?= h($m['user_name']) ?><?= (int)$m['user_id'] === $uid ? ' (شما)' : '' ?> — کارمزد: <?= fmt_credit((float)($mtFeeByMember[(int)$m['id']] ?? 0)) ?></span>
-                    <span class="trade-room__pill <?= $mtMemberReady ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                      <?= $mtMemberReady ? 'آماده' : 'در انتظار' ?>
-                    </span>
-                  </div>
-                <?php endforeach; ?>
+            <div class="trade-room__grid">
+              <div class="trade-room__action">
+                <h4>وضعیت کارمزد و پذیرش شرایط اعضا</h4>
+                <div class="trade-room__meta-box">
+                  <?php foreach ($mtBoard['members'] as $m): ?>
+                    <?php $mtMemberReady = (int)($m['fee_paid'] ?? 0) && !empty($mtSignedByMember[(int)$m['id']]); ?>
+                    <div class="trade-room__meta-line">
+                      <span><?= h($m['user_name']) ?><?= (int)$m['user_id'] === $uid ? ' (شما)' : '' ?> — کارمزد: <?= fmt_credit((float)($mtFeeByMember[(int)$m['id']] ?? 0)) ?></span>
+                      <span class="trade-room__pill <?= $mtMemberReady ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
+                        <?= $mtMemberReady ? 'آماده' : 'در انتظار' ?>
+                      </span>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
+                <?php if ($mtAllFeesPaid && $mtAllSigned): ?>
+                  <span class="trade-room__pill trade-room__pill--success">آماده‌سازی همه‌ی اعضا تکمیل شد</span>
+                <?php endif; ?>
               </div>
-              <?php if ($mtAllFeesPaid && $mtAllSigned): ?>
-                <span class="trade-room__pill trade-room__pill--success">آماده‌سازی همه‌ی اعضا تکمیل شد</span>
-              <?php elseif ($mtMyFeePaid && $mtMySigned): ?>
-                <span class="trade-room__pill trade-room__pill--success">آماده‌سازی شما تکمیل شده است</span>
-                <div class="trade-room__notice">در انتظار تکمیل کارمزد و پذیرش شرایط سایر اعضا هستیم.</div>
-              <?php else: ?>
-                <div class="trade-room__notice">کارمزد شما (مجموع دو معامله): <strong><?= fmt_credit($mtMyFeeTotal) ?></strong></div>
-                <form method="POST" class="trade-room__cta-row">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="action" value="mt_prepare">
-                  <button type="submit" class="btn btn-primary w-100"><i class="bi bi-check-circle"></i> پرداخت کارمزد و پذیرش شرایط</button>
-                </form>
-              <?php endif; ?>
+
+              <div class="trade-room__action">
+                <h4>اقدام شما</h4>
+                <p>با یک اقدام، کارمزد هر دو معامله‌ی خود (کالایی که می‌گیرید و کالایی که پس می‌دهید) پرداخت و شرایط معامله پذیرفته می‌شود.</p>
+                <?php if ($mtMyFeePaid && $mtMySigned): ?>
+                  <span class="trade-room__pill trade-room__pill--success">آماده‌سازی شما تکمیل شده است</span>
+                  <?php if (!($mtAllFeesPaid && $mtAllSigned)): ?>
+                    <div class="trade-room__notice">در انتظار تکمیل کارمزد و پذیرش شرایط سایر اعضا هستیم.</div>
+                  <?php endif; ?>
+                <?php else: ?>
+                  <div class="trade-room__notice">کارمزد شما (مجموع دو معامله): <strong><?= fmt_credit($mtMyFeeTotal) ?></strong></div>
+                  <form method="POST" class="trade-room__cta-row">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="mt_prepare">
+                    <button type="submit" class="btn btn-primary w-100"><i class="bi bi-check-circle"></i> پرداخت کارمزد و پذیرش شرایط</button>
+                  </form>
+                <?php endif; ?>
+              </div>
             </div>
 
           <?php elseif ($tab === 'diff'): ?>
             <h3 class="trade-room__card-title"><i class="bi bi-cash"></i> پرداخت اختلاف قیمت</h3>
-            <div class="trade-room__action">
-              <h4>اختلاف قیمت</h4>
-              <div class="trade-room__meta-box" style="margin-bottom: var(--sp-4);">
-                <?php foreach ($mtBoard['members'] as $m): ?>
-                  <?php $mDiff = (float)($m['diff_amount'] ?? 0); ?>
-                  <div class="trade-room__meta-line">
-                    <span><?= h($m['user_name']) ?><?= (int)$m['user_id'] === $uid ? ' (شما)' : '' ?></span>
-                    <span class="trade-room__pill <?= ($mDiff <= 0 || (int)($m['diff_paid'] ?? 0)) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                      <?= $mDiff > 0 ? ((int)($m['diff_paid'] ?? 0) ? 'پرداخت شده' : 'در انتظار پرداخت') : 'بدون بدهی' ?>
-                    </span>
-                  </div>
-                <?php endforeach; ?>
+            <div class="trade-room__grid">
+              <div class="trade-room__action">
+                <h4>وضعیت اختلاف قیمت اعضا</h4>
+                <div class="trade-room__meta-box">
+                  <?php foreach ($mtBoard['members'] as $m): ?>
+                    <?php $mDiff = (float)($m['diff_amount'] ?? 0); ?>
+                    <div class="trade-room__meta-line">
+                      <span><?= h($m['user_name']) ?><?= (int)$m['user_id'] === $uid ? ' (شما)' : '' ?></span>
+                      <span class="trade-room__pill <?= ($mDiff <= 0 || (int)($m['diff_paid'] ?? 0)) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
+                        <?= $mDiff > 0 ? ((int)($m['diff_paid'] ?? 0) ? 'پرداخت شده' : 'در انتظار پرداخت') : 'بدون بدهی' ?>
+                      </span>
+                    </div>
+                  <?php endforeach; ?>
+                </div>
               </div>
-              <?php if ($mtMyDiff <= 0): ?>
-                <p>شما بدهی اختلاف قیمتی ندارید<?= $mtMyDiff < 0 ? ' و طلبکار ' . fmt_credit(abs($mtMyDiff)) . ' هستید' : '' ?>.</p>
-                <span class="trade-room__pill trade-room__pill--success">نیازی نیست</span>
-              <?php elseif ($mtMyDiffPaid): ?>
-                <p>اختلاف قیمت شما با موفقیت در امانت سواَپین ثبت شده است.</p>
-                <span class="trade-room__pill trade-room__pill--success">پرداخت شده</span>
-              <?php else: ?>
-                <p>شما باید مبلغ <strong><?= fmt_credit($mtMyDiff) ?></strong> را برای ادامه معامله پرداخت کنید.</p>
-                <form method="POST">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="action" value="mt_pay_diff">
-                  <button type="submit" class="btn btn-accent w-100">پرداخت اختلاف قیمت</button>
-                </form>
-              <?php endif; ?>
+
+              <div class="trade-room__action">
+                <h4>اقدام شما</h4>
+                <?php if ($mtMyDiff <= 0): ?>
+                  <p>شما بدهی اختلاف قیمتی ندارید<?= $mtMyDiff < 0 ? ' و طلبکار ' . fmt_credit(abs($mtMyDiff)) . ' هستید' : '' ?>.</p>
+                  <span class="trade-room__pill trade-room__pill--success">نیازی نیست</span>
+                <?php elseif ($mtMyDiffPaid): ?>
+                  <p>اختلاف قیمت شما با موفقیت در امانت سواَپین ثبت شده است.</p>
+                  <span class="trade-room__pill trade-room__pill--success">پرداخت شده</span>
+                <?php else: ?>
+                  <p>شما باید مبلغ <strong><?= fmt_credit($mtMyDiff) ?></strong> را برای ادامه معامله پرداخت کنید.</p>
+                  <form method="POST">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="mt_pay_diff">
+                    <button type="submit" class="btn btn-accent w-100">پرداخت اختلاف قیمت</button>
+                  </form>
+                <?php endif; ?>
+              </div>
             </div>
 
           <?php elseif ($tab === 'shipping'): ?>
@@ -1644,17 +1648,6 @@ render_user_panel_open($user, 'trades');
           <?php endforeach; ?>
         </div>
       </section>
-
-      <section class="trade-room__timeline-card trade-room__support">
-        <h3 class="trade-room__card-title">
-          <i class="bi bi-headset"></i>
-          نیاز به کمک دارید؟
-        </h3>
-        <p class="trade-room__muted">اگر در هر مرحله ابهام یا اختلافی داشتید، از پشتیبانی کمک بگیرید.</p>
-        <div class="trade-room__cta-row">
-          <a href="<?= APP_URL ?>/support" class="btn btn-primary w-100">تماس با پشتیبانی</a>
-        </div>
-      </section>
     </aside>
 
     <!-- Center Column: Main Content -->
@@ -1729,38 +1722,47 @@ render_user_panel_open($user, 'trades');
             <i class="bi bi-clipboard-check"></i>
             آماده‌سازی
           </h3>
-          <div class="trade-room__action">
-            <h4>کارمزد و پذیرش شرایط</h4>
-            <p>با یک اقدام، کارمزد شما پرداخت و شرایط معامله پذیرفته می‌شود.</p>
-            <div class="trade-room__meta-box" style="margin: var(--sp-4) 0;">
-              <div class="trade-room__meta-line">
-                <span><?= h($trade['user_a_name']) ?> (کارمزد: <?= fmt_credit($feeA) ?>)</span>
-                <span class="trade-room__pill <?= (trade_user_fee_paid($trade, true) && !empty($contract['user_a_signed'])) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                  <?= (trade_user_fee_paid($trade, true) && !empty($contract['user_a_signed'])) ? 'آماده' : 'در انتظار' ?>
-                </span>
+          <div class="trade-room__grid">
+            <div class="trade-room__action">
+              <h4>وضعیت کارمزد و پذیرش شرایط</h4>
+              <div class="trade-room__meta-box">
+                <div class="trade-room__meta-line">
+                  <span><?= h($trade['user_a_name']) ?> (کارمزد: <?= fmt_credit($feeA) ?>)</span>
+                  <span class="trade-room__pill <?= (trade_user_fee_paid($trade, true) && !empty($contract['user_a_signed'])) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
+                    <?= (trade_user_fee_paid($trade, true) && !empty($contract['user_a_signed'])) ? 'آماده' : 'در انتظار' ?>
+                  </span>
+                </div>
+                <div class="trade-room__meta-line">
+                  <span><?= h($trade['user_b_name']) ?> (کارمزد: <?= fmt_credit($feeB) ?>)</span>
+                  <span class="trade-room__pill <?= (trade_user_fee_paid($trade, false) && !empty($contract['user_b_signed'])) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
+                    <?= (trade_user_fee_paid($trade, false) && !empty($contract['user_b_signed'])) ? 'آماده' : 'در انتظار' ?>
+                  </span>
+                </div>
               </div>
-              <div class="trade-room__meta-line">
-                <span><?= h($trade['user_b_name']) ?> (کارمزد: <?= fmt_credit($feeB) ?>)</span>
-                <span class="trade-room__pill <?= (trade_user_fee_paid($trade, false) && !empty($contract['user_b_signed'])) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                  <?= (trade_user_fee_paid($trade, false) && !empty($contract['user_b_signed'])) ? 'آماده' : 'در انتظار' ?>
-                </span>
-              </div>
+              <?php if ($feesFullyPaid && $contractSigned): ?>
+                <span class="trade-room__pill trade-room__pill--success">آماده‌سازی هر دو طرف تکمیل شد</span>
+              <?php endif; ?>
             </div>
-            <?php if ($feesFullyPaid && $contractSigned): ?>
-              <span class="trade-room__pill trade-room__pill--success">آماده‌سازی هر دو طرف تکمیل شد</span>
-            <?php elseif ($myFeePaid && $myContractSigned): ?>
-              <span class="trade-room__pill trade-room__pill--success">آماده‌سازی شما تکمیل شده است</span>
-              <div class="trade-room__notice">در انتظار تکمیل کارمزد و پذیرش شرایط توسط طرف مقابل هستیم.</div>
-            <?php else: ?>
-              <div class="trade-room__notice">کارمزد شما: <strong><?= fmt_credit($myFee) ?></strong></div>
-              <form method="POST" class="trade-room__cta-row">
-                <?= csrf_field() ?>
-                <input type="hidden" name="action" value="prepare">
-                <button type="submit" class="btn btn-primary w-100">
-                  <i class="bi bi-check-circle"></i> پرداخت کارمزد و پذیرش شرایط
-                </button>
-              </form>
-            <?php endif; ?>
+
+            <div class="trade-room__action">
+              <h4>اقدام شما</h4>
+              <p>با یک اقدام، کارمزد شما پرداخت و شرایط معامله پذیرفته می‌شود.</p>
+              <?php if ($myFeePaid && $myContractSigned): ?>
+                <span class="trade-room__pill trade-room__pill--success">آماده‌سازی شما تکمیل شده است</span>
+                <?php if (!($feesFullyPaid && $contractSigned)): ?>
+                  <div class="trade-room__notice">در انتظار تکمیل کارمزد و پذیرش شرایط توسط طرف مقابل هستیم.</div>
+                <?php endif; ?>
+              <?php else: ?>
+                <div class="trade-room__notice">کارمزد شما: <strong><?= fmt_credit($myFee) ?></strong></div>
+                <form method="POST" class="trade-room__cta-row">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="action" value="prepare">
+                  <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-check-circle"></i> پرداخت کارمزد و پذیرش شرایط
+                  </button>
+                </form>
+              <?php endif; ?>
+            </div>
           </div>
 
         <?php elseif ($tab === 'diff'): ?>
@@ -1768,25 +1770,40 @@ render_user_panel_open($user, 'trades');
             <i class="bi bi-cash"></i>
             پرداخت اختلاف قیمت
           </h3>
-          <div class="trade-room__action">
-            <h4>اختلاف قیمت</h4>
-            <?php if ($amountToPay <= 0): ?>
-              <p>برای این معامله اختلاف قیمت در نظر گرفته نشده است.</p>
-              <span class="trade-room__pill trade-room__pill--success">نیازی نیست</span>
-            <?php elseif ($trade['diff_paid']): ?>
-              <p>مابه‌التفاوت این معامله با موفقیت در امانت سواَپین ثبت شده است.</p>
-              <span class="trade-room__pill trade-room__pill--success">پرداخت شده</span>
-            <?php elseif ($iOwe): ?>
-              <p>شما باید مبلغ <strong><?= fmt_credit($amountToPay) ?></strong> را برای ادامه معامله پرداخت کنید.</p>
-              <form method="POST">
-                <?= csrf_field() ?>
-                <input type="hidden" name="action" value="pay_diff">
-                <button type="submit" class="btn btn-accent w-100">پرداخت اختلاف قیمت</button>
-              </form>
-            <?php else: ?>
-              <p>در حال انتظار برای پرداخت اختلاف قیمت توسط طرف مقابل هستیم.</p>
-              <span class="trade-room__pill trade-room__pill--warning">در انتظار</span>
-            <?php endif; ?>
+          <div class="trade-room__grid">
+            <div class="trade-room__action">
+              <h4>وضعیت اختلاف قیمت</h4>
+              <?php if ($amountToPay <= 0): ?>
+                <p>برای این معامله اختلاف قیمت در نظر گرفته نشده است.</p>
+                <span class="trade-room__pill trade-room__pill--success">نیازی نیست</span>
+              <?php elseif ($trade['diff_paid']): ?>
+                <p>مابه‌التفاوت این معامله با موفقیت در امانت سواَپین ثبت شده است.</p>
+                <span class="trade-room__pill trade-room__pill--success">پرداخت شده</span>
+              <?php elseif ($iOwe): ?>
+                <p>شما باید مبلغ <strong><?= fmt_credit($amountToPay) ?></strong> را برای ادامه معامله پرداخت کنید.</p>
+              <?php else: ?>
+                <p>در حال انتظار برای پرداخت اختلاف قیمت توسط طرف مقابل هستیم.</p>
+                <span class="trade-room__pill trade-room__pill--warning">در انتظار</span>
+              <?php endif; ?>
+            </div>
+
+            <div class="trade-room__action">
+              <h4>اقدام شما</h4>
+              <?php if ($amountToPay <= 0): ?>
+                <span class="trade-room__pill trade-room__pill--success">اقدامی لازم نیست</span>
+              <?php elseif ($trade['diff_paid']): ?>
+                <span class="trade-room__pill trade-room__pill--success">تسویه انجام شده است</span>
+              <?php elseif ($iOwe): ?>
+                <p>مبلغ قابل پرداخت: <strong><?= fmt_credit($amountToPay) ?></strong></p>
+                <form method="POST">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="action" value="pay_diff">
+                  <button type="submit" class="btn btn-accent w-100">پرداخت اختلاف قیمت</button>
+                </form>
+              <?php else: ?>
+                <div class="trade-room__notice">در انتظار پرداخت طرف مقابل هستیم.</div>
+              <?php endif; ?>
+            </div>
           </div>
 
         <?php elseif ($tab === 'shipping'): ?>

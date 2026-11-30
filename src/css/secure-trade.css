@@ -1143,6 +1143,7 @@
   box-shadow: 0 4px 16px rgba(15,23,42,.04);
   padding: 12px 14px;
   max-height: 65vh;
+  height: 65vh;
   overflow-y: auto;
 }
 
