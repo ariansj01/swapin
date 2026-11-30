@@ -1142,6 +1142,8 @@
   border-radius: 14px;
   box-shadow: 0 4px 16px rgba(15,23,42,.04);
   padding: 12px 14px;
+  max-height: 65vh;
+  overflow-y: auto;
 }
 
 .trade-room__muted {
@@ -1157,6 +1159,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 
 .trade-room__stack {
@@ -1170,6 +1173,11 @@
   border: 1px solid #ECEFF5;
   border-radius: 16px;
   padding: 14px;
+}
+
+/* کارت‌های تک‌ستونه‌ی داخل تب‌ها نصف‌عرض می‌شوند تا تمام‌عرض کشیده نشوند */
+.trade-room__panel > .trade-room__action {
+  max-width: 50%;
 }
 
 .trade-room__action h4 {
@@ -1746,6 +1754,9 @@
 @media (max-width: 768px) {
   .trade-room__tabs {
     display: none;
+  }
+  .trade-room__panel > .trade-room__action {
+    max-width: 100%;
   }
   .trade-room__hero-right {
     gap: 8px;
