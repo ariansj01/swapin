@@ -802,7 +802,7 @@
 
 .trade-room__layout {
   display: grid;
-  grid-template-columns: 17% 55% 26%;
+  grid-template-columns: 17% 1fr;
   gap: 12px;
   align-items: start;
 }

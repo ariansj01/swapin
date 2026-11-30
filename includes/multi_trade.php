@@ -14,14 +14,12 @@ require_once __DIR__ . '/v2.php';
 const MT_ROOM_MIN = 3;
 const MT_ROOM_MAX = 5;
 
-const MT_STEP_FEE       = 'fee';
-const MT_STEP_DIFF      = 'diff';
-const MT_STEP_CONTRACT  = 'contract';
-const MT_STEP_SHIPPING  = 'shipping';
-const MT_STEP_DELIVERED = 'delivered';
-const MT_STEP_RECEIVED  = 'received';
-const MT_STEP_RATING    = 'rating';
-const MT_STEP_DONE      = 'done';
+// فلوی ساده‌شده‌ی ۴ مرحله‌ای مبادله چندنفره
+const MT_STEP_PREPARE  = 'prepare';  // مرحله ۱: کارمزد + پذیرش قرارداد (با یک اقدام)
+const MT_STEP_DIFF     = 'diff';     // مرحله ۲: تسویه ماب‌تفاوت (در صورت وجود اختلاف)
+const MT_STEP_SHIPPING = 'shipping'; // مرحله ۳: ارسال (تاریخ/ساعت/روش + کد رهگیری)
+const MT_STEP_RECEIVE  = 'receive';  // مرحله ۴: تأیید دریافت + امتیاز اختیاری
+const MT_STEP_DONE     = 'done';
 
 function multi_trade_room_url(int $roomId): string
 {
@@ -49,14 +47,11 @@ function multi_trade_room_status_label(string $status): string
 function multi_trade_step_label(string $step): string
 {
     return [
-        MT_STEP_FEE       => 'پرداخت کارمزد',
-        MT_STEP_DIFF      => 'تسویه ماب‌تفاوت',
-        MT_STEP_CONTRACT  => 'امضای قرارداد',
-        MT_STEP_SHIPPING  => 'تعیین زمان/روش ارسال',
-        MT_STEP_DELIVERED => 'ارسال کالا',
-        MT_STEP_RECEIVED  => 'تحویل و تأیید دریافت',
-        MT_STEP_RATING    => 'ثبت امتیاز',
-        MT_STEP_DONE      => 'تکمیل',
+        MT_STEP_PREPARE  => 'آماده‌سازی (کارمزد و قرارداد)',
+        MT_STEP_DIFF     => 'ماب‌تفاوت',
+        MT_STEP_SHIPPING => 'ارسال',
+        MT_STEP_RECEIVE  => 'دریافت و پایان',
+        MT_STEP_DONE     => 'تکمیل',
     ][$step] ?? $step;
 }
 
@@ -1163,26 +1158,17 @@ function multi_trade_track_step(array $track, array $room, array $memberById): s
     if (!$d || !$r) {
         return MT_STEP_DONE;
     }
-    if (!((int)$d['fee_paid'] && (int)$r['fee_paid'])) {
-        return MT_STEP_FEE;
-    }
-    if (!((int)$track['deliverer_signed'] && (int)$track['receiver_signed'])) {
-        return MT_STEP_CONTRACT;
+    if (!((int)$d['fee_paid'] && (int)$r['fee_paid'] && (int)$track['deliverer_signed'] && (int)$track['receiver_signed'])) {
+        return MT_STEP_PREPARE;
     }
     if (!(int)$room['diff_settled']) {
         return MT_STEP_DIFF;
     }
-    if (empty($track['shipping_date'])) {
+    if (empty($track['shipping_date']) || !(int)$track['deliverer_shipped']) {
         return MT_STEP_SHIPPING;
     }
-    if (!(int)$track['deliverer_shipped']) {
-        return MT_STEP_DELIVERED;
-    }
     if (!(int)$track['receiver_received']) {
-        return MT_STEP_RECEIVED;
-    }
-    if (!(int)$track['deliverer_rated'] || !(int)$track['receiver_rated']) {
-        return MT_STEP_RATING;
+        return MT_STEP_RECEIVE;
     }
     return MT_STEP_DONE;
 }
@@ -1352,7 +1338,53 @@ function multi_trade_sign_contract(int $roomId, int $userId): array
     return ['ok' => true];
 }
 
-function multi_trade_set_track_shipping(int $trackId, int $userId, string $method, string $date, string $time): array
+/**
+ * مرحله‌ی «آماده‌سازی»: پرداخت کارمزد و پذیرش قرارداد با یک اقدام.
+ */
+function multi_trade_prepare(int $roomId, int $userId): array
+{
+    $room = multi_trade_room($roomId);
+    if (!$room || $room['status'] !== 'active') {
+        return ['error' => 'اتاق در وضعیت آماده‌سازی نیست.'];
+    }
+    $member = multi_trade_member($roomId, $userId);
+    if (!$member || $member['status'] !== 'active') {
+        return ['error' => 'شما عضو این اتاق نیستید.'];
+    }
+    // ۱) پرداخت کارمزد (در صورت پرداخت‌نشدن)
+    if (!(int)$member['fee_paid']) {
+        $feeRes = multi_trade_pay_fee($roomId, $userId);
+        if (isset($feeRes['error'])) {
+            return $feeRes;
+        }
+    }
+    // ۲) پذیرش/امضای قرارداد (در صورت امضانشدن)
+    if (!multi_trade_member_signed($roomId, (int)$member['id'])) {
+        $signRes = multi_trade_sign_contract($roomId, $userId);
+        if (isset($signRes['error'])) {
+            return $signRes;
+        }
+    }
+    return ['ok' => true];
+}
+
+/**
+ * آیا عضو تمام مسیرهای خود (ارسال و دریافت) را امضا کرده است؟
+ */
+function multi_trade_member_signed(int $roomId, int $memberId): bool
+{
+    foreach (multi_trade_tracks($roomId) as $t) {
+        if ((int)$t['deliverer_member_id'] === $memberId && !(int)$t['deliverer_signed']) {
+            return false;
+        }
+        if ((int)$t['receiver_member_id'] === $memberId && !(int)$t['receiver_signed']) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function multi_trade_set_track_shipping(int $trackId, int $userId, string $method, string $date, string $time, string $trackingCode = ''): array
 {
     $track = multi_trade_track($trackId);
     if (!$track) {
@@ -1368,11 +1400,12 @@ function multi_trade_set_track_shipping(int $trackId, int $userId, string $metho
     if ($date === '') {
         return ['error' => 'تاریخ ارسال را وارد کنید.'];
     }
+    // ادغام ثبت زمان/روش ارسال و کد رهگیری در یک فرم؛ ثبت ارسال هم در همین گام انجام می‌شود.
     DB::query(
-        'UPDATE multi_trade_tracks SET shipping_method = ?, shipping_date = ?, shipping_time = ? WHERE id = ?',
-        [$method, $date, $time !== '' ? $time : null, $trackId]
+        'UPDATE multi_trade_tracks SET shipping_method = ?, shipping_date = ?, shipping_time = ?, deliverer_shipped = 1, shipped_at = NOW(), tracking_code = ? WHERE id = ?',
+        [$method, $date, $time !== '' ? $time : null, $trackingCode !== '' ? $trackingCode : null, $trackId]
     );
-    multi_trade_system_message((int)$track['room_id'], $member['user_name'] . ' زمان و روش ارسال را تعیین کرد.');
+    multi_trade_system_message((int)$track['room_id'], $member['user_name'] . ' زمان و روش ارسال را تعیین و کالا را ارسال کرد.');
     return ['ok' => true];
 }
 
@@ -1406,6 +1439,8 @@ function multi_trade_confirm_received(int $trackId, int $userId): array
     }
     DB::query('UPDATE multi_trade_tracks SET receiver_received = 1, received_at = NOW() WHERE id = ?', [$trackId]);
     multi_trade_system_message((int)$track['room_id'], $member['user_name'] . ' دریافت کالا را تأیید کرد.');
+    // امتیاز اختیاری و غیرمسدودکننده است؛ با تأیید دریافت ممکن است کل اتاق تکمیل شود.
+    multi_trade_maybe_complete((int)$track['room_id']);
     return ['ok' => true];
 }
 

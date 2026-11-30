@@ -96,23 +96,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         case 'select_target':
             $result = multi_trade_select_target($roomId, $uid, (int)($_POST['target_member_id'] ?? 0));
             break;
-        case 'pay_fee':
-            $result = multi_trade_pay_fee($roomId, $uid);
+        case 'prepare':
+            $result = multi_trade_prepare($roomId, $uid);
             break;
         case 'pay_diff':
             $result = multi_trade_pay_diff($roomId, $uid);
             break;
-        case 'sign_track':
-            $result = multi_trade_sign_track((int)($_POST['track_id'] ?? 0), $uid);
-            break;
         case 'set_shipping':
             $result = multi_trade_set_track_shipping(
                 (int)($_POST['track_id'] ?? 0), $uid,
-                clean($_POST['method'] ?? ''), clean($_POST['shipping_date'] ?? ''), clean($_POST['shipping_time'] ?? '')
+                clean($_POST['method'] ?? ''), clean($_POST['shipping_date'] ?? ''), clean($_POST['shipping_time'] ?? ''),
+                clean($_POST['tracking_code'] ?? '')
             );
-            break;
-        case 'mark_shipped':
-            $result = multi_trade_mark_shipped((int)($_POST['track_id'] ?? 0), $uid, clean($_POST['tracking_code'] ?? ''));
             break;
         case 'confirm_received':
             $result = multi_trade_confirm_received((int)($_POST['track_id'] ?? 0), $uid);
@@ -432,7 +427,7 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
       تا زمانی که اتاق بسته نشود و طرف معامله‌ها انتخاب نشوند، این مراحل قابل انجام نیستند.
     </div>
     <div class="mt-steps-locked__body" aria-hidden="true">
-      <?php foreach ([MT_STEP_FEE, MT_STEP_DIFF, MT_STEP_CONTRACT, MT_STEP_SHIPPING, MT_STEP_DELIVERED, MT_STEP_RECEIVED, MT_STEP_RATING] as $i => $s): ?>
+      <?php foreach ([MT_STEP_PREPARE, MT_STEP_DIFF, MT_STEP_SHIPPING, MT_STEP_RECEIVE] as $i => $s): ?>
         <div class="mt-track">
           <div class="mt-track__head">
             <div class="mt-track__flow"><i class="bi bi-circle"></i> مرحله <?= $i + 1 ?>: <?= h(multi_trade_step_label($s)) ?></div>
@@ -518,8 +513,10 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
       $iAmDeliverer = (int)$t['deliverer_user_id'] === $uid;
       $peerName = $iAmDeliverer ? $t['receiver_name'] : $t['deliverer_name'];
       $didFee = (int)($memberById[(int)($iAmDeliverer ? $t['deliverer_member_id'] : $t['receiver_member_id'])]['fee_paid'] ?? 0) === 1;
+      $didSigned = $myMember ? multi_trade_member_signed($roomId, (int)$myMember['id']) : false;
       $didDiff = (int)($memberById[(int)($iAmDeliverer ? $t['deliverer_member_id'] : $t['receiver_member_id'])]['diff_paid'] ?? 0) === 1;
       $myDiff = (float)($myMember['diff_amount'] ?? 0);
+      $myFeeTotal = $myMember ? ((float)$myMember['fee_amount'] + (float)$myMember['fee_receive']) : 0.0;
     ?>
       <div class="mt-track mt-track--mine" data-pane="<?= $iAmDeliverer ? 'deliver' : 'receive' ?>">
         <div class="mt-track__head">
@@ -531,17 +528,17 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
           <span class="mt-badge <?= $step === MT_STEP_DONE ? 'mt-badge--ok' : 'mt-badge--wait' ?>"><?= h(multi_trade_step_label($step)) ?></span>
         </div>
 
-        <?php if ($step === MT_STEP_FEE): ?>
+        <?php if ($step === MT_STEP_PREPARE): ?>
           <div class="mt-track__step">
-            <?php if ($didFee): ?>کارمزد شما پرداخت شد؛ منتظر پرداخت کارمزد طرف مقابل هستید.
-            <?php else: ?>کارمزد این مسیر: <?= h(fmt_credit((float)$myMember['fee_amount'])) ?>
+            <?php if ($didFee && $didSigned): ?>آماده‌سازی شما (کارمزد و پذیرش شرایط) تکمیل شد؛ منتظر سایر اعضا هستید.
+            <?php else: ?>کارمزد مجموع دو معامله‌ی شما: <?= h(fmt_credit($myFeeTotal)) ?>
             <?php endif; ?>
           </div>
-          <?php if (!$didFee): ?>
+          <?php if (!$didFee || !$didSigned): ?>
           <div class="mt-actions">
             <form method="post"><?= csrf_field() ?>
-              <input type="hidden" name="action" value="pay_fee">
-              <button class="mt-btn mt-btn--gold" type="submit"><i class="bi bi-wallet2"></i> پرداخت کارمزد</button>
+              <input type="hidden" name="action" value="prepare">
+              <button class="mt-btn mt-btn--gold" type="submit"><i class="bi bi-check-circle"></i> پرداخت کارمزد و پذیرش شرایط</button>
             </form>
           </div>
           <?php endif; ?>
@@ -563,45 +560,26 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
           </div>
           <?php endif; ?>
 
-        <?php elseif ($step === MT_STEP_CONTRACT): ?>
-          <div class="mt-track__step">هر دو طرف باید قرارداد این مسیر را امضا کنند.</div>
-          <div class="mt-actions">
-            <form method="post"><?= csrf_field() ?>
-              <input type="hidden" name="action" value="sign_track"><input type="hidden" name="track_id" value="<?= (int)$t['id'] ?>">
-              <button class="mt-btn mt-btn--primary" type="submit"><i class="bi bi-pen"></i> امضای قرارداد</button>
-            </form>
-          </div>
-
         <?php elseif ($step === MT_STEP_SHIPPING): ?>
           <?php if ($iAmDeliverer): ?>
             <form method="post" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;"><?= csrf_field() ?>
               <input type="hidden" name="action" value="set_shipping"><input type="hidden" name="track_id" value="<?= (int)$t['id'] ?>">
+              <input type="text" name="shipping_date" class="mt-input jalali-date-input" placeholder="تاریخ ارسال (شمسی)" data-jdp data-jdp-only-date autocomplete="off" required>
+              <input type="time" name="shipping_time" class="mt-input" required>
               <select name="method" class="mt-select" required>
                 <option value="in_person">حضوری</option>
                 <option value="post">پست</option>
                 <option value="tipax">تیپاکس</option>
                 <option value="courier">پیک</option>
               </select>
-              <input type="text" name="shipping_date" class="mt-input" placeholder="تاریخ (میلادی YYYY-MM-DD)" required>
-              <input type="text" name="shipping_time" class="mt-input" placeholder="ساعت (مثلاً 14:30)">
-              <button class="mt-btn mt-btn--primary" type="submit"><i class="bi bi-calendar-check"></i> ثبت زمان ارسال</button>
-            </form>
-          <?php else: ?>
-            <div class="mt-track__step">منتظر تعیین زمان و روش ارسال توسط طرف مقابل هستید.</div>
-          <?php endif; ?>
-
-        <?php elseif ($step === MT_STEP_DELIVERED): ?>
-          <?php if ($iAmDeliverer): ?>
-            <form method="post" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;"><?= csrf_field() ?>
-              <input type="hidden" name="action" value="mark_shipped"><input type="hidden" name="track_id" value="<?= (int)$t['id'] ?>">
               <input type="text" name="tracking_code" class="mt-input" placeholder="کد رهگیری (اختیاری)">
               <button class="mt-btn mt-btn--primary" type="submit"><i class="bi bi-truck"></i> ثبت ارسال</button>
             </form>
           <?php else: ?>
-            <div class="mt-track__step">منتظر ارسال کالا توسط طرف مقابل هستید.</div>
+            <div class="mt-track__step">منتظر تعیین زمان/روش ارسال و ارسال کالا توسط طرف مقابل هستید.</div>
           <?php endif; ?>
 
-        <?php elseif ($step === MT_STEP_RECEIVED): ?>
+        <?php elseif ($step === MT_STEP_RECEIVE): ?>
           <?php if (!$iAmDeliverer): ?>
             <div class="mt-actions">
               <form method="post" onsubmit="return confirm('دریافت کالا را تأیید می‌کنید؟');"><?= csrf_field() ?>
@@ -612,11 +590,12 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
           <?php else: ?>
             <div class="mt-track__step">منتظر تأیید دریافت توسط طرف مقابل هستید.</div>
           <?php endif; ?>
+        <?php endif; ?>
 
-        <?php elseif ($step === MT_STEP_RATING): ?>
-          <?php
-            $myRated = $iAmDeliverer ? (int)$t['deliverer_rated'] : (int)$t['receiver_rated'];
-          ?>
+        <?php if ($step === MT_STEP_DONE):
+          $myRated = $iAmDeliverer ? (int)$t['deliverer_rated'] : (int)$t['receiver_rated'];
+        ?>
+          <div class="mt-track__step" style="color:#128a4d;font-weight:700;">این مسیر تکمیل شده است.</div>
           <?php if (!$myRated): ?>
             <form method="post" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;"><?= csrf_field() ?>
               <input type="hidden" name="action" value="rate_track"><input type="hidden" name="track_id" value="<?= (int)$t['id'] ?>">
@@ -625,14 +604,11 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
                 <option value="3">۳ - متوسط</option><option value="2">۲ - ضعیف</option><option value="1">۱ - بد</option>
               </select>
               <input type="text" name="comment" class="mt-input" placeholder="نظر (اختیاری)">
-              <button class="mt-btn mt-btn--primary" type="submit"><i class="bi bi-star"></i> ثبت امتیاز</button>
+              <button class="mt-btn mt-btn--primary" type="submit"><i class="bi bi-star"></i> ثبت امتیاز (اختیاری)</button>
             </form>
           <?php else: ?>
             <div class="mt-track__step">امتیاز شما ثبت شد.</div>
           <?php endif; ?>
-
-        <?php else: ?>
-          <div class="mt-track__step" style="color:#128a4d;font-weight:700;">این مسیر تکمیل شده است.</div>
         <?php endif; ?>
       </div>
     <?php endforeach; ?>
