@@ -15,9 +15,16 @@ if (!class_exists('BotMessenger')) {
         {
             $this->platform = $platform;
             $this->token = bot_token($platform);
-            $this->apiBase = $platform === 'bale'
-                ? 'https://tapi.bale.ai/bot' . $this->token
-                : 'https://api.telegram.org/bot' . $this->token;
+            $this->apiBase = $this->apiBaseFor($platform) . '/bot' . $this->token;
+        }
+
+        /** آدرس پایه API پلتفرم (برای تلگرام قابل تغییر به Worker/پروکسی). */
+        private function apiBaseFor(string $platform): string
+        {
+            if ($platform === 'bale') {
+                return rtrim((string) bot_cfg('bale_api_base', 'https://tapi.bale.ai'), '/');
+            }
+            return rtrim((string) bot_cfg('telegram_api_base', 'https://api.telegram.org'), '/');
         }
 
         public function platform(): string
@@ -199,9 +206,7 @@ if (!class_exists('BotMessenger')) {
             if ($path === null) {
                 return null;
             }
-            $fileBase = $this->platform === 'bale'
-                ? 'https://tapi.bale.ai/file/bot' . $this->token . '/' . $path
-                : 'https://api.telegram.org/file/bot' . $this->token . '/' . $path;
+            $fileBase = $this->apiBaseFor($this->platform) . '/file/bot' . $this->token . '/' . $path;
             return bot_http_download($fileBase);
         }
 

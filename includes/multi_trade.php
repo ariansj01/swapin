@@ -14,12 +14,12 @@ require_once __DIR__ . '/v2.php';
 const MT_ROOM_MIN = 3;
 const MT_ROOM_MAX = 5;
 
-// مراحل ساده‌شده‌ی اتاق مبادله چندنفره (۴ مرحله به‌جای ۷ مرحله)
-const MT_STEP_PREPARE = 'prepare';   // پذیرش شرایط + پرداخت کارمزد
-const MT_STEP_DIFF    = 'diff';      // تسویه ماب‌تفاوت (فقط در صورت وجود اختلاف)
-const MT_STEP_SHIP    = 'ship';      // ارسال: روش + زمان + کد رهگیری
-const MT_STEP_RECEIVE = 'receive';   // تأیید دریافت
-const MT_STEP_DONE    = 'done';
+// فلوی ساده‌شده‌ی ۴ مرحله‌ای مبادله چندنفره
+const MT_STEP_PREPARE  = 'prepare';  // مرحله ۱: کارمزد + پذیرش قرارداد (با یک اقدام)
+const MT_STEP_DIFF     = 'diff';     // مرحله ۲: تسویه ماب‌تفاوت (در صورت وجود اختلاف)
+const MT_STEP_SHIPPING = 'shipping'; // مرحله ۳: ارسال (تاریخ/ساعت/روش + کد رهگیری)
+const MT_STEP_RECEIVE  = 'receive';  // مرحله ۴: تأیید دریافت + امتیاز اختیاری
+const MT_STEP_DONE     = 'done';
 
 function multi_trade_room_url(int $roomId): string
 {
@@ -47,11 +47,11 @@ function multi_trade_room_status_label(string $status): string
 function multi_trade_step_label(string $step): string
 {
     return [
-        MT_STEP_PREPARE => 'آماده‌سازی (شرایط و کارمزد)',
-        MT_STEP_DIFF    => 'تسویه ماب‌تفاوت',
-        MT_STEP_SHIP    => 'ارسال کالا',
-        MT_STEP_RECEIVE => 'تأیید دریافت',
-        MT_STEP_DONE    => 'تکمیل',
+        MT_STEP_PREPARE  => 'آماده‌سازی (کارمزد و قرارداد)',
+        MT_STEP_DIFF     => 'ماب‌تفاوت',
+        MT_STEP_SHIPPING => 'ارسال',
+        MT_STEP_RECEIVE  => 'دریافت و پایان',
+        MT_STEP_DONE     => 'تکمیل',
     ][$step] ?? $step;
 }
 
@@ -857,7 +857,7 @@ function multi_trade_vote_join(int $requestId, int $voterUserId, bool $approve):
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
-// بستن اتاق (رأی اکثریت اعضای فعال)
+// بستن اتاق (رأی همه اعضا)
 // ══════════════════════════════════════════════════════════════════════════════
 function multi_trade_vote_close(int $roomId, int $userId): array
 {
@@ -878,7 +878,7 @@ function multi_trade_vote_close(int $roomId, int $userId): array
     DB::query('UPDATE multi_trade_members SET close_vote = 1, close_voted_at = NOW() WHERE id = ?', [(int)$member['id']]);
     multi_trade_system_message($roomId, 'یک عضو با بستن اتاق موافقت کرد.');
 
-    if (multi_trade_close_votes_reached($roomId)) {
+    if (multi_trade_all_close_votes($roomId)) {
         DB::update('multi_trade_rooms', ['status' => 'locked', 'locked_at' => date('Y-m-d H:i:s')], 'id = ?', [$roomId]);
 
         // رزرو کردن تمامی آگهی‌های اعضای اتاق در زمان بسته شدن
@@ -889,20 +889,17 @@ function multi_trade_vote_close(int $roomId, int $userId): array
             }
         }
 
-        multi_trade_system_message($roomId, 'اکثریت اعضا موافقت کردند؛ اتاق بسته شد. اکنون هر عضو باید انتخاب کند کالایش را به چه کسی تحویل دهد.');
+        multi_trade_system_message($roomId, 'همه اعضا موافقت کردند؛ اتاق بسته شد. اکنون هر عضو باید انتخاب کند کالایش را به چه کسی تحویل دهد.');
         foreach (multi_trade_members($roomId) as $m) {
             multi_trade_notify((int)$m['user_id'], 'اتاق بسته شد — انتخاب طرف معامله',
                 'اتاق مبادله چندنفره بسته شد. لطفاً طرف مقابل خود را انتخاب کنید.',
                 multi_trade_room_url($roomId));
         }
     }
-    return ['ok' => true, 'locked' => $room['status'] === 'locked' || multi_trade_close_votes_reached($roomId)];
+    return ['ok' => true, 'locked' => $room['status'] === 'locked' || multi_trade_all_close_votes($roomId)];
 }
 
-/**
- * اکثریت اعضای فعال به بستن اتاق رأی دادهاند؟ (بیش از نصف)
- */
-function multi_trade_close_votes_reached(int $roomId): bool
+function multi_trade_all_close_votes(int $roomId): bool
 {
     $row = DB::fetch(
         "SELECT COUNT(*) AS c, SUM(close_vote = 1) AS v
@@ -911,7 +908,7 @@ function multi_trade_close_votes_reached(int $roomId): bool
     );
     $c = (int)($row['c'] ?? 0);
     $v = (int)($row['v'] ?? 0);
-    return $c >= MT_ROOM_MIN && $v > intdiv($c, 2);
+    return $c >= MT_ROOM_MIN && $c === $v;
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -1152,20 +1149,7 @@ function multi_trade_track(int $trackId): ?array
 }
 
 /**
- * آیا این اتاق به تسویه‌ی ماب‌تفاوت نیاز دارد؟ (فقط اگر اختلافی وجود داشته باشد)
- */
-function multi_trade_room_needs_diff(array $room, array $memberById): bool
-{
-    foreach ($memberById as $m) {
-        if (abs((float)($m['diff_amount'] ?? 0)) > 0.0001) {
-            return true;
-        }
-    }
-    return false;
-}
-
-/**
- * مرحله‌ی فعلی یک مسیر جفتی (۴ مرحله‌ی ساده‌شده).
+ * مرحله‌ی فعلی یک مسیر جفتی.
  */
 function multi_trade_track_step(array $track, array $room, array $memberById): string
 {
@@ -1174,20 +1158,15 @@ function multi_trade_track_step(array $track, array $room, array $memberById): s
     if (!$d || !$r) {
         return MT_STEP_DONE;
     }
-    // ۱) آماده‌سازی: کارمزد هر دو طرف + پذیرش (امضای) هر دو طرف
-    if (!((int)$d['fee_paid'] && (int)$r['fee_paid']
-        && (int)$track['deliverer_signed'] && (int)$track['receiver_signed'])) {
+    if (!((int)$d['fee_paid'] && (int)$r['fee_paid'] && (int)$track['deliverer_signed'] && (int)$track['receiver_signed'])) {
         return MT_STEP_PREPARE;
     }
-    // ۲) ماب‌تفاوت (فقط در صورت وجود اختلاف؛ در غیر این صورت از این مرحله عبور می‌شود)
-    if (multi_trade_room_needs_diff($room, $memberById) && !(int)$room['diff_settled']) {
+    if (!(int)$room['diff_settled']) {
         return MT_STEP_DIFF;
     }
-    // ۳) ارسال: تعیین روش/زمان + ثبت ارسال کالا
     if (empty($track['shipping_date']) || !(int)$track['deliverer_shipped']) {
-        return MT_STEP_SHIP;
+        return MT_STEP_SHIPPING;
     }
-    // ۴) تأیید دریافت (ثبت امتیاز اختیاری و غیرمسدودکننده است)
     if (!(int)$track['receiver_received']) {
         return MT_STEP_RECEIVE;
     }
@@ -1360,22 +1339,52 @@ function multi_trade_sign_contract(int $roomId, int $userId): array
 }
 
 /**
- * مرحله‌ی «آماده‌سازی»: پرداخت کارمزد + پذیرش (امضای) شرایط در یک قدم.
+ * مرحله‌ی «آماده‌سازی»: پرداخت کارمزد و پذیرش قرارداد با یک اقدام.
  */
 function multi_trade_prepare(int $roomId, int $userId): array
 {
-    $fee = multi_trade_pay_fee($roomId, $userId);
-    if (isset($fee['error'])) {
-        return $fee;
+    $room = multi_trade_room($roomId);
+    if (!$room || $room['status'] !== 'active') {
+        return ['error' => 'اتاق در وضعیت آماده‌سازی نیست.'];
     }
-    $sign = multi_trade_sign_contract($roomId, $userId);
-    if (isset($sign['error'])) {
-        return $sign;
+    $member = multi_trade_member($roomId, $userId);
+    if (!$member || $member['status'] !== 'active') {
+        return ['error' => 'شما عضو این اتاق نیستید.'];
+    }
+    // ۱) پرداخت کارمزد (در صورت پرداخت‌نشدن)
+    if (!(int)$member['fee_paid']) {
+        $feeRes = multi_trade_pay_fee($roomId, $userId);
+        if (isset($feeRes['error'])) {
+            return $feeRes;
+        }
+    }
+    // ۲) پذیرش/امضای قرارداد (در صورت امضانشدن)
+    if (!multi_trade_member_signed($roomId, (int)$member['id'])) {
+        $signRes = multi_trade_sign_contract($roomId, $userId);
+        if (isset($signRes['error'])) {
+            return $signRes;
+        }
     }
     return ['ok' => true];
 }
 
-function multi_trade_set_track_shipping(int $trackId, int $userId, string $method, string $date, string $time): array
+/**
+ * آیا عضو تمام مسیرهای خود (ارسال و دریافت) را امضا کرده است؟
+ */
+function multi_trade_member_signed(int $roomId, int $memberId): bool
+{
+    foreach (multi_trade_tracks($roomId) as $t) {
+        if ((int)$t['deliverer_member_id'] === $memberId && !(int)$t['deliverer_signed']) {
+            return false;
+        }
+        if ((int)$t['receiver_member_id'] === $memberId && !(int)$t['receiver_signed']) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function multi_trade_set_track_shipping(int $trackId, int $userId, string $method, string $date, string $time, string $trackingCode = ''): array
 {
     $track = multi_trade_track($trackId);
     if (!$track) {
@@ -1391,11 +1400,12 @@ function multi_trade_set_track_shipping(int $trackId, int $userId, string $metho
     if ($date === '') {
         return ['error' => 'تاریخ ارسال را وارد کنید.'];
     }
+    // ادغام ثبت زمان/روش ارسال و کد رهگیری در یک فرم؛ ثبت ارسال هم در همین گام انجام می‌شود.
     DB::query(
-        'UPDATE multi_trade_tracks SET shipping_method = ?, shipping_date = ?, shipping_time = ? WHERE id = ?',
-        [$method, $date, $time !== '' ? $time : null, $trackId]
+        'UPDATE multi_trade_tracks SET shipping_method = ?, shipping_date = ?, shipping_time = ?, deliverer_shipped = 1, shipped_at = NOW(), tracking_code = ? WHERE id = ?',
+        [$method, $date, $time !== '' ? $time : null, $trackingCode !== '' ? $trackingCode : null, $trackId]
     );
-    multi_trade_system_message((int)$track['room_id'], $member['user_name'] . ' زمان و روش ارسال را تعیین کرد.');
+    multi_trade_system_message((int)$track['room_id'], $member['user_name'] . ' زمان و روش ارسال را تعیین و کالا را ارسال کرد.');
     return ['ok' => true];
 }
 
@@ -1417,18 +1427,6 @@ function multi_trade_mark_shipped(int $trackId, int $userId, string $trackingCod
     return ['ok' => true];
 }
 
-/**
- * مرحله‌ی «ارسال»: ثبت روش/زمان ارسال + ثبت ارسال کالا (و کد رهگیری) در یک قدم.
- */
-function multi_trade_ship(int $trackId, int $userId, string $method, string $date, string $time, string $trackingCode = ''): array
-{
-    $res = multi_trade_set_track_shipping($trackId, $userId, $method, $date, $time);
-    if (isset($res['error'])) {
-        return $res;
-    }
-    return multi_trade_mark_shipped($trackId, $userId, $trackingCode);
-}
-
 function multi_trade_confirm_received(int $trackId, int $userId): array
 {
     $track = multi_trade_track($trackId);
@@ -1441,6 +1439,8 @@ function multi_trade_confirm_received(int $trackId, int $userId): array
     }
     DB::query('UPDATE multi_trade_tracks SET receiver_received = 1, received_at = NOW() WHERE id = ?', [$trackId]);
     multi_trade_system_message((int)$track['room_id'], $member['user_name'] . ' دریافت کالا را تأیید کرد.');
+    // امتیاز اختیاری و غیرمسدودکننده است؛ با تأیید دریافت ممکن است کل اتاق تکمیل شود.
+    multi_trade_maybe_complete((int)$track['room_id']);
     return ['ok' => true];
 }
 

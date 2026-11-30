@@ -270,18 +270,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = 'روش ارسال با موفقیت انتخاب شد.';
             $trade = fetch_trade_room($tradeId, $uid) ?? $trade;
         }
-    } elseif ($action === 'update_shipping_status') {
-        $shippingStatus = clean($_POST['shipping_status'] ?? '');
-        $validStatuses = ['preparing', 'shipped', 'dispute'];
-        if (in_array($shippingStatus, $validStatuses, true)) {
-            if ($isA) {
-                DB::update('trades', ['user_a_shipping_status' => $shippingStatus], 'id = ?', [$tradeId]);
-            } else {
-                DB::update('trades', ['user_b_shipping_status' => $shippingStatus], 'id = ?', [$tradeId]);
-            }
-            $success = 'وضعیت ارسال با موفقیت به‌روزرسانی شد.';
-            $trade = fetch_trade_room($tradeId, $uid) ?? $trade;
-        }
     }
 
     if ($action === 'send_message') {
@@ -308,6 +296,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = 'کارمزد شما قبلاً پرداخت شده است.';
         } else {
             $success = 'کارمزد شما با موفقیت پرداخت شد.';
+        }
+    } elseif ($action === 'prepare') {
+        // مرحله آماده‌سازی: پرداخت کارمزد + پذیرش شرایط (قرارداد) با یک اقدام.
+        $prepOk = true;
+        if (!trade_user_fee_paid($trade, $isA)) {
+            $result = pay_trade_user_fee($tradeId, $uid);
+            if (isset($result['error'])) {
+                $prepOk = false;
+                if (isset($result['user_id']) && (int)$result['user_id'] === $uid) {
+                    $_SESSION['error'] = $result['error'];
+                    header('Location: ' . WALLET_TOPUP_URL . '?amount=' . ($result['required_amount'] ?? 0));
+                    exit;
+                }
+                $error = $result['error'];
+            }
+        }
+        if ($prepOk) {
+            $trade = fetch_trade_room($tradeId, $uid) ?? $trade;
+            $contractRow = get_trade_contract($tradeId) ?: [];
+            $mySigned = $isA ? !empty($contractRow['user_a_signed']) : !empty($contractRow['user_b_signed']);
+            if (!$mySigned) {
+                if (sign_trade_contract($tradeId, $uid)) {
+                    if (contract_fully_signed($tradeId)) {
+                        DB::query('UPDATE trades SET step = 5 WHERE id = ?', [$tradeId]);
+                    }
+                    $success = 'کارمزد پرداخت و شرایط معامله پذیرفته شد.';
+                } else {
+                    $error = 'پذیرش شرایط معامله ممکن نشد.';
+                }
+            } else {
+                $success = 'کارمزد پرداخت شد.';
+            }
         }
     } elseif ($action === 'pay_diff' && !(int)$trade['diff_paid']) {
         $selectedPaymentMethod = $trade['selected_payment_method'] ?? '';
@@ -342,7 +362,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'set_shipping') {
         $shippingDateInput = clean($_POST['shipping_date'] ?? '');
         $shippingTime      = clean($_POST['shipping_time'] ?? '');
-        $shippingMethod    = $trade['selected_shipping_method'] ?? '';
+        $shippingMethod    = clean($_POST['shipping_method'] ?? '');
+        $trackingCode      = clean($_POST['tracking_code'] ?? '');
         $shippingDate      = parse_shipping_date_input($shippingDateInput);
 
         if (!$shippingDate) {
@@ -350,51 +371,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } elseif (!$shippingTime) {
             $error = 'ساعت ارسال را وارد کنید.';
         } elseif (!in_array($shippingMethod, ['courier', 'post', 'swapin_secure'], true)) {
-            $error = 'ابتدا روش ارسال را از پایین صفحه انتخاب کنید.';
+            $error = 'روش ارسال را انتخاب کنید.';
         } else {
+            // تاریخ/ساعت/روش/کد رهگیری در یک فرم؛ ثبت ارسال هم در همین گام انجام می‌شود.
             if ($isA) {
                 DB::update('trades', [
                     'user_a_shipping_date'   => $shippingDate,
                     'user_a_shipping_time'   => $shippingTime,
                     'user_a_shipping_method' => $shippingMethod,
+                    'user_a_delivered'       => 1,
+                    'tracking_code_a'        => $trackingCode !== '' ? $trackingCode : null,
                 ], 'id = ?', [$tradeId]);
             } else {
                 DB::update('trades', [
                     'user_b_shipping_date'   => $shippingDate,
                     'user_b_shipping_time'   => $shippingTime,
                     'user_b_shipping_method' => $shippingMethod,
+                    'user_b_delivered'       => 1,
+                    'tracking_code_b'        => $trackingCode !== '' ? $trackingCode : null,
                 ], 'id = ?', [$tradeId]);
             }
-            $success = 'زمان ارسال ثبت شد.';
+            DB::update('trades', ['selected_shipping_method' => $shippingMethod], 'id = ?', [$tradeId]);
+            $success = 'اطلاعات ارسال ثبت شد.';
             $trade = fetch_trade_room($tradeId, $uid) ?? $trade;
-            $aReady = !empty($trade['user_a_shipping_date']) && !empty($trade['user_a_shipping_time']);
-            $bReady = !empty($trade['user_b_shipping_date']) && !empty($trade['user_b_shipping_time']);
-            $shippingSelected = !empty($trade['selected_shipping_method']);
-            if ($aReady && $bReady && $shippingSelected) {
-                DB::query('UPDATE trades SET step = 6 WHERE id = ?', [$tradeId]);
+            if (!empty($trade['user_a_delivered']) && !empty($trade['user_b_delivered'])) {
+                DB::query('UPDATE trades SET step = 7 WHERE id = ?', [$tradeId]);
             }
-        }
-    } elseif ($action === 'mark_shipped') {
-        if ($isA) {
-            DB::update('trades', ['user_a_delivered' => 1], 'id = ?', [$tradeId]);
-        } else {
-            DB::update('trades', ['user_b_delivered' => 1], 'id = ?', [$tradeId]);
-        }
-        $success = 'وضعیت ارسال شما ثبت شد.';
-        $trade = fetch_trade_room($tradeId, $uid) ?? $trade;
-        if (!empty($trade['user_a_delivered']) && !empty($trade['user_b_delivered'])) {
-            DB::query('UPDATE trades SET step = 7 WHERE id = ?', [$tradeId]);
-        }
-    } elseif ($action === 'save_tracking') {
-        $code = clean($_POST['tracking_code'] ?? '');
-        if ($code === '') {
-            $error = 'کد رهگیری را وارد کنید.';
-        } elseif ($isA) {
-            DB::update('trades', ['tracking_code_a' => $code], 'id = ?', [$tradeId]);
-            $success = 'کد رهگیری شما ثبت شد.';
-        } else {
-            DB::update('trades', ['tracking_code_b' => $code], 'id = ?', [$tradeId]);
-            $success = 'کد رهگیری شما ثبت شد.';
         }
     } elseif ($action === 'confirm_received') {
         if ($isA) {
@@ -402,38 +404,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             DB::update('trades', ['user_b_received' => 1], 'id = ?', [$tradeId]);
         }
-        $success = 'دریافت کالا تایید شد.';
         $trade = fetch_trade_room($tradeId, $uid) ?? $trade;
         if (!empty($trade['user_a_received']) && !empty($trade['user_b_received'])) {
-            DB::query('UPDATE trades SET step = 9 WHERE id = ?', [$tradeId]);
-        }
-    } elseif ($action === 'confirm_trade') {
-        if (!contract_fully_signed($tradeId)) {
-            $error = 'ابتدا باید قرارداد توسط هر دو طرف امضا شود.';
-        } else {
-            if ($isA) {
-                DB::query('UPDATE trades SET status = "user_a_confirmed" WHERE id = ? AND status = "in_progress"', [$tradeId]);
-            } else {
-                DB::query('UPDATE trades SET status = "user_b_confirmed" WHERE id = ? AND status = "user_a_confirmed"', [$tradeId]);
-            }
-
-            $trade = DB::fetch('SELECT * FROM trades WHERE id = ?', [$tradeId]) ?: $trade;
-            if (($trade['status'] ?? '') === 'user_b_confirmed') {
-                $result = complete_trade($tradeId);
-                if (isset($result['error'])) {
-                    $_SESSION['error'] = $result['error'];
-                    if (isset($result['user_id']) && (int)$result['user_id'] === $uid) {
-                        header('Location: ' . WALLET_TOPUP_URL . '?amount=' . ($result['required_amount'] ?? 0));
-                        exit;
-                    }
-                    header('Location: ' . APP_URL . '/trades?trade=' . $tradeId);
+            // دریافت و پایان: با تأیید دریافت هر دو طرف، معامله به‌صورت خودکار بسته می‌شود.
+            $result = complete_trade($tradeId);
+            if (isset($result['error'])) {
+                $_SESSION['error'] = $result['error'];
+                if (isset($result['user_id']) && (int)$result['user_id'] === $uid) {
+                    header('Location: ' . WALLET_TOPUP_URL . '?amount=' . ($result['required_amount'] ?? 0));
                     exit;
                 }
-                DB::query('UPDATE trades SET step = 10 WHERE id = ?', [$tradeId]);
-                $success = 'معامله نهایی شد و سپرده آزاد شد.';
             } else {
-                $success = 'تایید شما ثبت شد. در انتظار تایید طرف مقابل.';
+                DB::query('UPDATE trades SET step = 10 WHERE id = ?', [$tradeId]);
+                $success = 'دریافت کالا تأیید شد و معامله با موفقیت به پایان رسید.';
             }
+        } else {
+            $success = 'دریافت کالا تأیید شد. در انتظار تأیید طرف مقابل.';
         }
     } elseif ($action === 'request_multi_trade') {
         $res = multi_trade_create_from_trade($tradeId, $uid, false);
@@ -493,24 +479,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'mt_prepare') {
         if ($multiRoom) {
             $res = multi_trade_prepare((int)$multiRoom['id'], $uid);
-            if (isset($res['error'])) $error = $res['error']; else $success = 'شرایط پذیرفته و کارمزد پرداخت شد.';
+            if (isset($res['error'])) $error = $res['error']; else $success = 'کارمزد پرداخت و شرایط معامله پذیرفته شد.';
         }
     } elseif ($action === 'mt_pay_diff') {
         if ($multiRoom) {
             $res = multi_trade_pay_diff((int)$multiRoom['id'], $uid);
             if (isset($res['error'])) $error = $res['error']; else $success = 'ماب‌تفاوت شما پرداخت شد.';
         }
-    } elseif ($action === 'mt_ship') {
+    } elseif ($action === 'mt_set_shipping') {
         $mtShipDate = parse_shipping_date_input(clean($_POST['shipping_date'] ?? ''));
         if (!$mtShipDate) {
             $error = 'تاریخ شمسی را به‌درستی وارد کنید (مثال: ۱۴۰۴/۰۴/۲۳).';
         } else {
-            $res = multi_trade_ship(
+            $res = multi_trade_set_track_shipping(
                 (int)($_POST['track_id'] ?? 0), $uid,
                 clean($_POST['method'] ?? ''), $mtShipDate, clean($_POST['shipping_time'] ?? ''),
                 clean($_POST['tracking_code'] ?? '')
             );
-            if (isset($res['error'])) $error = $res['error']; else $success = 'ارسال کالا ثبت شد.';
+            if (isset($res['error'])) $error = $res['error']; else $success = 'اطلاعات ارسال ثبت شد.';
         }
     } elseif ($action === 'mt_confirm_received') {
         $res = multi_trade_confirm_received((int)($_POST['track_id'] ?? 0), $uid);
@@ -645,52 +631,50 @@ function get_step_status(int $stepId, array $trade, array $contract, bool $hasRe
     $diffPaid       = !empty($trade['diff_paid']);
     $contractSigned = !empty($contract['user_a_signed']) && !empty($contract['user_b_signed']);
     $shippingReady  = trade_shipping_fully_scheduled($trade);
-    $shipped        = !empty($trade['user_a_delivered']) && !empty($trade['user_b_delivered']);
-    $trackingReady  = !empty($trade['tracking_code_a']) && !empty($trade['tracking_code_b']);
+    $delivered      = !empty($trade['user_a_delivered']) && !empty($trade['user_b_delivered']);
     $received       = !empty($trade['user_a_received']) && !empty($trade['user_b_received']);
-    $completed      = ($trade['status'] ?? '') === 'completed';
+
+    global $amountToPay;
+    $prepareDone  = $feePaid && $contractSigned;      // کارمزد + قرارداد
+    $diffDone     = ($amountToPay <= 0) || $diffPaid; // در نبود اختلاف، خودکار رد می‌شود
+    $shippingDone = $shippingReady && $delivered;
 
     if ($stepId === 1 || $stepId === 2) return 'done';
-    if ($stepId === 3) return $feePaid ? 'done' : 'current';
-    if ($stepId === 4) return $contractSigned ? 'done' : ($feePaid ? 'current' : 'locked');
-    if ($stepId === 5) {
-        global $amountToPay;
-        if ($amountToPay <= 0) return 'done';
-        return $diffPaid ? 'done' : ($contractSigned ? 'current' : 'locked');
-    }
-    if ($stepId === 6) return $shippingReady ? 'done' : ($contractSigned ? 'current' : 'locked');
-    if ($stepId === 7) return $received ? 'done' : ($shippingReady ? 'current' : 'locked');
-    if ($stepId === 8) return ($completed && $hasReview) ? 'done' : ($received ? 'current' : 'locked');
+    if ($stepId === 3) return $prepareDone ? 'done' : 'current';
+    if ($stepId === 4) return $diffDone ? 'done' : ($prepareDone ? 'current' : 'locked');
+    if ($stepId === 5) return $shippingDone ? 'done' : (($prepareDone && $diffDone) ? 'current' : 'locked');
+    if ($stepId === 6) return $received ? 'done' : ($shippingDone ? 'current' : 'locked');
     return 'locked';
 }
 
 function get_trade_flow_tab(array $trade, array $contract, bool $hasReview): string
 {
-    // تعیین تب پیشنهادی برای معامله دو‌نفره
-    if (!trade_fees_fully_paid($trade)) return 'fee';
-    if (empty($contract['user_a_signed']) || empty($contract['user_b_signed'])) return 'contract';
+    // تعیین تب پیشنهادی برای معامله دو‌نفره (فلوی ۴ مرحله‌ای)
     global $amountToPay;
+    $contractSigned = !empty($contract['user_a_signed']) && !empty($contract['user_b_signed']);
+    $shippingReady  = trade_shipping_fully_scheduled($trade);
+    $delivered      = !empty($trade['user_a_delivered']) && !empty($trade['user_b_delivered']);
+
+    if (!trade_fees_fully_paid($trade) || !$contractSigned) return 'prepare';
     if ($amountToPay > 0 && empty($trade['diff_paid'])) return 'diff';
-    if (!trade_shipping_fully_scheduled($trade)) return 'shipping';
-    if (empty($trade['user_a_received']) || empty($trade['user_b_received'])) return 'details';
-    if (($trade['status'] ?? '') !== 'completed' || !$hasReview) return 'final';
+    if (!$shippingReady || !$delivered) return 'shipping';
+    if (empty($trade['user_a_received']) || empty($trade['user_b_received'])) return 'receive';
     return 'chat';
 }
 
 /**
- * وضعیت گام‌های «وضعیت معامله» برای مبادله چندنفره (۴ مرحله‌ی ساده‌شده: سبز/نارنجی/قفل).
+ * وضعیت گام‌های «وضعیت معامله» برای مبادله چندنفره (سبز/نارنجی/قفل) — فلوی ۴ مرحله‌ای.
  */
-function get_mt_step_status(string $step, array $mtBoard): string
+function get_mt_step_status(int $stepId, array $mtBoard): string
 {
     $room    = $mtBoard['room'] ?? [];
     $members = $mtBoard['members'] ?? [];
     $tracks  = $mtBoard['tracks'] ?? [];
 
-    $allFeePaid = true;
-    $allSigned  = true;
+    $allPrepared = true;
     foreach ($members as $m) {
         if (!(int)($m['fee_paid'] ?? 0)) {
-            $allFeePaid = false;
+            $allPrepared = false;
         }
     }
     $tracksByDeliverer = [];
@@ -704,38 +688,24 @@ function get_mt_step_status(string $step, array $mtBoard): string
         $dSign = (int)($tracksByDeliverer[$mid]['deliverer_signed'] ?? 0) === 1;
         $rSign = (int)($tracksByReceiver[$mid]['receiver_signed'] ?? 0) === 1;
         if (!($dSign && $rSign)) {
-            $allSigned = false;
+            $allPrepared = false;
         }
     }
-    $prepared    = $allFeePaid && $allSigned;
+
     $diffSettled = (int)($room['diff_settled'] ?? 0) === 1;
 
-    $needsDiff = false;
-    foreach ($members as $m) {
-        if (abs((float)($m['diff_amount'] ?? 0)) > 0.0001) {
-            $needsDiff = true;
-            break;
-        }
-    }
-    $diffDone = !$needsDiff || $diffSettled;
-
-    $allShipped  = true;
+    $allShipping = true;
     $allReceived = true;
     foreach ($tracks as $t) {
-        if (empty($t['shipping_date']) || !(int)$t['deliverer_shipped']) {
-            $allShipped = false;
-        }
-        if (!(int)$t['receiver_received']) {
-            $allReceived = false;
-        }
+        if (empty($t['shipping_date']) || !(int)$t['deliverer_shipped']) $allShipping = false;
+        if (!(int)$t['receiver_received']) $allReceived = false;
     }
 
-    switch ($step) {
-        case 'prepare': return $prepared ? 'done' : 'current';
-        case 'diff':    return $diffDone ? 'done' : ($prepared ? 'current' : 'locked');
-        case 'ship':    return $allShipped ? 'done' : ($diffDone ? 'current' : 'locked');
-        case 'receive': return $allReceived ? 'done' : ($allShipped ? 'current' : 'locked');
-    }
+    if ($stepId === 1 || $stepId === 2) return 'done';
+    if ($stepId === 3) return $allPrepared ? 'done' : 'current';
+    if ($stepId === 4) return $diffSettled ? 'done' : ($allPrepared ? 'current' : 'locked');
+    if ($stepId === 5) return $allShipping ? 'done' : ($diffSettled ? 'current' : 'locked');
+    if ($stepId === 6) return $allReceived ? 'done' : ($allShipping ? 'current' : 'locked');
     return 'locked';
 }
 
@@ -744,9 +714,10 @@ function get_mt_step_status(string $step, array $mtBoard): string
  */
 function get_mt_flow_tab(array $mtBoard): string
 {
-    foreach (['prepare', 'diff', 'ship', 'receive'] as $key) {
-        if (get_mt_step_status($key, $mtBoard) === 'current') {
-            return $key;
+    $map = [3 => 'prepare', 4 => 'diff', 5 => 'shipping', 6 => 'receive'];
+    foreach ($map as $sid => $tabKey) {
+        if (get_mt_step_status($sid, $mtBoard) === 'current') {
+            return $tabKey;
         }
     }
     return 'chat';
@@ -761,25 +732,23 @@ function get_step_datetime(int $stepId, array $trade, array $contract, bool $has
         return $createdAt;
     }
 
-    if ($stepId === 3 && trade_fees_fully_paid($trade)) {
-        return $trade['updated_at'] ?? $createdAt;
-    }
-
-    if ($stepId === 4 && !empty($trade['contract_signed_at'])) {
-        return $trade['contract_signed_at'];
-    }
-
-    if ($stepId === 5) {
-        global $amountToPay;
-        if ($amountToPay <= 0) {
-            return null;
+    // آماده‌سازی (کارمزد + قرارداد)
+    if ($stepId === 3) {
+        if (trade_fees_fully_paid($trade) && !empty($contract['contract_signed_at'])) {
+            return $contract['contract_signed_at'];
         }
-        if (!empty($trade['diff_paid'])) {
+        if (trade_fees_fully_paid($trade)) {
             return $trade['updated_at'] ?? $createdAt;
         }
     }
 
-    if ($stepId === 6) {
+    // ماب‌تفاوت
+    if ($stepId === 4 && !empty($trade['diff_paid'])) {
+        return $trade['updated_at'] ?? $createdAt;
+    }
+
+    // ارسال
+    if ($stepId === 5) {
         $shippingDate = $trade['user_a_shipping_date'] ?? $trade['user_b_shipping_date'] ?? null;
         $shippingTime = $trade['user_a_shipping_time'] ?? $trade['user_b_shipping_time'] ?? null;
         if ($shippingDate) {
@@ -787,14 +756,9 @@ function get_step_datetime(int $stepId, array $trade, array $contract, bool $has
         }
     }
 
-    if ($stepId === 7 && !empty($trade['user_a_received']) && !empty($trade['user_b_received'])) {
+    // دریافت و پایان
+    if ($stepId === 6 && !empty($trade['user_a_received']) && !empty($trade['user_b_received'])) {
         return $trade['updated_at'] ?? $createdAt;
-    }
-
-    if ($stepId === 8 && ($trade['status'] ?? '') === 'completed') {
-        if ($hasReview) {
-            return $trade['completed_at'] ?? $trade['updated_at'] ?? $createdAt;
-        }
     }
 
     return null;
@@ -806,6 +770,7 @@ $shippingReady   = trade_shipping_fully_scheduled($trade);
 $myFeePaid       = trade_user_fee_paid($trade, $isA);
 $theirFeePaid    = trade_user_fee_paid($trade, !$isA);
 $feesFullyPaid   = trade_fees_fully_paid($trade);
+$myContractSigned = $isA ? !empty($contract['user_a_signed']) : !empty($contract['user_b_signed']);
 $deliveredByMe   = $isA ? !empty($trade['user_a_delivered']) : !empty($trade['user_b_delivered']);
 $deliveredByThem = $isA ? !empty($trade['user_b_delivered']) : !empty($trade['user_a_delivered']);
 $trackingMine    = $isA ? (string)($trade['tracking_code_a'] ?? '') : (string)($trade['tracking_code_b'] ?? '');
@@ -819,12 +784,12 @@ $feeA = trade_user_fee_amount($trade, true);
 $feeB = trade_user_fee_amount($trade, false);
 $myFee = $isA ? $feeA : $feeB;
 
-$allowedTabs = ['chat', 'fee', 'contract', 'diff', 'shipping', 'details', 'final', 'prepare', 'ship', 'receive'];
+$allowedTabs = ['chat', 'prepare', 'diff', 'shipping', 'receive'];
 $recommendedTab = ($multiRoom && $mtBoard)
     ? get_mt_flow_tab($mtBoard)
     : get_trade_flow_tab($trade, $contract, $hasReview);
 if (isset($_GET['accepted'])) {
-    $recommendedTab = trade_fees_fully_paid($trade) ? $recommendedTab : 'fee';
+    $recommendedTab = ($feesFullyPaid && $contractSigned) ? $recommendedTab : 'prepare';
 }
 $requestedTab = clean($_GET['tab'] ?? $recommendedTab);
 $tab = in_array($requestedTab, $allowedTabs, true) ? $requestedTab : $recommendedTab;
@@ -859,39 +824,20 @@ $summaryPaymentMethod = $amountToPay > 0
 
 $tabLabels = [
     'chat'     => 'چت',
-    'fee'      => 'پرداخت کارمزد',
-    'contract' => 'تایید قرارداد',
-    'diff'     => 'پرداخت اختلاف قیمت',
+    'prepare'  => 'آماده‌سازی',
+    'diff'     => 'ماب‌تفاوت',
     'shipping' => 'ارسال',
-    'details'  => 'دریافت',
-    'final'    => 'تایید نهایی و ثبت نظر',
+    'receive'  => 'دریافت و پایان',
 ];
 
 // Timeline items mapped to tabs
 $timelineItems = [
     ['id' => 1, 'title' => 'ثبت پیشنهاد', 'tab' => 'chat', 'date' => null],
     ['id' => 2, 'title' => 'پذیرش پیشنهاد', 'tab' => 'chat', 'date' => null],
-    ['id' => 3, 'title' => 'پرداخت کارمزد', 'tab' => 'fee', 'date' => null],
-    ['id' => 4, 'title' => 'تایید قرارداد', 'tab' => 'contract', 'date' => null],
-    ['id' => 5, 'title' => 'پرداخت اختلاف قیمت', 'tab' => 'diff', 'date' => null],
-    ['id' => 6, 'title' => 'ارسال', 'tab' => 'shipping', 'date' => null],
-    ['id' => 7, 'title' => 'دریافت', 'tab' => 'details', 'date' => null],
-    ['id' => 8, 'title' => 'تایید نهایی و ثبت نظر', 'tab' => 'final', 'date' => null],
-];
-
-// مراحل ساده‌شده‌ی مبادله چندنفره (۴ مرحله) — فقط در نمای اتاق گروهی استفاده می‌شود
-$mtTabLabels = [
-    'chat'    => 'چت',
-    'prepare' => 'آماده‌سازی',
-    'diff'    => 'ماب‌تفاوت',
-    'ship'    => 'ارسال',
-    'receive' => 'دریافت و پایان',
-];
-$mtTimelineItems = [
-    ['key' => 'prepare', 'title' => 'آماده‌سازی (شرایط و کارمزد)', 'tab' => 'prepare'],
-    ['key' => 'diff',    'title' => 'تسویه ماب‌تفاوت',               'tab' => 'diff'],
-    ['key' => 'ship',    'title' => 'ارسال کالا',                   'tab' => 'ship'],
-    ['key' => 'receive', 'title' => 'تأیید دریافت و پایان',           'tab' => 'receive'],
+    ['id' => 3, 'title' => 'آماده‌سازی (کارمزد و قرارداد)', 'tab' => 'prepare', 'date' => null],
+    ['id' => 4, 'title' => 'ماب‌تفاوت', 'tab' => 'diff', 'date' => null],
+    ['id' => 5, 'title' => 'ارسال', 'tab' => 'shipping', 'date' => null],
+    ['id' => 6, 'title' => 'دریافت و پایان', 'tab' => 'receive', 'date' => null],
 ];
 
 // Fetch all user's trades for dropdown
@@ -1377,37 +1323,14 @@ render_user_panel_open($user, 'trades');
         </div>
       </div>
 
-      <aside class="trade-room__details-column">
-        <section class="trade-room__card">
-          <h3 class="trade-room__card-title">جزئیات معامله</h3>
-          <div class="mt-blur-wrap">
-            <div class="mt-blur-body">
-              <?php foreach ($mtMembersAll as $m): ?>
-                <div class="mt-member-row">
-                  <div class="mt-member-av"><?= h(mb_substr((string)$m['user_name'], 0, 1)) ?></div>
-                  <div style="flex:1;">
-                    <div class="mt-member-name"><?= h($m['user_name']) ?></div>
-                    <div class="mt-member-meta"><?= h($m['listing_title'] ?? 'بدون آگهی') ?></div>
-                  </div>
-                </div>
-              <?php endforeach; ?>
-            </div>
-            <div class="mt-blur-note">
-              <i class="bi bi-lock-fill" style="font-size:18px;"></i>
-              پس از فعال‌شدن چرخه معامله نمایش داده می‌شود.
-            </div>
-          </div>
-        </section>
-      </aside>
-
     <?php elseif ($multiRoom): ?>
       <!-- مبادله چندنفره فعال: دقیقاً هم‌شکل «اتاق امن» معامله معمولی (سبز/نارنجی) -->
       <aside class="trade-room__timeline-column">
         <section class="trade-room__timeline-card">
         <h3 class="trade-room__card-title">وضعیت معامله</h3>
         <div class="trade-room__timeline">
-          <?php foreach ($mtTimelineItems as $item): ?>
-            <?php $mtStepStatus = get_mt_step_status($item['key'], $mtBoard); ?>
+          <?php foreach ($timelineItems as $item): ?>
+            <?php $mtStepStatus = get_mt_step_status($item['id'], $mtBoard); ?>
             <?php if ($mtStepStatus === 'current'): ?>
             <a href="?id=<?= $tradeId ?>&tab=<?= h($item['tab']) ?>" class="trade-room__timeline-item trade-room__timeline-item--<?= $mtStepStatus ?>" style="text-decoration: none; display: block;">
             <?php else: ?>
@@ -1440,14 +1363,14 @@ render_user_panel_open($user, 'trades');
 
       <div class="trade-room__content">
         <?php $mtTabIcons = [
-          'chat'    => 'bi-chat-dots',
-          'prepare' => 'bi-shield-check',
-          'diff'    => 'bi-cash',
-          'ship'    => 'bi-truck',
-          'receive' => 'bi-box-seam',
+          'chat'     => 'bi-chat-dots',
+          'prepare'  => 'bi-clipboard-check',
+          'diff'     => 'bi-cash',
+          'shipping' => 'bi-truck',
+          'receive'  => 'bi-check-circle',
         ]; ?>
         <nav class="trade-room__tabs" aria-label="مراحل معامله">
-          <?php foreach ($mtTabLabels as $tabKey => $label): ?>
+          <?php foreach ($tabLabels as $tabKey => $label): ?>
             <a href="?id=<?= $tradeId ?>&tab=<?= h($tabKey) ?>" class="trade-room__tab <?= $tab === $tabKey ? 'trade-room__tab--active' : '' ?>">
               <i class="bi <?= $mtTabIcons[$tabKey] ?? 'bi-circle' ?> trade-room__tab-icon"></i>
               <span><?= h($label) ?></span>
@@ -1504,31 +1427,26 @@ render_user_panel_open($user, 'trades');
             </div>
 
           <?php elseif ($tab === 'prepare'): ?>
-            <h3 class="trade-room__card-title"><i class="bi bi-shield-check"></i> آماده‌سازی (شرایط و کارمزد)</h3>
+            <h3 class="trade-room__card-title"><i class="bi bi-clipboard-check"></i> آماده‌سازی</h3>
             <div class="trade-room__action">
-              <h4>پذیرش شرایط و پرداخت کارمزد</h4>
-              <p>با یک کلیک، کارمزد پلتفرم پرداخت و شرایط معامله پذیرفته می‌شود.</p>
+              <h4>کارمزد و پذیرش شرایط</h4>
+              <p>با یک اقدام، کارمزد هر دو معامله‌ی خود (کالایی که می‌گیرید و کالایی که پس می‌دهید) پرداخت و شرایط معامله پذیرفته می‌شود.</p>
               <div class="trade-room__meta-box" style="margin: var(--sp-4) 0;">
                 <?php foreach ($mtBoard['members'] as $m): ?>
-                  <?php $mid = (int)$m['id']; ?>
+                  <?php $mtMemberReady = (int)($m['fee_paid'] ?? 0) && !empty($mtSignedByMember[(int)$m['id']]); ?>
                   <div class="trade-room__meta-line">
-                    <span><?= h($m['user_name']) ?><?= (int)$m['user_id'] === $uid ? ' (شما)' : '' ?></span>
-                    <span style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-                      <span class="trade-room__pill <?= (int)($m['fee_paid'] ?? 0) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                        کارمزد: <?= (int)($m['fee_paid'] ?? 0) ? 'پرداخت شده' : 'در انتظار' ?>
-                      </span>
-                      <span class="trade-room__pill <?= !empty($mtSignedByMember[$mid]) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                        شرایط: <?= !empty($mtSignedByMember[$mid]) ? 'پذیرفته' : 'در انتظار' ?>
-                      </span>
+                    <span><?= h($m['user_name']) ?><?= (int)$m['user_id'] === $uid ? ' (شما)' : '' ?> — کارمزد: <?= fmt_credit((float)($mtFeeByMember[(int)$m['id']] ?? 0)) ?></span>
+                    <span class="trade-room__pill <?= $mtMemberReady ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
+                      <?= $mtMemberReady ? 'آماده' : 'در انتظار' ?>
                     </span>
                   </div>
                 <?php endforeach; ?>
               </div>
               <?php if ($mtAllFeesPaid && $mtAllSigned): ?>
-                <span class="trade-room__pill trade-room__pill--success">همه‌ی اعضا آماده‌اند</span>
+                <span class="trade-room__pill trade-room__pill--success">آماده‌سازی همه‌ی اعضا تکمیل شد</span>
               <?php elseif ($mtMyFeePaid && $mtMySigned): ?>
-                <span class="trade-room__pill trade-room__pill--success">آماده‌سازی شما کامل شد</span>
-                <div class="trade-room__notice">در انتظار تکمیل آماده‌سازی سایر اعضا هستیم.</div>
+                <span class="trade-room__pill trade-room__pill--success">آماده‌سازی شما تکمیل شده است</span>
+                <div class="trade-room__notice">در انتظار تکمیل کارمزد و پذیرش شرایط سایر اعضا هستیم.</div>
               <?php else: ?>
                 <div class="trade-room__notice">کارمزد شما (مجموع دو معامله): <strong><?= fmt_credit($mtMyFeeTotal) ?></strong></div>
                 <form method="POST" class="trade-room__cta-row">
@@ -1540,9 +1458,9 @@ render_user_panel_open($user, 'trades');
             </div>
 
           <?php elseif ($tab === 'diff'): ?>
-            <h3 class="trade-room__card-title"><i class="bi bi-cash"></i> تسویه ماب‌تفاوت</h3>
+            <h3 class="trade-room__card-title"><i class="bi bi-cash"></i> پرداخت اختلاف قیمت</h3>
             <div class="trade-room__action">
-              <h4>ماب‌تفاوت</h4>
+              <h4>اختلاف قیمت</h4>
               <div class="trade-room__meta-box" style="margin-bottom: var(--sp-4);">
                 <?php foreach ($mtBoard['members'] as $m): ?>
                   <?php $mDiff = (float)($m['diff_amount'] ?? 0); ?>
@@ -1570,61 +1488,67 @@ render_user_panel_open($user, 'trades');
               <?php endif; ?>
             </div>
 
-          <?php elseif ($tab === 'ship'): ?>
-            <h3 class="trade-room__card-title"><i class="bi bi-truck"></i> ارسال کالا</h3>
+          <?php elseif ($tab === 'shipping'): ?>
+            <h3 class="trade-room__card-title"><i class="bi bi-truck"></i> ارسال</h3>
             <?php if (!$mtAllSigned): ?>
-              <div class="trade-room__notice">ابتدا از تب «آماده‌سازی» شرایط را بپذیرید و کارمزد را پرداخت کنید.</div>
+              <div class="trade-room__notice">ابتدا از تب «آماده‌سازی» کارمزد و پذیرش شرایط همه‌ی اعضا را تکمیل کنید.</div>
             <?php elseif (!$mtDeliverTrack): ?>
               <div class="trade-room__notice">در این چرخه کالایی برای ارسال توسط شما ثبت نشده است.</div>
-            <?php elseif ($mtMyShipped): ?>
-              <div class="trade-room__action">
-                <h4>ارسال شما ثبت شد</h4>
-                <p>کالای «<?= h($mtDeliverTrack['deliverer_listing_title'] ?? '—') ?>» برای <b><?= h($mtDeliverTrack['receiver_name']) ?></b></p>
-                <span class="trade-room__pill trade-room__pill--success"><?= persian_date((string)$mtDeliverTrack['shipping_date']) ?> · <?= h(substr((string)($mtDeliverTrack['shipping_time'] ?? '00:00:00'), 0, 5)) ?></span>
-                <div class="fs-sm mt-2" style="color:var(--text-muted)">روش: <?= h(shipping_label((string)($mtDeliverTrack['shipping_method'] ?? ''))) ?><?= !empty($mtDeliverTrack['tracking_code']) ? ' · کد رهگیری: ' . h((string)$mtDeliverTrack['tracking_code']) : '' ?></div>
-              </div>
             <?php else: ?>
               <div class="trade-room__action">
-                <h4>ثبت ارسال کالای شما</h4>
+                <h4>اطلاعات ارسال کالای شما</h4>
                 <p>کالای «<?= h($mtDeliverTrack['deliverer_listing_title'] ?? '—') ?>» برای <b><?= h($mtDeliverTrack['receiver_name']) ?></b></p>
-                <form method="POST" class="trade-room__stack">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="action" value="mt_ship">
-                  <input type="hidden" name="track_id" value="<?= (int)$mtDeliverTrack['id'] ?>">
-                  <div class="form-group">
-                    <label class="form-label">تاریخ ارسال (شمسی)</label>
-                    <input type="text" name="shipping_date" class="form-control jalali-date-input" data-jdp data-jdp-only-date placeholder="۱۴۰۴/۰۴/۲۳" autocomplete="off" required>
+                <?php if ($mtMyShipped): ?>
+                  <span class="trade-room__pill trade-room__pill--success">ارسال کالای شما ثبت شد</span>
+                  <div class="fs-sm mt-2" style="color:var(--text-muted)">
+                    <?= persian_date((string)$mtDeliverTrack['shipping_date']) ?> · <?= h(substr((string)($mtDeliverTrack['shipping_time'] ?? '00:00:00'), 0, 5)) ?>
+                    · روش: <?= h(shipping_label((string)($mtDeliverTrack['shipping_method'] ?? ''))) ?>
                   </div>
-                  <div class="form-group">
-                    <label class="form-label">ساعت ارسال</label>
-                    <input type="time" name="shipping_time" class="form-control" required>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">روش ارسال</label>
-                    <select name="method" class="form-control" required>
-                      <option value="in_person">حضوری</option>
-                      <option value="post">پست</option>
-                      <option value="tipax">تیپاکس</option>
-                      <option value="courier">پیک</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label">کد رهگیری (اختیاری)</label>
-                    <input type="text" name="tracking_code" class="form-control" placeholder="کد رهگیری مرسوله">
-                  </div>
-                  <button type="submit" class="btn btn-primary">ثبت ارسال</button>
-                </form>
+                  <?php if (!empty($mtDeliverTrack['tracking_code'])): ?>
+                    <div class="fs-sm mt-1" style="color:var(--text-muted)">کد رهگیری: <?= h((string)$mtDeliverTrack['tracking_code']) ?></div>
+                  <?php endif; ?>
+                <?php else: ?>
+                  <form method="POST" class="trade-room__stack">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="mt_set_shipping">
+                    <input type="hidden" name="track_id" value="<?= (int)$mtDeliverTrack['id'] ?>">
+                    <div class="form-group">
+                      <label class="form-label">تاریخ ارسال (شمسی)</label>
+                      <input type="text" name="shipping_date" class="form-control jalali-date-input" data-jdp data-jdp-only-date placeholder="۱۴۰۴/۰۴/۲۳" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">ساعت ارسال</label>
+                      <input type="time" name="shipping_time" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">روش ارسال</label>
+                      <select name="method" class="form-control" required>
+                        <option value="in_person">حضوری</option>
+                        <option value="post">پست</option>
+                        <option value="tipax">تیپاکس</option>
+                        <option value="courier">پیک</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">کد رهگیری (اختیاری)</label>
+                      <input type="text" name="tracking_code" class="form-control" placeholder="کد رهگیری">
+                    </div>
+                    <button type="submit" class="btn btn-primary">ثبت ارسال</button>
+                  </form>
+                <?php endif; ?>
               </div>
             <?php endif; ?>
 
           <?php elseif ($tab === 'receive'): ?>
-            <h3 class="trade-room__card-title"><i class="bi bi-box-seam"></i> دریافت و پایان</h3>
+            <h3 class="trade-room__card-title"><i class="bi bi-check-circle"></i> دریافت و پایان</h3>
             <?php if (!$mtDiffSettled): ?>
-              <div class="trade-room__notice">ابتدا تسویه ماب‌تفاوت و مراحل قبلی را تکمیل کنید.</div>
-            <?php elseif (!$mtReceiveTrack): ?>
-              <div class="trade-room__notice">در این چرخه کالایی برای دریافت توسط شما ثبت نشده است.</div>
+              <div class="trade-room__notice">ابتدا باید تسویه ماب‌تفاوت و مراحل قبلی تکمیل شود.</div>
             <?php else: ?>
-              <div class="trade-room__stack">
+              <?php if ($mtCompleted): ?>
+                <div class="trade-room__notice" style="color:#128a4d; font-weight:700;">مبادله چندنفره با موفقیت تکمیل شد.</div>
+              <?php endif; ?>
+
+              <?php if ($mtReceiveTrack): ?>
                 <div class="trade-room__action">
                   <h4>تایید دریافت کالا</h4>
                   <p>کالای «<?= h($mtReceiveTrack['deliverer_listing_title'] ?? '—') ?>» از <b><?= h($mtReceiveTrack['deliverer_name']) ?></b></p>
@@ -1642,171 +1566,49 @@ render_user_panel_open($user, 'trades');
                     </form>
                   <?php endif; ?>
                 </div>
+              <?php else: ?>
+                <div class="trade-room__notice">در این چرخه کالایی برای دریافت توسط شما ثبت نشده است.</div>
+              <?php endif; ?>
 
-                <?php if ($mtCompleted): ?>
-                  <div class="trade-room__notice" style="color:#128a4d; font-weight:700;">مبادله چندنفره با موفقیت تکمیل شد.</div>
-                <?php elseif ($mtAllReceived): ?>
-                  <div class="trade-room__action">
-                    <h4>ثبت امتیاز (اختیاری)</h4>
-                    <p class="trade-room__muted">ثبت امتیاز به طرف مقابل اختیاری است و مانع تکمیل معامله نمی‌شود.</p>
-                    <div class="trade-room__stack">
-                      <?php foreach ($mtMyTracks as $t): ?>
-                        <?php
-                          $iAmDeliverer = (int)$t['deliverer_user_id'] === $uid;
-                          $myRated      = $iAmDeliverer ? (int)$t['deliverer_rated'] : (int)$t['receiver_rated'];
-                          $peerName     = $iAmDeliverer ? $t['receiver_name'] : $t['deliverer_name'];
-                          $peerListing  = $iAmDeliverer ? ($t['receiver_listing_title'] ?? '—') : ($t['deliverer_listing_title'] ?? '—');
-                        ?>
-                        <div class="trade-room__action">
-                          <h4><?= $iAmDeliverer ? 'امتیاز به گیرنده' : 'امتیاز به فرستنده' ?>: <?= h($peerName) ?></h4>
-                          <p class="trade-room__muted">کالا: «<?= h($peerListing) ?>»</p>
-                          <?php if ($myRated): ?>
-                            <span class="trade-room__pill trade-room__pill--success">امتیاز شما ثبت شد</span>
-                          <?php else: ?>
-                            <form method="POST" class="trade-room__stack">
-                              <?= csrf_field() ?>
-                              <input type="hidden" name="action" value="mt_rate_track">
-                              <input type="hidden" name="track_id" value="<?= (int)$t['id'] ?>">
-                              <select name="score" class="form-control" required>
-                                <option value="5">⭐⭐⭐⭐⭐ 5</option>
-                                <option value="4">⭐⭐⭐⭐ 4</option>
-                                <option value="3">⭐⭐⭐ 3</option>
-                                <option value="2">⭐⭐ 2</option>
-                                <option value="1">⭐ 1</option>
-                              </select>
-                              <textarea name="comment" rows="3" class="form-control" placeholder="نظر شما (اختیاری)"></textarea>
-                              <button type="submit" class="btn btn-primary">ثبت امتیاز</button>
-                            </form>
-                          <?php endif; ?>
-                        </div>
-                      <?php endforeach; ?>
+              <?php if ($mtMyReceived && $mtMyTracks): ?>
+                <div class="trade-room__stack" style="margin-top: var(--sp-4);">
+                  <p class="trade-room__muted">ثبت امتیاز (اختیاری):</p>
+                  <?php foreach ($mtMyTracks as $t): ?>
+                    <?php
+                      $iAmDeliverer = (int)$t['deliverer_user_id'] === $uid;
+                      $myRated      = $iAmDeliverer ? (int)$t['deliverer_rated'] : (int)$t['receiver_rated'];
+                      $peerName     = $iAmDeliverer ? $t['receiver_name'] : $t['deliverer_name'];
+                      $peerListing  = $iAmDeliverer ? ($t['receiver_listing_title'] ?? '—') : ($t['deliverer_listing_title'] ?? '—');
+                    ?>
+                    <div class="trade-room__action">
+                      <h4><?= $iAmDeliverer ? 'امتیاز به گیرنده' : 'امتیاز به فرستنده' ?>: <?= h($peerName) ?></h4>
+                      <p class="trade-room__muted">کالا: «<?= h($peerListing) ?>»</p>
+                      <?php if ($myRated): ?>
+                        <span class="trade-room__pill trade-room__pill--success">امتیاز شما ثبت شد</span>
+                      <?php else: ?>
+                        <form method="POST" class="trade-room__stack">
+                          <?= csrf_field() ?>
+                          <input type="hidden" name="action" value="mt_rate_track">
+                          <input type="hidden" name="track_id" value="<?= (int)$t['id'] ?>">
+                          <select name="score" class="form-control" required>
+                            <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                            <option value="4">⭐⭐⭐⭐ 4</option>
+                            <option value="3">⭐⭐⭐ 3</option>
+                            <option value="2">⭐⭐ 2</option>
+                            <option value="1">⭐ 1</option>
+                          </select>
+                          <textarea name="comment" rows="3" class="form-control" placeholder="نظر شما (اختیاری)"></textarea>
+                          <button type="submit" class="btn btn-primary">ثبت امتیاز</button>
+                        </form>
+                      <?php endif; ?>
                     </div>
-                  </div>
-                <?php else: ?>
-                  <div class="trade-room__notice">در انتظار تایید دریافت سایر اعضا هستیم.</div>
-                <?php endif; ?>
-              </div>
+                  <?php endforeach; ?>
+                </div>
+              <?php endif; ?>
             <?php endif; ?>
           <?php endif; ?>
         </section>
       </div>
-
-      <aside class="trade-room__details-column">
-        <section class="trade-room__card trade-room__card--compact">
-          <h3 class="trade-room__card-title">جزئیات معامله</h3>
-          <?php
-            $mtDeliverByMember = [];
-            $mtReceiveByMember = [];
-            $mtThumbByMember   = [];
-            foreach ($mtBoard['members'] as $mm) {
-                $mtThumbByMember[(int)$mm['id']] = (string)($mm['listing_thumb'] ?? '');
-            }
-            foreach ($mtBoard['tracks'] as $t) {
-                $mtDeliverByMember[(int)$t['deliverer_member_id']] = $t;
-                $mtReceiveByMember[(int)$t['receiver_member_id']] = $t;
-            }
-          ?>
-          <?php foreach ($mtBoard['members'] as $m): ?>
-            <?php
-              $mid       = (int)$m['id'];
-              $giveTrack = $mtDeliverByMember[$mid] ?? null;
-              $getTrack  = $mtReceiveByMember[$mid] ?? null;
-              $isMe      = (int)$m['user_id'] === $uid;
-              $giveTitle = $giveTrack['deliverer_listing_title'] ?? ($m['listing_title'] ?? 'بدون آگهی');
-              $giveVal   = (float)($m['listing_value'] ?? 0);
-              $giveImg   = (string)($m['listing_thumb'] ?? '');
-              $getTitle  = $getTrack['deliverer_listing_title'] ?? '';
-              $getImg    = $getTrack ? ($mtThumbByMember[(int)$getTrack['deliverer_member_id']] ?? '') : '';
-              $getVal    = 0.0;
-              if ($getTrack) {
-                  $gm = $mtBoard['memberById'][(int)$getTrack['deliverer_member_id']] ?? null;
-                  $getVal = $gm ? (float)($gm['listing_value'] ?? 0) : 0.0;
-              }
-            ?>
-            <div style="border:1px solid #ECEFF5; border-radius:14px; padding:12px; margin-bottom:12px; background:#fff;">
-              <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
-                <div class="mt-member-av"><?= h(mb_substr((string)$m['user_name'], 0, 1)) ?></div>
-                <div style="flex:1;">
-                  <div class="mt-member-name"><?= h($m['user_name']) ?><?= $isMe ? ' (شما)' : '' ?></div>
-                  <div class="mt-member-meta"><?= h($m['user_city'] ?? 'شهر نامشخص') ?></div>
-                </div>
-              </div>
-
-              <div class="trade-room__product-card">
-                <?php if ($giveImg): ?>
-                  <img src="<?= h(UPLOAD_URL . $giveImg) ?>" alt="<?= h($giveTitle) ?>" class="trade-room__product-thumb">
-                <?php else: ?>
-                  <div class="trade-room__product-thumb"><i class="bi bi-image"></i></div>
-                <?php endif; ?>
-                <div>
-                  <div class="trade-room__product-title"><?= h($giveTitle) ?></div>
-                  <div class="trade-room__product-meta">پس می‌دهد<?= $giveTrack ? ' · به ' . h($giveTrack['receiver_name']) : '' ?> · <?= $giveVal > 0 ? fmt_credit($giveVal) : 'بدون ارزش‌گذاری' ?></div>
-                </div>
-              </div>
-
-              <div class="trade-room__swap-divider"><span class="trade-room__swap-divider-icon"><i class="bi bi-arrow-left-right"></i></span></div>
-
-              <div class="trade-room__product-card">
-                <?php if ($getImg): ?>
-                  <img src="<?= h(UPLOAD_URL . $getImg) ?>" alt="<?= h($getTitle) ?>" class="trade-room__product-thumb">
-                <?php else: ?>
-                  <div class="trade-room__product-thumb"><i class="bi bi-image"></i></div>
-                <?php endif; ?>
-                <div>
-                  <div class="trade-room__product-title"><?= h($getTitle ?: '—') ?></div>
-                  <div class="trade-room__product-meta">می‌گیرد<?= $getTrack ? ' · از ' . h($getTrack['deliverer_name']) : '' ?> · <?= $getVal > 0 ? fmt_credit($getVal) : 'بدون ارزش‌گذاری' ?></div>
-                </div>
-              </div>
-            </div>
-          <?php endforeach; ?>
-        </section>
-
-        <section class="trade-room__summary-card trade-room__summary-card--wide">
-          <h4 class="trade-room__summary-head">اختلاف قیمت</h4>
-          <?php foreach ($mtBoard['members'] as $m): $d = (float)($m['diff_amount'] ?? 0); ?>
-            <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-              <span><?= h($m['user_name']) ?></span>
-              <span class="trade-room__summary-value <?= $d > 0 ? 'trade-room__summary-value--warning' : 'trade-room__summary-value--success' ?>">
-                <?= $d == 0.0 ? 'بدون اختلاف' : ($d > 0 ? 'بدهکار ' . fmt_credit($d) : 'طلبکار ' . fmt_credit(abs($d))) ?>
-              </span>
-            </div>
-          <?php endforeach; ?>
-        </section>
-
-        <section class="trade-room__summary-card trade-room__summary-card--wide">
-          <h4 class="trade-room__summary-head">کارمزد سواَپین (هر عضو)</h4>
-          <?php foreach ($mtBoard['members'] as $m): ?>
-            <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-              <span><?= h($m['user_name']) ?></span>
-              <span class="trade-room__summary-value"><?= fmt_credit((float)($mtFeeByMember[(int)$m['id']] ?? 0)) ?></span>
-            </div>
-          <?php endforeach; ?>
-        </section>
-
-        <section class="trade-room__summary-card trade-room__summary-card--wide">
-          <h4 class="trade-room__summary-head">وضعیت پرداخت کارمزد</h4>
-          <?php foreach ($mtBoard['members'] as $m): ?>
-            <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-              <span><?= h($m['user_name']) ?></span>
-              <span class="trade-room__pill <?= (int)($m['fee_paid'] ?? 0) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                <?= (int)($m['fee_paid'] ?? 0) ? 'پرداخت شده' : 'در انتظار' ?>
-              </span>
-            </div>
-          <?php endforeach; ?>
-        </section>
-
-        <section class="trade-room__summary-card trade-room__summary-card--wide">
-          <h4 class="trade-room__summary-head"><i class="bi bi-cash-stack"></i> وضعیت پرداخت اختلاف قیمت</h4>
-          <?php foreach ($mtBoard['members'] as $m): $d = (float)($m['diff_amount'] ?? 0); ?>
-            <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-              <span><?= h($m['user_name']) ?></span>
-              <span class="trade-room__pill <?= ($d <= 0 || (int)($m['diff_paid'] ?? 0)) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-                <?= $d <= 0 ? 'نیازی نیست' : ((int)($m['diff_paid'] ?? 0) ? 'پرداخت شده' : 'در انتظار') ?>
-              </span>
-            </div>
-          <?php endforeach; ?>
-        </section>
-      </aside>
 
     <?php else: ?>
       <!-- Original 2-person trade flow -->
@@ -1861,12 +1663,10 @@ render_user_panel_open($user, 'trades');
       <!-- Tabs -->
       <?php $tabIcons = [
         'chat'     => 'bi-chat-dots',
-        'fee'      => 'bi-credit-card',
-        'contract' => 'bi-file-earmark-text',
+        'prepare'  => 'bi-clipboard-check',
         'diff'     => 'bi-cash',
         'shipping' => 'bi-truck',
-        'details'  => 'bi-box-seam',
-        'final'    => 'bi-check-circle',
+        'receive'  => 'bi-check-circle',
       ]; ?>
       <nav class="trade-room__tabs" aria-label="مراحل معامله">
         <?php foreach ($tabLabels as $tabKey => $label): ?>
@@ -1924,81 +1724,44 @@ render_user_panel_open($user, 'trades');
             </button>
           </div>
 
-        <?php elseif ($tab === 'fee'): ?>
-          <h3 class="trade-room__card-title"> 
-            <i class="bi bi-credit-card"></i>
-            پرداخت کارمزد
+        <?php elseif ($tab === 'prepare'): ?>
+          <h3 class="trade-room__card-title">
+            <i class="bi bi-clipboard-check"></i>
+            آماده‌سازی
           </h3>
           <div class="trade-room__action">
-            <h4>وضعیت کارمزد پلتفرم</h4>
-            <p>هر طرف باید کارمزد خودش را جداگانه پرداخت کند.</p>
+            <h4>کارمزد و پذیرش شرایط</h4>
+            <p>با یک اقدام، کارمزد شما پرداخت و شرایط معامله پذیرفته می‌شود.</p>
             <div class="trade-room__meta-box" style="margin: var(--sp-4) 0;">
               <div class="trade-room__meta-line">
                 <span><?= h($trade['user_a_name']) ?> (کارمزد: <?= fmt_credit($feeA) ?>)</span>
-                <span class="<?= trade_user_fee_paid($trade, true) ? 'trade-room__pill trade-room__pill--success' : 'trade-room__pill trade-room__pill--warning' ?>">
-                  <?= trade_user_fee_paid($trade, true) ? 'پرداخت شده' : 'در انتظار' ?>
+                <span class="trade-room__pill <?= (trade_user_fee_paid($trade, true) && !empty($contract['user_a_signed'])) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
+                  <?= (trade_user_fee_paid($trade, true) && !empty($contract['user_a_signed'])) ? 'آماده' : 'در انتظار' ?>
                 </span>
               </div>
               <div class="trade-room__meta-line">
                 <span><?= h($trade['user_b_name']) ?> (کارمزد: <?= fmt_credit($feeB) ?>)</span>
-                <span class="<?= trade_user_fee_paid($trade, false) ? 'trade-room__pill trade-room__pill--success' : 'trade-room__pill trade-room__pill--warning' ?>">
-                  <?= trade_user_fee_paid($trade, false) ? 'پرداخت شده' : 'در انتظار' ?>
+                <span class="trade-room__pill <?= (trade_user_fee_paid($trade, false) && !empty($contract['user_b_signed'])) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
+                  <?= (trade_user_fee_paid($trade, false) && !empty($contract['user_b_signed'])) ? 'آماده' : 'در انتظار' ?>
                 </span>
               </div>
             </div>
-            <?php if ($feesFullyPaid): ?>
-              <span class="trade-room__pill trade-room__pill--success">کارمزد هر دو طرف پرداخت شد</span>
-            <?php elseif (!$myFeePaid): ?>
+            <?php if ($feesFullyPaid && $contractSigned): ?>
+              <span class="trade-room__pill trade-room__pill--success">آماده‌سازی هر دو طرف تکمیل شد</span>
+            <?php elseif ($myFeePaid && $myContractSigned): ?>
+              <span class="trade-room__pill trade-room__pill--success">آماده‌سازی شما تکمیل شده است</span>
+              <div class="trade-room__notice">در انتظار تکمیل کارمزد و پذیرش شرایط توسط طرف مقابل هستیم.</div>
+            <?php else: ?>
               <div class="trade-room__notice">کارمزد شما: <strong><?= fmt_credit($myFee) ?></strong></div>
               <form method="POST" class="trade-room__cta-row">
                 <?= csrf_field() ?>
-                <input type="hidden" name="action" value="pay_fee">
+                <input type="hidden" name="action" value="prepare">
                 <button type="submit" class="btn btn-primary w-100">
-                  <i class="bi bi-check-circle"></i> پرداخت کارمزد
+                  <i class="bi bi-check-circle"></i> پرداخت کارمزد و پذیرش شرایط
                 </button>
               </form>
-            <?php else: ?>
-              <span class="trade-room__pill trade-room__pill--success">کارمزد شما پرداخت شده است</span>
-              <div class="trade-room__notice">در انتظار پرداخت کارمزد توسط طرف مقابل هستیم.</div>
             <?php endif; ?>
           </div>
-
-        <?php elseif ($tab === 'contract'): ?>
-          <h3 class="trade-room__card-title">
-            <i class="bi bi-file-earmark-text"></i>
-            تایید قرارداد
-          </h3>
-          <?php if (!$feesFullyPaid): ?>
-            <div class="trade-room__notice">ابتدا از تب «پرداخت کارمزد» هر دو طرف باید کارمزد خود را پرداخت کنند.</div>
-          <?php else: ?>
-          <div class="trade-room__action">
-            <h4>امضای قرارداد</h4>
-            <p>هر دو طرف باید قرارداد را امضا کنند تا تب ارسال فعال شود.</p>
-            <div class="trade-room__meta-box">
-              <div class="trade-room__meta-line">
-                <span><?= h($trade['user_a_name']) ?></span>
-                <span class="<?= !empty($contract['user_a_signed']) ? 'trade-room__pill trade-room__pill--success' : 'trade-room__pill trade-room__pill--warning' ?>">
-                  <?= !empty($contract['user_a_signed']) ? 'امضا شده' : 'در انتظار امضا' ?>
-                </span>
-              </div>
-              <div class="trade-room__meta-line">
-                <span><?= h($trade['user_b_name']) ?></span>
-                <span class="<?= !empty($contract['user_b_signed']) ? 'trade-room__pill trade-room__pill--success' : 'trade-room__pill trade-room__pill--warning' ?>">
-                  <?= !empty($contract['user_b_signed']) ? 'امضا شده' : 'در انتظار امضا' ?>
-                </span>
-              </div>
-            </div>
-            <?php if (($isA && empty($contract['user_a_signed'])) || (!$isA && empty($contract['user_b_signed']))): ?>
-              <div class="trade-room__cta-row">
-                <form method="POST" class="w-100">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="action" value="sign_contract">
-                  <button type="submit" class="btn btn-primary w-100">امضای قرارداد</button>
-                </form>
-              </div>
-            <?php endif; ?>
-          </div>
-          <?php endif; ?>
 
         <?php elseif ($tab === 'diff'): ?>
           <h3 class="trade-room__card-title">
@@ -2032,132 +1795,85 @@ render_user_panel_open($user, 'trades');
             ارسال
           </h3>
 
-          <?php if (!$contractSigned): ?>
-            <div class="trade-room__notice">ابتدا از تب «تایید قرارداد» امضای هر دو طرف را تکمیل کنید.</div>
+          <?php if (!$feesFullyPaid || !$contractSigned): ?>
+            <div class="trade-room__notice">ابتدا از تب «آماده‌سازی» کارمزد و پذیرش شرایط هر دو طرف را تکمیل کنید.</div>
           <?php else: ?>
-            <div class="trade-room__stack">
-              <div class="trade-room__grid">
-                <div class="trade-room__action">
-                  <h4>زمان و روش ارسال شما</h4>
-                  <?php
-                    $myDate   = $isA ? ($trade['user_a_shipping_date'] ?? '') : ($trade['user_b_shipping_date'] ?? '');
-                    $myTime   = $isA ? ($trade['user_a_shipping_time'] ?? '') : ($trade['user_b_shipping_time'] ?? '');
-                    $myMethod = $isA ? ($trade['user_a_shipping_method'] ?? '') : ($trade['user_b_shipping_method'] ?? '');
-                  ?>
-                  <?php if ($myDate && $myTime && $myMethod): ?>
-                    <p>اطلاعات ارسال شما ثبت شده است.</p>
-                    <span class="trade-room__pill trade-room__pill--success"><?= persian_date($myDate) ?> · <?= h(substr($myTime, 0, 5)) ?></span>
-                    <div class="fs-sm mt-2" style="color:var(--text-muted)">روش: <?= h(shipping_label($myMethod)) ?></div>
-                  <?php else: ?>
-                    <form method="POST" class="trade-room__stack">
-                        <?= csrf_field() ?>
-                        <input type="hidden" name="action" value="set_shipping">
-                        <div class="form-group">
-                            <label class="form-label">تاریخ ارسال (شمسی)</label>
-                            <input type="text" name="shipping_date" class="form-control jalali-date-input"
-                                   data-jdp data-jdp-only-date placeholder="۱۴۰۴/۰۴/۲۳" autocomplete="off" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">ساعت ارسال</label>
-                            <input type="time" name="shipping_time" class="form-control" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary">ثبت زمان ارسال</button>
-                    </form>
-                  <?php endif; ?>
-                </div>
-
-                <div class="trade-room__action">
-                  <h4>زمان و روش ارسال طرف مقابل</h4>
-                  <?php
-                    $theirDate   = $isA ? ($trade['user_b_shipping_date'] ?? '') : ($trade['user_a_shipping_date'] ?? '');
-                    $theirTime   = $isA ? ($trade['user_b_shipping_time'] ?? '') : ($trade['user_a_shipping_time'] ?? '');
-                    $theirMethod = $isA ? ($trade['user_b_shipping_method'] ?? '') : ($trade['user_a_shipping_method'] ?? '');
-                  ?>
-                  <?php if ($theirDate && $theirTime && $theirMethod): ?>
-                    <p>اطلاعات ارسال طرف مقابل مشخص شده است.</p>
-                    <span class="trade-room__pill trade-room__pill--success"><?= persian_date($theirDate) ?> · <?= h(substr($theirTime, 0, 5)) ?></span>
-                    <div class="fs-sm mt-2" style="color:var(--text-muted)">روش: <?= h(shipping_label($theirMethod)) ?></div>
-                  <?php else: ?>
-                    <div class="trade-room__notice">هنوز طرف مقابل زمان و روش ارسال خودش را ثبت نکرده است.</div>
-                  <?php endif; ?>
-                </div>
-              </div>
-
-              <?php
-                $statusLabels = [
-                    'preparing' => 'در حال آماده‌سازی ارسال',
-                    'shipped' => 'ارسال شده',
-                    'dispute' => 'اختلاف داوری'
-                ];
-              ?>
-              <div class="trade-room__grid">
-                <div class="trade-room__action">
-                  <h4>وضعیت ارسال شما</h4>
-                  <?php if (!$shippingReady): ?>
-                    <div class="trade-room__notice">بعد از ثبت زمان ارسال توسط هر دو طرف، این مرحله فعال می‌شود.</div>
-                  <?php else: ?>
-                    <?php
-                      $myStatus = $isA ? ($trade['user_a_shipping_status'] ?? 'preparing') : ($trade['user_b_shipping_status'] ?? 'preparing');
-                    ?>
-                    <form method="POST" class="trade-room__stack">
-                      <?= csrf_field() ?>
-                      <input type="hidden" name="action" value="update_shipping_status">
-                      <select name="shipping_status" class="form-control" onchange="this.form.submit()">
-                        <?php foreach ($statusLabels as $key => $label): ?>
-                          <option value="<?= $key ?>" <?= $myStatus === $key ? 'selected' : '' ?>><?= $label ?></option>
-                        <?php endforeach; ?>
-                      </select>
-                    </form>
-                  <?php endif; ?>
-                </div>
-
-                <div class="trade-room__action">
-                  <h4>وضعیت ارسال طرف مقابل</h4>
-                  <?php
-                    $theirStatus = $isA ? ($trade['user_b_shipping_status'] ?? 'preparing') : ($trade['user_a_shipping_status'] ?? 'preparing');
-                  ?>
-                  <span class="trade-room__pill trade-room__pill--success"><?= $statusLabels[$theirStatus] ?? 'در حال آماده‌سازی ارسال' ?></span>
-                </div>
-              </div>
-
-              <div class="trade-room__grid">
-                <div class="trade-room__action">
-                  <h4>کد رهگیری شما</h4>
+            <div class="trade-room__grid">
+              <div class="trade-room__action">
+                <h4>اطلاعات ارسال شما</h4>
+                <?php
+                  $myDate   = $isA ? ($trade['user_a_shipping_date'] ?? '') : ($trade['user_b_shipping_date'] ?? '');
+                  $myTime   = $isA ? ($trade['user_a_shipping_time'] ?? '') : ($trade['user_b_shipping_time'] ?? '');
+                  $myMethod = $isA ? ($trade['user_a_shipping_method'] ?? '') : ($trade['user_b_shipping_method'] ?? '');
+                ?>
+                <?php if ($deliveredByMe): ?>
+                  <p class="trade-room__muted">ارسال شما ثبت شده است.</p>
+                  <span class="trade-room__pill trade-room__pill--success"><?= persian_date($myDate) ?> · <?= h(substr((string)$myTime, 0, 5)) ?></span>
+                  <div class="fs-sm mt-2" style="color:var(--text-muted)">روش: <?= h(shipping_label($myMethod)) ?></div>
                   <?php if ($trackingMine !== ''): ?>
-                    <span class="trade-room__pill trade-room__pill--success"><?= h($trackingMine) ?></span>
-                  <?php elseif (!$deliveredByMe): ?>
-                    <div class="trade-room__notice">بعد از ثبت ارسال، کد رهگیری شما اینجا ثبت می‌شود.</div>
-                  <?php else: ?>
-                    <form method="POST" class="trade-room__stack">
-                      <?= csrf_field() ?>
-                      <input type="hidden" name="action" value="save_tracking">
-                      <input type="text" name="tracking_code" class="form-control" placeholder="کد رهگیری را وارد کنید" required>
-                      <button type="submit" class="btn btn-primary">ثبت کد رهگیری</button>
-                    </form>
+                    <div class="fs-sm mt-1" style="color:var(--text-muted)">کد رهگیری: <?= h($trackingMine) ?></div>
                   <?php endif; ?>
-                </div>
+                <?php else: ?>
+                  <form method="POST" class="trade-room__stack">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="set_shipping">
+                    <div class="form-group">
+                      <label class="form-label">تاریخ ارسال (شمسی)</label>
+                      <input type="text" name="shipping_date" class="form-control jalali-date-input" data-jdp data-jdp-only-date placeholder="۱۴۰۴/۰۴/۲۳" autocomplete="off" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">ساعت ارسال</label>
+                      <input type="time" name="shipping_time" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">روش ارسال</label>
+                      <select name="shipping_method" class="form-control" required>
+                        <option value="courier">پیک فوری</option>
+                        <option value="post">پست پیشتاز</option>
+                        <option value="swapin_secure">تحویل حضوری</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">کد رهگیری (اختیاری)</label>
+                      <input type="text" name="tracking_code" class="form-control" placeholder="کد رهگیری">
+                    </div>
+                    <button type="submit" class="btn btn-primary">ثبت ارسال</button>
+                  </form>
+                <?php endif; ?>
+              </div>
 
-                <div class="trade-room__action">
-                  <h4>کد رهگیری طرف مقابل</h4>
+              <div class="trade-room__action">
+                <h4>اطلاعات ارسال طرف مقابل</h4>
+                <?php
+                  $theirDate   = $isA ? ($trade['user_b_shipping_date'] ?? '') : ($trade['user_a_shipping_date'] ?? '');
+                  $theirTime   = $isA ? ($trade['user_b_shipping_time'] ?? '') : ($trade['user_a_shipping_time'] ?? '');
+                  $theirMethod = $isA ? ($trade['user_b_shipping_method'] ?? '') : ($trade['user_a_shipping_method'] ?? '');
+                ?>
+                <?php if ($deliveredByThem): ?>
+                  <span class="trade-room__pill trade-room__pill--success"><?= persian_date($theirDate) ?> · <?= h(substr((string)$theirTime, 0, 5)) ?></span>
+                  <div class="fs-sm mt-2" style="color:var(--text-muted)">روش: <?= h(shipping_label($theirMethod)) ?></div>
                   <?php if ($trackingTheirs !== ''): ?>
-                    <span class="trade-room__pill trade-room__pill--success"><?= h($trackingTheirs) ?></span>
-                  <?php else: ?>
-                    <div class="trade-room__notice">در انتظار ثبت کد رهگیری توسط طرف مقابل.</div>
+                    <div class="fs-sm mt-1" style="color:var(--text-muted)">کد رهگیری: <?= h($trackingTheirs) ?></div>
                   <?php endif; ?>
-                </div>
+                <?php else: ?>
+                  <div class="trade-room__notice">هنوز طرف مقابل اطلاعات ارسال خود را ثبت نکرده است.</div>
+                <?php endif; ?>
               </div>
             </div>
           <?php endif; ?>
 
-        <?php elseif ($tab === 'details'): ?>
+        <?php elseif ($tab === 'receive'): ?>
           <h3 class="trade-room__card-title">
-            <i class="bi bi-box-seam"></i>
-            دریافت
+            <i class="bi bi-check-circle"></i>
+            دریافت و پایان
           </h3>
 
-          <?php if ($trackingMine === '' || $trackingTheirs === ''): ?>
-            <div class="trade-room__notice">ابتدا از تب «ارسال» کد رهگیری هر دو طرف را ثبت کنید.</div>
+          <?php if (!$shippingReady): ?>
+            <div class="trade-room__notice">ابتدا از تب «ارسال»، ثبت ارسال هر دو طرف را تکمیل کنید.</div>
           <?php else: ?>
+            <?php if ($completedTrade): ?>
+              <div class="trade-room__notice" style="color:#128a4d; font-weight:700;">معامله با موفقیت به پایان رسید.</div>
+            <?php endif; ?>
             <div class="trade-room__grid">
               <div class="trade-room__action">
                 <h4>تایید دریافت شما</h4>
@@ -2165,7 +1881,7 @@ render_user_panel_open($user, 'trades');
                   <span class="trade-room__pill trade-room__pill--success">دریافت شما تایید شده است</span>
                 <?php else: ?>
                   <p>اگر کالا را بدون مشکل تحویل گرفته‌اید، این مرحله را تایید کنید.</p>
-                  <form method="POST">
+                  <form method="POST" onsubmit="return confirm('دریافت کالا را تأیید می‌کنید؟');">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="confirm_received">
                     <button type="submit" class="btn btn-primary">کالا را دریافت کردم</button>
@@ -2182,161 +1898,55 @@ render_user_panel_open($user, 'trades');
                 <?php endif; ?>
               </div>
             </div>
-          <?php endif; ?>
 
-        <?php elseif ($tab === 'final'): ?>
-          <h3 class="trade-room__card-title">
-            <i class="bi bi-check-circle"></i>
-            تایید نهایی و ثبت نظر
-          </h3>
+            <?php if ($receivedMine): ?>
+              <div class="trade-room__stack" style="margin-top: var(--sp-4);">
+                <p class="trade-room__muted">ثبت امتیاز (اختیاری):</p>
+                <?php if ($hasReview): ?>
+                  <div class="trade-room__notice">امتیاز شما قبلاً ثبت شده است. ممنون از بازخوردتان.</div>
+                <?php else: ?>
+                  <form method="POST" action="<?= APP_URL ?>/api/review.php" class="trade-room__stack" style="max-width:520px;">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="trade_id" value="<?= $tradeId ?>">
+                    <input type="hidden" name="to_user_id" value="<?= $otherId ?>">
 
-          <?php if (!$receivedAll): ?>
-            <div class="trade-room__notice">ابتدا از تب «دریافت» تایید دریافت توسط هر دو طرف را تکمیل کنید.</div>
-          <?php elseif (!$completedTrade): ?>
-            <div class="trade-room__action" style="margin-bottom: 20px;">
-              <h4>تایید نهایی معامله</h4>
-              <p>با تایید نهایی، معامله بسته می‌شود و سپرده آزاد خواهد شد.</p>
-              <form method="POST">
-                <?= csrf_field() ?>
-                <input type="hidden" name="action" value="confirm_trade">
-                <button type="submit" class="btn btn-accent">تایید نهایی معامله</button>
-              </form>
-            </div>
-          <?php elseif ($hasReview): ?>
-            <div class="trade-room__notice">امتیاز شما قبلاً ثبت شده است. ممنون از بازخوردتان.</div>
-          <?php else: ?>
-            <form method="POST" action="<?= APP_URL ?>/api/review.php" class="trade-room__stack" style="max-width:520px;">
-              <?= csrf_field() ?>
-              <input type="hidden" name="trade_id" value="<?= $tradeId ?>">
-              <input type="hidden" name="to_user_id" value="<?= $otherId ?>">
+                    <div>
+                      <label class="form-label">امتیاز به معامله</label>
+                      <select name="trade_rating" class="form-control" required>
+                        <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                        <option value="4">⭐⭐⭐⭐ 4</option>
+                        <option value="3">⭐⭐⭐ 3</option>
+                        <option value="2">⭐⭐ 2</option>
+                        <option value="1">⭐ 1</option>
+                      </select>
+                    </div>
 
-              <div>
-                <label class="form-label">امتیاز به معامله</label>
-                <select name="trade_rating" class="form-control" required>
-                  <option value="5">⭐⭐⭐⭐⭐ 5</option>
-                  <option value="4">⭐⭐⭐⭐ 4</option>
-                  <option value="3">⭐⭐⭐ 3</option>
-                  <option value="2">⭐⭐ 2</option>
-                  <option value="1">⭐ 1</option>
-                </select>
+                    <div>
+                      <label class="form-label">امتیاز به طرف مقابل</label>
+                      <select name="user_rating" class="form-control" required>
+                        <option value="5">⭐⭐⭐⭐⭐ 5</option>
+                        <option value="4">⭐⭐⭐⭐ 4</option>
+                        <option value="3">⭐⭐⭐ 3</option>
+                        <option value="2">⭐⭐ 2</option>
+                        <option value="1">⭐ 1</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label class="form-label">نظر شما</label>
+                      <textarea name="comment" rows="4" class="form-control" placeholder="توضیح کوتاه درباره تجربه معامله"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">ثبت امتیاز</button>
+                  </form>
+                <?php endif; ?>
               </div>
-
-              <div>
-                <label class="form-label">امتیاز به طرف مقابل</label>
-                <select name="user_rating" class="form-control" required>
-                  <option value="5">⭐⭐⭐⭐⭐ 5</option>
-                  <option value="4">⭐⭐⭐⭐ 4</option>
-                  <option value="3">⭐⭐⭐ 3</option>
-                  <option value="2">⭐⭐ 2</option>
-                  <option value="1">⭐ 1</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="form-label">نظر شما</label>
-                <textarea name="comment" rows="4" class="form-control" placeholder="توضیح کوتاه درباره تجربه معامله"></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary">ثبت امتیاز</button>
-            </form>
+            <?php endif; ?>
           <?php endif; ?>
         <?php endif; ?>
       </section>
     </div>
 
-    <!-- Left Column: Details (30% width) -->
-    <aside class="trade-room__details-column">
-      <section class="trade-room__card trade-room__card--compact">
-        <h3 class="trade-room__card-title">
-          <!-- <i class="bi bi-receipt"></i> -->
-          جزئیات معامله
-        </h3>
-
-        <!-- Products -->
-        <div class="trade-room__product-card" style="margin-top: 41px;">
-          <?php if ($myProduct['img']): ?>
-            <img src="<?= h($myProduct['img']) ?>" alt="<?= h($myProduct['title']) ?>" class="trade-room__product-thumb">
-          <?php else: ?>
-            <div class="trade-room__product-thumb"><i class="bi bi-image"></i></div>
-          <?php endif; ?>
-          <div>
-            <div class="trade-room__product-title"><?= h($myProduct['title']) ?></div>
-            <div class="trade-room__product-meta">کالای شما · <?= $myProduct['val'] ? fmt_credit((float)$myProduct['val']) : 'بدون ارزش‌گذاری' ?></div>
-          </div>
-        </div>
-
-        <div class="trade-room__swap-divider">
-          <span class="trade-room__swap-divider-icon"><i class="bi bi-arrow-left-right"></i></span>
-        </div>
-
-        <div class="trade-room__product-card">
-          <?php if ($otherProduct['img']): ?>
-            <img src="<?= h($otherProduct['img']) ?>" alt="<?= h($otherProduct['title']) ?>" class="trade-room__product-thumb">
-          <?php else: ?>
-            <div class="trade-room__product-thumb"><i class="bi bi-image"></i></div>
-          <?php endif; ?>
-          <div>
-            <div class="trade-room__product-title"><?= h($otherProduct['title']) ?></div>
-            <div class="trade-room__product-meta">کالای طرف مقابل · <?= $otherProduct['val'] ? fmt_credit((float)$otherProduct['val']) : 'بدون ارزش‌گذاری' ?></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="trade-room__summary-card trade-room__summary-card--wide">
-        <h4 class="trade-room__summary-head">
-           اختلاف قیمت
-        </h4>
-         <div class="trade-room__summary-line">
-          <span class="trade-room__summary-label"></span>
-          <span class="trade-room__summary-value"><?= $amountToPay > 0 ? fmt_credit($amountToPay) : 'بدون اختلاف' ?></span>
-        </div>
-      </section>
-
-      <section class="trade-room__summary-card trade-room__summary-card--wide">
-        <h4 class="trade-room__summary-head">
-          کارمزد سواَپین(هرطرف)
-        </h4>
-        <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-          <span><?= h($trade['user_a_name']) ?></span>
-          <span class="trade-room__summary-value"><?= fmt_credit($feeA) ?></span>
-        </div>
-        <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-          <span><?= h($trade['user_b_name']) ?></span>
-          <span class="trade-room__summary-value"><?= fmt_credit($feeB) ?></span>
-        </div>
-      </section>
-
-      <section class="trade-room__summary-card trade-room__summary-card--wide">
-        <h4 class="trade-room__summary-head">
-         وضعیت پرداخت کارمزد
-        </h4>
-        <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-          <span><?= h($trade['user_a_name']) ?></span>
-          <span class="trade-room__pill <?= trade_user_fee_paid($trade, true) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-            <?= trade_user_fee_paid($trade, true) ? 'پرداخت شده' : 'در انتظار' ?>
-          </span>
-        </div>
-        <div class="trade-room__meta-line trade-room__meta-line--compact" style="direction: ltr;">
-          <span><?= h($trade['user_b_name']) ?></span>
-          <span class="trade-room__pill <?= trade_user_fee_paid($trade, false) ? 'trade-room__pill--success' : 'trade-room__pill--warning' ?>">
-            <?= trade_user_fee_paid($trade, false) ? 'پرداخت شده' : 'در انتظار' ?>
-          </span>
-        </div>
-      </section>
-
-      <section class="trade-room__summary-card trade-room__summary-card--wide">
-        <h4 class="trade-room__summary-head">
-          <i class="bi bi-cash-stack"></i> وضعیت پرداخت اختلاف قیمت
-        </h4>
-        <?php if ($amountToPay <= 0): ?>
-          <div class="trade-room__summary-note">برای این معامله اختلاف قیمت محاسبه نشده است.</div>
-        <?php elseif ($trade['diff_paid']): ?>
-          <div class="trade-room__summary-note" style="color: #16a34a;">اختلاف قیمت از قبل پرداخت شده است.</div>
-        <?php else: ?>
-          <div class="trade-room__summary-note">هنوز اختلاف قیمت پرداخت نشده است.</div>
-        <?php endif; ?>
-      </section>
-    </aside>
     <?php endif; // End of original 2-person flow else block ?>
   </div>
 
