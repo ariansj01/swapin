@@ -1,4 +1,6 @@
 .env
+bots/secrets.php
+bots/storage/
 includes/ai_secrets.php
 includes/mail_secrets.php
 includes/sms_secrets.php
