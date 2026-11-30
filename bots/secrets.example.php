@@ -13,6 +13,10 @@ return [
     // کانال انتشار پیش‌فرض (اختیاری)
     'telegram_channel'  => '@swaapin_channel',
 
+    // آدرس پایه API تلگرام (برای عبور از فیلترینگ از طریق Cloudflare Worker).
+    // خالی = پیش‌فرض https://api.telegram.org
+    'telegram_api_base' => '',
+
     // توکن بازوی بله (پنل توسعه‌دهندگان بله)
     'bale_token'        => 'BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
     'bale_username'     => 'swaapin_bot',
