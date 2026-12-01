@@ -475,16 +475,24 @@ if (!function_exists('bot_admin_publish_listing')) {
             return ['ok' => false, 'error' => 'فقط آگهی‌های تأییدشده و فعال قابل انتشار هستند.'];
         }
 
-        $lines = ['🔥 <b>' . bot_esc((string) $listing['title']) . '</b>'];
+        $mode = (string) ($listing['listing_mode'] ?? 'swap');
+        $lines = [];
+        $lines[] = 'آگهی #' . (int) $listing['id'];
+        $lines[] = '<b>' . bot_esc((string) $listing['title']) . '</b>';
+        $lines[] = '';
+        $lines[] = 'وضعیت: ' . bot_admin_status_label($listing['status'] ?? '');
+        $lines[] = 'بررسی: ' . bot_admin_review_label($listing['review_status'] ?? '');
+        $lines[] = '🗂 دسته: ' . bot_esc((string) ($listing['cat_name'] ?? '—'));
+        $lines[] = '🔄 نوع: ' . bot_esc(bot_mode_label($mode));
+        if ($mode === 'sell' || $mode === 'both') {
+            $lines[] = '💵 قیمت: ' . bot_money($listing['sell_price'] ?? 0);
+        }
+        $lines[] = '💰 ارزش تقریبی: ' . bot_money($listing['estimated_value'] ?? 0);
         if (!empty($listing['city'])) {
             $lines[] = '📍 ' . bot_esc((string) $listing['city']);
         }
-        $mode = (string) ($listing['listing_mode'] ?? 'swap');
-        if ($mode === 'sell' || $mode === 'both') {
-            $lines[] = '💵 ' . bot_money($listing['sell_price'] ?? 0);
-        } else {
-            $lines[] = '💰 ارزش: ' . bot_money($listing['estimated_value'] ?? 0);
-        }
+        $lines[] = '👤 فروشنده: ' . bot_esc((string) ($listing['seller_name'] ?? '—'));
+        $lines[] = '👁 بازدید: ' . fmt_num((int) ($listing['views'] ?? 0));
         $lines[] = '🔗 <a href="' . listing_url($listingId, (string) $listing['title']) . '">مشاهده در سواَپین</a>';
         $caption = implode("\n", $lines);
 
