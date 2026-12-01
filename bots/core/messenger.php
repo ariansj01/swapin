@@ -73,7 +73,7 @@ if (!class_exists('BotMessenger')) {
             return $res;
         }
 
-        public function sendMessage(int $chatId, string $text, ?array $inlineKb = null, ?array $replyKb = null, bool $noPreview = true): array
+        public function sendMessage(int|string $chatId, string $text, ?array $inlineKb = null, ?array $replyKb = null, bool $noPreview = true): array
         {
             $params = [
                 'chat_id'    => $chatId,
@@ -96,7 +96,7 @@ if (!class_exists('BotMessenger')) {
          *
          * @param string $photoOrPath نام فایل در uploads یا مسیر کامل یا URL
          */
-        public function sendPhoto(int $chatId, string $photoOrPath, string $caption = '', ?array $inlineKb = null): array
+        public function sendPhoto(int|string $chatId, string $photoOrPath, string $caption = '', ?array $inlineKb = null): array
         {
             $localPath = $this->resolveLocalPath($photoOrPath);
             $params = ['chat_id' => $chatId];
