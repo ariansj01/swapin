@@ -127,6 +127,7 @@ function render_head(string $title = '', string $desc = '', array $seo = []): vo
     $analytics = '';
     $gtm = '';
     $gtm_noscript = '';
+    $clarity = '';
 
     if ($enableAnalytics) {
 
@@ -163,6 +164,18 @@ GTM;
         $analytics = <<<GA
 
 GA;
+
+        $clarity = <<<CLARITY
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+(function(c,l,a,r,i,t,y){
+    c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zl87hdm6yw");
+</script>
+<!-- End Microsoft Clarity -->
+CLARITY;
     }
 
     $fontsCssVer    = @filemtime(__DIR__ . '/../src/css/fonts.css') ?: time();
@@ -210,6 +223,7 @@ GA;
 
 {$gtm}
 {$analytics}
+{$clarity}
 <script>
 (function () {
   function detectPlatform() {
