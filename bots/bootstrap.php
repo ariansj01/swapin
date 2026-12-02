@@ -27,6 +27,7 @@ require_once __DIR__ . '/core/keyboard.php';
 require_once __DIR__ . '/repos/catalog.php';
 require_once __DIR__ . '/repos/account.php';
 require_once __DIR__ . '/repos/admin.php';
+require_once __DIR__ . '/repos/publish.php';
 require_once __DIR__ . '/core/router.php';
 
 // هندلرها (توابع bot_h_* که router به آن‌ها مسیر می‌دهد)
@@ -35,7 +36,7 @@ require_once __DIR__ . '/handlers/browse.php';
 require_once __DIR__ . '/handlers/mine.php';
 require_once __DIR__ . '/handlers/saved.php';
 require_once __DIR__ . '/handlers/notify.php';
-require_once __DIR__ . '/handlers/create.php';
+require_once __DIR__ . '/handlers/publish.php';
 require_once __DIR__ . '/handlers/admin.php';
 
 // آماده‌سازی جداول ربات (سبک — فقط در صورت نبود)

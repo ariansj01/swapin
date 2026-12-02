@@ -55,6 +55,7 @@ if (!function_exists('bot_admin_menu_kb')) {
         return bot_kb([
             [bot_btn('📊 آمار سایت', 'adm:stats')],
             [bot_btn('⏳ آگهی‌های در انتظار (' . fmt_num($pending) . ')', 'adm:l'), bot_btn('🔎 جستجوی آگهی', 'adm:ls')],
+            [bot_btn('📢 درخواست‌های انتشار (' . fmt_num(bot_publish_pending_count()) . ')', 'adm:pr')],
             [bot_btn('👥 کاربران', 'adm:u:p:1'), bot_btn('🔎 جستجوی کاربر', 'adm:us')],
             [bot_btn('⚠️ گزارش‌های تخلف', 'adm:d:open:1'), bot_btn('📣 پیام همگانی', 'adm:bc')],
             [bot_btn('🖼 تبلیغات/بنرها', 'adm:bn:1'), bot_btn('📢 کانال', 'adm:ch')],
@@ -101,6 +102,11 @@ if (!function_exists('bot_h_admin_callback')) {
                 return;
             case 'ls':
                 bot_h_admin_search_ask($ctx);
+                return;
+
+            /* درخواست‌های انتشار */
+            case 'pr':
+                bot_h_admin_publish_requests_callback($ctx, $p1, $p2);
                 return;
 
             /* کاربران */
@@ -999,6 +1005,227 @@ if (!function_exists('bot_h_admin_publish_to')) {
                 [bot_btn('📄 آگهی', 'adm:l:v:' . $listingId)],
                 [bot_btn('🔙 پنل', 'adm')],
             ])
+        );
+    }
+}
+
+/* ─────────────────────────── درخواست‌های انتشار ─────────────────────────── */
+
+if (!function_exists('bot_h_admin_publish_requests_callback')) {
+    function bot_h_admin_publish_requests_callback(array $ctx, string $sub, string $arg): void
+    {
+        switch ($sub) {
+            case '':
+            case 'p':
+            case 'all':
+                bot_h_admin_publish_requests_list($ctx, $sub === 'all' ? 'all' : 'pending', max(1, (int) $arg) ?: 1);
+                return;
+            case 'v':
+                bot_h_admin_publish_request_view($ctx, (int) $arg);
+                return;
+            case 'ap':
+                bot_h_admin_pubreq_approve($ctx, (int) $arg);
+                return;
+            case 'rj':
+                bot_state_set(bot_ctx_platform($ctx), bot_ctx_chat($ctx), 'adm_pubreq_reject', ['req_id' => (int) $arg]);
+                $ctx['messenger']->sendMessage(
+                    bot_ctx_chat($ctx),
+                    "📝 دلیل رد درخواست انتشار #" . (int) $arg . " را بنویسید:",
+                    bot_kb([[bot_btn('🔙 انصراف', 'adm:pr:v:' . (int) $arg)]])
+                );
+                return;
+        }
+    }
+}
+
+if (!function_exists('bot_h_admin_publish_requests_list')) {
+    function bot_h_admin_publish_requests_list(array $ctx, string $status, int $page): void
+    {
+        $res = bot_publish_requests(['status' => $status], $page, 8);
+        if ($res['total'] === 0) {
+            $ctx['messenger']->sendMessage(
+                bot_ctx_chat($ctx),
+                $status === 'pending'
+                    ? "✅ درخواست انتشارِ در انتظاری وجود ندارد."
+                    : "درخواست انتشاری یافت نشد.",
+                bot_kb([
+                    [$status === 'pending'
+                        ? bot_btn('📄 همه درخواست‌ها', 'adm:pr:all:1')
+                        : bot_btn('⏳ فقط در انتظار', 'adm:pr:p:1')],
+                    [bot_btn('🔙 پنل', 'adm')],
+                ])
+            );
+            return;
+        }
+
+        $title = $status === 'pending' ? 'درخواست‌های انتشار در انتظار' : 'همه درخواست‌های انتشار';
+        $text = "📢 <b>" . $title . "</b> (" . fmt_num($res['total']) . ")\n\nبرای بررسی، روی هر درخواست بزنید:";
+
+        $kbRows = [];
+        foreach ($res['rows'] as $r) {
+            $kbRows[] = [bot_btn(
+                '#' . (int) $r['id'] . ' ' . bot_short((string) ($r['listing_title'] ?? '—'), 26)
+                    . ' | ' . bot_admin_pubreq_status_label($r['status']),
+                'adm:pr:v:' . (int) $r['id']
+            )];
+        }
+
+        $nav = [];
+        if ($res['page'] > 1) {
+            $nav[] = bot_btn('⬅️', 'adm:pr:' . ($status === 'all' ? 'all' : 'p') . ':' . ($res['page'] - 1));
+        }
+        $nav[] = bot_btn(fmt_num($res['page']) . ' / ' . fmt_num(max(1, $res['pages'])), 'res:noop:0');
+        if ($res['page'] < $res['pages']) {
+            $nav[] = bot_btn('➡️', 'adm:pr:' . ($status === 'all' ? 'all' : 'p') . ':' . ($res['page'] + 1));
+        }
+        if (count($nav) > 1) {
+            $kbRows[] = $nav;
+        }
+        $kbRows[] = [
+            $status === 'all' ? bot_btn('⏳ فقط در انتظار', 'adm:pr:p:1') : bot_btn('📄 همه', 'adm:pr:all:1'),
+            bot_btn('🔙 پنل', 'adm'),
+        ];
+
+        $ctx['messenger']->sendMessage(bot_ctx_chat($ctx), $text, bot_kb($kbRows));
+    }
+}
+
+if (!function_exists('bot_admin_pubreq_status_label')) {
+    function bot_admin_pubreq_status_label($v): string
+    {
+        return match ((string) $v) {
+            'pending'   => '⏳ در انتظار',
+            'published' => '📢 منتشرشده',
+            'rejected'  => '⛔ رد‌شده',
+            default     => '—',
+        };
+    }
+}
+
+if (!function_exists('bot_h_admin_publish_request_view')) {
+    function bot_h_admin_publish_request_view(array $ctx, int $id): void
+    {
+        $r = bot_publish_request_get($id);
+        if (!$r) {
+            $ctx['messenger']->sendMessage(bot_ctx_chat($ctx), 'درخواست یافت نشد.', bot_kb([[bot_btn('🔙 بازگشت', 'adm:pr')]]));
+            return;
+        }
+
+        $listingId = (int) $r['listing_id'];
+        $text = "📢 <b>درخواست انتشار #" . (int) $r['id'] . "</b>\n\n";
+        $text .= "وضعیت: <b>" . bot_admin_pubreq_status_label($r['status']) . "</b>\n";
+        $text .= "🆔 آگهی: #" . $listingId . "\n";
+        $text .= "📦 " . bot_esc(bot_short((string) ($r['listing_title'] ?? '—'), 60)) . "\n";
+        if (!empty($r['city'])) {
+            $text .= "📍 " . bot_esc((string) $r['city']) . "\n";
+        }
+        $mode = (string) ($r['listing_mode'] ?? 'swap');
+        if ($mode === 'sell' || $mode === 'both') {
+            $text .= "💵 " . bot_money($r['sell_price'] ?? 0) . "\n";
+        } else {
+            $text .= "💰 ارزش: " . bot_money($r['estimated_value'] ?? 0) . "\n";
+        }
+        $text .= "👤 کاربر: " . bot_esc((string) ($r['seller_name'] ?? '—')) . " (#" . (int) $r['user_id'] . ")\n";
+        if (!empty($r['review_note'])) {
+            $text .= "\n📝 یادداشت: " . bot_esc(bot_short((string) $r['review_note'], 160)) . "\n";
+        }
+        if (!empty($r['created_at'])) {
+            $text .= "\n<i>" . bot_esc(timeago((string) $r['created_at'])) . "</i>";
+        }
+
+        $rows = [];
+        if ((string) $r['status'] === 'pending') {
+            $rows[] = [bot_btn('✅ تأیید و انتشار در کانال', 'adm:pr:ap:' . $id)];
+            $rows[] = [bot_btn('⛔ رد درخواست', 'adm:pr:rj:' . $id)];
+        }
+        if (defined('APP_URL') && $listingId > 0) {
+            $rows[] = [bot_url_btn('🌐 مشاهده آگهی در سایت', listing_url($listingId, (string) ($r['listing_title'] ?? '')))];
+        }
+        $rows[] = [bot_btn('👤 پروفایل کاربر', 'adm:u:v:' . (int) $r['user_id'])];
+        $rows[] = [bot_btn('📢 لیست درخواست‌ها', 'adm:pr'), bot_btn('🔙 پنل', 'adm')];
+
+        $images = bot_listing_images($listingId);
+        if ($images) {
+            $ctx['messenger']->sendPhoto(bot_ctx_chat($ctx), (string) $images[0]['filename'], $text, bot_kb($rows));
+        } else {
+            $ctx['messenger']->sendMessage(bot_ctx_chat($ctx), $text, bot_kb($rows));
+        }
+    }
+}
+
+if (!function_exists('bot_h_admin_pubreq_approve')) {
+    function bot_h_admin_pubreq_approve(array $ctx, int $id): void
+    {
+        $r = bot_publish_request_get($id);
+        if (!$r || (string) $r['status'] !== 'pending') {
+            bot_answer_callback($ctx, '⚠️ درخواست یافت نشد یا بررسی شده است.', true);
+            bot_h_admin_publish_requests_list($ctx, 'pending', 1);
+            return;
+        }
+
+        $channel = bot_publish_channel(bot_ctx_platform($ctx));
+        if ($channel === '') {
+            bot_state_set(bot_ctx_platform($ctx), bot_ctx_chat($ctx), 'adm_pubreq_target', ['req_id' => $id]);
+            $ctx['messenger']->sendMessage(
+                bot_ctx_chat($ctx),
+                "📢 کانال پیش‌فرض تنظیم نشده است.\nشناسه یا آدرس کانال/گروه مقصد را بفرستید (مثلاً <code>@swaapin_channel</code> یا <code>-1001234567890</code>):",
+                bot_kb([[bot_btn('🔙 انصراف', 'adm:pr:v:' . $id)]])
+            );
+            return;
+        }
+
+        $res = bot_admin_approve_publish_request($id);
+        bot_answer_callback($ctx, !empty($res['ok']) ? '✅ منتشر شد' : '❌ ' . ($res['error'] ?? 'خطا'), true);
+        bot_h_admin_publish_request_view($ctx, $id);
+    }
+}
+
+if (!function_exists('bot_h_admin_pubreq_target_text')) {
+    function bot_h_admin_pubreq_target_text(array $ctx, string $text): void
+    {
+        $d = bot_ctx_data($ctx);
+        $reqId = (int) ($d['req_id'] ?? 0);
+        $target = trim($text);
+        bot_state_clear(bot_ctx_platform($ctx), bot_ctx_chat($ctx));
+        if ($reqId <= 0 || $target === '') {
+            bot_h_admin_menu($ctx);
+            return;
+        }
+        $res = bot_admin_publish_request_to($reqId, $target);
+        $ctx['messenger']->sendMessage(
+            bot_ctx_chat($ctx),
+            !empty($res['ok'])
+                ? "✅ آگهی درخواست #" . $reqId . " در «" . bot_esc($target) . "» منتشر شد."
+                : "❌ " . bot_esc($res['error'] ?? 'انتشار ناموفق بود.'),
+            bot_kb([
+                [bot_btn('📄 درخواست', 'adm:pr:v:' . $reqId)],
+                [bot_btn('🔙 پنل', 'adm')],
+            ])
+        );
+    }
+}
+
+if (!function_exists('bot_h_admin_pubreq_reject_text')) {
+    function bot_h_admin_pubreq_reject_text(array $ctx, string $text): void
+    {
+        $d = bot_ctx_data($ctx);
+        $reqId = (int) ($d['req_id'] ?? 0);
+        $note = trim($text);
+        if ($reqId <= 0) {
+            bot_state_clear(bot_ctx_platform($ctx), bot_ctx_chat($ctx));
+            bot_h_admin_menu($ctx);
+            return;
+        }
+        if (mb_strlen($note) < 3) {
+            $ctx['messenger']->sendMessage(bot_ctx_chat($ctx), '❌ دلیل خیلی کوتاه است. دوباره بنویسید:');
+            return;
+        }
+        $ok = bot_admin_reject_publish_request($reqId, mb_substr($note, 0, 255));
+        bot_state_clear(bot_ctx_platform($ctx), bot_ctx_chat($ctx));
+        $ctx['messenger']->sendMessage(
+            bot_ctx_chat($ctx),
+            $ok ? "✅ درخواست #{$reqId} رد شد و به کاربر اطلاع داده شد." : "❌ رد درخواست ناموفق بود.",
+            bot_kb([[bot_btn('📢 لیست درخواست‌ها', 'adm:pr')], [bot_btn('🔙 پنل', 'adm')]])
         );
     }
 }

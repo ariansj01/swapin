@@ -57,6 +57,27 @@ if (!function_exists('bot_ensure_tables')) {
                 ");
             }
 
+            if (!db_has_table('bot_publish_requests')) {
+                DB::query("
+                    CREATE TABLE `bot_publish_requests` (
+                        `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                        `platform` VARCHAR(16) NOT NULL,
+                        `chat_id` BIGINT NOT NULL,
+                        `user_id` INT UNSIGNED NOT NULL,
+                        `listing_id` INT UNSIGNED NOT NULL,
+                        `status` VARCHAR(16) NOT NULL DEFAULT 'pending',
+                        `review_note` VARCHAR(255) NULL,
+                        `target` VARCHAR(190) NULL,
+                        `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                        `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                        PRIMARY KEY (`id`),
+                        KEY `idx_bpr_status` (`status`),
+                        KEY `idx_bpr_listing` (`listing_id`),
+                        KEY `idx_bpr_user` (`user_id`)
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+                ");
+            }
+
             if (!db_has_table('bot_notified')) {
                 DB::query("
                     CREATE TABLE `bot_notified` (
