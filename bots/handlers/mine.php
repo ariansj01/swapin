@@ -77,8 +77,8 @@ if (!function_exists('bot_h_mine_list')) {
         if ($total === 0) {
             $ctx['messenger']->sendMessage(
                 bot_ctx_chat($ctx),
-                "📦 هنوز آگهی‌ای ثبت نکرده‌اید.\nمی‌توانید همین حالا از دکمه زیر آگهی جدید ثبت کنید.",
-                bot_kb([[bot_btn('➕ ثبت آگهی جدید', 'create')], [bot_btn('🔙 منو', 'menu')]])
+                "📦 هنوز آگهی‌ای ثبت نکرده‌اید.\nبرای ثبت آگهی به سایت مراجعه کنید؛ پس از تأیید، از همین ربات درخواست انتشار بدهید.",
+                bot_kb([[bot_btn('📢 درخواست انتشار', 'pub')], [bot_btn('🔙 منو', 'menu')]])
             );
             return;
         }
@@ -104,7 +104,7 @@ if (!function_exists('bot_h_mine_list')) {
             $kbRows[] = $nav;
         }
 
-        $kbRows[] = [bot_btn('➕ ثبت آگهی جدید', 'create'), bot_btn('🏠 منو', 'menu')];
+        $kbRows[] = [bot_btn('📢 درخواست انتشار', 'pub'), bot_btn('🏠 منو', 'menu')];
         $ctx['messenger']->sendMessage(bot_ctx_chat($ctx), $text, bot_kb($kbRows));
     }
 }

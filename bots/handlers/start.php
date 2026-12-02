@@ -8,7 +8,7 @@ if (!function_exists('bot_h_start')) {
     {
         $brand = defined('APP_NAME') ? APP_NAME : 'سواَپین';
         $text = "👋 سلام! به ربات <b>{$brand}</b> خوش آمدید.\n\n";
-        $text .= "از این‌جا می‌توانید آگهی ثبت کنید، جستجو کنید، معاوضه پیشنهاد دهید و اعلان‌ها را دریافت کنید.";
+        $text .= "از این‌جا می‌توانید آگهی جستجو کنید، درخواست انتشار بدهید، معاوضه پیشنهاد دهید و اعلان‌ها را دریافت کنید.";
 
         if (!empty($ctx['user'])) {
             $name = bot_user_display_name($ctx['user']);
@@ -43,7 +43,7 @@ if (!function_exists('bot_h_help')) {
         $text .= "• /menu — منوی اصلی\n";
         $text .= "• /cancel — لغو عملیات جاری\n";
         $text .= "• /id — نمایش شناسه شما\n\n";
-        $text .= "با دکمه‌های منو می‌توانید آگهی جستجو یا ثبت کنید، آگهی‌ها را ذخیره کنید، درخواست معاوضه بفرستید و اعلان‌ها را ببینید.";
+        $text .= "با دکمه‌های منو می‌توانید آگهی جستجو کنید، درخواست انتشار بدهید، آگهی‌ها را ذخیره کنید، درخواست معاوضه بفرستید و اعلان‌ها را ببینید.";
         $ctx['messenger']->sendMessage(bot_ctx_chat($ctx), $text, bot_main_menu_kb(bot_ctx_is_admin($ctx)));
     }
 }
@@ -71,7 +71,7 @@ if (!function_exists('bot_h_profile')) {
 
         $rows = [
             [bot_btn('📦 آگهی‌های من', 'mine'), bot_btn('⭐ ذخیره‌شده‌ها', 'saved')],
-            [bot_btn('🔔 اعلان‌ها', 'notif'), bot_btn('➕ ثبت آگهی', 'create')],
+            [bot_btn('🔔 اعلان‌ها', 'notif'), bot_btn('📢 درخواست انتشار', 'pub')],
         ];
         if (defined('APP_URL')) {
             $rows[] = [bot_url_btn('🌐 ورود به سایت', APP_URL)];

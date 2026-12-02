@@ -168,11 +168,6 @@ if (!function_exists('bot_dispatch')) {
             if (bot_route_state_text($ctx, $text)) {
                 return;
             }
-            if (!empty($ctx['photo'])) {
-                if (bot_route_state_photo($ctx)) {
-                    return;
-                }
-            }
         }
 
         if ($ctx['type'] === 'callback') {
@@ -244,13 +239,6 @@ if (!function_exists('bot_route_state_text')) {
             case 'offer_msg':
                 bot_h_offer_message_text($ctx, $text);
                 return true;
-            case 'c_title':
-            case 'c_desc':
-            case 'c_price':
-            case 'c_value':
-            case 'c_city':
-                bot_h_create_text($ctx, $text);
-                return true;
             case 'adm_search_q':
                 bot_h_admin_search_text($ctx, $text);
                 return true;
@@ -273,20 +261,15 @@ if (!function_exists('bot_route_state_text')) {
             case 'adm_pub_target':
                 bot_h_admin_pub_target_text($ctx, $text);
                 return true;
+            case 'adm_pubreq_target':
+                bot_h_admin_pubreq_target_text($ctx, $text);
+                return true;
+            case 'adm_pubreq_reject':
+                bot_h_admin_pubreq_reject_text($ctx, $text);
+                return true;
             default:
                 return false;
         }
-    }
-}
-
-if (!function_exists('bot_route_state_photo')) {
-    function bot_route_state_photo(array $ctx): bool
-    {
-        if ($ctx['state'] === 'c_images') {
-            bot_h_create_photo($ctx);
-            return true;
-        }
-        return false;
     }
 }
 
@@ -360,9 +343,9 @@ if (!function_exists('bot_route_callback')) {
                 bot_h_notif_callback($ctx, $arg1, (int) $arg2);
                 return;
 
-            /* ثبت آگهی */
-            case 'create':
-                bot_h_create_callback($ctx, $arg1, $arg2);
+            /* درخواست انتشار آگهی در کانال */
+            case 'pub':
+                bot_h_publish_callback($ctx, $arg1, (int) $arg2);
                 return;
 
             /* درخواست معاوضه */

@@ -53,7 +53,7 @@ if (!function_exists('bot_main_menu_kb')) {
     {
         $rows = [
             [bot_btn('🔍 جستجوی آگهی', 'srch')],
-            [bot_btn('➕ ثبت آگهی جدید', 'create'), bot_btn('📦 آگهی‌های من', 'mine')],
+            [bot_btn('📢 درخواست انتشار', 'pub'), bot_btn('📦 آگهی‌های من', 'mine')],
             [bot_btn('⭐ ذخیره‌شده‌ها', 'saved'), bot_btn('🔔 اعلان‌ها', 'notif')],
             [bot_btn('👤 حساب کاربری', 'profile')],
         ];

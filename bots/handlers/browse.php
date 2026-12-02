@@ -424,7 +424,7 @@ if (!function_exists('bot_h_listing_related')) {
 /* ─────────────────────────── ناوبری دسته‌بندی (مشترک) ─────────────────────────── */
 
 if (!function_exists('bot_category_open_ctx')) {
-    /** باز کردن لیست دسته‌ها با تعیین زمینه (search|wizard|want). */
+    /** باز کردن لیست دسته‌ها برای فیلتر جستجو. */
     function bot_category_open_ctx(array $ctx, int $parentId, string $context): void
     {
         bot_state_patch(bot_ctx_platform($ctx), bot_ctx_chat($ctx), ['cat_ctx' => $context, 'cat_parent' => $parentId]);
@@ -513,7 +513,7 @@ if (!function_exists('bot_category_render')) {
         if ($parentId > 0) {
             $backRow[] = bot_btn('⬆️ دسته بالاتر', 'catup');
         }
-        $backRow[] = bot_btn('🔙 انصراف', $context === 'search' ? 'srch' : 'create');
+        $backRow[] = bot_btn('🔙 انصراف', 'srch');
         $rows[] = $backRow;
 
         $ctx['messenger']->sendMessage(bot_ctx_chat($ctx), $title, bot_kb($rows));
@@ -530,15 +530,6 @@ if (!function_exists('bot_h_category_select')) {
         }
         $d = bot_ctx_data($ctx);
         $context = (string) ($d['cat_ctx'] ?? 'search');
-
-        if ($context === 'wizard') {
-            bot_h_create_set_category($ctx, $cat);
-            return;
-        }
-        if ($context === 'want') {
-            bot_h_create_set_want_category($ctx, $cat);
-            return;
-        }
 
         // پیش‌فرض: فیلتر جستجو
         $sf = bot_sf($ctx);
