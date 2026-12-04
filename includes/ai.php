@@ -475,7 +475,8 @@ function ai_client_providers(): array {
 }
 
 /**
- * Pricing providers: Gemini with Google Search grounding.
+ * Pricing providers: Gemini با تلاش اول Google Search grounding و در صورت
+ * شکست (مثلاً اتمام سهمیه/۴۲۹) تلاش دوم بدون grounding بر پایه‌ی داده‌ی داخلی.
  *
  * @param list<array{role:string,content:string}> $geminiMessages
  * @return list<array<string,mixed>>
@@ -485,17 +486,20 @@ function ai_pricing_client_providers(array $geminiMessages = []): array {
         return [];
     }
     $model = gemini_model_name();
-    return [[
+    $base  = [
         'id'            => 'gemini',
         'api'           => 'gemini',
         'url'           => 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent',
         'model'         => $model,
-        'google_search' => true,
         'messages'      => $geminiMessages,
         'headers'       => [
             'x-goog-api-key' => GEMINI_API_KEY,
         ],
-    ]];
+    ];
+    return [
+        ['id' => 'gemini-search', 'google_search' => true] + $base,
+        ['id' => 'gemini', 'google_search' => false] + $base,
+    ];
 }
 
 /** @return list<array{role:string,content:string}> */
@@ -896,7 +900,7 @@ function ai_pricing_build_gemini_messages(array $listing, array $similarItems = 
     $payload = ai_pricing_build_payload($listing, $similarItems);
     $system  = ai_pricing_system_prompt();
     if ($system === '') {
-        $system = 'Estimate used-item Toman prices in Iran from Divar, then Digikala, then Google. JSON only.';
+        $system = 'Estimate used-item Toman prices in Iran from Swapin internal market data first, then Divar, Digikala and Google if available. JSON only.';
     }
     return [
         ['role' => 'system', 'content' => $system],
@@ -904,7 +908,7 @@ function ai_pricing_build_gemini_messages(array $listing, array $similarItems = 
             'task'                 => 'estimate_used_item_price_iran',
             'listing'              => $payload['listing'],
             'internal_market_hint' => $payload['context'],
-            'search_priority'      => ['divar.ir', 'digikala.com', 'google'],
+            'search_priority'      => ['swapin_internal_data', 'divar.ir', 'digikala.com', 'google'],
         ], JSON_UNESCAPED_UNICODE)],
     ];
 }
