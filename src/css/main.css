@@ -9739,34 +9739,32 @@ aside.home-sidebar,
         height: 100% !important;
     }
 
-    /* عنوان آگهی تا ۲ خط (به جای برش در یک خط) */
+    /* عنوان آگهی: یک خط با سه‌نقطه */
     .listing-card--v2 .lc-title {
         grid-column: 1 !important;
         grid-row: 1 !important;
-        white-space: normal !important;
-        display: -webkit-box !important;
-        -webkit-line-clamp: 2 !important;
-        -webkit-box-orient: vertical !important;
+        white-space: nowrap !important;
+        display: block !important;
         overflow: hidden !important;
         text-overflow: ellipsis !important;
+        min-width: 0 !important;
         max-width: 100% !important;
         line-height: 1.45 !important;
         margin: 0 !important;
     }
 
-    /* باکس «مبادله با ...» کنار تصویر و چندخطی (بدون سه‌نقطه) */
+    /* باکس «مبادله با ...» کنار تصویر: یک خط با سه‌نقطه */
     .listing-card--v2 .lc-want-box {
         grid-column: 1 !important;
         grid-row: 2 !important;
+        min-width: 0 !important;
         margin: 0 !important;
     }
     .listing-card--v2 .lc-want-text {
-        white-space: normal !important;
-        overflow: visible !important;
-        text-overflow: clip !important;
-        display: -webkit-box !important;
-        -webkit-line-clamp: 2 !important;
-        -webkit-box-orient: vertical !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        display: block !important;
         line-height: 1.6 !important;
     }
 

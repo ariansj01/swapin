@@ -12,6 +12,8 @@ Allow: /blog/
 Disallow: /admin/
 Disallow: /dashboard
 Disallow: /dashboard.php
+# صفحهٔ ورود عمومی است تا گوگل‌بات بتواند دستور noindex را ببیند (رفع Indexed, though blocked by robots.txt)
+Allow: /auth/login
 Disallow: /auth/
 Disallow: /api/
 # Public listing-hub data endpoints (required so JS-rendered "swap suggestions" and "nearby listings" load for crawlers)

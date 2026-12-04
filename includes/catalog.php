@@ -214,12 +214,18 @@ function swaapin_catalog_active_listing_count(array $chain, int $categoryId): in
     if (empty($parts)) {
         return 0;
     }
+    // دامنهٔ دسته = کل زیردرخت (همان شرط فهرست/شمارندهٔ صفحهٔ برند/مدل در listings/all.php).
+    $scope = [$categoryId];
+    if (function_exists('swaapin_category_descendant_ids')) {
+        $scope = swaapin_category_descendant_ids($categoryId);
+    }
+    $ph  = implode(',', array_fill(0, count($scope), '?'));
     $pub = listing_public_sql('l');
     try {
         $row = DB::fetch(
             "SELECT COUNT(*) AS c FROM listings l
-             WHERE l.category_id = ? AND {$pub} AND (" . implode(' OR ', $parts) . ')',
-            [$categoryId, ...$params]
+             WHERE l.category_id IN ({$ph}) AND {$pub} AND l.listing_mode != 'sell' AND (" . implode(' OR ', $parts) . ')',
+            [...$scope, ...$params]
         );
         return (int) ($row['c'] ?? 0);
     } catch (Throwable $e) {
