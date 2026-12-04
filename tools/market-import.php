@@ -95,6 +95,7 @@ $rows    = [];   // کلید: source|ad_id → ردیف نرمال‌شده
 $dup     = 0;
 $badFile = 0;
 $badItem = 0;
+$aggSkip = 0;    // آگهی‌های «چند-مدلی» فروشگاهی که رد می‌شوند
 $okFiles = 0;
 
 foreach ($files as $file) {
@@ -107,6 +108,12 @@ foreach ($files as $file) {
     foreach ($json['dataset'] as $it) {
         if (!is_array($it)) {
             $badItem++;
+            continue;
+        }
+        // رد کردن آگهی‌های «چند-مدلی» فروشگاهی (مثل «انواع سری‌های آیفون ۱۱ تا ۱۷»)
+        // که یک قیمت برای ده‌ها مدل می‌گذارند و میانگین مرجع را باد می‌کنند.
+        if (market_is_aggregator_title((string) ($it['title'] ?? ''))) {
+            $aggSkip++;
             continue;
         }
         $row = market_normalize_item($it, (string) ($json['source'] ?? $source), (string) ($json['category'] ?? $source));
@@ -132,6 +139,7 @@ ksort($perCat);
 
 echo 'فایل‌ها: ' . count($files) . ' (سالم: ' . $okFiles . ($badFile ? '، نامعتبر: ' . $badFile : '') . ')' . PHP_EOL;
 echo 'ردیف یکتا: ' . count($rows) . '   |   تکراری‌های حذف‌شده: ' . $dup
+    . ($aggSkip ? '   |   آگهی چند-مدلی رد‌شده: ' . $aggSkip : '')
     . ($badItem ? '   |   ردیف نامعتبر: ' . $badItem : '') . PHP_EOL;
 foreach ($perCat as $c => $n) {
     echo '  - ' . $c . ': ' . $n . PHP_EOL;

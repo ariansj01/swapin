@@ -312,6 +312,42 @@ if (!function_exists('market_normalize_item')) {
     }
 }
 
+if (!function_exists('market_is_aggregator_title')) {
+    /**
+     * تشخیص آگهی «چند-مدلی» فروشگاه‌ها که یک قیمت برای ده‌ها مدل می‌گذارند
+     * (مثل «انواع سری‌های آیفون ۱۱ تا ۱۷») — این‌ها آگهی مرجع معتبر نیستند و
+     * میانگین قیمت را باد می‌کنند، پس از محاسبه حذف می‌شوند.
+     */
+    function market_is_aggregator_title(string $title): bool
+    {
+        $t = trim($title);
+        if ($t === '') {
+            return false;
+        }
+        // اعداد فارسی/عربی → لاتین برای شمارش مدل‌ها
+        $t = str_replace(
+            ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'],
+            ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'],
+            $t
+        );
+        if (mb_strpos($t, 'انواع') !== false) {
+            return true;
+        }
+        if (mb_strpos($t, 'لیست') !== false && mb_strpos($t, 'قیمت') !== false) {
+            return true;
+        }
+        // سه نسل/مدل «مستقل» دو-رقمی یا بیشتر = آگهی چند-مدلی
+        // (عدد باید مستقل باشد تا ظرفیت‌هایی مثل 128/256 اشتباهی شمرده نشوند)
+        preg_match_all('/(?<!\d)\d{2}(?!\d)/', $t, $nums);
+        if (count(array_unique($nums[0] ?? [])) >= 3) {
+            return true;
+        }
+        // تکرار زیاد نشانه‌های نسخه (pro/max/normal/…) هم نشانه‌ی آگهی چند-واریانتی است
+        preg_match_all('/(pro|max|plus|mini|ultra|normal|نرمال|پرو|مکس|پلاس|پرومکس)/iu', $t, $vars);
+        return count($vars[0] ?? []) >= 3;
+    }
+}
+
 if (!function_exists('market_upsert_comps')) {
     /**
      * درج/به‌روزرسانی گروهی ردیف‌های market_comps.

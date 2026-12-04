@@ -198,6 +198,41 @@ if (!function_exists('market_prices_stats')) {
     }
 }
 
+if (!function_exists('market_comp_attribute_hint')) {
+    /**
+     * استخراج خلاصه‌ی ویژگی‌های مهم یک آگهی مرجع از ستون attributes (JSON).
+     * وضعیت/سلامت باتری/حافظه/گارانتی برای تعدیل دقیق‌تر قیمت حیاتی‌اند.
+     *
+     * @return array<string,string>
+     */
+    function market_comp_attribute_hint(?string $attrsJson): array
+    {
+        if ($attrsJson === null || $attrsJson === '') {
+            return [];
+        }
+        $a = json_decode($attrsJson, true);
+        if (!is_array($a)) {
+            return [];
+        }
+        $wanted = ['وضعیت', 'سلامت باتری', 'حافظه', 'حافظه داخلی', 'ظرفیت', 'گارانتی', 'برند و مدل', 'رنگ'];
+        $out = [];
+        foreach ($a as $k => $v) {
+            $k = (string) $k;
+            if (!in_array($k, $wanted, true)) {
+                continue;
+            }
+            if (is_array($v)) {
+                $v = implode(' ', array_map('strval', $v));
+            }
+            $v = trim((string) $v);
+            if ($v !== '') {
+                $out[$k] = mb_substr($v, 0, 40);
+            }
+        }
+        return $out;
+    }
+}
+
 if (!function_exists('market_relevant_comps')) {
     /**
      * واکشی آگهی‌های مرجع مرتبط با آگهی کاربر از market_comps.
@@ -236,6 +271,24 @@ if (!function_exists('market_relevant_comps')) {
             return [];
         }
 
+        // حذف آگهی‌های «چند-مدلی» فروشگاهی که یک قیمت برای ده‌ها مدل می‌گذارند؛
+        // این‌ها دامنه و میانگین قیمت را به‌شدت باد می‌کنند.
+        $droppedAgg = 0;
+        if (function_exists('market_is_aggregator_title')) {
+            $clean = [];
+            foreach ($rows as $r) {
+                if (market_is_aggregator_title((string) ($r['title'] ?? ''))) {
+                    $droppedAgg++;
+                    continue;
+                }
+                $clean[] = $r;
+            }
+            $rows = $clean;
+        }
+        if (!$rows) {
+            return [];
+        }
+
         $listingCity = market_normalize_text((string) ($listing['city'] ?? ''));
         $tokens      = market_title_tokens($title);
 
@@ -254,19 +307,28 @@ if (!function_exists('market_relevant_comps')) {
         $isMatched = $matched !== [];
         $use = array_slice($isMatched ? $matched : $scored, 0, 60);
 
+        // داده‌ی خام بیشتر برای تحلیل خود AI (نه فقط آماره): تا ۴۰ آگهی مرتبط
+        // به‌همراه وضعیت/سلامت باتری/حافظه تا بتواند افت باتری تعویضی و شرایط را لحاظ کند.
+        $maxSamples = 40;
         $prices  = [];
         $samples = [];
         foreach ($use as $i => $s) {
-            $p = (int) ($s['row']['price'] ?? 0);
+            $row = $s['row'];
+            $p = (int) ($row['price'] ?? 0);
             if ($p > 0) {
                 $prices[] = $p;
             }
-            if ($i < 8) {
-                $samples[] = [
-                    't' => mb_substr((string) ($s['row']['title'] ?? ''), 0, 60),
-                    'p' => $p,
-                    'c' => (string) ($s['row']['city'] ?? ''),
+            if ($i < $maxSamples) {
+                $sample = [
+                    'title' => mb_substr((string) ($row['title'] ?? ''), 0, 80),
+                    'price' => $p,
+                    'city'  => (string) ($row['city'] ?? ''),
                 ];
+                $hint = market_comp_attribute_hint(isset($row['attributes']) ? (string) $row['attributes'] : null);
+                if ($hint !== []) {
+                    $sample['attrs'] = $hint;
+                }
+                $samples[] = $sample;
             }
         }
         sort($prices);
@@ -278,6 +340,7 @@ if (!function_exists('market_relevant_comps')) {
             'count'          => count($use),
             'matched_count'  => count($matched),
             'total_in_group' => count($rows),
+            'dropped_aggregators' => $droppedAgg,
             'stats'          => market_prices_stats($prices),
             'samples'        => $samples,
         ];

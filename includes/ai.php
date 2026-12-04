@@ -908,7 +908,7 @@ function ai_pricing_build_gemini_messages(array $listing, array $similarItems = 
             'task'                 => 'estimate_used_item_price_iran',
             'listing'              => $payload['listing'],
             'internal_market_hint' => $payload['context'],
-            'search_priority'      => ['swapin_internal_data', 'divar.ir', 'digikala.com', 'google'],
+            'search_priority'      => ['swapin_internal_data', 'web'],
         ], JSON_UNESCAPED_UNICODE)],
     ];
 }
