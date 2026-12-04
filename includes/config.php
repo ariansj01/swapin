@@ -1415,7 +1415,7 @@ if ($shouldMigrate) {
                     `review_mode` ENUM('shadow','auto') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'shadow',
                     `ai_decision` ENUM('approve','reject','escalate') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'escalate',
                     `ai_confidence` TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '0-100 percent',
-                    `ai_provider` VARCHAR(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'groq/openrouter/rules',
+                    `ai_provider` VARCHAR(20) COLLATE utf8mb4_unicode_ci DEFAULT NULL COMMENT 'gemini/rules',
                     `rule_signals` JSON DEFAULT NULL COMMENT 'Rule-based signals that fired',
                     `unsafe_flags` JSON DEFAULT NULL COMMENT 'Detected unsafe categories',
                     `reason_codes` JSON DEFAULT NULL COMMENT 'Machine-readable reason codes',
@@ -2702,23 +2702,11 @@ if (file_exists($aiSecretsPath)) {
 }
 
 // Set AI defaults if not defined (should be set in ai_secrets.php)
-if (!defined('GROQ_API_KEY')) {
-    define('GROQ_API_KEY', '');
-}
-if (!defined('GROQ_MODEL')) {
-    define('GROQ_MODEL', 'openai/gpt-oss-120b');
-}
-if (!defined('OPENROUTER_API_KEY')) {
-    define('OPENROUTER_API_KEY', '');
-}
-if (!defined('OPENROUTER_MODEL')) {
-    define('OPENROUTER_MODEL', 'meta-llama/llama-3.3-70b-instruct');
-}
 if (!defined('GEMINI_API_KEY')) {
     define('GEMINI_API_KEY', '');
 }
 if (!defined('GEMINI_MODEL')) {
-    define('GEMINI_MODEL', 'gemini-3.8-flash');
+    define('GEMINI_MODEL', 'gemini-3.1-flash-lite');
 }
 if (!defined('AI_CHAT_USER_LIMIT')) {
     define('AI_CHAT_USER_LIMIT', 30);

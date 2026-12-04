@@ -59,7 +59,7 @@ if (empty($providers)) {
     exit;
 }
 
-// Server IP is often blocked (403) by Groq/OpenRouter; build the messages here
+// Server IP is often blocked (403) by AI providers; build the messages here
 // and complete the request from the visitor browser (same as ai_chat/ai_valuate).
 echo json_encode([
     'ok'          => true,

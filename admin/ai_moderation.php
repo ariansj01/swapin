@@ -103,7 +103,7 @@ ob_start();
   <div>
     <h1><i class="bi bi-robot"></i> ربات نظارت هوشمند سواَپین</h1>
     <p class="fs-sm" style="color:var(--text-muted);margin:var(--sp-1) 0 0">
-      بررسی خودکار آگهی‌ها با ترکیب قوانین قاعده‌محور و هوش مصنوعی (Groq / OpenRouter)
+      بررسی خودکار آگهی‌ها با ترکیب قوانین قاعده‌محور و هوش مصنوعی (Gemini)
     </p>
   </div>
 </div>

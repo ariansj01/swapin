@@ -119,9 +119,6 @@ async function swaapinProviderChatOnce(provider, messages, temperature, maxToken
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   }, provider.headers || {});
-  if (provider.id === 'openrouter') {
-    headers['HTTP-Referer'] = headers['HTTP-Referer'] || window.location.origin;
-  }
   const res = await fetch(provider.url, {
     method: 'POST',
     headers: headers,
@@ -265,6 +262,40 @@ function swaapinNormalisePricingFromAi(parsed) {
 }
 
 /**
+ * ثبت تخمین واقعی در حافظه‌ی AI سمت سرور (fire-and-forget).
+ * هیچ‌گاه جریان UI را متوقف/خطا نمی‌کند.
+ */
+function swaapinLogEstimate(appUrl, formData, result) {
+  try {
+    if (!result || !result.ok) return;
+    const value = Number(result.value) || 0;
+    if (value <= 0) return;
+
+    const fd = new FormData();
+    const get = (k) => (formData && typeof formData.get === 'function' ? (formData.get(k) || '') : '');
+    fd.append('title', get('title'));
+    fd.append('description', get('description'));
+    fd.append('condition', get('condition'));
+    fd.append('category_id', get('category_id'));
+    fd.append('city', get('city'));
+    fd.append('value', String(value));
+    fd.append('range_low', String(Number(result.range_low) || 0));
+    fd.append('range_high', String(Number(result.range_high) || 0));
+    fd.append('confidence', String(Number(result.confidence) || 0));
+    fd.append('ai_source', String(result.ai_source || ''));
+    if (typeof appendCsrf === 'function') appendCsrf(fd);
+
+    fetch(appUrl + '/api/ai_estimate_log.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin',
+      headers: (typeof withCsrfHeaders === 'function') ? withCsrfHeaders() : {},
+      keepalive: true,
+    }).catch(() => {});
+  } catch (_e) { /* ignore */ }
+}
+
+/**
  * Prepare on server (mode:pricing messages), complete from browser IP.
  * Falls back to prepare.fallback when providers are unreachable.
  */
@@ -300,6 +331,7 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
       const normalised = swaapinNormalisePricingFromAi(parsed);
       if (normalised) {
         normalised.ai_source = done.provider || normalised.ai_source;
+        swaapinLogEstimate(appUrl, formData, normalised);
         return normalised;
       }
     }

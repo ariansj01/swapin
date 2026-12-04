@@ -149,8 +149,64 @@ SQL;
     }
 }
 
+if (!function_exists('market_ai_schema_sql')) {
+    /**
+     * SQL جدول‌های حافظه‌ی هوش مصنوعی:
+     *   - ai_estimate_log: لاگ خام تخمین‌های واقعی کاربران (ورودی + خروجی AI).
+     *   - ai_memory:      خلاصه‌ی آموخته‌شده به تفکیک دامنه (سه‌گانه + عمومی).
+     *
+     * @return list<string>
+     */
+    function market_ai_schema_sql(): array
+    {
+        return [
+            <<<'SQL'
+CREATE TABLE IF NOT EXISTS `ai_estimate_log` (
+  `id`             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `scope`          VARCHAR(64)  NOT NULL DEFAULT 'general',
+  `category_id`    INT          NOT NULL DEFAULT 0,
+  `category_label` VARCHAR(191) NOT NULL DEFAULT '',
+  `title`          VARCHAR(512) NOT NULL DEFAULT '',
+  `description`    MEDIUMTEXT   NULL,
+  `condition`      VARCHAR(32)  NOT NULL DEFAULT '',
+  `city`           VARCHAR(64)  NOT NULL DEFAULT '',
+  `est_value`      BIGINT       NULL,
+  `est_low`        BIGINT       NULL,
+  `est_high`       BIGINT       NULL,
+  `confidence`     TINYINT UNSIGNED NULL,
+  `ai_source`      VARCHAR(32)  NOT NULL DEFAULT '',
+  `market_group`   VARCHAR(64)  NOT NULL DEFAULT '',
+  `market_count`   INT          NOT NULL DEFAULT 0,
+  `market_stats`   JSON         NULL,
+  `user_id`        BIGINT UNSIGNED NULL,
+  `processed`      TINYINT      NOT NULL DEFAULT 0,
+  `created_at`     TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_scope_proc` (`scope`, `processed`, `id`),
+  KEY `idx_created`    (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+SQL,
+            <<<'SQL'
+CREATE TABLE IF NOT EXISTS `ai_memory` (
+  `id`           BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `scope`        VARCHAR(64)  NOT NULL DEFAULT 'general',
+  `summary`      TEXT         NULL,
+  `insights`     JSON         NULL,
+  `sample_count` INT          NOT NULL DEFAULT 0,
+  `last_log_id`  BIGINT UNSIGNED NOT NULL DEFAULT 0,
+  `model`        VARCHAR(64)  NOT NULL DEFAULT '',
+  `updated_at`   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `created_at`   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uniq_scope` (`scope`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+SQL,
+        ];
+    }
+}
+
 if (!function_exists('market_db_ensure_schema')) {
-    /** ساخت دیتابیس و جدول در صورت نبود (idempotent). */
+    /** ساخت دیتابیس و جدول‌ها در صورت نبود (idempotent). */
     function market_db_ensure_schema(): void
     {
         $name = market_db_name();
@@ -161,7 +217,11 @@ if (!function_exists('market_db_ensure_schema')) {
         $server->exec(
             'CREATE DATABASE IF NOT EXISTS `' . $name . '` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci'
         );
-        market_db_pdo()->exec(market_comp_schema_sql());
+        $pdo = market_db_pdo();
+        $pdo->exec(market_comp_schema_sql());
+        foreach (market_ai_schema_sql() as $sql) {
+            $pdo->exec($sql);
+        }
     }
 }
 
