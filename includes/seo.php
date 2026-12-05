@@ -361,6 +361,34 @@ function seo_province_duplicate_blocked(array $perCityCounts): bool {
 }
 
 /**
+ * شهرهایی که در یک دسته (و زیرشاخه‌هایش) حداقل «min» آگهی فعال دارند.
+ * برای لینک‌سازی متقابل «همان دسته در مکان‌های دیگر» (سند — بخش ۱۰ بند ۳):
+ * فقط شهرهایی برگردانده می‌شوند که صفحهٔ آن‌ها واجد آستانهٔ ایندکس است.
+ * خروجی: [['city' => name, 'n' => count], ...] مرتب‌شده نزولی.
+ */
+function seo_category_top_cities(array $catScopeIds, int $limit = 10, int $min = SWAAPIN_MIN_LISTINGS_FOR_INDEX): array {
+    $catScopeIds = array_values(array_filter(array_map('intval', $catScopeIds), static fn($c) => $c > 0));
+    if ($catScopeIds === []) {
+        return [];
+    }
+    $limit = max(1, min(50, $limit));
+    $min   = max(1, $min);
+    $catPh = implode(',', array_fill(0, count($catScopeIds), '?'));
+    try {
+        $rows = DB::fetchAll(
+            'SELECT l.city AS c, COUNT(*) AS n FROM listings l'
+            . ' WHERE ' . listing_public_sql('l') . " AND l.listing_mode != 'sell'"
+            . " AND l.city <> '' AND l.category_id IN ({$catPh})"
+            . ' GROUP BY l.city HAVING n >= ' . $min . ' ORDER BY n DESC LIMIT ' . $limit,
+            $catScopeIds
+        );
+    } catch (Throwable $e) {
+        return [];
+    }
+    return array_map(static fn($r) => ['city' => (string) $r['c'], 'n' => (int) $r['n']], $rows);
+}
+
+/**
  * آیا صفحه لیستی با «count» آگهی مجاز به ایندکس است؟
  * اگر قبلاً ایندکس شده باشد همیشه true؛ اگر مقصد تأییدشدهٔ نقشهٔ ۳۰۱ باشد
  * (مستقل از آستانه) true؛ در غیر این صورت با رسیدن به حداقل تعداد، ایندکس ثبت می‌شود.
@@ -446,18 +474,34 @@ function seo_clean_text(string $s, int $maxLen = 0): string {
     return $s;
 }
 
+/** وضعیت معامله آگهی برای تایتل/دیسکریپشن صفحات آگهی معامله‌شده یا منقضی (شیت — ردیف آگهی فروخته‌شده). */
+function seo_listing_status_word(array $listing): string {
+    $status = (string)($listing['status'] ?? 'active');
+    if ($status === 'traded')  { return 'معاوضه‌شده'; }
+    if ($status === 'sold')    { return 'فروخته‌شده'; }
+    if ($status === 'expired') { return 'منقضی‌شده'; }
+    return '';
+}
+
 /**
  * تایتل آگهی طبق شیت «قالب تایتل و H1»:
  * معاوضه → «معاوضه {عنوان} در {شهر}» · فروش → «فروش {عنوان} در {شهر}»
- * · هر دو → «فروش و معاوضه {عنوان} در {شهر}».
- * نام برند در انتهای تایتل نمی‌آید و «…» استفاده نمی‌شود؛ اگر عنوان بلند شد
- * ابتدا «در {شهر}» حذف می‌شود.
+ * · هر دو → «فروش و معاوضه {عنوان} در {شهر}» · معامله‌شده/منقضی → «{عنوان}؛ {وضعیت}».
+ * نام برند در انتهای تایتل نمی‌آید و «…» استفاده نمی‌شود؛ سقف طول ۶۰ کاراکتر است
+ * و در صورت طولانی‌بودن ابتدا «در {شهر}» و سپس در مرز کلمه کوتاه می‌شود.
  */
 function seo_listing_title(array $listing): string {
     $title   = seo_clean_text((string)($listing['title'] ?? ''));
     $catName = seo_clean_text((string)($listing['cat_name'] ?? ''));
     $city    = seo_clean_text((string)($listing['city'] ?? ''));
     $mode    = (string)($listing['listing_mode'] ?? 'swap');
+
+    $subject = ($title !== '' && $title !== '0') ? $title : trim($catName . ' مناسب');
+
+    $statusWord = seo_listing_status_word($listing);
+    if ($statusWord !== '') {
+        return seo_clean_text($subject . '؛ ' . $statusWord, 60);
+    }
 
     if ($mode === 'sell') {
         $prefix = 'فروش ';
@@ -466,89 +510,45 @@ function seo_listing_title(array $listing): string {
     } else {
         $prefix = 'معاوضه ';
     }
+    $base = $prefix . $subject;
 
-    $subject = ($title !== '' && $title !== '0') ? $title : trim($catName . ' مناسب');
-    $base    = $prefix . $subject;
-
-    if ($city === '') {
-        return $base;
+    if ($city !== '') {
+        $withCity = $base . ' در ' . $city;
+        if (mb_strlen($withCity) <= 60) {
+            return $withCity;
+        }
     }
-    $withCity = $base . ' در ' . $city;
-    // اگر خیلی طولانی شد، اول «در {شهر}» حذف می‌شود (بدون بریدن با «…»)
-    return mb_strlen($withCity) > 65 ? $base : $withCity;
+    // اگر باز هم بلند است، ابتدا «در {شهر}» حذف و در نهایت در مرز کلمه کوتاه می‌شود
+    return mb_strlen($base) <= 60 ? $base : seo_clean_text($base, 60);
 }
 
 function seo_listing_description(array $listing): string {
-    $title       = seo_clean_text((string)($listing['title'] ?? ''));
-    $catName     = seo_clean_text((string)($listing['cat_name']  ?? ''));
-    $city        = seo_clean_text((string)($listing['city']      ?? ''));
-    $want        = seo_clean_text((string)($listing['want_in_return'] ?? ''), 60);
-    $description = seo_clean_text((string)($listing['description'] ?? ''));
-    $condition   = seo_clean_text((string)($listing['condition'] ?? ''));
-    $mode        = (string)($listing['listing_mode'] ?? 'swap');
-    $value       = (float)($listing['estimated_value'] ?? 0);
+    $title   = seo_clean_text((string)($listing['title'] ?? ''));
+    $catName = seo_clean_text((string)($listing['cat_name'] ?? ''));
+    $city    = seo_clean_text((string)($listing['city'] ?? ''));
+    $mode    = (string)($listing['listing_mode'] ?? 'swap');
 
-    $sentences = [];
+    $short = ($title !== '' && $title !== '0') ? $title : ($catName !== '' ? $catName : 'کالا');
+    $loc   = $city !== '' ? ' در ' . $city : '';
+
+    $statusWord = seo_listing_status_word($listing);
+    if ($statusWord !== '') {
+        return seo_clean_text(
+            'وضعیت آگهی ' . $short . ' (' . $statusWord . ') و جزئیات ثبت‌شده آن را ببینید. '
+            . 'در صورت نمایش آگهی مشابه، آن را هم بررسی کنید.',
+            150
+        );
+    }
 
     if ($mode === 'sell') {
-        $head = 'خرید و فروش ';
+        $deal = 'فروش';
+    } elseif ($mode === 'both') {
+        $deal = 'فروش و معاوضه';
     } else {
-        $head = 'معاوضه ';
-    }
-    $head .= ($catName ?: 'کالا');
-    if ($city)  $head .= ' در ' . $city;
-    $sentences[] = $head . ' در پلتفرم سواَپین .';
-
-    if ($title && $title !== $catName) {
-        $sentences[] = 'عنوان آگهی: ' . $title . '.';
+        $deal = 'معاوضه';
     }
 
-    if ($want && $mode !== 'sell') {
-        $sentences[] = 'درخواست تعویض با: ' . $want . '.';
-    }
-
-    if ($condition && $condition !== 'good') {
-        $condMap = [
-            'new'         => 'نو',
-            'like_new'    => 'در حد نو',
-            'good'        => 'خوب',
-            'fair'        => 'قابل قبول',
-            'for_parts'   => 'قطعی',
-        ];
-        $c = $condMap[$condition] ?? $condition;
-        $sentences[] = 'وضعیت کالا: ' . $c . '.';
-    }
-
-    if ($value > 0) {
-        $toman = (int)round($value);
-        if ($toman >= 1_000_000) {
-            $sentences[] = 'ارزش تخمینی حدود ' . number_format($toman / 1_000_000, 1, '.', '') . ' میلیون تومان.';
-        } else {
-            $sentences[] = 'ارزش تخمینی حدود ' . number_format($toman) . ' تومان.';
-        }
-    }
-
-    if ($description !== '' && count($sentences) < 4) {
-        // بریدن با «…» ممنوع — در مرز کلمه کوتاه می‌شود
-        $extra = $description;
-        if (mb_strlen($extra) > 80) {
-            $cut = mb_substr($extra, 0, 80);
-            $sp  = mb_strrpos($cut, ' ');
-            $extra = ($sp !== false && $sp > 0) ? rtrim(mb_substr($cut, 0, $sp)) : $cut;
-        }
-        if (mb_strlen($extra) > 20) {
-            $sentences[] = $extra;
-        }
-    }
-
-    $out = implode(' ', $sentences);
-    if (mb_strlen($out) > 160) {
-        // بریدن با «…» ممنوع — در مرز کلمه کوتاه می‌شود
-        $cut = mb_substr($out, 0, 160);
-        $sp  = mb_strrpos($cut, ' ');
-        $out = ($sp !== false && $sp > 0) ? rtrim(mb_substr($cut, 0, $sp)) : $cut;
-    }
-    return $out;
+    return seo_clean_text('جزئیات آگهی ' . $short . $loc . ' را ببینید و شرایط ' . $deal . ' را بررسی کنید.', 150);
 }
 
 /**
@@ -672,4 +672,311 @@ function swaapin_fallback_listings(?array $locationRow, ?array $categoryRow, arr
         listing_card_prefetch($rows);
     }
     return ['rows' => $rows, 'title' => $title];
+}
+
+// ══════════════════════════════════════════════════════════════════════════════
+// سئوی آگهی غیرفعال (سند — Q17 / ردیف «آگهی منقضی» شیت تایتل)
+// منقضی/فروخته/معاوضه‌شده تا ۳۰ روز از تغییر وضعیت: پاسخ ۲۰۰ + noindex.
+// پس از مهلت: ۴۱۰، مگر مقصد ۳۰۱ تأییدشده‌ای ثبت شده باشد.
+// ══════════════════════════════════════════════════════════════════════════════
+
+if (!defined('SWAAPIN_LISTING_INACTIVE_WINDOW_DAYS')) {
+    define('SWAAPIN_LISTING_INACTIVE_WINDOW_DAYS', 30);
+}
+
+/** وضعیت‌هایی که وارد پنجرهٔ ۳۰روزهٔ «آگهی غیرفعال» می‌شوند (نه رد/حذف ادمین). */
+function swaapin_listing_is_inactive_status(string $status): bool {
+    return in_array($status, ['expired', 'traded', 'sold'], true);
+}
+
+/** زمان تقریبی تغییر وضعیت از active (ثانیه). در نبود status_changed_at از updated_at/created_at. */
+function swaapin_listing_inactive_since(array $listing): int {
+    foreach (['status_changed_at', 'updated_at', 'created_at'] as $col) {
+        $ts = strtotime((string) ($listing[$col] ?? ''));
+        if ($ts) {
+            return (int) $ts;
+        }
+    }
+    return 0;
+}
+
+/** آیا آگهی غیرفعال هنوز داخل پنجرهٔ ۳۰روزهٔ پاسخ ۲۰۰+noindex است؟ */
+function swaapin_listing_in_inactive_window(array $listing): bool {
+    $since = swaapin_listing_inactive_since($listing);
+    if ($since <= 0) {
+        // زمان نامشخص → محافظه‌کارانه در پنجره بمان تا ریدایرکت/۴۱۰ ناخواسته رخ ندهد.
+        return true;
+    }
+    return (time() - $since) < (SWAAPIN_LISTING_INACTIVE_WINDOW_DAYS * 86400);
+}
+
+/** مقصد ۳۰۱ تأییدشدهٔ آگهی (Q17). خانه یا مقصد نامعتبر پذیرفته نمی‌شود. */
+function swaapin_listing_redirect_target(int $listingId): ?string {
+    if ($listingId <= 0 || !db_has_table('listing_redirects')) {
+        return null;
+    }
+    try {
+        $row = DB::fetch('SELECT target_url FROM listing_redirects WHERE listing_id = ? LIMIT 1', [$listingId]);
+    } catch (Throwable $e) {
+        return null;
+    }
+    $url = trim((string) ($row['target_url'] ?? ''));
+    if ($url === '') {
+        return null;
+    }
+    if (!(str_starts_with($url, '/') || str_starts_with($url, 'http://') || str_starts_with($url, 'https://'))) {
+        return null;
+    }
+    // مقصد باید یک صفحهٔ مشخص (نه خانه) باشد؛ خانه/دستهٔ نامرتبط مجاز نیست.
+    $path = trim((string) parse_url($url, PHP_URL_PATH), '/');
+    if ($path === '') {
+        return null;
+    }
+    return $url;
+}
+
+/**
+ * آیا مسیر یک صفحهٔ لیستی ایندکس‌پذیر است؟ (فقط بررسی، بدون ثبت ایندکس)
+ */
+function seo_list_path_indexable(string $path, int $count, int $min = SWAAPIN_MIN_LISTINGS_FOR_INDEX): bool {
+    $path = seo_normalize_index_path($path);
+    if ($path === '') {
+        return false;
+    }
+    if (seo_page_indexed_at($path) !== null) {
+        return true;
+    }
+    if (seo_is_legacy_destination_path($path)) {
+        return true;
+    }
+    return $count >= $min;
+}
+
+/** شمارش آگهی‌های فعال یک دامنهٔ مکان+دسته (+برند) — برای سنجش ایندکس‌پذیری مقصد. */
+function swaapin_listing_scope_count(?array $locationRow, int $categoryId, ?array $brandNode = null): int {
+    $where  = [listing_public_sql('l')];
+    $params = [];
+    if ($categoryId > 0) {
+        $scope = function_exists('swaapin_category_descendant_ids') ? swaapin_category_descendant_ids($categoryId) : [];
+        if (empty($scope)) {
+            $scope = [$categoryId];
+        }
+        $scope = array_values(array_unique(array_map('intval', $scope)));
+        $where[] = 'l.category_id IN (' . implode(',', array_fill(0, count($scope), '?')) . ')';
+        foreach ($scope as $sid) {
+            $params[] = $sid;
+        }
+    }
+    if ($locationRow && function_exists('swaapin_location_filter')) {
+        $filt = swaapin_location_filter($locationRow);
+        if (!empty($filt['cities'])) {
+            $where[] = 'l.city IN (' . implode(',', array_fill(0, count($filt['cities']), '?')) . ')';
+            foreach ($filt['cities'] as $cityName) {
+                $params[] = $cityName;
+            }
+        }
+    }
+    if ($brandNode && !empty($brandNode['id']) && db_has_column('listings', 'brand_id')) {
+        $where[]  = 'l.brand_id = ?';
+        $params[] = (int) $brandNode['id'];
+    }
+    try {
+        $row = DB::fetch('SELECT COUNT(*) AS c FROM listings l WHERE ' . implode(' AND ', $where), $params);
+        return (int) ($row['c'] ?? 0);
+    } catch (Throwable $e) {
+        return 0;
+    }
+}
+
+/**
+ * دقیق‌ترین مقصد لیستی ایندکس‌پذیر مرتبط با آگهی برای لینک «مشاهده همهٔ آگهی‌های …».
+ * ترتیب از دقیق به گسترده: برند+دسته در مکان → دسته در مکان → برند+دسته کشور → دسته کشور.
+ * خروجی: ['url' => string, 'label' => string] یا null.
+ */
+function swaapin_listing_related_target(array $listing): ?array {
+    $catSlug = trim((string) ($listing['cat_slug'] ?? ''));
+    $catName = trim((string) ($listing['cat_name'] ?? ''));
+    $catId   = (int) ($listing['category_id'] ?? 0);
+    if ($catSlug === '' || $catId <= 0) {
+        return null;
+    }
+
+    // نردبان مکان از نزدیک به دور: شهر ← استان (سلسله‌مراتب جدول مکان، A03.1)
+    $ladder = [];
+    $locRow = null;
+    if (!empty($listing['city']) && function_exists('swaapin_location_by_name')) {
+        $locRow = swaapin_location_by_name((string) $listing['city'], 'city')
+            ?? swaapin_location_by_name((string) $listing['city'], 'province');
+    }
+    if ($locRow && function_exists('swaapin_location_ancestors')) {
+        foreach (array_reverse(swaapin_location_ancestors($locRow)) as $anc) {
+            $lvl = (string) ($anc['level'] ?? '');
+            if ($lvl === 'city' || $lvl === 'province') {
+                $ladder[] = $anc;
+            }
+        }
+    }
+
+    $brandNode = null;
+    $brandId   = (int) ($listing['brand_id'] ?? 0);
+    if ($brandId > 0 && function_exists('swaapin_catalog_node_by_id')) {
+        $brandNode = swaapin_catalog_node_by_id($brandId, $catId, 'brand');
+    }
+    $catRow = ['slug' => $catSlug, 'name' => $catName];
+
+    // ساخت کاندیدها از دقیق به گسترده
+    $candidates = [];
+    foreach ($ladder as $anc) {
+        if ($brandNode && function_exists('swaapin_catalog_url')) {
+            $candidates[] = ['url' => swaapin_catalog_url($anc, $catRow, [$brandNode]), 'loc' => $anc, 'brand' => true];
+        }
+        $candidates[] = [
+            'url'   => rtrim(swaapin_location_url($anc), '/') . '/' . rawurlencode($catSlug),
+            'loc'   => $anc,
+            'brand' => false,
+        ];
+    }
+    if ($brandNode && function_exists('swaapin_catalog_url')) {
+        $candidates[] = ['url' => swaapin_catalog_url(null, $catRow, [$brandNode]), 'loc' => null, 'brand' => true];
+    }
+    $candidates[] = [
+        'url'   => rtrim(APP_URL, '/') . '/iran/' . rawurlencode($catSlug),
+        'loc'   => null,
+        'brand' => false,
+    ];
+
+    foreach ($candidates as $cand) {
+        $path  = (string) parse_url($cand['url'], PHP_URL_PATH);
+        $count = swaapin_listing_scope_count($cand['loc'], $catId, $cand['brand'] ? $brandNode : null);
+        if (seo_list_path_indexable($path, $count)) {
+            $locName = $cand['loc'] ? (' در ' . (string) $cand['loc']['name']) : '';
+            $label   = 'مشاهده همهٔ آگهی‌های ' . ($catName !== '' ? $catName : 'مرتبط') . $locName;
+            return ['url' => $cand['url'], 'label' => $label];
+        }
+    }
+    return null;
+}
+
+/**
+ * آگهی‌های مشابه بر پایهٔ دقیق‌ترین سطح موجود (سند — A12 + A03.1):
+ * دستهٔ برگ + برند/مدل + محله → دسته + برند/مدل در شهر → دسته در شهر → دسته در کل کشور.
+ * آگهی‌های فعال و تأییدشدهٔ غیر از خودِ آگهی برگردانده می‌شوند.
+ */
+function swaapin_related_listings_tiered(array $listing, int $need = 4, array $excludeIds = []): array {
+    $need  = max(1, min(12, $need));
+    $catId = (int) ($listing['category_id'] ?? 0);
+    if ($catId <= 0) {
+        return [];
+    }
+
+    $scope = function_exists('swaapin_category_descendant_ids') ? swaapin_category_descendant_ids($catId) : [];
+    if (empty($scope)) {
+        $scope = [$catId];
+    }
+    $scope = array_values(array_unique(array_map('intval', $scope)));
+
+    $brandId = (int) ($listing['brand_id'] ?? 0);
+    $modelId = (int) ($listing['model_id'] ?? 0);
+    $hood    = trim((string) ($listing['neighborhood'] ?? ''));
+
+    // شهرهای مؤثر (A03.1): نام شهر آگهی یا فرزندان مکان اگر سطح بالاتر باشد
+    $cityNames = [];
+    if (!empty($listing['city']) && function_exists('swaapin_location_by_name')) {
+        $loc = swaapin_location_by_name((string) $listing['city'], 'city')
+            ?? swaapin_location_by_name((string) $listing['city'], 'province')
+            ?? swaapin_location_by_name((string) $listing['city'], 'region');
+        if ($loc && function_exists('swaapin_location_filter')) {
+            $cityNames = swaapin_location_filter($loc)['cities'] ?? [];
+        }
+        if (empty($cityNames)) {
+            $cityNames = [(string) $listing['city']];
+        }
+    }
+
+    $tiers = [
+        ['brand' => $brandId, 'model' => $modelId, 'cities' => [],         'hood' => $hood], // دقیق‌ترین
+        ['brand' => $brandId, 'model' => $modelId, 'cities' => $cityNames, 'hood' => ''],
+        ['brand' => 0,        'model' => 0,        'cities' => $cityNames, 'hood' => ''],
+        ['brand' => 0,        'model' => 0,        'cities' => [],         'hood' => ''],
+    ];
+
+    $rows    = [];
+    $seen    = [];
+    $usedSig = [];
+    foreach ($excludeIds as $eid) {
+        $seen[(int) $eid] = true;
+    }
+    $seen[(int) ($listing['id'] ?? 0)] = true;
+
+    foreach ($tiers as $tier) {
+        if (count($rows) >= $need) {
+            break;
+        }
+        $sig = implode('|', [$tier['brand'], $tier['model'], implode(',', $tier['cities']), $tier['hood']]);
+        if (isset($usedSig[$sig])) {
+            continue;
+        }
+        $usedSig[$sig] = true;
+
+        $where  = [listing_public_sql('l')];
+        $params = [];
+        $where[] = 'l.category_id IN (' . implode(',', array_fill(0, count($scope), '?')) . ')';
+        foreach ($scope as $sid) {
+            $params[] = $sid;
+        }
+        if ($tier['brand'] > 0 && db_has_column('listings', 'brand_id')) {
+            $where[]  = 'l.brand_id = ?';
+            $params[] = $tier['brand'];
+        }
+        if ($tier['model'] > 0 && db_has_column('listings', 'model_id')) {
+            $where[]  = 'l.model_id = ?';
+            $params[] = $tier['model'];
+        }
+        if (!empty($tier['cities'])) {
+            $where[] = 'l.city IN (' . implode(',', array_fill(0, count($tier['cities']), '?')) . ')';
+            foreach ($tier['cities'] as $cityName) {
+                $params[] = $cityName;
+            }
+        }
+        if ($tier['hood'] !== '' && db_has_column('listings', 'neighborhood')) {
+            $where[]  = 'l.neighborhood = ?';
+            $params[] = $tier['hood'];
+        }
+        if ($seen) {
+            $where[] = 'l.id NOT IN (' . implode(',', array_fill(0, count($seen), '?')) . ')';
+            foreach (array_keys($seen) as $sid) {
+                $params[] = (int) $sid;
+            }
+        }
+        $params[] = $need - count($rows);
+        try {
+            $got = DB::fetchAll(
+                'SELECT l.*, u.name AS seller_name, u.avatar AS seller_avatar, u.rating AS seller_rating,
+                        u.city AS seller_city, c.name AS cat_name, c.slug AS cat_slug,
+                        (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
+                 FROM listings l
+                 JOIN users u ON u.id = l.user_id
+                 JOIN categories c ON c.id = l.category_id
+                 WHERE ' . implode(' AND ', $where) . '
+                 ORDER BY l.created_at DESC, l.id DESC
+                 LIMIT ?',
+                $params
+            );
+        } catch (Throwable $e) {
+            $got = [];
+        }
+        foreach ($got as $g) {
+            $gid = (int) $g['id'];
+            if (isset($seen[$gid])) {
+                continue;
+            }
+            $seen[$gid] = true;
+            $rows[]     = $g;
+        }
+    }
+
+    if (!empty($rows)) {
+        listing_card_prefetch($rows);
+    }
+    return $rows;
 }

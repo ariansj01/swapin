@@ -192,7 +192,7 @@
     <div class="home-sidebar-menu">
       <a href="<?= APP_URL ?>/app">نصب اپلیکیشن</a>
       <span class="home-sidebar-menu__dot"></span>
-      <a href="<?= APP_URL ?>/blog">بلاگ</a>
+      <a href="<?= APP_URL ?>/blog/">بلاگ</a>
       <span class="home-sidebar-menu__dot"></span>
       <a href="<?= APP_URL ?>/ai/chat">جستجوی هوشمند</a>
     </div>

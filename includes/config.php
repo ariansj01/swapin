@@ -698,6 +698,33 @@ if ($shouldMigrate) {
             swapin_debug_log('migration-error-listing-want-location-id', ['msg' => $e->getMessage()]);
         }
     }
+    if (!in_array('status_changed_at', $listingsColumns)) {
+        try {
+            DB::query("ALTER TABLE `listings` ADD COLUMN `status_changed_at` DATETIME DEFAULT NULL COMMENT 'When status last changed away from active (SEO 30-day window, Q17)' AFTER `status`");
+        } catch (Throwable $e) {
+            swapin_debug_log('migration-error-listing-status-changed-at', ['msg' => $e->getMessage()]);
+        }
+    }
+    // نگاشت ریدایرکت ۳۰۱ تأییدشدهٔ آگهی‌های غیرفعال (سند — Q17): آگهی → مقصد ۲۰۰ ایندکس‌پذیر.
+    if (!db_has_table('listing_redirects')) {
+        try {
+            DB::query("
+                CREATE TABLE `listing_redirects` (
+                    `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                    `listing_id` INT UNSIGNED NOT NULL,
+                    `target_url` VARCHAR(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+                    `reason` VARCHAR(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+                    `approved_by` INT UNSIGNED DEFAULT NULL,
+                    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                    `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                    PRIMARY KEY (`id`),
+                    UNIQUE KEY `uq_listing_redirect_listing` (`listing_id`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+            ");
+        } catch (Throwable $e) {
+            swapin_debug_log('migration-error-listing-redirects-create', ['msg' => $e->getMessage()]);
+        }
+    }
     if (!db_has_index('listings', 'idx_listing_catalog') && db_has_column('listings', 'brand_id')) {
         try {
             DB::query('ALTER TABLE `listings` ADD KEY `idx_listing_catalog` (`brand_id`, `model_id`, `trim_id`)');
@@ -1955,15 +1982,40 @@ function auto_expire_listings(): int {
             ['active', 'reserved', 'expired', 'traded', 'deleted', 'inactive', 'sold', 'paused', 'draft'],
             'active'
         );
+        // ثبت زمان تغییر وضعیت برای شروع پنجرهٔ ۳۰روزهٔ سئوی آگهی غیرفعال (سند — Q17).
+        $changedAt = db_has_column('listings', 'status_changed_at') ? ', status_changed_at = NOW()' : '';
         $stmt = DB::query(
             "UPDATE listings
-             SET status = 'expired', updated_at = NOW()
+             SET status = 'expired', updated_at = NOW(){$changedAt}
              WHERE status = 'active' AND created_at < DATE_SUB(NOW(), INTERVAL 60 DAY)"
         );
         return $stmt->rowCount();
     } catch (Throwable $e) {
         swapin_debug_log('auto-expire-listings', ['msg' => $e->getMessage()]);
         return 0;
+    }
+}
+
+/**
+ * تغییر وضعیت آگهی با ثبت زمان تغییر (سند — Q17).
+ * خروجی از «active» → تنظیم status_changed_at = NOW()؛ بازگشت به «active» → پاک‌سازی آن.
+ */
+function swaapin_set_listing_status(int $listingId, string $status): void {
+    if ($listingId <= 0 || $status === '') {
+        return;
+    }
+    try {
+        if (db_has_column('listings', 'status_changed_at')) {
+            if ($status === 'active') {
+                DB::query('UPDATE listings SET status = ?, status_changed_at = NULL, updated_at = NOW() WHERE id = ?', [$status, $listingId]);
+            } else {
+                DB::query('UPDATE listings SET status = ?, status_changed_at = NOW(), updated_at = NOW() WHERE id = ?', [$status, $listingId]);
+            }
+        } else {
+            DB::query('UPDATE listings SET status = ?, updated_at = NOW() WHERE id = ?', [$status, $listingId]);
+        }
+    } catch (Throwable $e) {
+        swapin_debug_log('set-listing-status', ['id' => $listingId, 'status' => $status, 'msg' => $e->getMessage()]);
     }
 }
 

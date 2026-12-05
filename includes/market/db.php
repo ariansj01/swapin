@@ -259,50 +259,101 @@ if (!function_exists('market_dt')) {
     }
 }
 
+if (!function_exists('market_item_title')) {
+    /** عنوان ردیف صرف‌نظر از منبع (دیوار/شیپور/ایسام/ترب/باسلام/دیجی‌کالا). */
+    function market_item_title(array $it): string
+    {
+        return (string) ($it['title'] ?? $it['productName'] ?? $it['titleFa'] ?? '');
+    }
+}
+
+if (!function_exists('market_norm_price')) {
+    /**
+     * استخراج قیمت + واحد آن از ردیف خام. قیمت‌های ریالی (دیجی‌کالا) به تومان
+     * تبدیل می‌شوند تا همه‌ی منابع یک واحد داشته باشند.
+     *
+     * @return array{0:?int,1:string}
+     */
+    function market_norm_price(array $it): array
+    {
+        $p = market_int_or_null(
+            $it['price'] ?? $it['currentPrice'] ?? $it['buyNowPrice'] ?? $it['lowPriceToman'] ?? $it['priceToman'] ?? null
+        );
+        $currency = trim((string) ($it['currency'] ?? ''));
+        if ($p !== null && in_array(mb_strtoupper($currency), ['IRR', 'RIAL', 'ریال'], true)) {
+            return [(int) round($p / 10), 'تومان']; // ریال → تومان
+        }
+        return [$p, $currency];
+    }
+}
+
 if (!function_exists('market_normalize_item')) {
     /**
      * تبدیل یک ردیف خام آگهی برچین/سایت به آرایه‌ی ستون‌های market_comps.
      *
      * @param array<string,mixed> $it
-     * @param string $source منبع (divar / swaapin)
+     * @param string $source منبع (divar / sheypoor / esam / torob / basalam / digikala)
      * @param string $group دسته‌ی اصلی درخواستی (mobile-phones / cars / real-estate)
      * @return array<string,mixed>|null در صورت نبود adId مقدار null برمی‌گرداند.
      */
     function market_normalize_item(array $it, string $source, string $group = ''): ?array
     {
-        $adId = trim((string) ($it['adId'] ?? ''));
+        $adId = trim((string) (
+            $it['adId'] ?? $it['listingId'] ?? $it['productSku'] ?? $it['productId'] ?? $it['offerId'] ?? ''
+        ));
         if ($adId === '') {
             return null;
         }
 
-        $cat  = is_array($it['category'] ?? null) ? $it['category'] : [];
+        $catRaw = $it['category'] ?? null;
+        // دیجی‌کالا: مسیر دسته در categoryPath (آرایه) است، نه category.
+        if ($catRaw === null && isset($it['categoryPath']) && is_array($it['categoryPath'])) {
+            $catRaw = implode(' > ', array_map('strval', $it['categoryPath']));
+        }
+        $cat  = is_array($catRaw) ? $catRaw : [];
         $loc  = is_array($it['location'] ?? null) ? $it['location'] : [];
-        $path = is_array($cat['path'] ?? null) ? implode(' / ', array_map('strval', $cat['path'])) : '';
         $attrs = (isset($it['attributes']) && is_array($it['attributes']))
             ? json_encode($it['attributes'], JSON_UNESCAPED_UNICODE)
             : null;
+        [$priceVal, $priceCur] = market_norm_price($it);
+
+        if (is_string($catRaw) && trim($catRaw) !== '') {
+            // شیپور: category یک رشته‌ی مسیر است، مثل «موبایل، تبلت و لوازم > موبایل و تبلت > شیائومی».
+            $path     = trim($catRaw);
+            $segments = array_values(array_filter(
+                array_map('trim', preg_split('/[>|\\/]+/u', $path) ?: []),
+                static fn($s): bool => $s !== ''
+            ));
+            $slug = '';
+            $name = $segments !== [] ? (string) end($segments) : '';
+        } else {
+            // دیوار: category آبجکتی با slug/path/nameFa است.
+            $path = is_array($cat['path'] ?? null) ? implode(' / ', array_map('strval', $cat['path'])) : '';
+            $slug = (string) ($cat['slug'] ?? '');
+            $name = (string) ($cat['nameFa'] ?? '');
+        }
 
         return [
             'source'        => $source,
             'ad_id'         => $adId,
-            'url'           => (string) ($it['url'] ?? $it['sourceUrl'] ?? ''),
+            'url'           => (string) ($it['url'] ?? $it['sourceUrl'] ?? $it['productUrl'] ?? ''),
             'category_group' => $group,
-            'category_slug' => (string) ($cat['slug'] ?? ''),
-            'category_name' => mb_substr((string) ($cat['nameFa'] ?? ''), 0, 191),
+            'category_slug' => $slug,
+            'category_name' => mb_substr($name, 0, 191),
             'category_path' => mb_substr($path, 0, 512),
-            'title'         => mb_substr((string) ($it['title'] ?? ''), 0, 512),
+            'title'         => mb_substr(market_item_title($it), 0, 512),
             'description'   => isset($it['description']) ? (string) $it['description'] : null,
-            'price'         => market_int_or_null($it['price'] ?? null),
-            'price_type'    => (string) ($it['priceType'] ?? ''),
-            'currency'      => (string) ($it['currency'] ?? ''),
+            'price'         => $priceVal,
+            'price_type'    => (string) ($it['priceType'] ?? $it['listingType'] ?? ''),
+            'currency'      => $priceCur,
             'deposit'       => market_int_or_null($it['deposit'] ?? null),
             'rent'          => market_int_or_null($it['rent'] ?? null),
-            'city'          => (string) ($it['city'] ?? ''),
+            'city'          => (string) ($it['city'] ?? $it['vendorCity'] ?? $loc['city'] ?? ''),
             'district'      => (string) ($it['district'] ?? ''),
             'lat'           => isset($loc['lat']) ? (float) $loc['lat'] : null,
             'lng'           => isset($loc['lng']) ? (float) $loc['lng'] : null,
             'seller_type'   => (string) ($it['seller']['type'] ?? ''),
-            'image_count'   => (int) ($it['imageCount'] ?? 0),
+            'image_count'   => (int) ($it['imageCount'] ?? (is_array($it['images'] ?? null) ? count($it['images']) : 0)),
             'attributes'    => $attrs,
             'posted_at'     => market_dt($it['postedAt'] ?? null),
             'listed_at'     => market_dt($it['listedAt'] ?? null),

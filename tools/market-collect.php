@@ -41,13 +41,19 @@ $cfg = [
     'run'        => false,
     'schema'     => false,
     'json'       => false,
+    'actor'      => '',
+    'source'     => '',
     'category'   => 'mobile-phones,cars,real-estate',
     'city'       => 'tehran',
     'allCities'  => false,
     'items'      => 50,
     'query'      => '',
+    'listing'    => 'all',
+    'status'     => 'active',
+    'sort'       => 'ending_soon',
     'details'    => true,
     'images'     => false,
+    'proxy'      => '',
     'wait'       => 90,
     'maxSeconds' => 900,
     'sleep'      => 4,
@@ -76,11 +82,17 @@ foreach (array_slice($argv, 1) as $arg) {
         $key = $m[1];
         $val = $m[2] ?? '1';
         switch ($key) {
+            case 'actor':     $cfg['actor'] = trim($val); break;
+            case 'source':    $cfg['source'] = trim($val); break;
             case 'category':  $cfg['category'] = trim($val); break;
             case 'city':      $cfg['city'] = trim($val); break;
             case 'items':     $cfg['items'] = max(1, min(1000, (int) $val)); break;
             case 'query':     $cfg['query'] = trim($val); break;
+            case 'listing':   $cfg['listing'] = trim($val); break;
+            case 'status':    $cfg['status'] = trim($val); break;
+            case 'sort':      $cfg['sort'] = trim($val); break;
             case 'details':   $cfg['details'] = ($val !== '0'); break;
+            case 'proxy':     $cfg['proxy'] = trim($val); break;
             case 'wait':      $cfg['wait'] = max(0, min(90, (int) $val)); break;
             case 'max-seconds': $cfg['maxSeconds'] = max(30, (int) $val); break;
             case 'sleep':     $cfg['sleep'] = max(1, (int) $val); break;
@@ -109,7 +121,9 @@ if ($key === '') {
     exit(1);
 }
 
-$actor = barchin_divar_actor();
+$actor = $cfg['actor'] !== '' ? $cfg['actor'] : barchin_divar_actor();
+$cfg['actor'] = $actor;
+$source = $cfg['source'] !== '' ? $cfg['source'] : preg_replace('/-scraper$/', '', $actor);
 
 if ($cfg['schema']) {
     $schema = barchin_actor_schema($actor);
@@ -214,10 +228,19 @@ for ($round = 1; $round <= $totalRounds; $round++) {
             }
 
             try {
+                $runOpts = ['wait' => $cfg['wait'], 'sleep' => $cfg['sleep']];
+                // انتخاب استخر پروکسی (datacenter ارزان‌تر است: ۱ کردیت/صفحه).
+                if ((string) $cfg['proxy'] !== '') {
+                    $runOpts['proxy'] = (string) $cfg['proxy'];
+                }
+                // پارامتر country مخصوص اکتور دیوار است؛ برای اکتورهای دیگر ارسال نمی‌شود.
+                if (str_contains($actor, 'divar')) {
+                    $runOpts['country'] = $cfg['country'];
+                }
                 $result = barchin_actor_wait(
                     $actor,
                     $input,
-                    ['wait' => $cfg['wait'], 'country' => $cfg['country'], 'sleep' => $cfg['sleep']],
+                    $runOpts,
                     $cfg['maxSeconds']
                 );
             } catch (RuntimeException $e) {
@@ -265,7 +288,7 @@ for ($round = 1; $round <= $totalRounds; $round++) {
         $items = barchin_run_items($result);
 
         $runId = (string) ($result['run_id'] ?? '');
-        $file = save_dataset($cfg['out'], 'divar', $category, $runId, $result, $items);
+        $file = save_dataset($cfg['out'], $source, $category, $runId, $result, $items, $actor);
 
         if (!$cfg['json']) {
             printf(
@@ -310,12 +333,170 @@ foreach ($summary as $cat => $s) {
 exit(0);
 
 /**
+ * نگاشت «دسته‌ی کانونی سواپین» به اسلاگ اختصاصی هر اکتور.
+ * (اسلاگ شیپور با دیوار تفاوت دارد.)
+ */
+function actor_category_slug(string $actor, string $group): string
+{
+    $map = [
+        'sheypoor-scraper' => [
+            'mobile-phones' => 'mobile-tablet',
+            'cars'          => 'vehicles',
+            'real-estate'   => 'real-estate',
+        ],
+        // ایسام با «نام دسته‌ی سطح‌بالا» کار می‌کند، نه اسلاگ.
+        'esam-scraper' => [
+            'mobile-phones' => 'موبایل و تبلت',
+            'cars'          => 'خودرو',
+            'real-estate'   => 'املاک',
+        ],
+    ][$actor] ?? [];
+    return $map[$group] ?? $group;
+}
+
+/**
+ * اکتورهای غیر دیوار/شیپور (ایسام) قرارداد ورودی/خروجی متفاوتی دارند.
+ */
+function is_esam_actor(array $cfg): bool
+{
+    return str_contains((string) $cfg['actor'], 'esam');
+}
+
+/**
+ * اکتور ترب (فهرست محصولات) قرارداد متفاوتی دارد (categoryId/query/sort).
+ */
+function is_torob_actor(array $cfg): bool
+{
+    return str_contains((string) $cfg['actor'], 'torob');
+}
+
+/**
+ * نگاشت «دسته‌ی کانونی سواپین» به شناسه‌ی عددی دسته در ترب (۰ = بدون نگاشت).
+ * شناسه‌ها از torob.com/browse/{id}/ گرفته شده‌اند.
+ */
+function torob_category_id(string $group): int
+{
+    return [
+        'mobile-phones' => 94,   // گوشی موبایل
+        'cars'          => 167,  // خودرو
+    ][$group] ?? 0;
+}
+
+/** نگاشت ترتیب نتایج به مقادیر مجاز ترب (popularity|price_asc|price_desc). */
+function torob_sort(string $sort): string
+{
+    return in_array($sort, ['popularity', 'price_asc', 'price_desc'], true) ? $sort : 'popularity';
+}
+
+/**
+ * اکتور مرور دسته‌ی باسلام (خروجی: پیشنهادهای تک‌فروشنده با قیمت/غرفه/شهر).
+ */
+function is_basalam_category_actor(array $cfg): bool
+{
+    return str_contains((string) $cfg['actor'], 'basalam-category-browser');
+}
+
+/** نگاشت «دسته‌ی کانونی سواپین» به کلیدواژه‌ی جست‌وجوی باسلام. */
+function basalam_keyword(string $group): string
+{
+    return [
+        'mobile-phones' => 'گوشی موبایل',
+        'cars'          => 'خودرو',
+    ][$group] ?? '';
+}
+
+/**
+ * اکتور دیجی‌کالا (خروجی: محصول با قیمت/برند/مشخصات — اکثراً نو).
+ */
+function is_digikala_actor(array $cfg): bool
+{
+    return str_contains((string) $cfg['actor'], 'digikala');
+}
+
+/** نگاشت «دسته‌ی کانونی سواپین» به اسلاگ دسته‌ی دیجی‌کالا (خالی = بدون نگاشت). */
+function digikala_category_slug(string $group): string
+{
+    return [
+        'mobile-phones' => 'گوشی-موبایل',
+    ][$group] ?? '';
+}
+
+/** نگاشت ترتیب نتایج به مقادیر مجاز دیجی‌کالا (default: bestselling). */
+function digikala_sort(string $sort): string
+{
+    $allowed = ['relevance', 'newest', 'bestselling', 'price_asc', 'price_desc', 'most_viewed'];
+    return in_array($sort, $allowed, true) ? $sort : 'bestselling';
+}
+
+/**
  * ساخت ورودی اکتور از تنظیمات خط فرمان.
  */
 function build_input(array $cfg, string $category, array $cities): array
 {
+    if (is_digikala_actor($cfg)) {
+        // دیجی‌کالا: categorySlug یا q (عبارت جست‌وجو) / sort / فقط کالاهای موجود.
+        $input = [
+            'maxItems'      => (int) $cfg['items'],
+            'sort'          => digikala_sort((string) $cfg['sort']),
+            'onlyAvailable' => true,
+        ];
+        if ($cfg['query'] !== '') {
+            $input['query'] = (string) $cfg['query'];
+        } else {
+            $slug = digikala_category_slug($category);
+            if ($slug !== '') { // فقط نگاشت‌های شناخته‌شده ارسال می‌شوند
+                $input['categorySlug'] = $slug;
+            }
+        }
+        return $input;
+    }
+
+    if (is_basalam_category_actor($cfg)) {
+        // باسلام: keyword (عبارت جست‌وجو) / maxItems — بدون cities.
+        $input = ['maxItems' => (int) $cfg['items']];
+        $keyword = $cfg['query'] !== '' ? (string) $cfg['query'] : basalam_keyword($category);
+        if ($keyword !== '') {
+            $input['keyword'] = $keyword;
+        }
+        return $input;
+    }
+
+    if (is_torob_actor($cfg)) {
+        // ترب: categoryId (شناسه‌ی عددی) / query / sort (popularity|price_asc|price_desc).
+        $input = [
+            'maxItems' => (int) $cfg['items'],
+            'sort'     => torob_sort((string) $cfg['sort']),
+        ];
+        $cid = torob_category_id($category);
+        if ($cid > 0) { // فقط نگاشت‌های شناخته‌شده ارسال می‌شوند
+            $input['categoryId'] = $cid;
+        }
+        if ($cfg['query'] !== '') {
+            $input['query'] = $cfg['query'];
+        }
+        return $input;
+    }
+
+    if (is_esam_actor($cfg)) {
+        // ایسام: categories (نام فارسی) / query / listingType / status / sort — بدون cities.
+        $input = [
+            'maxItems'    => (int) $cfg['items'],
+            'listingType' => (string) $cfg['listing'],
+            'status'      => (string) $cfg['status'],
+            'sort'        => (string) $cfg['sort'],
+        ];
+        $name = actor_category_slug((string) $cfg['actor'], $category);
+        if ($name !== $category) { // فقط نگاشت‌های شناخته‌شده ارسال می‌شوند
+            $input['categories'] = [$name];
+        }
+        if ($cfg['query'] !== '') {
+            $input['query'] = $cfg['query'];
+        }
+        return $input;
+    }
+
     $input = [
-        'category' => $category,
+        'category' => actor_category_slug((string) $cfg['actor'], $category),
         'maxItems' => (int) $cfg['items'],
         'includeDetails' => (bool) $cfg['details'],
         'includeImages' => (bool) $cfg['images'],
@@ -324,7 +505,11 @@ function build_input(array $cfg, string $category, array $cities): array
         $input['query'] = $cfg['query'];
     }
     if ($cfg['allCities']) {
-        $input['allCities'] = true;
+        // دیوار پارامتر اختصاصی allCities دارد؛ بقیه (مثل شیپور) با خالی گذاشتن cities
+        // کل کشور را برمی‌گردانند.
+        if (str_contains((string) $cfg['actor'], 'divar')) {
+            $input['allCities'] = true;
+        }
     } elseif ($cities !== []) {
         $input['cities'] = $cities;
     }
@@ -334,7 +519,7 @@ function build_input(array $cfg, string $category, array $cities): array
 /**
  * ذخیره‌ی نتیجه‌ی خام اجرا در storage/market_raw.
  */
-function save_dataset(string $root, string $source, string $category, string $runId, array $result, array $items): string
+function save_dataset(string $root, string $source, string $category, string $runId, array $result, array $items, string $actor = ''): string
 {
     $dir = $root . '/' . $source . '/' . preg_replace('/[^a-z0-9_-]+/i', '-', $category);
     if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
@@ -347,7 +532,7 @@ function save_dataset(string $root, string $source, string $category, string $ru
 
     $payload = [
         'source' => $source,
-        'actor' => barchin_divar_actor(),
+        'actor' => $actor !== '' ? $actor : barchin_divar_actor(),
         'category' => $category,
         'run_id' => $runId,
         'fetched_at' => date('c'),
@@ -401,7 +586,9 @@ function print_help(): void
   php tools/market-collect.php [گزینه‌ها]
 
 گزینه‌ها:
-  --category=a,b,c   اسلاگ دسته‌ها (پیش‌فرض: mobile-phones,cars,real-estate)
+  --actor=اسلاگ     اسلاگ اکتور برچین (پیش‌فرض: divar-scraper؛ برای شیپور: sheypoor-scraper)
+  --source=نام      نام منبع برای پوشه/دیتابیس (پیش‌فرض: مشتق‌شده از اکتور: divar/sheypoor)
+  --category=a,b,c   دسته‌های کانونی (پیش‌فرض: mobile-phones,cars,real-estate)
   --city=tehran      شهرها با کاما (پیش‌فرض: tehran)
   --all-cities       جست‌وجو در کل کشور (جای --city)
   --items=N          حداکثر تعداد ردیف هر دسته (۱ تا ۱۰۰۰، پیش‌فرض ۵۰)
@@ -424,6 +611,8 @@ function print_help(): void
   --help             همین راهنما
 
 اسلاگ دسته‌ها روی دیوار: mobile-phones (دیجیتال) | cars (خودرو) | real-estate (املاک)
+اسلاگ دسته‌ها روی شیپور: mobile-tablet (دیجیتال) | vehicles (خودرو) | real-estate (املاک)
+(با --actor=sheypoor-scraper همین دسته‌های کانونی به‌طور خودکار به اسلاگ شیپور نگاشت می‌شوند.)
 
 TXT;
 }

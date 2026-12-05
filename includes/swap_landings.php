@@ -89,14 +89,14 @@ function swaapin_ensure_swap_settings_table(): void {
 /** قالب‌های پیش‌فرض تایتل/H1 طبق سند (جایگزین‌شوها: {location} {category} {brand} {model} {x} {y}). */
 function swaapin_swap_template_defaults(): array {
     return [
-        'title_location' => 'معاوضه و تهاتر کالا در {location}',
-        'title_category' => 'معاوضه و تهاتر {category} در {location}',
+        'title_location' => 'معاوضه و مبادله کالا در {location}',
+        'title_category' => 'معاوضه و مبادله {category} در {location}',
         'title_model'    => 'معاوضه {brand} {model} در {location}',
         'title_xy'       => 'معاوضه {x} با {y} در {location}',
-        'h1_location'    => 'معاوضه در {location}',
-        'h1_category'    => 'معاوضه {category} در {location}',
-        'h1_model'       => 'معاوضه {brand} {model} در {location}',
-        'h1_xy'          => 'معاوضه {x} با {y} در {location}',
+        'h1_location'    => 'آگهی‌های معاوضه کالا در {location}',
+        'h1_category'    => 'آگهی‌های معاوضه {category} در {location}',
+        'h1_model'       => 'آگهی‌های معاوضه {brand} {model} در {location}',
+        'h1_xy'          => 'آگهی‌های معاوضه {x} با {y} در {location}',
     ];
 }
 
@@ -358,7 +358,7 @@ function swaapin_swap_landing_phrase(array $row, array $ctx = [], string $kind =
     $tpl = swaapin_swap_setting($key, (string) (swaapin_swap_template_defaults()[$key] ?? ''));
     $phrase = swaapin_swap_landing_render_template($tpl, $ctx);
     if ($phrase === '') {
-        $phrase = 'معاوضه و تهاتر کالا';
+        $phrase = 'معاوضه و مبادله کالا';
     }
     return $phrase;
 }

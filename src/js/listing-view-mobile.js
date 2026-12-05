@@ -144,9 +144,9 @@ function initLvOfferSheet(root) {
 
   openBtn?.addEventListener('click', (e) => {
     e.preventDefault();
-    const href = openBtn.dataset.loginHref;
-    if (href) {
-      window.location.href = href;
+    if (openBtn.hasAttribute('data-login-required')) {
+      const appUrl = document.querySelector('meta[name="app-url"]')?.content?.replace(/\/$/, '') || '';
+      window.location.href = appUrl + '/auth/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
       return;
     }
     openSheet();

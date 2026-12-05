@@ -7969,6 +7969,13 @@ body.is-offline::after {
 }
 
 .navbar-city-select__item {
+  width: 100%;
+  text-align: right;
+  border: none;
+  border-right: 3px solid transparent;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
   padding: 8px 16px !important;
   font-size: 0.875rem !important;
 }
@@ -8292,6 +8299,39 @@ body.is-offline::after {
   font-size: 0.78rem;
   font-weight: 500;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* بلوک لینک‌های قابل‌کراول مکان‌ها (استان‌ها) در فوتر — کشف صفحات مکان برای کراولر */
+.site-footer__provinces {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  padding: 12px 20px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  direction: rtl;
+}
+
+.site-footer__province-link {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.site-footer__province-link:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  .site-footer__provinces {
+    gap: 3px 10px;
+    padding: 10px 16px 0;
+  }
+  .site-footer__province-link {
+    font-size: 0.68rem;
+  }
 }
 
 @media (max-width: 1200px) {

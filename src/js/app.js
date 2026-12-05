@@ -1150,12 +1150,18 @@ function initConfirmForms() {
 function initNavigateHandlers() {
   document.addEventListener('click', function(e) {
     const clickedInteractive = e.target.closest('a, button, [data-save-toggle], input, select, textarea, label, [data-bs-toggle]');
-    const navEl = e.target.closest('[data-navigate]');
+    const navEl = e.target.closest('[data-navigate], [data-auth-gate]');
     if (!navEl) return;
     if (clickedInteractive && clickedInteractive !== navEl) {
-      if (!clickedInteractive.hasAttribute('data-navigate')) {
+      if (!clickedInteractive.hasAttribute('data-navigate') && !clickedInteractive.hasAttribute('data-auth-gate')) {
         return;
       }
+    }
+    if (navEl.hasAttribute('data-auth-gate')) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = getAppUrl() + '/auth/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+      return;
     }
     const url = navEl.getAttribute('data-navigate');
     if (!url) return;

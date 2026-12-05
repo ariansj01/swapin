@@ -24,21 +24,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'آگهی یافت نشد یا اجازه ویرایش ندارید.';
     } elseif ($action === 'delete') {
         if (in_array($owned['status'], ['active', 'expired'])) {
-            DB::query('UPDATE listings SET status = "deleted" WHERE id = ?', [$listingId]);
+            swaapin_set_listing_status($listingId, 'deleted');
             $success = '"' . $owned['title'] . '" حذف شد.';
         } else {
             $error = 'فقط آگهی‌های فعال یا منقضی قابل حذف هستند.';
         }
     } elseif ($action === 'mark_traded') {
         if ($owned['status'] === 'active') {
-            DB::query('UPDATE listings SET status = "traded" WHERE id = ?', [$listingId]);
+            swaapin_set_listing_status($listingId, 'traded');
             $success = '"' . $owned['title'] . '" به‌عنوان معامله‌شده علامت خورد.';
         } else {
             $error = 'فقط آگهی‌های فعال را می‌توان معامله‌شده علامت زد.';
         }
     } elseif ($action === 'reactivate') {
         if (in_array($owned['status'], ['traded', 'expired'])) {
-            DB::query('UPDATE listings SET status = "active", updated_at = NOW() WHERE id = ?', [$listingId]);
+            swaapin_set_listing_status($listingId, 'active');
             $success = '"' . $owned['title'] . '" دوباره فعال شد.';
         } else {
             $error = 'فقط آگهی‌های معامله‌شده یا منقضی قابل فعال‌سازی مجدد هستند.';

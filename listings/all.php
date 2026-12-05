@@ -301,7 +301,10 @@ listing_card_prefetch($listings);
 // متادیتا — طبق قوانین سئو سواَپین 
 // الگو عنوان: معاوضه [عنوان] | در [شهر] | سواَپین  (حداکثر ۶۵ کاراکتر)
 // الگو توضیحات: شامل دسته، شهر، عنوان و ارزش تخمینی (حداکثر ۱۶۰ کاراکتر)
-$catChainNames = [];
+// ── زنجیرهٔ بردکرامب (سند — بخش ۱۰): خانه › مکان › دسته › برند › مدل › تیپ ──
+// آدرس هر سطح با مسیر کانونیکال صفحه یکسان است و به سطح بعد لینک می‌شود.
+$locBase = $locRow ? rtrim(swaapin_location_url($locRow), '/') : rtrim(APP_URL, '/') . '/iran';
+$catChainNames  = [];
 $catChainCrumbs = [];
 if ($category) {
     $chainSlugs = get_category_ancestors($category['slug']);
@@ -309,17 +312,33 @@ if ($category) {
         $crow = DB::fetch('SELECT name FROM categories WHERE slug = ? AND is_active = 1 LIMIT 1', [$cs]);
         if ($crow) {
             $catChainNames[]  = $crow['name'];
-            $catChainCrumbs[] = ['name' => $crow['name'], 'url' => category_url($cs)];
+            $catChainCrumbs[] = ['name' => $crow['name'], 'url' => $locBase . '/' . rawurlencode($cs)];
         }
     }
 }
 $catDisplayName = !empty($catChainNames) ? implode(' › ', $catChainNames) : '';
 // افزودن برند/مدل/تیپ به نام نمایشی و بردکرامب (سند — بخش ۱ و ۲)
-$catalogBaseUrl = $locRow ? rtrim(swaapin_location_url($locRow), '/') : APP_URL;
+$catalogBaseUrl = $locBase . ($category ? '/' . rawurlencode((string) $category['slug']) : '');
 foreach ($catalogChain as $node) {
+    $catalogBaseUrl  .= '/' . rawurlencode((string) $node['slug']);
     $catDisplayName   = ($catDisplayName !== '' ? $catDisplayName . ' › ' : '') . (string) $node['name'];
-    $catalogBaseUrl  .= '/' . $node['slug'];
     $catChainCrumbs[] = ['name' => (string) $node['name'], 'url' => $catalogBaseUrl];
+}
+
+// زنجیرهٔ نهاییِ بردکرامب: خانه › مکان › دسته‌ها › برند/مدل
+$breadcrumbItems = [['name' => 'خانه', 'url' => rtrim(APP_URL, '/') . '/']];
+if ($locRow && (string) ($locRow['level'] ?? '') !== 'country' && function_exists('swaapin_location_breadcrumb_trail')) {
+    foreach (swaapin_location_breadcrumb_trail($locRow) as $ancestorLoc) {
+        $crumbName = (string) $ancestorLoc['name'];
+        if ((string) ($ancestorLoc['level'] ?? '') === 'province') {
+            // تمایز صفحهٔ استان از شهرِ هم‌نام (تهران / استان تهران)
+            $crumbName = 'استان ' . $crumbName;
+        }
+        $breadcrumbItems[] = ['name' => $crumbName, 'url' => swaapin_location_url($ancestorLoc)];
+    }
+}
+foreach ($catChainCrumbs as $crumb) {
+    $breadcrumbItems[] = $crumb;
 }
 
 // ── سئو: تایتل/H1/متا طبق شیت «قالب تایتل و H1» (کارت A15) ──
@@ -345,87 +364,134 @@ if ($isGlobalLoc) {
     $locTitleName = $cityTitleName;
 }
 $locSuffix     = $locTitleName !== '' ? ' در ' . $locTitleName : '';
-$catTitleName  = $category ? category_label((string) $category['slug'], (string) $category['name']) : '';
+// نام دسته در Title/H1 از ستون مصوب «نام در تایتل» خوانده می‌شود؛ یعنی همان `name`
+// همگام‌شده‌ی جدول categories از درخت دسته (swaapin_ensure_category_tree).
+// استفاده از category_label() اینجا باعث بازنویسیِ نام مصوب با برچسب کوتاه UI می‌شد
+// و تایتل والد «وسایل نقلیه» را با برگ «خودرو» یکسان می‌کرد.
+$catTitleName  = $category ? trim((string) $category['name']) : '';
+if ($catTitleName === '' && $category) {
+    $catTitleName = category_label((string) $category['slug'], '');
+}
 $brandNodeName = isset($catalogChain[0]) ? trim((string) $catalogChain[0]['name']) : '';
 $modelNodeName = isset($catalogChain[1]) ? trim((string) $catalogChain[1]['name']) : '';
 $trimNodeName  = isset($catalogChain[2]) ? trim((string) $catalogChain[2]['name']) : '';
 
+// ── سقف طول متادیتا (شیت «قالب Title، H1 و Meta Description صفحات سواپین»):
+// Title ≤ ۶۰ و Description ≤ ۱۵۰ نویسه، پس از جای‌گذاری مقادیر و با احتساب فاصله/علائم.
+// اگر خروجی بلند شد، «قالب کوتاه» استفاده می‌شود (حذف {مکان} از Title و حذف جمله‌ی
+// جزئیات اختیاری از Description)؛ بریدن وسط کلمه یا جمله ممنوع است.
+$fitMeta = static function (array $candidates, int $max): string {
+    $first = '';
+    foreach ($candidates as $cand) {
+        $cand = trim((string) $cand);
+        if ($cand === '') { continue; }
+        if ($first === '') { $first = $cand; }
+        if (mb_strlen($cand) <= $max) { return $cand; }
+    }
+    // اگر هیچ قالبی جا نشد، در مرز کلمه کوتاه می‌شود (بدون بریدن وسط کلمه و بدون «…»)
+    return $first === '' ? '' : seo_clean_text($first, $max);
+};
+
 $title = '';
 $h1    = '';
+$desc  = '';
+$catSlugForTitle = $category ? (string) $category['slug'] : '';
 if ($swapInfo) {
     // لندینگ معاوضه (کارت A16.2 — تایتل و H1 نهایی از پنل لندینگ‌ها قابل بازنویسی است)
     if ($swapLanding) {
         $title = swaapin_swap_landing_title($swapLanding);
         $h1    = swaapin_swap_landing_h1($swapLanding);
     } else {
-        $title = 'معاوضه و تهاتر کالا' . $locSuffix;
-        $h1    = $title;
+        $title = 'معاوضه و مبادله کالا' . $locSuffix;
+        $h1    = 'آگهی‌های معاوضه کالا' . $locSuffix;
     }
-} elseif ($search) {
-    $title = 'جستجوی «' . $search . '»' . $locSuffix;
-    $h1    = $title;
-} elseif ($trimNodeName !== '') {
+    $swapLabel = $catTitleName !== '' ? $catTitleName : $swapModelName;
+    $desc = $fitMeta([
+        $swapLabel !== ''
+            ? 'آگهی‌های معاوضه ' . $swapLabel . $locSuffix . ' را مرور کنید و شرایط مبادله هر آگهی را بررسی کنید.'
+            : 'آگهی‌های معاوضه کالا' . $locSuffix . ' را ببینید و شرایط مبادله پیشنهادی هر آگهی را بررسی کنید.',
+    ], 150);
+} elseif ($trimNodeName !== '' || $modelNodeName !== '') {
+    // مدل یا تیپ (شیت — «قیمت و خرید {برند مدل تیپ} {مکان}»)
     $modelFull = trim($brandNodeName . ' ' . $modelNodeName . ' ' . $trimNodeName);
-    $title = 'قیمت و خرید و فروش ' . $modelFull . $locSuffix;
-    $h1    = 'خرید و فروش ' . $modelFull;
-} elseif ($modelNodeName !== '') {
-    $modelFull = trim($brandNodeName . ' ' . $modelNodeName);
-    $title = 'قیمت و خرید و فروش ' . $modelFull . $locSuffix;
-    $h1    = 'خرید و فروش ' . $modelFull . $locSuffix;
+    $title = $fitMeta(['قیمت و خرید ' . $modelFull . $locSuffix, 'قیمت و خرید ' . $modelFull], 60);
+    $h1    = 'آگهی‌های ' . $modelFull . $locSuffix;
+    $desc  = $fitMeta([
+        'آگهی‌های ' . $modelFull . $locSuffix . ' را مرور کنید و مشخصات و قیمت‌های اعلام‌شده را بررسی کنید.',
+        'آگهی‌های ' . $modelFull . $locSuffix . ' را مرور کنید.',
+    ], 150);
 } elseif ($brandNodeName !== '') {
-    $title = 'خرید و فروش ' . trim($catTitleName . ' ' . $brandNodeName) . $locSuffix;
-    $h1    = $title;
+    // برند در یک دسته (شیت — «خرید و فروش {دسته} {برند} {مکان}»)
+    $brandFull = trim($catTitleName . ' ' . $brandNodeName);
+    $title = $fitMeta(['خرید و فروش ' . $brandFull . $locSuffix, 'خرید و فروش ' . $brandFull], 60);
+    $h1    = 'آگهی‌های ' . trim($catTitleName . ' برند ' . $brandNodeName) . $locSuffix;
+    $desc  = $fitMeta([
+        'آگهی‌های ' . trim($catTitleName . ' برند ' . $brandNodeName) . $locSuffix . ' را ببینید و جزئیات مدل‌های موجود را بررسی کنید.',
+        'آگهی‌های ' . trim($catTitleName . ' برند ' . $brandNodeName) . $locSuffix . ' را ببینید.',
+    ], 150);
 } elseif ($catTitleName !== '') {
-    // دسته — «معاوضه» در تایتل نمی‌آید؛ دسته‌های استثنا الگوی خاص دارند (سند ۶-۲)
-    $catSlugForTitle = (string) $category['slug'];
+    // دسته والد یا برگ + دسته‌های استثنا (شیت) — «معاوضه» در متادیتای دسته نمی‌آید
     if ($catSlugForTitle === 'apartment-rent' || $catSlugForTitle === 'villa-rent') {
-        $title = $catTitleName . $locSuffix;
+        // اجاره آپارتمان یا ویلا
+        $title = $fitMeta([$catTitleName . $locSuffix . '؛ آگهی‌های اجاره', $catTitleName . $locSuffix], 60);
+        $h1    = 'آگهی‌های ' . $catTitleName . $locSuffix;
+        $desc  = $fitMeta([
+            'آگهی‌های ' . $catTitleName . $locSuffix . ' را مرور کنید و شرایط هر مورد را در صفحه آگهی ببینید.',
+            'آگهی‌های ' . $catTitleName . $locSuffix . ' را مرور کنید.',
+        ], 150);
     } elseif ($catSlugForTitle === 'jobs') {
-        $title = 'آگهی استخدام' . $locSuffix;
+        // استخدام
+        $title = $fitMeta(['آگهی استخدام' . $locSuffix . '؛ فرصت‌های شغلی', 'آگهی استخدام' . $locSuffix], 60);
+        $h1    = 'فرصت‌های شغلی' . $locSuffix;
+        $desc  = $fitMeta([
+            'آگهی‌های استخدام' . $locSuffix . ' را مرور کنید و شرایط و جزئیات هر فرصت شغلی را ببینید.',
+            'آگهی‌های استخدام' . $locSuffix . ' را مرور کنید.',
+        ], 150);
     } elseif ($catSlugForTitle === 'services') {
-        $title = 'خدمات' . $locSuffix;
+        // خدمات
+        $title = $fitMeta(['خدمات' . $locSuffix . '؛ آگهی ارائه خدمات', 'خدمات' . $locSuffix], 60);
+        $h1    = 'آگهی‌های خدمات' . $locSuffix;
+        $desc  = $fitMeta([
+            'آگهی‌های خدمات' . $locSuffix . ' را ببینید و جزئیات و شرایط ارائه هر خدمت را بررسی کنید.',
+            'آگهی‌های خدمات' . $locSuffix . ' را ببینید.',
+        ], 150);
     } else {
-        $title = 'خرید و فروش ' . $catTitleName . $locSuffix;
+        // دسته عمومی
+        $title = $fitMeta(['خرید و فروش ' . $catTitleName . $locSuffix, 'خرید و فروش ' . $catTitleName], 60);
+        $h1    = 'آگهی‌های ' . $catTitleName . $locSuffix;
+        $desc  = $fitMeta([
+            'آگهی‌های خرید و فروش ' . $catTitleName . $locSuffix . ' را ببینید و جزئیات گزینه‌های موجود را بررسی کنید.',
+            'آگهی‌های خرید و فروش ' . $catTitleName . $locSuffix . ' را ببینید.',
+        ], 150);
     }
-    $h1 = $title;
 } elseif ($locMode === 'nearby' && !empty($nearbyCitiesList)) {
-    $title = 'آگهی‌های خرید، فروش و معاوضه در شهرهای نزدیک';
-    $h1    = 'آگهی‌های شهرهای نزدیک';
+    $title = 'آگهی‌های خرید و فروش کالا در شهرهای نزدیک';
+    $h1    = 'همه آگهی‌ها در شهرهای نزدیک';
+    $desc  = 'آگهی‌های خرید و فروش کالا در شهرهای نزدیک را مرور کنید.';
 } elseif ($isGlobalLoc) {
-    // صفحه‌ی سراسری (iran) — بدون «در {مکان}»
-    $title = 'همه‌ی آگهی‌های خرید، فروش و معاوضه';
-    $h1    = 'همه‌ی آگهی‌ها';
+    // صفحه‌ی سراسری (iran) — بدون «در {مکان}» (شیت — همه شهرها)
+    $title = 'آگهی‌های خرید و فروش کالا در سراسر ایران';
+    $h1    = 'همه آگهی‌ها';
+    $desc  = 'آگهی‌های خرید و فروش کالا در سراسر ایران را مرور کنید. دسته موردنظرتان را انتخاب کنید و جزئیات آگهی‌ها را ببینید.';
 } else {
-    // صفحه‌ی مکان
-    $title = 'آگهی‌های خرید، فروش و معاوضه' . $locSuffix;
-    $h1    = $locTitleName !== '' ? 'آگهی‌های ' . $locTitleName : 'آگهی‌ها';
+    // صفحه‌ی مکان — شهر یا استان (شیت — «شهر یا استان»)
+    $title = 'آگهی‌های خرید و فروش کالا' . $locSuffix;
+    $h1    = 'همه آگهی‌ها' . $locSuffix;
+    $desc  = 'آگهی‌های خرید و فروش کالا' . $locSuffix . ' را مرور کنید. دسته موردنظرتان را انتخاب کنید و جزئیات آگهی‌ها را ببینید.';
 }
 
-// صفحه‌بندی: «{تایتل صفحه‌ی اول} - صفحه‌ی {n}» (سند — صفحه‌بندی)
+// جستجو و فیلترهای noindex: Title سئویی اختصاصی یا Meta Description تولید نمی‌شود؛
+// همان تایتل/توضیحات صفحه‌ی پایه (مکان/دسته) استفاده می‌شود و فقط برای کاربر است.
+
+// صفحه‌بندی (شیت — «{موضوع کوتاه صفحه}؛ صفحه {n}»؛ H1 بدون تغییر می‌ماند)
 if ($page > 1) {
-    $title .= ' - صفحه‌ی ' . fmt_num($page);
-}
-
-// متا دیسکریپشن — طبق شیت (بدون بریدن با «…»)
-$numFa = fmt_num($total);
-if ($search) {
-    $desc = 'جستجوی «' . $search . '»' . $locSuffix . ': ' . $numFa . ' آگهی خرید، فروش و معاوضه با عکس و قیمت.';
-} elseif ($swapInfo) {
-    $desc = $numFa . ' آگهی معاوضه و تهاتر' . ($catTitleName !== '' ? ' ' . $catTitleName : '') . $locSuffix
-        . '؛ کالای خود را با کالای دلخواه معاوضه کنید.';
-} elseif ($modelNodeName !== '') {
-    $desc = 'بازه‌ی قیمت ' . trim($brandNodeName . ' ' . $modelNodeName) . ' در آگهی‌های ' . ($locTitleName ?: 'ایران')
-        . ': ' . $numFa . ' آگهی خرید، فروش و معاوضه با عکس و جزئیات.';
-} elseif ($brandNodeName !== '') {
-    $desc = $numFa . ' آگهی ' . trim($catTitleName . ' ' . $brandNodeName) . $locSuffix
-        . '؛ قیمت، خرید و فروش با عکس و جزئیات.';
-} elseif ($catTitleName !== '') {
-    $desc = $numFa . ' آگهی ' . $catTitleName . $locSuffix . '؛ خرید، فروش و معاوضه ' . $catTitleName
-        . ' با عکس و قیمت. آگهی رایگان ثبت کنید.';
-} elseif ($isGlobalLoc) {
-    $desc = 'همه‌ی آگهی‌های خرید، فروش و معاوضه در سواپین: ملک، خودرو، موبایل و هزاران کالا با عکس و جزئیات.';
-} else {
-    $desc = $numFa . ' آگهی خرید، فروش و معاوضه' . $locSuffix . ': ملک، خودرو، موبایل و موارد دیگر با عکس و قیمت.';
+    $pageNo    = fmt_num($page);
+    $baseTitle = $title;
+    $title = $fitMeta([$baseTitle . '؛ صفحه ' . $pageNo, $baseTitle], 60);
+    $desc  = $fitMeta([
+        'صفحه ' . $pageNo . ' از ' . $baseTitle . '. آگهی‌ها یا مطالب همین صفحه را مرور کنید.',
+        'صفحه ' . $pageNo . ' از ' . $baseTitle . '.',
+    ], 150);
 }
 
 // Canonical: بدون پارامترها؛ صفحه‌بندی Self-canonical (طبق سند پارامترها و صفحه‌بندی)
@@ -509,13 +575,15 @@ if ($swapLanding && $total === 0 && empty($fallbackListings)) {
     exit;
 }
 
-// BreadcrumbList — تقویت درک گوگل از ساختار دسته‌بندی (کمک به Sitelinks)
+// BreadcrumbList — تقویت درک گوگل از ساختار (خانه › مکان › دسته › برند › مدل)
 $jsonLd = [];
-if ($category && !$hasOtherFilters && !empty($catChainCrumbs)) {
-    $jsonLd[] = seo_json_ld_breadcrumbs(array_merge(
-        [['name' => 'خانه', 'url' => APP_URL . '/']],
-        $catChainCrumbs
-    ));
+$bcItems = $breadcrumbItems;
+if (count($bcItems) > 1 && !$hasOtherFilters) {
+    // صفحهٔ جاری (آخرین قلم) در حالت صفحهٔ کانونیکال به خودش لینک نمی‌شود
+    $bcItems[count($bcItems) - 1]['url'] = null;
+}
+if (count($bcItems) > 1) {
+    $jsonLd[] = seo_json_ld_breadcrumbs($bcItems);
 }
 
 render_head($title, $desc, [
@@ -528,6 +596,14 @@ render_head($title, $desc, [
 ]);
 render_navbar($user);
 ?>
+<style>
+.breadcrumb-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8125rem;margin-bottom:14px;color:var(--text-muted)}
+.breadcrumb-nav a{color:inherit;text-decoration:none}
+.breadcrumb-nav a:hover{color:var(--primary);text-decoration:underline}
+.breadcrumb-nav__sep{opacity:.6}
+.breadcrumb-nav [aria-current="page"]{color:var(--text-muted);font-weight:600}
+.all-listings-related-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+</style>
 
 <!-- Filter Button (Mobile & Tablet Only) -->
 <div class="container mb-4 d-block d-lg-none">
@@ -811,6 +887,18 @@ render_navbar($user);
 
     <!-- Results -->
     <section aria-label="همه آگهی‌ها" class="all-listings-results">
+      <?php if (count($bcItems) > 1): ?>
+      <nav class="breadcrumb-nav" aria-label="مسیر صفحه">
+        <?php foreach ($bcItems as $bcIdx => $bcItem): ?>
+          <?php if ($bcIdx > 0): ?><span class="breadcrumb-nav__sep" aria-hidden="true">›</span><?php endif; ?>
+          <?php if (!empty($bcItem['url'])): ?>
+          <a href="<?= h($bcItem['url']) ?>"><?= h($bcItem['name']) ?></a>
+          <?php else: ?>
+          <span aria-current="page"><?= h($bcItem['name']) ?></span>
+          <?php endif; ?>
+        <?php endforeach; ?>
+      </nav>
+      <?php endif; ?>
       <header class="all-listings-results__header d-flex align-center mb-5">
         <h1 class="all-listings-results__title">
           <?= h($h1 !== '' ? $h1 : $title) ?>
@@ -852,6 +940,62 @@ render_navbar($user);
               $swapDeal = ['href' => null, 'filter' => $swapDealBase . '?deal=swap', 'label' => 'فقط معاوضه'];
           }
       }
+      // لینک‌های متقابل (سند — بخش ۱۰ بند ۳): همان دسته در مکان‌های دیگر + سطح مکان بالاتر.
+      // فقط مقصدهای ایندکس‌پذیر لینک می‌شوند (قاعدهٔ حداقل ۶ آگهی).
+      $relatedCatLinks = [];
+      if ($category && empty($catalogChain) && !$hasOtherFilters && !$swapInfo) {
+          $linkCatName = $catTitleName !== '' ? $catTitleName : (string) $category['name'];
+          $catSlugEnc  = rawurlencode((string) $category['slug']);
+          // سطح مکان بالاتر (شهر → استان → سراسری) — فقط مقصدهای ایندکس‌پذیر
+          if ($locRow && function_exists('swaapin_location_ancestors') && !empty($catScopeIds)) {
+              $locAncestors = swaapin_location_ancestors($locRow);
+              $locIdx = null;
+              foreach ($locAncestors as $li => $la) {
+                  if ((int) $la['id'] === (int) $locRow['id']) { $locIdx = $li; break; }
+              }
+              if ($locIdx !== null && $locIdx > 0) {
+                  $parentLoc = $locAncestors[$locIdx - 1];
+                  if ((string) ($parentLoc['level'] ?? '') === 'country') {
+                      // صفحهٔ سراسری همان دسته (ناوبری اصلی دسته)
+                      $relatedCatLinks[] = [
+                          'url'   => rtrim(APP_URL, '/') . '/iran/' . $catSlugEnc,
+                          'label' => $linkCatName . ' در ایران',
+                      ];
+                  } else {
+                      $parentPath  = swaapin_location_url($parentLoc) . '/' . $catSlugEnc;
+                      $parentCount = 0;
+                      if (function_exists('swaapin_location_filter') && function_exists('seo_province_category_city_counts')) {
+                          $pFilter = swaapin_location_filter($parentLoc);
+                          $parentCount = (int) array_sum(seo_province_category_city_counts((array) ($pFilter['cities'] ?? []), $catScopeIds));
+                      }
+                      $parentIndexable = function_exists('seo_page_indexed_at') && seo_page_indexed_at($parentPath) !== null;
+                      if (!$parentIndexable) {
+                          $parentIndexable = $parentCount >= SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+                      }
+                      if ($parentIndexable) {
+                          $relatedCatLinks[] = [
+                              'url'   => $parentPath,
+                              'label' => $linkCatName . ' در ' . (string) ($parentLoc['name'] ?? ''),
+                          ];
+                      }
+                  }
+              }
+          }
+          // همان دسته در شهرهای دیگر (فقط شهرهای واجد آستانهٔ ایندکس)
+          if (!empty($catScopeIds) && function_exists('seo_category_top_cities')) {
+              $currentCity = (string) ($locRow['name'] ?? ($city ?? ''));
+              foreach (seo_category_top_cities($catScopeIds, 10) as $tc) {
+                  if ($tc['city'] === $currentCity) { continue; }
+                  $cityLoc = function_exists('swaapin_location_by_name') ? swaapin_location_by_name($tc['city'], 'city') : null;
+                  if (!$cityLoc) { continue; }
+                  $relatedCatLinks[] = [
+                      'url'   => swaapin_location_url($cityLoc) . '/' . $catSlugEnc,
+                      'label' => $linkCatName . ' در ' . $tc['city'],
+                  ];
+                  if (count($relatedCatLinks) >= 9) { break; }
+              }
+          }
+      }
       ?>
       <?php if ($crossLink): ?>
       <p class="mb-5"><a href="<?= h($crossLink['url']) ?>" class="btn btn-ghost btn-sm"><i class="bi bi-arrow-left-right"></i> <?= h($crossLink['label']) ?></a></p>
@@ -862,6 +1006,14 @@ render_navbar($user);
         <?php else: ?>
         <p class="mb-5"><button type="button" class="btn btn-ghost btn-sm" onclick="location.href='<?= h($swapDeal['filter']) ?>'"><i class="bi bi-arrow-left-right"></i> <?= h($swapDeal['label']) ?></button></p>
         <?php endif; ?>
+      <?php endif; ?>
+      <?php if (!empty($relatedCatLinks)): ?>
+      <nav class="all-listings-related-links mb-5" aria-label="مکان‌های مرتبط">
+        <span class="fs-xs text-muted">مشاهده در مکان‌های دیگر:</span>
+        <?php foreach ($relatedCatLinks as $rcl): ?>
+        <a href="<?= h($rcl['url']) ?>" class="btn btn-ghost btn-sm"><?= h($rcl['label']) ?></a>
+        <?php endforeach; ?>
+      </nav>
       <?php endif; ?>
 
       <?php if (empty($listings)): ?>

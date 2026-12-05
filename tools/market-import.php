@@ -112,7 +112,7 @@ foreach ($files as $file) {
         }
         // رد کردن آگهی‌های «چند-مدلی» فروشگاهی (مثل «انواع سری‌های آیفون ۱۱ تا ۱۷»)
         // که یک قیمت برای ده‌ها مدل می‌گذارند و میانگین مرجع را باد می‌کنند.
-        if (market_is_aggregator_title((string) ($it['title'] ?? ''))) {
+        if (market_is_aggregator_title(market_item_title($it))) {
             $aggSkip++;
             continue;
         }

@@ -20,9 +20,15 @@ $pageLast  = swaapin_sitemap_page_lastmod();
 $children = [
     ['/sitemap-locations.xml',  $listLast],
     ['/sitemap-categories.xml', $listLast],
-    ['/sitemap-brands.xml',     $listLast],
     ['/sitemap-swap.xml',       $listLast],
 ];
+
+// سایت‌مپ برند/مدل فقط وقتی معرفی می‌شود که حداقل یک URL واجد شرایط داشته باشد
+// (حداقل SWAAPIN_MIN_LISTINGS_FOR_INDEX آگهی فعال یا «ایندکس‌شده از تاریخ»).
+// پیش‌تر این ورودی همیشه درج می‌شد و در دورهٔ صفر-URL، ایندکس به سایت‌مپ خالی اشاره می‌کرد.
+if (swaapin_sitemap_brand_paths() !== []) {
+    $children[] = ['/sitemap-brands.xml', $listLast];
+}
 
 // آگهی‌ها: بالای ۵۰٬۰۰۰ آدرس به چند فایل تقسیم می‌شود.
 $total = swaapin_sitemap_ads_total();
