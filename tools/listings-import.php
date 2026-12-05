@@ -142,6 +142,20 @@ if (is_file($MAP_FILE)) {
 
 echo 'محیط: ' . ($apply ? 'اعمال واقعی' : 'فقط پیش‌نمایش (dry-run)') . '   |   دیتابیس: ' . $dbName . PHP_EOL;
 echo 'آگهی‌ها: ' . count($ads) . '   |   کاربران: ' . count($users) . '   |   seed: ' . $dir . PHP_EOL;
+
+// پیش‌بررسی تصاویر: آیا فایل‌ها روی همین مسیر seed موجودند؟
+$imgRefs = 0;
+$imgFound = 0;
+foreach ($ads as $a) {
+    foreach ((array)($a['images'] ?? []) as $rel) {
+        $imgRefs++;
+        if (is_file($dir . '/images/' . $rel)) $imgFound++;
+    }
+}
+echo "تصاویر ارجاع‌شده: {$imgRefs}   |   یافت‌شده روی دیسک: {$imgFound}" . PHP_EOL;
+if ($imgRefs > 0 && $imgFound === 0) {
+    echo '⚠ هیچ تصویری یافت نشد؛ مطمئن شوید پوشه‌ی images کنار ads.json روی سرور کپی شده است.' . PHP_EOL;
+}
 echo str_repeat('─', 68) . PHP_EOL;
 
 // ── ۱) کاربران ───────────────────────────────────────────────────────────────
@@ -243,6 +257,7 @@ $skipped       = 0;
 $failed        = 0;
 $imagesCopied  = 0;
 $catCache      = [];
+$missingSlugs  = [];
 
 foreach ($ads as $ad) {
     $adId  = (string)($ad['ad_id'] ?? '');
@@ -277,7 +292,8 @@ foreach ($ads as $ad) {
 
     if ($categoryId <= 0 || (!$apply && $owner <= 0 && $ownerIds === [])) {
         $failed++;
-        echo "  ✗ ناموفق (دسته «$slug» یافت نشد): $title" . PHP_EOL;
+        $missingSlugs[$slug] = ($missingSlugs[$slug] ?? 0) + 1;
+        echo "  ✗ ناموفق (دسته «{$slug}» یافت نشد): $title" . PHP_EOL;
         continue;
     }
 
@@ -322,7 +338,7 @@ foreach ($ads as $ad) {
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         $failed++;
-        echo "  ✗ خطا در «$title»: " . $e->getMessage() . PHP_EOL;
+        echo "  ✗ خطا در «{$title}»: " . $e->getMessage() . PHP_EOL;
     }
 }
 
@@ -333,6 +349,10 @@ if ($apply) {
     save_map($MAP_FILE, $map);
     printf("درج‌شده: %d   تصاویر کپی‌شده: %d   رد‌شده: %d   ناموفق: %d%s",
         $created, $imagesCopied, $skipped, $failed, PHP_EOL);
+    if ($missingSlugs !== []) {
+        echo 'اسلاگ‌های دسته‌ی یافت‌نشده: ' . implode(', ', array_keys($missingSlugs)) . PHP_EOL;
+        echo 'راه‌حل: ابتدا «php tools/category-migrate.php --apply» را اجرا کنید.' . PHP_EOL;
+    }
     echo 'نگاشت ذخیره شد: ' . $MAP_FILE . PHP_EOL;
 } else {
     echo 'پیش‌نمایش انجام شد. برای اعمال واقعی «--apply» را اضافه کنید.' . PHP_EOL;
