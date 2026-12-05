@@ -1,0 +1,1337 @@
+{
+    "generated_at": "2026-12-05T21:00:59+01:00",
+    "totals": {
+        "ads": 110,
+        "with_images": 86,
+        "empty": 24,
+        "files": 263,
+        "failed": 43
+    },
+    "ads": [
+        {
+            "ad_id": "waRozQJZ",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waRozQJZ",
+            "title": "پژو405 درحد صفر",
+            "files": [
+                "cars\/divar_waRozQJZ\/1.jpg",
+                "cars\/divar_waRozQJZ\/2.webp",
+                "cars\/divar_waRozQJZ\/3.webp",
+                "cars\/divar_waRozQJZ\/4.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQYNjR",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQYNjR",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQIr22",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQIr22",
+            "title": "زانتیا 2000 تمیز مدل 84",
+            "files": [
+                "cars\/divar_waSQIr22\/1.webp",
+                "cars\/divar_waSQIr22\/2.webp",
+                "cars\/divar_waSQIr22\/3.webp",
+                "cars\/divar_waSQIr22\/4.webp",
+                "cars\/divar_waSQIr22\/5.webp",
+                "cars\/divar_waSQIr22\/6.webp",
+                "cars\/divar_waSQIr22\/7.webp",
+                "cars\/divar_waSQIr22\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQ4cX-",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQ4cX-",
+            "title": "النترا ۲۰۲۵ هرمس",
+            "files": [
+                "cars\/divar_waSQ4cX-\/1.webp",
+                "cars\/divar_waSQ4cX-\/2.webp",
+                "cars\/divar_waSQ4cX-\/3.webp",
+                "cars\/divar_waSQ4cX-\/4.webp",
+                "cars\/divar_waSQ4cX-\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waRQKc5O",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waRQKc5O",
+            "title": "۲۰۶مدل ۸۹ سفید سالم",
+            "files": [
+                "cars\/divar_waRQKc5O\/1.webp",
+                "cars\/divar_waRQKc5O\/2.webp",
+                "cars\/divar_waRQKc5O\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waDcNbDy",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waDcNbDy",
+            "title": "پژو۲۰۰۸",
+            "files": [
+                "cars\/divar_waDcNbDy\/1.webp",
+                "cars\/divar_waDcNbDy\/2.webp",
+                "cars\/divar_waDcNbDy\/3.webp",
+                "cars\/divar_waDcNbDy\/4.webp",
+                "cars\/divar_waDcNbDy\/5.webp",
+                "cars\/divar_waDcNbDy\/6.webp",
+                "cars\/divar_waDcNbDy\/7.webp",
+                "cars\/divar_waDcNbDy\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "ga1_3Qpq",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/ga1_3Qpq",
+            "title": "پژو 207 اتو پانا اتومات سفید بی رنگ",
+            "files": [
+                "cars\/divar_ga1_3Qpq\/1.webp",
+                "cars\/divar_ga1_3Qpq\/2.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIotet",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSIotet",
+            "title": "اپتیما ۲۰۱۴ فول واردات نیوفیس باD سه حالته و رادار",
+            "files": [
+                "cars\/divar_waSIotet\/1.webp",
+                "cars\/divar_waSIotet\/2.webp",
+                "cars\/divar_waSIotet\/3.webp",
+                "cars\/divar_waSIotet\/4.webp",
+                "cars\/divar_waSIotet\/5.webp",
+                "cars\/divar_waSIotet\/6.webp",
+                "cars\/divar_waSIotet\/7.webp",
+                "cars\/divar_waSIotet\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waIopXqe",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waIopXqe",
+            "title": "توسان 2025 فول L",
+            "files": [
+                "cars\/divar_waIopXqe\/1.webp",
+                "cars\/divar_waIopXqe\/2.webp",
+                "cars\/divar_waIopXqe\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQYkU4",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQYkU4",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQ4XrX",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQ4XrX",
+            "title": "بی ام و X3 ۲۰۰۸ درجه یک بینظیر",
+            "files": [
+                "cars\/divar_waSQ4XrX\/1.webp",
+                "cars\/divar_waSQ4XrX\/2.webp",
+                "cars\/divar_waSQ4XrX\/3.webp",
+                "cars\/divar_waSQ4XrX\/4.webp",
+                "cars\/divar_waSQ4XrX\/5.webp",
+                "cars\/divar_waSQ4XrX\/6.webp",
+                "cars\/divar_waSQ4XrX\/7.webp",
+                "cars\/divar_waSQ4XrX\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSMoyEI",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSMoyEI",
+            "title": "گک امکو ۲۰۲۵",
+            "files": [
+                "cars\/divar_waSMoyEI\/1.webp",
+                "cars\/divar_waSMoyEI\/2.webp",
+                "cars\/divar_waSMoyEI\/3.webp",
+                "cars\/divar_waSMoyEI\/4.webp",
+                "cars\/divar_waSMoyEI\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSYnkTH",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSYnkTH",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waOwLxdW",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waOwLxdW",
+            "title": "حواله بی وای دی چین پلاس ۲۰۲۶",
+            "files": [
+                "cars\/divar_waOwLxdW\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQYS-v",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQYS-v",
+            "title": "1404 x55 pro IE ام وی ام",
+            "files": [
+                "cars\/divar_waSQYS-v\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSMI0m7",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSMI0m7",
+            "title": "کوییک مدل Rs",
+            "files": [
+                "cars\/divar_waSMI0m7\/1.webp",
+                "cars\/divar_waSMI0m7\/2.webp",
+                "cars\/divar_waSMI0m7\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "gansPti8",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/gansPti8",
+            "title": "بنز E200 \/اجاره خودرو\/اتومبیل کرایه ای\/رنت ماشین",
+            "files": [
+                "cars\/divar_gansPti8\/1.webp",
+                "cars\/divar_gansPti8\/2.webp",
+                "cars\/divar_gansPti8\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQIZh4",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQIZh4",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQYKGr",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQYKGr",
+            "title": "ال نود ۹۷e2",
+            "files": [
+                "cars\/divar_waSQYKGr\/1.webp",
+                "cars\/divar_waSQYKGr\/2.webp",
+                "cars\/divar_waSQYKGr\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQ4REf",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSQ4REf",
+            "title": "مگان ۲۰۰۰ اتومات کارمندی فول آپشن",
+            "files": [
+                "cars\/divar_waSQ4REf\/1.webp",
+                "cars\/divar_waSQ4REf\/2.webp",
+                "cars\/divar_waSQ4REf\/3.webp",
+                "cars\/divar_waSQ4REf\/4.webp",
+                "cars\/divar_waSQ4REf\/5.webp",
+                "cars\/divar_waSQ4REf\/6.webp",
+                "cars\/divar_waSQ4REf\/7.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "gaMhbFFJ",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/gaMhbFFJ",
+            "title": "۲۰۷ پانا ۱۴۰۵،۱۴۰۴ دنده ،اتومات",
+            "files": [
+                "cars\/divar_gaMhbFFJ\/1.webp",
+                "cars\/divar_gaMhbFFJ\/2.webp",
+                "cars\/divar_gaMhbFFJ\/3.webp",
+                "cars\/divar_gaMhbFFJ\/4.webp",
+                "cars\/divar_gaMhbFFJ\/5.webp",
+                "cars\/divar_gaMhbFFJ\/6.webp",
+                "cars\/divar_gaMhbFFJ\/7.webp",
+                "cars\/divar_gaMhbFFJ\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waRMNHxw",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waRMNHxw",
+            "title": "فروش خودرو",
+            "files": [
+                "cars\/divar_waRMNHxw\/1.webp",
+                "cars\/divar_waRMNHxw\/2.webp",
+                "cars\/divar_waRMNHxw\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUI3QC",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSUI3QC",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUIau9",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSUIau9",
+            "title": "فروش خودرو پژو ۲۰۶ تیب 2 موتور TU3",
+            "files": [
+                "cars\/divar_waSUIau9\/1.webp",
+                "cars\/divar_waSUIau9\/2.webp",
+                "cars\/divar_waSUIau9\/3.webp",
+                "cars\/divar_waSUIau9\/4.webp",
+                "cars\/divar_waSUIau9\/5.webp",
+                "cars\/divar_waSUIau9\/6.webp",
+                "cars\/divar_waSUIau9\/7.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSU485a",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSU485a",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUorCd",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSUorCd",
+            "title": "پژو پارس ۱۴۰۱",
+            "files": [
+                "cars\/divar_waSUorCd\/1.webp",
+                "cars\/divar_waSUorCd\/2.webp",
+                "cars\/divar_waSUorCd\/3.webp",
+                "cars\/divar_waSUorCd\/4.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUIwzz",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSUIwzz",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSU4NIu",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSU4NIu",
+            "title": "پژو پارس",
+            "files": [
+                "cars\/divar_waSU4NIu\/1.webp",
+                "cars\/divar_waSU4NIu\/2.webp",
+                "cars\/divar_waSU4NIu\/3.webp",
+                "cars\/divar_waSU4NIu\/4.webp",
+                "cars\/divar_waSU4NIu\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waFYEWws",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waFYEWws",
+            "title": "Kmc T9 مدل ۱۴۰۵",
+            "files": [
+                "cars\/divar_waFYEWws\/1.webp",
+                "cars\/divar_waFYEWws\/2.webp",
+                "cars\/divar_waFYEWws\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUYrUd",
+            "source": "divar",
+            "group": "cars",
+            "url": "https:\/\/divar.ir\/v\/waSUYrUd",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "ga6fvjIz",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/ga6fvjIz",
+            "title": "51متر دوست داشتنی ترکیبی از زیبایی و خوش نقشه بودن",
+            "files": [
+                "real-estate\/divar_ga6fvjIz\/1.webp",
+                "real-estate\/divar_ga6fvjIz\/2.webp",
+                "real-estate\/divar_ga6fvjIz\/3.webp",
+                "real-estate\/divar_ga6fvjIz\/4.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waMwE4Vn",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waMwE4Vn",
+            "title": "80متر دریاچه چیتگر \/ فول دیزاین \/ خوش نقشه",
+            "files": [
+                "real-estate\/divar_waMwE4Vn\/1.webp",
+                "real-estate\/divar_waMwE4Vn\/2.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSU4ATX",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSU4ATX",
+            "title": "آپارتمان 50 متری پارکینگ اصلی طبقه سوم",
+            "files": [
+                "real-estate\/divar_waSU4ATX\/1.webp",
+                "real-estate\/divar_waSU4ATX\/2.webp",
+                "real-estate\/divar_waSU4ATX\/3.webp",
+                "real-estate\/divar_waSU4ATX\/4.webp",
+                "real-estate\/divar_waSU4ATX\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waPstdNB",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waPstdNB",
+            "title": "آپارتمان 95 متری \/ فول امکانات \/ جنت آباد شمالی",
+            "files": [
+                "real-estate\/divar_waPstdNB\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUoOkI",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUoOkI",
+            "title": "۶۶متر ۲ خواب فول امکانات",
+            "files": [
+                "real-estate\/divar_waSUoOkI\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSU4HPn",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSU4HPn",
+            "title": "120 متر سه خواب معاوضه با واحد بزرگتر",
+            "files": [
+                "real-estate\/divar_waSU4HPn\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUoMuV",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUoMuV",
+            "title": "50 متر\/خوش نقشه\/سنددار",
+            "files": [
+                "real-estate\/divar_waSUoMuV\/1.webp",
+                "real-estate\/divar_waSUoMuV\/2.webp",
+                "real-estate\/divar_waSUoMuV\/3.webp",
+                "real-estate\/divar_waSUoMuV\/4.webp",
+                "real-estate\/divar_waSUoMuV\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waLIAZzx",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waLIAZzx",
+            "title": "۶۰ متر\/۱خواب\/باکس پونک",
+            "files": [
+                "real-estate\/divar_waLIAZzx\/2.webp"
+            ],
+            "missing": 1
+        },
+        {
+            "ad_id": "gaIP_KvH",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/gaIP_KvH",
+            "title": "اجاره روزانه واحد تمیز تک خواب تهران چیتگر",
+            "files": [
+                "real-estate\/divar_gaIP_KvH\/1.webp",
+                "real-estate\/divar_gaIP_KvH\/3.webp"
+            ],
+            "missing": 1
+        },
+        {
+            "ad_id": "waRkvhxp",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waRkvhxp",
+            "title": "۱۲۰ متر برج باغ تجلی آسودگی با کیفیت تحویل یک ساله",
+            "files": [],
+            "missing": 1
+        },
+        {
+            "ad_id": "waSUIM6o",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUIM6o",
+            "title": "سهروردی جنوبی\/سلیمان خاطر\/۱۱۷متر ۲خواب فول امکانات",
+            "files": [
+                "real-estate\/divar_waSUIM6o\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUIENz",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUIENz",
+            "title": "۶۹متر\/۲خواب\/طبقه۲\/نگین شهر",
+            "files": [
+                "real-estate\/divar_waSUIENz\/1.jpg",
+                "real-estate\/divar_waSUIENz\/2.webp",
+                "real-estate\/divar_waSUIENz\/3.webp",
+                "real-estate\/divar_waSUIENz\/4.webp",
+                "real-estate\/divar_waSUIENz\/5.webp",
+                "real-estate\/divar_waSUIENz\/6.webp",
+                "real-estate\/divar_waSUIENz\/8.webp"
+            ],
+            "missing": 1
+        },
+        {
+            "ad_id": "waSUYCdZ",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUYCdZ",
+            "title": "آپارتمان اجاره ای فوری فوری",
+            "files": [
+                "real-estate\/divar_waSUYCdZ\/1.webp",
+                "real-estate\/divar_waSUYCdZ\/2.webp",
+                "real-estate\/divar_waSUYCdZ\/3.webp",
+                "real-estate\/divar_waSUYCdZ\/4.webp",
+                "real-estate\/divar_waSUYCdZ\/5.webp",
+                "real-estate\/divar_waSUYCdZ\/6.webp",
+                "real-estate\/divar_waSUYCdZ\/7.webp",
+                "real-estate\/divar_waSUYCdZ\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waREXUfr",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waREXUfr",
+            "title": "آپارتمان مبله لوکس مجهز درتهران\/ پارکینگ و نگهبانی",
+            "files": [
+                "real-estate\/divar_waREXUfr\/1.webp",
+                "real-estate\/divar_waREXUfr\/2.webp",
+                "real-estate\/divar_waREXUfr\/3.webp",
+                "real-estate\/divar_waREXUfr\/4.webp",
+                "real-estate\/divar_waREXUfr\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQYXlW",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSQYXlW",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waPE9l93",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waPE9l93",
+            "title": "۶۷متر ۲خوابه میدان الغدیر",
+            "files": [
+                "real-estate\/divar_waPE9l93\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUYETi",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUYETi",
+            "title": "۷۵ متر تراورتن دوخواب خوش نقشه",
+            "files": [
+                "real-estate\/divar_waSUYETi\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUoDu2",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUoDu2",
+            "title": "۱۱۰ متر \/ تک واحدی \/ غرق در نور",
+            "files": [
+                "real-estate\/divar_waSUoDu2\/1.webp",
+                "real-estate\/divar_waSUoDu2\/2.webp",
+                "real-estate\/divar_waSUoDu2\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUYCB7",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waSUYCB7",
+            "title": "۱۱۰متر نیاوران برج باغ \/فول مشاعات",
+            "files": [
+                "real-estate\/divar_waSUYCB7\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waO8Hy6Z",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waO8Hy6Z",
+            "title": "کبابی فعال با تجهیزات کامل",
+            "files": [
+                "real-estate\/divar_waO8Hy6Z\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "ga3HF7qU",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/ga3HF7qU",
+            "title": "جنت اباد جنوبی چهارباغ",
+            "files": [
+                "real-estate\/divar_ga3HF7qU\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "gas3k7HI",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/gas3k7HI",
+            "title": "۲۰۰متربرج باغ مدرن دروس(مشاعات هتلینگ)",
+            "files": [
+                "real-estate\/divar_gas3k7HI\/1.webp",
+                "real-estate\/divar_gas3k7HI\/2.webp",
+                "real-estate\/divar_gas3k7HI\/3.webp",
+                "real-estate\/divar_gas3k7HI\/4.webp",
+                "real-estate\/divar_gas3k7HI\/5.webp",
+                "real-estate\/divar_gas3k7HI\/6.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waRMYP1L",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waRMYP1L",
+            "title": "۷۰۰ متر کلنگی بر۱۲ گذر ۱۲ فردوس شرق عقیل",
+            "files": [
+                "real-estate\/divar_waRMYP1L\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waRIh0dU",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waRIh0dU",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "gasfFI-J",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/gasfFI-J",
+            "title": "۳۶۰متربرج باغ تکواحدی ابرپروژه دروسFull Modern",
+            "files": [
+                "real-estate\/divar_gasfFI-J\/1.webp",
+                "real-estate\/divar_gasfFI-J\/2.webp",
+                "real-estate\/divar_gasfFI-J\/3.webp",
+                "real-estate\/divar_gasfFI-J\/4.webp",
+                "real-estate\/divar_gasfFI-J\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "gadWFiMo",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/gadWFiMo",
+            "title": "اجاره دفتر اداری ۲۲ متری \/\/ رهن با 200 میلیون",
+            "files": [
+                "real-estate\/divar_gadWFiMo\/1.webp",
+                "real-estate\/divar_gadWFiMo\/2.webp",
+                "real-estate\/divar_gadWFiMo\/3.webp",
+                "real-estate\/divar_gadWFiMo\/4.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "gaXXH2d7",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/gaXXH2d7",
+            "title": "اجاره کوتاه مدت آپارتمان سوییت هتل مبله روزانه",
+            "files": [
+                "real-estate\/divar_gaXXH2d7\/1.webp",
+                "real-estate\/divar_gaXXH2d7\/2.webp",
+                "real-estate\/divar_gaXXH2d7\/3.webp",
+                "real-estate\/divar_gaXXH2d7\/4.webp",
+                "real-estate\/divar_gaXXH2d7\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waCA66_C",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waCA66_C",
+            "title": "آپارتمان ۷۰ متری",
+            "files": [
+                "real-estate\/divar_waCA66_C\/1.webp",
+                "real-estate\/divar_waCA66_C\/2.webp",
+                "real-estate\/divar_waCA66_C\/3.webp",
+                "real-estate\/divar_waCA66_C\/4.webp",
+                "real-estate\/divar_waCA66_C\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "ga1OjDiW",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/ga1OjDiW",
+            "title": "پیش فروش آپارتمان در مختاری شرقی",
+            "files": [
+                "real-estate\/divar_ga1OjDiW\/1.webp",
+                "real-estate\/divar_ga1OjDiW\/2.webp",
+                "real-estate\/divar_ga1OjDiW\/3.webp",
+                "real-estate\/divar_ga1OjDiW\/4.webp",
+                "real-estate\/divar_ga1OjDiW\/5.webp",
+                "real-estate\/divar_ga1OjDiW\/6.webp",
+                "real-estate\/divar_ga1OjDiW\/7.webp",
+                "real-estate\/divar_ga1OjDiW\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waO8Ylke",
+            "source": "divar",
+            "group": "real-estate",
+            "url": "https:\/\/divar.ir\/v\/waO8Ylke",
+            "title": "85 متر 2 خواب ابتدای نبرد شمالی",
+            "files": [
+                "real-estate\/divar_waO8Ylke\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSMYc2d",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSMYc2d",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSEI_EO",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSEI_EO",
+            "title": "ایفون ۱۴ پرو مکس اقساطی با چک و دیجی پی",
+            "files": [
+                "mobile-phones\/divar_waSEI_EO\/1.webp",
+                "mobile-phones\/divar_waSEI_EO\/2.webp",
+                "mobile-phones\/divar_waSEI_EO\/3.webp",
+                "mobile-phones\/divar_waSEI_EO\/4.webp",
+                "mobile-phones\/divar_waSEI_EO\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waLoPXwG",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waLoPXwG",
+            "title": "ایفون ۱۳ پرومکس اقساط بدون چک وضامن",
+            "files": [
+                "mobile-phones\/divar_waLoPXwG\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSMIN_6",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSMIN_6",
+            "title": "گوشی اچ تی سی ویندوز ۸ کارکرده",
+            "files": [
+                "mobile-phones\/divar_waSMIN_6\/1.webp",
+                "mobile-phones\/divar_waSMIN_6\/2.webp",
+                "mobile-phones\/divar_waSMIN_6\/3.webp",
+                "mobile-phones\/divar_waSMIN_6\/4.webp",
+                "mobile-phones\/divar_waSMIN_6\/5.webp",
+                "mobile-phones\/divar_waSMIN_6\/6.webp",
+                "mobile-phones\/divar_waSMIN_6\/7.webp",
+                "mobile-phones\/divar_waSMIN_6\/8.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSM4Jco",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSM4Jco",
+            "title": "گوشی هواوی",
+            "files": [
+                "mobile-phones\/divar_waSM4Jco\/1.webp",
+                "mobile-phones\/divar_waSM4Jco\/2.webp",
+                "mobile-phones\/divar_waSM4Jco\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSMYENx",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSMYENx",
+            "title": "گوشی شیائومی redmi17 حافظه ۲۵۶ مشکی",
+            "files": [
+                "mobile-phones\/divar_waSMYENx\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIY_T_",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIY_T_",
+            "title": "Samsung a17 4 128 Vietnam black",
+            "files": [
+                "mobile-phones\/divar_waSIY_T_\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIY818",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIY818",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSI41NY",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSI41NY",
+            "title": "هواوی",
+            "files": [
+                "mobile-phones\/divar_waSI41NY\/1.webp",
+                "mobile-phones\/divar_waSI41NY\/2.webp",
+                "mobile-phones\/divar_waSI41NY\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waAcAa7U",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waAcAa7U",
+            "title": "iphone 12 pro 256g Zaa b77",
+            "files": [
+                "mobile-phones\/divar_waAcAa7U\/1.webp",
+                "mobile-phones\/divar_waAcAa7U\/2.webp",
+                "mobile-phones\/divar_waAcAa7U\/3.webp",
+                "mobile-phones\/divar_waAcAa7U\/4.webp",
+                "mobile-phones\/divar_waAcAa7U\/5.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIYj0p",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIYj0p",
+            "title": "17مکس سیلور سالم",
+            "files": [
+                "mobile-phones\/divar_waSIYj0p\/1.webp",
+                "mobile-phones\/divar_waSIYj0p\/2.webp",
+                "mobile-phones\/divar_waSIYj0p\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIYjhW",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIYjhW",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIYcVS",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIYcVS",
+            "title": "سامسونگ A55 5G",
+            "files": [
+                "mobile-phones\/divar_waSIYcVS\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIob93",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIob93",
+            "title": "گوشی موبایل",
+            "files": [
+                "mobile-phones\/divar_waSIob93\/1.webp",
+                "mobile-phones\/divar_waSIob93\/2.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIoWr-",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIoWr-",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIoVfS",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIoVfS",
+            "title": "ایفون 16نرمال بدون مشابه",
+            "files": [
+                "mobile-phones\/divar_waSIoVfS\/1.webp",
+                "mobile-phones\/divar_waSIoVfS\/2.webp",
+                "mobile-phones\/divar_waSIoVfS\/3.webp",
+                "mobile-phones\/divar_waSIoVfS\/4.webp",
+                "mobile-phones\/divar_waSIoVfS\/5.webp",
+                "mobile-phones\/divar_waSIoVfS\/6.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIIQzw",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIIQzw",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIoKll",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIoKll",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSIYI7X",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSIYI7X",
+            "title": "17 pro",
+            "files": [
+                "mobile-phones\/divar_waSIYI7X\/1.webp",
+                "mobile-phones\/divar_waSIYI7X\/2.webp",
+                "mobile-phones\/divar_waSIYI7X\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "gavb-9S8",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/gavb-9S8",
+            "title": "آیفون ۱۶ نرمال-باطری۱۰۰-ریجستر شرکتی",
+            "files": [
+                "mobile-phones\/divar_gavb-9S8\/1.webp",
+                "mobile-phones\/divar_gavb-9S8\/2.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUokDc",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSUokDc",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUYh3j",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSUYh3j",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQY8UQ",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQY8UQ",
+            "title": "نت ۹اس ۶۴گیگ در حد آک بدون نقطه فوری فوری",
+            "files": [
+                "mobile-phones\/divar_waSQY8UQ\/1.webp",
+                "mobile-phones\/divar_waSQY8UQ\/2.webp",
+                "mobile-phones\/divar_waSQY8UQ\/3.webp",
+                "mobile-phones\/divar_waSQY8UQ\/4.webp",
+                "mobile-phones\/divar_waSQY8UQ\/5.webp",
+                "mobile-phones\/divar_waSQY8UQ\/6.webp",
+                "mobile-phones\/divar_waSQY8UQ\/7.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQIbCf",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQIbCf",
+            "title": "16 پرو مصوب",
+            "files": [
+                "mobile-phones\/divar_waSQIbCf\/1.webp",
+                "mobile-phones\/divar_waSQIbCf\/2.webp",
+                "mobile-phones\/divar_waSQIbCf\/3.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUYPXn",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSUYPXn",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSUYHMC",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSUYHMC",
+            "title": "آیفون 17مینی فول کپی خود آیفون",
+            "files": [
+                "mobile-phones\/divar_waSUYHMC\/1.webp",
+                "mobile-phones\/divar_waSUYHMC\/2.webp",
+                "mobile-phones\/divar_waSUYHMC\/3.webp",
+                "mobile-phones\/divar_waSUYHMC\/4.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQI-Q9",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQI-Q9",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waLEeR3o",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waLEeR3o",
+            "title": "آیفون ۶ بسیار تمیز و مثل آکبند",
+            "files": [
+                "mobile-phones\/divar_waLEeR3o\/1.jpg",
+                "mobile-phones\/divar_waLEeR3o\/2.webp",
+                "mobile-phones\/divar_waLEeR3o\/3.webp",
+                "mobile-phones\/divar_waLEeR3o\/4.webp",
+                "mobile-phones\/divar_waLEeR3o\/5.webp",
+                "mobile-phones\/divar_waLEeR3o\/6.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waOsPtqQ",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waOsPtqQ",
+            "title": "شرایط خریدسامسونگs26اولترا با سفته پرداخت ماهانه",
+            "files": [
+                "mobile-phones\/divar_waOsPtqQ\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQ4uUg",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQ4uUg",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waPIQ8dV",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waPIQ8dV",
+            "title": "آیفون duoبا شرایط پرداخت مرحله ای",
+            "files": [
+                "mobile-phones\/divar_waPIQ8dV\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waOUs9Lt",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waOUs9Lt",
+            "title": "آیفون ۱۷پرومکس",
+            "files": [
+                "mobile-phones\/divar_waOUs9Lt\/1.webp"
+            ],
+            "missing": 0
+        },
+        {
+            "ad_id": "waQUwYYe",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waQUwYYe",
+            "title": "redmi k100 pro max",
+            "files": [
+                "mobile-phones\/divar_waQUwYYe\/1.webp",
+                "mobile-phones\/divar_waQUwYYe\/2.webp",
+                "mobile-phones\/divar_waQUwYYe\/3.webp",
+                "mobile-phones\/divar_waQUwYYe\/4.webp",
+                "mobile-phones\/divar_waQUwYYe\/5.webp",
+                "mobile-phones\/divar_waQUwYYe\/6.webp"
+            ],
+            "missing": 2
+        },
+        {
+            "ad_id": "waSQ4gxC",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQ4gxC",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQIhYR",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQIhYR",
+            "title": "سامسونگ A51",
+            "files": [
+                "mobile-phones\/divar_waSQIhYR\/1.webp",
+                "mobile-phones\/divar_waSQIhYR\/2.webp"
+            ],
+            "missing": 5
+        },
+        {
+            "ad_id": "gaK28hdQ",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/gaK28hdQ",
+            "title": "آفر ویژه 11 12 14 15 17 \/ pro \/Max",
+            "files": [],
+            "missing": 2
+        },
+        {
+            "ad_id": "waSQYYud",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQYYud",
+            "title": "a17 نوی نو",
+            "files": [],
+            "missing": 3
+        },
+        {
+            "ad_id": "gaK3B0k7",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/gaK3B0k7",
+            "title": "ایفون 13 نر مال",
+            "files": [],
+            "missing": 3
+        },
+        {
+            "ad_id": "waSQ4KHs",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQ4KHs",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSQoGKx",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSQoGKx",
+            "title": "آیفون ۱۵پرومکس",
+            "files": [],
+            "missing": 1
+        },
+        {
+            "ad_id": "ga-zKXpr",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/ga-zKXpr",
+            "title": "ایفون ۱۷ پرومکس نقره ای سفید ۲۵۶ رجیستر گارانتی",
+            "files": [],
+            "missing": 8
+        },
+        {
+            "ad_id": "waSYoURX",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSYoURX",
+            "title": "iphone 13 normal zda",
+            "files": [],
+            "missing": 1
+        },
+        {
+            "ad_id": "waOw9GWm",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waOw9GWm",
+            "title": "آیفون ۱۵ نرمال صورتی اقساط آسان و ویژه",
+            "files": [],
+            "missing": 1
+        },
+        {
+            "ad_id": "ga-vqWmz",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/ga-vqWmz",
+            "title": "آیفون ۱۳ نرمال ۱۲۸ گیگ اقساط آسان و ویژه",
+            "files": [],
+            "missing": 1
+        },
+        {
+            "ad_id": "waQU2WcD",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waQU2WcD",
+            "title": "ایفون ۱۶پرومکس",
+            "files": [],
+            "missing": 2
+        },
+        {
+            "ad_id": "waSY4LgE",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSY4LgE",
+            "title": "ایفون ۱۳ پرو",
+            "files": [],
+            "missing": 3
+        },
+        {
+            "ad_id": "ga-v7Aze",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/ga-v7Aze",
+            "title": "آیفون ۱۱ نرمال ۱۲۸ گیگ اقساط آسان و ویژه",
+            "files": [],
+            "missing": 1
+        },
+        {
+            "ad_id": "waSYYGnu",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSYYGnu",
+            "title": "گوشی اننفینکس هات ده تی ۱۲۸ گیگ",
+            "files": [],
+            "missing": 4
+        },
+        {
+            "ad_id": "waSYoCYM",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSYoCYM",
+            "title": "",
+            "files": [],
+            "missing": 0
+        },
+        {
+            "ad_id": "waSY4BRx",
+            "source": "divar",
+            "group": "mobile-phones",
+            "url": "https:\/\/divar.ir\/v\/waSY4BRx",
+            "title": "ایفون ۱۷پرومکس فول کپی درجه یک",
+            "files": [],
+            "missing": 2
+        }
+    ]
+}

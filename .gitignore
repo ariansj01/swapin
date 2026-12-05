@@ -58,6 +58,9 @@ includes/layout.php.*
 *.sql
 *.sql.gz
 
+# نمونه‌آگهی‌های seed: تصاویر به‌صورت دستی منتقل می‌شوند (در گیت نگه‌داری نمی‌شوند)
+database/seed/market-import/images/
+
 # Production audit exports
 docs/audit/*.tmp
 
