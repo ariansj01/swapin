@@ -112,7 +112,7 @@ CREATE TABLE IF NOT EXISTS `market_comps` (
   `id`            BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
   `source`        VARCHAR(32)  NOT NULL DEFAULT '',
   `ad_id`         VARCHAR(64)  NOT NULL DEFAULT '',
-  `url`           VARCHAR(255) NOT NULL DEFAULT '',
+  `url`           VARCHAR(1024) NOT NULL DEFAULT '',
   `category_group` VARCHAR(64) NOT NULL DEFAULT '',
   `category_slug` VARCHAR(64)  NOT NULL DEFAULT '',
   `category_name` VARCHAR(191) NOT NULL DEFAULT '',
@@ -219,6 +219,8 @@ if (!function_exists('market_db_ensure_schema')) {
         );
         $pdo = market_db_pdo();
         $pdo->exec(market_comp_schema_sql());
+        // مهاجرت: پهن‌کردن ستون url برای URLهای بلند (ترب با متن فارسی درصدی‌کدشده)
+        $pdo->exec("ALTER TABLE `market_comps` MODIFY `url` VARCHAR(1024) NOT NULL DEFAULT ''");
         foreach (market_ai_schema_sql() as $sql) {
             $pdo->exec($sql);
         }
@@ -336,7 +338,7 @@ if (!function_exists('market_normalize_item')) {
         return [
             'source'        => $source,
             'ad_id'         => $adId,
-            'url'           => (string) ($it['url'] ?? $it['sourceUrl'] ?? $it['productUrl'] ?? ''),
+            'url'           => mb_substr((string) ($it['url'] ?? $it['sourceUrl'] ?? $it['productUrl'] ?? ''), 0, 1024),
             'category_group' => $group,
             'category_slug' => $slug,
             'category_name' => mb_substr($name, 0, 191),
