@@ -1,5 +1,5 @@
 {
-    "generated_at": "2026-12-05T21:23:15+01:00",
+    "generated_at": "2026-12-05T22:15:08+01:00",
     "password": "Swaapin@1404",
     "ads": [
         {
@@ -306,34 +306,6 @@
             ]
         },
         {
-            "ad_id": "waRkvhxp",
-            "source": "divar",
-            "group": "real-estate",
-            "category_slug": "apartment",
-            "title": "۱۲۰ متر برج باغ تجلی آسودگی با کیفیت تحویل یک ساله",
-            "city": "تهران",
-            "description": "⚜️ شرکت اندیشه سازان کاسپین ماندگار\n♦️ اعتماد می سازیم، نه فقط ساختمان\n\n⚜️ برج باغ، تجلی آسودگی با کیفیت\n♦️ واحد با متراژ ۱۲۰ متر یک خواب مستر\n♦️ پذیرایی به سبک زندگی ممتاز\n♦️فناوری هوشمند و آرامش خاطر\n♦️ تلفیقی از طراحی رنگ و نور و مدرنیته\nانتخاب متریال با تضمین سرمایه ای برای آینده\n\n✅ در منطقه ۲۲ چیتگر با دسترسی به اتوبان های اصلی\n\n❇️ خدمات ممتاز جهت رفاه حال ساکنین\n✨سالن اجتماعات، سالن بدن سازی، استخر، سونا، جکوزی، کودکستان، روف گاردن، لابی، لاندری روم و…\n☑️ تراس، پارکینگ، انباری، ۴ لاین اختصاصی آسانسور\n\n✅ عرضه مستقیم\n❇️ قیمت بدون واسطه و کمیسیون\n✅ شرایط پرداخت منعطف\n❇️ تحویل یک ساله\n\n✅ قرارداد محضری در دفتر اسناد رسمی\n❇️ با حضور مالک پروژه و ارائه مدارک قابل استعلام\n\n⚜️با سرمایه گذاری بر اعتماد و اعتبار\nفردایی بهتر را تجربه کنید⚜️\nجهت دریافت مشاوره از انتخاب تا خرید نهایی با ما در ارتباط باشید.\n❇️ خانم ایمان نژاد\n☑️ مشاور رسمی فروش\nشرکت اندیشه سازان کاسپین ماندگار\n\nنوع واحدها",
-            "condition": "good",
-            "price": null,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 0,
-            "lat": 35.754937351837,
-            "lng": 51.15406694956,
-            "attrs": {
-                "سال تحویل": 1406,
-                "وضعیت سند": "سند تک‌برگ",
-                "تعداد اتاق": 2,
-                "کمترین متراژ": 120,
-                "تعداد کل طبقات": 18,
-                "وضعیت فعلی پروژه": "گچ‌کاری و نازک‌کاری داخلی",
-                "قیمت پایه هر متر مربع": "۸۵,۰۰۰,۰۰۰ تومان",
-                "تصویر‌ها برای همین ملک است؟": "خیر"
-            },
-            "posted_at": "2026-12-04 10:17:00",
-            "images": []
-        },
-        {
             "ad_id": "waSUIM6o",
             "source": "divar",
             "group": "real-estate",
@@ -482,38 +454,6 @@
                 "real-estate\/divar_waREXUfr\/4.webp",
                 "real-estate\/divar_waREXUfr\/5.webp"
             ]
-        },
-        {
-            "ad_id": "waSQYXlW",
-            "source": "divar",
-            "group": "real-estate",
-            "category_slug": "apartment-rent",
-            "title": "اجاره واحد ۵۰ متری شهر ری میدان نماز",
-            "city": "تهران",
-            "description": "۵۰ متر طبقه اول (روی پارکینگ زیرزمین )کلا ۸ تا پله میخوره ۴ طبقه تک واحدی باز سازی شده تمیز",
-            "condition": "good",
-            "price": null,
-            "rent": 165000,
-            "deposit": 250000,
-            "estimated_value": 250000,
-            "lat": 35.599524297993,
-            "lng": 51.428847223414,
-            "attrs": {
-                "اتاق": 1,
-                "ساخت": 1390,
-                "طبقه": "۱ از ۴",
-                "متراژ": 50,
-                "انباری": true,
-                "بازسازی‌ شده": "هست",
-                "آسانسور ندارد": true,
-                "اجارهٔ ماهانه": "۱۶۵,۰۰۰ تومان",
-                "پارکینگ ندارد": true,
-                "تعداد واحد در طبقه": 1,
-                "تعداد کل طبقات ساختمان": 4,
-                "تصویر‌ها برای همین ملک است؟": "بله"
-            },
-            "posted_at": "2026-12-04 10:17:00",
-            "images": []
         },
         {
             "ad_id": "waPE9l93",
@@ -759,39 +699,6 @@
             ]
         },
         {
-            "ad_id": "waRIh0dU",
-            "source": "divar",
-            "group": "real-estate",
-            "category_slug": "apartment",
-            "title": "۵۶ متر-تک واحدی-بازسازی شده -پارکینگ اختصاصی",
-            "city": "تهران",
-            "description": "۵۶ متر\nطبقه اول (صفرتا صد بازسازی )شده\nتک واحدی\nپارکینگ اختصاصی (جای پارک دو ماشین )\nانباری سندی\nانباری داخل واحد\nبالکن\nپکیج و رادیاتور\nکمد دیواری های بزرگ\nحیاط\n۴ تا تک واحد\n۲۰ ساله\nنما سنگ\nشخصی ساز\nبهترین لوکیشن\nبیدهندی (نادری)\nبسیار واحد خوش روزی",
-            "condition": "good",
-            "price": 13900000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 13900000000,
-            "lat": 35.688089305412,
-            "lng": 51.453001245924,
-            "attrs": {
-                "اتاق": 1,
-                "ساخت": 1388,
-                "طبقه": "۱ از ۴",
-                "متراژ": 56,
-                "انباری": true,
-                "پارکینگ": true,
-                "نمای ساختمان": "سنگ",
-                "بازسازی‌ شده": "هست",
-                "آسانسور ندارد": true,
-                "تعداد پارکینگ": 2,
-                "تعداد واحد در طبقه": 1,
-                "تعداد کل طبقات ساختمان": 4,
-                "تصویر‌ها برای همین ملک است؟": "بله"
-            },
-            "posted_at": "2026-12-03 08:14:00",
-            "images": []
-        },
-        {
             "ad_id": "gasfFI-J",
             "source": "divar",
             "group": "real-estate",
@@ -1006,38 +913,6 @@
             ]
         },
         {
-            "ad_id": "waSMYc2d",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "داریا باند ۲",
-            "city": "تهران",
-            "description": "گوشی سالم بدون خط و خش و ایراد\nبدون تعمیر\nسه ماه کارکرده\nبا جعبه و انتقال مالکیت\nلوازم تکمیل\nقیمت مقطوع",
-            "condition": "like_new",
-            "price": 90000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 90000000,
-            "lat": 35.779267648501,
-            "lng": 51.445100815372,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "در حد نو",
-                "مقدار رم": "۱۲ گیگابایت",
-                "برند و مدل": "داریا bond ii",
-                "اصالت برند": "اصل",
-                "وضعیت بدنه": "بدون خط و خش",
-                "حافظهٔ داخلی": "۵۱۲ گیگابایت",
-                "وضعیت دوربین": "کاملا سالم",
-                "انتقال مالکیت": "بله",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد",
-                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
-            },
-            "posted_at": "2026-12-04 10:10:00",
-            "images": []
-        },
-        {
             "ad_id": "waSEI_EO",
             "source": "divar",
             "group": "mobile-phones",
@@ -1232,40 +1107,6 @@
             ]
         },
         {
-            "ad_id": "waSIY818",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "سامسونگ A57",
-            "city": "تهران",
-            "description": "پک و باز نشده\nویتنامی\nرنگ خاکستری\nحافظه ۲۵۶\nرم12\n5G\nدارای گارانتی ۱۲ماهه\nاداپتور45w و fast charge\n\nپشتیبانی شبکه",
-            "condition": "new",
-            "price": 175000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 175000000,
-            "lat": 35.715929218794216,
-            "lng": 51.39442727689782,
-            "attrs": {
-                "رنگ": "خاکستری",
-                "وضعیت": "نو",
-                "آداپتور": "دارد",
-                "گارانتی": "دارد",
-                "مقدار رم": "۱۲ گیگابایت",
-                "برند و مدل": "سامسونگ Galaxy A57",
-                "اصالت برند": "اصل",
-                "وضعیت بدنه": "بدون خط و خش",
-                "سلامت باتری": "۱۰۰ درصد",
-                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
-                "وضعیت دوربین": "کاملا سالم",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد",
-                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
-            },
-            "posted_at": "2026-12-04 10:08:00",
-            "images": []
-        },
-        {
             "ad_id": "waSI41NY",
             "source": "divar",
             "group": "mobile-phones",
@@ -1374,36 +1215,6 @@
             ]
         },
         {
-            "ad_id": "waSIYjhW",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "ایفون ۱۳",
-            "city": "تهران",
-            "description": "ایفون ۱۳ بدون خط خش با جعبه شارژر باطری ۸۹",
-            "condition": "like_new",
-            "price": 110000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 110000000,
-            "lat": 35.603354279541506,
-            "lng": 51.43406265657772,
-            "attrs": {
-                "رنگ": "سفید",
-                "وضعیت": "در حد نو",
-                "برند و مدل": "اپل iPhone 13",
-                "اصالت برند": "اصل",
-                "وضعیت بدنه": "بدون خط و خش",
-                "سلامت باتری": "۸۹ درصد",
-                "وضعیت دوربین": "کاملا سالم",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد",
-                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
-            },
-            "posted_at": "2026-12-04 10:06:00",
-            "images": []
-        },
-        {
             "ad_id": "waSIYcVS",
             "source": "divar",
             "group": "mobile-phones",
@@ -1470,34 +1281,6 @@
             ]
         },
         {
-            "ad_id": "waSIoWr-",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "گوشی سامسونگ a07 پلمپ مقطوع",
-            "city": "تهران",
-            "description": "۲ عدد گوشی a07 پلمپ قیمت کاملا مقطوع تقاضای تخفیف نکنید فقط برای خرید فقط تماس بگیرید .توضیحات کامله",
-            "condition": "new",
-            "price": 41500000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 41500000,
-            "lat": 35.676194539431,
-            "lng": 51.365432925523,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "نو",
-                "مقدار رم": "۴ گیگابایت",
-                "برند و مدل": "سامسونگ galaxy a07 4g",
-                "اصالت برند": "اصل",
-                "حافظهٔ داخلی": "۶۴ گیگابایت",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:05:00",
-            "images": []
-        },
-        {
             "ad_id": "waSIoVfS",
             "source": "divar",
             "group": "mobile-phones",
@@ -1535,66 +1318,6 @@
                 "mobile-phones\/divar_waSIoVfS\/5.webp",
                 "mobile-phones\/divar_waSIoVfS\/6.webp"
             ]
-        },
-        {
-            "ad_id": "waSIIQzw",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "گوشی redmi C14",
-            "city": "تهران",
-            "description": "سلام گوشی Redmi C14گوشی سالم در حد نو میتونید تشریف بیارید ببینیدباطری همه چی سالم گوشی درحد هستش کسی پسندید درخدمتم بهترین رنگ مشکی اکلیلی کارتن شارژر اکابند خودشه ۳تا قابم داره گارانتی تموم شده کاور دوربینم براش انداخته شده یا علی",
-            "condition": "like_new",
-            "price": 52000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 52000000,
-            "lat": 35.736358,
-            "lng": 51.5575657,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "در حد نو",
-                "گارانتی": "دارد",
-                "مقدار رم": "۱۶ گیگابایت",
-                "برند و مدل": "شیائومی Redmi 14C",
-                "اصالت برند": "اصل",
-                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
-                "وضعیت دوربین": "کاملا سالم",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد",
-                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
-            },
-            "posted_at": "2026-12-04 10:05:00",
-            "images": []
-        },
-        {
-            "ad_id": "waSIoKll",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "گوشی آیفون ۱۲",
-            "city": "تهران",
-            "description": "گوشی آیفون ۱۲ رجیستر شده با انتغال تغییر مالکیت به فروش می رسه کالا سالم هست و با جعبه و از اپل تلکام خریداری شده کالا بعد از فروش به هیچ عنوان پس گرفته نمی شود با حافظه ۱۲۸ گیگ و دو سیم کارت",
-            "condition": "good",
-            "price": 105000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 105000000,
-            "lat": 35.80683789013818,
-            "lng": 51.40142808758387,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "کارکرده",
-                "مقدار رم": "۴ گیگابایت",
-                "برند و مدل": "اپل iPhone 12",
-                "اصالت برند": "اصل",
-                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
-                "انتقال مالکیت": "بله",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:04:00",
-            "images": []
         },
         {
             "ad_id": "waSIYI7X",
@@ -1666,67 +1389,6 @@
                 "mobile-phones\/divar_gavb-9S8\/1.webp",
                 "mobile-phones\/divar_gavb-9S8\/2.webp"
             ]
-        },
-        {
-            "ad_id": "waSUokDc",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "آیفون ۱۶ پرومکس بدون رجیستر سفید کم یاب",
-            "city": "تهران",
-            "description": "فقط نقدی معاوضه با چیزی ندارم\n***تخفیف ندارد***\nسیم کارت انداخته نشده ۲ ماه انتن داره\n۱۶پرومکس سفید تیتانیوم کم یاب ۲۵۶ گیگ\nاز المان خریداری شده\nپارت ZD\/A سری M\nتک‌ سیم کارت +esim\nگوشی نو هست تاریخ فعال سازی مشخصه\nبدون خط خش نقطه\nجعبه اصلی کابل اصلی\n۱ سال گارانتی اپل داره\nفقط حضوری درب منزل بنده\nبا احترام پول به حساب بشینه گوشی تقدیم خریدار می شود\nحساب سامان،ملت،بلو\n\nپشتیبانی شبکه",
-            "condition": "new",
-            "price": 298000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 298000000,
-            "lat": 35.73487585222,
-            "lng": 51.288441373597,
-            "attrs": {
-                "رنگ": "سفید",
-                "وضعیت": "نو",
-                "گارانتی": "دارد",
-                "مقدار رم": "۱۲ گیگابایت",
-                "کابل شارژ": "دارد",
-                "برند و مدل": "اپل iPhone 16 Pro Max",
-                "اصالت برند": "اصل",
-                "وضعیت بدنه": "بدون خط و خش",
-                "سلامت باتری": "۱۰۰ درصد",
-                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
-                "وضعیت دوربین": "کاملا سالم",
-                "تعداد سیم‌کارت": 1,
-                "وضعیت جعبه دستگاه": "دارد",
-                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
-            },
-            "posted_at": "2026-12-04 10:19:00",
-            "images": []
-        },
-        {
-            "ad_id": "waSUYh3j",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "گوشی کاملانو",
-            "city": "تهران",
-            "description": "اگه میخای با چهار قسط گوشی بخری این متنو تا اخر بخون دوست عزیز\nانواع گوشی های سامسونگ که اصلا استفاده نشده مستقیم از تولیدی میاد رو با کمترین هزینه میخای\nقسطی فقط و فقط یک میلیون صد تومان هست\nانواع گوشی ها از سه میلیون و پونصد داریم تا پنج میلیون و دویست\nتازه پرداخت درب منزل هم داریم خیالتون بابت این موضوع کاملا راحت باشه دوست عزیز",
-            "condition": "new",
-            "price": 3500000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 3500000,
-            "lat": 35.693918743788885,
-            "lng": 51.410763203555845,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "نو",
-                "فروش قسطی": "دارد",
-                "برند و مدل": "سامسونگ Galaxy A05s",
-                "اصالت برند": "اصل",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:19:00",
-            "images": []
         },
         {
             "ad_id": "waSQY8UQ",
@@ -1803,35 +1465,6 @@
             ]
         },
         {
-            "ad_id": "waSUYPXn",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "Note10+ سامسونگ اکبند باگارانتی شرکتی",
-            "city": "تهران",
-            "description": "سامسونگ +note 10\nاکبند با گارانتی داریا\nپک ویتنام اصلی\nرم ۱۲ حافظه ۲۵۶\nبا این قیمت a17 باید بخرید خیلی ب قیمته دستگاه",
-            "condition": "new",
-            "price": 110000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 110000000,
-            "lat": 35.69335673254,
-            "lng": 51.383294843343,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "نو",
-                "گارانتی": "دارد",
-                "مقدار رم": "۱۲ گیگابایت",
-                "برند و مدل": "سامسونگ Galaxy Note10+",
-                "اصالت برند": "اصل",
-                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:18:00",
-            "images": []
-        },
-        {
             "ad_id": "waSUYHMC",
             "source": "divar",
             "group": "mobile-phones",
@@ -1860,38 +1493,6 @@
                 "mobile-phones\/divar_waSUYHMC\/3.webp",
                 "mobile-phones\/divar_waSUYHMC\/4.webp"
             ]
-        },
-        {
-            "ad_id": "waSQI-Q9",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "iphone 13 pro 256 zaa آیفون",
-            "city": "تهران",
-            "description": "آیفون ۱۳ پرو ۲۵۶ zaa پلمپ تابحال باز نشده و تعمیر نشده سالم بدون ایراد\nسلامت باتری ۷۱ به همراه جعبه و انتقال مالکیت\nمعاوضه ندارم",
-            "condition": "like_new",
-            "price": 188000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 188000000,
-            "lat": 35.707736115976,
-            "lng": 51.315738492144,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "در حد نو",
-                "برند و مدل": "اپل iPhone 13 Pro",
-                "اصالت برند": "اصل",
-                "وضعیت بدنه": "بدون خط و خش",
-                "سلامت باتری": "۷۱ درصد",
-                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
-                "وضعیت دوربین": "کاملا سالم",
-                "انتقال مالکیت": "بله",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد",
-                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
-            },
-            "posted_at": "2026-12-04 10:17:00",
-            "images": []
         },
         {
             "ad_id": "waLEeR3o",
@@ -1956,34 +1557,6 @@
             "images": [
                 "mobile-phones\/divar_waOsPtqQ\/1.webp"
             ]
-        },
-        {
-            "ad_id": "waSQ4uUg",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "سامسونگ A16",
-            "city": "تهران",
-            "description": "سامسونگ a16 سالم درحد نو حافظه 256 رم 8 ریجستری شده رنگ مشکی چون گوشی دوم بوده کم استفاده شده",
-            "condition": "like_new",
-            "price": 65000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 65000000,
-            "lat": 35.653799775822,
-            "lng": 51.428280667535,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "در حد نو",
-                "مقدار رم": "۸ گیگابایت",
-                "برند و مدل": "سامسونگ galaxy a16 4g",
-                "اصالت برند": "اصل",
-                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:15:00",
-            "images": []
         },
         {
             "ad_id": "waPIQ8dV",
@@ -2077,33 +1650,6 @@
             ]
         },
         {
-            "ad_id": "waSQ4gxC",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "کارتون A10s +انتقال مالکیت",
-            "city": "تهران",
-            "description": "یدونه جعبه با دفترچه. تر تمیزو سالم همراه باه انتقال مالکیت\nخود گوشی تو فاضلاب افتاد",
-            "condition": "new",
-            "price": 3500000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 3500000,
-            "lat": 35.62558954123502,
-            "lng": 51.358053617385195,
-            "attrs": {
-                "رنگ": "مشکی",
-                "وضعیت": "نو",
-                "برند و مدل": "سامسونگ Galaxy A10s",
-                "اصالت برند": "اصل",
-                "انتقال مالکیت": "بله",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:15:00",
-            "images": []
-        },
-        {
             "ad_id": "waSQIhYR",
             "source": "divar",
             "group": "mobile-phones",
@@ -2134,6 +1680,50 @@
             ]
         },
         {
+            "ad_id": "waRkvhxp",
+            "source": "divar",
+            "group": "real-estate",
+            "category_slug": "apartment",
+            "title": "۱۲۰ متر برج باغ تجلی آسودگی با کیفیت تحویل یک ساله",
+            "city": "تهران",
+            "description": "⚜️ شرکت اندیشه سازان کاسپین ماندگار\n♦️ اعتماد می سازیم، نه فقط ساختمان\n\n⚜️ برج باغ، تجلی آسودگی با کیفیت\n♦️ واحد با متراژ ۱۲۰ متر یک خواب مستر\n♦️ پذیرایی به سبک زندگی ممتاز\n♦️فناوری هوشمند و آرامش خاطر\n♦️ تلفیقی از طراحی رنگ و نور و مدرنیته\nانتخاب متریال با تضمین سرمایه ای برای آینده\n\n✅ در منطقه ۲۲ چیتگر با دسترسی به اتوبان های اصلی\n\n❇️ خدمات ممتاز جهت رفاه حال ساکنین\n✨سالن اجتماعات، سالن بدن سازی، استخر، سونا، جکوزی، کودکستان، روف گاردن، لابی، لاندری روم و…\n☑️ تراس، پارکینگ، انباری، ۴ لاین اختصاصی آسانسور\n\n✅ عرضه مستقیم\n❇️ قیمت بدون واسطه و کمیسیون\n✅ شرایط پرداخت منعطف\n❇️ تحویل یک ساله\n\n✅ قرارداد محضری در دفتر اسناد رسمی\n❇️ با حضور مالک پروژه و ارائه مدارک قابل استعلام\n\n⚜️با سرمایه گذاری بر اعتماد و اعتبار\nفردایی بهتر را تجربه کنید⚜️\nجهت دریافت مشاوره از انتخاب تا خرید نهایی با ما در ارتباط باشید.\n❇️ خانم ایمان نژاد\n☑️ مشاور رسمی فروش\nشرکت اندیشه سازان کاسپین ماندگار\n\nنوع واحدها",
+            "condition": "good",
+            "price": null,
+            "rent": null,
+            "deposit": null,
+            "estimated_value": 0,
+            "lat": 35.754937351837,
+            "lng": 51.15406694956,
+            "attrs": {
+                "سال تحویل": 1406,
+                "وضعیت سند": "سند تک‌برگ",
+                "تعداد اتاق": 2,
+                "کمترین متراژ": 120,
+                "تعداد کل طبقات": 18,
+                "وضعیت فعلی پروژه": "گچ‌کاری و نازک‌کاری داخلی",
+                "قیمت پایه هر متر مربع": "۸۵,۰۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "posted_at": "2026-12-04 10:17:00",
+            "images": [
+                "real-estate\/divar_waRkvhxp\/1.webp",
+                "real-estate\/divar_waRkvhxp\/2.png",
+                "real-estate\/divar_waRkvhxp\/3.webp",
+                "real-estate\/divar_waRkvhxp\/4.webp",
+                "real-estate\/divar_waRkvhxp\/5.png",
+                "real-estate\/divar_waRkvhxp\/6.png",
+                "real-estate\/divar_waRkvhxp\/7.png",
+                "real-estate\/divar_waRkvhxp\/8.png",
+                "real-estate\/divar_waRkvhxp\/9.png",
+                "real-estate\/divar_waRkvhxp\/10.png",
+                "real-estate\/divar_waRkvhxp\/11.png",
+                "real-estate\/divar_waRkvhxp\/12.png",
+                "real-estate\/divar_waRkvhxp\/13.png",
+                "real-estate\/divar_waRkvhxp\/14.png",
+                "real-estate\/divar_waRkvhxp\/15.jpg"
+            ]
+        },
+        {
             "ad_id": "gaK28hdQ",
             "source": "divar",
             "group": "mobile-phones",
@@ -2156,7 +1746,22 @@
                 "وضعیت جعبه دستگاه": "دارد"
             },
             "posted_at": "2026-08-23 12:38:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_gaK28hdQ\/1.webp",
+                "mobile-phones\/divar_gaK28hdQ\/2.webp",
+                "mobile-phones\/divar_gaK28hdQ\/3.webp",
+                "mobile-phones\/divar_gaK28hdQ\/4.webp",
+                "mobile-phones\/divar_gaK28hdQ\/5.webp",
+                "mobile-phones\/divar_gaK28hdQ\/6.webp",
+                "mobile-phones\/divar_gaK28hdQ\/7.png",
+                "mobile-phones\/divar_gaK28hdQ\/8.png",
+                "mobile-phones\/divar_gaK28hdQ\/9.png",
+                "mobile-phones\/divar_gaK28hdQ\/10.png",
+                "mobile-phones\/divar_gaK28hdQ\/11.png",
+                "mobile-phones\/divar_gaK28hdQ\/12.png",
+                "mobile-phones\/divar_gaK28hdQ\/13.png",
+                "mobile-phones\/divar_gaK28hdQ\/14.png"
+            ]
         },
         {
             "ad_id": "waSQYYud",
@@ -2187,7 +1792,11 @@
                 "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
             },
             "posted_at": "2026-12-04 10:14:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waSQYYud\/1.webp",
+                "mobile-phones\/divar_waSQYYud\/2.webp",
+                "mobile-phones\/divar_waSQYYud\/3.webp"
+            ]
         },
         {
             "ad_id": "gaK3B0k7",
@@ -2213,34 +1822,11 @@
                 "وضعیت جعبه دستگاه": "دارد"
             },
             "posted_at": "2026-10-10 13:13:00",
-            "images": []
-        },
-        {
-            "ad_id": "waSQ4KHs",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "آیفون ۱۸پرومکس",
-            "city": "تهران",
-            "description": "از انکلیس تازه آوردن بدون ریجستر",
-            "condition": "new",
-            "price": 410000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 410000000,
-            "lat": 35.697622384181,
-            "lng": 51.487080475284,
-            "attrs": {
-                "رنگ": "قرمز",
-                "وضعیت": "نو",
-                "مقدار رم": "۱۲ گیگابایت",
-                "برند و مدل": "اپل iPhone 18 Pro Max",
-                "اصالت برند": "اصل",
-                "تعداد سیم‌کارت": 1,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:13:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_gaK3B0k7\/1.webp",
+                "mobile-phones\/divar_gaK3B0k7\/2.webp",
+                "mobile-phones\/divar_gaK3B0k7\/3.webp"
+            ]
         },
         {
             "ad_id": "waSQoGKx",
@@ -2272,7 +1858,9 @@
                 "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
             },
             "posted_at": "2026-12-04 10:13:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waSQoGKx\/1.webp"
+            ]
         },
         {
             "ad_id": "ga-zKXpr",
@@ -2299,7 +1887,16 @@
                 "تعداد سیم‌کارت": 2
             },
             "posted_at": "2026-11-19 09:00:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_ga-zKXpr\/1.webp",
+                "mobile-phones\/divar_ga-zKXpr\/2.webp",
+                "mobile-phones\/divar_ga-zKXpr\/3.webp",
+                "mobile-phones\/divar_ga-zKXpr\/4.webp",
+                "mobile-phones\/divar_ga-zKXpr\/5.webp",
+                "mobile-phones\/divar_ga-zKXpr\/6.webp",
+                "mobile-phones\/divar_ga-zKXpr\/7.webp",
+                "mobile-phones\/divar_ga-zKXpr\/8.webp"
+            ]
         },
         {
             "ad_id": "waSYoURX",
@@ -2330,7 +1927,9 @@
                 "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
             },
             "posted_at": "2026-12-04 10:22:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waSYoURX\/1.webp"
+            ]
         },
         {
             "ad_id": "waOw9GWm",
@@ -2356,7 +1955,9 @@
                 "تعداد سیم‌کارت": 2
             },
             "posted_at": "2026-12-01 15:39:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waOw9GWm\/1.webp"
+            ]
         },
         {
             "ad_id": "ga-vqWmz",
@@ -2382,7 +1983,9 @@
                 "تعداد سیم‌کارت": 2
             },
             "posted_at": "2026-11-19 10:15:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_ga-vqWmz\/1.webp"
+            ]
         },
         {
             "ad_id": "waQU2WcD",
@@ -2413,7 +2016,10 @@
                 "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
             },
             "posted_at": "2026-12-02 19:37:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waQU2WcD\/1.webp",
+                "mobile-phones\/divar_waQU2WcD\/2.webp"
+            ]
         },
         {
             "ad_id": "waSY4LgE",
@@ -2444,7 +2050,11 @@
                 "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
             },
             "posted_at": "2026-12-04 10:22:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waSY4LgE\/1.webp",
+                "mobile-phones\/divar_waSY4LgE\/2.webp",
+                "mobile-phones\/divar_waSY4LgE\/3.webp"
+            ]
         },
         {
             "ad_id": "ga-v7Aze",
@@ -2470,7 +2080,9 @@
                 "تعداد سیم‌کارت": 2
             },
             "posted_at": "2026-11-19 10:25:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_ga-v7Aze\/1.webp"
+            ]
         },
         {
             "ad_id": "waSYYGnu",
@@ -2500,33 +2112,12 @@
                 "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
             },
             "posted_at": "2026-12-04 10:21:00",
-            "images": []
-        },
-        {
-            "ad_id": "waSYoCYM",
-            "source": "divar",
-            "group": "mobile-phones",
-            "category_slug": "mobile-phones",
-            "title": "۱۳ پرومکس ۲۵۶",
-            "city": "تهران",
-            "description": "۱۳ پرومکس دو سیمکارت بدون باز شدگی با کارتن و ریستجری سالم مقطوع بدون معاوضه",
-            "condition": "good",
-            "price": 180000000,
-            "rent": null,
-            "deposit": null,
-            "estimated_value": 180000000,
-            "lat": 35.780651708179,
-            "lng": 51.360721405633,
-            "attrs": {
-                "وضعیت": "کارکرده",
-                "برند و مدل": "اپل iPhone 13 Pro Max",
-                "اصالت برند": "اصل",
-                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
-                "تعداد سیم‌کارت": 2,
-                "وضعیت جعبه دستگاه": "دارد"
-            },
-            "posted_at": "2026-12-04 10:21:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waSYYGnu\/1.webp",
+                "mobile-phones\/divar_waSYYGnu\/2.webp",
+                "mobile-phones\/divar_waSYYGnu\/3.webp",
+                "mobile-phones\/divar_waSYYGnu\/4.webp"
+            ]
         },
         {
             "ad_id": "waSY4BRx",
@@ -2560,7 +2151,10 @@
                 "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
             },
             "posted_at": "2026-12-04 10:21:00",
-            "images": []
+            "images": [
+                "mobile-phones\/divar_waSY4BRx\/1.webp",
+                "mobile-phones\/divar_waSY4BRx\/2.webp"
+            ]
         }
     ]
 }
