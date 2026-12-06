@@ -874,12 +874,35 @@ function ai_estimate_log(array $listing, array $result, ?int $userId = null): bo
  * @return array{listing:array,context:array}
  */
 function ai_pricing_build_payload(array $listing, array $similarItems = []): array {
-    $categoryLabel = (string) ($listing['category_label'] ?? $listing['category'] ?? '');
+    $titleRaw       = trim((string)($listing['title'] ?? ''));
+    $descriptionRaw = trim((string)($listing['description'] ?? ''));
+    $categoryLabel  = (string) ($listing['category_label'] ?? $listing['category'] ?? '');
 
-    $titleShort       = mb_substr(trim((string)($listing['title'] ?? '')), 0, 120);
-    $descriptionShort = trim(preg_replace('/\s+/', ' ', (string)($listing['description'] ?? '')));
+    // تشخیص دسته از عنوان و توضیحات برای وقتی که کاربر/کلاینت دسته‌ی معتبری نفرستاده است.
+    $retFile = __DIR__ . '/market/retriever.php';
+    if (!function_exists('market_detect_group') && is_readable($retFile)) {
+        require_once $retFile;
+    }
+    $groupHint = function_exists('market_detect_group')
+        ? (string) market_detect_group($titleRaw . ' ' . $descriptionRaw)
+        : '';
+    if (($categoryLabel === '' || $categoryLabel === 'عمومی')
+        && $groupHint !== '' && function_exists('market_group_label')) {
+        $categoryLabel = (string) market_group_label($groupHint);
+    }
+
+    $titleShort       = mb_substr($titleRaw, 0, 120);
+    $descriptionShort = trim(preg_replace('/\s+/', ' ', $descriptionRaw));
     if (mb_strlen($descriptionShort) > 220) {
         $descriptionShort = mb_substr($descriptionShort, 0, 220) . '...';
+    }
+
+    $context = [
+        'demand' => (string)($listing['demand_level'] ?? 'medium'),
+        'unit'   => (string)CREDIT_UNIT,
+    ];
+    if ($groupHint !== '') {
+        $context['category_group_hint'] = $groupHint;
     }
 
     return [
@@ -889,10 +912,7 @@ function ai_pricing_build_payload(array $listing, array $similarItems = []): arr
             'category'    => mb_substr($categoryLabel, 0, 80),
             'condition'   => (string)($listing['condition'] ?? 'good'),
         ],
-        'context' => [
-            'demand' => (string)($listing['demand_level'] ?? 'medium'),
-            'unit'   => (string)CREDIT_UNIT,
-        ],
+        'context' => $context,
     ];
 }
 
