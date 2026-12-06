@@ -22,11 +22,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 csrf_verify_or_fail(true);
 rate_limit_ip_or_fail('ai_market_query', 200, 3600, true);
 
+// ابزار function calling هوش مصنوعی است و باید برای مهمان‌ها (صفحه‌ی عمومی ارزش‌گذاری)
+// هم در دسترس باشد تا AI بتواند داده را مستقیماً از swaapin_market بخواند.
 $user = auth_user();
-if (!$user) {
-    http_response_code(401);
-    echo json_encode(['ok' => false, 'error' => 'login_required']);
-    exit;
+if ($user) {
+    rate_limit_user_or_fail('ai_market_query', (int) $user['id'], 120, 3600, true);
 }
 
 require_once __DIR__ . '/../includes/market/db.php';

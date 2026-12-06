@@ -36,8 +36,9 @@ $cat = $categoryId
 
 $categoryLabel = $cat ? category_label($cat['slug'], $cat['name']) : 'عمومی';
 $demandLevel   = ai_demand_level($categoryId);
-$similar       = $categoryId > 0 ? ai_fetch_similar_listings($categoryId, 5) : [];
 
+// تخمین کلاً توسط هوش مصنوعی (در مرورگر کاربر) انجام می‌شود تا خودش با ابزار
+// query_market_data داده را مستقیماً از دیتابیس بازار سواَپین (swaapin_market) بخواند.
 $listing = [
     'title'           => $title,
     'description'     => $description,
@@ -47,51 +48,19 @@ $listing = [
     'demand_level'    => $demandLevel,
 ];
 
-if (function_exists('ai_price_listing')) {
-    $pricing = ai_price_listing($listing, $similar);
-    if ($pricing && is_array($pricing)) {
-        $estMin  = (int)($pricing['range_low']       ?? $pricing['min_value'] ?? $pricing['p25'] ?? 0);
-        $estMax  = (int)($pricing['range_high']      ?? $pricing['max_value'] ?? $pricing['p75'] ?? 0);
-        $estMid  = (int)($pricing['value']           ?? $pricing['estimated_value'] ?? $pricing['median_value'] ?? $pricing['avg_value'] ?? 0);
-        if ($estMid > 0) {
-            if ($estMin <= 0) $estMin = (int)round($estMid * 0.75);
-            if ($estMax <= 0) $estMax = (int)round($estMid * 1.20);
-        }
-        $note = trim((string)($pricing['note'] ?? $pricing['reason'] ?? ''));
-
-        echo json_encode([
-            'ok'   => true,
-            'type' => 'server_result',
-            'data' => [
-                'min'   => $estMin,
-                'max'   => $estMax,
-                'mid'   => $estMid,
-                'note'  => $note,
-                'unit'  => (string)CREDIT_UNIT,
-            ],
-            'meta' => [
-                'provider'     => $pricing['ai_source'] ?? $pricing['provider'] ?? 'fallback',
-                'category'     => $categoryLabel,
-                'demand_level' => $demandLevel,
-            ],
-        ], JSON_UNESCAPED_UNICODE);
-        exit;
-    }
-}
-
 $fallback = ai_sanitize_pricing_for_client(ai_price_listing_fallback($listing));
 $estMin = (int)($fallback['range_low'] ?? $fallback['min_value'] ?? 0);
 $estMax = (int)($fallback['range_high'] ?? $fallback['max_value'] ?? 0);
 $estMid = (int)($fallback['value'] ?? $fallback['estimated_value'] ?? 0);
 $note   = trim((string)($fallback['note'] ?? ''));
 
-$geminiMessages = ai_pricing_build_gemini_messages($listing, $similar);
+$geminiMessages = ai_pricing_build_gemini_messages($listing);
 $providers      = ai_pricing_client_providers($geminiMessages);
 
 echo json_encode([
     'ok'          => true,
     'type'        => 'client_prepare',
-    'messages'    => ai_pricing_build_messages($listing, $similar),
+    'messages'    => ai_pricing_build_messages($listing),
     'temperature' => 0.10,
     'max_tokens'  => 2048,
     'providers'   => $providers,
@@ -103,7 +72,6 @@ echo json_encode([
         'unit' => (string)CREDIT_UNIT,
     ],
     'meta'        => [
-        'similar_count' => count($similar),
         'category_id'   => $categoryId,
         'demand_level'  => $demandLevel,
     ],

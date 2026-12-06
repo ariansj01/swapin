@@ -446,7 +446,7 @@ render_navbar($user);
   // تابع جهانی app.js هم Gemini و هم OpenAI را پشتیبانی می‌کند؛ از همان استفاده می‌کنیم.
   async function browserCompleteChat(prepare) {
     if (typeof swaapinBrowserCompleteChat !== 'function') return null;
-    try { return await swaapinBrowserCompleteChat(prepare); } catch (_) { return null; }
+    try { return await swaapinBrowserCompleteChat(prepare, APP_URL); } catch (_) { return null; }
   }
 
   const form = document.getElementById('valuation-form');

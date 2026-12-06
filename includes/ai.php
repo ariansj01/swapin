@@ -866,53 +866,20 @@ function ai_estimate_log(array $listing, array $result, ?int $userId = null): bo
 }
 
 /**
- * Build pricing mode payload (listing + market context) for LLM.
+ * Build pricing mode payload (listing only) for LLM.
+ *
+ * هیچ داده‌ی بازار/حافظه‌ای سمت سرور پیش‌واکشی نمی‌شود؛ خودِ هوش مصنوعی با ابزار
+ * query_market_data داده را اول از دیتابیس بازار سواَپین (swaapin_market) می‌خواند.
  *
  * @return array{listing:array,context:array}
  */
 function ai_pricing_build_payload(array $listing, array $similarItems = []): array {
-    $similarTrim = array_slice($similarItems, 0, 3);
-    $similar = array_map(static function ($row) {
-        return [
-            't' => mb_substr((string)($row['title'] ?? ''), 0, 70),
-            'c' => (string)($row['condition'] ?? ''),
-            'v' => (int)($row['estimated_value'] ?? 0),
-        ];
-    }, $similarTrim);
-
-    $categoryId = (int) ($listing['category_id'] ?? 0);
-    $catStats   = ai_category_stats($categoryId);
-    $market     = ai_market_context($listing);
-    $memory     = ai_memory_context($listing);
-
     $categoryLabel = (string) ($listing['category_label'] ?? $listing['category'] ?? '');
-    if (($categoryLabel === '' || $categoryLabel === 'عمومی') && !empty($market['group_label'])) {
-        $categoryLabel = (string) $market['group_label'];
-    }
 
     $titleShort       = mb_substr(trim((string)($listing['title'] ?? '')), 0, 120);
     $descriptionShort = trim(preg_replace('/\s+/', ' ', (string)($listing['description'] ?? '')));
     if (mb_strlen($descriptionShort) > 220) {
         $descriptionShort = mb_substr($descriptionShort, 0, 220) . '...';
-    }
-
-    $context = [
-        'similar' => $similar,
-        'demand'  => (string)($listing['demand_level'] ?? 'medium'),
-        'unit'    => (string)CREDIT_UNIT,
-        'stats'   => [
-            'n'   => (int)$catStats['total_listings'],
-            'avg' => (int)$catStats['avg_value'],
-            'med' => (int)$catStats['median_value'],
-            'p25' => (int)$catStats['p25'],
-            'p75' => (int)$catStats['p75'],
-        ],
-    ];
-    if ($market !== []) {
-        $context['market'] = $market;
-    }
-    if ($memory !== []) {
-        $context['memory'] = $memory;
     }
 
     return [
@@ -922,7 +889,10 @@ function ai_pricing_build_payload(array $listing, array $similarItems = []): arr
             'category'    => mb_substr($categoryLabel, 0, 80),
             'condition'   => (string)($listing['condition'] ?? 'good'),
         ],
-        'context' => $context,
+        'context' => [
+            'demand' => (string)($listing['demand_level'] ?? 'medium'),
+            'unit'   => (string)CREDIT_UNIT,
+        ],
     ];
 }
 
@@ -940,7 +910,8 @@ function ai_pricing_build_messages(array $listing, array $similarItems = []): ar
 }
 
 /**
- * Messages for Gemini + Google Search grounding (Divar / Digikala first).
+ * Messages for Gemini pricing — sواَپین's own market DB (swaapin_market) is the
+ * first-priority source, fetched by the model itself via the query_market_data tool.
  *
  * @return list<array{role:string,content:string}>
  */
@@ -948,7 +919,7 @@ function ai_pricing_build_gemini_messages(array $listing, array $similarItems = 
     $payload = ai_pricing_build_payload($listing, $similarItems);
     $system  = ai_pricing_system_prompt();
     if ($system === '') {
-        $system = 'Estimate used-item Toman prices in Iran from Swapin internal market data first, then Divar, Digikala and Google if available. JSON only.';
+        $system = 'Estimate used-item Toman prices in Iran. FIRST query Swapin\'s own market database via the query_market_data tool, then use web/general knowledge only as secondary. JSON only.';
     }
     return [
         ['role' => 'system', 'content' => $system],
@@ -956,7 +927,7 @@ function ai_pricing_build_gemini_messages(array $listing, array $similarItems = 
             'task'                 => 'estimate_used_item_price_iran',
             'listing'              => $payload['listing'],
             'internal_market_hint' => $payload['context'],
-            'search_priority'      => ['swapin_internal_data', 'web'],
+            'search_priority'      => ['swaapin_market', 'web'],
         ], JSON_UNESCAPED_UNICODE)],
     ];
 }
@@ -981,11 +952,11 @@ function ai_price_listing(array $listing, array $similarItems = []): ?array {
                 'condition'   => $payload['listing']['condition'],
             ],
             'context' => [
-                'demand' => $payload['context']['demand'],
-                'unit'   => $payload['context']['unit'],
+                'demand' => $payload['context']['demand'] ?? 'medium',
+                'unit'   => $payload['context']['unit'] ?? (string) CREDIT_UNIT,
                 'stats'  => [
-                    'n'   => $payload['context']['stats']['n'],
-                    'avg' => $payload['context']['stats']['avg'],
+                    'n'   => $payload['context']['stats']['n'] ?? 0,
+                    'avg' => $payload['context']['stats']['avg'] ?? 0,
                 ],
             ],
         ];

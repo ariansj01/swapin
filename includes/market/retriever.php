@@ -60,11 +60,15 @@ if (!function_exists('market_group_keywords')) {
             'cars' => [
                 'strong' => [
                     'پژو', 'پراید', 'سمند', 'تیبا', 'ساینا', 'دنا', 'کوییک', 'شاهین', 'تارا',
-                    'وی ام', 'چری', 'تیگو', 'هیوندای', 'تویوتا', 'بنز', 'بیامو',
-                    'peugeot', 'pride', 'samand', 'mvm', 'chery', 'tiggo', 'kia', 'hyundai',
-                    'toyota', 'bmw',
+                    'رانا', 'آریسان', 'پارس', 'اردیبهشت', 'وی ام', 'ام وی ام', 'چری', 'تیگو',
+                    'جک', 'دانگ', 'لیفان', 'هایما', 'چانگان', 'جیلی', 'برلیانس', 'سوزوکی',
+                    'نیسان', 'مزدا', 'رنو', 'سیتروئن', 'فیات', 'کیا', 'هیوندای', 'تویوتا',
+                    'بنز', 'بیامو', 'بی ام و', 'میسیاری', 'ولیکس',
+                    'peugeot', 'pride', 'samand', 'mvm', 'chery', 'tiggo', 'lifan', 'jac',
+                    'suzuki', 'nissan', 'mazda', 'renault', 'citroen', 'fiat', 'kia',
+                    'hyundai', 'toyota', 'bmw', 'benz',
                 ],
-                'weak' => ['خودرو', 'ماشین', 'وانت', 'گیربکس', 'car', 'auto'],
+                'weak' => ['خودرو', 'ماشین', 'وانت', 'اتومبیل', 'سواری', 'گیربکس', 'car', 'auto'],
             ],
             'real-estate' => [
                 'strong' => ['اپارتمان', 'آپارتمان', 'ویلا', 'مغازه', 'apartment', 'villa'],
@@ -248,7 +252,13 @@ if (!function_exists('market_relevant_comps')) {
 
         $title = (string) ($listing['title'] ?? '');
         $desc  = (string) ($listing['description'] ?? '');
-        $group = market_detect_group($title . ' ' . mb_substr($desc, 0, 140));
+        // برچسب دسته‌ی آگهی (مثل «وسایل نقلیه › خودرو») قابل‌اعتمادترین نشانه است،
+        // به‌ویژه وقتی عنوان برند/مدلِ خارج از واژگان کلیدی باشد (مثل «لیفان»).
+        $group = market_detect_group(
+            $title . ' '
+            . mb_substr($desc, 0, 140) . ' '
+            . (string) ($listing['category_label'] ?? $listing['category'] ?? '')
+        );
         if ($group === '') {
             return [];
         }
