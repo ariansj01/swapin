@@ -48,14 +48,7 @@ function swaapinAiContentFromCompletion(body) {
   return String(text).trim();
 }
 
-function swaapinAiContentFromGemini(body) {
-  const parts = body && body.candidates && body.candidates[0]
-    && body.candidates[0].content && body.candidates[0].content.parts;
-  if (!Array.isArray(parts)) return '';
-  return parts.map(p => (p && p.text) ? String(p.text) : '').join('').trim();
-}
-
-function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSearch) {
+function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSearch, tools) {
   let systemText = '';
   const contents = [];
   (messages || []).forEach(m => {
@@ -80,40 +73,124 @@ function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSear
   if (systemText) {
     body.systemInstruction = { parts: [{ text: systemText }] };
   }
+  const toolDefs = [];
   if (useSearch) {
-    body.tools = [{ google_search: {} }];
+    toolDefs.push({ google_search: {} });
+  }
+  if (Array.isArray(tools) && tools.length) {
+    toolDefs.push({ functionDeclarations: tools });
+  }
+  if (toolDefs.length) {
+    body.tools = toolDefs;
   }
   return body;
 }
 
-async function swaapinProviderGeminiOnce(provider, messages, temperature, maxTokens) {
+/**
+ * اجرای ابزار «کوئری دیتابیس بازار» برای function calling.
+ * فقط ورودی ساختاریافته می‌فرستد؛ هیچ SQL خامی به سرور نمی‌رود.
+ */
+async function swaapinQueryMarketData(appUrl, args) {
+  try {
+    const a = args || {};
+    const fd = new FormData();
+    fd.append('category_group', String(a.category_group || ''));
+    fd.append('query', String(a.query || ''));
+    fd.append('city', String(a.city || ''));
+    fd.append('min_price', String(Number(a.min_price) || 0));
+    fd.append('max_price', String(Number(a.max_price) || 0));
+    fd.append('max_age_days', String(Number(a.max_age_days) || 120));
+    fd.append('limit', String(Number(a.limit) || 15));
+    if (typeof appendCsrf === 'function') appendCsrf(fd);
+    const res = await fetch(appUrl + '/api/ai_market_query.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin',
+      headers: (typeof withCsrfHeaders === 'function') ? withCsrfHeaders() : {},
+    });
+    const data = await res.json().catch(() => null);
+    if (!data || data.ok !== true) {
+      return { ok: false, error: (data && data.error) || 'query_failed' };
+    }
+    return data;
+  } catch (_e) {
+    return { ok: false, error: 'query_request_failed' };
+  }
+}
+
+async function swaapinProviderGeminiOnce(provider, messages, temperature, maxTokens, appUrl) {
   const headers = Object.assign({
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   }, provider.headers || {});
-  const res = await fetch(provider.url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify(swaapinGeminiBodyFromMessages(
-      messages,
-      temperature,
-      maxTokens,
-      provider.google_search !== false
-    )),
-  });
-  let body = null;
-  try { body = await res.json(); } catch { body = null; }
-  if (!res.ok) {
-    throw new Error((provider.id || 'gemini') + '_http_' + res.status);
+
+  const providerId = provider.id || 'gemini';
+  const tools = Array.isArray(provider.tools) ? provider.tools : [];
+  const body = swaapinGeminiBodyFromMessages(
+    messages,
+    temperature,
+    maxTokens,
+    provider.google_search !== false,
+    tools
+  );
+  const canRunTools = tools.length > 0 && typeof appUrl === 'string' && appUrl !== '';
+
+  let lastText = '';
+  for (let round = 0; round < 5; round++) {
+    const res = await fetch(provider.url, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(body),
+    });
+    let respBody = null;
+    try { respBody = await res.json(); } catch { respBody = null; }
+    if (!res.ok) {
+      throw new Error(providerId + '_http_' + res.status);
+    }
+
+    const candidate = respBody && respBody.candidates && respBody.candidates[0];
+    const parts = candidate && candidate.content && candidate.content.parts;
+    if (!Array.isArray(parts)) throw new Error('empty_completion');
+
+    const text = parts.map(p => (p && p.text) ? String(p.text) : '').join('').trim();
+    if (text) lastText = text;
+
+    const fnCalls = parts.filter(p => p && p.functionCall);
+    if (fnCalls.length === 0) {
+      if (!lastText) throw new Error('empty_completion');
+      return { content: lastText, provider: providerId };
+    }
+    if (!canRunTools) {
+      if (lastText) return { content: lastText, provider: providerId };
+      throw new Error('tool_loop_unavailable');
+    }
+
+    // بازگرداندن نوبت مدل (همان‌طور که آمده) + پاسخ ابزارها
+    body.contents.push(candidate.content);
+    const respParts = [];
+    for (const fc of fnCalls) {
+      const name = (fc.functionCall && fc.functionCall.name) || '';
+      const callArgs = (fc.functionCall && fc.functionCall.args) || {};
+      let result;
+      try {
+        result = (name === 'query_market_data')
+          ? await swaapinQueryMarketData(appUrl, callArgs)
+          : { ok: false, error: 'unknown_tool' };
+      } catch (_e) {
+        result = { ok: false, error: 'tool_execution_failed' };
+      }
+      respParts.push({ functionResponse: { name: name, response: result } });
+    }
+    body.contents.push({ role: 'user', parts: respParts });
   }
-  const content = swaapinAiContentFromGemini(body);
-  if (!content) throw new Error('empty_completion');
-  return { content: content, provider: provider.id || 'gemini' };
+
+  if (lastText) return { content: lastText, provider: providerId };
+  throw new Error('tool_loop_exhausted');
 }
 
-async function swaapinProviderChatOnce(provider, messages, temperature, maxTokens) {
+async function swaapinProviderChatOnce(provider, messages, temperature, maxTokens, appUrl) {
   if ((provider.api || provider.id) === 'gemini') {
-    return swaapinProviderGeminiOnce(provider, provider.messages || messages, temperature, maxTokens);
+    return swaapinProviderGeminiOnce(provider, provider.messages || messages, temperature, maxTokens, appUrl);
   }
   const headers = Object.assign({
     'Content-Type': 'application/json',
@@ -139,14 +216,14 @@ async function swaapinProviderChatOnce(provider, messages, temperature, maxToken
   return { content: content, provider: provider.id };
 }
 
-async function swaapinBrowserCompleteChat(prepare) {
+async function swaapinBrowserCompleteChat(prepare, appUrl) {
   const providers = Array.isArray(prepare.providers) ? prepare.providers : [];
   const messages = prepare.messages || [];
   const temperature = Number(prepare.temperature) || 0.35;
   const maxTokens = Number(prepare.max_tokens) || 1200;
   for (let i = 0; i < providers.length; i++) {
     try {
-      return await swaapinProviderChatOnce(providers[i], messages, temperature, maxTokens);
+      return await swaapinProviderChatOnce(providers[i], messages, temperature, maxTokens, appUrl);
     } catch (_e) {
       /* next provider — request is from the visitor IP */
     }
@@ -319,7 +396,7 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
     : null;
 
   if (prepare.type === 'client_prepare') {
-    const done = await swaapinBrowserCompleteChat(prepare);
+    const done = await swaapinBrowserCompleteChat(prepare, appUrl);
     if (done && done.content) {
       const parsed = swaapinExtractJsonFromText(done.content);
       const normalised = swaapinNormalisePricingFromAi(parsed);

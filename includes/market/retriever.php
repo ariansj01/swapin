@@ -271,6 +271,9 @@ if (!function_exists('market_relevant_comps')) {
             return [];
         }
 
+        // تازگی داده‌ی گروه: ردیف‌ها با posted_at DESC آمده‌اند؛ ردیف اول جدیدترین است.
+        $latestPosted = (string) ($rows[0]['posted_at'] ?? '');
+
         // حذف آگهی‌های «چند-مدلی» فروشگاهی که یک قیمت برای ده‌ها مدل می‌گذارند؛
         // این‌ها دامنه و میانگین قیمت را به‌شدت باد می‌کنند.
         $droppedAgg = 0;
@@ -333,6 +336,14 @@ if (!function_exists('market_relevant_comps')) {
         }
         sort($prices);
 
+        $ageDays = null;
+        if ($latestPosted !== '') {
+            $ts = strtotime($latestPosted);
+            if ($ts !== false) {
+                $ageDays = (int) floor((time() - $ts) / 86400);
+            }
+        }
+
         return [
             'group'          => $group,
             'group_label'    => market_group_label($group),
@@ -341,8 +352,162 @@ if (!function_exists('market_relevant_comps')) {
             'matched_count'  => count($matched),
             'total_in_group' => count($rows),
             'dropped_aggregators' => $droppedAgg,
+            'latest_posted'  => $latestPosted !== '' ? substr($latestPosted, 0, 10) : '',
+            'data_age_days'  => $ageDays,
             'stats'          => market_prices_stats($prices),
             'samples'        => $samples,
+        ];
+    }
+}
+
+if (!function_exists('market_query_comps')) {
+    /**
+     * کوئری مستقیم و پارامتریک روی market_comps — مصرف‌کننده: ابزار function calling هوش مصنوعی.
+     *
+     * فقط خواندنی است و تمام ورودی‌ها از طریق PDO پارامتری می‌شوند. هیچ SQL خامی از AI گرفته نمی‌شود.
+     *
+     * @param array{group?:string,query?:string,city?:string,min_price?:int,max_price?:int,limit?:int,max_age_days?:int} $f
+     * @return array<string,mixed>
+     */
+    function market_query_comps(array $f): array
+    {
+        if (!function_exists('market_db_pdo')) {
+            require_once __DIR__ . '/db.php';
+        }
+        if (!function_exists('market_db_pdo')) {
+            return ['ok' => false, 'error' => 'market_db_unavailable'];
+        }
+
+        $group = trim((string) ($f['group'] ?? ''));
+        $query = trim((string) ($f['query'] ?? ''));
+        $city  = trim((string) ($f['city'] ?? ''));
+        $minPrice = max(0, (int) ($f['min_price'] ?? 0));
+        $maxPrice = max(0, (int) ($f['max_price'] ?? 0));
+        $limit    = max(1, min(40, (int) ($f['limit'] ?? 15)));
+        $maxAge   = max(1, min(3650, (int) ($f['max_age_days'] ?? 120)));
+
+        if ($group === '') {
+            $group = market_detect_group($query);
+        }
+        if (!in_array($group, ['mobile-phones', 'cars', 'real-estate'], true)) {
+            return [
+                'ok'     => true,
+                'group'  => '',
+                'count'  => 0,
+                'stats'  => ['n' => 0],
+                'samples' => [],
+                'note'   => 'category_out_of_scope',
+            ];
+        }
+
+        try {
+            $pdo = market_db_pdo();
+
+            $stmtLatest = $pdo->prepare(
+                'SELECT MAX(posted_at) FROM `market_comps` WHERE category_group = ?'
+            );
+            $stmtLatest->execute([$group]);
+            $latestPosted = (string) ($stmtLatest->fetchColumn() ?: '');
+
+            $stmt = $pdo->prepare(
+                'SELECT title, price, city, category_name, category_path, attributes, posted_at
+                 FROM `market_comps`
+                 WHERE category_group = ? AND price IS NOT NULL AND price > 0
+                 ORDER BY posted_at DESC
+                 LIMIT 1200'
+            );
+            $stmt->execute([$group]);
+            $rows = $stmt->fetchAll();
+        } catch (Throwable $e) {
+            return ['ok' => false, 'error' => 'market_db_error'];
+        }
+
+        // حذف آگهی‌های «چند-مدلی» فروشگاهی
+        if (function_exists('market_is_aggregator_title')) {
+            $rows = array_values(array_filter(
+                $rows,
+                static fn(array $r): bool => !market_is_aggregator_title((string) ($r['title'] ?? ''))
+            ));
+        }
+
+        $now    = time();
+        $tokens = market_title_tokens($query);
+        $cityN  = market_normalize_text($city);
+
+        $scored = [];
+        foreach ($rows as $r) {
+            $p = (int) ($r['price'] ?? 0);
+            if ($p <= 0) {
+                continue;
+            }
+            if ($minPrice > 0 && $p < $minPrice) {
+                continue;
+            }
+            if ($maxPrice > 0 && $p > $maxPrice) {
+                continue;
+            }
+            $posted = (string) ($r['posted_at'] ?? '');
+            if ($maxAge > 0 && $posted !== '') {
+                $ts = strtotime($posted);
+                if ($ts !== false && ($now - $ts) > $maxAge * 86400) {
+                    continue;
+                }
+            }
+            $scored[] = ['row' => $r, 'score' => market_comp_score($r, $tokens, $cityN)];
+        }
+
+        $matched = array_values(array_filter($scored, static fn(array $s): bool => $s['score'] > 0));
+        $use     = $matched !== [] ? $matched : $scored;
+        usort($use, static function (array $a, array $b): int {
+            if ($a['score'] === $b['score']) {
+                return strcmp((string) ($b['row']['posted_at'] ?? ''), (string) ($a['row']['posted_at'] ?? ''));
+            }
+            return $b['score'] <=> $a['score'];
+        });
+        $use = array_slice($use, 0, $limit);
+
+        $prices  = [];
+        $samples = [];
+        foreach ($use as $s) {
+            $row = $s['row'];
+            $p   = (int) ($row['price'] ?? 0);
+            if ($p > 0) {
+                $prices[] = $p;
+            }
+            $sample = [
+                'title' => mb_substr((string) ($row['title'] ?? ''), 0, 80),
+                'price' => $p,
+                'city'  => (string) ($row['city'] ?? ''),
+            ];
+            if (!empty($row['posted_at'])) {
+                $sample['posted_at'] = substr((string) $row['posted_at'], 0, 10);
+            }
+            $hint = market_comp_attribute_hint(isset($row['attributes']) ? (string) $row['attributes'] : null);
+            if ($hint !== []) {
+                $sample['attrs'] = $hint;
+            }
+            $samples[] = $sample;
+        }
+        sort($prices);
+
+        $ageDays = null;
+        if ($latestPosted !== '') {
+            $ts = strtotime($latestPosted);
+            if ($ts !== false) {
+                $ageDays = (int) floor(($now - $ts) / 86400);
+            }
+        }
+
+        return [
+            'ok'            => true,
+            'group'         => $group,
+            'group_label'   => market_group_label($group),
+            'count'         => count($samples),
+            'matched'       => $matched !== [],
+            'latest_posted' => $latestPosted !== '' ? substr($latestPosted, 0, 10) : '',
+            'data_age_days' => $ageDays,
+            'stats'         => market_prices_stats($prices),
+            'samples'       => $samples,
         ];
     }
 }

@@ -475,6 +475,49 @@ function ai_client_providers(): array {
 }
 
 /**
+ * اعلان ابزار «کوئری دیتابیس بازار» برای function calling هوش مصنوعی.
+ * AI می‌تواند هنگام تخمین، داده‌ی مرجع تازه را مستقیماً از market_comps بخواند.
+ *
+ * @return array<string,mixed>
+ */
+function ai_pricing_market_tool(): array {
+    return [
+        'name'        => 'query_market_data',
+        'description' => 'Search Swapin internal market database (market_comps) for comparable used-item listings. '
+            . 'Returns price statistics and sample ads for a product group, filtered by keywords, city, price range and recency. '
+            . 'Call this to fetch real comparable prices before estimating when the provided internal hints are missing, thin, or look stale.',
+        'parameters'  => [
+            'type'       => 'object',
+            'properties' => [
+                'query'          => [
+                    'type'        => 'string',
+                    'description' => 'Product search keywords: brand + model + key specs, e.g. "iphone 14 pro max 256" or "پژو ۲۰۶ تیپ ۲".',
+                ],
+                'category_group' => [
+                    'type'        => 'string',
+                    'description' => 'One of: mobile-phones, cars, real-estate. Optional; auto-detected from query if omitted.',
+                ],
+                'city'           => [
+                    'type'        => 'string',
+                    'description' => 'Persian city name such as "تهران". Optional.',
+                ],
+                'min_price'      => ['type' => 'integer', 'description' => 'Minimum price in Toman. Optional.'],
+                'max_price'      => ['type' => 'integer', 'description' => 'Maximum price in Toman. Optional.'],
+                'max_age_days'   => [
+                    'type'        => 'integer',
+                    'description' => 'Only include ads posted within the last N days. Default 120.',
+                ],
+                'limit'          => [
+                    'type'        => 'integer',
+                    'description' => 'Maximum number of samples to return (1-40). Default 15.',
+                ],
+            ],
+            'required'   => ['query'],
+        ],
+    ];
+}
+
+/**
  * Pricing providers: Gemini با تلاش اول Google Search grounding و در صورت
  * شکست (مثلاً اتمام سهمیه/۴۲۹) تلاش دوم بدون grounding بر پایه‌ی داده‌ی داخلی.
  *
@@ -496,9 +539,14 @@ function ai_pricing_client_providers(array $geminiMessages = []): array {
             'x-goog-api-key' => GEMINI_API_KEY,
         ],
     ];
+    $tools = [ai_pricing_market_tool()];
     return [
-        ['id' => 'gemini-search', 'google_search' => true] + $base,
-        ['id' => 'gemini', 'google_search' => false] + $base,
+        // ۱) جست‌وجوی وب + ابزار کوئری دیتابیس بازار
+        ['id' => 'gemini-tools-search', 'google_search' => true,  'tools' => $tools] + $base,
+        // ۲) فقط ابزار کوئری دیتابیس (اگر ترکیب جست‌وجو+ابزار پشتیبانی نشد)
+        ['id' => 'gemini-tools',        'google_search' => false, 'tools' => $tools] + $base,
+        // ۳) پشتیبان بدون ابزار (رفتار پیشین)
+        ['id' => 'gemini',              'google_search' => false] + $base,
     ];
 }
 
