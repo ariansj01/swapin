@@ -72,15 +72,15 @@ $stmt->execute([$group]);
 $rows = $stmt->fetchAll();
 
 $cfg = [
-    'high_min' => (int) swaapin_estimate_cfg('mobile.sample.high_price_min', 500000000),
-    'low_max'  => (int) swaapin_estimate_cfg('mobile.sample.low_price_max', 2000000),
-    'high_n'   => (int) swaapin_estimate_cfg('mobile.sample.high_count', 20),
-    'low_n'    => (int) swaapin_estimate_cfg('mobile.sample.low_count', 20),
-    'rep_n'    => (int) swaapin_estimate_cfg('mobile.sample.replica_count', 15),
-    'fut_n'    => (int) swaapin_estimate_cfg('mobile.sample.future_count', 15),
-    'replica'  => (array) swaapin_estimate_cfg('mobile.replica_keywords', []),
-    'accessory' => (array) swaapin_estimate_cfg('mobile.accessory_keywords', []),
-    'future_re' => (string) swaapin_estimate_cfg('mobile.future_model_regex', ''),
+    'high_min' => (int) swaapin_estimate_cfg('subcategories.mobile.sample.high_price_min', 500000000),
+    'low_max'  => (int) swaapin_estimate_cfg('subcategories.mobile.sample.low_price_max', 2000000),
+    'high_n'   => (int) swaapin_estimate_cfg('subcategories.mobile.sample.high_count', 20),
+    'low_n'    => (int) swaapin_estimate_cfg('subcategories.mobile.sample.low_count', 20),
+    'rep_n'    => (int) swaapin_estimate_cfg('subcategories.mobile.sample.replica_count', 15),
+    'fut_n'    => (int) swaapin_estimate_cfg('subcategories.mobile.sample.future_count', 15),
+    'replica'  => (array) swaapin_estimate_cfg('subcategories.mobile.replica_keywords', []),
+    'accessory' => (array) swaapin_estimate_cfg('subcategories.mobile.accessory_keywords', []),
+    'future_re' => (string) swaapin_estimate_cfg('subcategories.mobile.future_model_regex', ''),
 ];
 
 $out = ['group' => $group, 'rows' => count($rows)];
