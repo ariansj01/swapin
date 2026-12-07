@@ -57,7 +57,8 @@ $vals = [
     'deal_type'       => 'swap',
 ];
 
-$suggestedValue = (int)($_POST['suggested_value'] ?? rand(10000000, 50000000));
+// بدون مقدار ساختگی: تا زمانی که تخمین واقعی (موتور/دستیار) دریافت شود، خالی می‌ماند.
+$suggestedValue = (int)($_POST['suggested_value'] ?? 0);
 
 // کلاب مبدأ (ثبت آگهی از داخل کلاب): پس از انتشار، آگهی به کلاب متصل و بازگشت داده می‌شود
 $attachClub = (int)($_POST['attach_club'] ?? $_GET['club'] ?? 0);
@@ -529,7 +530,7 @@ if ($storeMode) {
               <p class="price-estimate-note" style="margin:0 0 var(--wizard-gap) 0">دستیار هوشمند سواپین بر اساس مشخصات کالا یک قیمت پیشنهادی بازار ارائه می‌دهد؛ می‌توانید آن را بپذیرید یا تغییر دهید.</p>
               <div style="display:flex;gap:8px;align-items:center">
                 <input type="text" id="wz-sell-suggested-price" class="wizard-form-input"
-                       value="<?= h(number_format($suggestedValue)) ?>" readonly style="flex:1">
+                       value="<?= $suggestedValue > 0 ? h(number_format($suggestedValue)) : '' ?>" readonly style="flex:1">
                 <button type="button" id="wz-use-suggested" class="wizard-btn wizard-btn-secondary" style="white-space:nowrap">استفاده</button>
               </div>
             </div>
@@ -581,7 +582,7 @@ if ($storeMode) {
               <p class="price-estimate-note" style="margin:0 0 var(--wizard-gap) 0">این قیمت برای پیشنهاد معاوضه، محاسبه «اختلاف قیمت» و امتیازدهی هوشمند استفاده می‌شود.</p>
               <p class="price-estimate-label">قیمت پیشنهاد سیستم (تومان)</p>
               <input type="text" id="wz-swap-suggested-price" class="wizard-form-input"
-                     value="<?= h(number_format($suggestedValue)) ?>" readonly>
+                     value="<?= $suggestedValue > 0 ? h(number_format($suggestedValue)) : '' ?>" readonly>
             </div>
 
             <div class="wizard-form-group" style="margin-top:var(--wizard-gap)">
@@ -978,8 +979,21 @@ function runWizardAiPricing() {
   if (swapSuggestedInput) swapSuggestedInput.value = 'در حال استعلام قیمت بازار…';
 
   swaapinAiValuateFromBrowser(appUrl, fd).then(data => {
+    // داده‌ی کافی نبود ⇒ پیام صادقانه و بدون قیمت ساختگی.
+    if (data && data.insufficient) {
+      if (sellSuggestedInput) sellSuggestedInput.value = '';
+      if (swapSuggestedInput) swapSuggestedInput.value = '';
+      if (typeof showToast === 'function') {
+        showToast(data.note || 'داده‌ی کافی برای تخمین این کالا در بازار سواپین موجود نیست.', 'warning');
+      }
+      return;
+    }
     const value = Math.round(Number(data && data.value) || 0);
-    if (value <= 0) return;
+    if (value <= 0) {
+      if (sellSuggestedInput) sellSuggestedInput.value = '';
+      if (swapSuggestedInput) swapSuggestedInput.value = '';
+      return;
+    }
     aiPricingKey = key;
     const formatted = Number(value).toLocaleString('en-US');
     if (sellSuggestedInput) sellSuggestedInput.value = formatted;
@@ -995,9 +1009,8 @@ function runWizardAiPricing() {
       updateButtons();
     }
   }).catch(() => {
-    const fallback = suggestedHiddenInput.value
-      ? Number(suggestedHiddenInput.value).toLocaleString('en-US')
-      : '';
+    const raw = String(suggestedHiddenInput.value || '').replace(/[^\d]/g, '');
+    const fallback = raw && Number(raw) > 0 ? Number(raw).toLocaleString('en-US') : '';
     if (sellSuggestedInput) sellSuggestedInput.value = fallback;
     if (swapSuggestedInput) swapSuggestedInput.value = fallback;
   }).finally(() => {

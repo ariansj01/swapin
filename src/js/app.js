@@ -369,8 +369,42 @@ function swaapinLogEstimate(appUrl, formData, result) {
 /**
  * Prepare on server (mode:pricing messages), complete from browser IP.
  * Falls back to prepare.fallback when providers are unreachable.
+ *
+ * Hybrid: برای زیردسته‌های پشتیبانی‌شده، ابتدا موتور تخمین جدید (Pipeline) امتحان می‌شود
+ * (swaapinEstimatePublicFromText). اگر موتور جدید نتوانست (زیردسته پشتیبانی نمی‌شود)،
+ * مسیر قبلی AI ادامه می‌یابد. هیچ قیمت ساختگی تولید نمی‌شود.
  */
 async function swaapinAiValuateFromBrowser(appUrl, formData) {
+  if (typeof swaapinEstimatePublicFromText === 'function') {
+    let eng = null;
+    try {
+      eng = await swaapinEstimatePublicFromText(appUrl, {
+        title: (formData && formData.get ? formData.get('title') : '') || '',
+        description: (formData && formData.get ? formData.get('description') : '') || '',
+        condition: (formData && formData.get ? formData.get('condition') : '') || '',
+      });
+    } catch (_e) {
+      eng = null;
+    }
+    if (eng && eng.handled) {
+      if (eng.ok && eng.data) return eng.data;
+      if (eng.insufficient) {
+        return {
+          ok: false,
+          insufficient: true,
+          value: 0, value_fmt: '',
+          range_low: 0, range_high: 0, range_fmt: '',
+          confidence: 0, uncertain: true,
+          reasons: [eng.message],
+          note: eng.message,
+          ai_source: 'pipeline',
+          engine: 'pipeline',
+          fallback: false,
+        };
+      }
+    }
+  }
+
   appendCsrf(formData);
   const res = await fetch(appUrl + '/api/ai_valuate.php', {
     method: 'POST',
@@ -1593,50 +1627,6 @@ function initAiChat() {
       }
     });
 
-    function toFaDigits(s) {
-      return String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-    }
-
-    function formatCreditLocal(amount) {
-      const n = Math.round(Number(amount) || 0);
-      const unit = getCreditUnit ? getCreditUnit() : 'تومان';
-      const formatted = new Intl.NumberFormat('fa-IR').format(n);
-      return formatted + ' ' + unit;
-    }
-
-    function buildValuationFallback(title, desc, cond, catId) {
-      const condMul = { new: 1.0, like_new: 0.88, good: 0.72, fair: 0.58, poor: 0.42 };
-      const mul = condMul[cond] ?? 0.72;
-      let hash = 0;
-      const src = title + '|' + desc + '|' + cond;
-      for (let i = 0; i < src.length; i++) {
-        hash = ((hash << 5) - hash + src.charCodeAt(i)) | 0;
-      }
-      const seedBase = 3500000 + (Math.abs(hash) % 42000000);
-      const base = Math.round(seedBase);
-      const raw = Math.round(base * mul / 100000) * 100000;
-      const value = Math.max(500000, Math.min(raw, 500000000000));
-      const rangeLow  = Math.round(value * 0.88 / 100000) * 100000;
-      const rangeHigh = Math.round(value * 1.12 / 100000) * 100000;
-      return {
-        ok: true,
-        value: value,
-        value_fmt: formatCreditLocal(value),
-        range_low: rangeLow,
-        range_high: rangeHigh,
-        range_fmt: formatCreditLocal(rangeLow) + ' — ' + formatCreditLocal(rangeHigh),
-        confidence: 55,
-        uncertain: true,
-        reasons: [
-          'اتصال دستیار هوشمند برقرار نشد — از تخمین داخلی مرورگر استفاده شد.',
-          'پیشنهاد را فقط راهنما در نظر بگیرید و در صورت نیاز مقدار را دستی تنظیم کنید.',
-        ],
-        note: 'ارزش‌گذاری پشتیبان — دستیار در دسترس نبود.',
-        ai_source: 'fallback_local',
-        fallback: true,
-      };
-    }
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideError();
@@ -1663,6 +1653,7 @@ function initAiChat() {
       const minDelay = new Promise(r => setTimeout(r, 2800));
 
       let data = null;
+      let errorMsg = '';
 
       try {
         const [valuate] = await Promise.all([
@@ -1671,15 +1662,20 @@ function initAiChat() {
         ]);
         data = valuate;
       } catch (err) {
-        data = buildValuationFallback(title, desc, cond, catId);
-        if (chatMessages) {
-          const msg = err && err.message ? String(err.message) : 'خطای نامشخص';
-          appendBotMsg('خطا در ارزش‌گذاری: ' + msg + ' — از تخمین محلی مرورگر استفاده شد.');
-        }
+        errorMsg = err && err.message ? String(err.message) : 'خطا در ارزش‌گذاری AI.';
       }
 
-      if (!data) {
-        data = buildValuationFallback(title, desc, cond, catId);
+      if (errorMsg || !data) {
+        setLoading(false);
+        showError(errorMsg || 'تخمین قیمت ممکن نشد. لطفاً دوباره تلاش کنید.');
+        return;
+      }
+
+      // داده‌ی کافی نبود ⇒ پیام صادقانه (بدون قیمت ساختگی).
+      if (data.insufficient) {
+        setLoading(false);
+        showError(data.note || 'داده‌ی کافی برای تخمین این کالا در بازار سواپین موجود نیست.');
+        return;
       }
 
       // نمایش اعداد تخمینی (بدون ضریب؛ مقدار واقعی AI)
