@@ -91,9 +91,9 @@ if ($usingDb) {
         $sql = "SELECT id, source, ad_id, url, title, description, price, currency, city,
                        attributes, posted_at, scraped_at, first_seen_at
                   FROM market_comps
-                 WHERE category_slug = :g OR category_group = :g";
+                 WHERE category_slug = :g1 OR category_group = :g2";
         $stmt = $pdo->prepare($sql);
-        $stmt->execute([':g' => $sourceGroup]);
+        $stmt->execute([':g1' => $sourceGroup, ':g2' => $sourceGroup]);
         $dbRows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         // نمای کلی کل جدول market_comps (تجمیعی، فقط‌خواندنی).
