@@ -59,16 +59,24 @@ $raw = [];
 $totalSeed = 0;
 if ($usingDb) {
     // مسیر جایگزین (مرحله‌ی بعد، روی سرور): فقط SELECT از market_comps.
-    require_once __DIR__ . '/../includes/config.php';
+    // اصلاح مرحله ۷: جدول market_comps ستون `subcategory` ندارد؛ فیلتر درست روی
+    // `category_slug` / `category_group` است. همچنین از لایه‌ی db بازار و load_env
+    // استفاده می‌شود (نه includes/config.php) تا هیچ مایگریشن خودکاری اجرا نشود.
+    require_once __DIR__ . '/../includes/load_env.php';
+    load_env(__DIR__ . '/../.env');
+    require_once __DIR__ . '/../includes/market/db.php';
     $dataSourceLabel = 'DB (market_comps)';
-    $dataSourceNote  = 'قرائت فقط‌خواندنی از جدول market_comps.';
-    $pdo = DB::pdo();
-    $sql = "SELECT id AS raw_id, source, title, price, posted_at, scraped_at
+    $dataSourceNote  = 'قرائت فقط‌خواندنی از جدول market_comps (بدون هیچ نوشتنی).';
+    $pdo = market_db_pdo();
+    $sql = "SELECT id AS raw_id, source, ad_id, title, price, posted_at, scraped_at
               FROM market_comps
-             WHERE subcategory = 'mobile' OR category_slug = 'mobile-phones'";
-    foreach ($pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC) as $r) {
+             WHERE category_slug = :g1 OR category_group = :g2
+             ORDER BY id ASC";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':g1' => 'mobile-phones', ':g2' => 'mobile-phones']);
+    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $r) {
         $raw[] = [
-            'ad_id'       => (string) $r['raw_id'],
+            'ad_id'       => (string) ($r['ad_id'] ?? ''),
             'raw_id'      => (int) $r['raw_id'],
             'source'      => (string) $r['source'],
             'group'       => 'mobile-phones',
