@@ -27,7 +27,7 @@
  *   - ثبت کامل: norm_version، unknown_reason، price_flag+price_reason، include_in_stats،
  *     DQS + data_quality_signals، dedup_key، cross_dup_key.
  *   - لاگ خطا و ردیف‌های ناموفق.
- *   - `--self-test`: اجرای ۱۴ تست خودکار روی جدول آزمایشی (*_test) — بدون دست‌زدن به listings_norm واقعی.
+ *   - `--self-test`: اجرای ۱۵ تست خودکار روی جدول آزمایشی (*_test) — بدون دست‌زدن به listings_norm واقعی.
  *
  * اجرا (روی سرور):
  *   # ۱) Dry-run (پیش‌فرض، بدون نوشتن):
@@ -441,6 +441,103 @@ if (!function_exists('eb_env_backfill_blocked')) {
     }
 }
 
+if (!function_exists('eb_validate_backup')) {
+    /**
+     * اعتبارسنجی «پیش‌پروازِ» فایل Backup (بدون Restore):
+     *   ۱) فایل وجود دارد و غیرخالی است.
+     *   ۲) اگر gzip است: magic bytes (1f 8b) و خواندن‌پذیری استریم بررسی می‌شود.
+     *   ۳) نمونه‌ی محتوا شبیه mysqldump است (CREATE TABLE / INSERT INTO / MySQL dump).
+     *   ۴) متعلق به دیتابیس مورد انتظار است (نام DB در محتوا دیده می‌شود).
+     *   ۵) جدول market_comps در محتوا حضور دارد.
+     *
+     * محدودیت آگاهانه: این یک بررسی هدر/محتوایی است، «تست بازیابی کامل» نیست
+     * (Restore انجام نمی‌دهیم — خارج از محدوده‌ی ایمنی این مرحله).
+     *
+     * @return array{ok:bool,kind:string,reason:string,db:string,has_table:bool}
+     */
+    function eb_validate_backup(string $path, string $expectedDb, int $scanBytes = 4194304): array
+    {
+        $res = ['ok' => false, 'kind' => '', 'reason' => '', 'db' => $expectedDb, 'has_table' => false];
+        if ($path === '') {
+            $res['reason'] = 'مسیر Backup تعیین نشده است.';
+            return $res;
+        }
+        if (!is_file($path)) {
+            $res['reason'] = "فایل وجود ندارد: {$path}";
+            return $res;
+        }
+        if ((int) @filesize($path) <= 0) {
+            $res['reason'] = "فایل خالی است: {$path}";
+            return $res;
+        }
+
+        $fh = @fopen($path, 'rb');
+        if ($fh === false) {
+            $res['reason'] = "فایل قابل‌خواندن نیست: {$path}";
+            return $res;
+        }
+        $magic = (string) fread($fh, 2);
+        fclose($fh);
+        $isGz = ($magic === "\x1f\x8b");
+
+        // خواندن نمونه‌ی محتوا (بدون نوشتن / بدون Restore).
+        $sample = '';
+        if ($isGz) {
+            $res['kind'] = 'gzip';
+            if (!function_exists('gzopen')) {
+                $res['reason'] = 'افزونه‌ی zlib برای بررسی فایل gzip در دسترس نیست.';
+                return $res;
+            }
+            $gz = @gzopen($path, 'rb');
+            if ($gz === false) {
+                $res['reason'] = 'فایل gzip باز نشد (احتمالاً خراب است).';
+                return $res;
+            }
+            $sample = (string) @gzread($gz, $scanBytes);
+            @gzclose($gz);
+            if ($sample === '') {
+                $res['reason'] = 'محتوای gzip خالی یا آسیب‌دیده است (gzread ناموفق).';
+                return $res;
+            }
+        } else {
+            $res['kind'] = 'plain-sql';
+            $sample = (string) @file_get_contents($path, false, null, 0, $scanBytes);
+            if ($sample === '') {
+                $res['reason'] = 'محتوای فایل خوانده نشد.';
+                return $res;
+            }
+        }
+
+        // نشانه‌های خروجی mysqldump.
+        $hasDump = str_contains($sample, 'MySQL dump')
+            || str_contains($sample, 'CREATE TABLE')
+            || str_contains($sample, 'INSERT INTO');
+        if (!$hasDump) {
+            $res['reason'] = 'محتوای فایل شبیه خروجی mysqldump نیست.';
+            return $res;
+        }
+
+        // تعلق به دیتابیس مورد انتظار.
+        $db = $expectedDb !== '' ? $expectedDb : 'swaapin_market';
+        $dbHit = str_contains($sample, '`' . $db . '`') || str_contains($sample, $db);
+        if (!$dbHit) {
+            $res['reason'] = "فایل متعلق به دیتابیس «{$db}» نیست (نام دیتابیس در محتوا یافت نشد).";
+            return $res;
+        }
+
+        // حضور جدول بازار.
+        $res['has_table'] = str_contains($sample, 'market_comps');
+        if (!$res['has_table']) {
+            $res['reason'] = 'جدول «market_comps» در فایل یافت نشد (بکاپ نامرتبط؟).';
+            return $res;
+        }
+
+        $res['ok'] = true;
+        $res['reason'] = 'معتبر (هدر/محتوا بررسی شد؛ Restore کامل انجام نشد).';
+        return $res;
+    }
+}
+
 if (!function_exists('eb_state_load')) {
     /** @return array<string,mixed> */
     function eb_state_load(string $path): array
@@ -603,12 +700,16 @@ if ($blocked === null && $execute) {
     }
 }
 
-// گاردِ Backup (فقط در اجرای واقعی).
+// گاردِ Backup (فقط در اجرای واقعی): صرفِ وجود فایل کافی نیست؛ محتوا باید
+// واقعاً متعلق به دیتابیس هدف (swaapin_market) باشد.
 if ($blocked === null && $execute) {
     if ($backupPath === '') {
         $blocked = 'اجرای واقعی بدون Backup مسدود است. با --backup=PATH یا ENV ESTIMATE_BACKFILL_BACKUP یک نسخه‌ی پشتیبان معتبر بدهید.';
-    } elseif (!is_file($backupPath) || (int) @filesize($backupPath) <= 0) {
-        $blocked = "فایل Backup معتبر نیست یا خالی است: {$backupPath}";
+    } else {
+        $bv = eb_validate_backup($backupPath, $dbName);
+        if (!$bv['ok']) {
+            $blocked = 'Backup معتبر نیست: ' . $bv['reason'];
+        }
     }
 }
 
@@ -819,7 +920,7 @@ exit($failed > 0 ? 1 : 0);
 
 // ═══════════════════════════════ Self-test ══════════════════════════════════
 /**
- * اجرای ۱۴ تست خودکار روی یک جدول آزمایشی (*_test). هیچ نوشتنی روی listings_norm واقعی
+ * اجرای ۱۵ تست خودکار روی یک جدول آزمایشی (*_test). هیچ نوشتنی روی listings_norm واقعی
  * یا market_comps انجام نمی‌شود.
  */
 function eb_run_self_test(
@@ -971,14 +1072,46 @@ function eb_run_self_test(
     $pdo->exec('TRUNCATE TABLE `' . $testTable . '`');
     eb_upsert_batch($pdo, $testTable, $colsOnly);
 
-    // ── تست ۶: حفظ Unknown ──
+    // ── تست ۶: حفظ Unknown (با نمونه‌ی مصنوعی قطعی — نه vacuous) ──
+    // یک ردیف واقعی که پایپ‌لاین آن را «unknown» طبقه‌بندی می‌کند می‌سازیم، در جدول
+    // آزمایشی درج می‌کنیم و شرط‌های صریح (unknown>=1 و with_reason>=1) را می‌سنجیم.
+    $unknownRawId = (int) $colsOnly[0]['raw_id'] + 800000; // raw_id یکتا برای نمونه‌ی مصنوعی
     try {
-        $unknownSample = array_values(array_filter($colsOnly, static fn (array $r): bool => $r['item_type'] === 'unknown'));
-        $dbUnknown = (int) $pdo->query('SELECT COUNT(*) FROM `' . $testTable . "` WHERE item_type = 'unknown'")->fetchColumn();
+        $unknownRaw = [
+            'raw_id'  => $unknownRawId,
+            'ad_id'   => 'selftest-unknown-1',
+            'source'  => 'divar',
+            'title'   => 'کالای متفرقه فروشی', // هیچ برند/مدل/لوازم/قطعه‌ای ندارد → unknown
+            'price'   => 5000000,
+        ];
+        $uOut  = estimate_module_process($subcategory, $unknownRaw);
+        $uCols = eb_map_row($uOut, $category, $subcategory);
+
+        $pdo->exec('DELETE FROM `' . $testTable . '` WHERE raw_id = ' . $unknownRawId);
+        eb_upsert_batch($pdo, $testTable, [$uCols]);
+
+        $dbUnknown  = (int) $pdo->query('SELECT COUNT(*) FROM `' . $testTable . "` WHERE item_type = 'unknown'")->fetchColumn();
         $withReason = (int) $pdo->query('SELECT COUNT(*) FROM `' . $testTable . "` WHERE item_type = 'unknown' AND unknown_reason <> ''")->fetchColumn();
-        $ok = ($dbUnknown === count($unknownSample)) && ($dbUnknown === 0 || $withReason === $dbUnknown);
-        $record('۶) حفظ Unknown', $ok, "unknown={$dbUnknown} with_reason={$withReason}");
+
+        // شرط صریح: نمونه واقعاً unknown است، دلیل معتبر دارد، و در DB نیز حفظ شده است.
+        $ok = ((string) $uOut['item_type'] === 'unknown')
+            && ((string) $uOut['unknown_reason'] === 'item_type_unknown')
+            && ($dbUnknown >= 1)
+            && ($withReason >= 1);
+        $record(
+            '۶) حفظ Unknown',
+            $ok,
+            "synth=" . (string) $uOut['item_type'] . " dbUnknown={$dbUnknown} with_reason={$withReason}"
+        );
+
+        // بازگرداندن مجموعه به حالت قبل تا تست‌های ۷..۱۰ مختل نشوند.
+        $pdo->exec('DELETE FROM `' . $testTable . '` WHERE raw_id = ' . $unknownRawId);
     } catch (Throwable $e) {
+        // تلاش برای پاک‌سازی در صورت خطا.
+        try {
+            $pdo->exec('DELETE FROM `' . $testTable . '` WHERE raw_id = ' . $unknownRawId);
+        } catch (Throwable $ignore) {
+        }
         $record('۶) حفظ Unknown', false, $e->getMessage());
     }
 
@@ -1077,6 +1210,72 @@ function eb_run_self_test(
         $record('۱۴) مسدودسازی اجرای واقعی در محیط نامشخص', $ok);
     } catch (Throwable $e) {
         $record('۱۴) مسدودسازی اجرای واقعی در محیط نامشخص', false, $e->getMessage());
+    }
+
+    // ── تست ۱۵: اعتبارسنجی Backup (بدون Restore) ──
+    // فایل‌های موقت در پوشه‌ی سیستمی (خارج از پروژه) ساخته و در پایان حذف می‌شوند.
+    try {
+        $dbName = market_db_name();
+        $tmpDir = sys_get_temp_dir();
+        $prefix = $tmpDir . DIRECTORY_SEPARATOR . 'eb_selftest_' . getmypid() . '_';
+
+        $fMissing = $prefix . 'missing.sql';
+        @unlink($fMissing); // قطعاً وجود ندارد.
+
+        $fEmpty = $prefix . 'empty.sql';
+        file_put_contents($fEmpty, '');
+
+        $fJunk = $prefix . 'junk.sql';
+        file_put_contents($fJunk, "hello world, not a dump\n" . str_repeat('x', 128));
+
+        // محتوای معتبر (plain) — شبیه mysqldump با نام دیتابیس و جدول بازار.
+        $validSql = "-- MySQL dump 10.13  Distrib 10.5\n"
+            . "CREATE DATABASE IF NOT EXISTS `{$dbName}`;\n"
+            . "USE `{$dbName}`;\n"
+            . "CREATE TABLE `market_comps` (`id` BIGINT);\n"
+            . "INSERT INTO `market_comps` VALUES (1);\n";
+        $fValid = $prefix . 'valid.sql';
+        file_put_contents($fValid, $validSql);
+
+        // dump معتبر اما متعلق به دیتابیس دیگر.
+        $fOtherDb = $prefix . 'otherdb.sql';
+        file_put_contents($fOtherDb, "-- MySQL dump\nCREATE TABLE `market_comps` (`id` BIGINT);\n");
+
+        // dump با نام دیتابیس درست اما بدون جدول بازار.
+        $fNoTable = $prefix . 'notable.sql';
+        file_put_contents($fNoTable, "-- MySQL dump\nUSE `{$dbName}`;\nCREATE TABLE `other` (`id` BIGINT);\n");
+
+        $rMissing = eb_validate_backup($fMissing, $dbName);
+        $rEmpty   = eb_validate_backup($fEmpty, $dbName);
+        $rJunk    = eb_validate_backup($fJunk, $dbName);
+        $rValid   = eb_validate_backup($fValid, $dbName);
+        $rOther   = eb_validate_backup($fOtherDb, $dbName);
+        $rNoTable = eb_validate_backup($fNoTable, $dbName);
+
+        $ok = $rMissing['ok'] === false
+            && $rEmpty['ok'] === false
+            && $rJunk['ok'] === false
+            && $rValid['ok'] === true
+            && $rValid['kind'] === 'plain-sql'
+            && $rValid['has_table'] === true
+            && $rOther['ok'] === false
+            && $rNoTable['ok'] === false;
+        $record(
+            '۱۵) اعتبارسنجی Backup (بدون Restore)',
+            $ok,
+            'missing=' . ($rMissing['ok'] ? 'ok' : 'rej')
+            . ' empty=' . ($rEmpty['ok'] ? 'ok' : 'rej')
+            . ' junk=' . ($rJunk['ok'] ? 'ok' : 'rej')
+            . ' valid=' . ($rValid['ok'] ? 'ok' : 'rej')
+            . ' otherdb=' . ($rOther['ok'] ? 'ok' : 'rej')
+            . ' notable=' . ($rNoTable['ok'] ? 'ok' : 'rej')
+        );
+
+        foreach ([$fMissing, $fEmpty, $fJunk, $fValid, $fOtherDb, $fNoTable] as $f) {
+            @unlink($f);
+        }
+    } catch (Throwable $e) {
+        $record('۱۵) اعتبارسنجی Backup (بدون Restore)', false, $e->getMessage());
     }
 
     // پاک‌سازی جدول آزمایشی.
