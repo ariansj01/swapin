@@ -27,7 +27,7 @@
  *   - ثبت کامل: norm_version، unknown_reason، price_flag+price_reason، include_in_stats،
  *     DQS + data_quality_signals، dedup_key، cross_dup_key.
  *   - لاگ خطا و ردیف‌های ناموفق.
- *   - `--self-test`: اجرای ۱۰ تست خودکار روی جدول آزمایشی (*_test) — بدون دست‌زدن به listings_norm واقعی.
+ *   - `--self-test`: اجرای ۱۴ تست خودکار روی جدول آزمایشی (*_test) — بدون دست‌زدن به listings_norm واقعی.
  *
  * اجرا (روی سرور):
  *   # ۱) Dry-run (پیش‌فرض، بدون نوشتن):
@@ -100,10 +100,33 @@ $confirmProduction = $has('i-confirm-production');
 $line = str_repeat('=', 78);
 $dash = str_repeat('-', 78);
 
-// اعتبارسنجی نام جدول (جلوگیری از تزریق SQL).
-$validIdent = static fn (string $n): bool => (bool) preg_match('/^[A-Za-z0-9_]+$/', $n);
-if (!$validIdent($table)) {
-    fwrite(STDERR, "نام جدول نامعتبر: {$table}" . PHP_EOL);
+// ── اعتبارسنجی نامها: whitelist داخلی + الگوی امن (جلوگیری از تزریق SQL) ──
+if (!function_exists('eb_valid_identifier')) {
+    /** آیا نام، یک شناسه‌ی امن (فقط [A-Za-z0-9_]) است؟ */
+    function eb_valid_identifier(string $n): bool
+    {
+        return (bool) preg_match('/^[A-Za-z0-9_]{1,64}$/', $n);
+    }
+}
+if (!function_exists('eb_allowed_tables')) {
+    /** whitelist جداول مجاز این ابزار (لایه‌ی norm + آینه‌ی آزمایشی). */
+    function eb_allowed_tables(): array
+    {
+        return ['listings_norm', 'listings_norm_test'];
+    }
+}
+
+$allowedTables = eb_allowed_tables();
+if (!eb_valid_identifier($table) || !in_array($table, $allowedTables, true) || preg_match('/_test$/', $table) === 1) {
+    fwrite(STDERR, "نام جدول هدف مجاز نیست (whitelist): {$table}" . PHP_EOL);
+    exit(2);
+}
+if (!eb_valid_identifier($testTable) || !in_array($testTable, $allowedTables, true) || preg_match('/_test$/', $testTable) !== 1) {
+    fwrite(STDERR, "نام جدول آزمایشی مجاز نیست (whitelist، باید *_test باشد): {$testTable}" . PHP_EOL);
+    exit(2);
+}
+if ($dbNameOverride !== '' && !eb_valid_identifier($dbNameOverride)) {
+    fwrite(STDERR, "نام دیتابیس نامعتبر: {$dbNameOverride}" . PHP_EOL);
     exit(2);
 }
 
@@ -339,11 +362,82 @@ if (!function_exists('eb_table_columns')) {
 }
 
 if (!function_exists('eb_table_exists')) {
+    /**
+     * آیا جدول در دیتابیس فعلی وجود دارد؟
+     *
+     * نکته‌ی سازگاری (باگ MariaDB): `SHOW TABLES LIKE ?` در حالت
+     * EMULATE_PREPARES=false روی MariaDB با خطای SQLSTATE[42000] (near '?')
+     * شکست می‌خورد؛ چون سرور برای دستور SHOW پارامتر جا نمی‌دهد. پس از
+     * `information_schema.TABLES` با یک SELECT پارامتری استفاده می‌کنیم.
+     * نام جدول فقط اگر با whitelist/الگوی امن بخواند پذیرفته می‌شود.
+     */
     function eb_table_exists(PDO $pdo, string $table): bool
     {
-        $stmt = $pdo->prepare('SHOW TABLES LIKE :t');
+        if (!eb_valid_identifier($table)) {
+            return false;
+        }
+        $stmt = $pdo->prepare(
+            'SELECT 1 FROM information_schema.TABLES'
+            . ' WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = :t LIMIT 1'
+        );
         $stmt->execute([':t' => $table]);
         return (bool) $stmt->fetchColumn();
+    }
+}
+
+if (!function_exists('eb_detect_env')) {
+    /**
+     * تشخیص محیط بر پایه‌ی تنظیمات صریح (قرارداد SWAPIN_ENV) با fallback مسیر پروژه.
+     *   production → production | testing → staging | development → development
+     * در نبود هیچ منبع معتبری 'unknown' برمی‌گرداند (اجرای واقعی باید مسدود شود).
+     */
+    function eb_detect_env(string $rawEnv, string $basePath): string
+    {
+        $v = strtolower(trim($rawEnv));
+        $map = [
+            'production'  => 'production',
+            'prod'        => 'production',
+            'live'        => 'production',
+            'testing'     => 'staging',
+            'staging'     => 'staging',
+            'stage'       => 'staging',
+            'stg'         => 'staging',
+            'development' => 'development',
+            'dev'         => 'development',
+            'local'       => 'development',
+        ];
+        if (isset($map[$v])) {
+            return $map[$v];
+        }
+        // fallback: مسیر پروژه (مثل /var/www/swapin-staging).
+        $p = str_replace('\\', '/', $basePath);
+        if (preg_match('#(^|[/_-])staging([/_-]|$)#i', $p) === 1) {
+            return 'staging';
+        }
+        if (preg_match('#(^|[/_-])(local|dev)([/_-]|$)#i', $p) === 1) {
+            return 'development';
+        }
+        return 'unknown';
+    }
+}
+
+if (!function_exists('eb_env_backfill_blocked')) {
+    /**
+     * منطق واحد مسدودسازی محیطی برای اجرای واقعی (pure — قابل تست).
+     * @return string|null دلیل مسدودی یا null اگر مجاز باشد.
+     */
+    function eb_env_backfill_blocked(string $env, bool $execute, bool $confirmProduction): ?string
+    {
+        if (!$execute) {
+            return null; // Dry-run همیشه مجاز است.
+        }
+        if ($env === '' || $env === 'unknown') {
+            return 'محیط قابل تشخیص نیست (SWAPIN_ENV تعیین نشده و مسیر پروژه مبهم است). اجرای واقعی مسدود است.';
+        }
+        if ($env === 'production' && !$confirmProduction) {
+            return 'محیط production است. اجرای واقعی بدون --i-confirm-production مسدود است.';
+        }
+        return null;
     }
 }
 
@@ -456,12 +550,12 @@ try {
 
 $dbHost = market_db_host();
 $dbName = market_db_name();
-$env = 'production';
-if (preg_match('/stag/i', $dbName) === 1) {
-    $env = 'staging';
-} elseif (preg_match('/test|dev|local/i', $dbName) === 1) {
-    $env = 'test';
-}
+
+// تشخیص محیط بر پایه‌ی تنظیمات صریح (قرارداد SWAPIN_ENV) — نه نام دیتابیس.
+// اگر منبع معتبری نباشد → 'unknown' و اجرای واقعی مسدود می‌شود.
+$rawEnv = (string) (getenv('SWAPIN_ENV') ?: '');
+$env = eb_detect_env($rawEnv, dirname(__DIR__));
+$envSource = $rawEnv !== '' ? "SWAPIN_ENV={$rawEnv}" : 'مسیر پروژه (SWAPIN_ENV تعیین نشده)';
 
 // ─────────────────────────── حالت self-test ─────────────────────────────────
 if ($selfTest) {
@@ -472,7 +566,8 @@ if ($selfTest) {
 echo $line . PHP_EOL;
 echo 'سواپین — ابزار Backfill لایه‌ی norm (مرحله ۷)' . PHP_EOL;
 echo $line . PHP_EOL;
-printf("دیتابیس          : %s@%s (محیط: %s)%s", $dbName, $dbHost, $env, PHP_EOL);
+printf("دیتابیس          : %s@%s%s", $dbName, $dbHost, PHP_EOL);
+printf("محیط اجرا        : %s (منبع: %s)%s", $env, $envSource, PHP_EOL);
 printf("جدول هدف         : %s%s", $table, PHP_EOL);
 printf("زیردسته/دسته     : %s / %s%s", $subcategory, $category, PHP_EOL);
 printf("نسخه‌ی نرمال‌سازی : %s%s", $normVersion !== '' ? $normVersion : '(خالی!)', PHP_EOL);
@@ -517,9 +612,12 @@ if ($blocked === null && $execute) {
     }
 }
 
-// گاردِ production (فقط در اجرای واقعی).
-if ($blocked === null && $execute && $env === 'production' && !$confirmProduction) {
-    $blocked = 'محیط production است. اجرای واقعی بدون --i-confirm-production مسدود است.';
+// گاردِ محیط (فقط در اجرای واقعی): محیط نامشخص یا production بدون تأیید → مسدود.
+if ($blocked === null) {
+    $envBlock = eb_env_backfill_blocked($env, $execute, $confirmProduction);
+    if ($envBlock !== null) {
+        $blocked = $envBlock;
+    }
 }
 
 if ($blocked !== null) {
@@ -721,7 +819,7 @@ exit($failed > 0 ? 1 : 0);
 
 // ═══════════════════════════════ Self-test ══════════════════════════════════
 /**
- * اجرای ۱۰ تست خودکار روی یک جدول آزمایشی (*_test). هیچ نوشتنی روی listings_norm واقعی
+ * اجرای ۱۴ تست خودکار روی یک جدول آزمایشی (*_test). هیچ نوشتنی روی listings_norm واقعی
  * یا market_comps انجام نمی‌شود.
  */
 function eb_run_self_test(
@@ -920,6 +1018,65 @@ function eb_run_self_test(
         $record('۱۰) ثبت norm_version', $total > 0 && $okVer === $total, "norm_version={$normVersion} match={$okVer}/{$total}");
     } catch (Throwable $e) {
         $record('۱۰) ثبت norm_version', false, $e->getMessage());
+    }
+
+    // ── تست ۱۱: بررسی وجود و عدم وجود جدول ──
+    try {
+        $existsYes = eb_table_exists($pdo, $testTable);
+        $absentName = 'listings_norm_absent_zzz';
+        $existsNo = eb_table_exists($pdo, $absentName);
+        $record(
+            '۱۱) بررسی وجود/عدم وجود جدول',
+            $existsYes === true && $existsNo === false,
+            'exists=' . ($existsYes ? 'true' : 'false') . ' absent=' . ($existsNo ? 'true' : 'false')
+        );
+    } catch (Throwable $e) {
+        $record('۱۱) بررسی وجود/عدم وجود جدول', false, $e->getMessage());
+    }
+
+    // ── تست ۱۲: اجرای صحیح روی MariaDB واقعی (round-trip) ──
+    try {
+        $pdo->exec('TRUNCATE TABLE `' . $testTable . '`');
+        $one = [$colsOnly[0]];
+        eb_upsert_batch($pdo, $testTable, $one);
+        $rid = (int) $one[0]['raw_id'];
+        $stmt = $pdo->prepare('SELECT raw_id, norm_version, source_id FROM `' . $testTable . '` WHERE raw_id = :r');
+        $stmt->execute([':r' => $rid]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+        $ok = $row !== false
+            && (int) $row['raw_id'] === $rid
+            && (string) $row['norm_version'] === $normVersion
+            && (string) $row['source_id'] === (string) $one[0]['source_id'];
+        $record('۱۲) اجرای صحیح روی MariaDB واقعی', $ok, 'round-trip raw_id=' . $rid);
+    } catch (Throwable $e) {
+        $record('۱۲) اجرای صحیح روی MariaDB واقعی', false, $e->getMessage());
+    }
+
+    // ── تست ۱۳: تشخیص staging و production ──
+    try {
+        $cases = [
+            'explicit production'      => eb_detect_env('production', '/var/www/swapin') === 'production',
+            'explicit testing→staging' => eb_detect_env('testing', '/var/www/swapin') === 'staging',
+            'path staging'             => eb_detect_env('', '/var/www/swapin-staging') === 'staging',
+            'prod path unknown'        => eb_detect_env('', '/var/www/swapin') === 'unknown',
+        ];
+        $ok = !in_array(false, $cases, true);
+        $passed = array_keys(array_filter($cases, static fn ($v): bool => $v));
+        $record('۱۳) تشخیص staging و production', $ok, implode(' | ', $passed));
+    } catch (Throwable $e) {
+        $record('۱۳) تشخیص staging و production', false, $e->getMessage());
+    }
+
+    // ── تست ۱۴: جلوگیری از اجرای واقعی در محیط نامشخص ──
+    try {
+        $ok = eb_env_backfill_blocked('unknown', true, true) !== null
+            && eb_env_backfill_blocked('unknown', false, false) === null
+            && eb_env_backfill_blocked('production', true, false) !== null
+            && eb_env_backfill_blocked('production', true, true) === null
+            && eb_env_backfill_blocked('staging', true, false) === null;
+        $record('۱۴) مسدودسازی اجرای واقعی در محیط نامشخص', $ok);
+    } catch (Throwable $e) {
+        $record('۱۴) مسدودسازی اجرای واقعی در محیط نامشخص', false, $e->getMessage());
     }
 
     // پاک‌سازی جدول آزمایشی.
