@@ -263,12 +263,12 @@ if (!function_exists('swaapin_estimate_config')) {
                 ],
 
                 // ── External Fetch (مرحله ۴): دریافت هوشمند داده‌ی خارجی (برچین) ──
-                // فقط وقتی داده‌ی داخلی «کافی نبود» اجرا می‌شود. پیش‌فرض «خاموش» است تا
-                // بدون تأیید صریح، هیچ درخواستِ مصرف‌کننده‌ی کردیت ارسال نشود.
+                // فقط وقتی داده‌ی داخلی «کافی نبود» اجرا می‌شود. (با تأیید صریح کاربر فعال شد؛
+                // درخواست‌ها مصرف‌کننده‌ی کردیت‌اند و با rate_limit/cache/quality کنترل می‌شوند.)
                 // معماری: هسته → Adapter؛ افزودن منبع جدید = افزودن یک فایل آداپتر، بدون
                 // تغییر هسته. برچین فقط «محتوای» آداپتر پیش‌فرض است.
                 'external' => [
-                    'enabled' => false,     // برای فعال‌سازی: true (یا opts['enabled'])
+                    'enabled' => true,      // فعال شد (تأیید کاربر): در ناکافی بودن داده‌ی داخلی، از برچین گرفته می‌شود
                     'adapter' => 'barchin', // اسلاگ آداپتر (پوشه‌ی includes/estimate/adapters)
                     'source'  => 'divar',   // نام منبع در داده‌ی نرمال‌شده/امتیاز کیفیت منبع
 
@@ -571,8 +571,8 @@ if (!function_exists('swaapin_estimate_config')) {
                     'rejected_status'   => 'flagged',
                     'rejected_action'   => 'manual_check',
 
-                    // داده‌ی خارجی در Pipeline به‌صورت پیش‌فرض خاموش است (فقط با تأیید جداگانه).
-                    'external_default_enabled' => false,
+                    // داده‌ی خارجی در Pipeline پیش‌فرض روشن است (با تأیید کاربر فعال شد).
+                    'external_default_enabled' => true,
 
                     // بازه‌ی قیمت (q1..q3) در پاسخ، فقط اگر معتبر باشد.
                     'price_range' => ['enabled' => true],
@@ -584,8 +584,8 @@ if (!function_exists('swaapin_estimate_config')) {
                     'api_rate_ip'    => ['max' => 60, 'window' => 3600],
                     // محدودیت نرخ بر پایه‌ی کاربر (توکن Bearer).
                     'api_rate_user'  => ['max' => 120, 'window' => 3600],
-                    // سقف زمان اجرای درخواست (ثانیه) — محافظت در برابر Timeout.
-                    'api_time_limit' => 30,
+                    // سقف زمان اجرای درخواست (ثانیه). ≥ max_wait خارجی (۲۴۰s) تا External Fetch برچین فرصت کامل بگیرد.
+                    'api_time_limit' => 300,
                     // ثبت لاگ غیرحساس (بدون ورودی خام) در storage/logs.
                     'api_logging'    => ['enabled' => true],
 
