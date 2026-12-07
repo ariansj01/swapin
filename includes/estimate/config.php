@@ -152,6 +152,452 @@ if (!function_exists('swaapin_estimate_config')) {
                     'currency' => 'IRT',
                 ],
 
+                // ── Adjustment Engine (مرحله ۳): تعدیل قیمت پایه بر اساس ویژگی‌های واقعی کالا ──
+                // معماری سه‌لایه: Core (این هسته، مشترک) + Profiles (پروفایل هر دسته) + Rules (قوانین).
+                // هیچ ضریب/عددی داخل کد نیست؛ اعداد اینجا متمرکز است تا قابل‌انتقال به پنل باشد.
+                'adjustment' => [
+                    'enabled' => true,
+
+                    // محدودیت‌های کلی تعدیل (نسبت به قیمت پایه) — مستقل از دسته قابل‌تنظیم.
+                    'limits' => [
+                        'max_total_up'    => 0.35, // حداکثر افزایش کل (نسبت)
+                        'max_total_down'  => 0.35, // حداکثر کاهش کل (نسبت)
+                        'min_price_ratio' => 0.30, // قیمت نهایی هرگز زیر این نسبت قیمت پایه نمی‌رود
+                        'max_price_ratio' => 3.00, // قیمت نهایی هرگز بالای این نسبت نمی‌رود
+                    ],
+
+                    // بدون «مبنای مستند» هیچ ضریبی اعمال نمی‌شود (جلوگیری از ضریب ساختگی).
+                    'require_basis' => true,
+                    'min_base_price' => 1, // قیمت پایه‌ی نامعتبر (≤۰) ⇒ بدون تعدیل
+                    // آستانه‌ی هم‌ارزی برای «تفاوت نداشتن» با اجماع نمونه‌ها (جلوگیری از تعدیل دوباره).
+                    'consensus_tolerance' => 0.02,
+
+                    // ── ضرایب عددی پروفایل‌ها ──
+                    // قوانین (feature/type/…) در `includes/estimate/profiles/<category>.php` است؛
+                    // اما «اعداد» اینجا متمرکزند. هر دسته/قاعده‌ای که اینجا نباشد ⇒ آن تعدیل اعمال
+                    // نمی‌شود (نه ضریب حدسی). بنابراین دسته‌های خودرو و املاک با ضرایب خالی،
+                    // زیرساخت آماده دارند اما هیچ تعدیل ساختگی انجام نمی‌دهند تا داده‌ی معتبر بیاید.
+                    'coefficients' => [
+                        // دیجیتال/موبایل (پایلوت). مقادیر initial_assumption و نیازمند کالیبراسیون با deal_prices.
+                        'digital' => [
+                            'battery_health' => [
+                                'reference' => 85,
+                                'per_unit'  => 0.004,
+                                'direction' => 'higher_is_better',
+                                'clamp'     => ['min' => -0.25, 'max' => 0.06],
+                                'basis'     => 'initial_assumption: هر ۱٪ افت «سلامت باتری» نسبت به مرجع بازار (≈۸۵٪) حدود ۰.۴٪ از ارزش می‌کاهد؛ نیازمند کالیبراسیون با داده‌ی معاملات واقعی.',
+                            ],
+                            'body_condition' => [
+                                'map' => [
+                                    'excellent' => 0.06, 'like_new' => 0.04, 'good' => 0.0,
+                                    'fair' => -0.08, 'poor' => -0.20, 'broken' => -0.40,
+                                ],
+                                'basis' => 'initial_assumption: اثر «وضعیت ظاهری» بر ارزش موبایل؛ مقادیر فرض اولیه و نیازمند تأیید داده.',
+                            ],
+                            'registered' => [
+                                'true'  => 0.04,
+                                'false' => -0.06,
+                                'basis' => 'initial_assumption: اختلاف ارزش «رجیستری‌شده» و «بدون رجیستری»؛ فرض اولیه.',
+                            ],
+                        ],
+                        'vehicle'     => [], // ساختار آماده؛ ضریب مستند موجود نیست ⇒ هیچ تعدیل ساختگی
+                        'real_estate' => [], // ساختار آماده؛ ضریب مستند موجود نیست ⇒ هیچ تعدیل ساختگی
+                        'generic'     => [],
+                    ],
+                ],
+
+                // ── Data Sufficiency (مرحله ۴): تشخیص کفایت داده‌ی داخلی ──
+                // موتور «خالص»: خروجی Retriever را می‌گیرد و وضعیت کفایت (sufficient /
+                // insufficient / low_confidence) را برمی‌گرداند. همه‌ی آستانه‌ها اینجا
+                // متمرکز و وابسته به دسته‌اند (initial_assumption).
+                // قاعده‌ی مهم (spec بخش ۲): هیچ دسته‌ای صرفاً به‌خاطر «تعداد زیاد نمونه‌ی
+                // نامرتبط» کافی اعلام نمی‌شود؛ علاوه بر تعداد، «کیفیت» (میانگین شباهت، DQS،
+                // تطابق ویژگی‌های کلیدی، پراکندگی قیمت، تازگی و تنوع منبع) هم باید عبور کند.
+                'sufficiency' => [
+                    // پیش‌فرض مشترک (وقتی دسته آستانه‌ی اختصاصی نداشته باشد).
+                    'default' => [
+                        'min_valid_samples'       => 5,    // حداقل تعداد نمونه‌ی معتبر
+                        'min_avg_similarity'      => 55.0, // حداقل میانگین شباهت (۰..۱۰۰)
+                        'min_avg_dqs'             => 0.40, // حداقل میانگین کیفیت داده (۰..۱)
+                        'max_price_dispersion_cv' => 0.60, // حداکثر ضریب تغییرات قیمت (std/mean)
+                        'min_feature_match'       => 0.50, // حداقل نسبت تطابق ویژگی‌های کلیدی
+                        'recency_days'            => 60,   // آگهی «تازه» = تا این سن (روز)
+                        'min_recency_ratio'       => 0.20, // حداقل نسبت نمونه‌های تازه
+                        'min_source_diversity'    => 1,    // حداقل تعداد منابع متمایز
+                        'min_source_quality'      => 0.40, // حداقل میانگین کیفیت منبع
+                        'key_features'            => ['brand', 'model', 'storage_gb', 'condition'],
+                    ],
+                    // آستانه‌های اختصاصی هر دسته (روی default سوار می‌شوند).
+                    'category' => [
+                        'digital' => [
+                            'key_features'            => ['brand', 'model', 'storage_gb', 'condition'],
+                            'min_avg_similarity'      => 55.0,
+                            'min_avg_dqs'             => 0.40,
+                            'max_price_dispersion_cv' => 0.60,
+                            'min_feature_match'       => 0.50,
+                        ],
+                        'vehicle' => [
+                            'key_features'            => ['brand', 'model', 'year', 'trim', 'mileage'],
+                            'min_avg_similarity'      => 55.0,
+                            'min_avg_dqs'             => 0.40,
+                            'max_price_dispersion_cv' => 0.55,
+                            'min_feature_match'       => 0.50,
+                            'recency_days'            => 90,
+                        ],
+                        'real_estate' => [
+                            'key_features'            => ['city', 'district', 'area', 'property_type'],
+                            'min_avg_similarity'      => 55.0,
+                            'min_avg_dqs'             => 0.40,
+                            'max_price_dispersion_cv' => 0.65,
+                            'min_feature_match'       => 0.50,
+                            'recency_days'            => 120,
+                        ],
+                    ],
+                    // آستانه‌های مرز low_confidence (نسبت به آستانه‌ی sufficient).
+                    // اگر مقدار نبود، همان آستانه‌ی sufficient ملاک است.
+                    'low_confidence' => [
+                        'similarity_ratio'    => 0.85, // میانگین شباهت < ۸۵٪ آستانه ⇒ low
+                        'dqs_ratio'           => 0.85, // میانگین DQS < ۸۵٪ آستانه ⇒ low
+                        'feature_match_ratio' => 0.70, // تطابق ویژگی < ۷۰٪ آستانه ⇒ low
+                    ],
+                ],
+
+                // ── External Fetch (مرحله ۴): دریافت هوشمند داده‌ی خارجی (برچین) ──
+                // فقط وقتی داده‌ی داخلی «کافی نبود» اجرا می‌شود. پیش‌فرض «خاموش» است تا
+                // بدون تأیید صریح، هیچ درخواستِ مصرف‌کننده‌ی کردیت ارسال نشود.
+                // معماری: هسته → Adapter؛ افزودن منبع جدید = افزودن یک فایل آداپتر، بدون
+                // تغییر هسته. برچین فقط «محتوای» آداپتر پیش‌فرض است.
+                'external' => [
+                    'enabled' => false,     // برای فعال‌سازی: true (یا opts['enabled'])
+                    'adapter' => 'barchin', // اسلاگ آداپتر (پوشه‌ی includes/estimate/adapters)
+                    'source'  => 'divar',   // نام منبع در داده‌ی نرمال‌شده/امتیاز کیفیت منبع
+
+                    // کنترل درخواست (spec بخش ۵).
+                    'max_requests_per_call' => 1,    // حداکثر تعداد اجرای اکتور در هر فراخوانی
+                    'max_items'             => 20,   // حداکثر آگهی دریافتی از هر اجرا
+                    'timeout_seconds'       => 90,   // Timeout درخواست
+                    'max_wait_seconds'      => 240,  // سقف کل انتظار نتیجه‌ی اجرا
+                    'cache_ttl_seconds'     => 3600, // عمر کش نتیجه‌ی خارجی
+                    'cache_dir'             => 'storage/market_external_cache',
+                    'rate_limit' => [
+                        'max_requests'         => 5,   // حداکثر درخواست در پنجره
+                        'window_seconds'       => 3600,
+                        'min_interval_seconds' => 30,  // فاصله‌ی حداقل بین دو درخواست
+                    ],
+                    // رفتار هنگام خطا/Timeout/داده‌ی ناکافی — هرگز قیمت ساختگی نمی‌سازد.
+                    'on_error' => 'insufficient', // insufficient | low_confidence
+
+                    // نگاشت دسته‌ی سواپین → اسلاگ برچین/دیوار + زیردسته‌ی هدف برای نرمال‌سازی.
+                    // اسلاگ‌های واقعی از شِمای اکتور divar-scraper: mobile-phones | cars | real-estate.
+                    'category_map' => [
+                        'digital'     => ['barchin_category' => 'mobile-phones', 'subcategory' => 'mobile'],
+                        'vehicle'     => ['barchin_category' => 'cars',          'subcategory' => 'car'],
+                        'real_estate' => ['barchin_category' => 'real-estate',   'subcategory' => 'apartment'],
+                    ],
+                    // نگاشت نام شهر سواپین → اسلاگ شهر دیوار (فقط نگاشت‌های شناخته‌شده).
+                    'city_map' => [
+                        'tehran' => 'tehran', 'مشهد' => 'mashhad', 'mashhad' => 'mashhad',
+                        'اصفهان' => 'isfahan', 'isfahan' => 'isfahan',
+                        'شیراز' => 'shiraz', 'shiraz' => 'shiraz',
+                        'تبریز' => 'tabriz', 'tabriz' => 'tabriz',
+                        'کرج' => 'karaj', 'karaj' => 'karaj',
+                    ],
+                    'default_city' => 'tehran',
+
+                    // کنترل کیفیت داده‌ی خارجی (spec بخش ۴).
+                    'quality' => [
+                        'max_age_days'             => 120,   // آگهی قدیمی‌تر از این رد می‌شود
+                        'min_price'                => 1000000,      // زیر این ⇒ نمادین/نامعتبر
+                        'max_price'                => 1000000000000, // بالای این ⇒ مشکوک به واحد
+                        'accept_price_types'       => ['fixed'],     // فقط قیمت نقدی مستقل
+                        'reject_price_types'       => ['agreement', 'exchange', 'free', 'rent', 'placeholder'],
+                        'reject_aggregator_titles' => true,          // حذف آگهی چند-مدلی
+                        'forbidden_price_flags'    => ['symbolic', 'invalid', 'unit_suspect', 'installment', 'negotiable', 'outlier'],
+                        'dedupe_title_sim'         => 0.90,
+                    ],
+                ],
+
+                // ── AI Supervisor (مرحله ۵): لایه‌ی نظارتی بررسی کیفیت داده/تخمین ──
+                // معماری Multi-Category: هسته‌ی مستقل از دسته + پروفایل‌های اختصاصی در
+                // `includes/estimate/supervisor_profiles/<category>.php`.
+                // Supervisor فقط «بررسی و گزارش» می‌کند؛ هیچ‌گاه قیمت/ضریب/داده را تغییر
+                // نمی‌دهد و در صورت خطا/نبودِ AI، موتور اصلی دست‌نخورده می‌ماند
+                // (وضعیت نظارت جداگانه با unavailable/error ثبت می‌شود).
+                // پیش‌فرض «خاموش» است تا بدون تأیید صریح هیچ درخواست AI ارسال نشود.
+                'supervisor' => [
+                    'enabled' => false,           // برای فعال‌سازی: true (یا opts['enabled'])
+                    'use_ai'  => true,            // اگر enabled باشد و لازم شد، AI بررسی می‌کند
+
+                    // «درخواست AI فقط در صورت نیاز»: فقط وقتی ریسک محلی ≥ این مقدار.
+                    'ai_trigger_risk' => 30,
+                    'ai_always'       => false,   // اگر true، مستقل از ریسک محلی هم AI صدا زده می‌شود
+
+                    // کنترل درخواست AI (spec بخش ۵).
+                    'ai_timeout_seconds' => 45,   // سقف زمانی هدف برای هر درخواست AI
+                    'storage_dir'        => 'storage/estimate_supervisor',
+
+                    // آستانه‌های ریسک → وضعیت.
+                    'risk' => [
+                        'warn_at'   => 30,        // ریسک ≥ این ⇒ warning
+                        'reject_at' => 70,        // ریسک ≥ این ⇒ rejected
+                        'weights'   => [          // امتیاز هر شدت (جمع می‌شود؛ سقف ۱۰۰)
+                            'info' => 0, 'warning' => 5, 'high' => 15, 'critical' => 30,
+                        ],
+                    ],
+
+                    // آستانه‌های بررسی محلی (قابل‌انتقال به پنل مدیریت).
+                    'thresholds' => [
+                        'max_adjust_divergence'     => 0.30, // |adjusted-base|/base
+                        'min_avg_similarity'        => 55.0, // حداقل میانگین شباهت نمونه‌ها
+                        'max_price_dispersion_cv'   => 0.60, // ضریب تغییرات قیمت
+                        'max_outlier_ratio'         => 0.30, // نسبت پرت‌های شناسایی‌شده
+                        'max_external_share'        => 0.60, // سهم نمونه‌های خارجی از کل
+                        'max_external_reject_ratio' => 0.50, // نسبت ردِ داده‌ی خارجی
+                        'min_desc_len'              => 10,   // حداقل طول توضیحات کالا
+                    ],
+
+                    // کنترل نرخ درخواست AI (مثل External Fetch).
+                    'rate_limit' => [
+                        'max_requests'         => 10,
+                        'window_seconds'       => 3600,
+                        'min_interval_seconds' => 5,
+                    ],
+
+                    // محدودسازی ورودی AI (spec بخش ۵: ورودی محدود به اطلاعات ضروری).
+                    'ai' => [
+                        'temperature'   => 0.0,
+                        'max_samples'   => 8,   // حداکثر نمونه‌ی مقایسه‌ای ارسالی به AI
+                        'max_title_len' => 80,  // سقف طول عنوان (برش) برای کاهش هزینه
+                    ],
+                ],
+
+                // ── Confidence Engine (مرحله ۶): موتور مستقل محاسبه‌ی اطمینان ──
+                // «خالص» و مستقل: خروجی همه‌ی مراحل قبل را «می‌خواند» و امتیاز اطمینان می‌سازد.
+                // هیچ معیاری را دوباره محاسبه نمی‌کند (از مقادیر تولیدشده‌ی مراحل قبل استفاده
+                // می‌کند) و هیچ قیمت/داده‌ای را تغییر نمی‌دهد. همه‌ی اعداد اینجا متمرکزند.
+                // توجه: مقادیر «initial_assumption»اند؛ کالیبراسیون نهایی نیازمند داده‌ی
+                // «قیمت معاملات واقعی» (deal_prices) است.
+                'confidence' => [
+                    'enabled' => true,
+                    'version' => 'conf-1',
+
+                    // آستانه‌ی سطح‌ها (۰..۱۰۰): high ≥ high_min ؛ بالاتر از medium_min ⇒ medium ؛ وگرنه low.
+                    'levels' => ['high_min' => 70, 'medium_min' => 40],
+
+                    // وزن گروه‌های معیار (مجموع = ۱). (initial_assumption)
+                    'weights' => [
+                        'samples'     => 0.35, // کیفیت نمونه‌ها
+                        'stability'   => 0.25, // پایداری قیمت
+                        'sufficiency' => 0.25, // کفایت داده
+                        'supervision' => 0.15, // نظارت هوشمند (AI Supervisor)
+                    ],
+
+                    // زیروزن هر گروه (مجموع هر گروه = ۱).
+                    'group_weights' => [
+                        'samples' => [
+                            'count' => 0.30, 'similarity' => 0.30, 'dqs' => 0.20,
+                            'feature_match' => 0.10, 'source_diversity' => 0.10,
+                        ],
+                        'stability' => [
+                            'dispersion' => 0.35, 'median_gap' => 0.20,
+                            'outlier' => 0.20, 'adjustment' => 0.25,
+                        ],
+                        'sufficiency' => [
+                            'status' => 0.60, 'recency' => 0.25, 'external' => 0.15,
+                        ],
+                        'supervision' => [
+                            'status' => 0.60, 'risk' => 0.40,
+                        ],
+                    ],
+
+                    // نگاشت وضعیت‌ها به امتیاز ۰..۱۰۰.
+                    'sufficiency_scores' => ['sufficient' => 100, 'low_confidence' => 50, 'insufficient' => 0],
+                    'supervision_scores' => ['passed' => 100, 'warning' => 60, 'rejected' => 10],
+
+                    // نرمال‌سازی هر عامل به ۰..۱۰۰ (initial_assumption).
+                    'norms' => [
+                        'good_sample_count'  => 12,   // ≥ این «تعداد نمونه‌ی معتبر» ⇒ امتیاز کامل
+                        'dqs_full'           => 0.80, // DQS ≥ این ⇒ کامل
+                        'feature_match_full' => 0.80, // تطابق ویژگی‌های کلیدی ≥ این ⇒ کامل
+                        'source_div_good'    => 3,    // ≥ این تعداد منبع متمایز ⇒ کامل
+                        'dispersion_zero_at' => 0.80, // CV ≥ این ⇒ امتیاز صفر
+                        'dispersion_full_at' => 0.10, // CV ≤ این ⇒ امتیاز کامل
+                        'outlier_zero_at'    => 0.50, // نسبت پرت ≥ این ⇒ صفر
+                        'median_gap_zero_at' => 0.15, // |median − weighted_median|/median ≥ این ⇒ صفر
+                        'adjust_zero_at'     => 0.35, // |نسبت تعدیل| ≥ این ⇒ صفر
+                        'recency_full'       => 0.50, // نسبت نمونه‌های تازه ≥ این ⇒ کامل
+                    ],
+
+                    // سقف‌های سخت (spec بخش ۴): جلوگیری از اطمینان کاذب.
+                    'caps' => [
+                        'insufficient_score'        => 30,   // sufficiency=insufficient ⇒ سقف امتیاز
+                        'low_confidence_score'      => 60,   // sufficiency=low_confidence ⇒ سقف امتیاز
+                        'supervisor_rejected_score' => 30,   // Supervisor=rejected ⇒ سقف امتیاز
+                        'severe_dispersion_cv'      => 1.00, // CV ≥ این ⇒ سقف امتیاز
+                        'severe_dispersion_score'   => 55,
+                        'very_low_score'            => 20,   // زیر این ⇒ توقف/بررسی دستی
+                    ],
+
+                    // آستانه‌های اختصاصی هر دسته (روی مقادیر مشترک سوار می‌شوند).
+                    // نکته‌ی مهم: در نبود بلوک یک دسته، فقط مقادیر «مشترک» اعمال می‌شود و
+                    // هرگز از ضرایب دسته‌ی دیگر استفاده نمی‌شود.
+                    'category' => [
+                        'digital'     => ['norms' => ['good_sample_count' => 12]],
+                        'vehicle'     => ['norms' => ['good_sample_count' => 10, 'dispersion_zero_at' => 0.70, 'dispersion_full_at' => 0.12]],
+                        'real_estate' => ['norms' => ['good_sample_count' => 8,  'dispersion_zero_at' => 0.75, 'dispersion_full_at' => 0.12]],
+                    ],
+                ],
+
+                // ── Market Trend (مرحله ۷): تحلیل روند قیمت بازار ──
+                // موتور «خالص»: فهرست نمونه‌های بازار (قیمت + زمان) را می‌گیرد و روند را تحلیل
+                // می‌کند. هیچ قیمتی تغییر نمی‌کند و هیچ نوشتن/DB/شبکه‌ای ندارد. منطق:
+                //   پنجره‌ی جاری (period) در برابر پنجره‌ی قبلی ⇒ میانه، درصد تغییر و جهت.
+                // همه‌ی آستانه‌ها اینجا متمرکزند و «initial_assumption» (نیازمند کالیبراسیون).
+                'trend' => [
+                    'enabled' => true,
+                    'version' => 'trend-1',
+
+                    // طول پنجره‌ها بر حسب «روز». مقایسه: پنجره‌ی جاری vs پنجره‌ی قبلی.
+                    'periods' => ['daily' => 1, 'weekly' => 7, 'monthly' => 30],
+                    'default_period' => 'weekly',
+
+                    // حداقل نمونه در «هر» پنجره؛ کمتر از این ⇒ insufficient_data.
+                    'min_samples_per_window' => 5,
+
+                    // آستانه‌ی درصد تغییر برای تعیین جهت روند.
+                    'up_threshold_percent'   => 3.0,
+                    'down_threshold_percent' => -3.0,
+
+                    // وزن‌دهی زمانی: داده‌ی قدیمی سبک‌تر از داده‌ی جدید (نیمه‌عمر بر حسب روز).
+                    'time_decay' => ['enabled' => true, 'half_life_days' => 30],
+
+                    // اعتبار نمونه‌ها (هم‌راستا با فیلترهای سخت‌گیرانه‌ی Retriever).
+                    'validity' => [
+                        'require_price_positive'   => true,
+                        'allowed_price_flags'      => ['ok'],
+                        'required_item_type'       => 'device_original',
+                        'require_include_in_stats' => true,
+                    ],
+
+                    // حذف تکرار بر پایه‌ی کلیدهای موجود (اولین کلید غیرخالی).
+                    'dedupe' => ['enabled' => true, 'keys' => ['dedup_key', 'cross_dup_key', 'source_id', 'id']],
+
+                    // حذف پرت (نوسان غیرعادی قیمت) نسبت به میانه‌ی کل مجموعه.
+                    'outlier' => ['enabled' => true, 'low_factor' => 0.35, 'high_factor' => 3.0, 'min_n' => 5],
+
+                    // تشخیص نوسان غیرعادی: CV پنجره‌ی جاری ≥ این ⇒ anomaly.
+                    'volatility' => ['anomaly_cv' => 0.25],
+
+                    // نرمال‌سازی امتیاز اطمینان روند (۰..۱۰۰).
+                    'confidence' => [
+                        'sample_full'        => 12,   // ≥ این تعداد (هر پنجره) ⇒ امتیاز «تعداد» کامل
+                        'dispersion_zero_at' => 0.60, // CV ≥ این ⇒ امتیاز «پایداری» صفر
+                        'dispersion_full_at' => 0.10, // CV ≤ این ⇒ امتیاز «پایداری» کامل
+                        'weights' => ['count' => 0.60, 'stability' => 0.40],
+                    ],
+
+                    // آستانه‌های اختصاصی هر دسته (روی مشترک سوار می‌شوند؛ بدون ارث‌بری از دسته‌ی دیگر).
+                    'category' => [
+                        'digital'     => ['min_samples_per_window' => 5],
+                        'vehicle'     => ['min_samples_per_window' => 4, 'up_threshold_percent' => 4.0, 'down_threshold_percent' => -4.0],
+                        'real_estate' => ['min_samples_per_window' => 3, 'up_threshold_percent' => 5.0, 'down_threshold_percent' => -5.0],
+                    ],
+                ],
+
+                // ── Evaluation (مرحله ۷): ارزیابی دقت تخمین با «قیمت واقعی معاملات» ──
+                // منبع = deal_prices (قیمت واقعی معامله)، نه قیمت آگهی. موتور «خالص» و بدون
+                // DB: فقط رکوردهای ارائه‌شده را می‌سنجد. در نبود قیمت واقعی هیچ ارزیابی ساختگی
+                // انجام نمی‌شود. گاردهای Data Leakage در spec بخش ۴ اینجا متمرکزند.
+                'evaluation' => [
+                    'enabled' => true,
+                    'version' => 'eval-1',
+
+                    // حداقل تعداد معامله‌ی قابل‌ارزیابی برای گزارش تفکیکی (دسته/بازه/سطح).
+                    'min_samples' => 5,
+
+                    // بازه‌های قیمتی (تومان) برای گزارش خطا. to=null ⇒ بدون سقف.
+                    'price_bands' => [
+                        ['label' => 'lt_10m',    'from' => 0,          'to' => 10000000],
+                        ['label' => '10m_50m',   'from' => 10000000,   'to' => 50000000],
+                        ['label' => '50m_200m',  'from' => 50000000,   'to' => 200000000],
+                        ['label' => '200m_1b',   'from' => 200000000,  'to' => 1000000000],
+                        ['label' => 'gte_1b',    'from' => 1000000000, 'to' => null],
+                    ],
+
+                    // گاردهای Data Leakage (spec بخش ۴).
+                    'leakage' => [
+                        'require_agreed_after_estimate' => true, // تخمین باید پیش از معامله ثبت شده باشد
+                        'require_id'                    => true, // شناسه‌ی قابل‌تطبیق الزامی
+                        'require_timestamps'            => true, // هر دو زمان (تخمین/معامله) الزامی
+                        'exclude_flagged_used_actual'   => true, // تخمین‌هایی که قیمت واقعی را دیده‌اند حذف شوند
+                    ],
+
+                    // دقت گزارش (پرهیز از اعشار زیاد).
+                    'rounding' => ['decimals' => 2],
+
+                    // آستانه‌ی اختصاصی هر دسته (فقط min_samples؛ ارزیابی همیشه per-category).
+                    'category' => [
+                        'digital'     => ['min_samples' => 5],
+                        'vehicle'     => ['min_samples' => 4],
+                        'real_estate' => ['min_samples' => 3],
+                    ],
+                ],
+
+                // ── Orchestrator (مرحله ۸): Pipeline مرکزی تخمین ──
+                // ترتیب اجرا: اعتبارسنجی → Retriever → Data Sufficiency → External (شرطی) →
+                // ادغام کنترل‌شده → Price Engine → Adjustment → AI Supervisor → Confidence → پاسخ.
+                // «Market Trend» و «Evaluation» در درخواست عادی اجرا نمی‌شوند؛ سرویس‌های
+                // مستقل تحلیلی‌اند و فقط در زمان نیاز (opts) فراخوانی می‌شوند.
+                'orchestrator' => [
+                    'enabled' => true,
+                    'version' => 'orch-1',
+
+                    // فقط این دسته‌ها «تخمین قطعی» می‌دهند. خودرو/املاک تا آماده‌شدن
+                    // Normalizer اختصاصی، خروجی نهایی با estimated_price = null برمی‌گردانند.
+                    'definite_categories' => ['digital'],
+
+                    // ارز پیش‌فرض پاسخ (واحد پول همیشه در خروجی صریح اعلام می‌شود).
+                    'default_currency' => 'IRT',
+
+                    // سقف اندازه‌ی ورودی نرمال‌شده (بایت) — محافظت در برابر payload بزرگ.
+                    'max_input_bytes' => 16384,
+
+                    // اجرای Trend / Evaluation در همین درخواست؟ (پیش‌فرض: خیر — سرویس مستقل)
+                    'trend_in_request'      => false,
+                    'evaluation_in_request' => false,
+
+                    // رفتار Supervisor=rejected: نتیجه علامت‌گذاری و برای بررسی انسانی ارجاع می‌شود
+                    // و نباید به‌عنوان تخمین تأییدشده نمایش داده شود.
+                    'rejected_status'   => 'flagged',
+                    'rejected_action'   => 'manual_check',
+
+                    // داده‌ی خارجی در Pipeline به‌صورت پیش‌فرض خاموش است (فقط با تأیید جداگانه).
+                    'external_default_enabled' => false,
+
+                    // بازه‌ی قیمت (q1..q3) در پاسخ، فقط اگر معتبر باشد.
+                    'price_range' => ['enabled' => true],
+
+                    // ── تنظیمات API عمومی (مرحله ۸، بخش ۴) ──
+                    // سقف اندازه‌ی بدنه‌ی درخواست (بایت) — قبل از هر پردازش رد می‌شود.
+                    'api_max_bytes'  => 65536,
+                    // محدودیت نرخ بر پایه‌ی IP (کاربر مهمان/سشن).
+                    'api_rate_ip'    => ['max' => 60, 'window' => 3600],
+                    // محدودیت نرخ بر پایه‌ی کاربر (توکن Bearer).
+                    'api_rate_user'  => ['max' => 120, 'window' => 3600],
+                    // سقف زمان اجرای درخواست (ثانیه) — محافظت در برابر Timeout.
+                    'api_time_limit' => 30,
+                    // ثبت لاگ غیرحساس (بدون ورودی خام) در storage/logs.
+                    'api_logging'    => ['enabled' => true],
+
+                    // ── ثبت تاریخچه‌ی تخمین (مرحله ۸، بخش ۶) ──
+                    // پیش‌فرض «خاموش»: تا تأیید صریح و اجرای Migration، هیچ نوشتنی انجام نمی‌شود.
+                    // وقتی فعال شود و جدول موجود باشد، خلاصه‌ی تخمین برای ارزیابی آینده ثبت می‌شود.
+                    'history' => [
+                        'enabled' => false,
+                        'table'   => 'estimate_pipeline_history',
+                    ],
+                ],
+
                 // نسخه‌ی نرمال‌سازی؛ با تغییر قواعد نرمال‌سازی این را بالا ببر تا بازپردازش
                 // ردیف‌های موجود را با نسخه‌ی جدید UPDATE کند (نه درج ردیف تکراری).
                 // v0.2 = افزودن لایه‌ی Normalization مرحله ۵ (cleaner/normalizer/dedup/quality).
@@ -165,8 +611,10 @@ if (!function_exists('swaapin_estimate_config')) {
                 'digital' => [
                     'mobile', 'laptop', 'tablet', 'console', 'smartwatch', 'camera', 'audio', 'tv',
                 ],
-                // 'vehicles'    => [...], // بعداً، بدون دست‌زدن به هسته
-                // 'real-estate' => [...], // بعداً، بدون دست‌زدن به هسته
+                // ── ساختار دسته‌های آینده (فقط نگاشت؛ ماژول نرمال‌سازی بعداً اضافه می‌شود) ──
+                // حضور در این نقشه یعنی «دسته شناخته‌شده» است؛ نبودش ⇒ پروفایل generic.
+                'vehicle'     => ['car'],
+                'real_estate' => ['apartment', 'land', 'villa', 'commercial'],
             ],
 
             // ── تنظیمات اختصاصی هر زیردسته (کلید = اسلاگ زیردسته) ──
