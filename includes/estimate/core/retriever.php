@@ -31,6 +31,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/text.php';
 require_once __DIR__ . '/canonical.php';
 require_once __DIR__ . '/dedup.php';
+require_once __DIR__ . '/module.php';
 require_once __DIR__ . '/../config.php';
 
 // ─────────────────────────────── خواندن config ───────────────────────────────
@@ -135,6 +136,59 @@ if (!function_exists('estimate_retriever_normalize_condition')) {
     }
 }
 
+if (!function_exists('estimate_retriever_canonical_key')) {
+    /**
+     * ساخت کلید کانونیک مدلِ «کوئری» با همان منطق نرمالایزر زیردسته (ماژول).
+     *
+     * چرا؟ ردیف‌های `listings_norm` با پایپ‌لاین ماژول (cleaner→classifier→normalizer)
+     * ساخته می‌شوند و نام برند/واژه‌های توقف از متن مدل حذف می‌شود («iphone 14 pro max»
+     * → «14 pro max»). اگر کلید کوئری با نرمال‌سازی ساده ساخته شود، «apple|iphone-14-pro-max»
+     * می‌شود و هرگز با ردیف‌های ذخیره‌شده («apple|14-pro-max») تطبیق نمی‌خورد؛ در نتیجه
+     * سطوح ۱/۲ بی‌اثر می‌شوند. پس برای هم‌خوانی کامل، کلید کوئری را هم از همان ماژول می‌گیریم.
+     *
+     * در صورت نبود ماژول یا هر خطا، به کلید ساده (برند|مدلِ نرمال‌شده) برمی‌گردیم.
+     *
+     * @return array{key:string,brand:string,model:string}
+     */
+    function estimate_retriever_canonical_key(string $subcategory, string $brand, string $modelRaw, string $modelNorm): array
+    {
+        $fallback = [
+            'key'   => (string) estimate_canonical_model_key($brand, $modelNorm)['key'],
+            'brand' => $brand,
+            'model' => $modelNorm,
+        ];
+        if ($subcategory === '' || !function_exists('estimate_module_has') || !estimate_module_has($subcategory)) {
+            return $fallback;
+        }
+        $title = trim($brand . ' ' . $modelRaw);
+        if ($title === '') {
+            return $fallback;
+        }
+        try {
+            // ورودی جعلی حداقلی: فقط «برند + مدل» تا ماژول دقیقاً همان کلید ردیف‌های ذخیره‌شده را بسازد.
+            // قیمت null → price_flag نامعتبر می‌شود، ولی ما فقط کلید/برند/مدل را می‌خوانیم.
+            $row = estimate_module_process($subcategory, [
+                'title'  => $title,
+                'attrs'  => [],
+                'price'  => null,
+                'source' => 'retriever',
+                'ad_id'  => '',
+            ]);
+            $key = (string) ($row['canonical_model_key'] ?? '');
+            if ($key !== '') {
+                return [
+                    'key'   => $key,
+                    'brand' => (string) ($row['brand'] ?? $brand),
+                    'model' => (string) ($row['model'] ?? $modelNorm),
+                ];
+            }
+        } catch (\Throwable $e) {
+            // ماژول خطا داد → کلید ساده؛ هیچ‌وقت جست‌وجو را نمی‌خوابانیم.
+        }
+        return $fallback;
+    }
+}
+
 if (!function_exists('estimate_retriever_normalize_input')) {
     /**
      * نرمال‌سازی ورودی Retriever به یک «شیء کوئری» کانونیک.
@@ -151,8 +205,13 @@ if (!function_exists('estimate_retriever_normalize_input')) {
         $sub = strtolower(trim((string) ($input['subcategory'] ?? '')));
 
         $brand = estimate_retriever_canonical_brand($sub, (string) ($input['brand'] ?? ''));
-        $model = estimate_text_normalize((string) ($input['model'] ?? ''));
-        $canon = estimate_canonical_model_key($brand, $model);
+        $modelRaw = (string) ($input['model'] ?? '');
+        $modelNorm = estimate_text_normalize($modelRaw);
+        // کلید کانونیک با همان منطق نرمالایزر زیردسته ساخته می‌شود تا با ردیف‌های
+        // listings_norm دقیقاً هم‌خوان باشد (حذف نام برند/واژه‌های توقف از متن مدل).
+        $canon = estimate_retriever_canonical_key($sub, $brand, $modelRaw, $modelNorm);
+        $brandOut = $canon['brand'] !== '' ? $canon['brand'] : $brand;
+        $modelOut = $canon['model'] !== '' ? $canon['model'] : $modelNorm;
 
         // حافظه/RAM/باتری: فقط بازه‌ی معقول؛ در غیر این‌صورت null (هرگز حدس نزن).
         $storage = null;
@@ -181,8 +240,8 @@ if (!function_exists('estimate_retriever_normalize_input')) {
         return [
             'subcategory'         => $sub,
             'category'            => (string) ($input['category'] ?? ''),
-            'brand'               => $brand,
-            'model'               => $model,
+            'brand'               => $brandOut,
+            'model'               => $modelOut,
             'canonical_model_key' => (string) $canon['key'],
             'storage_gb'          => $storage,
             'ram_gb'              => $ram,

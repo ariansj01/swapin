@@ -71,8 +71,8 @@ function t_row(array $o = []): array
         'source'              => 'divar',
         'source_id'           => 'a1',
         'brand'               => 'apple',
-        'model'               => 'iphone 14 pro max',
-        'canonical_model_key' => 'apple|iphone-14-pro-max',
+        'model'               => '14 pro max',
+        'canonical_model_key' => 'apple|14-pro-max',
         'storage_gb'          => 256,
         'ram_gb'              => null,
         'condition'           => 'used',
@@ -130,7 +130,7 @@ t_assert('امتیاز شباهت حداکثر (۱۰۰)', (t_top($r1)['similarit
 
 // ۲) تفاوت حافظه → fallback به سطح ۲ و امتیاز حافظه صفر
 t_case('2', 'تفاوت حافظه (256 در برابر 128)');
-$r2 = t_search($Q, [1 => [], 2 => [t_row(['storage_gb' => 128, 'canonical_model_key' => 'apple|iphone-14-pro-max'])]], ['min_results' => 1]);
+$r2 = t_search($Q, [1 => [], 2 => [t_row(['storage_gb' => 128, 'canonical_model_key' => 'apple|14-pro-max'])]], ['min_results' => 1]);
 t_assert('سطح ۱ خالی بود → سطح ۲', $r2['level_used'] === 2, 'level_used=' . var_export($r2['level_used'], true));
 $s2 = t_top($r2)['similarity_score'] ?? -1;
 t_assert('امتیاز کمتر از تطابق دقیق', $s2 > 0 && $s2 < 100, 'score=' . $s2);
@@ -140,9 +140,9 @@ t_assert('جزء حافظه = ۰', (float) ($sim2['parts']['storage'] ?? -1) ===
 
 // ۳) مدل مشابه متفاوت → سطح ۳ با شباهت مدل
 t_case('3', 'مدل مشابه متفاوت (14 pro max ↔ 14 pro)');
-$r3 = t_search($Q, [1 => [], 2 => [], 3 => [t_row(['model' => 'iphone 14 pro', 'canonical_model_key' => 'apple|iphone-14-pro'])]], ['min_results' => 1]);
+$r3 = t_search($Q, [1 => [], 2 => [], 3 => [t_row(['model' => '14 pro', 'canonical_model_key' => 'apple|14-pro'])]], ['min_results' => 1]);
 t_assert('سطح ۳ انتخاب شد', $r3['level_used'] === 3, 'level_used=' . var_export($r3['level_used'], true));
-$sim3 = estimate_retriever_similarity(estimate_retriever_normalize_input($Q), t_row(['model' => 'iphone 14 pro', 'canonical_model_key' => 'apple|iphone-14-pro']));
+$sim3 = estimate_retriever_similarity(estimate_retriever_normalize_input($Q), t_row(['model' => '14 pro', 'canonical_model_key' => 'apple|14-pro']));
 $m3 = (float) ($sim3['parts']['model'] ?? -1);
 t_assert('جزء مدل بین ۰ و ۱ (نزدیک)', $m3 > 0.0 && $m3 < 1.0, 'model_part=' . round($m3, 3));
 
@@ -181,7 +181,7 @@ t_assert('نماینده با کیفیت/امتیاز بالاتر ماند', (t
 
 // ۹) اجرای Fallback تا سطح ۴
 t_case('9', 'اجرای Fallback تا سطح ۴');
-$r9 = t_search($Q, [1 => [], 2 => [], 3 => [], 4 => [t_row(['model' => 'iphone 13', 'canonical_model_key' => 'apple|iphone-13', 'storage_gb' => null])]], ['min_results' => 1]);
+$r9 = t_search($Q, [1 => [], 2 => [], 3 => [], 4 => [t_row(['model' => '13', 'canonical_model_key' => 'apple|13', 'storage_gb' => null])]], ['min_results' => 1]);
 t_assert('سطح ۴ انتخاب شد', $r9['level_used'] === 4, 'level_used=' . var_export($r9['level_used'], true));
 t_assert('نتیجه دارد', $r9['summary']['count'] >= 1, 'count=' . $r9['summary']['count']);
 t_assert('نام سطح ثبت شد', $r9['level_used_name'] !== '', 'name=' . $r9['level_used_name']);
