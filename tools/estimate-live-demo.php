@@ -16,6 +16,12 @@
  *   php tools/estimate-live-demo.php --external=0
  *   php tools/estimate-live-demo.php --many-brand=apple --many-model="iphone 14 pro max" \
  *        --few-brand=apple --few-model="iphone 8" --few-storage=64
+ *
+ * حالت دسته‌ای (چند مورد در چند دسته، هم‌زمان):
+ *   php tools/estimate-live-demo.php \
+ *        --item="mobile:apple:13::1" --item="mobile:realme:12plus::1" \
+ *        --item="car:peugeot:206::0" --item="apartment:tehran:tehran::0"
+ *   قالب هر item: subcategory:brand:model:storage:external   (storage/external اختیاری)
  */
 
 declare(strict_types=1);
@@ -31,10 +37,14 @@ require_once __DIR__ . '/../includes/market/db.php';
 require_once __DIR__ . '/../includes/market/barchin.php';
 
 // ─────────────────────────── پارس آرگومان‌ها ───────────────────────────────
-$opts = [];
+$opts  = [];
+$items = []; // حالت دسته‌ای: هر --item=subcategory:brand:model:storage:external
 foreach (array_slice($argv, 1) as $a) {
     if (preg_match('/^--([a-z0-9_\-]+)=(.*)$/i', $a, $m)) {
         $opts[$m[1]] = $m[2];
+        if (strtolower($m[1]) === 'item') {
+            $items[] = $m[2];
+        }
     } elseif (preg_match('/^--([a-z0-9_\-]+)$/i', $a, $m)) {
         $opts[$m[1]] = true;
     }
@@ -149,34 +159,67 @@ function demo_run(string $title, array $input, array $runOpts, callable $fmt): v
     echo ' elapsed             = pipeline=' . ($r['pipeline']['elapsed_ms'] ?? '-') . 'ms | wall=' . $wall . 'ms' . PHP_EOL;
 }
 
-if ($pickMany || $has('many-brand')) {
-    $manyInput = [
-        'subcategory' => 'mobile',
-        'brand'       => (string) ($opts['many-brand'] ?? ($pickMany['brand'] ?? 'apple')),
-        'model'       => (string) ($opts['many-model'] ?? ($pickMany['model'] ?? 'iphone 14 pro max')),
-        'condition'   => (string) ($opts['many-condition'] ?? 'used'),
-    ];
-    if ($has('many-storage')) {
-        $manyInput['storage_gb'] = (int) $opts['many-storage'];
+if ($items !== []) {
+    // ── حالت دسته‌ای: چند مورد در چند دسته، هم‌زمان ──────────────────────────
+    echo PHP_EOL . ' حالت دسته‌ای: ' . count($items) . ' مورد' . PHP_EOL;
+    $n = 0;
+    foreach ($items as $spec) {
+        $n++;
+        $p     = array_pad(explode(':', (string) $spec), 5, '');
+        $input = [
+            'subcategory' => trim($p[0]),
+            'brand'       => trim($p[1]),
+            'model'       => trim($p[2]),
+            'condition'   => 'used',
+        ];
+        if (trim($p[3]) !== '' && is_numeric(trim($p[3]))) {
+            $input['storage_gb'] = (int) trim($p[3]);
+        }
+        $ro = $runOpts;
+        if (trim($p[4]) !== '') {
+            $ro['external_enabled'] = (bool) ((int) trim($p[4]));
+        }
+        $extLabel = array_key_exists('external_enabled', $ro)
+            ? ((bool) $ro['external_enabled'] ? 'on' : 'off')
+            : ($extSetting ? 'on' : 'off');
+        demo_run(
+            sprintf('%d) %s — %s %s (external=%s)', $n, $input['subcategory'], $input['brand'], $input['model'], $extLabel),
+            $input,
+            $ro,
+            $fmt
+        );
     }
-    demo_run('۱) مورد با «دادهٔ فراوان» (انتظار: sufficient → بدون External)', $manyInput, $runOpts, $fmt);
 } else {
-    echo PHP_EOL . ' [SKIP] کاندید «دادهٔ فراوان» یافت نشد.' . PHP_EOL;
-}
+    // ── حالت پیش‌فرض: کشف خودکار «پرآگهی» و «کم‌آگهی» موبایل ─────────────────
+    if ($pickMany || $has('many-brand')) {
+        $manyInput = [
+            'subcategory' => 'mobile',
+            'brand'       => (string) ($opts['many-brand'] ?? ($pickMany['brand'] ?? 'apple')),
+            'model'       => (string) ($opts['many-model'] ?? ($pickMany['model'] ?? 'iphone 14 pro max')),
+            'condition'   => (string) ($opts['many-condition'] ?? 'used'),
+        ];
+        if ($has('many-storage')) {
+            $manyInput['storage_gb'] = (int) $opts['many-storage'];
+        }
+        demo_run('۱) مورد با «دادهٔ فراوان» (انتظار: sufficient → بدون External)', $manyInput, $runOpts, $fmt);
+    } else {
+        echo PHP_EOL . ' [SKIP] کاندید «دادهٔ فراوان» یافت نشد.' . PHP_EOL;
+    }
 
-if ($pickFew || $has('few-brand')) {
-    $fewInput = [
-        'subcategory' => 'mobile',
-        'brand'       => (string) ($opts['few-brand'] ?? ($pickFew['brand'] ?? 'apple')),
-        'model'       => (string) ($opts['few-model'] ?? ($pickFew['model'] ?? 'iphone 8')),
-        'condition'   => (string) ($opts['few-condition'] ?? 'used'),
-    ];
-    if ($has('few-storage')) {
-        $fewInput['storage_gb'] = (int) $opts['few-storage'];
+    if ($pickFew || $has('few-brand')) {
+        $fewInput = [
+            'subcategory' => 'mobile',
+            'brand'       => (string) ($opts['few-brand'] ?? ($pickFew['brand'] ?? 'apple')),
+            'model'       => (string) ($opts['few-model'] ?? ($pickFew['model'] ?? 'iphone 8')),
+            'condition'   => (string) ($opts['few-condition'] ?? 'used'),
+        ];
+        if ($has('few-storage')) {
+            $fewInput['storage_gb'] = (int) $opts['few-storage'];
+        }
+        demo_run('۲) مورد با «دادهٔ کم» (انتظار: insufficient → فراخوانی External)', $fewInput, $runOpts, $fmt);
+    } else {
+        echo PHP_EOL . ' [SKIP] کاندید «دادهٔ کم» یافت نشد.' . PHP_EOL;
     }
-    demo_run('۲) مورد با «دادهٔ کم» (انتظار: insufficient → فراخوانی External)', $fewInput, $runOpts, $fmt);
-} else {
-    echo PHP_EOL . ' [SKIP] کاندید «دادهٔ کم» یافت نشد.' . PHP_EOL;
 }
 
 echo PHP_EOL . $line . PHP_EOL;

@@ -509,21 +509,22 @@ if (!function_exists('estimate_pipeline_run')) {
 }
 
 if (!function_exists('estimate_pipeline_sources')) {
-    /** خلاصه‌ی منابع داده‌ی نمونه‌ها (بدون افشای منبع خارجی به کاربر نهایی؛ سطح داخلی). */
+    /**
+     * خلاصه‌ی منابع داده‌ی نمونه‌ها.
+     *
+     * قانون پروژه: نام منبع واقعی (divar/sheypoor/torob/…) هرگز نباید به کاربر افشا شود؛
+     * همه‌ی منابع با برچسب واحد «swaapin» گزارش می‌شوند. تفکیک داخلی/خارجی صرفاً از طریق
+     * فیلدهای internal/external/external_used در data_source_summary انجام می‌شود.
+     */
     function estimate_pipeline_sources(array $results): array
     {
-        $counts = [];
+        $count = 0;
         foreach ($results as $r) {
-            if (!is_array($r)) {
-                continue;
+            if (is_array($r)) {
+                $count++;
             }
-            $src = (string) ($r['source'] ?? ($r['external'] ?? false ? 'external' : 'swaapin'));
-            if ($src === '') {
-                $src = 'swaapin';
-            }
-            $counts[$src] = ($counts[$src] ?? 0) + 1;
         }
-        return $counts;
+        return $count > 0 ? ['swaapin' => $count] : [];
     }
 }
 
