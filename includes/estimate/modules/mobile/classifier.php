@@ -70,6 +70,20 @@ if (!function_exists('estimate_mobile_classify')) {
         $capacityVals = array_map('intval', (array) $cfg('storage_capacity_values', [32, 64, 128, 256, 512]));
         $capacityRe   = (string) $cfg('storage_pattern_regex', '/^\d{1,4}(g|gb|tb)$/');
 
+        // واژه‌های شمارش (اصلاح مرحله ۶.۲): «3 عدد کابل …» عدد۳ شماره‌ی مدل نیست و
+        // «اسم پیشرو» هم «کابل» است، نه «3».
+        $quantityKw = array_map(
+            static fn (string $q): string => estimate_text_normalize($q),
+            array_map('strval', (array) $cfg('quantity_keywords', []))
+        );
+        // توکن‌های بدون پیشوند «تعداد + واژه‌ی شمارش» — برای تشخیص «اسم پیشرو».
+        $leadTokens = $tokens;
+        while (count($leadTokens) >= 2
+            && preg_match('/^\d+$/', $leadTokens[0]) === 1
+            && in_array($leadTokens[1], $quantityKw, true)) {
+            array_splice($leadTokens, 0, 2);
+        }
+
         // تطبیق توکن‌محور (دقیق؛ برای کلیدواژه‌های کوتاهِ پرخطر مثل «قاب»).
         $firstTokenHit = static function (array $keywords) use ($hay): ?string {
             foreach ($keywords as $kw) {
@@ -90,10 +104,10 @@ if (!function_exists('estimate_mobile_classify')) {
             }
             return null;
         };
-        // تطبیق «اسم پیشرو» (کلمه‌ی اول/دوم عنوان).
-        $leadingHit = static function (array $keywords) use ($tokens): ?string {
-            $lead1 = $tokens[0] ?? '';
-            $lead2 = isset($tokens[1]) ? $lead1 . ' ' . $tokens[1] : $lead1;
+        // تطبیق «اسم پیشرو» (کلمه‌ی اول/دوم عنوان؛ با نادیده‌گرفتن پیشوند «تعداد»).
+        $leadingHit = static function (array $keywords) use ($leadTokens): ?string {
+            $lead1 = $leadTokens[0] ?? '';
+            $lead2 = isset($leadTokens[1]) ? $lead1 . ' ' . $leadTokens[1] : $lead1;
             foreach ($keywords as $kw) {
                 $n = estimate_text_normalize((string) $kw);
                 if ($n !== '' && ($n === $lead1 || $n === $lead2)) {
@@ -115,7 +129,20 @@ if (!function_exists('estimate_mobile_classify')) {
             return preg_match('/^\d{1,4}[a-z]{0,2}$/', $t) === 1
                 || preg_match('/^[a-z]{1,2}\d{1,4}[a-z]{0,2}$/', $t) === 1;
         };
-        $modelRefs = array_values(array_filter($tokens, $isModelRef));
+        // عددی که بلافاصله پیش از واژه‌ی شمارش بیاید «تعداد» است، نه شماره‌ی مدل
+        // (اصلاح مرحله ۶.۲): «3 عدد کابل …» نباید نشانه‌ی دستگاه بسازد.
+        $isQuantityNumber = static function (int $i) use ($tokens, $quantityKw): bool {
+            if ($i + 1 >= count($tokens)) {
+                return false;
+            }
+            return in_array($tokens[$i + 1], $quantityKw, true);
+        };
+        $modelRefs = [];
+        foreach ($tokens as $i => $t) {
+            if ($isModelRef($t) && !$isQuantityNumber($i)) {
+                $modelRefs[] = $t;
+            }
+        }
 
         $replicaKwHit   = $firstTokenHit($replicaKw);
         $accessoryKwHit = $firstTokenHit($accessoryKw);

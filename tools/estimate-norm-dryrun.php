@@ -210,8 +210,15 @@ $countBy = static function (array $items, string $key): array {
     return $out;
 };
 
-$completenessFields = (array) swaapin_estimate_cfg('subcategories.mobile.data_quality.completeness_fields',
-    ['brand', 'model', 'storage_gb', 'battery_health', 'body_condition', 'city']);
+$completenessWeights = (array) swaapin_estimate_cfg('subcategories.mobile.data_quality.completeness_field_weights', []);
+if ($completenessWeights === []) {
+    $completenessWeights = array_fill_keys(
+        (array) swaapin_estimate_cfg('subcategories.mobile.data_quality.completeness_fields',
+            ['brand', 'model', 'storage_gb']),
+        1.0
+    );
+}
+$completenessFields = array_map('strval', array_keys($completenessWeights));
 
 $fieldPresent = static function (array $r, string $field): bool {
     $map = [

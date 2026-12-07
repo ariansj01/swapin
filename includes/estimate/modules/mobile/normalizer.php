@@ -101,7 +101,8 @@ if (!function_exists('estimate_mobile_normalize')) {
             $stopwords,
             $capacityVals,
             (string) $cfg('storage_pattern_regex', ''),
-            (array) $cfg('model_token_canonical', [])
+            (array) $cfg('model_token_canonical', []),
+            (array) $cfg('ram_keywords', [])
         );
 
         $canonKey = estimate_canonical_model_key((string) ($brandKey ?? ''), $modelClean);
@@ -167,20 +168,31 @@ if (!function_exists('estimate_mobile_normalize')) {
         }
 
         // ── Data Quality Score ──
-        $dqFields = (array) $cfg('data_quality.completeness_fields', ['brand', 'model', 'storage_gb']);
-        $present = 0;
+        // کامل بودن مشخصات با «وزن اهمیت» هر فیلد (قابل تنظیم در config) — مرحله ۶.۲.
         $checkVals = [
             'brand' => $brandKey, 'model' => $canonKey['key'] !== '' ? $canonKey['key'] : null,
             'storage_gb' => $storageGb, 'battery_health' => $battery,
             'body_condition' => $canonical['body_condition'], 'city' => $canonical['city'],
             'ram_gb' => $ramGb, 'condition' => $condition,
         ];
-        foreach ($dqFields as $f) {
-            if (($checkVals[$f] ?? null) !== null && ($checkVals[$f] ?? null) !== '') {
-                $present++;
+        $dqWeights = (array) $cfg('data_quality.completeness_field_weights', []);
+        if ($dqWeights === []) {
+            // پسنشین: همه‌ی فیلدهای پایه با وزن یکسان.
+            foreach ((array) $cfg('data_quality.completeness_fields', ['brand', 'model', 'storage_gb']) as $f) {
+                $dqWeights[(string) $f] = 1.0;
             }
         }
-        $completeness = count($dqFields) > 0 ? $present / count($dqFields) : 0.0;
+        $weightSum = 0.0;
+        $weightHit = 0.0;
+        foreach ($dqWeights as $f => $w) {
+            $w = (float) $w;
+            $weightSum += $w;
+            $v = $checkVals[(string) $f] ?? null;
+            if ($v !== null && $v !== '') {
+                $weightHit += $w;
+            }
+        }
+        $completeness = $weightSum > 0.0 ? $weightHit / $weightSum : 0.0;
 
         $pvMap = (array) $cfg('data_quality.price_validity', []);
         $priceValidity = (float) ($pvMap[$priceFlag] ?? 0.0);
@@ -326,10 +338,15 @@ if (!function_exists('estimate_mobile_model_clean')) {
      * پاک‌سازی متن مدل: حذف نام برند، واژه‌های توقف، توکن‌های ظرفیت/RAM، و یکسان‌سازی
      * واژه‌های مدل (پرو مکس == pro max).
      *
+     * نکته‌ی مرحله ۶.۲: عددِ RAM («رم 4»، «4 رم») هم از نام مدل حذف می‌شود؛ در عوض
+     * عددِ بخشی از مدل (a07، note 4) دست‌نخورده می‌ماند، چون فقط عددِ «چسبیده به
+     * کلیدواژه‌ی RAM» حذف می‌شود، نه هر عدد برهنه.
+     *
      * @param array<string,string> $brandMap
      * @param array<int,string> $stopwords
      * @param array<int,int> $capacityVals
      * @param array<string,string> $tokenMap
+     * @param array<int,string> $ramKeywords
      */
     function estimate_mobile_model_clean(
         string $text,
@@ -337,12 +354,42 @@ if (!function_exists('estimate_mobile_model_clean')) {
         array $stopwords,
         array $capacityVals,
         string $storageRegex,
-        array $tokenMap = []
+        array $tokenMap = [],
+        array $ramKeywords = []
     ): string {
         $norm = estimate_text_normalize($text);
         if ($norm === '') {
             return '';
         }
+
+        // حذف «مشخصات RAM» از نام مدل: «رم 4» / «4 رم» / «ram 8» / «رام 4».
+        // فقط وقتی که عدد مستقیماً کنارِ کلیدواژه‌ی RAM آمده باشد (نه هر عدد برهنه) تا
+        // اعداد واقعیِ مدل مانند a07 یا note 4 خراب نشوند.
+        if ($ramKeywords !== []) {
+            $ramAlt = [];
+            foreach ($ramKeywords as $k) {
+                $k = estimate_text_normalize((string) $k);
+                if ($k !== '') {
+                    $ramAlt[] = preg_quote($k, '/');
+                }
+            }
+            if ($ramAlt !== []) {
+                $alt = implode('|', $ramAlt);
+                // فقط الگوی رایج «کلیدواژه + عدد» («رم 4»، «ram8»، «رام 6») حذف می‌شود.
+                // الگوی «عدد + کلیدواژه» عمداً اعمال نمی‌شود تا شماره‌ی واقعی مدل
+                // (مثل «iphone 14» در «iphone 14 رم») خراب نشود.
+                $norm = (string) preg_replace(
+                    '/(?<![\p{L}\p{N}])(?:' . $alt . ')\s*\d{1,3}(?![\p{N}])/u',
+                    ' ',
+                    $norm
+                );
+                $norm = trim((string) preg_replace('/\s+/u', ' ', $norm));
+            }
+        }
+        if ($norm === '') {
+            return '';
+        }
+
         $stop = [];
         foreach ($stopwords as $w) {
             foreach (explode(' ', estimate_text_normalize($w)) as $p) {

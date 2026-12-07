@@ -193,10 +193,55 @@ $check('۹. dedup_key با تغییر قیمت ثابت می‌ماند',
 $check('۹. cross_dup_key با تغییر قیمت تغییر می‌کند (امضای محتوایی)',
     $withPriceA['cross_dup_key'] !== $withPriceB['cross_dup_key']);
 
+// ── ۱۰) مدل کانونیک بدون «مشخصات» (اصلاح مرحله ۶.۲) ─────────────────────────
+$modelOf = static function (string $title, array $attrs = []) use ($process): string {
+    return (string) $process([
+        'ad_id' => 'm', 'source' => 'divar', 'title' => $title, 'price' => 100000000, 'attrs' => $attrs,
+    ])['canonical_model_key'];
+};
+$check('۱۰. «سامسونگ a07 دو سیم کارت رم 4» → samsung|a07',
+    $modelOf('سامسونگ a07 دو سیم کارت رم 4') === 'samsung|a07',
+    $modelOf('سامسونگ a07 دو سیم کارت رم 4'));
+$check('۱۰. «شیائومی a7 pro رم 4» → xiaomi|a7-pro',
+    $modelOf('شیائومی a7 pro رم 4') === 'xiaomi|a7-pro',
+    $modelOf('شیائومی a7 pro رم 4'));
+$check('۱۰. عدد واقعی مدل A07 حفظ می‌شود (حذف نمی‌شود)',
+    str_contains($modelOf('سامسونگ A07'), 'a07'), $modelOf('سامسونگ A07'));
+$check('۱۰. «note 4» حفظ می‌شود و فقط «رم 3» حذف می‌شود',
+    $modelOf('سامسونگ نوت 4 رم 3') === 'samsung|note-4',
+    $modelOf('سامسونگ نوت 4 رم 3'));
+
+// ── ۱۱) جداسازی قیمت نمادین (خارج از محاسبات آماری) ─────────────────────────
+$rowSymbolic = $process([
+    'ad_id' => 'sym', 'source' => 'divar', 'title' => 'ایفون ۱۳',
+    'price' => 1500000, 'attrs' => ['برند و مدل' => 'اپل iPhone 13'],
+]);
+$check('۱۱. قیمت نمادین → price_flag=symbolic',
+    $rowSymbolic['price_flag'] === 'symbolic', (string) $rowSymbolic['price_flag']);
+$check('۱۱. price_reason نمادین ثبت شده',
+    (string) ($rowSymbolic['price_reason'] ?? '') !== '', (string) ($rowSymbolic['price_reason'] ?? ''));
+$check('۱۱. قیمت نمادین از آمار خارج می‌شود (include_in_stats=0)',
+    (int) $rowSymbolic['include_in_stats'] === 0, (string) $rowSymbolic['include_in_stats']);
+$check('۱۱. داده‌ی قیمت خام نمادین حفظ شده',
+    $rowSymbolic['price_toman'] === 1500000, (string) $rowSymbolic['price_toman']);
+
+// ── ۱۲) وزن‌دهی DQS: نبود باتری/بدنه (که در بازار معمولاً غایب‌اند) ─────────
+$dqBase = (float) $process([
+    'ad_id' => 'dq1', 'source' => 'divar', 'title' => 'ایفون ۱۳', 'price' => 100000000,
+    'attrs' => ['برند و مدل' => 'اپل iPhone 13', 'حافظهٔ داخلی' => '۱۲۸ گیگابایت'],
+])['data_quality_score'];
+$dqWith = (float) $process([
+    'ad_id' => 'dq2', 'source' => 'divar', 'title' => 'ایفون ۱۳', 'price' => 100000000,
+    'attrs' => ['برند و مدل' => 'اپل iPhone 13', 'حافظهٔ داخلی' => '۱۲۸ گیگابایت', 'سلامت باتری' => '۹۰ درصد'],
+])['data_quality_score'];
+$check('۱۲. افزودن سلامت باتری امتیاز کیفیت را بالا می‌برد', $dqWith > $dqBase, "{$dqWith} > {$dqBase}");
+$check('۱۲. فقدان باتری/بدنه امتیاز را بی‌جهت افت نمی‌دهد (اثر وزن کم)',
+    ($dqWith - $dqBase) < 0.10, (string) round($dqWith - $dqBase, 4));
+
 // ── گزارش ───────────────────────────────────────────────────────────────────
 $line = str_repeat('─', 78);
 echo $line . PHP_EOL;
-echo 'تست جامع لایه‌ی Normalization (مرحله ۵) — زیردسته: mobile' . PHP_EOL;
+echo 'تست جامع لایه‌ی Normalization (مرحله ۵ + اصلاح ۶.۲) — زیردسته: mobile' . PHP_EOL;
 echo 'نسخه‌ی نرمال‌سازی: ' . (string) swaapin_estimate_cfg('core.norm_version', '') . PHP_EOL;
 echo $line . PHP_EOL;
 
