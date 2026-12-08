@@ -586,8 +586,8 @@ function print_help(): void
   php tools/market-collect.php [گزینه‌ها]
 
 گزینه‌ها:
-  --actor=اسلاگ     اسلاگ اکتور برچین (پیش‌فرض: divar-scraper؛ برای شیپور: sheypoor-scraper)
-  --source=نام      نام منبع برای پوشه/دیتابیس (پیش‌فرض: مشتق‌شده از اکتور: divar/sheypoor)
+  --actor=اسلاگ     اسلاگ اکتور برچین (پیش‌فرض: divar-scraper؛ شیپور: sheypoor-scraper؛ ترب: torob-scraper)
+  --source=نام      نام منبع برای پوشه/دیتابیس (پیش‌فرض: مشتق‌شده از اکتور: divar/sheypoor/torob)
   --category=a,b,c   دسته‌های کانونی (پیش‌فرض: mobile-phones,cars,real-estate)
   --city=tehran      شهرها با کاما (پیش‌فرض: tehran)
   --all-cities       جست‌وجو در کل کشور (جای --city)
@@ -612,7 +612,8 @@ function print_help(): void
 
 اسلاگ دسته‌ها روی دیوار: mobile-phones (دیجیتال) | cars (خودرو) | real-estate (املاک)
 اسلاگ دسته‌ها روی شیپور: mobile-tablet (دیجیتال) | vehicles (خودرو) | real-estate (املاک)
-(با --actor=sheypoor-scraper همین دسته‌های کانونی به‌طور خودکار به اسلاگ شیپور نگاشت می‌شوند.)
+ترب (torob-scraper): categoryId موبایل=94 و خودرو=167؛ املاک فعلاً نگاشت ندارد.
+(با --actor=sheypoor-scraper / --actor=torob-scraper دسته‌های کانونی به‌طور خودکار نگاشت می‌شوند.)
 
 TXT;
 }
