@@ -38,6 +38,7 @@ require_once __DIR__ . '/pricing.php';
 require_once __DIR__ . '/adjustment.php';
 require_once __DIR__ . '/supervisor.php';
 require_once __DIR__ . '/confidence.php';
+require_once __DIR__ . '/features.php';
 
 if (!function_exists('estimate_orchestrator_cfg')) {
     /** خواندن یک مسیر تنظیمات Orchestrator (زیر core.orchestrator). */
@@ -96,11 +97,22 @@ if (!function_exists('estimate_pipeline_validate_input')) {
         } elseif ($category === '') {
             $errors['subcategory'] = 'unknown';
         }
-        if (trim((string) ($input['brand'] ?? '')) === '') {
-            $errors['brand'] = 'required';
+        $keyFields = ['brand', 'model'];
+        if ($subcategory !== '' && function_exists('swaapin_estimate_subcategory_cfg')) {
+            $cfgKeys = swaapin_estimate_subcategory_cfg($subcategory, 'canonical_key_fields', ['brand', 'model']);
+            if (is_array($cfgKeys) && $cfgKeys !== []) {
+                $keyFields = array_values(array_map('strval', $cfgKeys));
+            }
         }
-        if (trim((string) ($input['model'] ?? '')) === '') {
-            $errors['model'] = 'required';
+        $feat = (isset($input['features']) && is_array($input['features'])) ? $input['features'] : [];
+        $fieldVal = static function (array $input, array $feat, string $field): string {
+            $v = $input[$field] ?? ($feat[$field] ?? '');
+            return is_scalar($v) ? trim((string) $v) : '';
+        };
+        foreach ($keyFields as $field) {
+            if ($fieldVal($input, $feat, $field) === '') {
+                $errors[$field] = 'required';
+            }
         }
 
         if ($errors !== []) {
@@ -189,6 +201,19 @@ if (!function_exists('estimate_pipeline_run')) {
         $subcategory = $val['subcategory'];
         // ورودی ویژگی‌محور برای Adjustment (نرمال‌شده بر ورودی خام اولویت دارد).
         $itemInput   = array_merge($input, $normalized, ['category' => $category]);
+        if (function_exists('estimate_features_evaluate_completeness')) {
+            $featBag = array_merge($itemInput, is_array($itemInput['features'] ?? null) ? $itemInput['features'] : []);
+            $featEval = estimate_features_evaluate_completeness($category, $featBag);
+            if ($featEval['missing_mandatory'] !== []) {
+                $limitations[] = 'missing_mandatory:' . implode(',', $featEval['missing_mandatory']);
+            }
+            $outputKind = function_exists('swaapin_estimate_cfg')
+                ? swaapin_estimate_cfg('core.category_defaults.' . $category . '.output_kind', 'price')
+                : 'price';
+            if (is_string($outputKind) && $outputKind !== 'price') {
+                $limitations[] = 'specialized_engine_partial:' . $outputKind;
+            }
+        }
 
         // ── مرحله ۲: Retriever (نمونه‌های داخلی) ──────────────────────────────
         $retrieverOut = null;

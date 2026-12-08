@@ -121,11 +121,23 @@ if (!function_exists('estimate_adjustment_feature_value')) {
      */
     function estimate_adjustment_feature_value(array $input, string $feature): mixed
     {
-        if (isset($input['features']) && is_array($input['features']) && array_key_exists($feature, $input['features'])) {
-            return $input['features'][$feature];
+        $keys = [$feature];
+        // سازگاری نام متراژ: موتور جدید `area` است؛ داده/تست قدیمی `area_m2`.
+        if ($feature === 'area') {
+            $keys[] = 'area_m2';
+        } elseif ($feature === 'area_m2') {
+            $keys[] = 'area';
         }
-        if (array_key_exists($feature, $input)) {
-            return $input[$feature];
+        foreach ($keys as $k) {
+            if (isset($input['features']) && is_array($input['features']) && array_key_exists($k, $input['features'])) {
+                $v = $input['features'][$k];
+                if ($v !== null && $v !== '') {
+                    return $v;
+                }
+            }
+            if (array_key_exists($k, $input) && $input[$k] !== null && $input[$k] !== '') {
+                return $input[$k];
+            }
         }
         return null;
     }
@@ -304,7 +316,10 @@ if (!function_exists('estimate_adjustment_check_price_per_m2')) {
     function estimate_adjustment_check_price_per_m2(array $input, float $base, float $tol): array
     {
         $ppm  = estimate_adjustment_feature_value($input, 'price_per_m2');
-        $area = estimate_adjustment_feature_value($input, 'area_m2');
+        $area = estimate_adjustment_feature_value($input, 'area');
+        if (!is_numeric($area)) {
+            $area = estimate_adjustment_feature_value($input, 'area_m2');
+        }
         if (!is_numeric($ppm) || !is_numeric($area) || (float) $area <= 0.0 || $base <= 0.0) {
             return ['ok' => true]; // داده‌ی کافی نیست ⇒ بدون هشدار
         }

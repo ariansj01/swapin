@@ -101,10 +101,12 @@ if (!function_exists('estimate_sufficiency_feature_value')) {
         if (array_key_exists($feature, $item) && $item[$feature] !== null && $item[$feature] !== '') {
             return $item[$feature];
         }
-        if (isset($item['feature_values']) && is_array($item['feature_values'])
-            && array_key_exists($feature, $item['feature_values'])
-            && $item['feature_values'][$feature] !== null && $item['feature_values'][$feature] !== '') {
-            return $item['feature_values'][$feature];
+        foreach (['features', 'features_json', 'feature_values'] as $bag) {
+            if (isset($item[$bag]) && is_array($item[$bag])
+                && array_key_exists($feature, $item[$bag])
+                && $item[$bag][$feature] !== null && $item[$bag][$feature] !== '') {
+                return $item[$bag][$feature];
+            }
         }
         return null;
     }

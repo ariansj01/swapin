@@ -22,11 +22,14 @@ return [
     'retriever_covered' => ['city'],
 
     'rules' => [
-        ['id' => 'area_m2',       'feature' => 'area_m2',       'label' => 'متراژ',       'type' => 'scale',        'clamp' => true],
+        ['id' => 'area',          'feature' => 'area',          'label' => 'متراژ',       'type' => 'scale',        'clamp' => true],
         ['id' => 'district',      'feature' => 'district',      'label' => 'منطقه/محله',  'type' => 'category',     'clamp' => true],
         ['id' => 'year_built',    'feature' => 'year_built',    'label' => 'سال ساخت',    'type' => 'scale',        'clamp' => true],
+        ['id' => 'rooms',         'feature' => 'rooms',         'label' => 'تعداد اتاق',  'type' => 'scale',        'clamp' => true],
+        ['id' => 'floor',         'feature' => 'floor',         'label' => 'طبقه',        'type' => 'category',     'clamp' => true],
         ['id' => 'amenities',     'feature' => 'amenities',     'label' => 'امکانات',     'type' => 'count_amount', 'clamp' => false],
         ['id' => 'property_type', 'feature' => 'property_type', 'label' => 'نوع ملک',     'type' => 'category',     'clamp' => true],
+        ['id' => 'deed_type',     'feature' => 'deed_type',     'label' => 'نوع سند',     'type' => 'category',     'clamp' => true],
     ],
 
     // بررسی‌های سازگاری (بدون تعدیل؛ فقط warning).

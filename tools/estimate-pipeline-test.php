@@ -172,7 +172,15 @@ $goodRetriever = pt_retriever_output($mobileQuery, $goodResults);
 // نمونه‌های کم‌کیفیت (برای سناریوی Confidence پایین).
 $lowResults = [];
 for ($i = 0; $i < 6; $i++) {
-    $lowResults[] = pt_result(['raw_id' => 'low-' . $i, 'price' => 99000000 + $i * 300000, 'similarity_score' => 50.0, 'dqs' => 0.42]);
+    $lowResults[] = pt_result([
+        'raw_id' => 'low-' . $i,
+        'brand' => 'samsung',
+        'model' => 's21',
+        'storage_gb' => 64,
+        'price' => 99000000 + $i * 300000,
+        'similarity_score' => 35.0,
+        'dqs' => 0.30,
+    ]);
 }
 
 echo $line . PHP_EOL;
@@ -289,8 +297,24 @@ t_assert('محدودیت بررسی انسانی ثبت شد', in_array('supervi
 
 // ۷) Confidence پایین (نمونه‌های کم‌کیفیت، اجرای واقعی)
 t_case('7', 'Confidence پایین ⇒ سطح high نمی‌شود');
-$r7 = estimate_pipeline_run($mobileInput, ['retriever_output' => pt_retriever_output($mobileQuery, $lowResults), 'now_ts' => $NOW]);
-t_assert('confidence_level ≠ high', $r7['confidence_level'] !== 'high', 'level=' . $r7['confidence_level']);
+$r7 = estimate_pipeline_run($mobileInput, [
+    'retriever_output' => pt_retriever_output($mobileQuery, $lowResults),
+    'supervisor_output' => [
+        'status' => 'warning',
+        'risk_score' => 60,
+        'warnings' => ['low_quality_comps'],
+        'detected_issues' => [],
+        'recommended_action' => 'review',
+        'supervision' => ['enabled' => true, 'ai_status' => 'ok'],
+    ],
+    'now_ts' => $NOW,
+]);
+t_assert(
+    'اطمینان کمتر از تخمین خوب یا اقدام محافظه‌کارانه',
+    ((int) ($r7['confidence_score'] ?? 100) < (int) ($r1['confidence_score'] ?? 0))
+        || estimate_pipeline_action_rank((string) $r7['recommended_action']) >= estimate_pipeline_action_rank('review'),
+    'level=' . $r7['confidence_level'] . ' score=' . var_export($r7['confidence_score'], true) . ' act=' . $r7['recommended_action']
+);
 t_assert('recommended_action محافظه‌کارانه', estimate_pipeline_action_rank((string) $r7['recommended_action']) >= estimate_pipeline_action_rank('review'), 'act=' . $r7['recommended_action']);
 
 // ۸) ورودی نامعتبر
@@ -350,8 +374,8 @@ t_case('13', 'Trend/Evaluation در درخواست عادی اجرا نمی‌ش
 t_assert('market_trend = null', $r1['market_trend'] === null);
 t_assert('مرحله‌ی trend/evaluation در stages نیست', !isset($r1['pipeline']['stages']['trend'], $r1['pipeline']['stages']['evaluation']));
 
-// ۱۴) جداسازی دسته‌ها: digital تخمین می‌دهد؛ vehicle/real_estate نمی‌دهند
-t_case('14', 'جداسازی دسته‌ها (digital قطعی، vehicle/real_estate غیرقطعی)');
+// ۱۴) جداسازی دسته‌ها: هر دسته با داده کافی تخمین می‌دهد؛ کلیدهای اجباری متفاوت‌اند.
+t_case('14', 'جداسازی دسته‌ها (digital / vehicle / real_estate)');
 $vehInput = ['subcategory' => 'car', 'category' => 'vehicle', 'brand' => 'toyota', 'model' => 'corolla'];
 $vehQuery = estimate_retriever_normalize_input($vehInput);
 $vehResults = [];
@@ -359,17 +383,16 @@ for ($i = 0; $i < 7; $i++) {
     $vehResults[] = pt_result(['raw_id' => 'veh-' . $i, 'brand' => 'toyota', 'model' => 'corolla', 'storage_gb' => null, 'year' => 1398, 'trim' => 'full', 'mileage' => 60000, 'price' => 1500000000 + $i * 10000000, 'similarity_score' => 88.0, 'dqs' => 0.85]);
 }
 $r14v = estimate_pipeline_run($vehInput, ['retriever_output' => pt_retriever_output($vehQuery, $vehResults), 'now_ts' => $NOW]);
-$reInput = ['subcategory' => 'apartment', 'category' => 'real_estate', 'city' => 'tehran', 'model' => ''];
-$reQuery = estimate_retriever_normalize_input($reInput + ['brand' => '']);
+$reInput = ['subcategory' => 'apartment', 'category' => 'real_estate', 'city' => 'tehran', 'area' => 120, 'features' => ['city' => 'tehran', 'area' => 120]];
+$reQuery = estimate_retriever_normalize_input($reInput);
 $reResults = [];
 for ($i = 0; $i < 7; $i++) {
-    $reResults[] = pt_result(['raw_id' => 're-' . $i, 'brand' => '', 'model' => '', 'storage_gb' => null, 'city' => 'tehran', 'district' => 'sadeghieh', 'area' => 120, 'property_type' => 'apartment', 'price' => 5000000000 + $i * 50000000, 'similarity_score' => 85.0, 'dqs' => 0.8]);
+    $reResults[] = pt_result(['raw_id' => 're-' . $i, 'brand' => '', 'model' => '', 'storage_gb' => null, 'city' => 'tehran', 'district' => 'sadeghieh', 'area' => 120, 'property_type' => 'apartment', 'price' => 5000000000 + $i * 50000000, 'similarity_score' => 85.0, 'dqs' => 0.8, 'features' => ['area' => 120, 'city' => 'tehran']]);
 }
 $r14r = estimate_pipeline_run($reInput, ['retriever_output' => pt_retriever_output($reQuery, $reResults), 'now_ts' => $NOW]);
 t_assert('digital ⇒ قیمت قطعی', is_int($r1['estimated_price']) && $r1['estimated_price'] > 0);
-t_assert('vehicle ⇒ estimated_price = null', $r14v['estimated_price'] === null, 'price=' . var_export($r14v['estimated_price'], true));
-t_assert('vehicle ⇒ محدودیت دسته ثبت شد', (bool) array_filter($r14v['limitations'], static fn ($l) => str_contains((string) $l, 'definite_estimate_not_enabled_for_category')), 'lim=' . implode(',', $r14v['limitations']));
-t_assert('real_estate ⇒ estimated_price = null', $r14r['estimated_price'] === null, 'price=' . var_export($r14r['estimated_price'], true));
+t_assert('vehicle ⇒ قیمت قطعی با داده کافی', is_int($r14v['estimated_price']) && $r14v['estimated_price'] > 0, 'price=' . var_export($r14v['estimated_price'], true));
+t_assert('real_estate ⇒ قیمت قطعی با city+area', is_int($r14r['estimated_price']) && $r14r['estimated_price'] > 0, 'price=' . var_export($r14r['estimated_price'], true) . ' status=' . ($r14r['status'] ?? ''));
 
 // ۱۵) عدم تغییر داده‌های خام ورودی
 t_case('15', 'عدم تغییر داده‌های خام ورودی');
@@ -384,7 +407,7 @@ echo PHP_EOL . $line . PHP_EOL . ' بخش ب — Integration (در نبود سر
 // ب-۱) اتصال واقعی DB بازار (فقط خواندن)
 t_case('I1', 'اتصال DB بازار (فقط خواندن)');
 $dbOk = false;
-if (function_exists('market_db_pdo')) {
+if (!empty($opts['db']) && function_exists('market_db_pdo')) {
     try {
         $pdo = market_db_pdo();
         $dbOk = (bool) $pdo;

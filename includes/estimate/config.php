@@ -252,6 +252,213 @@ if (!function_exists('swaapin_estimate_config')) {
                         'شهر'  => ['field' => 'city',  'cast' => 'string'],
                         'وضعیت' => ['field' => 'condition', 'cast' => 'string'],
                     ],
+                    'canonical_key_fields' => ['brand', 'model'],
+                    'require_canonical_model' => true,
+                ],
+
+                // ── پیش‌فرض‌های هر دسته (وزن ویژگی‌ها / گروه‌ها / الزامات) ──
+                // وزن‌ها مجموعاً ۱.۰ هستند و «اهمیت ارزیابی»اند، نه درصد تعدیل قیمت.
+                // ترتیب خواندن زیردسته: subcategories.<sub> ← category_defaults.<cat>
+                // ← subcategory_defaults.
+                'category_defaults' => [
+                    'digital' => [
+                        'feature_weights' => [
+                            'brand_model'   => 0.30,
+                            'specs'         => 0.25,
+                            'health'        => 0.20,
+                            'age_usage'     => 0.10,
+                            'auth_warranty' => 0.10,
+                            'accessories'   => 0.05,
+                        ],
+                        'feature_groups' => [
+                            'brand_model'   => ['brand', 'model'],
+                            'specs'         => ['storage_gb', 'ram_gb'],
+                            'health'        => ['battery_health', 'body_condition', 'condition'],
+                            'age_usage'     => ['year'],
+                            'auth_warranty' => ['warranty', 'registered'],
+                            'accessories'   => ['accessories'],
+                        ],
+                        'mandatory_features' => ['brand', 'model'],
+                    ],
+                    'vehicle' => [
+                        'feature_weights' => [
+                            'brand_model'     => 0.25,
+                            'trim_options'    => 0.15,
+                            'year'            => 0.15,
+                            'mileage'         => 0.15,
+                            'health'          => 0.20,
+                            'market_position' => 0.05,
+                            'extra_specs'     => 0.05,
+                        ],
+                        'feature_groups' => [
+                            'brand_model'     => ['brand', 'model'],
+                            'trim_options'    => ['trim'],
+                            'year'            => ['year'],
+                            'mileage'         => ['mileage_km'],
+                            'health'          => ['body_condition', 'chassis_condition', 'engine_health', 'condition'],
+                            'market_position' => ['city'],
+                            'extra_specs'     => ['transmission', 'color'],
+                        ],
+                        'mandatory_features' => ['brand', 'model'],
+                        'completeness_field_weights' => [
+                            'brand' => 1.0, 'model' => 1.0, 'year' => 0.80,
+                            'mileage_km' => 0.80, 'city' => 0.30, 'condition' => 0.50,
+                        ],
+                        'year_min' => 1350,
+                        'year_max' => 1420,
+                        'mileage_max' => 2000000,
+                    ],
+                    'real_estate' => [
+                        'feature_weights' => [
+                            'location'   => 0.30,
+                            'area'       => 0.15,
+                            'type_usage' => 0.10,
+                            'year'       => 0.10,
+                            'facilities' => 0.15,
+                            'interior'   => 0.10,
+                            'floor_light'=> 0.05,
+                            'document'   => 0.05,
+                        ],
+                        'feature_groups' => [
+                            'location'    => ['city', 'district'],
+                            'area'        => ['area'],
+                            'type_usage'  => ['property_type'],
+                            'year'        => ['year_built'],
+                            'facilities'  => ['parking', 'elevator', 'storage'],
+                            'interior'    => ['remodelling'],
+                            'floor_light' => ['floor', 'light_direction'],
+                            'document'    => ['deed_type'],
+                        ],
+                        'mandatory_features' => ['city', 'area'],
+                        'completeness_field_weights' => [
+                            'city' => 1.0, 'area' => 1.0, 'property_type' => 0.60,
+                            'year_built' => 0.50, 'district' => 0.40, 'condition' => 0.20,
+                        ],
+                        'canonical_key_fields' => ['city', 'area'],
+                        'require_canonical_model' => false,
+                        'area_field' => 'area',
+                        'pricing_mode' => 'unit_price',
+                    ],
+                    'personal_items' => [
+                        'feature_weights' => [
+                            'brand_model'  => 0.25,
+                            'authenticity' => 0.20,
+                            'quality'      => 0.15,
+                            'appearance'   => 0.15,
+                            'usage'        => 0.10,
+                            'year'         => 0.10,
+                            'accessories'  => 0.05,
+                        ],
+                        'feature_groups' => [
+                            'brand_model'  => ['brand', 'model'],
+                            'authenticity' => ['authenticity'],
+                            'quality'      => ['material'],
+                            'appearance'   => ['body_condition', 'condition'],
+                            'usage'        => ['usage'],
+                            'year'         => ['year'],
+                            'accessories'  => ['accessories'],
+                        ],
+                        'mandatory_features' => ['brand'],
+                    ],
+                    'construction' => [
+                        'feature_weights' => [
+                            'specs'        => 0.25,
+                            'brand'        => 0.20,
+                            'quality'      => 0.15,
+                            'dimensions'   => 0.15,
+                            'volume'       => 0.10,
+                            'delivery'     => 0.10,
+                            'availability' => 0.05,
+                        ],
+                        'feature_groups' => [
+                            'specs'        => ['material_type', 'specs'],
+                            'brand'        => ['brand'],
+                            'quality'      => ['grade'],
+                            'dimensions'   => ['dimensions'],
+                            'volume'       => ['quantity'],
+                            'delivery'     => ['city'],
+                            'availability' => ['production_date'],
+                        ],
+                        'mandatory_features' => ['material_type'],
+                    ],
+                    'services' => [
+                        'feature_weights' => [
+                            'expertise'     => 0.25,
+                            'experience'    => 0.20,
+                            'complexity'    => 0.20,
+                            'delivery_time' => 0.10,
+                            'portfolio'     => 0.10,
+                            'location'      => 0.05,
+                            'commitments'   => 0.10,
+                        ],
+                        'feature_groups' => [
+                            'expertise'     => ['service_type'],
+                            'experience'    => ['experience_years'],
+                            'complexity'    => ['complexity'],
+                            'delivery_time' => ['delivery_time'],
+                            'portfolio'     => ['portfolio'],
+                            'location'      => ['city'],
+                            'commitments'   => ['commitments'],
+                        ],
+                        'mandatory_features' => ['service_type'],
+                        'output_kind' => 'rate',
+                    ],
+                    'recruitment' => [
+                        'feature_weights' => [
+                            'title_level'      => 0.25,
+                            'skills'           => 0.25,
+                            'experience'       => 0.15,
+                            'type'             => 0.10,
+                            'location'         => 0.10,
+                            'education'        => 0.05,
+                            'responsibilities' => 0.10,
+                        ],
+                        'feature_groups' => [
+                            'title_level'      => ['job_title', 'seniority'],
+                            'skills'           => ['skills'],
+                            'experience'       => ['experience_years'],
+                            'type'             => ['contract_type'],
+                            'location'         => ['city'],
+                            'education'        => ['education'],
+                            'responsibilities' => ['responsibilities'],
+                        ],
+                        'mandatory_features' => ['job_title'],
+                        'output_kind' => 'salary_range',
+                    ],
+                    'entertainment' => [
+                        'feature_weights' => [
+                            'brand_model' => 0.25,
+                            'specs'       => 0.20,
+                            'health'      => 0.20,
+                            'usage'       => 0.10,
+                            'year'        => 0.10,
+                            'accessories' => 0.10,
+                            'demand'      => 0.05,
+                        ],
+                        'feature_groups' => [
+                            'brand_model' => ['brand', 'model'],
+                            'specs'       => ['specs'],
+                            'health'      => ['condition', 'body_condition'],
+                            'usage'       => ['usage'],
+                            'year'        => ['year'],
+                            'accessories' => ['accessories'],
+                            'demand'      => ['demand'],
+                        ],
+                        'mandatory_features' => ['brand'],
+                    ],
+                    'generic' => [
+                        'feature_weights' => [
+                            'brand_model' => 0.60,
+                            'condition'   => 0.25,
+                            'location'    => 0.15,
+                        ],
+                        'feature_groups' => [
+                            'brand_model' => ['brand', 'model'],
+                            'condition'   => ['condition'],
+                            'location'    => ['city'],
+                        ],
+                        'mandatory_features' => ['brand'],
+                    ],
                 ],
 
                 // ── Data Sufficiency (مرحله ۴): تشخیص کفایت داده‌ی داخلی ──
@@ -285,7 +492,7 @@ if (!function_exists('swaapin_estimate_config')) {
                             'min_feature_match'       => 0.50,
                         ],
                         'vehicle' => [
-                            'key_features'            => ['brand', 'model', 'year', 'trim', 'mileage'],
+                            'key_features'            => ['brand', 'model', 'year', 'trim', 'mileage_km'],
                             'min_avg_similarity'      => 55.0,
                             'min_avg_dqs'             => 0.40,
                             'max_price_dispersion_cv' => 0.55,
@@ -658,7 +865,9 @@ if (!function_exists('swaapin_estimate_config')) {
                         // مسیر می‌شوند؛ عمق/دقت هر دسته تابع داده و ماژول آن است (به‌صورت best-effort).
                         'engine_subcategories' => [
                             'mobile', 'laptop', 'tablet', 'console', 'smartwatch', 'camera', 'audio', 'tv',
-                            'car', 'apartment', 'land', 'villa', 'commercial', 'other',
+                            'car',
+                            'apartment', 'land', 'villa', 'commercial',
+                            'other',
                         ],
                         // پارامترهای فراخوانی استخراج مشخصات با LLM.
                         'extract_temperature'  => 0.0,
@@ -942,6 +1151,121 @@ if (!function_exists('swaapin_estimate_config')) {
                 'camera'     => [],
                 'audio'      => [],
                 'tv'         => [],
+
+                // ── خودرو ──
+                'car' => [
+                    'primary_item_type' => 'car',
+                    'schema_fields' => [
+                        'brand' => ['type' => 'string', 'nullable' => false],
+                        'model' => ['type' => 'string', 'nullable' => false],
+                        'year' => ['type' => 'int', 'nullable' => true],
+                        'mileage_km' => ['type' => 'int', 'nullable' => true],
+                        'trim' => ['type' => 'string', 'nullable' => true],
+                        'city' => ['type' => 'string', 'nullable' => true],
+                        'condition' => ['type' => 'string', 'nullable' => true],
+                        'body_condition' => ['type' => 'string', 'nullable' => true],
+                        'transmission' => ['type' => 'string', 'nullable' => true],
+                        'color' => ['type' => 'string', 'nullable' => true],
+                    ],
+                    'attributes_map' => [
+                        'برند' => ['field' => 'brand', 'cast' => 'string'],
+                        'مدل' => ['field' => 'model', 'cast' => 'string'],
+                        'سال' => ['field' => 'year', 'cast' => 'int'],
+                        'سال ساخت' => ['field' => 'year', 'cast' => 'int'],
+                        'کارکرد' => ['field' => 'mileage_km', 'cast' => 'int'],
+                        'تیپ' => ['field' => 'trim', 'cast' => 'string'],
+                        'شهر' => ['field' => 'city', 'cast' => 'string'],
+                        'وضعیت' => ['field' => 'condition', 'cast' => 'string'],
+                        'وضعیت بدنه' => ['field' => 'body_condition', 'cast' => 'string'],
+                        'گیربکس' => ['field' => 'transmission', 'cast' => 'string'],
+                        'رنگ' => ['field' => 'color', 'cast' => 'string'],
+                    ],
+                    'brand_canonical' => [
+                        'پژو' => 'peugeot', 'peugeot' => 'peugeot',
+                        'ایران خودرو' => 'ikco', 'ایرانخودرو' => 'ikco',
+                        'سایپا' => 'saipa', 'saipa' => 'saipa',
+                        'پراید' => 'saipa', 'pride' => 'saipa',
+                        'سمند' => 'ikco', 'دنا' => 'ikco', 'رانا' => 'ikco', 'تارا' => 'ikco',
+                        'پارس' => 'peugeot', '۲۰۶' => 'peugeot', '206' => 'peugeot',
+                        'تیبا' => 'saipa', 'کوییک' => 'saipa', 'شاهین' => 'saipa',
+                        'هیوندای' => 'hyundai', 'hyundai' => 'hyundai',
+                        'کیا' => 'kia', 'kia' => 'kia',
+                        'تویوتا' => 'toyota', 'toyota' => 'toyota',
+                        'بنز' => 'mercedes', 'mercedes' => 'mercedes',
+                        'بی ام و' => 'bmw', 'bmw' => 'bmw',
+                    ],
+                    'model_brand_map' => [
+                        'پراید' => 'saipa', 'pride' => 'saipa',
+                        'سمند' => 'ikco', 'دنا' => 'ikco', 'رانا' => 'ikco', 'تارا' => 'ikco',
+                        '۲۰۶' => 'peugeot', '206' => 'peugeot', 'پارس' => 'peugeot',
+                        'تیبا' => 'saipa', 'کوییک' => 'saipa', 'شاهین' => 'saipa',
+                    ],
+                ],
+
+                // ── املاک ──
+                'apartment' => [
+                    'primary_item_type' => 'apartment',
+                    'schema_fields' => [
+                        'city' => ['type' => 'string', 'nullable' => false],
+                        'district' => ['type' => 'string', 'nullable' => true],
+                        'area' => ['type' => 'int', 'nullable' => false],
+                        'rooms' => ['type' => 'int', 'nullable' => true],
+                        'year_built' => ['type' => 'int', 'nullable' => true],
+                        'floor' => ['type' => 'int', 'nullable' => true],
+                        'property_type' => ['type' => 'string', 'nullable' => true],
+                    ],
+                    'attributes_map' => [
+                        'شهر' => ['field' => 'city', 'cast' => 'string'],
+                        'محله' => ['field' => 'district', 'cast' => 'string'],
+                        'منطقه' => ['field' => 'district', 'cast' => 'string'],
+                        'متراژ' => ['field' => 'area', 'cast' => 'int'],
+                        'اتاق' => ['field' => 'rooms', 'cast' => 'int'],
+                        'خواب' => ['field' => 'rooms', 'cast' => 'int'],
+                        'سال ساخت' => ['field' => 'year_built', 'cast' => 'int'],
+                        'طبقه' => ['field' => 'floor', 'cast' => 'int'],
+                    ],
+                ],
+                'land' => [
+                    'primary_item_type' => 'land',
+                    'schema_fields' => [
+                        'city' => ['type' => 'string', 'nullable' => false],
+                        'area' => ['type' => 'int', 'nullable' => false],
+                        'property_type' => ['type' => 'string', 'nullable' => true],
+                    ],
+                    'attributes_map' => [
+                        'شهر' => ['field' => 'city', 'cast' => 'string'],
+                        'متراژ' => ['field' => 'area', 'cast' => 'int'],
+                    ],
+                ],
+                'villa' => [
+                    'primary_item_type' => 'villa',
+                    'schema_fields' => [
+                        'city' => ['type' => 'string', 'nullable' => false],
+                        'area' => ['type' => 'int', 'nullable' => false],
+                        'year_built' => ['type' => 'int', 'nullable' => true],
+                        'property_type' => ['type' => 'string', 'nullable' => true],
+                    ],
+                    'attributes_map' => [
+                        'شهر' => ['field' => 'city', 'cast' => 'string'],
+                        'متراژ' => ['field' => 'area', 'cast' => 'int'],
+                        'سال ساخت' => ['field' => 'year_built', 'cast' => 'int'],
+                    ],
+                ],
+                'commercial' => [
+                    'primary_item_type' => 'commercial',
+                    'schema_fields' => [
+                        'city' => ['type' => 'string', 'nullable' => false],
+                        'area' => ['type' => 'int', 'nullable' => false],
+                        'property_type' => ['type' => 'string', 'nullable' => true],
+                    ],
+                    'attributes_map' => [
+                        'شهر' => ['field' => 'city', 'cast' => 'string'],
+                        'متراژ' => ['field' => 'area', 'cast' => 'int'],
+                    ],
+                ],
+                'other' => [
+                    'primary_item_type' => 'item',
+                ],
             ],
         ];
 
@@ -1051,5 +1375,31 @@ if (!function_exists('swaapin_estimate_primary_item_types')) {
             $out[] = $d;
         }
         return array_values(array_unique($out));
+    }
+}
+
+if (!function_exists('swaapin_estimate_subcategory_cfg')) {
+    /**
+     * خواندن تنظیم یک زیردسته با زنجیرهٔ fallback:
+     * subcategories.<sub>.<key> → core.category_defaults.<cat>.<key> → core.subcategory_defaults.<key>
+     */
+    function swaapin_estimate_subcategory_cfg(string $subcategory, string $key, mixed $default = null): mixed
+    {
+        $sub = strtolower(trim($subcategory));
+        if ($sub !== '') {
+            $v = swaapin_estimate_cfg('subcategories.' . $sub . '.' . $key, null);
+            if ($v !== null) {
+                return $v;
+            }
+            $cat = swaapin_estimate_category_of($sub);
+            if (is_string($cat) && $cat !== '') {
+                $cv = swaapin_estimate_cfg('core.category_defaults.' . $cat . '.' . $key, null);
+                if ($cv !== null) {
+                    return $cv;
+                }
+            }
+        }
+        $d = swaapin_estimate_cfg('core.subcategory_defaults.' . $key, null);
+        return $d !== null ? $d : $default;
     }
 }

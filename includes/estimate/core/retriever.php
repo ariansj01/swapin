@@ -32,6 +32,7 @@ require_once __DIR__ . '/text.php';
 require_once __DIR__ . '/canonical.php';
 require_once __DIR__ . '/dedup.php';
 require_once __DIR__ . '/module.php';
+require_once __DIR__ . '/features.php';
 require_once __DIR__ . '/../config.php';
 
 // ─────────────────────────────── خواندن config ───────────────────────────────
@@ -237,6 +238,18 @@ if (!function_exists('estimate_retriever_normalize_input')) {
             }
         }
 
+        $feat = (isset($input['features']) && is_array($input['features'])) ? $input['features'] : [];
+        foreach (['year', 'year_built', 'mileage_km', 'area', 'rooms', 'floor', 'city', 'trim', 'district', 'property_type'] as $k) {
+            if ((!array_key_exists($k, $feat) || $feat[$k] === '' || $feat[$k] === null)
+                && array_key_exists($k, $input) && $input[$k] !== '' && $input[$k] !== null) {
+                $feat[$k] = $input[$k];
+            }
+        }
+        $city = (string) ($input['city'] ?? '');
+        if ($city === '' && isset($feat['city'])) {
+            $city = trim((string) $feat['city']);
+        }
+
         return [
             'subcategory'         => $sub,
             'category'            => (string) ($input['category'] ?? ''),
@@ -247,8 +260,8 @@ if (!function_exists('estimate_retriever_normalize_input')) {
             'ram_gb'              => $ram,
             'condition'           => estimate_retriever_normalize_condition($sub, (string) ($input['condition'] ?? '')),
             'battery_health'      => $battery,
-            'city'                => (string) ($input['city'] ?? ''),
-            'features'            => (isset($input['features']) && is_array($input['features'])) ? $input['features'] : [],
+            'city'                => $city,
+            'features'            => $feat,
         ];
     }
 }
@@ -301,7 +314,11 @@ if (!function_exists('estimate_retriever_mandatory_check')) {
             return ['ok' => false, 'reason' => 'excluded_reason=' . (string) $row['excluded_reason']];
         }
 
-        if (trim((string) ($row['canonical_model_key'] ?? '')) === '') {
+        $requireModel = true;
+        if ($subcategory !== '' && function_exists('swaapin_estimate_subcategory_cfg')) {
+            $requireModel = (bool) swaapin_estimate_subcategory_cfg($subcategory, 'require_canonical_model', true);
+        }
+        if ($requireModel && trim((string) ($row['canonical_model_key'] ?? '')) === '') {
             return ['ok' => false, 'reason' => 'model_unknown'];
         }
 
@@ -698,8 +715,14 @@ if (!function_exists('estimate_retriever_build_sql')) {
             '`price_flag` = :pflag',
             '`price_toman` IS NOT NULL',
             '`price_toman` > 0',
-            "`canonical_model_key` <> ''",
         ];
+        $requireModel = true;
+        if ($sub !== '' && function_exists('swaapin_estimate_subcategory_cfg')) {
+            $requireModel = (bool) swaapin_estimate_subcategory_cfg($sub, 'require_canonical_model', true);
+        }
+        if ($requireModel) {
+            $where[] = "`canonical_model_key` <> ''";
+        }
         $params = [':sub' => $sub, ':pflag' => $reqFlag];
         if ($reqType !== '') {
             $where[] = '`item_type` = :itype';
@@ -858,12 +881,14 @@ if (!function_exists('estimate_retriever_search_with')) {
             $sim = $item['similarity'];
             $dqs = (float) ($row['data_quality_score'] ?? 0.0);
             $published = (string) ($row['posted_at'] ?? ($row['scraped_at'] ?? ''));
+            $rowFeat = estimate_retriever_features($row);
             $results[] = [
                 'raw_id'           => (string) ($row['raw_id'] ?? ''),
                 'brand'            => (string) ($row['brand'] ?? ''),
                 'model'            => (string) ($row['model'] ?? ''),
                 'storage_gb'       => isset($row['storage_gb']) && $row['storage_gb'] !== null ? (int) $row['storage_gb'] : null,
                 'condition'        => (string) ($row['condition'] ?? ''),
+                'city'             => (string) ($row['city'] ?? ($rowFeat['city'] ?? '')),
                 'price'            => isset($row['price_toman']) ? (int) $row['price_toman'] : null,
                 'source'           => (string) ($row['source'] ?? 'swaapin'),
                 'published_at'     => $published !== '' ? substr($published, 0, 10) : '',
@@ -871,6 +896,8 @@ if (!function_exists('estimate_retriever_search_with')) {
                 'similarity_score' => (float) ($sim['score'] ?? 0.0),
                 'match_level'      => $levelUsed,
                 'match_reasons'    => (array) ($sim['reasons'] ?? []),
+                'features_json'    => $rowFeat,
+                'features'         => $rowFeat,
             ];
             $simSum += (float) ($sim['score'] ?? 0.0);
             $dqsSum += $dqs;

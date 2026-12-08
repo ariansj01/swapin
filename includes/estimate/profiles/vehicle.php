@@ -22,6 +22,9 @@ return [
         ['id' => 'year',           'feature' => 'year',           'label' => 'سال ساخت',   'type' => 'scale',    'clamp' => true],
         ['id' => 'mileage_km',     'feature' => 'mileage_km',     'label' => 'کارکرد',     'type' => 'scale',    'clamp' => true],
         ['id' => 'body_condition', 'feature' => 'body_condition', 'label' => 'وضعیت بدنه', 'type' => 'category', 'clamp' => true],
-        ['id' => 'trim',           'feature' => 'trim',           'label' => 'تیپ',        'type' => 'category', 'clamp' => true],
+        ['id' => 'engine_health',  'feature' => 'engine_health',  'label' => 'سلامت موتور', 'type' => 'category', 'clamp' => true],
+        ['id' => 'transmission',   'feature' => 'transmission',   'label' => 'گیربکس',     'type' => 'category', 'clamp' => true],
+        ['id' => 'trim',           'feature' => 'trim',           'label' => 'تیپ و آپشن',  'type' => 'category', 'clamp' => true],
+        ['id' => 'color',          'feature' => 'color',          'label' => 'رنگ',        'type' => 'category', 'clamp' => true],
     ],
 ];

@@ -79,4 +79,5 @@ estimate_public_json([
     'providers'     => $providers,
     'fallback_input'=> estimate_public_sanitize_input($fallbackInput),
     'supported'     => estimate_public_supported_subcategories(),
+    'fields'        => estimate_public_field_map(),
 ]);

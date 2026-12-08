@@ -103,6 +103,8 @@ if (!function_exists('estimate_api_whitelist_input')) {
             'subcategory', 'category', 'brand', 'model', 'condition', 'city',
             'battery_health', 'body_condition', 'registered', 'storage_gb', 'ram_gb',
             'description', 'title', 'color', 'warranty',
+            'year', 'year_built', 'mileage_km', 'area', 'rooms', 'floor',
+            'property_type', 'district', 'trim',
         ];
         $out = [];
         foreach ($scalars as $k) {

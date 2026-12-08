@@ -368,7 +368,7 @@ t_assert('بدون ضریب مستند در config ⇒ no_coefficient (بدون 
 
 // ═══════════════════════════ بخش ت — املاک (۶ تست) ═══════════════════════════
 $coefRE = [
-    'area_m2'       => ['reference' => 100, 'per_unit' => 0.005, 'direction' => 'higher_is_better', 'clamp' => ['min' => -0.30, 'max' => 0.50], 'basis' => 'test'],
+    'area'          => ['reference' => 100, 'per_unit' => 0.005, 'direction' => 'higher_is_better', 'clamp' => ['min' => -0.30, 'max' => 0.50], 'basis' => 'test'],
     'district'      => ['map' => ['upmarket' => 0.15, 'mid' => 0.0, 'low' => -0.10], 'basis' => 'test'],
     'year_built'    => ['reference' => 1390, 'per_unit' => 0.01, 'direction' => 'higher_is_better', 'clamp' => ['min' => -0.20, 'max' => 0.20], 'basis' => 'test'],
     'amenities'     => ['items' => ['parking', 'elevator', 'storage'], 'per_item_toman' => 50000000, 'sign' => 1, 'basis' => 'test'],
@@ -378,8 +378,8 @@ $BASER = 5000000000; // ۵ میلیارد (ملک)
 
 // ۱۹) تفاوت متراژ
 t_case('19', 'املاک — تفاوت متراژ');
-$r19 = estimate_adjustment_engine_calculate(aj_pricing($BASER), aj_input(['area_m2' => 120], 'apartment'), ['coefficients' => $coefRE]);
-$a19 = aj_applied($r19, 'area_m2');
+$r19 = estimate_adjustment_engine_calculate(aj_pricing($BASER), aj_input(['area' => 120], 'apartment'), ['coefficients' => $coefRE]);
+$a19 = aj_applied($r19, 'area');
 t_assert('۲۰ متر بیشتر ⇒ +۱۰٪', $a19 !== null && t_near((float) $a19['delta_ratio'], 0.10, 1e-6), 'ratio=' . ($a19['delta_ratio'] ?? 'n/a'));
 t_assert('category = real_estate', $r19['category'] === 'real_estate', 'category=' . $r19['category']);
 
@@ -466,7 +466,7 @@ aj_print($demoVehicleNoCoef);
 
 $demoRe = estimate_adjustment_engine_calculate(
     aj_pricing(5000000000),
-    aj_input(['area_m2' => 120, 'district' => 'upmarket', 'year_built' => 1395, 'amenities' => ['parking', 'elevator'], 'property_type' => 'apartment'], 'apartment'),
+    aj_input(['area' => 120, 'district' => 'upmarket', 'year_built' => 1395, 'amenities' => ['parking', 'elevator'], 'property_type' => 'apartment'], 'apartment'),
     ['coefficients' => $coefRE]
 );
 echo PHP_EOL . '▶ املاک (ضرایب آزمایشی — config املاک خالی است):' . PHP_EOL;

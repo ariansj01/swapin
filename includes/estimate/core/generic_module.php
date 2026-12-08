@@ -27,6 +27,9 @@ if (!function_exists('estimate_generic_cfg')) {
      */
     function estimate_generic_cfg(string $subcategory, string $key, mixed $default = null): mixed
     {
+        if (function_exists('swaapin_estimate_subcategory_cfg')) {
+            return swaapin_estimate_subcategory_cfg($subcategory, $key, $default);
+        }
         $subcategory = strtolower(trim($subcategory));
         if ($subcategory !== '') {
             $v = swaapin_estimate_cfg('subcategories.' . $subcategory . '.' . $key, null);
@@ -310,6 +313,18 @@ if (!function_exists('estimate_generic_normalize')) {
         $model = null;
         $city  = null;
         $condAttr = null;
+        $features = [];
+        $castAttr = static function (mixed $val, string $cast): mixed {
+            $s = trim((string) $val);
+            if ($s === '') {
+                return null;
+            }
+            return match ($cast) {
+                'int' => is_numeric($s) ? (int) $s : null,
+                'float' => is_numeric($s) ? (float) $s : null,
+                default => $s,
+            };
+        };
         foreach ($attrs as $k => $v) {
             if (!is_scalar($v)) {
                 continue;
@@ -324,14 +339,22 @@ if (!function_exists('estimate_generic_normalize')) {
                 continue;
             }
             $field = (string) ($spec['field'] ?? '');
+            $cast = (string) ($spec['cast'] ?? 'string');
+            $casted = $castAttr($val, $cast);
+            if ($casted === null) {
+                continue;
+            }
             if ($field === 'brand' && $brand === null) {
-                $brand = $val;
+                $brand = (string) $casted;
             } elseif ($field === 'model' && $model === null) {
-                $model = $val;
+                $model = (string) $casted;
             } elseif ($field === 'city' && $city === null) {
-                $city = $val;
+                $city = (string) $casted;
             } elseif ($field === 'condition' && $condAttr === null) {
-                $condAttr = $val;
+                $condAttr = (string) $casted;
+            }
+            if ($field !== '' && !array_key_exists($field, $features)) {
+                $features[$field] = $casted;
             }
         }
         if ($city === null && isset($row['city']) && $row['city'] !== '') {
@@ -382,32 +405,41 @@ if (!function_exists('estimate_generic_normalize')) {
         $urlHash  = ($row['url'] ?? '') !== '' ? sha1((string) $row['url']) : '';
 
         $primary = swaapin_estimate_subcategory_item_type($subcategory);
-        $includeInStats = ($priceFlag === 'ok' && $itemType === $primary && $excluded === '' && $canonKey['key'] !== '');
+        $requireModel = (bool) estimate_generic_cfg($subcategory, 'require_canonical_model', true);
+        $hasKey = $requireModel ? ($canonKey['key'] !== '') : ($city !== null && $city !== '');
+        $includeInStats = ($priceFlag === 'ok' && $itemType === $primary && $excluded === '' && $hasKey);
 
         $unknownReason = '';
         if ($itemType === 'unknown') {
             $unknownReason = 'item_type_unknown';
-        } elseif ($brandKey === null || $brandKey === '') {
+        } elseif ($requireModel && ($brandKey === null || $brandKey === '')) {
             $unknownReason = 'brand_unknown';
-        } elseif ($canonKey['key'] === '') {
+        } elseif ($requireModel && $canonKey['key'] === '') {
             $unknownReason = 'model_unknown';
+        } elseif (!$requireModel && ($city === null || $city === '')) {
+            $unknownReason = 'location_unknown';
         }
 
-        // ── Data Quality Score ──
+        // ── Data Quality Score (وزن‌های DQS هسته تغییر نمی‌کنند؛ فقط سیگنال completeness) ──
         $dqWeights = (array) estimate_generic_cfg($subcategory, 'completeness_field_weights', ['brand' => 1.0, 'model' => 1.0]);
         $checkVals = [
             'brand'     => $brandKey,
-            'model'     => $canonKey['key'] !== '' ? $canonKey['key'] : null,
+            'model'     => $canonKey['key'] !== '' ? $canonKey['key'] : ($modelClean !== '' ? $modelClean : null),
             'city'      => $city,
             'condition' => $condition,
         ];
+        foreach ($features as $f => $v) {
+            if (!array_key_exists((string) $f, $checkVals)) {
+                $checkVals[(string) $f] = $v;
+            }
+        }
         $weightSum = 0.0;
         $weightHit = 0.0;
         foreach ($dqWeights as $f => $w) {
             $w = (float) $w;
             $weightSum += $w;
             $v = $checkVals[(string) $f] ?? null;
-            if ($v !== null && $v !== '') {
+            if ($v !== null && $v !== '' && $v !== false) {
                 $weightHit += $w;
             }
         }
@@ -450,8 +482,10 @@ if (!function_exists('estimate_generic_normalize')) {
         $out['is_original']         = null;
         $out['city']                = $city;
         $out['condition']           = $condition;
-        $out['features_json']       = [];
-        $out['attributes_json']     = ['brand' => $brandKey, 'model' => $modelClean, 'city' => $city, 'condition' => $condition];
+        $out['features_json']       = $features;
+        $out['attributes_json']     = array_filter([
+            'brand' => $brandKey, 'model' => $modelClean, 'city' => $city, 'condition' => $condition,
+        ], static fn ($v) => $v !== null && $v !== '');
         $out['canonical_model_key'] = $canonKey['key'];
         $out['url_hash']            = $urlHash;
         $out['dedup_key']           = $dedupKey;

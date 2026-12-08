@@ -49,6 +49,34 @@ if (!function_exists('estimate_pricing_min_samples')) {
     }
 }
 
+if (!function_exists('estimate_pricing_sample_numeric')) {
+    /**
+     * خواندن یک فیلد عددی از نمونه (سطح‌بالا یا features / features_json).
+     */
+    function estimate_pricing_sample_numeric(array $sample, string $field): ?float
+    {
+        $bags = [$sample];
+        if (isset($sample['features']) && is_array($sample['features'])) {
+            $bags[] = $sample['features'];
+        }
+        $fj = $sample['features_json'] ?? null;
+        if (is_array($fj)) {
+            $bags[] = $fj;
+        } elseif (is_string($fj) && $fj !== '') {
+            $dec = json_decode($fj, true);
+            if (is_array($dec)) {
+                $bags[] = $dec;
+            }
+        }
+        foreach ($bags as $bag) {
+            if (isset($bag[$field]) && is_numeric($bag[$field]) && (float) $bag[$field] > 0) {
+                return (float) $bag[$field];
+            }
+        }
+        return null;
+    }
+}
+
 // ────────────────────────────── آمار پایه (خالص) ──────────────────────────────
 
 if (!function_exists('estimate_pricing_quantile')) {
@@ -527,6 +555,44 @@ if (!function_exists('estimate_price_engine_calculate')) {
         // ۲) محاسبه.
         $calc = estimate_pricing_compute($valid, $opts);
 
+        // ۳) محاسبات اختصاصی دسته: اگر «واحدمحور» باشد (مثل املاک: قیمت بر مترمربع).
+        $basePrice = $calc['base_price'] ?? null;
+        $query = (isset($retrieverOutput['query']) && is_array($retrieverOutput['query'])) ? $retrieverOutput['query'] : [];
+        $subcategory = (string) ($query['subcategory'] ?? '');
+        $areaField = function_exists('swaapin_estimate_subcategory_cfg')
+            ? swaapin_estimate_subcategory_cfg($subcategory, 'area_field', null)
+            : null;
+
+        if (is_string($areaField) && $areaField !== '' && $basePrice !== null) {
+            $qFeat = (isset($query['features']) && is_array($query['features'])) ? $query['features'] : [];
+            $userArea = $qFeat[$areaField] ?? ($query[$areaField] ?? null);
+            if (is_numeric($userArea) && (float) $userArea > 0) {
+                $unitPrices = [];
+                foreach ($valid as $v) {
+                    if (!is_array($v) || !is_numeric($v['price'] ?? null)) {
+                        continue;
+                    }
+                    $vArea = estimate_pricing_sample_numeric($v, $areaField);
+                    if ($vArea !== null && $vArea > 0) {
+                        $unitPrices[] = (float) $v['price'] / $vArea;
+                    }
+                }
+                if (count($unitPrices) >= 3) {
+                    $medianUnitPrice = estimate_pricing_median($unitPrices);
+                    if ($medianUnitPrice !== null && $medianUnitPrice > 0) {
+                        $basePrice = (int) round($medianUnitPrice * (float) $userArea);
+                        $calc['method'] = (string) ($calc['method'] ?? '') . ' | unit_price_logic(' . $areaField . ')';
+                        $calc['unit_price_median'] = (int) round($medianUnitPrice);
+                    }
+                } else {
+                    $calc['warnings'] = array_values(array_unique(array_merge(
+                        (array) ($calc['warnings'] ?? []),
+                        ['unit_price_skipped_few_areas']
+                    )));
+                }
+            }
+        }
+
         $validCount = (int) ($calc['valid_in_stats_count'] ?? 0);
         $minSamples = (int) ($opts['min_samples'] ?? estimate_pricing_min_samples($level));
 
@@ -550,7 +616,7 @@ if (!function_exists('estimate_price_engine_calculate')) {
 
         return [
             // ── خروجی استاندارد (spec بخش ۶) ──
-            'base_price'            => $insufficient ? null : ($calc['base_price'] ?? null),
+            'base_price'            => $insufficient ? null : $basePrice,
             'median_price'          => $calc['median_price'] ?? null,
             'weighted_median_price' => $calc['weighted_median_price'] ?? null,
             'min_price'             => $calc['min_price'] ?? null,

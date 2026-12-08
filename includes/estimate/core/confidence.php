@@ -495,6 +495,8 @@ if (!function_exists('estimate_confidence_limitations')) {
         $lim = [];
         if (!isset($m['feature_match']['v']) || $m['feature_match']['v'] === null) {
             $lim[] = 'feature_match_unavailable';
+        } elseif ((float) $m['feature_match']['v'] < (float) ($profile['norms']['feature_match_full'] ?? 0.80)) {
+            $lim[] = 'low_feature_match';
         }
         if (!isset($m['source_diversity']['v']) || $m['source_diversity']['v'] === null) {
             $lim[] = 'source_diversity_unavailable';
