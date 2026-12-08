@@ -557,7 +557,7 @@ if (!function_exists('estimate_pipeline_maybe_trend')) {
                 'city'     => $r['city'] ?? '',
                 'source'   => $r['source'] ?? 'swaapin',
                 'price_flag'    => 'ok',
-                'item_type'     => 'device_original',
+                'item_type'     => (string) ($r['item_type'] ?? ''),
                 'include_in_stats' => 1,
             ];
         }, $results);

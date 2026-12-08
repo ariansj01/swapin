@@ -27,6 +27,7 @@
 declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/config.php';
+require_once __DIR__ . '/generic_module.php';
 
 if (!function_exists('estimate_module_contract')) {
     /**
@@ -65,10 +66,21 @@ if (!function_exists('estimate_module_path')) {
 }
 
 if (!function_exists('estimate_module_has')) {
-    /** آیا برای این زیردسته ماژولی وجود دارد؟ */
+    /**
+     * آیا برای این زیردسته ماژولی در دسترس است؟
+     * ماژول اختصاصی (پوشه) یا «ماژول عمومی» (زیردسته‌ی ثبت‌شده در config با fallback عمومی).
+     */
     function estimate_module_has(string $subcategory): bool
     {
-        return is_file(estimate_module_path($subcategory));
+        $sub = strtolower(trim($subcategory));
+        if ($sub === '') {
+            return false;
+        }
+        if (is_file(estimate_module_path($sub))) {
+            return true;
+        }
+        // زیردسته‌ی ثبت‌شده در config → ماژول عمومی (generic).
+        return swaapin_estimate_category_of($sub) !== null;
     }
 }
 
@@ -159,12 +171,16 @@ if (!function_exists('estimate_module_load')) {
 
         $path = estimate_module_path($slug);
         if (!is_file($path)) {
-            throw new RuntimeException("ماژول زیردسته‌ی «{$slug}» یافت نشد: {$path}");
-        }
-
-        $manifest = require $path;
-        if (!is_array($manifest)) {
-            throw new RuntimeException("manifest ماژول «{$slug}» باید آرایه برگرداند: {$path}");
+            // بدون ماژول اختصاصی: اگر زیردسته در config ثبت شده باشد، ماژول عمومی می‌سازیم.
+            if (swaapin_estimate_category_of($slug) === null) {
+                throw new RuntimeException("ماژول زیردسته‌ی «{$slug}» یافت نشد: {$path}");
+            }
+            $manifest = estimate_generic_manifest($slug);
+        } else {
+            $manifest = require $path;
+            if (!is_array($manifest)) {
+                throw new RuntimeException("manifest ماژول «{$slug}» باید آرایه برگرداند: {$path}");
+            }
         }
 
         $errors = estimate_module_validate($slug, $manifest);

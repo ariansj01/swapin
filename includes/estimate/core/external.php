@@ -522,7 +522,8 @@ if (!function_exists('estimate_external_quality_filter')) {
                 $rejected[] = ['ad_id' => $adId, 'reason' => 'not_eligible:' . (string) ($norm['price_flag'] ?? '?')];
                 continue;
             }
-            if ((string) ($norm['item_type'] ?? '') !== 'device_original') {
+            $reqType = swaapin_estimate_subcategory_item_type($subcategory);
+            if ($reqType !== '' && (string) ($norm['item_type'] ?? '') !== $reqType) {
                 $rejected[] = ['ad_id' => $adId, 'reason' => 'item_type:' . (string) ($norm['item_type'] ?? '?')];
                 continue;
             }

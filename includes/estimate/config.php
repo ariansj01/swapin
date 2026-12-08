@@ -101,7 +101,10 @@ if (!function_exists('swaapin_estimate_config')) {
                     'mandatory' => [
                         'require_include_in_stats' => true, // فقط include_in_stats = 1
                         'require_price_flag'       => 'ok', // قیمت معتبر
-                        'required_item_type'       => 'device_original', // فقط گوشی اصلی
+                        // نوع آیتمِ «اصلی» پیش‌فرض (پشتیبان). نوع واقعی هر زیردسته از
+                        // `subcategories.<sub>.primary_item_type` خوانده می‌شود؛ این مقدار
+                        // فقط وقتی زیردسته مقدار اختصاصی نداشته باشد استفاده می‌شود.
+                        'required_item_type'       => 'device_original',
                         // این پرچم‌ها هرگز وارد آمار نمی‌شوند (نمادین/نامعتبر/مشکوک/اقساطی/توافقی/پرت).
                         'forbidden_price_flags'    => ['symbolic', 'invalid', 'unit_suspect', 'installment', 'negotiable', 'outlier'],
                     ],
@@ -203,6 +206,51 @@ if (!function_exists('swaapin_estimate_config')) {
                         'vehicle'     => [], // ساختار آماده؛ ضریب مستند موجود نیست ⇒ هیچ تعدیل ساختگی
                         'real_estate' => [], // ساختار آماده؛ ضریب مستند موجود نیست ⇒ هیچ تعدیل ساختگی
                         'generic'     => [],
+                    ],
+                ],
+
+                // ── پیش‌فرض‌های مشترک زیردسته‌ها (برای ماژول‌های عمومی) ──
+                // ماژول موبایل کانفیگ اختصاصی کامل دارد؛ سایر زیردسته‌ها که ماژول عمومی
+                // دارند، هر کلیدی را نداشته باشند از این بلوک می‌خوانند (نه عدد/واژه‌ی جادویی در کد).
+                'subcategory_defaults' => [
+                    // نوع آیتمِ «اصلی» پیش‌فرض برای زیردسته‌های بدون مقدار اختصاصی.
+                    // زیردسته‌های پرشده (مثل mobile) مقدار خود را در `subcategories.<sub>` دارند.
+                    'primary_item_type' => 'item',
+                    // وضعیت خام → کانونیک (مشترک بین همه‌ی دسته‌ها).
+                    'condition_map' => [
+                        'نو' => 'new', 'صفر' => 'new', 'پلمب' => 'new', 'اکبند' => 'new',
+                        'در حد نو' => 'like_new', 'مثل نو' => 'like_new', 'کم کارکرد' => 'like_new', 'حد نو' => 'like_new',
+                        'کارکرده' => 'used', 'سالم' => 'used', 'تمیز' => 'used', 'دست دوم' => 'used',
+                        'متوسط' => 'fair', 'معمولی' => 'fair',
+                        'خراب' => 'poor', 'معیوب' => 'poor', 'نیاز به تعمیر' => 'poor', 'خط و خش' => 'fair',
+                    ],
+                    // نشانه‌های اقساطی/توافقی (پیش‌فرض عمومی؛ هر زیردسته می‌تواند override کند).
+                    'installment_keywords' => ['اقساط', 'اقساطی', 'قسط', 'قسطی', 'چک', 'سفته', 'لیزینگ'],
+                    'negotiable_keywords'  => ['توافقی', 'مذاکره', 'قابل مذاکره'],
+                    // آستانه‌ی پرچم قیمت (نمادین/مشکوک). پیش‌فرض دیجیتال؛ خودرو/املاک override دارند.
+                    'price_flags' => ['symbolic_max' => 3000000, 'unit_suspect_min' => 1000000000000],
+                    // نیمه‌عمر تازگی (روز) برای زیردسته‌های بدون مقدار اختصاصی.
+                    'time_decay_tau_days' => 60,
+                    // وزن اهمیت فیلدها در «کامل بودن» DQS (مجموع نسبی).
+                    'completeness_field_weights' => ['brand' => 1.0, 'model' => 1.0, 'city' => 0.30, 'condition' => 0.50],
+                    // نگاشت «price_flag → اعتبار قیمت».
+                    'price_validity' => [
+                        'ok' => 1.0, 'symbolic' => 0.55, 'installment' => 0.35, 'negotiable' => 0.25,
+                        'unit_suspect' => 0.20, 'outlier' => 0.15, 'invalid' => 0.0,
+                    ],
+                    // فیلدهای کانونیک پیش‌فرض (برای زیردسته‌های بدون schema اختصاصی).
+                    'schema_fields' => [
+                        'brand' => ['type' => 'string', 'nullable' => false],
+                        'model' => ['type' => 'string', 'nullable' => false],
+                        'city'  => ['type' => 'string', 'nullable' => true],
+                        'condition' => ['type' => 'string', 'nullable' => true],
+                    ],
+                    // نگاشت پیش‌فرض attributes خام → فیلد کانونیک.
+                    'attributes_map' => [
+                        'برند' => ['field' => 'brand', 'cast' => 'string'],
+                        'مدل'  => ['field' => 'model', 'cast' => 'string'],
+                        'شهر'  => ['field' => 'city',  'cast' => 'string'],
+                        'وضعیت' => ['field' => 'condition', 'cast' => 'string'],
                     ],
                 ],
 
@@ -475,7 +523,9 @@ if (!function_exists('swaapin_estimate_config')) {
                     'validity' => [
                         'require_price_positive'   => true,
                         'allowed_price_flags'      => ['ok'],
-                        'required_item_type'       => 'device_original',
+                        // خالی = بدون قید نوع آیتم. نمونه‌ها از قبل با فیلترهای سخت‌گیرانه‌ی
+                        // Retriever (per-subcategory) عبور کرده‌اند؛ پس قید موبایل‌محور لازم نیست.
+                        'required_item_type'       => '',
                         'require_include_in_stats' => true,
                     ],
 
@@ -552,9 +602,10 @@ if (!function_exists('swaapin_estimate_config')) {
                     'enabled' => true,
                     'version' => 'orch-1',
 
-                    // فقط این دسته‌ها «تخمین قطعی» می‌دهند. خودرو/املاک تا آماده‌شدن
-                    // Normalizer اختصاصی، خروجی نهایی با estimated_price = null برمی‌گردانند.
-                    'definite_categories' => ['digital'],
+                    // دسته‌هایی که «تخمین قطعی» می‌دهند. همه‌ی دسته‌ها (دیجیتال، خودرو، املاک و
+                    // دسته‌ی عمومی) به موتور وصل‌اند؛ در نبود داده‌ی کافی، خروجی «insufficient_data»
+                    // می‌شود (نه مقدار ساختگی).
+                    'definite_categories' => ['digital', 'vehicle', 'real_estate', 'generic'],
 
                     // ارز پیش‌فرض پاسخ (واحد پول همیشه در خروجی صریح اعلام می‌شود).
                     'default_currency' => 'IRT',
@@ -603,8 +654,12 @@ if (!function_exists('swaapin_estimate_config')) {
                     // به Pipeline جدید می‌فرستد. بقیه‌ی زیردسته‌ها (هیبرید) روی مسیر قبلی AI می‌مانند.
                     'public_engine' => [
                         'enabled' => true,
-                        // فقط این زیردسته‌ها به موتور جدید مسیر می‌شوند (فعلاً فقط موبایل داده/ماژول دارد).
-                        'engine_subcategories' => ['mobile'],
+                        // زیردسته‌های متصل به موتور جدید. همه‌ی زیردسته‌های شناخته‌شده به موتور
+                        // مسیر می‌شوند؛ عمق/دقت هر دسته تابع داده و ماژول آن است (به‌صورت best-effort).
+                        'engine_subcategories' => [
+                            'mobile', 'laptop', 'tablet', 'console', 'smartwatch', 'camera', 'audio', 'tv',
+                            'car', 'apartment', 'land', 'villa', 'commercial', 'other',
+                        ],
                         // پارامترهای فراخوانی استخراج مشخصات با LLM.
                         'extract_temperature'  => 0.0,
                         'extract_max_tokens'   => 640,
@@ -625,16 +680,19 @@ if (!function_exists('swaapin_estimate_config')) {
                 'digital' => [
                     'mobile', 'laptop', 'tablet', 'console', 'smartwatch', 'camera', 'audio', 'tv',
                 ],
-                // ── ساختار دسته‌های آینده (فقط نگاشت؛ ماژول نرمال‌سازی بعداً اضافه می‌شود) ──
                 // حضور در این نقشه یعنی «دسته شناخته‌شده» است؛ نبودش ⇒ پروفایل generic.
                 'vehicle'     => ['car'],
                 'real_estate' => ['apartment', 'land', 'villa', 'commercial'],
+                // دسته‌ی عمومی: زیردسته‌های متفرقه که ماژول اختصاصی ندارند (best-effort).
+                'generic'     => ['other'],
             ],
 
             // ── تنظیمات اختصاصی هر زیردسته (کلید = اسلاگ زیردسته) ──
             'subcategories' => [
                 // ── موبایل (پایلوت؛ پر شده) ──
                 'mobile' => [
+                    // نوع آیتمِ «اصلی» این زیردسته (هم‌راستا با normalizer/retriever).
+                    'primary_item_type' => 'device_original',
                     // آستانه‌های نمونه‌گیری فاز ممیزی (فقط‌خواندنی)
                     'sample' => [
                         'high_price_min' => 500000000, // آگهی «گران» برای بررسی واحد/فیک
@@ -947,5 +1005,51 @@ if (!function_exists('swaapin_estimate_category_of')) {
             }
         }
         return null;
+    }
+}
+
+if (!function_exists('swaapin_estimate_subcategory_item_type')) {
+    /**
+     * نوع آیتمِ «اصلی» یک زیردسته: اول از `subcategories.<sub>.primary_item_type`،
+     * وگرنه از پیش‌فرض مشترک `core.subcategory_defaults.primary_item_type`.
+     * خالی = بدون قید نوع آیتم (همه‌ی انواع قابل‌بررسی‌اند).
+     */
+    function swaapin_estimate_subcategory_item_type(string $subcategory): string
+    {
+        $subcategory = strtolower(trim($subcategory));
+        if ($subcategory !== '') {
+            $v = swaapin_estimate_cfg('subcategories.' . $subcategory . '.primary_item_type', null);
+            if (is_string($v) && $v !== '') {
+                return $v;
+            }
+        }
+        $d = swaapin_estimate_cfg('core.subcategory_defaults.primary_item_type', '');
+        return is_string($d) ? $d : '';
+    }
+}
+
+if (!function_exists('swaapin_estimate_primary_item_types')) {
+    /**
+     * فهرست همه‌ی نوع‌های آیتمِ «اصلی» تعریف‌شده در config (برای دفاع لایه‌ای در لایه‌های پایین).
+     *
+     * @return list<string>
+     */
+    function swaapin_estimate_primary_item_types(): array
+    {
+        $out = [];
+        $subs = swaapin_estimate_cfg('subcategories', []);
+        if (is_array($subs)) {
+            foreach ($subs as $s) {
+                if (is_array($s) && isset($s['primary_item_type'])
+                    && is_string($s['primary_item_type']) && $s['primary_item_type'] !== '') {
+                    $out[] = $s['primary_item_type'];
+                }
+            }
+        }
+        $d = swaapin_estimate_cfg('core.subcategory_defaults.primary_item_type', '');
+        if (is_string($d) && $d !== '') {
+            $out[] = $d;
+        }
+        return array_values(array_unique($out));
     }
 }

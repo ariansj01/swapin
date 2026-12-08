@@ -263,7 +263,7 @@ if (!function_exists('estimate_retriever_mandatory_check')) {
      * @param array<string,mixed> $row
      * @return array{ok:bool,reason:string}
      */
-    function estimate_retriever_mandatory_check(array $row): array
+    function estimate_retriever_mandatory_check(array $row, string $subcategory = ''): array
     {
         $mand = estimate_retriever_cfg('mandatory', []);
         $mand = is_array($mand) ? $mand : [];
@@ -287,7 +287,11 @@ if (!function_exists('estimate_retriever_mandatory_check')) {
             return ['ok' => false, 'reason' => 'price_invalid'];
         }
 
-        $reqType = (string) ($mand['required_item_type'] ?? 'device_original');
+        // نوع آیتمِ اصلی: از config همان زیردسته (پشتیبان: مقدار پیش‌فرض Retriever).
+        $reqType = swaapin_estimate_subcategory_item_type($subcategory);
+        if ($reqType === '') {
+            $reqType = (string) ($mand['required_item_type'] ?? '');
+        }
         $itemType = (string) ($row['item_type'] ?? 'unknown');
         if ($reqType !== '' && $itemType !== $reqType) {
             return ['ok' => false, 'reason' => 'item_type=' . $itemType];
@@ -557,7 +561,7 @@ if (!function_exists('estimate_retriever_process_level')) {
         $gateDropped = 0;
 
         foreach ($rows as $r) {
-            $mc = estimate_retriever_mandatory_check($r);
+            $mc = estimate_retriever_mandatory_check($r, (string) ($query['subcategory'] ?? ''));
             if (!$mc['ok']) {
                 $rejected[] = ['raw_id' => (string) ($r['raw_id'] ?? '?'), 'reason' => $mc['reason']];
                 continue;
@@ -679,22 +683,28 @@ if (!function_exists('estimate_retriever_build_sql')) {
     {
         $mand = estimate_retriever_cfg('mandatory', []);
         $mand = is_array($mand) ? $mand : [];
-        $reqType = (string) ($mand['required_item_type'] ?? 'device_original');
-        $reqFlag = (string) ($mand['require_price_flag'] ?? 'ok');
-
         $sub = (string) ($query['subcategory'] ?? '');
+        // نوع آیتمِ اصلی از config همان زیردسته (پشتیبان: مقدار پیش‌فرض).
+        $reqType = swaapin_estimate_subcategory_item_type($sub);
+        if ($reqType === '') {
+            $reqType = (string) ($mand['required_item_type'] ?? '');
+        }
+        $reqFlag = (string) ($mand['require_price_flag'] ?? 'ok');
 
         // شرط‌های مشترک — هماهنگ با Index و فیلترهای اجباری.
         $where = [
             '`subcategory` = :sub',
-            '`item_type` = :itype',
             '`include_in_stats` = 1',
             '`price_flag` = :pflag',
             '`price_toman` IS NOT NULL',
             '`price_toman` > 0',
             "`canonical_model_key` <> ''",
         ];
-        $params = [':sub' => $sub, ':itype' => $reqType, ':pflag' => $reqFlag];
+        $params = [':sub' => $sub, ':pflag' => $reqFlag];
+        if ($reqType !== '') {
+            $where[] = '`item_type` = :itype';
+            $params[':itype'] = $reqType;
+        }
 
         if ($level === 1) {
             $where[] = '`canonical_model_key` = :cmk';
@@ -775,7 +785,7 @@ if (!function_exists('estimate_retriever_search_with')) {
             'filters' => [
                 'include_in_stats' => 1,
                 'price_flag'       => (string) ($mand['require_price_flag'] ?? 'ok'),
-                'item_type'        => 'device_original',
+                'item_type'        => swaapin_estimate_subcategory_item_type((string) ($query['subcategory'] ?? '')),
                 'excluded_reason'  => '',
                 'dedupe'           => 'cross_dup_key + same source_id/title~',
             ],

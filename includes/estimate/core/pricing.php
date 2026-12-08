@@ -317,7 +317,7 @@ if (!function_exists('estimate_pricing_validate_candidates')) {
      * اعتبارسنجی و حذف نمونه‌های نامعتبر (دفاع لایه‌ای؛ Retriever از قبل فیلتر اجباری زده).
      *
      * معیارهای رد (به‌ترتیب):
-     *   price_invalid | price_flag≠ok | include_in_stats≠1 | item_type≠device_original |
+     *   price_invalid | price_flag≠ok | include_in_stats≠1 | item_type خارج از نوع‌های اصلی config |
      *   duplicate_raw_id | low_dqs
      *
      * @param list<array<string,mixed>> $candidates
@@ -344,7 +344,8 @@ if (!function_exists('estimate_pricing_validate_candidates')) {
                 $reason = 'price_flag=' . (string) $c['price_flag'];
             } elseif (array_key_exists('include_in_stats', $c) && (int) $c['include_in_stats'] !== 1) {
                 $reason = 'include_in_stats!=1';
-            } elseif (array_key_exists('item_type', $c) && (string) $c['item_type'] !== 'device_original') {
+            } elseif (array_key_exists('item_type', $c)
+                && !in_array((string) $c['item_type'], swaapin_estimate_primary_item_types(), true)) {
                 $reason = 'item_type=' . (string) $c['item_type'];
             } elseif ($id !== '' && isset($seen[$id])) {
                 $reason = 'duplicate_raw_id';
