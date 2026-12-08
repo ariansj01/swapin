@@ -70,9 +70,12 @@ $cfg = [
     'city'           => 'tehran',
     'allCities'      => false,
     'items'          => 20,
-    'rounds'         => 3,
-    'roundDelay'     => 30,
-    'retry'          => 2,
+    'rounds'         => 2,   // کمتر از قبل تا فشار روی دیوار کمتر شود
+    'roundDelay'     => 120, // فاصله بین دورها
+    'categoryDelay'  => 90,  // فاصله بین دسته‌ها داخل یک منبع
+    'sourceDelay'    => 180, // فاصله بین منابع (دیوار → شیپور → ترب)
+    'retry'          => 3,
+    'retryDelay'     => 180, // پایهٔ انتظار بعد از rate-limit
     'continueOnError'=> true,
     'backup'         => (string) (getenv('ESTIMATE_BACKFILL_BACKUP') ?: ''),
     'confirmProd'    => false,
@@ -115,7 +118,10 @@ foreach (array_slice($argv, 1) as $arg) {
             case 'items':          $cfg['items'] = max(1, min(100, (int) $val)); break;
             case 'rounds':         $cfg['rounds'] = max(1, min(50, (int) $val)); break;
             case 'round-delay':    $cfg['roundDelay'] = max(5, (int) $val); break;
+            case 'category-delay': $cfg['categoryDelay'] = max(0, (int) $val); break;
+            case 'source-delay':   $cfg['sourceDelay'] = max(0, (int) $val); break;
             case 'retry':          $cfg['retry'] = max(0, min(5, (int) $val)); break;
+            case 'retry-delay':    $cfg['retryDelay'] = max(10, (int) $val); break;
             case 'backup':         $cfg['backup'] = trim($val); break;
             case 'state':          $cfg['state'] = $val; break;
             case 'lock':           $cfg['lock'] = $val; break;
@@ -186,6 +192,7 @@ echo 'دسته‌ها     : ' . implode(', ', $wantedCats) . PHP_EOL;
 echo 'بازهٔ هدف   : هر ' . $cfg['intervalHours'] . ' ساعت (~' . round($cfg['intervalHours'] / 24, 1) . ' روز)' . PHP_EOL;
 echo 'آخرین موفقیت: ' . ($last > 0 ? date('Y-m-d H:i:s', $last) . " ({$ageH} ساعت پیش)" : 'هرگز') . PHP_EOL;
 echo 'جمع‌آوری    : items=' . $cfg['items'] . ' rounds=' . $cfg['rounds'] . ' city=' . ($cfg['allCities'] ? 'all' : $cfg['city']) . PHP_EOL;
+echo 'فاصله‌ها    : category=' . $cfg['categoryDelay'] . 's  round=' . $cfg['roundDelay'] . 's  source=' . $cfg['sourceDelay'] . 's  retry=' . $cfg['retryDelay'] . 's×n' . PHP_EOL;
 echo 'بک‌فیل norm : ' . ($cfg['backfill'] ? 'فعال' : 'خاموش (فقط market_comps)') . PHP_EOL;
 echo str_repeat('─', 64) . PHP_EOL;
 
@@ -237,7 +244,15 @@ $report = [
 ];
 
 try {
+    $jobIndex = 0;
     foreach ($jobs as $job) {
+        $jobIndex++;
+        if ($jobIndex > 1 && (int) $cfg['sourceDelay'] > 0) {
+            $sd = (int) $cfg['sourceDelay'];
+            echo PHP_EOL . "⏳ فاصله بین منابع: {$sd}s..." . PHP_EOL;
+            sleep($sd);
+        }
+
         echo PHP_EOL . str_repeat('═', 64) . PHP_EOL;
         echo "منبع: {$job['label']} ({$job['source']} / {$job['actor']})" . PHP_EOL;
         echo 'دسته‌ها: ' . implode(', ', $job['categories']) . PHP_EOL;
@@ -354,7 +369,9 @@ function collect_cmd(string $php, string $root, array $cfg, array $job, bool $re
         '--items=' . (int) $cfg['items'],
         '--rounds=' . (int) $cfg['rounds'],
         '--round-delay=' . (int) $cfg['roundDelay'],
+        '--category-delay=' . (int) $cfg['categoryDelay'],
         '--retry=' . (int) $cfg['retry'],
+        '--retry-delay=' . (int) $cfg['retryDelay'],
     ];
     if (!empty($cfg['continueOnError'])) {
         $parts[] = '--continue-on-error';
@@ -492,9 +509,12 @@ function print_help(array $allowedSources): void
   --city=tehran         شهر (برای دیوار/شیپور؛ پیش‌فرض tehran)
   --all-cities          کل کشور (دیوار/شیپور)
   --items=N             سقف آگهی هر دور هر دسته (پیش‌فرض ۲۰)
-  --rounds=N            تعداد دور جمع‌آوری (پیش‌فرض ۳)
-  --round-delay=N       فاصله دورها به ثانیه (پیش‌فرض ۳۰)
-  --retry=N             تلاش مجدد محدودیت نرخ (پیش‌فرض ۲)
+  --rounds=N            تعداد دور جمع‌آوری (پیش‌فرض ۲)
+  --round-delay=N       فاصله دورها به ثانیه (پیش‌فرض ۱۲۰)
+  --category-delay=N    فاصله بین دسته‌ها به ثانیه (پیش‌فرض ۹۰)
+  --source-delay=N      فاصله بین منابع به ثانیه (پیش‌فرض ۱۸۰)
+  --retry=N             تلاش مجدد محدودیت نرخ (پیش‌فرض ۳)
+  --retry-delay=N       پایهٔ انتظار بعد از rate-limit (پیش‌فرض ۱۸۰؛ هر تلاش ×n)
   --backfill            بعد از ایمپورت، نرمال‌سازی به listings_norm
   --backup=PATH         بکاپ الزامی برای --backfill
   --i-confirm-production  اگر سرور production است برای backfill

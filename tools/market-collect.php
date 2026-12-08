@@ -57,11 +57,12 @@ $cfg = [
     'wait'       => 90,
     'maxSeconds' => 900,
     'sleep'      => 4,
-    'retry'      => 1,
-    'retryDelay' => 90,
+    'retry'      => 2,
+    'retryDelay' => 180, // بعد از divar_rate_limited صبر طولانی‌تر
     'continueOnError' => false,
     'rounds'     => 1,
-    'roundDelay' => 30,
+    'roundDelay' => 90,  // فاصله بین دورها
+    'categoryDelay' => 60, // فاصله بین دسته‌ها در یک دور (کاهش rate-limit)
     'out'        => $ROOT . '/storage/market_raw',
     'country'    => 'ir',
 ];
@@ -100,6 +101,7 @@ foreach (array_slice($argv, 1) as $arg) {
             case 'retry-delay': $cfg['retryDelay'] = max(10, (int) $val); break;
             case 'rounds':    $cfg['rounds'] = max(1, min(100, (int) $val)); break;
             case 'round-delay': $cfg['roundDelay'] = max(5, (int) $val); break;
+            case 'category-delay': $cfg['categoryDelay'] = max(0, (int) $val); break;
             case 'out':       $cfg['out'] = rtrim($val, "/\\"); break;
             case 'country':   $cfg['country'] = trim($val); break;
             default:
@@ -155,7 +157,18 @@ for ($round = 1; $round <= $totalRounds; $round++) {
         echo "دور {$round} از {$totalRounds}" . PHP_EOL;
     }
 
+    $catIndex = 0;
     foreach ($categories as $category) {
+        $catIndex++;
+        // فاصله بین دسته‌ها تا دیوار rate-limit نزند (فقط در اجرای واقعی).
+        if ($cfg['run'] && $catIndex > 1 && (int) $cfg['categoryDelay'] > 0) {
+            $cd = (int) $cfg['categoryDelay'];
+            if (!$cfg['json']) {
+                echo "  ⏳ فاصله بین دسته‌ها: {$cd}s..." . PHP_EOL;
+            }
+            sleep($cd);
+        }
+
         if (!isset($summary[$category])) {
             $summary[$category] = [
                 'ok' => true,
@@ -261,9 +274,12 @@ for ($round = 1; $round <= $totalRounds; $round++) {
 
             // تنها محدودیت نرخ دیوار ارزش تلاش مجدد دارد.
             if ($code === 'divar_rate_limited' && $cfg['retry'] > 0 && $attempt <= $cfg['retry']) {
-                if ($cfg['retryDelay'] > 0) {
-                    sleep($cfg['retryDelay']);
+                // هر تلاش بعدی بیشتر صبر می‌کند (۹۰، ۱۸۰، ۲۷۰، … روی پایهٔ retryDelay).
+                $waitSec = max(30, (int) $cfg['retryDelay'] * $attempt);
+                if (!$cfg['json']) {
+                    echo "  ⏳ rate-limit — انتظار {$waitSec}s قبل از تلاش مجدد..." . PHP_EOL;
                 }
+                sleep($waitSec);
                 continue;
             }
             break;
@@ -603,7 +619,8 @@ function print_help(): void
   --retry-delay=N    فاصله‌ی انتظار بین تلاش‌ها به ثانیه (حداقل ۱۰، پیش‌فرض ۹۰)
   --continue-on-error  ادامه‌ی دسته‌های بعدی حتی پس از خطای محدودیت نرخ
   --rounds=N         تعداد دورهای تکرار جمع‌آوری (۱ تا ۱۰۰، پیش‌فرض ۱)
-  --round-delay=N    فاصله‌ی انتظار بین دورها به ثانیه (حداقل ۵، پیش‌فرض ۳۰)
+  --round-delay=N    فاصله‌ی انتظار بین دورها به ثانیه (حداقل ۵، پیش‌فرض ۹۰)
+  --category-delay=N فاصله بین دسته‌ها در یک دور به ثانیه (پیش‌فرض ۶۰؛ ۰=بدون فاصله)
   --out=مسیر         پوشه‌ی خروجی (پیش‌فرض: storage/market_raw)
   --country=ir       کشور IP خروجی (پیش‌فرض: ir)
   --json             خروجی ماشین‌خوان
