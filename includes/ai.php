@@ -1,5 +1,5 @@
 <?php
-// includes/ai.php — AI router (Groq + OpenRouter with failover)
+// includes/ai.php — AI router (Gemini)
 
 function ai_limit(string $name, int $default): int {
     $const = 'AI_' . strtoupper($name) . '_LIMIT';
@@ -20,28 +20,20 @@ function ai_system_prompt(): string {
     return $prompt;
 }
 
-function groq_is_configured(): bool {
-    return defined('GROQ_API_KEY') && GROQ_API_KEY !== '';
-}
-
-function openrouter_is_configured(): bool {
-    return defined('OPENROUTER_API_KEY') && OPENROUTER_API_KEY !== '';
-}
-
 function gemini_is_configured(): bool {
     return defined('GEMINI_API_KEY') && GEMINI_API_KEY !== '';
 }
 
 function gemini_model_name(): string {
-    return defined('GEMINI_MODEL') && GEMINI_MODEL !== '' ? GEMINI_MODEL : 'gemini-3.8-flash';
+    return defined('GEMINI_MODEL') && GEMINI_MODEL !== '' ? GEMINI_MODEL : 'gemini-3.1-flash-lite';
 }
 
 function ai_is_configured(): bool {
-    return groq_is_configured() || openrouter_is_configured();
+    return gemini_is_configured();
 }
 
 function ai_pricing_is_configured(): bool {
-    return gemini_is_configured() || ai_is_configured();
+    return gemini_is_configured();
 }
 
 function ai_pricing_system_prompt(): string {
@@ -85,11 +77,8 @@ function ai_mark_provider_rate_limited(string $provider, int $seconds = 600): vo
 /** @return list<string> */
 function ai_provider_order(): array {
     $providers = [];
-    if (groq_is_configured()) {
-        $providers[] = 'groq';
-    }
-    if (openrouter_is_configured()) {
-        $providers[] = 'openrouter';
+    if (gemini_is_configured()) {
+        $providers[] = 'gemini';
     }
 
     usort($providers, static function (string $a, string $b): int {
@@ -107,12 +96,9 @@ function ai_provider_order(): array {
 /**
  * @return array{parsed:?array,provider:?string,rate_limited:bool,transient_fail:bool,http_code:int}
  */
-function ai_provider_chat_once(string $provider, array $messages, float $temperature): array {
-    if ($provider === 'groq') {
-        return groq_chat_completion_once($messages, $temperature);
-    }
-    if ($provider === 'openrouter') {
-        return openrouter_chat_completion_once($messages, $temperature);
+function ai_provider_chat_once(string $provider, array $messages, float $temperature, bool $useSearch = false): array {
+    if ($provider === 'gemini') {
+        return gemini_chat_completion_once($messages, $temperature, $useSearch);
     }
     return ['parsed' => null, 'provider' => null, 'rate_limited' => false, 'transient_fail' => false, 'http_code' => 0];
 }
@@ -120,7 +106,7 @@ function ai_provider_chat_once(string $provider, array $messages, float $tempera
 /**
  * @return array{parsed:?array,provider:?string,debug:array}
  */
-function ai_chat_completion(array $messages, float $temperature = 0.25): array {
+function ai_chat_completion(array $messages, float $temperature = 0.25, bool $useSearch = false): array {
     $debug = [
         'providers_available' => ai_provider_order(),
         'proxy_configured'    => defined('AI_PROXY_URL') && AI_PROXY_URL !== '' ? AI_PROXY_URL : null,
@@ -149,7 +135,7 @@ function ai_chat_completion(array $messages, float $temperature = 0.25): array {
                 continue;
             }
 
-            $result = ai_provider_chat_once($provider, $messages, $temperature);
+            $result = ai_provider_chat_once($provider, $messages, $temperature, $useSearch);
             $attemptDebug['http_code']      = (int)($result['http_code'] ?? 0);
             $attemptDebug['rate_limited']   = !empty($result['rate_limited']);
             $attemptDebug['transient_fail'] = !empty($result['transient_fail']);
@@ -188,113 +174,102 @@ function ai_chat_completion(array $messages, float $temperature = 0.25): array {
 }
 
 /**
- * @return array{parsed:?array,provider:?string,rate_limited:bool,transient_fail:bool,http_code:int}
+ * تبدیل پیام‌های سبک OpenAI (role/content) به بدنه‌ی درخواست Gemini.
+ *
+ * @param list<array{role:string,content:string}> $messages
+ * @return array<string,mixed>
  */
-function groq_chat_completion_once(array $messages, float $temperature): array {
-    if (!groq_is_configured()) {
-        return ['parsed' => null, 'provider' => null, 'rate_limited' => false, 'transient_fail' => false, 'http_code' => 0];
+function ai_gemini_body_from_messages(array $messages, float $temperature, bool $useSearch = false): array {
+    $systemText = '';
+    $contents   = [];
+    foreach ($messages as $m) {
+        $text = isset($m['content']) ? (string) $m['content'] : '';
+        if ($text === '') {
+            continue;
+        }
+        if (($m['role'] ?? '') === 'system') {
+            $systemText .= ($systemText !== '' ? "\n\n" : '') . $text;
+            continue;
+        }
+        $contents[] = [
+            'role'  => ($m['role'] ?? '') === 'assistant' ? 'model' : 'user',
+            'parts' => [['text' => $text]],
+        ];
     }
 
-    $isPricing = false;
-    $lastUser = '';
-    foreach (array_reverse($messages) as $m) {
-        if (($m['role'] ?? '') === 'user' && is_string($m['content'] ?? null)) {
-            $lastUser = $m['content'];
-            break;
+    $body = [
+        'contents'         => $contents,
+        'generationConfig' => [
+            'temperature'     => $temperature,
+            'maxOutputTokens' => 2048,
+        ],
+    ];
+    if ($systemText !== '') {
+        $body['systemInstruction'] = ['parts' => [['text' => $systemText]]];
+    }
+    if ($useSearch) {
+        $body['tools'] = [['google_search' => new stdClass()]];
+    }
+    return $body;
+}
+
+/** استخراج متن از پاسخ Gemini. */
+function ai_gemini_text_from_response(?array $body): string {
+    if (!$body) {
+        return '';
+    }
+    $parts = $body['candidates'][0]['content']['parts'] ?? null;
+    if (!is_array($parts)) {
+        return '';
+    }
+    $out = '';
+    foreach ($parts as $p) {
+        if (is_array($p) && isset($p['text'])) {
+            $out .= (string) $p['text'];
         }
     }
-    if ($lastUser !== '') {
-        $isPricing = str_contains($lastUser, '"mode":"pricing"') || str_contains($lastUser, 'pricing');
-    }
-
-    $payload = [
-        'model'           => defined('GROQ_MODEL') ? GROQ_MODEL : 'openai/gpt-oss-120b',
-        'messages'        => $messages,
-        'temperature'     => $temperature,
-        'max_tokens'      => $isPricing ? 500 : 1200,
-    ];
-
-    $response = ai_http_chat_request(
-        'https://api.groq.com/openai/v1/chat/completions',
-        ['Authorization: Bearer ' . GROQ_API_KEY],
-        $payload,
-        'groq'
-    );
-    $code = (int)($response['code'] ?? 0);
-    $transientFail = $code === 0 || $code === 401 || $code === 403 || $code >= 500;
-
-    if ($response['rate_limited']) {
-        return ['parsed' => null, 'provider' => 'groq', 'rate_limited' => true, 'transient_fail' => false, 'http_code' => $code];
-    }
-    if (!empty($response['model_not_found'])) {
-        ai_log_error('groq model not found: ' . ($payload['model'] ?? '?'));
-        return ['parsed' => null, 'provider' => 'groq', 'rate_limited' => false, 'transient_fail' => true, 'http_code' => $code];
-    }
-    if ($transientFail) {
-        return ['parsed' => null, 'provider' => 'groq', 'rate_limited' => false, 'transient_fail' => true, 'http_code' => $code];
-    }
-
-    return [
-        'parsed'         => ai_parse_completion_text($response['body']),
-        'provider'       => 'groq',
-        'rate_limited'   => false,
-        'transient_fail' => false,
-        'http_code'      => $code,
-    ];
+    return trim($out);
 }
 
 /**
  * @return array{parsed:?array,provider:?string,rate_limited:bool,transient_fail:bool,http_code:int}
  */
-function openrouter_chat_completion_once(array $messages, float $temperature): array {
-    if (!openrouter_is_configured()) {
+function gemini_chat_completion_once(array $messages, float $temperature, bool $useSearch = false): array {
+    if (!gemini_is_configured()) {
         return ['parsed' => null, 'provider' => null, 'rate_limited' => false, 'transient_fail' => false, 'http_code' => 0];
     }
 
-    $isPricing = false;
-    $lastUser = '';
-    foreach (array_reverse($messages) as $m) {
-        if (($m['role'] ?? '') === 'user' && is_string($m['content'] ?? null)) {
-            $lastUser = $m['content'];
-            break;
-        }
-    }
-    if ($lastUser !== '') {
-        $isPricing = str_contains($lastUser, '"mode":"pricing"') || str_contains($lastUser, 'pricing');
-    }
-
-    $payload = [
-        'model'           => defined('OPENROUTER_MODEL') ? OPENROUTER_MODEL : 'meta-llama/llama-3.3-70b-instruct',
-        'messages'        => $messages,
-        'temperature'     => $temperature,
-        'max_tokens'      => $isPricing ? 500 : 1200,
-    ];
-
-    $headers = [
-        'Authorization: Bearer ' . OPENROUTER_API_KEY,
-        'HTTP-Referer: ' . (defined('APP_URL') ? APP_URL : 'https://swaapin.ir'),
-        'X-Title: ' . (defined('APP_NAME') ? APP_NAME : 'Swapin'),
-    ];
+    $model    = gemini_model_name();
+    $url      = 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent';
+    $payload  = ai_gemini_body_from_messages($messages, $temperature, $useSearch);
 
     $response = ai_http_chat_request(
-        'https://openrouter.ai/api/v1/chat/completions',
-        $headers,
+        $url,
+        ['x-goog-api-key: ' . GEMINI_API_KEY],
         $payload,
-        'openrouter'
+        'gemini'
     );
     $code = (int)($response['code'] ?? 0);
     $transientFail = $code === 0 || $code === 401 || $code === 403 || $code >= 500;
 
     if ($response['rate_limited']) {
-        return ['parsed' => null, 'provider' => 'openrouter', 'rate_limited' => true, 'transient_fail' => false, 'http_code' => $code];
+        return ['parsed' => null, 'provider' => 'gemini', 'rate_limited' => true, 'transient_fail' => false, 'http_code' => $code];
+    }
+    if (!empty($response['model_not_found'])) {
+        ai_log_error('gemini model not found: ' . $model);
+        return ['parsed' => null, 'provider' => 'gemini', 'rate_limited' => false, 'transient_fail' => true, 'http_code' => $code];
     }
     if ($transientFail) {
-        return ['parsed' => null, 'provider' => 'openrouter', 'rate_limited' => false, 'transient_fail' => true, 'http_code' => $code];
+        return ['parsed' => null, 'provider' => 'gemini', 'rate_limited' => false, 'transient_fail' => true, 'http_code' => $code];
     }
 
+    $text = ai_gemini_text_from_response($response['body']);
     return [
-        'parsed'         => ai_parse_completion_text($response['body']),
-        'provider'       => 'openrouter',
+        'parsed'         => ai_parse_completion_text(
+            $text === '' ? null : ['choices' => [['message' => ['content' => $text]]]],
+            'gemini'
+        ),
+        'provider'       => 'gemini',
         'rate_limited'   => false,
         'transient_fail' => false,
         'http_code'      => $code,
@@ -462,7 +437,7 @@ function ai_call(string $mode, array $payload, ?float $temperature = null): arra
         $temperature = $mode === 'pricing' || $mode === 'matching' ? 0.10 : 0.25;
     }
 
-    return ai_chat_completion($messages, $temperature);
+    return ai_chat_completion($messages, $temperature, $mode === 'pricing');
 }
 
 function ai_parse_json_response(?array $parsed): ?array {
@@ -481,61 +456,98 @@ function ai_parse_json_response(?array $parsed): ?array {
     return $parsed;
 }
 
-/** @return array{message:string,provider:?string,debug:array,fallback:bool} */
-/** @return list<array{id:string,url:string,model:string,headers:array<string,string>}> */
+/** @return list<array<string,mixed>> */
 function ai_client_providers(): array {
-    $providers = [];
-    if (groq_is_configured()) {
-        $providers[] = [
-            'id'      => 'groq',
-            'url'     => 'https://api.groq.com/openai/v1/chat/completions',
-            'model'   => defined('GROQ_MODEL') ? GROQ_MODEL : 'openai/gpt-oss-120b',
-            'headers' => [
-                'Authorization' => 'Bearer ' . GROQ_API_KEY,
-            ],
-        ];
+    if (!gemini_is_configured()) {
+        return [];
     }
-    if (openrouter_is_configured()) {
-        $providers[] = [
-            'id'      => 'openrouter',
-            'url'     => 'https://openrouter.ai/api/v1/chat/completions',
-            'model'   => defined('OPENROUTER_MODEL') ? OPENROUTER_MODEL : 'meta-llama/llama-3.3-70b-instruct',
-            'headers' => [
-                'Authorization' => 'Bearer ' . OPENROUTER_API_KEY,
-                'HTTP-Referer'  => defined('APP_URL') ? APP_URL : 'https://swaapin.ir',
-                'X-Title'       => defined('APP_NAME') ? APP_NAME : 'Swapin',
-            ],
-        ];
-    }
-    return $providers;
+    $model = gemini_model_name();
+    return [[
+        'id'            => 'gemini',
+        'api'           => 'gemini',
+        'url'           => 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent',
+        'model'         => $model,
+        'google_search' => false,
+        'headers'       => [
+            'x-goog-api-key' => GEMINI_API_KEY,
+        ],
+    ]];
 }
 
 /**
- * Pricing-only providers: Gemini + Google Search first, then Groq/OpenRouter.
+ * اعلان ابزار «کوئری دیتابیس بازار» برای function calling هوش مصنوعی.
+ * AI می‌تواند هنگام تخمین، داده‌ی مرجع تازه را مستقیماً از market_comps بخواند.
+ *
+ * @return array<string,mixed>
+ */
+function ai_pricing_market_tool(): array {
+    return [
+        'name'        => 'query_market_data',
+        'description' => 'Search Swapin internal market database (market_comps) for comparable used-item listings. '
+            . 'Returns price statistics and sample ads for a product group, filtered by keywords, city, price range and recency. '
+            . 'Call this to fetch real comparable prices before estimating when the provided internal hints are missing, thin, or look stale.',
+        'parameters'  => [
+            'type'       => 'object',
+            'properties' => [
+                'query'          => [
+                    'type'        => 'string',
+                    'description' => 'Product search keywords: brand + model + key specs, e.g. "iphone 14 pro max 256" or "پژو ۲۰۶ تیپ ۲".',
+                ],
+                'category_group' => [
+                    'type'        => 'string',
+                    'description' => 'One of: mobile-phones, cars, real-estate. Optional; auto-detected from query if omitted.',
+                ],
+                'city'           => [
+                    'type'        => 'string',
+                    'description' => 'Persian city name such as "تهران". Optional.',
+                ],
+                'min_price'      => ['type' => 'integer', 'description' => 'Minimum price in Toman. Optional.'],
+                'max_price'      => ['type' => 'integer', 'description' => 'Maximum price in Toman. Optional.'],
+                'max_age_days'   => [
+                    'type'        => 'integer',
+                    'description' => 'Only include ads posted within the last N days. Default 120.',
+                ],
+                'limit'          => [
+                    'type'        => 'integer',
+                    'description' => 'Maximum number of samples to return (1-40). Default 15.',
+                ],
+            ],
+            'required'   => ['query'],
+        ],
+    ];
+}
+
+/**
+ * Pricing providers: Gemini با تلاش اول Google Search grounding و در صورت
+ * شکست (مثلاً اتمام سهمیه/۴۲۹) تلاش دوم بدون grounding بر پایه‌ی داده‌ی داخلی.
  *
  * @param list<array{role:string,content:string}> $geminiMessages
  * @return list<array<string,mixed>>
  */
 function ai_pricing_client_providers(array $geminiMessages = []): array {
-    $providers = [];
-    if (gemini_is_configured()) {
-        $model = gemini_model_name();
-        $providers[] = [
-            'id'            => 'gemini',
-            'api'           => 'gemini',
-            'url'           => 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent',
-            'model'         => $model,
-            'google_search' => true,
-            'messages'      => $geminiMessages,
-            'headers'       => [
-                'x-goog-api-key' => GEMINI_API_KEY,
-            ],
-        ];
+    if (!gemini_is_configured()) {
+        return [];
     }
-    foreach (ai_client_providers() as $fallback) {
-        $providers[] = $fallback;
-    }
-    return $providers;
+    $model = gemini_model_name();
+    $base  = [
+        'id'            => 'gemini',
+        'api'           => 'gemini',
+        'url'           => 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent',
+        'model'         => $model,
+        'messages'      => $geminiMessages,
+        'headers'       => [
+            'x-goog-api-key' => GEMINI_API_KEY,
+        ],
+    ];
+    $tools = [ai_pricing_market_tool()];
+    return [
+        // ۱) جست‌وجوی وب + ابزار کوئری دیتابیس بازار
+        ['id' => 'gemini-tools-search', 'google_search' => true,  'tools' => $tools] + $base,
+        // ۲) فقط ابزار کوئری دیتابیس (اگر ترکیب جست‌وجو+ابزار پشتیبانی نشد)
+        ['id' => 'gemini-tools',        'google_search' => false, 'tools' => $tools] + $base,
+        // ۳) پشتیبان بدون ابزار (رفتار پیشین)
+        ['id' => 'gemini',              'google_search' => false] + $base,
+    ];
 }
 
 /** @return list<array{role:string,content:string}> */
@@ -724,55 +736,183 @@ function ai_demand_level(int $categoryId): string {
 function ai_provider_label(?string $provider): string {
     return match ($provider) {
         'gemini'     => 'Gemini',
-        'groq'       => 'Groq',
-        'openrouter' => 'OpenRouter',
         default      => 'AI',
     };
 }
 
 /**
- * Build pricing mode payload (listing + market context) for LLM.
+ * Context بازار مرجع (دیوار) برای پرامپت قیمت — بارگذاری تنبل ماژول بازار.
+ *
+ * @param array<string,mixed> $listing
+ * @return array<string,mixed> آرایه‌ی خالی اگر دسته در سه‌گانه نبود یا داده نبود.
+ */
+function ai_market_context(array $listing): array {
+    static $cache = [];
+    $key = md5(
+        (string) ($listing['title'] ?? '') . '|'
+        . (string) ($listing['description'] ?? '') . '|'
+        . (string) ($listing['city'] ?? '') . '|'
+        . (string) ($listing['category_label'] ?? '')
+    );
+    if (array_key_exists($key, $cache)) {
+        return $cache[$key];
+    }
+
+    $dbFile  = __DIR__ . '/market/db.php';
+    $retFile = __DIR__ . '/market/retriever.php';
+    if (is_file($dbFile)) {
+        require_once $dbFile;
+    }
+    if (is_file($retFile)) {
+        require_once $retFile;
+    }
+    if (!function_exists('market_relevant_comps')) {
+        return $cache[$key] = [];
+    }
+    try {
+        return $cache[$key] = market_relevant_comps($listing);
+    } catch (Throwable $e) {
+        return $cache[$key] = [];
+    }
+}
+
+/**
+ * حافظه‌ی آموخته‌شده‌ی AI برای دامنه‌ی آگهی — بارگذاری تنبل ماژول حافظه.
+ *
+ * @param array<string,mixed> $listing
+ * @return array<string,mixed> آرایه‌ی خالی اگر حافظه‌ای برای دامنه موجود نبود.
+ */
+function ai_memory_context(array $listing): array {
+    static $cache = [];
+    $key = md5(
+        (string) ($listing['title'] ?? '') . '|'
+        . mb_substr((string) ($listing['description'] ?? ''), 0, 140) . '|'
+        . (string) ($listing['category_label'] ?? '')
+    );
+    if (array_key_exists($key, $cache)) {
+        return $cache[$key];
+    }
+
+    $file = __DIR__ . '/market/ai_memory.php';
+    if (is_file($file)) {
+        require_once $file;
+    }
+    if (!function_exists('ai_memory_get') || !function_exists('ai_memory_scope_for_listing')) {
+        return $cache[$key] = [];
+    }
+
+    try {
+        $scope    = ai_memory_scope_for_listing($listing);
+        $mem      = ai_memory_get($scope);
+        if (!$mem) {
+            return $cache[$key] = [];
+        }
+        $summary  = trim((string) ($mem['summary'] ?? ''));
+        $insights = is_array($mem['insights'] ?? null) ? $mem['insights'] : [];
+        if ($summary === '' && $insights === []) {
+            return $cache[$key] = [];
+        }
+        return $cache[$key] = [
+            'scope'    => $scope,
+            'label'    => function_exists('ai_memory_scope_label') ? ai_memory_scope_label($scope) : $scope,
+            'summary'  => mb_substr($summary, 0, 700),
+            'insights' => array_slice($insights, 0, 8),
+            'samples'  => (int) ($mem['sample_count'] ?? 0),
+        ];
+    } catch (Throwable $e) {
+        return $cache[$key] = [];
+    }
+}
+
+/**
+ * ثبت یک تخمین واقعی در لاگ حافظه (مصرف‌کننده: api/ai_estimate_log.php).
+ *
+ * @param array<string,mixed> $listing
+ * @param array<string,mixed> $result {value,range_low,range_high,confidence,ai_source}
+ */
+function ai_estimate_log(array $listing, array $result, ?int $userId = null): bool {
+    $file = __DIR__ . '/market/ai_memory.php';
+    if (is_file($file)) {
+        require_once $file;
+    }
+    if (!function_exists('ai_memory_log_insert')) {
+        return false;
+    }
+
+    try {
+        $market = ai_market_context($listing);
+        $logId  = ai_memory_log_insert([
+            'scope'          => function_exists('ai_memory_scope_for_listing') ? ai_memory_scope_for_listing($listing) : 'general',
+            'category_id'    => (int) ($listing['category_id'] ?? 0),
+            'category_label' => (string) ($listing['category_label'] ?? ''),
+            'title'          => (string) ($listing['title'] ?? ''),
+            'description'    => (string) ($listing['description'] ?? ''),
+            'condition'      => (string) ($listing['condition'] ?? ''),
+            'city'           => (string) ($listing['city'] ?? ''),
+            'est_value'      => (int) ($result['value'] ?? 0),
+            'est_low'        => (int) ($result['range_low'] ?? 0),
+            'est_high'       => (int) ($result['range_high'] ?? 0),
+            'confidence'     => (int) ($result['confidence'] ?? 0),
+            'ai_source'      => (string) ($result['ai_source'] ?? ''),
+            'market_group'   => (string) ($market['group'] ?? ''),
+            'market_count'   => (int) ($market['count'] ?? 0),
+            'market_stats'   => is_array($market['stats'] ?? null) ? $market['stats'] : null,
+            'user_id'        => $userId,
+        ]);
+        return $logId !== null;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+/**
+ * Build pricing mode payload (listing only) for LLM.
+ *
+ * هیچ داده‌ی بازار/حافظه‌ای سمت سرور پیش‌واکشی نمی‌شود؛ خودِ هوش مصنوعی با ابزار
+ * query_market_data داده را اول از دیتابیس بازار سواَپین (swaapin_market) می‌خواند.
  *
  * @return array{listing:array,context:array}
  */
 function ai_pricing_build_payload(array $listing, array $similarItems = []): array {
-    $similarTrim = array_slice($similarItems, 0, 3);
-    $similar = array_map(static function ($row) {
-        return [
-            't' => mb_substr((string)($row['title'] ?? ''), 0, 70),
-            'c' => (string)($row['condition'] ?? ''),
-            'v' => (int)($row['estimated_value'] ?? 0),
-        ];
-    }, $similarTrim);
+    $titleRaw       = trim((string)($listing['title'] ?? ''));
+    $descriptionRaw = trim((string)($listing['description'] ?? ''));
+    $categoryLabel  = (string) ($listing['category_label'] ?? $listing['category'] ?? '');
 
-    $categoryId = (int) ($listing['category_id'] ?? 0);
-    $catStats   = ai_category_stats($categoryId);
+    // تشخیص دسته از عنوان و توضیحات برای وقتی که کاربر/کلاینت دسته‌ی معتبری نفرستاده است.
+    $retFile = __DIR__ . '/market/retriever.php';
+    if (!function_exists('market_detect_group') && is_readable($retFile)) {
+        require_once $retFile;
+    }
+    $groupHint = function_exists('market_detect_group')
+        ? (string) market_detect_group($titleRaw . ' ' . $descriptionRaw)
+        : '';
+    if (($categoryLabel === '' || $categoryLabel === 'عمومی')
+        && $groupHint !== '' && function_exists('market_group_label')) {
+        $categoryLabel = (string) market_group_label($groupHint);
+    }
 
-    $titleShort       = mb_substr(trim((string)($listing['title'] ?? '')), 0, 120);
-    $descriptionShort = trim(preg_replace('/\s+/', ' ', (string)($listing['description'] ?? '')));
+    $titleShort       = mb_substr($titleRaw, 0, 120);
+    $descriptionShort = trim(preg_replace('/\s+/', ' ', $descriptionRaw));
     if (mb_strlen($descriptionShort) > 220) {
         $descriptionShort = mb_substr($descriptionShort, 0, 220) . '...';
+    }
+
+    $context = [
+        'demand' => (string)($listing['demand_level'] ?? 'medium'),
+        'unit'   => (string)CREDIT_UNIT,
+    ];
+    if ($groupHint !== '') {
+        $context['category_group_hint'] = $groupHint;
     }
 
     return [
         'listing' => [
             'title'       => $titleShort,
             'description' => $descriptionShort,
-            'category'    => mb_substr((string)($listing['category_label'] ?? $listing['category'] ?? ''), 0, 80),
+            'category'    => mb_substr($categoryLabel, 0, 80),
             'condition'   => (string)($listing['condition'] ?? 'good'),
         ],
-        'context' => [
-            'similar' => $similar,
-            'demand'  => (string)($listing['demand_level'] ?? 'medium'),
-            'unit'    => (string)CREDIT_UNIT,
-            'stats'   => [
-                'n'   => (int)$catStats['total_listings'],
-                'avg' => (int)$catStats['avg_value'],
-                'med' => (int)$catStats['median_value'],
-                'p25' => (int)$catStats['p25'],
-                'p75' => (int)$catStats['p75'],
-            ],
-        ],
+        'context' => $context,
     ];
 }
 
@@ -790,7 +930,8 @@ function ai_pricing_build_messages(array $listing, array $similarItems = []): ar
 }
 
 /**
- * Messages for Gemini + Google Search grounding (Divar / Digikala first).
+ * Messages for Gemini pricing — sواَپین's own market DB (swaapin_market) is the
+ * first-priority source, fetched by the model itself via the query_market_data tool.
  *
  * @return list<array{role:string,content:string}>
  */
@@ -798,7 +939,7 @@ function ai_pricing_build_gemini_messages(array $listing, array $similarItems = 
     $payload = ai_pricing_build_payload($listing, $similarItems);
     $system  = ai_pricing_system_prompt();
     if ($system === '') {
-        $system = 'Estimate used-item Toman prices in Iran from Divar, then Digikala, then Google. JSON only.';
+        $system = 'Estimate used-item Toman prices in Iran. FIRST query Swapin\'s own market database via the query_market_data tool, then use web/general knowledge only as secondary. JSON only.';
     }
     return [
         ['role' => 'system', 'content' => $system],
@@ -806,7 +947,7 @@ function ai_pricing_build_gemini_messages(array $listing, array $similarItems = 
             'task'                 => 'estimate_used_item_price_iran',
             'listing'              => $payload['listing'],
             'internal_market_hint' => $payload['context'],
-            'search_priority'      => ['divar.ir', 'digikala.com', 'google'],
+            'search_priority'      => ['swaapin_market', 'web'],
         ], JSON_UNESCAPED_UNICODE)],
     ];
 }
@@ -831,11 +972,11 @@ function ai_price_listing(array $listing, array $similarItems = []): ?array {
                 'condition'   => $payload['listing']['condition'],
             ],
             'context' => [
-                'demand' => $payload['context']['demand'],
-                'unit'   => $payload['context']['unit'],
+                'demand' => $payload['context']['demand'] ?? 'medium',
+                'unit'   => $payload['context']['unit'] ?? (string) CREDIT_UNIT,
                 'stats'  => [
-                    'n'   => $payload['context']['stats']['n'],
-                    'avg' => $payload['context']['stats']['avg'],
+                    'n'   => $payload['context']['stats']['n'] ?? 0,
+                    'avg' => $payload['context']['stats']['avg'] ?? 0,
                 ],
             ],
         ];
@@ -944,8 +1085,19 @@ function ai_price_listing(array $listing, array $similarItems = []): ?array {
     if ($uncertain) {
         $reasons[] = 'اطمینان پایین — محدوده تقریبی است؛ در صورت نیاز مقدار را دستی تنظیم کنید.';
     }
-    if (!empty($similar)) {
-        $reasons[] = 'مقایسه با ' . count($similar) . ' آگهی مشابه در همین دسته';
+    if (!empty($similarItems)) {
+        $reasons[] = 'مقایسه با ' . count($similarItems) . ' آگهی مشابه در همین دسته';
+    }
+    $marketInfo = is_array($payload['context']['market'] ?? null) ? $payload['context']['market'] : [];
+    if (!empty($marketInfo['count'])) {
+        $label = (string) ($marketInfo['group_label'] ?? '');
+        $reasons[] = 'مقایسه با ' . (int) $marketInfo['count'] . ' آگهی مرجع بازار' . ($label !== '' ? ' (' . $label . ')' : '');
+    }
+    $memoryInfo = is_array($payload['context']['memory'] ?? null) ? $payload['context']['memory'] : [];
+    if (!empty($memoryInfo['samples'])) {
+        $label = (string) ($memoryInfo['label'] ?? '');
+        $reasons[] = 'با تکیه بر حافظه‌ی ' . (int) $memoryInfo['samples'] . ' تخمین قبلی'
+            . ($label !== '' ? ' در ' . $label : '');
     }
 
     return [
@@ -1150,7 +1302,7 @@ function ai_match_rules_only(int $userId, ?int $listingId = null, int $limit = 8
 }
 
 /**
- * AI Matching Engine — ranks rule-filtered candidates via Groq/OpenRouter.
+ * AI Matching Engine — ranks rule-filtered candidates via Gemini.
  *
  * @return array{matches:array,user_listing:array|null,source:string}
  */
@@ -1311,19 +1463,16 @@ function ai_match_clear_cache(int $userId): void {
 }
 
 function ai_source_is_ai(string $source): bool {
-    return in_array($source, ['gemini', 'groq', 'openrouter', 'ai', 'assistant'], true);
+    return in_array($source, ['gemini', 'ai', 'assistant'], true);
 }
 
-/** Public-facing label — never expose vendor names (Groq/OpenRouter). */
+/** Public-facing label — never expose provider names. */
 function ai_public_mode(?string $internal): string {
     return ai_source_is_ai($internal ?? '') ? 'assistant' : 'system';
 }
 
 function ai_sanitize_pricing_for_client(array $result): array {
     unset($result['ai_source']);
-    if (isset($result['note']) && str_contains($result['note'], 'Groq')) {
-        $result['note'] = 'ارزش‌گذاری هوشمند سواَپین بر اساس مشخصات و آگهی‌های مشابه.';
-    }
     return $result;
 }
 

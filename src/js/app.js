@@ -48,14 +48,7 @@ function swaapinAiContentFromCompletion(body) {
   return String(text).trim();
 }
 
-function swaapinAiContentFromGemini(body) {
-  const parts = body && body.candidates && body.candidates[0]
-    && body.candidates[0].content && body.candidates[0].content.parts;
-  if (!Array.isArray(parts)) return '';
-  return parts.map(p => (p && p.text) ? String(p.text) : '').join('').trim();
-}
-
-function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSearch) {
+function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSearch, tools) {
   let systemText = '';
   const contents = [];
   (messages || []).forEach(m => {
@@ -80,48 +73,129 @@ function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSear
   if (systemText) {
     body.systemInstruction = { parts: [{ text: systemText }] };
   }
+  const toolDefs = [];
   if (useSearch) {
-    body.tools = [{ google_search: {} }];
+    toolDefs.push({ google_search: {} });
+  }
+  if (Array.isArray(tools) && tools.length) {
+    toolDefs.push({ functionDeclarations: tools });
+  }
+  if (toolDefs.length) {
+    body.tools = toolDefs;
   }
   return body;
 }
 
-async function swaapinProviderGeminiOnce(provider, messages, temperature, maxTokens) {
-  const headers = Object.assign({
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-  }, provider.headers || {});
-  const res = await fetch(provider.url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify(swaapinGeminiBodyFromMessages(
-      messages,
-      temperature,
-      maxTokens,
-      provider.google_search !== false
-    )),
-  });
-  let body = null;
-  try { body = await res.json(); } catch { body = null; }
-  if (!res.ok) {
-    throw new Error((provider.id || 'gemini') + '_http_' + res.status);
+/**
+ * اجرای ابزار «کوئری دیتابیس بازار» برای function calling.
+ * فقط ورودی ساختاریافته می‌فرستد؛ هیچ SQL خامی به سرور نمی‌رود.
+ */
+async function swaapinQueryMarketData(appUrl, args) {
+  try {
+    const a = args || {};
+    const fd = new FormData();
+    fd.append('category_group', String(a.category_group || ''));
+    fd.append('query', String(a.query || ''));
+    fd.append('city', String(a.city || ''));
+    fd.append('min_price', String(Number(a.min_price) || 0));
+    fd.append('max_price', String(Number(a.max_price) || 0));
+    fd.append('max_age_days', String(Number(a.max_age_days) || 120));
+    fd.append('limit', String(Number(a.limit) || 15));
+    if (typeof appendCsrf === 'function') appendCsrf(fd);
+    const res = await fetch(appUrl + '/api/ai_market_query.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin',
+      headers: (typeof withCsrfHeaders === 'function') ? withCsrfHeaders() : {},
+    });
+    const data = await res.json().catch(() => null);
+    if (!data || data.ok !== true) {
+      return { ok: false, error: (data && data.error) || 'query_failed' };
+    }
+    return data;
+  } catch (_e) {
+    return { ok: false, error: 'query_request_failed' };
   }
-  const content = swaapinAiContentFromGemini(body);
-  if (!content) throw new Error('empty_completion');
-  return { content: content, provider: provider.id || 'gemini' };
 }
 
-async function swaapinProviderChatOnce(provider, messages, temperature, maxTokens) {
+async function swaapinProviderGeminiOnce(provider, messages, temperature, maxTokens, appUrl) {
+  const headers = Object.assign({
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
+  }, provider.headers || {});
+
+  const providerId = provider.id || 'gemini';
+  const tools = Array.isArray(provider.tools) ? provider.tools : [];
+  const body = swaapinGeminiBodyFromMessages(
+    messages,
+    temperature,
+    maxTokens,
+    provider.google_search !== false,
+    tools
+  );
+  const canRunTools = tools.length > 0 && typeof appUrl === 'string' && appUrl !== '';
+
+  let lastText = '';
+  for (let round = 0; round < 5; round++) {
+    const res = await fetch(provider.url, {
+      method: 'POST',
+      headers: headers,
+      body: JSON.stringify(body),
+    });
+    let respBody = null;
+    try { respBody = await res.json(); } catch { respBody = null; }
+    if (!res.ok) {
+      throw new Error(providerId + '_http_' + res.status);
+    }
+
+    const candidate = respBody && respBody.candidates && respBody.candidates[0];
+    const parts = candidate && candidate.content && candidate.content.parts;
+    if (!Array.isArray(parts)) throw new Error('empty_completion');
+
+    const text = parts.map(p => (p && p.text) ? String(p.text) : '').join('').trim();
+    if (text) lastText = text;
+
+    const fnCalls = parts.filter(p => p && p.functionCall);
+    if (fnCalls.length === 0) {
+      if (!lastText) throw new Error('empty_completion');
+      return { content: lastText, provider: providerId };
+    }
+    if (!canRunTools) {
+      if (lastText) return { content: lastText, provider: providerId };
+      throw new Error('tool_loop_unavailable');
+    }
+
+    // بازگرداندن نوبت مدل (همان‌طور که آمده) + پاسخ ابزارها
+    body.contents.push(candidate.content);
+    const respParts = [];
+    for (const fc of fnCalls) {
+      const name = (fc.functionCall && fc.functionCall.name) || '';
+      const callArgs = (fc.functionCall && fc.functionCall.args) || {};
+      let result;
+      try {
+        result = (name === 'query_market_data')
+          ? await swaapinQueryMarketData(appUrl, callArgs)
+          : { ok: false, error: 'unknown_tool' };
+      } catch (_e) {
+        result = { ok: false, error: 'tool_execution_failed' };
+      }
+      respParts.push({ functionResponse: { name: name, response: result } });
+    }
+    body.contents.push({ role: 'user', parts: respParts });
+  }
+
+  if (lastText) return { content: lastText, provider: providerId };
+  throw new Error('tool_loop_exhausted');
+}
+
+async function swaapinProviderChatOnce(provider, messages, temperature, maxTokens, appUrl) {
   if ((provider.api || provider.id) === 'gemini') {
-    return swaapinProviderGeminiOnce(provider, provider.messages || messages, temperature, maxTokens);
+    return swaapinProviderGeminiOnce(provider, provider.messages || messages, temperature, maxTokens, appUrl);
   }
   const headers = Object.assign({
     'Content-Type': 'application/json',
     'Accept': 'application/json',
   }, provider.headers || {});
-  if (provider.id === 'openrouter') {
-    headers['HTTP-Referer'] = headers['HTTP-Referer'] || window.location.origin;
-  }
   const res = await fetch(provider.url, {
     method: 'POST',
     headers: headers,
@@ -142,14 +216,14 @@ async function swaapinProviderChatOnce(provider, messages, temperature, maxToken
   return { content: content, provider: provider.id };
 }
 
-async function swaapinBrowserCompleteChat(prepare) {
+async function swaapinBrowserCompleteChat(prepare, appUrl) {
   const providers = Array.isArray(prepare.providers) ? prepare.providers : [];
   const messages = prepare.messages || [];
   const temperature = Number(prepare.temperature) || 0.35;
   const maxTokens = Number(prepare.max_tokens) || 1200;
   for (let i = 0; i < providers.length; i++) {
     try {
-      return await swaapinProviderChatOnce(providers[i], messages, temperature, maxTokens);
+      return await swaapinProviderChatOnce(providers[i], messages, temperature, maxTokens, appUrl);
     } catch (_e) {
       /* next provider — request is from the visitor IP */
     }
@@ -182,12 +256,6 @@ function swaapinFormatCreditLocal(amount) {
   const n = Math.round(Number(amount) || 0);
   const unit = (typeof getCreditUnit === 'function') ? getCreditUnit() : 'تومان';
   return new Intl.NumberFormat('fa-IR').format(n) + ' ' + unit;
-}
-
-/** افزودن یک صفر به اعداد تخمینی ارزش‌گذاری (درخواست کاربر) */
-function swaapinAppendZero(amount) {
-  const n = Number(amount) || 0;
-  return n === 0 ? 0 : Math.round(n * 10);
 }
 
 /** Normalize LLM pricing JSON into UI fields. Returns null if not a pricing payload. */
@@ -265,10 +333,78 @@ function swaapinNormalisePricingFromAi(parsed) {
 }
 
 /**
+ * ثبت تخمین واقعی در حافظه‌ی AI سمت سرور (fire-and-forget).
+ * هیچ‌گاه جریان UI را متوقف/خطا نمی‌کند.
+ */
+function swaapinLogEstimate(appUrl, formData, result) {
+  try {
+    if (!result || !result.ok) return;
+    const value = Number(result.value) || 0;
+    if (value <= 0) return;
+
+    const fd = new FormData();
+    const get = (k) => (formData && typeof formData.get === 'function' ? (formData.get(k) || '') : '');
+    fd.append('title', get('title'));
+    fd.append('description', get('description'));
+    fd.append('condition', get('condition'));
+    fd.append('category_id', get('category_id'));
+    fd.append('city', get('city'));
+    fd.append('value', String(value));
+    fd.append('range_low', String(Number(result.range_low) || 0));
+    fd.append('range_high', String(Number(result.range_high) || 0));
+    fd.append('confidence', String(Number(result.confidence) || 0));
+    fd.append('ai_source', String(result.ai_source || ''));
+    if (typeof appendCsrf === 'function') appendCsrf(fd);
+
+    fetch(appUrl + '/api/ai_estimate_log.php', {
+      method: 'POST',
+      body: fd,
+      credentials: 'same-origin',
+      headers: (typeof withCsrfHeaders === 'function') ? withCsrfHeaders() : {},
+      keepalive: true,
+    }).catch(() => {});
+  } catch (_e) { /* ignore */ }
+}
+
+/**
  * Prepare on server (mode:pricing messages), complete from browser IP.
  * Falls back to prepare.fallback when providers are unreachable.
+ *
+ * Hybrid: برای زیردسته‌های پشتیبانی‌شده، ابتدا موتور تخمین جدید (Pipeline) امتحان می‌شود
+ * (swaapinEstimatePublicFromText). اگر موتور جدید نتوانست (زیردسته پشتیبانی نمی‌شود)،
+ * مسیر قبلی AI ادامه می‌یابد. هیچ قیمت ساختگی تولید نمی‌شود.
  */
 async function swaapinAiValuateFromBrowser(appUrl, formData) {
+  if (typeof swaapinEstimatePublicFromText === 'function') {
+    let eng = null;
+    try {
+      eng = await swaapinEstimatePublicFromText(appUrl, {
+        title: (formData && formData.get ? formData.get('title') : '') || '',
+        description: (formData && formData.get ? formData.get('description') : '') || '',
+        condition: (formData && formData.get ? formData.get('condition') : '') || '',
+      });
+    } catch (_e) {
+      eng = null;
+    }
+    if (eng && eng.handled) {
+      if (eng.ok && eng.data) return eng.data;
+      if (eng.insufficient) {
+        return {
+          ok: false,
+          insufficient: true,
+          value: 0, value_fmt: '',
+          range_low: 0, range_high: 0, range_fmt: '',
+          confidence: 0, uncertain: true,
+          reasons: [eng.message],
+          note: eng.message,
+          ai_source: 'pipeline',
+          engine: 'pipeline',
+          fallback: false,
+        };
+      }
+    }
+  }
+
   appendCsrf(formData);
   const res = await fetch(appUrl + '/api/ai_valuate.php', {
     method: 'POST',
@@ -294,12 +430,13 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
     : null;
 
   if (prepare.type === 'client_prepare') {
-    const done = await swaapinBrowserCompleteChat(prepare);
+    const done = await swaapinBrowserCompleteChat(prepare, appUrl);
     if (done && done.content) {
       const parsed = swaapinExtractJsonFromText(done.content);
       const normalised = swaapinNormalisePricingFromAi(parsed);
       if (normalised) {
         normalised.ai_source = done.provider || normalised.ai_source;
+        swaapinLogEstimate(appUrl, formData, normalised);
         return normalised;
       }
     }
@@ -1124,12 +1261,18 @@ function initConfirmForms() {
 function initNavigateHandlers() {
   document.addEventListener('click', function(e) {
     const clickedInteractive = e.target.closest('a, button, [data-save-toggle], input, select, textarea, label, [data-bs-toggle]');
-    const navEl = e.target.closest('[data-navigate]');
+    const navEl = e.target.closest('[data-navigate], [data-auth-gate]');
     if (!navEl) return;
     if (clickedInteractive && clickedInteractive !== navEl) {
-      if (!clickedInteractive.hasAttribute('data-navigate')) {
+      if (!clickedInteractive.hasAttribute('data-navigate') && !clickedInteractive.hasAttribute('data-auth-gate')) {
         return;
       }
+    }
+    if (navEl.hasAttribute('data-auth-gate')) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = getAppUrl() + '/auth/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
+      return;
     }
     const url = navEl.getAttribute('data-navigate');
     if (!url) return;
@@ -1484,50 +1627,6 @@ function initAiChat() {
       }
     });
 
-    function toFaDigits(s) {
-      return String(s).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-    }
-
-    function formatCreditLocal(amount) {
-      const n = Math.round(Number(amount) || 0);
-      const unit = getCreditUnit ? getCreditUnit() : 'تومان';
-      const formatted = new Intl.NumberFormat('fa-IR').format(n);
-      return formatted + ' ' + unit;
-    }
-
-    function buildValuationFallback(title, desc, cond, catId) {
-      const condMul = { new: 1.0, like_new: 0.88, good: 0.72, fair: 0.58, poor: 0.42 };
-      const mul = condMul[cond] ?? 0.72;
-      let hash = 0;
-      const src = title + '|' + desc + '|' + cond;
-      for (let i = 0; i < src.length; i++) {
-        hash = ((hash << 5) - hash + src.charCodeAt(i)) | 0;
-      }
-      const seedBase = 3500000 + (Math.abs(hash) % 42000000);
-      const base = Math.round(seedBase);
-      const raw = Math.round(base * mul / 100000) * 100000;
-      const value = Math.max(500000, Math.min(raw, 500000000000));
-      const rangeLow  = Math.round(value * 0.88 / 100000) * 100000;
-      const rangeHigh = Math.round(value * 1.12 / 100000) * 100000;
-      return {
-        ok: true,
-        value: value,
-        value_fmt: formatCreditLocal(value),
-        range_low: rangeLow,
-        range_high: rangeHigh,
-        range_fmt: formatCreditLocal(rangeLow) + ' — ' + formatCreditLocal(rangeHigh),
-        confidence: 55,
-        uncertain: true,
-        reasons: [
-          'اتصال دستیار هوشمند برقرار نشد — از تخمین داخلی مرورگر استفاده شد.',
-          'پیشنهاد را فقط راهنما در نظر بگیرید و در صورت نیاز مقدار را دستی تنظیم کنید.',
-        ],
-        note: 'ارزش‌گذاری پشتیبان — دستیار در دسترس نبود.',
-        ai_source: 'fallback_local',
-        fallback: true,
-      };
-    }
-
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       hideError();
@@ -1554,6 +1653,7 @@ function initAiChat() {
       const minDelay = new Promise(r => setTimeout(r, 2800));
 
       let data = null;
+      let errorMsg = '';
 
       try {
         const [valuate] = await Promise.all([
@@ -1562,22 +1662,24 @@ function initAiChat() {
         ]);
         data = valuate;
       } catch (err) {
-        data = buildValuationFallback(title, desc, cond, catId);
-        if (chatMessages) {
-          const msg = err && err.message ? String(err.message) : 'خطای نامشخص';
-          appendBotMsg('خطا در ارزش‌گذاری: ' + msg + ' — از تخمین محلی مرورگر استفاده شد.');
-        }
+        errorMsg = err && err.message ? String(err.message) : 'خطا در ارزش‌گذاری AI.';
       }
 
-      if (!data) {
-        data = buildValuationFallback(title, desc, cond, catId);
+      if (errorMsg || !data) {
+        setLoading(false);
+        showError(errorMsg || 'تخمین قیمت ممکن نشد. لطفاً دوباره تلاش کنید.');
+        return;
       }
 
-      // افزودن یک صفر به اعداد تخمینی نمایش‌داده‌شده
+      // داده‌ی کافی نبود ⇒ پیام صادقانه (بدون قیمت ساختگی).
+      if (data.insufficient) {
+        setLoading(false);
+        showError(data.note || 'داده‌ی کافی برای تخمین این کالا در بازار سواپین موجود نیست.');
+        return;
+      }
+
+      // نمایش اعداد تخمینی (بدون ضریب؛ مقدار واقعی AI)
       if (data) {
-        if (data.value != null)     data.value     = swaapinAppendZero(data.value);
-        if (data.range_low != null) data.range_low = swaapinAppendZero(data.range_low);
-        if (data.range_high != null) data.range_high = swaapinAppendZero(data.range_high);
         if (data.value != null) {
           data.value_fmt = swaapinFormatCreditLocal(data.value);
         }

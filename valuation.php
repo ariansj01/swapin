@@ -446,7 +446,7 @@ render_navbar($user);
   // تابع جهانی app.js هم Gemini و هم OpenAI را پشتیبانی می‌کند؛ از همان استفاده می‌کنیم.
   async function browserCompleteChat(prepare) {
     if (typeof swaapinBrowserCompleteChat !== 'function') return null;
-    try { return await swaapinBrowserCompleteChat(prepare); } catch (_) { return null; }
+    try { return await swaapinBrowserCompleteChat(prepare, APP_URL); } catch (_) { return null; }
   }
 
   const form = document.getElementById('valuation-form');
@@ -489,46 +489,69 @@ render_navbar($user);
     btnLabel.textContent = 'در حال محاسبه قیمت…';
 
     try {
-      const res = await fetch(APP_URL + '/api/ai_estimate_public.php', {
-        method: 'POST', body: fd, credentials: 'same-origin', headers: withCsrfHeaders(),
-      });
-      let prepare;
-      try { prepare = await res.json(); } catch (_) { prepare = { ok: false }; }
-
       let result = null;
-      if (prepare && prepare.ok === true && prepare.type === 'server_result' && prepare.data) {
-        const d = prepare.data;
-        result = {
-          value: Number(d.mid) || 0,
-          range_low: Number(d.min) || 0,
-          range_high: Number(d.max) || 0,
-          note: String(d.note || ''),
-        };
-        if (result.value <= 0 && (result.range_low > 0 || result.range_high > 0)) {
-          result.value = Math.round(((result.range_low || 0) + (result.range_high || 0)) / 2);
-        }
-      } else if (prepare && prepare.ok === true && prepare.type === 'client_prepare') {
-        const done = await browserCompleteChat(prepare);
-        if (done && done.content) {
-          result = normalizePricingFromAi(extractJsonFromText(done.content));
-        }
-        if (!result && prepare.fallback && typeof prepare.fallback === 'object') {
-          const fb = prepare.fallback;
-          if (Number(fb.mid) > 0 || Number(fb.min) > 0 || Number(fb.max) > 0) {
-            result = {
-              value: Number(fb.mid) || Math.round(((Number(fb.min) || 0) + (Number(fb.max) || 0)) / 2),
-              range_low: Number(fb.min) || 0,
-              range_high: Number(fb.max) || 0,
-              note: String(fb.note || ''),
-            };
+
+      // ۱) موتور تخمین جدید (Pipeline) برای زیردسته‌های پشتیبانی‌شده.
+      if (typeof swaapinEstimatePublicFromText === 'function') {
+        let eng = null;
+        try {
+          eng = await swaapinEstimatePublicFromText(APP_URL, {
+            title: title,
+            description: description,
+            condition: 'used'
+          });
+        } catch (_) { eng = null; }
+        if (eng && eng.handled) {
+          if (eng.ok && eng.data) {
+            result = eng.data;
+          } else if (eng.insufficient) {
+            throw new Error(eng.message || 'داده‌ی کافی برای تخمین این کالا در دسترس نیست.');
           }
         }
-      } else if (prepare && prepare.error === 'rate_limited') {
-        throw new Error('درخواست‌های زیادی ارسال شده. لطفاً کمی بعد دوباره تلاش کن.');
-      } else if (prepare && prepare.ok === false && prepare.msg) {
-        throw new Error(String(prepare.msg));
-      } else if (!res.ok) {
-        throw new Error('خطا در برقراری ارتباط. کد ' + res.status);
+      }
+
+      // ۲) مسیر قبلی AI (دسته‌های غیرپشتیبان یا موتور جدید خاموش).
+      if (!result) {
+        const res = await fetch(APP_URL + '/api/ai_estimate_public.php', {
+          method: 'POST', body: fd, credentials: 'same-origin', headers: withCsrfHeaders(),
+        });
+        let prepare;
+        try { prepare = await res.json(); } catch (_) { prepare = { ok: false }; }
+
+        if (prepare && prepare.ok === true && prepare.type === 'server_result' && prepare.data) {
+          const d = prepare.data;
+          result = {
+            value: Number(d.mid) || 0,
+            range_low: Number(d.min) || 0,
+            range_high: Number(d.max) || 0,
+            note: String(d.note || ''),
+          };
+          if (result.value <= 0 && (result.range_low > 0 || result.range_high > 0)) {
+            result.value = Math.round(((result.range_low || 0) + (result.range_high || 0)) / 2);
+          }
+        } else if (prepare && prepare.ok === true && prepare.type === 'client_prepare') {
+          const done = await browserCompleteChat(prepare);
+          if (done && done.content) {
+            result = normalizePricingFromAi(extractJsonFromText(done.content));
+          }
+          if (!result && prepare.fallback && typeof prepare.fallback === 'object') {
+            const fb = prepare.fallback;
+            if (Number(fb.mid) > 0 || Number(fb.min) > 0 || Number(fb.max) > 0) {
+              result = {
+                value: Number(fb.mid) || Math.round(((Number(fb.min) || 0) + (Number(fb.max) || 0)) / 2),
+                range_low: Number(fb.min) || 0,
+                range_high: Number(fb.max) || 0,
+                note: String(fb.note || ''),
+              };
+            }
+          }
+        } else if (prepare && prepare.error === 'rate_limited') {
+          throw new Error('درخواست‌های زیادی ارسال شده. لطفاً کمی بعد دوباره تلاش کن.');
+        } else if (prepare && prepare.ok === false && prepare.msg) {
+          throw new Error(String(prepare.msg));
+        } else if (!res.ok) {
+          throw new Error('خطا در برقراری ارتباط. کد ' + res.status);
+        }
       }
 
       if (!result || (!result.value && !result.range_low && !result.range_high)) {

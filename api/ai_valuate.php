@@ -69,7 +69,7 @@ if (empty($providers)) {
     exit;
 }
 
-// Server IP is often blocked (403) by Groq/OpenRouter; same as chat:
+// Server IP is often blocked (403) by AI providers; same as chat:
 // prepare mode:pricing messages here, complete from the visitor browser.
 $fallback = ai_sanitize_pricing_for_client(ai_price_listing_fallback($listing));
 

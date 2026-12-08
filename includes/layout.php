@@ -724,12 +724,14 @@ HTML;
         echo '<script defer src="' . $url . '/src/js/push-alerts.js?v=' . (@filemtime(__DIR__ . '/../src/js/push-alerts.js') ?: time()) . '"></script>';
     }
     $appJsVer = @filemtime(__DIR__ . '/../src/js/app.js') ?: time();
+    $estimatePublicVer = @filemtime(__DIR__ . '/../src/js/estimate-public.js') ?: time();
     $pwaDetVer = @filemtime(__DIR__ . '/../src/js/pwa/platform-detector.js') ?: time();
     $pwaCoreVer = @filemtime(__DIR__ . '/../src/js/pwa/pwa-core.js') ?: time();
     $pwaAndroidVer = @filemtime(__DIR__ . '/../src/js/pwa/pwa-android.js') ?: time();
     $pwaIosVer = @filemtime(__DIR__ . '/../src/js/pwa/pwa-ios.js') ?: time();
     echo <<<HTML
 <script defer src="{$url}/src/js/app.js?v={$appJsVer}"></script>
+<script defer src="{$url}/src/js/estimate-public.js?v={$estimatePublicVer}"></script>
 <script defer src="{$url}/src/js/pwa/platform-detector.js?v={$pwaDetVer}"></script>
 <script defer src="{$url}/src/js/pwa/pwa-core.js?v={$pwaCoreVer}"></script>
 <script>
@@ -841,12 +843,14 @@ HTML;
         echo '<script defer src="' . $url . '/src/js/push-alerts.js?v=' . (@filemtime(__DIR__ . '/../src/js/push-alerts.js') ?: time()) . '"></script>';
     }
     $appJsVer = @filemtime(__DIR__ . '/../src/js/app.js') ?: time();
+    $estimatePublicVer = @filemtime(__DIR__ . '/../src/js/estimate-public.js') ?: time();
     $pwaDetVer = @filemtime(__DIR__ . '/../src/js/pwa/platform-detector.js') ?: time();
     $pwaCoreVer = @filemtime(__DIR__ . '/../src/js/pwa/pwa-core.js') ?: time();
     $pwaAndroidVer = @filemtime(__DIR__ . '/../src/js/pwa/pwa-android.js') ?: time();
     $pwaIosVer = @filemtime(__DIR__ . '/../src/js/pwa/pwa-ios.js') ?: time();
     echo <<<HTML
 <script defer src="{$url}/src/js/app.js?v={$appJsVer}"></script>
+<script defer src="{$url}/src/js/estimate-public.js?v={$estimatePublicVer}"></script>
 <script defer src="{$url}/src/js/pwa/platform-detector.js?v={$pwaDetVer}"></script>
 <script defer src="{$url}/src/js/pwa/pwa-core.js?v={$pwaCoreVer}"></script>
 <script>

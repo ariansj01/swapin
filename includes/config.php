@@ -2738,6 +2738,19 @@ if (!defined('AI_VALUATE_USER_LIMIT')) {
 if (!defined('AI_VALUATE_USER_WINDOW')) {
     define('AI_VALUATE_USER_WINDOW', 900);
 }
+
+// Barchin (برچین) — کلید جمع‌آوری آگهی‌های دیوار از barchin_secrets.php یا ENV
+$barchinSecretsPath = __DIR__ . '/barchin_secrets.php';
+if (file_exists($barchinSecretsPath)) {
+    require_once $barchinSecretsPath;
+}
+if (!defined('BARCHIN_API_KEY')) {
+    $_swapinBarchinKey = getenv('BARCHIN_API_KEY');
+    define('BARCHIN_API_KEY', ($_swapinBarchinKey !== false && $_swapinBarchinKey !== '') ? $_swapinBarchinKey : '');
+}
+if (!defined('BARCHIN_API_BASE')) {
+    define('BARCHIN_API_BASE', 'https://barchin.net/api');
+}
 if (!defined('LISTING_NEARBY_DEFAULT_RADIUS_KM')) {
     define('LISTING_NEARBY_DEFAULT_RADIUS_KM', 15.0);
 }
