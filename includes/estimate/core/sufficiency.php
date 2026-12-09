@@ -24,6 +24,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/text.php';
 require_once __DIR__ . '/quality.php';
+require_once __DIR__ . '/features.php';
 
 if (!function_exists('estimate_sufficiency_cfg')) {
     /** خواندن یک مسیر تنظیمات Sufficiency (زیر core.sufficiency). */
@@ -136,12 +137,38 @@ if (!function_exists('estimate_sufficiency_feature_match')) {
      * @param list<array<string,mixed>> $results
      * @param list<string> $keyFeatures
      */
-    function estimate_sufficiency_feature_match(array $query, array $results, array $keyFeatures): ?float
+    function estimate_sufficiency_feature_match(array $query, array $results, array $keyFeatures, string $category = 'generic'): ?float
     {
         $n = count($results);
         if ($n === 0) {
             return null;
         }
+
+        if (function_exists('estimate_features_match_score') && $category !== '' && $category !== 'generic') {
+            $sum = 0.0;
+            $count = 0;
+            $qFeats = array_merge($query, is_array($query['features'] ?? null) ? $query['features'] : []);
+            foreach ($results as $r) {
+                if (!is_array($r)) {
+                    continue;
+                }
+                $rBag = [];
+                if (isset($r['features']) && is_array($r['features'])) {
+                    $rBag = $r['features'];
+                } elseif (isset($r['features_json']) && is_array($r['features_json'])) {
+                    $rBag = $r['features_json'];
+                }
+                $match = estimate_features_match_score($category, $qFeats, array_merge($r, $rBag));
+                if ($match['score'] > 0 || $match['matches'] !== []) {
+                    $sum += $match['score'];
+                    $count++;
+                }
+            }
+            if ($count > 0) {
+                return (float) round($sum / $count, 4);
+            }
+        }
+
         $ratios = [];
         foreach ($keyFeatures as $feat) {
             $feat = (string) $feat;
@@ -256,7 +283,7 @@ if (!function_exists('estimate_sufficiency_metrics')) {
             'sample_count'        => $n,
             'avg_similarity'      => $n > 0 ? round($simSum / $n, 2) : 0.0,
             'avg_dqs'             => $n > 0 ? round($dqsSum / $n, 3) : 0.0,
-            'feature_match'       => estimate_sufficiency_feature_match($query, $results, $keyFeatures),
+            'feature_match'       => estimate_sufficiency_feature_match($query, $results, $keyFeatures, (string) ($profile['category'] ?? 'generic')),
             'price_dispersion_cv' => estimate_sufficiency_price_dispersion($results),
             'recency_ratio'       => $dated > 0 ? round($fresh / $dated, 3) : null,
             'dated_count'         => $dated,
@@ -281,6 +308,7 @@ if (!function_exists('estimate_sufficiency_evaluate')) {
         $ratios   = estimate_sufficiency_low_confidence_ratios();
         $nowTs    = isset($opts['now_ts']) ? (int) $opts['now_ts'] : time();
 
+        $profile['category'] = $category;
         $m = estimate_sufficiency_metrics($retrieverOutput, $profile, $nowTs);
 
         $minSamples = (int) ($profile['min_valid_samples'] ?? 5);

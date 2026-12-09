@@ -18,6 +18,7 @@ require_once __DIR__ . '/text.php';
 require_once __DIR__ . '/canonical.php';
 require_once __DIR__ . '/dedup.php';
 require_once __DIR__ . '/quality.php';
+require_once __DIR__ . '/features.php';
 require_once __DIR__ . '/../config.php';
 
 if (!function_exists('estimate_generic_cfg')) {
@@ -421,29 +422,48 @@ if (!function_exists('estimate_generic_normalize')) {
         }
 
         // ── Data Quality Score (وزن‌های DQS هسته تغییر نمی‌کنند؛ فقط سیگنال completeness) ──
-        $dqWeights = (array) estimate_generic_cfg($subcategory, 'completeness_field_weights', ['brand' => 1.0, 'model' => 1.0]);
-        $checkVals = [
+        $cat = function_exists('swaapin_estimate_category_of')
+            ? (string) (swaapin_estimate_category_of($subcategory) ?? 'generic')
+            : 'generic';
+        $featBag = array_merge($features, [
             'brand'     => $brandKey,
             'model'     => $canonKey['key'] !== '' ? $canonKey['key'] : ($modelClean !== '' ? $modelClean : null),
             'city'      => $city,
             'condition' => $condition,
-        ];
-        foreach ($features as $f => $v) {
-            if (!array_key_exists((string) $f, $checkVals)) {
-                $checkVals[(string) $f] = $v;
+        ]);
+        $usedFeatureEngine = false;
+        if (function_exists('estimate_features_evaluate_completeness') && $cat !== '') {
+            $fEval = estimate_features_evaluate_completeness($cat, $featBag);
+            if (($fEval['group_scores'] ?? []) !== []) {
+                $completeness = (float) $fEval['score'];
+                $usedFeatureEngine = true;
             }
         }
-        $weightSum = 0.0;
-        $weightHit = 0.0;
-        foreach ($dqWeights as $f => $w) {
-            $w = (float) $w;
-            $weightSum += $w;
-            $v = $checkVals[(string) $f] ?? null;
-            if ($v !== null && $v !== '' && $v !== false) {
-                $weightHit += $w;
+        if (!$usedFeatureEngine) {
+            $dqWeights = (array) estimate_generic_cfg($subcategory, 'completeness_field_weights', ['brand' => 1.0, 'model' => 1.0]);
+            $checkVals = [
+                'brand'     => $brandKey,
+                'model'     => $canonKey['key'] !== '' ? $canonKey['key'] : ($modelClean !== '' ? $modelClean : null),
+                'city'      => $city,
+                'condition' => $condition,
+            ];
+            foreach ($features as $f => $v) {
+                if (!array_key_exists((string) $f, $checkVals)) {
+                    $checkVals[(string) $f] = $v;
+                }
             }
+            $weightSum = 0.0;
+            $weightHit = 0.0;
+            foreach ($dqWeights as $f => $w) {
+                $w = (float) $w;
+                $weightSum += $w;
+                $v = $checkVals[(string) $f] ?? null;
+                if ($v !== null && $v !== '' && $v !== false) {
+                    $weightHit += $w;
+                }
+            }
+            $completeness = $weightSum > 0.0 ? $weightHit / $weightSum : 0.0;
         }
-        $completeness = $weightSum > 0.0 ? $weightHit / $weightSum : 0.0;
 
         $pvMap = (array) estimate_generic_cfg($subcategory, 'price_validity', []);
         $priceValidity = (float) ($pvMap[$priceFlag] ?? 0.0);
