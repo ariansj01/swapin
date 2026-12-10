@@ -23,7 +23,7 @@ $hasStoreTypeCol = db_has_column('users', 'store_type');
 $storeUser = DB::fetch(
     'SELECT id, store_name, store_description, store_banner, avatar, store_address, store_phone,
             store_website, store_instagram, store_telegram, store_opening_hours, store_lat, store_lng,
-            name, rating AS seller_rating, city AS seller_city, created_at, seller_type'
+            name, rating AS seller_rating, rating_count AS seller_rating_count, city AS seller_city, created_at, seller_type'
     . ($hasStoreTypeCol ? ', store_type' : '')
     . ' FROM users
      WHERE store_slug = ? AND (seller_type = "store" OR (store_name IS NOT NULL AND store_name != ""))
@@ -62,8 +62,40 @@ $listings = DB::fetchAll(
 
 $storeListingCount = count($listings);
 
-$title = h($storeUser['store_name'] ?? $storeUser['name']);
-$desc = trim($storeUser['store_description'] ?? '') ?: 'فروشگاه ' . $title . ' در سواَپین';
+// سئو: قالب صفحه فروشگاه طبق شیت «قالب تایتل و H1» — Title: «فروشگاه {نام} در {شهر}»،
+// H1: نام کامل فروشگاه؛ در نبود مکان، قالب کوتاه استفاده میشود و متن وسط کلمه بریده نمیشود.
+$storeName = trim((string)($storeUser['store_name'] ?? '')) ?: trim((string)($storeUser['name'] ?? ''));
+$storeCity = trim((string)($storeUser['seller_city'] ?? ''));
+$storeLocPhrase = $storeCity !== '' ? 'در ' . $storeCity : '';
+
+$fitMeta = static function (array $candidates, int $max): string {
+    $first = '';
+    foreach ($candidates as $cand) {
+        $cand = trim((string) $cand);
+        if ($cand === '') { continue; }
+        if ($first === '') { $first = $cand; }
+        if (mb_strlen($cand) <= $max) { return $cand; }
+    }
+    return $first;
+};
+
+$title = $fitMeta([
+    $storeLocPhrase !== '' ? 'فروشگاه ' . $storeName . ' ' . $storeLocPhrase : '',
+    'فروشگاه ' . $storeName,
+], 60);
+$h1 = $storeName;
+if ($storeListingCount > 0) {
+    $descLead = $storeLocPhrase !== '' ? 'آگهیهای ' . $storeName . ' ' . $storeLocPhrase : 'آگهیهای ' . $storeName;
+    $desc = $fitMeta([
+        $descLead . ': ' . fmt_num($storeListingCount) . ' کالا برای فروش و معاوضه.',
+        $descLead . ' در سواپین.',
+    ], 150);
+} else {
+    $desc = $fitMeta([
+        $storeLocPhrase !== '' ? 'اطلاعات فروشگاه ' . $storeName . ' ' . $storeLocPhrase . ' را در سواپین ببینید.' : '',
+        'اطلاعات فروشگاه ' . $storeName . ' را در سواپین ببینید.',
+    ], 150);
+}
 $canonical = APP_URL . '/shop/' . $slug;
 
 // قانون A11: فروشگاه فقط با حداقل ۶ آگهی فعال ایندکس می‌شود؛ پس از اولین ایندکس
@@ -81,32 +113,47 @@ if (!empty($storeUser['store_banner'])) {
     $ogImage = $isExternal ? $storeUser['avatar'] : UPLOAD_URL . $storeUser['avatar'];
 }
 
+// امتیاز ساختاریافته فقط با امتیاز واقعی (دارای تعداد نظرات) و مقدار در بازهٔ معتبر ۱ تا ۵ ثبت میشود.
+// فروشگاه بدون امتیاز واقعی هیچ aggregateRating نمیگیرد تا خطای «Review snippets» ندهد.
+$storeRatingCount = (int)($storeUser['seller_rating_count'] ?? 0);
+$storeRatingValue = (float)($storeUser['seller_rating'] ?? 0);
+$storeAggregateRating = null;
+if ($storeRatingCount > 0 && $storeRatingValue > 0) {
+    $storeAggregateRating = [
+        '@type'       => 'AggregateRating',
+        'ratingValue' => round(max(1.0, min(5.0, $storeRatingValue)), 1),
+        'bestRating'  => 5,
+        'worstRating' => 1,
+        'ratingCount' => $storeRatingCount,
+    ];
+}
+
+$storeJsonLd = [
+    '@context' => 'https://schema.org',
+    '@type'    => 'Store',
+    'name'     => $storeUser['store_name'] ?? $storeUser['name'],
+    'description' => $storeUser['store_description'] ?? '',
+    'url'      => $canonical,
+    'telephone' => $storeUser['store_phone'] ?? '',
+    'address'   => $storeUser['store_address'] ?? '',
+    'image'     => $ogImage,
+    'geo'       => (!empty($storeUser['store_lat']) && !empty($storeUser['store_lng'])) ? [
+        '@type'     => 'GeoCoordinates',
+        'latitude'  => (float)$storeUser['store_lat'],
+        'longitude' => (float)$storeUser['store_lng'],
+    ] : null,
+    'openingHours' => $storeUser['store_opening_hours'] ?? '',
+];
+if ($storeAggregateRating !== null) {
+    $storeJsonLd['aggregateRating'] = $storeAggregateRating;
+}
+
 render_head($title, $desc, [
     'canonical' => $canonical,
     'robots'    => $robotsMeta,
     'og_type'   => 'profile',
     'og_image'  => $ogImage,
-    'json_ld'   => [
-        '@context' => 'https://schema.org',
-        '@type'    => 'Store',
-        'name'     => $storeUser['store_name'] ?? $storeUser['name'],
-        'description' => $storeUser['store_description'] ?? '',
-        'url'      => $canonical,
-        'telephone' => $storeUser['store_phone'] ?? '',
-        'address'   => $storeUser['store_address'] ?? '',
-        'image'     => $ogImage,
-        'geo'       => (!empty($storeUser['store_lat']) && !empty($storeUser['store_lng'])) ? [
-            '@type'     => 'GeoCoordinates',
-            'latitude'  => (float)$storeUser['store_lat'],
-            'longitude' => (float)$storeUser['store_lng'],
-        ] : null,
-        'openingHours' => $storeUser['store_opening_hours'] ?? '',
-        'aggregateRating' => !empty($storeUser['seller_rating']) ? [
-            '@type' => 'AggregateRating',
-            'ratingValue' => (float)$storeUser['seller_rating'],
-            'bestRating'  => 5,
-        ] : null,
-    ],
+    'json_ld'   => $storeJsonLd,
 ]);
 
 render_navbar($user);
@@ -142,7 +189,7 @@ if (!empty($storeUser['store_banner'])) {
                 </div>
                 <div class="store-profile-header__info">
                     <div class="d-flex align-center gap-2 flex-wrap mb-2">
-                        <h1 class="store-profile__name mb-0"><?= h($storeUser['store_name'] ?? $storeUser['name']) ?></h1>
+                        <h1 class="store-profile__name mb-0"><?= h($h1) ?></h1>
                         <?php if (is_store_seller($storeUser)): ?>
                         <span class="badge badge-success" title="فروشنده تاییدشده">
                             <i class="bi bi-patch-check-fill"></i> تاییدشده

@@ -11,8 +11,8 @@ $apkAvailable = is_file(__DIR__ . '/downloads/swaapin.apk');
 $bazaarUrl    = 'https://cafebazaar.ir/app/ir.swaapin.mobile';
 
 render_head(
-    'دانلود برنامه سواَپین | اپلیکیشن اندروید و نسخه وب',
-    'دانلود برنامه سواَپین — دانلود مستقیم APK، دانلود از کافه‌بازار و نصب نسخه وب (PWA). اپلیکیشن اندروید سواَپین برای معاوضه سریع‌تر کالا.',
+    'دانلود برنامه سواپین',
+    'روش‌های نصب اپلیکیشن سواپین را ببینید و نسخه متناسب با دستگاهتان را انتخاب کنید.',
     ['canonical' => APP_URL . '/app']
 );
 render_navbar($user);
@@ -25,7 +25,7 @@ render_navbar($user);
       <div style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,var(--primary),var(--accent));margin-bottom:var(--sp-3)">
         <i class="bi bi-phone" style="font-size:2rem;color:#fff"></i>
       </div>
-      <h1 style="font-size:1.75rem;margin:0 0 var(--sp-2)">دانلود اپلیکیشن سواَپین</h1>
+      <h1 style="font-size:1.75rem;margin:0 0 var(--sp-2)">دانلود اپلیکیشن سواپین</h1>
       <p style="color:var(--text-muted);line-height:1.8;margin:0">
         اپلیکیشن سواَپین را از هر روشی که راحت‌ترید نصب کنید؛ تجربه‌ای سریع‌تر و روان‌تر برای معاوضه کالا.
       </p>

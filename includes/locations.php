@@ -421,6 +421,59 @@ function swaapin_location_url(array $location): string {
 }
 
 /**
+ * زنجیرهٔ مکانیِ یک مکان از ریشه تا خودش (سند — بخش ۱۰: بردکرامب).
+ * خروجی: آرایهٔ ردیف‌های locations از بالاترین سطح (country) تا خودِ مکان.
+ */
+function swaapin_location_ancestors(array $location): array {
+    $chain  = [];
+    $cur    = $location;
+    $safety = 6;
+    while ($cur && $safety-- > 0) {
+        array_unshift($chain, $cur);
+        $pid = (int) ($cur['parent_id'] ?? 0);
+        if ($pid <= 0) {
+            break;
+        }
+        try {
+            $parent = DB::fetch('SELECT * FROM locations WHERE id = ? AND is_active = 1 LIMIT 1', [$pid]);
+        } catch (Throwable $e) {
+            break;
+        }
+        if (!$parent) {
+            break;
+        }
+        $cur = $parent;
+    }
+    return $chain;
+}
+
+/**
+ * مسیر مکانی برای بردکرامب: زنجیرهٔ والدها بدون سطح کشور و بدون استانِ هم‌نامِ شهر.
+ * مثال: شهر «تهران» → [تهران] (نه [استان تهران, تهران]).
+ */
+function swaapin_location_breadcrumb_trail(array $location): array {
+    $chain = [];
+    foreach (swaapin_location_ancestors($location) as $node) {
+        if ((string) ($node['level'] ?? '') === 'country') {
+            continue;
+        }
+        $chain[] = $node;
+    }
+    $out   = [];
+    $count = count($chain);
+    for ($i = 0; $i < $count; $i++) {
+        $node = $chain[$i];
+        $next = $chain[$i + 1] ?? null;
+        if ((string) ($node['level'] ?? '') === 'province' && $next
+            && (string) $node['name'] === (string) $next['name']) {
+            continue;
+        }
+        $out[] = $node;
+    }
+    return $out;
+}
+
+/**
  * آدرس نهاییِ مکان-محور برای لینک جستجو/فیلتر: /{location}[/{category}]?{qs}
  * جایگزین لینک‌های پارامتری «/iran?city=…» که یک ریدایرکت ۳۰۱ اضافه ایجاد می‌کردند.
  * اگر مکان قابل شناسایی نباشد null برمی‌گرداند تا فراخوان به مسیر قدیمی برگردد.

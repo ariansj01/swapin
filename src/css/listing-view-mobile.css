@@ -318,6 +318,9 @@
     justify-content: center;
     color: var(--lv-navy);
     text-decoration: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
     flex-shrink: 0;
   }
 

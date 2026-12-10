@@ -335,7 +335,7 @@ render_navbar($user);
     </div>
      <div class="hero__content">
       <h1 class="hero__title">
-        <span class="hero__line">سواَپین، پلتفرم هوشمند</span>
+        <span class="hero__line"><?= h(swapin_content_get('hero_title_line_1')) ?></span>
         <span class="hero__line"><?= h(swapin_content_get('hero_title_line_2')) ?></span>
       </h1>
       <p class="hero__subtitle"><?= h(swapin_content_get('hero_subtitle_before')) ?> <span class="hero__gold"><?= h(swapin_content_get('hero_subtitle_highlight')) ?></span> کن</p>
@@ -1169,12 +1169,6 @@ render_navbar($user);
     }
   }
 
-  // افزودن یک صفر به اعداد تخمینی ارزش‌گذاری (درخواست کاربر)
-  function appendZero(amount) {
-    const n = Number(amount) || 0;
-    return n === 0 ? 0 : Math.round(n * 10);
-  }
-
   function getCsrfToken() {
     const inp = document.querySelector('input[name="_csrf"]');
     if (inp && inp.value) return inp.value;
@@ -1401,13 +1395,9 @@ render_navbar($user);
           throw new Error('متاسفانه تخمین قیمت برای این کالا ممکن نشد. لطفاً توضیحات بیشتری وارد کنید.');
         }
 
-        const baseMin = result.range_low || Math.round(result.value * 0.85);
-        const baseMax = result.range_high || Math.round(result.value * 1.15);
-        const baseMid = result.value || Math.round((baseMin + baseMax) / 2);
-        // افزودن یک صفر به اعداد تخمینی نمایش‌داده‌شده
-        const min = appendZero(baseMin);
-        const max = appendZero(baseMax);
-        const mid = appendZero(baseMid);
+        const min = result.range_low || Math.round(result.value * 0.85);
+        const max = result.range_high || Math.round(result.value * 1.15);
+        const mid = result.value || Math.round((min + max) / 2);
 
         estMin.textContent = fmtCreditLocal(min);
         estMax.textContent = fmtCreditLocal(max);

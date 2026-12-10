@@ -442,66 +442,21 @@ if (!function_exists('estimate_retriever_similarity')) {
                 : ('وضعیت نزدیک (' . $qc . ' ↔ ' . $lc . ')');
         }
 
-        // ── سایر مشخصات: ویژگی‌های config زیردسته، وگرنه باتری+RAM (دیجیتال) ──
+        // ── سایر مشخصات (۱۵٪): سلامت باتری + RAM ──
         $otherParts = [];
-        $sub = (string) ($query['subcategory'] ?? '');
-        $cat = (string) ($query['category'] ?? '');
-        $simFeatures = [];
-        if ($sub !== '' && function_exists('swaapin_estimate_subcategory_cfg')) {
-            $rawSim = swaapin_estimate_subcategory_cfg($sub, 'similarity_features', []);
-            $simFeatures = is_array($rawSim) ? $rawSim : [];
-        }
-        $qFeat = (isset($query['features']) && is_array($query['features'])) ? $query['features'] : [];
-        $rowFeat = estimate_retriever_features($row);
-
-        if ($simFeatures !== []) {
-            foreach ($simFeatures as $spec) {
-                if (!is_array($spec) || !isset($spec['field'])) {
-                    continue;
-                }
-                $field = (string) $spec['field'];
-                $qv = $qFeat[$field] ?? ($query[$field] ?? null);
-                $lv = $rowFeat[$field] ?? ($row[$field] ?? null);
-                if ($qv === null || $qv === '' || $lv === null || $lv === '') {
-                    continue;
-                }
-                $mode = (string) ($spec['mode'] ?? 'exact');
-                if ($mode === 'proximity' && is_numeric($qv) && is_numeric($lv)) {
-                    $span = (float) ($spec['span'] ?? 0);
-                    if ($span <= 0) {
-                        continue;
-                    }
-                    $p = max(0.0, 1.0 - (abs((float) $qv - (float) $lv) / $span));
-                } else {
-                    $p = (mb_strtolower(trim((string) $qv)) === mb_strtolower(trim((string) $lv))) ? 1.0 : 0.0;
-                }
-                $otherParts[] = $p;
-                $reasons[] = ($p >= 1.0 ? 'تطابق ' : 'نزدیکی ') . $field . ' (' . round($p * 100) . '٪)';
-            }
-        } elseif (function_exists('estimate_features_match_score') && $cat !== '' && $cat !== 'digital') {
-            $fMatch = estimate_features_match_score($cat, array_merge($query, $qFeat), array_merge($row, $rowFeat));
-            $p = (float) ($fMatch['score'] ?? 0.0);
+        $qbatt = $query['battery_health'] ?? null;
+        $lbatt = estimate_retriever_row_battery($row);
+        if ($qbatt !== null && $lbatt !== null) {
+            $p = 1.0 - (abs((int) $qbatt - (int) $lbatt) / 100.0);
             $otherParts[] = $p;
-            foreach ((array) ($fMatch['matches'] ?? []) as $gn => $gs) {
-                if ((float) $gs > 0) {
-                    $reasons[] = 'تطابق گروه ' . $gn . ' (' . round((float) $gs * 100) . '٪)';
-                }
-            }
-        } else {
-            $qbatt = $query['battery_health'] ?? null;
-            $lbatt = estimate_retriever_row_battery($row);
-            if ($qbatt !== null && $lbatt !== null) {
-                $p = 1.0 - (abs((int) $qbatt - (int) $lbatt) / 100.0);
-                $otherParts[] = $p;
-                $reasons[] = 'سلامت باتری نزدیک (' . $qbatt . '٪ ↔ ' . $lbatt . '٪)';
-            }
-            $qram = $query['ram_gb'] ?? null;
-            $lram = isset($row['ram_gb']) && is_numeric($row['ram_gb']) ? (int) $row['ram_gb'] : null;
-            if ($qram !== null && $lram !== null) {
-                $p = ((int) $qram === (int) $lram) ? 1.0 : 0.0;
-                $otherParts[] = $p;
-                $reasons[] = ((int) $qram === (int) $lram) ? ('RAM یکسان (' . $qram . ')') : ('RAM متفاوت (' . $qram . ' ≠ ' . $lram . ')');
-            }
+            $reasons[] = 'سلامت باتری نزدیک (' . $qbatt . '٪ ↔ ' . $lbatt . '٪)';
+        }
+        $qram = $query['ram_gb'] ?? null;
+        $lram = isset($row['ram_gb']) && is_numeric($row['ram_gb']) ? (int) $row['ram_gb'] : null;
+        if ($qram !== null && $lram !== null) {
+            $p = ((int) $qram === (int) $lram) ? 1.0 : 0.0;
+            $otherParts[] = $p;
+            $reasons[] = ((int) $qram === (int) $lram) ? ('RAM یکسان (' . $qram . ')') : ('RAM متفاوت (' . $qram . ' ≠ ' . $lram . ')');
         }
         if ($otherParts !== []) {
             $p = array_sum($otherParts) / count($otherParts);

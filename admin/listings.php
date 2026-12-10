@@ -3,6 +3,7 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/admin_layout.php';
 require_once __DIR__ . '/../includes/ai_moderation.php';
 require_once __DIR__ . '/../includes/promotion_service.php';
+require_once __DIR__ . '/../includes/seo.php';
 
 $admin = require_admin();
 admin_require_permission('listings');
@@ -41,6 +42,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             admin_set_flash('آگهی با پلن «' . $result['plan_name'] . '» تا ' . persian_date($result['ends_at']) . ' ویژه شد.');
         } catch (Throwable $e) {
             admin_set_flash($e->getMessage(), 'error');
+        }
+    } elseif ($action === 'save_redirect' && $listingId) {
+        // ثبت مقصد ۳۰۱ تأییدشده برای آگهی غیرفعال (سند — Q17).
+        // فقط صفحهٔ مشخص مجاز است؛ صفحهٔ اصلی یا آدرس نامعتبر پذیرفته نمی‌شود.
+        $target = trim((string)($_POST['target_url'] ?? ''));
+        $reason = clean($_POST['reason'] ?? '');
+        $path   = trim((string) parse_url($target, PHP_URL_PATH), '/');
+        $valid  = $target !== '' && mb_strlen($target) <= 255
+            && (str_starts_with($target, '/') || str_starts_with($target, 'http://') || str_starts_with($target, 'https://'))
+            && $path !== '';
+        if (!$valid) {
+            admin_set_flash('مقصد نامعتبر است؛ آدرس باید یک صفحهٔ مشخص (نه صفحهٔ اصلی) و مرتبط باشد.', 'error');
+        } else {
+            try {
+                DB::query(
+                    'INSERT INTO listing_redirects (listing_id, target_url, reason, approved_by)
+                     VALUES (?, ?, ?, ?)
+                     ON DUPLICATE KEY UPDATE target_url = VALUES(target_url), reason = VALUES(reason), approved_by = VALUES(approved_by)',
+                    [$listingId, $target, $reason !== '' ? $reason : null, (int)$admin['id']]
+                );
+                admin_set_flash('مقصد ۳۰۱ برای این آگهی ثبت شد.');
+            } catch (Throwable $e) {
+                admin_set_flash('ثبت مقصد ممکن نشد.', 'error');
+            }
+        }
+    } elseif ($action === 'delete_redirect' && $listingId) {
+        try {
+            DB::query('DELETE FROM listing_redirects WHERE listing_id = ?', [$listingId]);
+            admin_set_flash('مقصد ۳۰۱ حذف شد؛ آگهی پس از پایان مهلت ۴۱۰ خواهد داد.');
+        } catch (Throwable $e) {
+            admin_set_flash('حذف مقصد ممکن نشد.', 'error');
         }
     }
     header('Location: ' . APP_URL . '/admin/listings.php' . ($listingId && $action !== 'delete' ? "?id=$listingId" : ''));
@@ -249,6 +281,48 @@ ob_start();
       <a href="<?= h(listing_url($listing)) ?>" class="btn btn-ghost w-100 mt-3" target="_blank">مشاهده در سایت</a>
     </div>
   </div>
+
+  <?php if (swaapin_listing_is_inactive_status((string) $listing['status'])): ?>
+  <?php $currentRedirect = swaapin_listing_redirect_target((int) $listing['id']); ?>
+  <div class="card" style="border-left:4px solid var(--warning)">
+    <div class="card-header"><h3 style="margin:0;font-size:1rem"><i class="bi bi-signpost-split"></i> مقصد ۳۰۱ (آگهی غیرفعال)</h3></div>
+    <div class="card-body">
+      <p class="fs-sm" style="color:var(--text-muted);margin:0 0 var(--sp-3);line-height:1.8">
+        این آگهی غیرفعال است. تا ۳۰ روز پاسخ ۲۰۰ + noindex می‌دهد و پس از پایان مهلت به‌صورت پیش‌فرض ۴۱۰ خواهد بود.
+        تنها در صورتی که این URL سابقهٔ معتبر کلیک، رتبه یا بک‌لینک داشته باشد و مقصد واقعاً مرتبط و ایندکس‌پذیر باشد،
+        یک مقصد ۳۰۱ ثبت کنید. صفحهٔ اصلی یا دستهٔ نامرتبط مجاز نیست.
+      </p>
+      <?php if ($currentRedirect !== null): ?>
+        <p class="fs-sm" style="margin:0 0 var(--sp-3)">مقصد فعلی: <code dir="ltr"><?= h($currentRedirect) ?></code></p>
+      <?php else: ?>
+        <p class="fs-sm" style="color:var(--text-muted);margin:0 0 var(--sp-3)">در حال حاضر مقصدی ثبت نشده است.</p>
+      <?php endif; ?>
+      <form method="POST">
+        <?= csrf_field() ?>
+        <input type="hidden" name="listing_id" value="<?= $id ?>">
+        <input type="hidden" name="action" value="save_redirect">
+        <div class="form-group">
+          <label class="form-label">آدرس مقصد (مثلاً <code>/tehran/motorcycle</code>)</label>
+          <input type="text" class="form-control" name="target_url" dir="ltr" required
+                 value="<?= $currentRedirect !== null ? h($currentRedirect) : '' ?>" placeholder="/tehran/motorcycle">
+        </div>
+        <div class="form-group">
+          <label class="form-label">دلیل / سابقه (اختیاری)</label>
+          <input type="text" class="form-control" name="reason" placeholder="مثلاً: کلیک و رتبهٔ معتبر در سرچ کنسول">
+        </div>
+        <button type="submit" class="btn btn-primary w-100">ثبت مقصد ۳۰۱</button>
+      </form>
+      <?php if ($currentRedirect !== null): ?>
+      <form method="POST" class="mt-3" onsubmit="return confirm('مقصد ۳۰۱ این آگهی حذف شود؟');">
+        <?= csrf_field() ?>
+        <input type="hidden" name="listing_id" value="<?= $id ?>">
+        <input type="hidden" name="action" value="delete_redirect">
+        <button type="submit" class="btn btn-ghost w-100" style="color:var(--danger);border:1px solid var(--danger)">حذف مقصد</button>
+      </form>
+      <?php endif; ?>
+    </div>
+  </div>
+  <?php endif; ?>
 
   <div class="card">
     <div class="card-header"><h3 style="margin:0;font-size:1rem"><i class="bi bi-award"></i> ویژه‌سازی آگهی</h3></div>

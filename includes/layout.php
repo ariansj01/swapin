@@ -274,7 +274,7 @@ function render_navbar(?array $user = null): void {
     $loggedIn   = $user !== null;
     $GLOBALS['_nav_user'] = $user;
 
-    $city      = clean($_GET['city']      ?? '') ?: 'تهران';
+    $city      = clean($_GET['city']      ?? '');
     $search    = clean($_GET['q']         ?? '');
 
     // Build full hierarchical category tree for multi-level dropdown
@@ -317,18 +317,39 @@ function render_navbar(?array $user = null): void {
         // ['/contact', 'تماس با ما', 'bi-envelope', ''],
     ];
 
-    $cityDisplay = $city ? h($city) : 'انتخاب شهر';
-    $cityHiddenInput = $city ? '<input type="hidden" name="city" value="' . h($city) . '">' : '';
+    // نام مکان هدر باید با صفحهٔ جاری هماهنگ باشد. ابتدا پارامتر ?city= و در نبود آن
+    // مسیر تمیز مکان (loc_slug) خوانده می‌شود؛ صفحهٔ کشور «همه شهرها» نمایش داده می‌شود.
+    $cityLabel = '';
+    if ($city === '' && !empty($_GET['loc_slug']) && function_exists('swaapin_location_by_slug')) {
+        $navLocRow = swaapin_location_by_slug(clean((string) $_GET['loc_slug']));
+        if ($navLocRow) {
+            if ((string) ($navLocRow['level'] ?? '') === 'country') {
+                $cityLabel = 'همه شهرها';
+            } else {
+                $city = (string) $navLocRow['name'];
+            }
+        }
+    }
+    if ($city === '') {
+        $city = 'تهران';
+    }
+
+    $cityDisplay     = $cityLabel !== '' ? $cityLabel : h($city);
+    $cityHiddenInput = '<input type="hidden" name="city" value="' . h($city) . '">';
 
     $cities_list = iran_provinces();
+    $allCitiesActive = ($cityLabel === 'همه شهرها') ? 'active' : '';
+    $allCitiesHref   = "{$url}/iran";
     $cityOptionsHtml = '';
     foreach ($cities_list as $c) {
         $cname = h($c);
-        $active = ($city === $c) ? 'active' : '';
+        $active = ($cityLabel === '' && $city === $c) ? 'active' : '';
         // آدرس تمیز مکان (/{location}) به‌جای پارامتر ?city= تا صفحه‌ی استانی قابل ایندکس باشد
         $provSlug = function_exists('swaapin_location_slug') ? swaapin_location_slug($c, 'province') : '';
         $href = $provSlug !== '' ? "{$url}/" . rawurlencode($provSlug) : "{$url}/?city=" . urlencode($c);
-        $cityOptionsHtml .= "<a href=\"{$href}\" class=\"dropdown-item navbar-city-select__item {$active}\" data-city=\"{$cname}\">{$cname}</a>";
+        // گزینه‌ها باید کنترل انتخاب دسترس‌پذیر (button) باشند، نه لینک HTML؛ ناوبری با JS انجام می‌شود.
+        // مسیر لینک‌دار قابل‌کراول مکان‌ها در فوتر سایت (render_footer) برقرار است.
+        $cityOptionsHtml .= "<button type=\"button\" class=\"dropdown-item navbar-city-select__item {$active}\" data-href=\"{$href}\" data-city=\"{$cname}\">{$cname}</button>";
     }
 
     $contentPageNavLinks = content_page_nav_links_html();
@@ -344,12 +365,12 @@ function render_navbar(?array $user = null): void {
       <div class="navbar-city-search-wrapper">
         <div class="navbar-city-select">
           <i class="bi bi-geo-alt navbar-city-select__icon"></i>
-          <button type="button" class="navbar-city-select__btn" id="city-select-btn">
+          <button type="button" class="navbar-city-select__btn" id="city-select-btn" aria-haspopup="true" aria-expanded="false" aria-controls="city-select-menu">
             <span class="navbar-city-select__label">{$cityDisplay}</span>
             <i class="bi bi-chevron-down navbar-city-select__chev"></i>
           </button>
           <div class="dropdown-menu navbar-city-select__menu" id="city-select-menu">
-            <a href="{$url}/iran" class="dropdown-item navbar-city-select__item" data-city="">همه شهرها</a>
+            <button type="button" class="dropdown-item navbar-city-select__item {$allCitiesActive}" data-href="{$allCitiesHref}" data-city="">همه شهرها</button>
             {$cityOptionsHtml}
           </div>
         </div>
@@ -679,6 +700,21 @@ function render_footer(): void {
     render_mobile_bottom_nav($user);
     $contentPageFooterLinks = content_page_footer_links_html();
 
+    // مسیر ناوبری قابل‌کراول صفحات مکان هدف (استان‌ها). گزینه‌های انتخاب‌گر مکان در هدر
+    // به button تبدیل شده‌اند، بنابراین این بلوک لینک HTML واقعی را برای کشف کراولر
+    // (گزارش All Inlinks) و ایندکس صفحات مکان فراهم می‌کند. متن لینک = تایتل همان صفحه.
+    $provinceFooterLinks = '';
+    if (function_exists('iran_provinces') && function_exists('swaapin_location_slug')) {
+        foreach (iran_provinces() as $prov) {
+            $provSlug = swaapin_location_slug((string) $prov, 'province');
+            if ($provSlug === '') {
+                continue;
+            }
+            $provinceFooterLinks .= '<a href="' . h($url . '/' . rawurlencode($provSlug)) . '" class="site-footer__province-link">'
+                . h('آگهی‌های خرید و فروش کالا در استان ' . $prov) . '</a>';
+        }
+    }
+
     echo <<<HTML
 <footer class="site-footer site-footer--compact">
   <div class="site-footer--compact-child">
@@ -712,6 +748,9 @@ function render_footer(): void {
         <a href="#">وسایل نقلیه</a>
       </div> -->
     </div>
+    <nav class="site-footer__provinces" aria-label="آگهی‌ها در استان‌ها">
+      {$provinceFooterLinks}
+    </nav>
     <p class="site-footer__compact-copy">
       2026 | تمامی حقوق این وبسایت متعلق به سواَپین می‌باشد.
     </p>
@@ -774,17 +813,26 @@ document.addEventListener('DOMContentLoaded', function () {
     var cityBtn = document.getElementById('city-select-btn');
     var cityMenu = document.getElementById('city-select-menu');
     if (cityBtn && cityMenu) {
-      cityMenu.style.display = 'none';
+      var setCityMenu = function (open) {
+        cityMenu.style.display = open ? 'block' : 'none';
+        cityBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      setCityMenu(false);
       cityBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        var isHidden = cityMenu.style.display === 'none';
-        cityMenu.style.display = isHidden ? 'block' : 'none';
+        setCityMenu(cityMenu.style.display === 'none');
       });
       document.addEventListener('click', function () {
-        cityMenu.style.display = 'none';
+        setCityMenu(false);
       });
+      // گزینه‌ها button هستند (بدون تگ a)؛ ناوبری با دادهٔ data-href انجام می‌شود.
+      // کلیک با ماوس و فشردن Enter/Space روی دکمه هر دو رویداد click تولید می‌کنند.
       cityMenu.addEventListener('click', function (e) {
         e.stopPropagation();
+        var item = e.target.closest('.navbar-city-select__item');
+        if (item && item.getAttribute('data-href')) {
+          window.location.href = item.getAttribute('data-href');
+        }
       });
     }
   });
