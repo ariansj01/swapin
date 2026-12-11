@@ -10,8 +10,7 @@
  */
 
 require __DIR__ . '/../includes/config.php';
-require __DIR__ . '/../includes/store_orders.php';
-require __DIR__ . '/../includes/locations.php';
+// store_orders.php و locations.php توسط config.php لود می‌شوند
 
 $apply = in_array('--apply', $argv, true);
 
