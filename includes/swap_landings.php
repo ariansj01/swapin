@@ -191,24 +191,39 @@ function swaapin_swap_landing_find(string $locationSlug, string $token): ?array 
     return $row ?: null;
 }
 
-/** یافتن لندینگ معاوضه‌ی یک دسته در یک مکان (برای دکمه‌ی «فقط معاوضه»). */
+/**
+ * یافتن لندینگ معاوضه‌ی یک دسته در یک مکان (برای دکمه‌ی «فقط معاوضه»).
+ * اگر لندینگ مخصوص همان شهر نبود، خودکار به لندینگ سطح کشور (`iran`) همان دسته برمی‌گردد.
+ */
 function swaapin_swap_landing_for_category(string $locationSlug, string $categorySlug): ?array {
     $locationSlug = strtolower(trim($locationSlug));
     $categorySlug = strtolower(trim($categorySlug));
     if ($categorySlug === '' || !swaapin_swap_landings_table_exists()) {
         return null;
     }
-    try {
-        $row = DB::fetch(
-            "SELECT * FROM swap_landings
-             WHERE location_slug = ? AND category_slug = ? AND type = 'category' AND is_active = 1
-             ORDER BY id ASC LIMIT 1",
-            [$locationSlug, $categorySlug]
-        );
-    } catch (Throwable $e) {
-        return null;
+
+    // ترتیب جست‌وجو: مکان آگهی، سپس بازگشت به سطح کشور
+    $candidates = [$locationSlug];
+    if ($locationSlug !== '' && $locationSlug !== 'iran') {
+        $candidates[] = 'iran';
     }
-    return $row ?: null;
+
+    foreach ($candidates as $loc) {
+        try {
+            $row = DB::fetch(
+                "SELECT * FROM swap_landings
+                 WHERE location_slug = ? AND category_slug = ? AND type = 'category' AND is_active = 1
+                 ORDER BY id ASC LIMIT 1",
+                [$loc, $categorySlug]
+            );
+        } catch (Throwable $e) {
+            return null;
+        }
+        if ($row) {
+            return $row;
+        }
+    }
+    return null;
 }
 
 /** آدرس کانونیکال لندینگ — همیشه /{location}/list/{token}. */
