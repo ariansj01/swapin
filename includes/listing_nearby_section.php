@@ -14,8 +14,8 @@ $radiusOptions = [5, 10, 15, 25, 50];
     <h2 class="lv-nearby-section__title"><i class="bi bi-geo-alt"></i> آگهی‌های اطراف</h2>
     <div class="lv-nearby-section__controls">
       <div class="lv-nearby-sort" role="group" aria-label="مرتب‌سازی آگهی‌های اطراف">
-        <button type="button" class="lv-nearby-sort__btn is-active" data-nearby-sort="distance" aria-pressed="true">نزدیک‌ترین</button>
-        <button type="button" class="lv-nearby-sort__btn" data-nearby-sort="relevant" aria-pressed="false">مرتبط‌ترین</button>
+        <button type="button" class="lv-nearby-sort__btn" data-nearby-sort="distance" aria-pressed="false">نزدیک‌ترین</button>
+        <button type="button" class="lv-nearby-sort__btn is-active" data-nearby-sort="relevant" aria-pressed="true">مرتبط‌ترین</button>
       </div>
       <span class="lv-nearby-section__controls-label">شعاع جستجو</span>
       <select data-nearby-radius class="form-control" aria-label="شعاع جستجوی آگهی‌های اطراف">

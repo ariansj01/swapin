@@ -700,21 +700,6 @@ function render_footer(): void {
     render_mobile_bottom_nav($user);
     $contentPageFooterLinks = content_page_footer_links_html();
 
-    // مسیر ناوبری قابل‌کراول صفحات مکان هدف (استان‌ها). گزینه‌های انتخاب‌گر مکان در هدر
-    // به button تبدیل شده‌اند، بنابراین این بلوک لینک HTML واقعی را برای کشف کراولر
-    // (گزارش All Inlinks) و ایندکس صفحات مکان فراهم می‌کند. متن لینک = تایتل همان صفحه.
-    $provinceFooterLinks = '';
-    if (function_exists('iran_provinces') && function_exists('swaapin_location_slug')) {
-        foreach (iran_provinces() as $prov) {
-            $provSlug = swaapin_location_slug((string) $prov, 'province');
-            if ($provSlug === '') {
-                continue;
-            }
-            $provinceFooterLinks .= '<a href="' . h($url . '/' . rawurlencode($provSlug)) . '" class="site-footer__province-link">'
-                . h('آگهی‌های خرید و فروش کالا در استان ' . $prov) . '</a>';
-        }
-    }
-
     echo <<<HTML
 <footer class="site-footer site-footer--compact">
   <div class="site-footer--compact-child">
@@ -748,9 +733,6 @@ function render_footer(): void {
         <a href="#">وسایل نقلیه</a>
       </div> -->
     </div>
-    <nav class="site-footer__provinces" aria-label="آگهی‌ها در استان‌ها">
-      {$provinceFooterLinks}
-    </nav>
     <p class="site-footer__compact-copy">
       2026 | تمامی حقوق این وبسایت متعلق به سواَپین می‌باشد.
     </p>

@@ -499,7 +499,7 @@ class ListingNearbySection {
     this.emptyEl = root.querySelector('[data-nearby-empty]');
     this.map = null;
     this.markerById = new Map();
-    this.sortMode = 'distance';
+    this.sortMode = 'relevant';
     this.nearbyListings = [];
     this.sourceListing = null;
     this.selectedId = null;
@@ -625,7 +625,7 @@ class ListingNearbySection {
   }
 
   buildNearbyUrl() {
-    let url = `${this.appUrl}/api/listing_nearby.php?listing_id=${encodeURIComponent(this.listingId)}&limit=24`;
+    let url = `${this.appUrl}/api/listing_nearby.php?listing_id=${encodeURIComponent(this.listingId)}&limit=5&sort=relevant`;
     if (this.isSmartRadius()) {
       url += '&smart_radius=1';
     } else {
