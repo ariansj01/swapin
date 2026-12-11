@@ -105,6 +105,10 @@ Options -MultiViews -Indexes
   # /{location}/{category} ۳۰۱ شود (نقشهٔ ۳۰۱ — ردیف‌های ۱۲۰-۱۲۲).
   RewriteCond %{QUERY_STRING} ^$
   RewriteRule ^listings/?$ /iran [R=301,L,NC,QSD]
+  # با پارامتر صفحه (?page=N) → کانونیکال کشور با حفظ شمارهٔ صفحه
+  # (صفحه‌بندی /iran Self-canonical است؛ این مسیر پارامتری به آن تجمیع می‌شود).
+  RewriteCond %{QUERY_STRING} (^|&)page= [NC]
+  RewriteRule ^listings/?$ /iran [R=301,L,NC,QSA]
   RewriteRule ^listings/?$ index.php [L,QSA]
   RewriteRule ^listings\.php$ /iran [R=301,L,NC,QSD]
   RewriteRule ^listings/all/?$ /iran [R=301,L,NC,QSD]
