@@ -398,6 +398,10 @@ function seo_list_page_indexable(string $path, int $count, int $min = SWAAPIN_MI
     if ($path === '') {
         return false;
     }
+    // صفحهٔ خالی (صفر آگهی) هرگز ایندکس نمی‌شود — حتی اگر قبلاً ایندکس شده باشد
+    if ($count === 0) {
+        return false;
+    }
     if (seo_page_indexed_at($path) !== null) {
         return true;
     }

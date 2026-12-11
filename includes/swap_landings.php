@@ -479,6 +479,10 @@ function swaapin_swap_landing_indexable(array $row): bool {
     if ($status === 'noindex') {
         return false;
     }
+    // لندینگ خالی (صفر آگهی) هرگز ایندکس نمی‌شود — حتی اگر قبلاً ایندکس شده باشد
+    if (swaapin_swap_landing_count($row) === 0) {
+        return false;
+    }
     if ($status === 'index') {
         return true;
     }
