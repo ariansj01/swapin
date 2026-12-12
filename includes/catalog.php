@@ -126,6 +126,21 @@ function swaapin_catalog_sync_category(int $categoryId): void {
         $brandName = trim((string) ($decoded['brand'] ?? ''));
         $modelName = trim((string) ($decoded['model'] ?? ''));
         if ($brandName === '') {
+            // کلید ترکیبی «برند و مدل» (مقدار: «نام‌برند نام‌مدل»).
+            foreach (['برند و مدل', 'brand_model', 'brandModel'] as $ck) {
+                $combined = trim((string) ($decoded[$ck] ?? ''));
+                if ($combined === '') {
+                    continue;
+                }
+                $sp        = preg_split('/\s+/u', $combined, 2);
+                $brandName = trim((string) ($sp[0] ?? ''));
+                if ($modelName === '' && isset($sp[1])) {
+                    $modelName = trim((string) $sp[1]);
+                }
+                break;
+            }
+        }
+        if ($brandName === '') {
             continue;
         }
         $brandId = swaapin_catalog_upsert($categoryId, 0, 'brand', $brandName);
@@ -192,25 +207,49 @@ function swaapin_catalog_url(?array $locationRow, array $category, array $chain)
     return APP_URL . '/' . implode('/', array_map('rawurlencode', $parts));
 }
 
+/**
+ * شرط‌های SQL تطبیق یک گرهٔ کاتالوگ روی آگهی‌ها (ستون ساختاریافته یا فیلد متنی attrs).
+ * تنها منبع شرط صفحهٔ برند/مدل است تا فهرست (listings/all.php)، شمارنده، سایت‌مپ و
+ * ایندکس‌پذیری همیشه یکسان بمانند. قواعد به‌ترتیب:
+ *   - ستون brand_id/model_id/trim_id اگر وجود دارد.
+ *   - کلید ساختاریافتهٔ «{"برند"}":"نام"» در listing_attrs.
+ *   - کلید ترکیبی «برند و مدل» (قالب «نام‌برند نام‌مدل») که دادهٔ ایمپورت‌شده آن را
+ *     در همین کلید ذخیره کرده است؛ برای سطح برند با تطبیق نام برند در ابتدای مقدار.
+ *
+ * @return array{0:string[],1:array<int,mixed>} [قطعه‌های شرط, پارامترهای bind]
+ */
+function swaapin_catalog_node_match_parts(array $node, string $alias = 'l'): array {
+    $level  = (string) ($node['level'] ?? '');
+    $name   = trim((string) ($node['name'] ?? ''));
+    $col    = $level === 'brand' ? 'brand_id' : ($level === 'model' ? 'model_id' : 'trim_id');
+    $parts  = [];
+    $params = [];
+    if (db_has_column('listings', $col)) {
+        $parts[]  = "{$alias}.`{$col}` = ?";
+        $params[] = (int) ($node['id'] ?? 0);
+    }
+    if (db_has_column('listings', 'listing_attrs')) {
+        $esc      = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], $name);
+        $parts[]  = "{$alias}.listing_attrs LIKE ?";
+        $params[] = '%"' . $level . '":"' . $esc . '"%';
+        if ($level === 'brand' && $name !== '') {
+            // «برند و مدل»: «اپل iPhone XR» → تطبیق نام برند در ابتدای مقدار.
+            $parts[]  = "{$alias}.listing_attrs LIKE ?";
+            $params[] = '%"برند و مدل":"' . $esc . ' %';
+            $parts[]  = "{$alias}.listing_attrs LIKE ?";
+            $params[] = '%"برند و مدل":"' . $esc . '"%';
+        }
+    }
+    return [$parts, $params];
+}
+
 /** تعداد آگهی‌های فعال یک گرهٔ کاتالوگ (برای قاعدهٔ حداقل ۶ آگهی). */
 function swaapin_catalog_active_listing_count(array $chain, int $categoryId): int {
     if (empty($chain) || $categoryId <= 0) {
         return 0;
     }
-    $node  = end($chain);
-    $level = (string) $node['level'];
-    $col   = $level === 'brand' ? 'brand_id' : ($level === 'model' ? 'model_id' : 'trim_id');
-    $parts = [];
-    $params = [];
-    if (db_has_column('listings', $col)) {
-        $parts[]  = "l.`{$col}` = ?";
-        $params[] = (int) $node['id'];
-    }
-    if (db_has_column('listings', 'listing_attrs')) {
-        $name     = str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], (string) $node['name']);
-        $parts[]  = "l.listing_attrs LIKE ?";
-        $params[] = '%"' . $level . '":"' . $name . '"%';
-    }
+    $node = end($chain);
+    [$parts, $params] = swaapin_catalog_node_match_parts(is_array($node) ? $node : [], 'l');
     if (empty($parts)) {
         return 0;
     }

@@ -148,19 +148,16 @@ if ($search) {
 }
 // فیلتر برند/مدل/تیپ (سند — بخش ۱ و ۲)
 foreach ($catalogChain as $node) {
-    $level = (string) ($node['level'] ?? '');
-    $col   = $level === 'brand' ? 'brand_id' : ($level === 'model' ? 'model_id' : 'trim_id');
-    $parts = [];
-    if (db_has_column('listings', $col)) {
-        $parts[] = "l.`{$col}` = ?";
-        $params[] = (int) $node['id'];
+    if (!function_exists('swaapin_catalog_node_match_parts')) {
+        continue;
     }
-    if (db_has_column('listings', 'listing_attrs')) {
-        $parts[] = 'l.listing_attrs LIKE ?';
-        $params[] = '%"' . $level . '":"' . (string) $node['name'] . '"%';
-    }
-    if ($parts) {
-        $whereClauses[] = '(' . implode(' OR ', $parts) . ')';
+    // شرط مشترک با شمارنده/سایت‌مپ تا فهرست و آستانهٔ ایندکس همیشه یکسان بمانند.
+    [$cparts, $cparams] = swaapin_catalog_node_match_parts($node, 'l');
+    if ($cparts) {
+        $whereClauses[] = '(' . implode(' OR ', $cparts) . ')';
+        foreach ($cparams as $cp) {
+            $params[] = $cp;
+        }
     }
 }
 // لندینگ معاوضه — مدل خاص (سند — بخش ۴)
@@ -613,15 +610,26 @@ render_navbar($user);
 </div>
 
 <main class="section-sm">
+  <!-- H1 بالای همه سکشن‌ها (الزام سئو — اولین هدینگ صفحه) -->
+  <div class="container">
+    <header class="all-listings-results__header d-flex align-center mb-5">
+      <h1 class="all-listings-results__title">
+        <?= h($h1 !== '' ? $h1 : $title) ?>
+      </h1>
+      <span class="badge badge-primary"><?= fmt_num($total) ?> آگهی</span>
+    </header>
+  </div>
+
   <div class="container all-listings-layout">
     <!-- Filter Modal Overlay (Mobile Only) -->
     <div id="filter-modal-overlay" class="filter-modal-overlay"></div>
 
+    <?php ob_start(); // سکشن سایدبار در خروجی HTML بعد از سکشن لیست آگهی‌ها چاپ می‌شود (الزام ساختار سئو) ?>
     <!-- Sidebar / Filter Modal -->
     <aside aria-label="فیلترها" class="all-listings-sidebar" id="filter-modal" style="width: 85%;">
       <!-- Close Button (Mobile Only) -->
       <div class="filter-modal-header d-flex justify-between align-center d-lg-none mb-4">
-        <h2>فیلترها</h2>
+        <p style="margin:0;font-size:1.5rem;font-weight:700;color:var(--text-primary)">فیلترها</p>
         <button type="button" id="close-filter-modal" class="btn btn-ghost">   
           <i class="bi bi-x-lg"></i>
         </button>
@@ -699,7 +707,7 @@ render_navbar($user);
             $relatedKeywords = array_values(array_unique($relatedKeywords));
         ?>
         <div class="related-searches">
-          <h3 class="all-listings-sidebar__subtitle" style="margin-top:0"><i class="bi bi-search-heart"></i> جستجوهای مرتبط</h3>
+          <p class="all-listings-sidebar__subtitle" style="margin-top:0"><i class="bi bi-search-heart"></i> جستجوهای مرتبط</p>
           <div class="related-searches__chips">
             <?php foreach ($relatedKeywords as $kw): ?>
             <a href="<?= h($buildSearchLink($kw)) ?>" class="filter-chip" rel="nofollow"><?= h($kw) ?></a>
@@ -708,7 +716,7 @@ render_navbar($user);
         </div>
         <?php endif; ?>
 
-        <h2 class="all-listings-sidebar__title">دسته‌بندی‌ها</h2>
+        <p class="all-listings-sidebar__title">دسته‌بندی‌ها</p>
         <?php
         $allTopCats = DB::fetchAll('SELECT * FROM categories WHERE (parent_id IS NULL OR parent_id = 0) AND is_active = 1 ORDER BY sort_order');
         $activeChainIds = [];
@@ -804,7 +812,7 @@ render_navbar($user);
           <?php endforeach; ?>
         </div>
 
-        <h3 class="all-listings-sidebar__subtitle">فیلترهای دیگر</h3>
+        <p class="all-listings-sidebar__subtitle">فیلترهای دیگر</p>
         <form method="GET" action="<?= APP_URL ?>/iran" class="all-listings-filters" id="all-listings-filters">
           <input type="hidden" name="cat" value="<?= h($catSlug) ?>">
           <?php if ($search): ?><input type="hidden" name="q" value="<?= h($search) ?>"><?php endif; ?>
@@ -884,6 +892,7 @@ render_navbar($user);
         </form>
       </div>
     </aside>
+    <?php $allListingsSidebarHtml = ob_get_clean(); ?>
 
     <!-- Results -->
     <section aria-label="همه آگهی‌ها" class="all-listings-results">
@@ -899,13 +908,6 @@ render_navbar($user);
         <?php endforeach; ?>
       </nav>
       <?php endif; ?>
-      <header class="all-listings-results__header d-flex align-center mb-5">
-        <h1 class="all-listings-results__title">
-          <?= h($h1 !== '' ? $h1 : $title) ?>
-        </h1>
-        <span class="badge badge-primary"><?= fmt_num($total) ?> آگهی</span>
-      </header>
-
       <?php if ($swapInfo): ?>
       <p class="all-listings-results__intro text-muted mb-5">
         <?= h($swapLanding && function_exists('swaapin_swap_landing_intro')
@@ -1138,6 +1140,7 @@ render_navbar($user);
       </nav>
       <?php endif; ?>
     </section>
+    <?= $allListingsSidebarHtml ?>
   </div>
 </main>
 

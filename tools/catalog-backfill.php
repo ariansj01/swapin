@@ -263,6 +263,36 @@ foreach ($catIds as $catId) {
             }
         }
 
+        // ۱.ب) کلید ترکیبی «برند و مدل» (دادهٔ ایمپورت‌شده): مقدار «اپل iPhone XR».
+        $combinedText = '';
+        if (is_array($attrs)) {
+            foreach (['برند و مدل', 'brand_model', 'brandModel'] as $ck) {
+                $v = trim((string) ($attrs[$ck] ?? ''));
+                if ($v !== '') {
+                    $combinedText = $v;
+                    break;
+                }
+            }
+        }
+        if ($brandId <= 0 && $combinedText !== '') {
+            $nc = bf_norm($combinedText);
+            [$hitB, ] = bf_find_in_text($nc, $brandCand);
+            $brandId = (int) ($hitB ?? 0);
+            if ($brandId > 0) {
+                [$hitM, ] = bf_find_in_text($nc, $modelCand[$brandId] ?? []);
+                $modelId = (int) ($hitM ?? 0);
+                if ($modelId <= 0) {
+                    // تطبیق نام مدل داخل متن ترکیبی (مثل «206 تیپ 2» → «206»).
+                    foreach (($modelsOf[$brandId] ?? []) as [$key, $id]) {
+                        if ($key !== '' && mb_strlen($key) >= 2 && mb_strpos($nc, $key) !== false) {
+                            $modelId = $id;
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
         // ۲) fallback: استخراج برند/مدل از عنوان آگهی (داده‌های قدیمی که attrs ندارند)
         if ($brandId <= 0) {
             $nt = bf_norm((string) ($r['title'] ?? ''));

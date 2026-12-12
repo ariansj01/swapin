@@ -575,7 +575,7 @@ function render_search_modal() {
 <div class="modal-overlay" id="search-modal">
   <div class="modal-box search-modal-box">
     <div class="modal-header">
-      <h3 style="margin:0;font-size:1.0625rem"><i class="bi bi-search"></i> جستجوی آگهی‌ها</h3>
+      <p style="margin:0;font-size:1.0625rem;font-weight:700;color:var(--text-primary)"><i class="bi bi-search"></i> جستجوی آگهی‌ها</p>
       <button type="button" class="modal-close" id="search-modal-close" aria-label="بستن">&times;</button>
     </div>
     <div class="modal-body search-modal-body">
@@ -600,7 +600,7 @@ function render_notifications_modal(?array $user = null): void {
 <div class="modal-overlay" id="notif-modal">
   <div class="modal-box notif-modal-box">
     <div class="modal-header">
-      <h3 style="margin:0;font-size:1.0625rem"><i class="bi bi-bell"></i> اعلان‌ها</h3>
+      <p style="margin:0;font-size:1.0625rem;font-weight:700;color:var(--text-primary)"><i class="bi bi-bell"></i> اعلان‌ها</p>
       <button type="button" class="modal-close" id="notif-modal-close" aria-label="بستن">&times;</button>
     </div>
     <div class="modal-body notif-modal-body" id="notif-modal-body">

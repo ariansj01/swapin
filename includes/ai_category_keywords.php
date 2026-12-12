@@ -389,9 +389,9 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
          data-endpoint="<?= h($endpoint) ?>"
          data-base-url="<?= h($baseUrl) ?>"
          data-base-query="<?= h($baseQuery) ?>">
-      <h3 style="font-size:.9rem;font-weight:bold;color:#555;margin:0 0 6px;display:flex;align-items:center;gap:8px">
+      <p style="font-size:.9rem;font-weight:bold;color:#555;margin:0 0 6px;display:flex;align-items:center;gap:8px">
         <i class="bi bi-stars"></i> جستجوی هوشمند
-      </h3>
+      </p>
       <p class="fs-xs text-muted" style="margin:0 0 8px">پیشنهاد هوش مصنوعی بر اساس آگهی‌های همین دسته</p>
       <div class="related-searches__chips" id="ai-cat-search-chips">
         <?php if ($keywords): ?>
