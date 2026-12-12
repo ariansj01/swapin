@@ -571,7 +571,7 @@ render_navbar($user);
           <div class="home-section-heading newest-home-section-heading home-section-heading--large mb-5">
             <h2>آگهی‌های ویژه</h2>
             <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
-              مشاهده همه
+              <i class="bi bi-chevron-left" style="color:var(--text-muted)"></i>
             </a>
           </div>
           <div class="listings-rows-container">
@@ -599,7 +599,7 @@ render_navbar($user);
         <?php endif; ?>
 
         <!-- New Listings Section -->
-        <section id="listings" class="home-listings-section home-listings-section--yellow" aria-label="فهرست آگهی‌ها">
+        <section id="listings" class="home-listings-section home-listings-section--newest" aria-label="فهرست آگهی‌ها">
           <div class="home-section-heading newest-home-section-heading home-section-heading--large mb-5">
             <h2>جدیدترین آگهی‌ها</h2>
             <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
