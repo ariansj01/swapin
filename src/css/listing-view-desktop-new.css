@@ -247,6 +247,28 @@
 .lv-seller-name-link:hover {
   color: var(--lv-navy);
 }
+
+/* مشخصات کالا (زیر قیمت) */
+.lv-specs {
+  background: #fff;
+  border: 1px solid var(--lv-border);
+  border-radius: var(--lv-radius-md);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.lv-specs__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--lv-border);
+  font-size: 0.875rem;
+}
+.lv-specs__row:last-child { border-bottom: none; }
+.lv-specs__label { color: var(--lv-muted); }
+.lv-specs__value { font-weight: 700; color: var(--lv-navy); text-align: left; }
+
 .lv-seller-badges {
   display: flex;
   flex-wrap: wrap;

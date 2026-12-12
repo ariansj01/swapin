@@ -239,6 +239,43 @@
     white-space: nowrap;
   }
 
+  /* ── مشخصات کالا (زیر قیمت) ─────────────────────────────────────────── */
+  .lv-specs {
+    background: var(--lv-white);
+    border: 1px solid var(--border);
+    border-radius: var(--lv-radius);
+    box-shadow: var(--lv-shadow);
+    overflow: hidden;
+    margin-bottom: var(--lv-gap);
+  }
+  .lv-specs__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  .lv-specs__row:last-child { border-bottom: none; }
+  .lv-specs__label { color: var(--text-muted); }
+  .lv-specs__value { font-weight: 700; color: var(--lv-navy); text-align: left; }
+
+  /* ── فروشنده (فقط نام) ──────────────────────────────────────────────── */
+  .lv-seller-name-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: var(--lv-gap);
+    font-size: 0.875rem;
+    color: var(--text-muted);
+  }
+  .lv-seller-name-line .lv-seller-name-link {
+    color: var(--lv-navy);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
   .lv-price-row {
      display: none;
    }

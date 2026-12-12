@@ -424,3 +424,145 @@ if (!function_exists('category_detail_attrs_from_input')) {
         return $out;
     }
 }
+
+if (!function_exists('listing_spec_groups')) {
+    /**
+     * مشخصات کالا در دو گروه: ردیف‌های اصلی و «سایر ویژگی‌ها».
+     *
+     * @return array{primary: list<array{label:string,value:string}>, other: list<array{label:string,value:string}>}
+     */
+    function listing_spec_groups(array $listing): array {
+        $attrs = function_exists('listing_attrs_decode')
+            ? listing_attrs_decode($listing['listing_attrs'] ?? null)
+            : [];
+
+        // برچسب فارسی کلیدهای فیلدهای نوع فروشگاه (املاک/خودرو)
+        $labelMap = [];
+        if (function_exists('listing_type_field_defs')) {
+            foreach (['real_estate', 'car_dealer'] as $pt) {
+                foreach (listing_type_field_defs($pt) as $k => $def) {
+                    $labelMap[$k] = (string)($def['label'] ?? $k);
+                }
+            }
+        }
+
+        $primary  = [];
+        $other    = [];
+        $usedKeys = [];
+
+        // ۱) برند و مدل (انتخاب‌شده از فهرست کاتالوگ)
+        $brand = trim((string)($attrs['brand'] ?? ''));
+        $model = trim((string)($attrs['model'] ?? ''));
+        if ($brand !== '' || $model !== '') {
+            $primary[] = ['label' => 'برند و مدل', 'value' => trim($brand . ' ' . $model)];
+            $usedKeys[] = 'brand';
+            $usedKeys[] = 'model';
+        }
+        $trim = trim((string)($attrs['trim'] ?? ''));
+        if ($trim !== '') {
+            $primary[] = ['label' => 'تیپ', 'value' => $trim];
+            $usedKeys[] = 'trim';
+        }
+
+        // ۲) فیلدهای جزئیات اختصاصی زیردسته
+        $subId   = (int)($listing['subcategory_id'] ?? 0);
+        $subSlug = ($subId > 0 && function_exists('swaapin_category_slug_by_id'))
+            ? swaapin_category_slug_by_id($subId)
+            : '';
+        if ($subSlug !== '' && function_exists('category_detail_fields')) {
+            foreach (category_detail_fields($subSlug) as $field) {
+                $key = (string)($field['key'] ?? '');
+                if ($key === '' || in_array($key, $usedKeys, true) || ($field['column'] ?? '') === 'condition') {
+                    continue;
+                }
+                $val = trim((string)($attrs[$key] ?? ''));
+                if ($val !== '') {
+                    $primary[] = ['label' => (string)($field['label'] ?? $key), 'value' => $val];
+                    $usedKeys[] = $key;
+                }
+            }
+        }
+
+        // ۳) وضعیت کالا
+        $cond = condition_label((string)($listing['condition'] ?? ''));
+        if ($cond !== '') {
+            $primary[] = ['label' => 'وضعیت', 'value' => $cond];
+        }
+
+        // ۴) قیمت (فروش یا ارزش تقریبی)
+        if (($listing['listing_mode'] ?? 'swap') === 'sell' && !empty($listing['sell_price'])) {
+            $primary[] = ['label' => 'قیمت', 'value' => fmt_credit((float)$listing['sell_price'])];
+        } elseif (!empty($listing['estimated_value']) && (float)$listing['estimated_value'] > 0) {
+            $primary[] = ['label' => 'قیمت', 'value' => fmt_credit((float)$listing['estimated_value'])];
+        }
+
+        // ۵) آمار و زمان
+        if (!empty($listing['views'])) {
+            $primary[] = ['label' => 'بازدید', 'value' => fmt_num((int)$listing['views'])];
+        }
+        if (!empty($listing['created_at'])) {
+            $primary[] = ['label' => 'ثبت شده در', 'value' => timeago($listing['created_at'])];
+        }
+
+        // ۶) سایر ویژگی‌های ذخیره‌شده (فیلدهای نوع فروشگاه و…)
+        foreach ($attrs as $key => $val) {
+            $key = (string)$key;
+            if ($key === 'condition' || $key === 'sell_price' || $key === 'estimated_value' || in_array($key, $usedKeys, true)) {
+                continue;
+            }
+            $val = trim((string)$val);
+            if ($val === '') {
+                continue;
+            }
+            $other[] = ['label' => $labelMap[$key] ?? $key, 'value' => $val];
+            $usedKeys[] = $key;
+        }
+
+        return ['primary' => $primary, 'other' => $other];
+    }
+}
+
+if (!function_exists('listing_spec_rows')) {
+    /**
+     * ردیف‌های «مشخصات کالا» برای صفحه آگهی: برند/مدل، جزئیات اختصاصی زیردسته و وضعیت.
+     *
+     * @return list<array{label:string,value:string}>
+     */
+    function listing_spec_rows(array $listing): array {
+        $groups = listing_spec_groups($listing);
+        return array_merge($groups['primary'], $groups['other']);
+    }
+}
+
+if (!function_exists('render_listing_specs')) {
+    /** جدول «مشخصات کالا» برای صفحه آگهی. */
+    function render_listing_specs(array $listing): string {
+        $groups = listing_spec_groups($listing);
+        if (empty($groups['primary']) && empty($groups['other'])) {
+            return '';
+        }
+
+        $row = static fn(array $r): string => '<div class="lv-specs__row">'
+            . '<span class="lv-specs__label">' . h((string)$r['label']) . '</span>'
+            . '<span class="lv-specs__value">' . h((string)$r['value']) . '</span>'
+            . '</div>';
+
+        $html = '<div class="lv-specs">';
+        foreach ($groups['primary'] as $r) {
+            $html .= $row($r);
+        }
+        if (!empty($groups['other'])) {
+            $html .= '<details class="lv-specs__more">'
+                . '<summary class="lv-specs__row lv-specs__toggle">'
+                . '<span class="lv-specs__label">سایر ویژگی‌ها و امکانات</span>'
+                . '<i class="bi bi-chevron-left lv-specs__chevron" aria-hidden="true"></i>'
+                . '</summary>';
+            foreach ($groups['other'] as $r) {
+                $html .= $row($r);
+            }
+            $html .= '</details>';
+        }
+        $html .= '</div>';
+        return $html;
+    }
+}
