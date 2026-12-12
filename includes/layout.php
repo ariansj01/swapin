@@ -728,8 +728,6 @@ function render_footer(): void {
         <a href="{$url}/store/request">ثبت فروشگاه</a>
         <span>|</span>
         <a href="{$url}/auth/store-login">پنل فروشگاه</a>
-        <span>|</span>
-        <a href="{$url}/shops">لیست فروشگاه‌ها</a>
       </div>
        <!-- <div class="site-footer__compact-col site-footer__compact-col--links site-footer__compact-col--links-left">
         <a href="#">معاوضه کالا به کالا</a>

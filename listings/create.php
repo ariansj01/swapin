@@ -546,6 +546,10 @@ if ($storeMode) {
         <div class="wizard-step" data-step="3" id="step-3" style="display:none">
           <h2 class="wizard-step-title">جزئیات آگهی</h2>
           <p class="wizard-step-subtitle">مشخصات دقیق کالا را وارد کنید؛ این اطلاعات به تخمین دقیق‌تر قیمت کمک می‌کند.</p>
+          <div class="wz-cat-autofill" id="wz-cat-autofill" hidden>
+            <span class="wz-cat-autofill__spinner" aria-hidden="true"></span>
+            <span id="wz-cat-autofill-text">دستیار هوشمند در حال خواندن عنوان و توضیحات و پر کردن جزئیات…</span>
+          </div>
           <div id="wz-cat-fields" class="wz-cat-fields"></div>
           <p id="wz-cat-fields-empty" class="form-hint" style="display:none;font-size:.8125rem;color:var(--text-muted)">
             برای این زیردسته فیلد ویژه‌ای ثبت نشده است؛ می‌توانید ادامه دهید.
@@ -802,6 +806,22 @@ if ($storeMode) {
 #wz-review-category { padding-right: 0; }
 .wizard-form-group.is-invalid .cat-pick-trigger { border-color: var(--danger,#ef4444) !important; box-shadow: 0 0 0 3px rgba(239,68,68,.08); }
 
+.wz-cat-autofill {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; margin-bottom: var(--wizard-gap);
+  background: var(--wizard-accent-light, #eef2ff);
+  border: 1px solid rgba(0,102,255,.15); border-radius: 12px;
+  color: var(--primary, #0066FF); font-size: .8125rem; font-weight: 700;
+}
+.wz-cat-autofill[hidden] { display: none; }
+.wz-cat-autofill__spinner {
+  width: 16px; height: 16px; flex: 0 0 auto; border-radius: 50%;
+  border: 2px solid rgba(0,102,255,.25); border-top-color: var(--primary, #0066FF);
+  animation: ai-improve-spin .8s linear infinite;
+}
+.wz-cat-autofill.is-done { color: var(--success,#16a34a); background: #f0fdf4; border-color: rgba(22,163,74,.2); }
+.wz-cat-autofill.is-done .wz-cat-autofill__spinner { display: none; }
+
 </style>
 <link rel="stylesheet" href="<?= APP_URL ?>/src/css/listing-location.css?v=<?= filemtime(__DIR__ . '/../src/css/listing-location.css') ?>">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -819,6 +839,8 @@ let currentStep = 1;
 const totalSteps = 5;
 let uploadedFiles = [];
 let catDetailState = {};
+let catDetailsFillKey = '';
+let catDetailsFillBusy = false;
 
 function syncUploadedFilesInput() {
   const input = document.getElementById('wz-images');
@@ -924,6 +946,100 @@ function renderCategoryDetails() {
     box.appendChild(group);
   });
   updateButtons();
+}
+
+// ── پرکردن خودکار جزئیات با هوش مصنوعی از روی عنوان و توضیحات ──────────────
+function detailsFillSignature() {
+  const title = (document.getElementById('wz-title')?.value || '').trim();
+  const desc = (document.getElementById('wz-desc')?.value || '').trim();
+  const sub = currentSubcategory();
+  return [title, desc, sub ? sub.id : ''].join('|');
+}
+
+function normaliseDigits(str) {
+  return String(str)
+    .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+
+function applyAiDetailValue(field, rawValue) {
+  const el = document.getElementById('cf_' + field.key);
+  if (!el) return false;
+  let value = String(rawValue == null ? '' : rawValue).trim();
+  if (value === '') return false;
+
+  if ((field.type || 'text') === 'select') {
+    const options = field.options || {};
+    if (options[value] === undefined) {
+      // ممکن است مدل برچسب فارسی برگردانده باشد، آن را به کلید گزینه نگاشت می‌کنیم.
+      const norm = (s) => normaliseDigits(s).replace(/[\s\u200c\u200f]+/g, '').trim();
+      const target = norm(value);
+      let matched = '';
+      Object.keys(options).forEach((k) => { if (norm(options[k]) === target) matched = k; });
+      if (!matched) return false;
+      value = matched;
+    }
+  } else if (field.type === 'number') {
+    value = normaliseDigits(value).replace(/[^\d.]/g, '');
+    if (value === '' || value === '.') return false;
+  }
+
+  el.value = value;
+  catDetailState['cf_' + field.key] = value;
+  return true;
+}
+
+function maybeAutoFillDetails(prevStep) {
+  if (prevStep !== 2) return;                       // فقط هنگام عبور از گام اطلاعات به گام جزئیات
+  if (IS_GUEST) return;                             // استخراج با هوش مصنوعی نیاز به ورود دارد
+  const schema = currentDetailsSchema();
+  if (!schema.length) return;
+  const title = (document.getElementById('wz-title')?.value || '').trim();
+  const desc = (document.getElementById('wz-desc')?.value || '').trim();
+  if (title.length < 5 && desc.length < 20) return;
+  const sig = detailsFillSignature();
+  if (sig === catDetailsFillKey || catDetailsFillBusy) return;
+  if (typeof swaapinAiFillDetailsFromBrowser !== 'function') return;
+
+  const sub = currentSubcategory();
+  if (!sub) return;
+
+  const appUrl = document.querySelector('meta[name="app-url"]')?.content || '';
+  const fd = new FormData();
+  fd.append('title', title);
+  fd.append('description', desc);
+  fd.append('category_id', document.getElementById('cat-pick-hidden')?.value || '');
+  fd.append('subcategory_id', sub.id);
+  if (typeof appendCsrf === 'function') appendCsrf(fd);
+
+  const box = document.getElementById('wz-cat-autofill');
+  const boxText = document.getElementById('wz-cat-autofill-text');
+  if (box) { box.hidden = false; box.classList.remove('is-done'); }
+  if (boxText) boxText.textContent = 'دستیار هوشمند در حال خواندن عنوان و توضیحات و پر کردن جزئیات…';
+  catDetailsFillBusy = true;
+
+  swaapinAiFillDetailsFromBrowser(appUrl, fd).then((fields) => {
+    catDetailsFillKey = sig;
+    if (!fields || !Object.keys(fields).length) return;
+    const applied = [];
+    schema.forEach((f) => {
+      if (!Object.prototype.hasOwnProperty.call(fields, f.key)) return;
+      const el = document.getElementById('cf_' + f.key);
+      if (el && String(el.value || '').trim() !== '') return; // مقدار واردشده کاربر را بازنویسی نکن
+      if (applyAiDetailValue(f, fields[f.key])) applied.push(f.label || f.key);
+    });
+    if (applied.length) {
+      updateButtons();
+      if (typeof showToast === 'function') {
+        showToast('دستیار هوشمند ' + applied.length + ' مورد را از روی متن آگهی پر کرد. می‌توانید ویرایش کنید.', 'success');
+      }
+    }
+  }).catch(() => {
+    /* بی‌صدا — کاربر می‌تواند دستی پر کند */
+  }).finally(() => {
+    catDetailsFillBusy = false;
+    if (box) box.hidden = true;
+  });
 }
 
 function initSubcategorySelect() {
@@ -1702,6 +1818,7 @@ function validateCurrentStep() {
 
 function goToStep(step) {
   if (step < 1 || step > totalSteps) return;
+  const prevStep = currentStep;
 
   if (step === 2) {
     setTimeout(() => {
@@ -1723,6 +1840,7 @@ function goToStep(step) {
   
   if (step === 3) {
     renderCategoryDetails();
+    maybeAutoFillDetails(prevStep);
   }
 
   if (step === 4) {

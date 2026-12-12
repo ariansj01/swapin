@@ -1512,7 +1512,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 20px 0;
+  margin: 5px 0;
 }
 
 .home-section-heading::after {
@@ -9169,14 +9169,14 @@ aside.home-sidebar,
 /* -- 25.5 Home Stores Section (Yellow BG like Premium on mobile) ----------- */
 @media (max-width: 1024px) {
     .home-listings-section--yellow {
-        background: #FFC928;
+        background: #ffc9289e;
         width: 100vw;
         position: relative;
         left: 50%;
         right: 50%;
         margin-left: -50vw;
         margin-right: -50vw;
-        padding: var(--sp-5) 5px;
+        /* padding: var(--sp-5) 5px; */
         border-radius: 0;
     }
 
@@ -10115,12 +10115,7 @@ aside.home-sidebar,
     /* باند زرد به یک پنل گرد و نرم با درخشش محو سفید تبدیل می‌شود */
     .home-listings-section--yellow,
     .home-listings-section--premium {
-        padding-top: 24px;
-        padding-bottom: 24px;
-        border-radius: 30px;
-        background-image:
-            radial-gradient(125% 85% at 100% -15%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
-            radial-gradient(110% 80% at -10% 115%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 62%);
+        border-radius: 10px;
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.75),
             inset 0 -1px 0 rgba(7, 26, 51, 0.06),

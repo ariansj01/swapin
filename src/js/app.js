@@ -538,6 +538,41 @@ async function swaapinAiImproveTextFromBrowser(appUrl, formData) {
   return raw.startsWith('{') ? '' : raw;
 }
 
+/**
+ * Prepare a listing detail extraction on the server, complete from the visitor IP.
+ * Returns a map of { fieldKey: value } extracted from the listing title/description.
+ */
+async function swaapinAiFillDetailsFromBrowser(appUrl, formData) {
+  appendCsrf(formData);
+  const res = await fetch(appUrl + '/api/ai_fill_details.php', {
+    method: 'POST',
+    body: formData,
+    credentials: 'same-origin',
+    headers: withCsrfHeaders(),
+  });
+  let prepare;
+  try { prepare = await res.json(); } catch { prepare = { ok: false }; }
+
+  if (prepare && prepare.error === 'rate_limited') {
+    throw new Error(prepare.message || 'سقف درخواست‌های هوش مصنوعی پر شده. کمی بعد دوباره تلاش کنید.');
+  }
+  if (prepare && prepare.error === 'login_required') {
+    throw new Error('برای استفاده از دستیار هوشمند باید وارد حساب کاربری شوید.');
+  }
+  if (!res.ok || !prepare || prepare.ok !== true) {
+    throw new Error((prepare && (prepare.message || prepare.error)) || 'خطا در آماده‌سازی دستیار هوشمند.');
+  }
+  if (prepare.type !== 'client_prepare') {
+    return {};
+  }
+
+  const done = await swaapinBrowserCompleteChat(prepare);
+  if (!done || !done.content) return {};
+  const parsed = swaapinExtractJsonFromText(done.content);
+  const fields = parsed && parsed.fields && typeof parsed.fields === 'object' ? parsed.fields : null;
+  return fields || {};
+}
+
 /* ── Toast notification system ─────────────────────────────────────────── */
 function showToast(msg, type = 'info', duration = 3500) {
   const container = document.getElementById('toast-container');

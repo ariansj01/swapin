@@ -597,9 +597,6 @@ render_navbar($user);
           <span class="lv-meta-item seller-label">فروشنده:</span>
           <span class="lv-meta-item seller-name"><?= h($listing['seller_name']) ?></span>
         </div>
-        <?php if ($_swapCatLanding): ?>
-        <a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip" style="display:inline-flex;align-items:center;gap:4px;margin-top:8px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a>
-        <?php endif; ?>
       </div>
       <button type="button" class="lv-note-btn" data-disclaimer-open aria-label="اطلاعیه مهم" title="اطلاعیه مهم">!</button>
     </div>
@@ -628,6 +625,11 @@ render_navbar($user);
       <div class="lv-chips">
           <span class="lv-chip lv-chip--gold"><?= h($wantText) ?></span>
       </div>
+      <?php if ($_swapCatLanding): ?>
+      <div style="margin-top:12px">
+        <a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip lv-chip--gold" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a>
+      </div>
+      <?php endif; ?>
     </section>
     <?php endif; ?>
 
@@ -719,17 +721,6 @@ render_navbar($user);
       <i class="bi bi-arrow-left-right"></i> مشاهده معامله
     </a>
   </div>
-  <?php endif; ?>
-
-  <?php if ($related): ?>
-  <section class="lv-related" aria-label="آگهی‌های مشابه">
-    <h2 class="lv-section__title" style="padding-inline:16px">آگهی‌های مشابه</h2>
-    <div class="listings-grid">
-      <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
-      <?php include __DIR__ . '/../includes/listing_card.php'; ?>
-      <?php endforeach; unset($cardLayout); ?>
-    </div>
-  </section>
   <?php endif; ?>
 </main>
 
@@ -875,10 +866,6 @@ render_navbar($user);
             <button type="button" class="lv-note-btn" data-disclaimer-open aria-label="اطلاعیه مهم" title="اطلاعیه مهم">!</button>
           </div>
 
-          <?php if ($_swapCatLanding): ?>
-          <p style="margin:0 0 16px"><a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip lv-chip--gold" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a></p>
-          <?php endif; ?>
-
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:.875rem;color:var(--text-muted);">
           <span>فروشنده:</span>
           <span style="color:var(--dash-navy);font-weight:bold;"><?= h($listing['seller_name']) ?></span>
@@ -899,7 +886,14 @@ render_navbar($user);
           <div class="lv-divider"></div>
           <div class="lv-wants">
             <div class="lv-wants-label"><i class="bi bi-stars"></i> <?= h($listing['seller_name']) ?> در ازای این کالا به دنبال چه چیزی است؟</div>
-            <p class="lv-wants-text"><?= h($wantText) ?></p>
+            <div class="lv-chips">
+              <span class="lv-chip lv-chip--gold"><?= h($wantText) ?></span>
+            </div>
+            <?php if ($_swapCatLanding): ?>
+            <div style="margin-top:16px">
+              <a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip lv-chip--gold" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a>
+            </div>
+            <?php endif; ?>
           </div>
           <?php endif; ?>
         </section>
@@ -965,21 +959,6 @@ render_navbar($user);
               </div>
             </div>
           <?php endforeach; ?>
-          </div>
-        </section>
-        <?php endif; ?>
-
-        <?php if ($related): ?>
-        <section class="lv-related-section" aria-label="آگهی‌های مشابه">
-          <h3 class="lv-related-title">آگهی‌های مشابه
-            <?php if (!empty($relatedTarget)): ?>
-            <a class="lv-related-all" href="<?= h($relatedTarget['url']) ?>" style="font-size:13px;font-weight:600;margin-inline-start:8px"><?= h($relatedTarget['label']) ?> <i class="bi bi-arrow-left"></i></a>
-            <?php endif; ?>
-          </h3>
-          <div class="listings-grid">
-            <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
-            <?php include __DIR__ . '/../includes/listing_card.php'; ?>
-            <?php endforeach; unset($cardLayout); ?>
           </div>
         </section>
         <?php endif; ?>

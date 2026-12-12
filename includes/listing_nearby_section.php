@@ -12,16 +12,6 @@ $radiusOptions = [5, 10, 15, 25, 50];
 <section class="lv-nearby-section" data-listing-id="<?= $nearbyListingId ?>" aria-label="آگهی‌های اطراف">
   <div class="lv-nearby-section__head">
     <h2 class="lv-nearby-section__title"><i class="bi bi-geo-alt"></i> آگهی‌های اطراف</h2>
-    <div class="lv-nearby-section__controls">
-      <span class="lv-nearby-section__controls-label">شعاع جستجو</span>
-      <select data-nearby-radius class="form-control" aria-label="شعاع جستجوی آگهی‌های اطراف">
-        <option value="smart">پیشنهاد هوشمند 📍</option>
-        <?php foreach ($radiusOptions as $r): ?>
-          <?php if ($r > $nearbyMaxRadius) continue; ?>
-        <option value="<?= $r ?>" <?= $r === (int) $nearbyDefaultRadius ? 'selected' : '' ?>><?= $r ?> کیلومتر</option>
-        <?php endforeach; ?>
-      </select>
-    </div>
   </div>
 
   <div class="lv-nearby-smart-msg" data-nearby-smart-msg hidden></div>

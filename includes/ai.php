@@ -622,6 +622,69 @@ function ai_improve_text_build_messages(
     ];
 }
 
+/**
+ * Messages for AI detail extraction: reads the listing title/description and fills
+ * the subcategory detail fields ONLY when the values are clearly present in the text.
+ *
+ * @param list<array<string,mixed>> $fields فیلدهای جزئیات زیردسته (خروجی category_detail_fields)
+ * @return list<array{role:string,content:string}>
+ */
+function ai_fill_details_build_messages(
+    string $title,
+    string $description,
+    string $categoryLabel,
+    string $subcategoryLabel,
+    array $fields
+): array {
+    $fieldSpec = [];
+    foreach ($fields as $f) {
+        $key = (string)($f['key'] ?? '');
+        if ($key === '') {
+            continue;
+        }
+        $spec = [
+            'key'   => $key,
+            'label' => (string)($f['label'] ?? $key),
+            'type'  => (string)($f['type'] ?? 'text'),
+        ];
+        if (($f['type'] ?? '') === 'select' && !empty($f['options']) && is_array($f['options'])) {
+            $spec['options'] = array_values(array_map('strval', array_keys($f['options'])));
+        }
+        $fieldSpec[] = $spec;
+    }
+
+    $system = implode("\n", [
+        'You are a Persian data-extraction assistant for Swapin (سواَپین), an Iranian barter marketplace.',
+        'Read the listing title and description and fill the given detail fields ONLY when the value is explicitly stated or clearly implied.',
+        'Rules:',
+        '- Use ONLY the field keys listed in the "fields" array; never invent new keys.',
+        '- For a field of type "select", output the exact option key from that field\'s allowed options; NEVER output the human label.',
+        '- For a numeric field, output digits only (no units, no Persian words).',
+        '- If a value is missing, ambiguous or not present in the text, OMIT that key entirely. Never guess.',
+        '- Do not translate or rewrite text values; keep them exactly as written.',
+        '- Output ONLY valid JSON, no markdown.',
+        '- Response schema: {"type":"details","fields":{"<key>":"<value>"}}',
+    ]);
+
+    $payload = [
+        'mode'        => 'extract_details',
+        'title'       => $title,
+        'description' => $description,
+    ];
+    if ($categoryLabel !== '') {
+        $payload['category'] = $categoryLabel;
+    }
+    if ($subcategoryLabel !== '') {
+        $payload['subcategory'] = $subcategoryLabel;
+    }
+    $payload['fields'] = $fieldSpec;
+
+    return [
+        ['role' => 'system', 'content' => $system],
+        ['role' => 'user', 'content' => json_encode($payload, JSON_UNESCAPED_UNICODE)],
+    ];
+}
+
 function ai_chat_respond(string $userMessage, array $history = [], ?array $user = null): array {
     $messages = ai_chat_build_messages($userMessage, $history, $user);
 
