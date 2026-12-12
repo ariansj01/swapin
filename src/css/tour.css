@@ -1,0 +1,217 @@
+/**
+ * استایل تور معرفی محصول (Product Tour)
+ * ------------------------------------------------------------------
+ * همراه src/js/tour.js استفاده می‌شود. رنگ‌ها از توکن‌های اصلی سایت
+ * (--primary سرمه‌ای، --accent طلایی) ارث می‌برند تا با تم هماهنگ بماند.
+ */
+
+.stp-root {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+}
+
+/* لایه‌ی مسدودکننده: کلیک‌های صفحه را در طول تور می‌گیرد */
+.stp-block {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+}
+
+/* نورافکن: با سایه‌ی پخش‌شده، اطراف هدف تیره و خود هدف روشن می‌ماند */
+.stp-spot {
+  position: fixed;
+  display: none;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 3px var(--accent, #FFC928),
+    0 0 0 9999px rgba(4, 16, 32, .72);
+  transition: top .18s ease, left .18s ease, width .18s ease, height .18s ease;
+}
+
+/* کارت راهنما */
+.stp-tip {
+  position: fixed;
+  width: 330px;
+  max-width: calc(100vw - 24px);
+  background: var(--surface, #fff);
+  border-radius: var(--radius-lg, 16px);
+  border-top: 4px solid var(--accent, #FFC928);
+  box-shadow: var(--shadow-xl, 0 20px 48px rgba(0, 0, 0, .18));
+  padding: 14px 18px 14px;
+  text-align: right;
+  font-family: inherit;
+}
+
+.stp-tip:focus {
+  outline: none;
+}
+
+.stp-tip__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stp-tip__counter {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted, #6b7280);
+  background: var(--surface-alt, #f3f4f6);
+  border-radius: var(--radius-full, 9999px);
+  padding: 3px 10px;
+}
+
+.stp-tip__skip {
+  border: none;
+  background: transparent;
+  color: var(--text-light, #9ca3af);
+  font-size: 22px;
+  line-height: 1;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stp-tip__skip:hover {
+  background: var(--surface-alt, #f3f4f6);
+  color: var(--text-primary, #17202A);
+}
+
+.stp-tip__title {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary, #071A33);
+}
+
+.stp-tip__body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--text-secondary, #374151);
+}
+
+.stp-tip__cta {
+  display: block;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md, 10px);
+  background: var(--primary, #071A33);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.stp-tip__cta:hover {
+  background: var(--primary-light, #0B1F3A);
+  color: #fff;
+}
+
+.stp-tip__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.stp-tip__dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--border-strong, #d1d5db);
+  transition: width .18s ease, background .18s ease;
+}
+
+.stp-dot--active {
+  width: 18px;
+  background: var(--accent, #FFC928);
+}
+
+.stp-tip__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.stp-btn {
+  border: none;
+  border-radius: var(--radius-md, 10px);
+  padding: 9px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+
+.stp-btn--primary {
+  background: var(--accent, #FFC928);
+  color: var(--primary, #071A33);
+}
+
+.stp-btn--primary:hover {
+  background: var(--accent-dark, #F5B700);
+}
+
+.stp-btn--ghost {
+  background: transparent;
+  color: var(--text-muted, #6b7280);
+  border: 1px solid var(--border, #e5e7eb);
+}
+
+.stp-btn--ghost:hover {
+  background: var(--surface-alt, #f3f4f6);
+}
+
+.stp-btn--wide {
+  flex: 1;
+}
+
+/* موبایل: کارت راهنما به شکل شیت پایین صفحه */
+@media (max-width: 639px) {
+  .stp-tip {
+    top: auto !important;
+    left: 12px !important;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-width: none;
+    visibility: visible !important;
+  }
+
+  .stp-tip__body {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stp-spot,
+  .stp-dot,
+  .stp-btn {
+    transition: none;
+  }
+}
+
+@media print {
+  .stp-root {
+    display: none !important;
+  }
+}

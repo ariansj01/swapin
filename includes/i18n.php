@@ -826,6 +826,23 @@ function wizard_validate_root_category_id(int $categoryId): bool {
         && (int)($row['parent_id'] ?? 0) <= 0;
 }
 
+function wizard_validate_subcategory_id(int $subId, int $rootId = 0): bool {
+    if ($subId <= 0) {
+        return false;
+    }
+    try {
+        swaapin_ensure_category_tree();
+    } catch (Throwable) {}
+    $row = DB::fetch('SELECT id, parent_id, is_active FROM categories WHERE id = ? LIMIT 1', [$subId]);
+    if (!$row || (int)($row['is_active'] ?? 0) !== 1) {
+        return false;
+    }
+    if ($rootId > 0 && (int)($row['parent_id'] ?? 0) !== $rootId) {
+        return false;
+    }
+    return true;
+}
+
 function want_type_label(string $type): string {
     return match ($type) {
         'item'    => 'کالا',

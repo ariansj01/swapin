@@ -21,6 +21,18 @@ const MT_STEP_SHIPPING = 'shipping'; // مرحله ۳: ارسال (تاریخ/س
 const MT_STEP_RECEIVE  = 'receive';  // مرحله ۴: تأیید دریافت + امتیاز اختیاری
 const MT_STEP_DONE     = 'done';
 
+/**
+ * وضعیت فعال/غیرفعال بودن قابلیت مبادله چندنفره.
+ * با غیرفعال بودن، هیچ اتاق گروهی جدیدی ساخته یا نمایش داده نمی‌شود؛
+ * معامله دو‌نفره (اتاق امن) دست‌نخورده باقی می‌ماند.
+ */
+if (!function_exists('multi_trade_enabled')) {
+    function multi_trade_enabled(): bool
+    {
+        return swaapin_feature_enabled('multi_trade');
+    }
+}
+
 function multi_trade_room_url(int $roomId): string
 {
     // اتاق مبادله چندنفره داخل «اتاق امن معامله» (view) نمایش داده می‌شود؛
@@ -348,6 +360,9 @@ function multi_trade_open_room_for_user(int $userId): ?array
 function multi_trade_open_rooms_by_owner(): array
 {
     static $map = null;
+    if (!multi_trade_enabled()) {
+        return [];
+    }
     if ($map !== null) {
         return $map;
     }
@@ -387,6 +402,9 @@ function multi_trade_room_for_owner(int $userId): ?int
 function multi_trade_open_rooms_by_listing(): array
 {
     static $map = null;
+    if (!multi_trade_enabled()) {
+        return [];
+    }
     if ($map !== null) {
         return $map;
     }
@@ -420,6 +438,9 @@ function multi_trade_open_rooms_by_listing(): array
  */
 function multi_trade_rooms_for_user(int $userId): array
 {
+    if (!multi_trade_enabled()) {
+        return [];
+    }
     if (!db_has_table('multi_trade_rooms')) {
         return [];
     }
@@ -463,6 +484,9 @@ function multi_trade_pending_invites_for_user(int $userId): array
  */
 function multi_trade_request_on_offer(int $offerId, int $userId): array
 {
+    if (!multi_trade_enabled()) {
+        return ['error' => 'مبادله چندنفره در حال حاضر غیرفعال است.'];
+    }
     if (!multi_trade_ensure_tables()) {
         return ['error' => 'سامانه مبادله چندنفره در دسترس نیست.'];
     }
@@ -526,6 +550,9 @@ function multi_trade_redirect_after_accept(int $tradeId, int $userId, bool $asGr
  */
 function multi_trade_create_from_trade(int $tradeId, int $initiatorId, bool $bothAccepted): array
 {
+    if (!multi_trade_enabled()) {
+        return ['error' => 'مبادله چندنفره در حال حاضر غیرفعال است.'];
+    }
     if (!multi_trade_ensure_tables()) {
         return ['error' => 'سامانه مبادله چندنفره در دسترس نیست.'];
     }
@@ -631,6 +658,9 @@ function multi_trade_create_from_trade(int $tradeId, int $initiatorId, bool $bot
  */
 function multi_trade_create_from_accepted_offer(int $offerId, int $tradeId, int $acceptorId): void
 {
+    if (!multi_trade_enabled()) {
+        return;
+    }
     if (!multi_trade_ensure_tables()) {
         return;
     }
@@ -702,6 +732,9 @@ function multi_trade_decline_invite(int $roomId, int $userId): array
  */
 function multi_trade_join_request(int $roomId, int $userId, int $listingId): array
 {
+    if (!multi_trade_enabled()) {
+        return ['error' => 'مبادله چندنفره در حال حاضر غیرفعال است.'];
+    }
     if (!multi_trade_ensure_tables()) {
         return ['error' => 'سامانه در دسترس نیست.'];
     }

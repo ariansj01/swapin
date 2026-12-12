@@ -3977,7 +3977,7 @@ html body .categories-dropdown {
     flex-wrap: nowrap;
     min-width: 0;
     max-width: 100%;
-    gap: 10%;
+    gap: 5%;
     overflow-x: auto;
     overflow-y: visible;
     padding: var(--sp-1) 0 var(--sp-2);
@@ -3994,7 +3994,7 @@ html body .categories-dropdown {
   }
 
   .listings-scroll-card {
-    flex: 0 0 clamp(240px, 78vw, 300px);
+    flex: 0 0 clamp(240px, 78vw, 335px);
     max-width: clamp(240px, 78vw, 300px);
     scroll-snap-align: start;
   }
@@ -6217,6 +6217,10 @@ html body .categories-dropdown {
   }
   .listings-row-wrapper {
     width: 100%;
+    /* margin-right: 9%; */
+    margin-right: 0%;
+  }
+  .listings-row-wrapper-shop{
     margin-right: 9%;
   }
   #listings-row-premium-parent {

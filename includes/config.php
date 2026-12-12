@@ -42,6 +42,22 @@ define('WELCOME_BONUS',     10000000);
 define('PLATFORM_FEE_RATE', 0.01); // ۱٪ کارمزد روی معاملات موفق
 define('STORE_LISTING_BONUS', 50);  // سقف اضافه برای فروشگاه‌ها
 
+// ─── Feature Flags (فازبندی UX) ────────────────────────────────────────────
+// امکانات پیشرفته به‌صورت موقت خاموش‌اند تا کاربر تازه‌وارد ابتدا «ثبت آگهی» و
+// «معامله ساده» را تجربه کند. برای فعال‌سازی مجدد، مقدار را true کنید.
+define('FEATURE_CLUBS',       false); // کلاب‌ها
+define('FEATURE_MULTI_TRADE', false); // مبادله چندنفره (اتاق گروهی)
+
+if (!function_exists('swaapin_feature_enabled')) {
+    function swaapin_feature_enabled(string $key): bool {
+        return match ($key) {
+            'clubs'       => FEATURE_CLUBS,
+            'multi_trade' => FEATURE_MULTI_TRADE,
+            default       => false,
+        };
+    }
+}
+
 // ─── APP_URL (Production: fail-fast on missing) ────────────────────────────
 $_swapinAppUrl = getenv('SWAPIN_APP_URL');
 if ($_swapinAppUrl === false || $_swapinAppUrl === '') {
@@ -323,6 +339,9 @@ if ($shouldMigrate) {
     }
     if (!in_array('permissions', $usersColumns)) {
         DB::query('ALTER TABLE `users` ADD COLUMN `permissions` JSON DEFAULT NULL AFTER `role`');
+    }
+    if (!in_array('tour_seen_at', $usersColumns)) {
+        DB::query('ALTER TABLE `users` ADD COLUMN `tour_seen_at` DATETIME DEFAULT NULL COMMENT "زمان مشاهده تور معرفی داشبورد" AFTER `updated_at`');
     }
     if (!db_has_index('users', 'uq_google_id')) {
         DB::query('ALTER TABLE `users` ADD UNIQUE KEY `uq_google_id` (`google_id`)');
@@ -661,6 +680,13 @@ if ($shouldMigrate) {
             DB::query("ALTER TABLE `listings` ADD COLUMN `listing_attrs` JSON DEFAULT NULL COMMENT 'Type-specific fields (real estate, car, etc.)' AFTER `neighborhood`");
         } catch (Throwable $e) {
             swapin_debug_log('migration-error-listing-attrs', ['msg' => $e->getMessage()]);
+        }
+    }
+    if (!in_array('subcategory_id', $listingsColumns)) {
+        try {
+            DB::query("ALTER TABLE `listings` ADD COLUMN `subcategory_id` INT UNSIGNED DEFAULT NULL COMMENT 'Leaf category (categories.id child of category_id)' AFTER `category_id`");
+        } catch (Throwable $e) {
+            swapin_debug_log('migration-error-listing-subcategory-id', ['msg' => $e->getMessage()]);
         }
     }
     if (!in_array('brand_id', $listingsColumns)) {
@@ -2649,6 +2675,7 @@ function timeago(string $datetime): string {
 }
 
 require_once __DIR__ . '/i18n.php';
+require_once __DIR__ . '/category_fields.php';
 require_once __DIR__ . '/discounts.php';
 require_once __DIR__ . '/listing_validator.php';
 require_once __DIR__ . '/kyc_service.php';

@@ -66,6 +66,10 @@ function panel_nav_items(array $user): array {
         'profile'      => [$url . '/profile',              'پروفایل',       'bi-person',          0],
     ];
 
+    if (!swaapin_feature_enabled('clubs')) {
+        unset($items['clubs'], $items['club_create']);
+    }
+
     if (is_store_seller($user)) {
         $store = [$url . '/store', 'پنل فروشگاه', 'bi-shop', 0];
         $items = array_slice($items, 0, 1, true)

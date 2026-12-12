@@ -905,13 +905,35 @@ function ai_pricing_build_payload(array $listing, array $similarItems = []): arr
         $context['category_group_hint'] = $groupHint;
     }
 
+    $listingOut = [
+        'title'       => $titleShort,
+        'description' => $descriptionShort,
+        'category'    => mb_substr($categoryLabel, 0, 80),
+        'condition'   => (string)($listing['condition'] ?? 'good'),
+    ];
+
+    $subcategoryLabel = trim((string)($listing['subcategory_label'] ?? $listing['subcategory'] ?? ''));
+    if ($subcategoryLabel !== '') {
+        $listingOut['subcategory'] = mb_substr($subcategoryLabel, 0, 80);
+    }
+
+    $details = $listing['details'] ?? [];
+    if (is_array($details) && !empty($details)) {
+        $cleanDetails = [];
+        foreach ($details as $k => $v) {
+            $k = trim((string)$k);
+            $v = trim((string)$v);
+            if ($k !== '' && $v !== '') {
+                $cleanDetails[mb_substr($k, 0, 40)] = mb_substr($v, 0, 80);
+            }
+        }
+        if (!empty($cleanDetails)) {
+            $listingOut['details'] = $cleanDetails;
+        }
+    }
+
     return [
-        'listing' => [
-            'title'       => $titleShort,
-            'description' => $descriptionShort,
-            'category'    => mb_substr($categoryLabel, 0, 80),
-            'condition'   => (string)($listing['condition'] ?? 'good'),
-        ],
+        'listing' => $listingOut,
         'context' => $context,
     ];
 }

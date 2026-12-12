@@ -662,7 +662,7 @@ render_navbar($user);
             </a>
           </div>
           <div class="listings-rows-container">
-            <div class="listings-row-wrapper">
+            <div class="listings-row-wrapper listings-row-wrapper-shop">
               <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="home-stores-row" aria-label="فروشگاه بعدی">
                 <i class="bi bi-chevron-right"></i>
               </button>

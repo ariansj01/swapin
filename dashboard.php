@@ -150,7 +150,7 @@ swapin_debug_log('dashboard-before-render', ['step' => 'before-render', 'my_list
 render_head('داشبورد', 'خلاصه حساب، آگهی‌ها و پیشنهادهای معاوضه در ' . APP_NAME, [
     'robots' => 'noindex, nofollow',
 ]);
-render_panel_styles();
+render_panel_styles(['src/css/tour.css']);
 render_navbar($user);
 ?>
 
@@ -210,13 +210,16 @@ render_navbar($user);
   <div class="dash-panel">
     <?php render_panel_page_header('سلام، ' . explode(' ', $user['name'])[0] . '!', 'خلاصه حساب شما و میان‌برهای سریع', APP_URL . '/', 'بازگشت به خانه'); ?>
     <div class="dash-page-head__actions" style="justify-content:flex-end;margin-bottom:24px;display:flex;gap:.5rem;flex-wrap:wrap">
+      <button type="button" class="btn btn-outline btn-sm" id="tour-restart">
+        <i class="bi bi-question-circle"></i> راهنمای سایت
+      </button>
       <a href="<?= APP_URL ?>/search/ai" class="btn btn-outline btn-sm">
         <i class="bi bi-stars"></i> جستجوی هوشمند
       </a>
       <a href="<?= APP_URL ?>/search/saved" class="btn btn-outline btn-sm">
         <i class="bi bi-bookmark-star"></i> جستجوهای ذخیره‌شده
       </a>
-      <a href="<?= APP_URL ?>/listings/create" class="btn btn-primary btn-sm">
+      <a href="<?= APP_URL ?>/listings/create" class="btn btn-primary btn-sm" data-tour="create-listing">
         <i class="bi bi-plus-lg"></i> آگهی جدید
       </a>
     </div>
@@ -246,7 +249,7 @@ render_navbar($user);
 
     <!-- ── Asset Value Dashboard + Swap Opportunities ─────────────────── -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--sp-5);margin:var(--sp-7) 0;">
-      <div class="card">
+      <div class="card" data-tour="asset-value">
         <div class="card-header" style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-3)">
           <div>
             <h3 style="margin:0;font-size:1rem">
@@ -605,7 +608,7 @@ render_navbar($user);
       <div>
 
         <!-- My Listings -->
-        <div class="dash-panel-card mb-6">
+        <div class="dash-panel-card mb-6" data-tour="my-listings">
           <div class="dash-panel-card__head">
             <h3><i class="bi bi-grid" style="color:var(--primary)"></i> آگهی‌های فعال من</h3>
             <a href="<?= APP_URL ?>/listings/my">مشاهده همه</a>
@@ -667,7 +670,7 @@ render_navbar($user);
         </div>
 
         <!-- Transaction History -->
-        <div class="dash-panel-card">
+        <div class="dash-panel-card" data-tour="transactions">
           <div class="dash-panel-card__head">
             <h3>تراکنش‌های اخیر</h3>
             <a href="<?= APP_URL ?>/wallet" class="btn btn-outline btn-sm" style="font-size:.75rem;padding:6px 12px;">مشاهده همه</a>
@@ -717,5 +720,74 @@ render_navbar($user);
 
   </div>
 <?php render_user_panel_close(); ?>
-<?php render_panel_scripts(); ?>
+<?php
+// ─── تور معرفی داشبورد (Product Tour) ────────────────────────────────────
+$tourSeen = !empty($user['tour_seen_at']);
+$tourSteps = [
+    [
+        'el'    => ['#dash-sidebar-toggle', '.dash-sidebar'],
+        'title' => 'منوی پنل کاربری',
+        'body'  => 'از این منو به همه بخش‌ها دسترسی داری: آگهی‌های من، معاوضه‌ها، کیف پول، گفتگوها و تنظیمات.',
+    ],
+    [
+        'el'    => '[data-tour="create-listing"]',
+        'title' => 'ثبت آگهی جدید',
+        'body'  => 'برای ثبت آگهی روی این دکمه بزن. عنوان، دسته، تصاویر و توضیحات را وارد کن و آگهی را منتشر کن.',
+        'cta'   => ['label' => 'ثبت آگهی', 'href' => APP_URL . '/listings/create'],
+    ],
+    [
+        'el'    => '.dash-stat-grid',
+        'title' => 'خلاصه وضعیت',
+        'body'  => 'یک نگاه سریع به موجودی، آگهی فعال، سفارش‌ها و پیشنهادهای در انتظار.',
+    ],
+    [
+        'el'    => '[data-tour="asset-value"]',
+        'title' => 'ارزش دارایی و فرصت‌ها',
+        'body'  => 'ارزش تقریبی دارایی‌هایت و فرصت‌های معاوضه‌ای که سیستم پیدا کرده اینجاست.',
+    ],
+    [
+        'el'    => '#swap-matches',
+        'title' => 'پیشنهادهای معاوضه',
+        'body'  => 'موتور هوشمند بر اساس آگهی‌ها و نیازهایت معاوضه‌های مناسب را پیشنهاد می‌دهد.',
+    ],
+    [
+        'el'    => '[data-tour="my-listings"]',
+        'title' => 'آگهی‌های فعال من',
+        'body'  => 'آگهی‌هایت و پیشنهادهای دریافتی روی هر کدام.',
+    ],
+    [
+        'el'    => '[data-tour="transactions"]',
+        'title' => 'تراکنش‌های اخیر',
+        'body'  => 'گردش مالی کیف پولت؛ برای جزئیات بیشتر وارد کیف پول شو.',
+    ],
+];
+$tourConfig = [
+    'autoStart' => !$tourSeen,
+    'endpoint'  => APP_URL . '/api/tour_seen.php',
+    'csrf'      => csrf_token(),
+    'steps'     => $tourSteps,
+];
+?>
+<script>
+window.SWAAPIN_TOUR = <?= json_encode($tourConfig, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+window.SWAAPIN_TOUR.onFinish = function () {
+  var cfg = window.SWAAPIN_TOUR;
+  if (cfg._recorded) return;
+  cfg._recorded = true;
+  try {
+    fetch(cfg.endpoint, {
+      method: 'POST',
+      headers: { 'X-CSRF-Token': cfg.csrf, 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: '_csrf=' + encodeURIComponent(cfg.csrf),
+    });
+  } catch (e) {}
+};
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest('#tour-restart');
+  if (!btn || !window.SwaapinTour) return;
+  e.preventDefault();
+  window.SwaapinTour.start(window.SWAAPIN_TOUR.steps, { onFinish: window.SWAAPIN_TOUR.onFinish });
+});
+</script>
+<?php render_panel_scripts(['src/js/tour.js']); ?>
 <?php render_footer(); ?>

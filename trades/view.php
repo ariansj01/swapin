@@ -976,7 +976,7 @@ render_user_panel_open($user, 'trades');
         <?php endif; ?>
       </button>
 
-      <?php if (!in_array((string)$trade['status'], ['completed', 'cancelled'], true) && !$multiRoom): ?>
+      <?php if (multi_trade_enabled() && !in_array((string)$trade['status'], ['completed', 'cancelled'], true) && !$multiRoom): ?>
       <form method="post" style="display:inline;">
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="request_multi_trade">

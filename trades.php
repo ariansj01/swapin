@@ -44,7 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['offer_id'])) {
             if (empty($message)) {
                 $error = 'لطفاً پیامی برای طرفین بنویسید.';
             } else {
-                $asGroup = ((int)($_POST['as_group'] ?? 0) === 1) || ((int)($offer['group_requested_by'] ?? 0) > 0);
+                $asGroup = multi_trade_enabled()
+                    && (((int)($_POST['as_group'] ?? 0) === 1) || ((int)($offer['group_requested_by'] ?? 0) > 0));
                 $result = accept_trade_offer($offerId, $uid, $message);
                 if (isset($result['error'])) {
                     $error = $result['error'];
@@ -76,13 +77,13 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !isset($_GET['trade']) && ($tab ===
     $latestTrade = DB::fetch("SELECT id FROM trades WHERE user_a_id = ? OR user_b_id = ? ORDER BY created_at DESC LIMIT 1", [$uid, $uid]);
     
     // اولویت با آخرین اتاق گروهی اگر جدیدتر باشد
-    $latestGroup = DB::fetch(
+    $latestGroup = multi_trade_enabled() ? DB::fetch(
         "SELECT r.id FROM multi_trade_rooms r
          JOIN multi_trade_members m ON m.room_id = r.id
          WHERE m.user_id = ? AND r.status <> 'cancelled'
          ORDER BY r.created_at DESC LIMIT 1",
         [$uid]
-    );
+    ) : null;
 
     if ($latestGroup && (!$latestTrade || (int)$latestGroup['id'] > (int)$latestTrade['id'])) {
         header('Location: ' . multi_trade_room_url((int)$latestGroup['id']));
@@ -500,7 +501,7 @@ render_navbar($user);
                     </div>
                     <?php elseif (isset($mtOpenRoomsMap[(int)$offer['listing_id']])): ?>
                       <!-- Listing already in multi-trade room -->
-                    <?php else: ?>
+                    <?php elseif (multi_trade_enabled()): ?>
                     <div class="form-check mb-3">
                       <input type="checkbox" name="as_group" value="1" id="asGroupT<?= (int)$offer['id'] ?>" class="form-check-input">
                       <label class="form-check-label" for="asGroupT<?= (int)$offer['id'] ?>" style="font-size:13px;">
@@ -513,7 +514,7 @@ render_navbar($user);
                       <i class="bi bi-check-lg"></i> پذیرش و ورود به اتاق امن
                     </button>
                   </form>
-                  <?php if ($requestedBy === 0 && !isset($mtOpenRoomsMap[(int)$offer['listing_id']])): ?>
+                  <?php if ($requestedBy === 0 && !isset($mtOpenRoomsMap[(int)$offer['listing_id']]) && multi_trade_enabled()): ?>
                   <form method="POST">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="request_group">
@@ -584,7 +585,7 @@ render_navbar($user);
               <?php elseif (in_array($o['status'], ['pending', 'negotiating', 'counter_offered'], true)):
                 $reqBy = (int)($o['group_requested_by'] ?? 0);
               ?>
-                <?php if ($reqBy === 0): ?>
+                <?php if ($reqBy === 0 && multi_trade_enabled()): ?>
                 <form method="POST" class="mt-3">
                   <?= csrf_field() ?>
                   <input type="hidden" name="action" value="request_group">

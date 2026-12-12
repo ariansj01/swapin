@@ -282,7 +282,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     'body'         => $offerBody,
                 ]);
                 $offerSuccess = 'پیشنهاد ارسال شد! فروشنده مطلع می‌شود.';
-                if ((int)($_POST['as_group'] ?? 0) === 1) {
+                if ((int)($_POST['as_group'] ?? 0) === 1 && multi_trade_enabled()) {
                     $res = multi_trade_request_on_offer($newOfferId, (int)$user['id']);
                     if (!isset($res['error'])) {
                         $offerSuccess = 'پیشنهاد ارسال شد و درخواست مبادله چندنفره ثبت شد.';
@@ -916,7 +916,7 @@ render_navbar($user);
           <textarea class="lv-sheet__textarea" name="message" rows="4"
                     placeholder="پیام خود را برای فروشنده بنویسید..."></textarea>
         </div>
-        <?php if (!$mtListingRoom): ?>
+        <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
         <div class="lv-sheet__section">
           <label class="form-check" style="display:flex;align-items:flex-start;gap:8px;margin:0">
             <input type="checkbox" name="as_group" value="1" class="form-check-input" style="margin-top:3px">
@@ -1191,6 +1191,7 @@ render_navbar($user);
           <div class="alert alert-success" style="margin-bottom:12px">پیشنهاد شما در انتظار پاسخ فروشنده است.</div>
           <?php endif; ?>
           <?php if ($requestedBy === 0): ?>
+          <?php if (multi_trade_enabled()): ?>
           <form method="POST">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="request_group">
@@ -1199,6 +1200,7 @@ render_navbar($user);
               <i class="bi bi-people-fill"></i> درخواست مبادله چندنفره
             </button>
           </form>
+          <?php endif; ?>
           <?php elseif ($requestedBy === (int)$user['id']): ?>
           <div class="alert alert-info py-2 px-3" style="font-size:13px;margin:0">
             <i class="bi bi-people-fill"></i> درخواست مبادله چندنفره ثبت شد. در انتظار پاسخ طرف مقابل هستید.
@@ -1360,7 +1362,7 @@ render_navbar($user);
               <textarea class="lv-offer-textarea" name="message" id="lv-offer-message" placeholder="در مورد پیشنهادتان کمی توضیح بدهید..."></textarea>
             </div>
 
-            <?php if (!$mtListingRoom): ?>
+            <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
             <div class="form-check" style="margin:12px 0">
               <input type="checkbox" name="as_group" value="1" id="lv-as-group" class="form-check-input">
               <label class="form-check-label" for="lv-as-group" style="font-size:13px;">

@@ -43,6 +43,7 @@ $vals = [
     'title'           => '',
     'description'     => '',
     'category_id'     => 0,
+    'subcategory_id'  => 0,
     'condition'       => 'good',
     'city'            => '',
     'latitude'        => '',
@@ -118,6 +119,19 @@ foreach ($catTreeByPar[0] ?? [] as $topRow) {
     }
 }
 
+// زیردسته‌ها به‌ازای هر دسته‌ی ریشه (برای انتخابگر زیردسته در ویزارد)
+$subcatMap = [];
+foreach ($catTreeByPar[0] ?? [] as $topRow) {
+    $rootId = (int)$topRow['id'];
+    foreach ($catTreeByPar[$rootId] ?? [] as $childRow) {
+        $subcatMap[$rootId][] = [
+            'id'   => (int)$childRow['id'],
+            'slug' => (string)$childRow['slug'],
+            'name' => category_label((string)$childRow['slug'], (string)$childRow['name']),
+        ];
+    }
+}
+
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify_or_fail();
@@ -132,6 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'title'           => clean($_POST['title']           ?? ''),
         'description'     => clean($_POST['description']     ?? ''),
         'category_id'     => (int)($_POST['category_id']     ?? 0),
+        'subcategory_id'  => (int)($_POST['subcategory_id']  ?? 0),
         'condition'       => clean($_POST['condition']       ?? 'good'),
         'city'            => clean($_POST['city']            ?? ''),
         'latitude'        => clean($_POST['latitude']        ?? ''),
@@ -162,6 +177,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($vals['title']) > 200) $errors['title'] = 'عنوان باید کمتر از ۲۰۰ کاراکتر باشد';
     if (!$vals['category_id']) $errors['category_id'] = 'لطفا دسته‌بندی را انتخاب کنید';
     if ($vals['category_id'] && !wizard_validate_root_category_id($vals['category_id'])) $errors['category_id'] = 'دسته‌بندی انتخاب‌شده نامعتبر است';
+    if (!$vals['subcategory_id']) {
+        $errors['subcategory_id'] = 'لطفاً زیردسته را انتخاب کنید';
+    } elseif (!wizard_validate_subcategory_id($vals['subcategory_id'], (int)$vals['category_id'])) {
+        $errors['subcategory_id'] = 'زیردسته انتخاب‌شده نامعتبر است';
+    }
     if (!$vals['want_category_id'] && in_array($vals['listing_mode'], ['swap', 'both'], true)) {
         $errors['want_category_id'] = 'لطفاً دسته‌بندی درخواستی را انتخاب کنید';
     }
@@ -204,9 +224,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // برند/مدل/تیپ انتخاب‌شده از فهرست (سند معماری سئو — بخش ۱ و ۲)
         $catalogSel   = swaapin_catalog_selection_from_input((int) $vals['category_id'], $_POST);
         $listingAttrs = array_merge($listingAttrs, $catalogSel['attrs']);
+        // جزئیات اختصاصی زیردسته (گام «جزئیات آگهی»)
+        $subSlug   = swaapin_category_slug_by_id((int)$vals['subcategory_id']);
+        $detail    = category_detail_attrs_from_input($subSlug, $_POST);
+        $listingAttrs = array_merge($listingAttrs, $detail['attrs']);
+        if ($detail['condition'] !== null) {
+            $vals['condition'] = $detail['condition'];
+        }
         $listingId = DB::insert('listings', array_merge([
             'user_id'          => $user['id'],
             'category_id'      => $vals['category_id'],
+            'subcategory_id'   => $vals['subcategory_id'] ?: null,
             'want_category_id' => $vals['want_category_id'] ?: null,
             'title'            => $vals['title'],
             'description'      => $vals['description'],
@@ -316,10 +344,11 @@ if ($storeMode) {
         $stepLabels = [
           1 => 'هدف آگهی',
           2 => 'اطلاعات آگهی',
-          3 => 'جزئیات معامله',
-          4 => 'بررسی نهایی',
+          3 => 'جزئیات آگهی',
+          4 => 'جزئیات معامله',
+          5 => 'بررسی نهایی',
         ];
-        for ($i = 1; $i <= 4; $i++): ?>
+        for ($i = 1; $i <= 5; $i++): ?>
           <div class="stepper-step" data-step="<?= $i ?>" id="step-<?= $i ?>-indicator">
             <div class="stepper-circle">
               <i class="bi bi-check-lg" style="display: none;"></i>
@@ -457,15 +486,14 @@ if ($storeMode) {
               <?php endif; ?>
             </div>
 
-            <div class="wizard-form-group">
-              <label class="wizard-form-label" for="wz-condition">وضعیت کالا *</label>
-              <select name="condition" id="wz-condition" class="wizard-form-select">
-                <option value="new" <?= $vals['condition'] === 'new' ? 'selected' : '' ?>>نو</option>
-                <option value="like_new" <?= $vals['condition'] === 'like_new' ? 'selected' : '' ?>>مثل نو</option>
-                <option value="good" <?= $vals['condition'] === 'good' ? 'selected' : '' ?>>خوب</option>
-                <option value="fair" <?= $vals['condition'] === 'fair' ? 'selected' : '' ?>>متوسط</option>
-                <option value="poor" <?= $vals['condition'] === 'poor' ? 'selected' : '' ?>>خورده</option>
+            <div class="wizard-form-group" id="wz-subcategory-group" style="display:none">
+              <label class="wizard-form-label" for="wz-subcategory">زیردسته *</label>
+              <select name="subcategory_id" id="wz-subcategory" class="wizard-form-select">
+                <option value="">ابتدا دسته‌بندی را انتخاب کنید</option>
               </select>
+              <?php if (isset($errors['subcategory_id'])): ?>
+              <div class="invalid-feedback" style="display:block"><?= h($errors['subcategory_id']) ?></div>
+              <?php endif; ?>
             </div>
           </div>
 
@@ -514,8 +542,18 @@ if ($storeMode) {
           <?= render_listing_type_fields($listingProviderType, listing_attrs_from_input($listingProviderType, $_POST ?? []), 'wizard', ['brand', 'model']) ?>
         </div>
 
-        <!-- Step 3: جزئیات معامله (داینامیک بر اساس هدف آگهی) -->
+        <!-- Step 3: جزئیات آگهی (داینامیک بر اساس زیردسته) -->
         <div class="wizard-step" data-step="3" id="step-3" style="display:none">
+          <h2 class="wizard-step-title">جزئیات آگهی</h2>
+          <p class="wizard-step-subtitle">مشخصات دقیق کالا را وارد کنید؛ این اطلاعات به تخمین دقیق‌تر قیمت کمک می‌کند.</p>
+          <div id="wz-cat-fields" class="wz-cat-fields"></div>
+          <p id="wz-cat-fields-empty" class="form-hint" style="display:none;font-size:.8125rem;color:var(--text-muted)">
+            برای این زیردسته فیلد ویژه‌ای ثبت نشده است؛ می‌توانید ادامه دهید.
+          </p>
+        </div>
+
+        <!-- Step 4: جزئیات معامله (داینامیک بر اساس هدف آگهی) -->
+        <div class="wizard-step" data-step="4" id="step-4" style="display:none">
 
           <!-- مسیر فروش: فقط قیمت فروش -->
           <div id="wz-sell-block" style="display:none">
@@ -604,15 +642,18 @@ if ($storeMode) {
         <input type="hidden" id="wz-custom-value" name="custom_value" value="<?= h($vals['custom_value']) ?>">
         <input type="hidden" id="wz-estimated-value" name="estimated_value" value="<?= h($vals['estimated_value'] ?: $suggestedValue) ?>">
 
-        <!-- Step 4: Review -->
-        <div class="wizard-step" data-step="4" id="step-4" style="display:none">
+        <!-- Step 5: Review -->
+        <div class="wizard-step" data-step="5" id="step-5" style="display:none">
           <div class="review-header">
             <h2 class="wizard-step-title" style="margin:0">بررسی نهایی</h2>
-            <div style="display:flex;gap:8px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="edit-btn" onclick="goToStep(2)">
                 <i class="bi bi-pencil"></i> ویرایش اطلاعات
               </button>
-              <button type="button" class="edit-btn" id="wz-edit-deal-btn" onclick="goToStep(3)">
+              <button type="button" class="edit-btn" onclick="goToStep(3)">
+                <i class="bi bi-pencil"></i> ویرایش جزئیات آگهی
+              </button>
+              <button type="button" class="edit-btn" id="wz-edit-deal-btn" onclick="goToStep(4)">
                 <i class="bi bi-pencil"></i> ویرایش جزئیات معامله
               </button>
             </div>
@@ -645,9 +686,14 @@ if ($storeMode) {
               <p class="review-value" id="wz-review-category"></p>
             </div>
 
-            <div class="review-section">
+            <div class="review-section" id="wz-review-condition-section">
               <p class="review-label"><i class="bi bi-patch-check"></i> وضعیت کالا</p>
               <p class="review-value" id="wz-review-condition"></p>
+            </div>
+
+            <div class="review-section review-section--full" id="wz-review-details-section">
+              <p class="review-label"><i class="bi bi-list-check"></i> جزئیات آگهی</p>
+              <p class="review-value" id="wz-review-details"></p>
             </div>
 
             <div class="review-section">
@@ -765,9 +811,14 @@ const STORE_MODE = <?= $storeMode ? 'true' : 'false' ?>;
 const IS_GUEST = <?= $isGuest ? 'true' : 'false' ?>;
 const DRAFT_KEY = <?= json_encode('swaapin_listing_draft_' . ($user ? 'u' . (int)$user['id'] : 'guest')) ?>;
 const DRAFT_KEY_GUEST = 'swaapin_listing_draft_guest';
+const SWAAPIN_SUBCATS = <?= json_encode($subcatMap ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+const SWAAPIN_CAT_SCHEMA = <?= json_encode(category_detail_schema(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+const SWAAPIN_SUBCAT_PRESELECT = <?= (int)($vals['subcategory_id'] ?? 0) ?>;
+const SWAAPIN_CONDITION_LABELS = <?= json_encode(swaapin_condition_options(), JSON_UNESCAPED_UNICODE) ?>;
 let currentStep = 1;
-const totalSteps = 4;
+const totalSteps = 5;
 let uploadedFiles = [];
+let catDetailState = {};
 
 function syncUploadedFilesInput() {
   const input = document.getElementById('wz-images');
@@ -776,6 +827,120 @@ function syncUploadedFilesInput() {
   uploadedFiles.filter(Boolean).forEach(f => dt.items.add(f));
   input.files = dt.files;
   return dt.files.length;
+}
+
+// ── زیردسته‌ها و جزئیات اختصاصی آن ─────────────────────────────────────────
+function currentSubcategory() {
+  const sel = document.getElementById('wz-subcategory');
+  if (!sel || !sel.value) return null;
+  const opt = sel.options[sel.selectedIndex];
+  return { id: sel.value, slug: (opt && opt.dataset.slug) ? opt.dataset.slug : '' };
+}
+
+function currentDetailsSchema() {
+  const sub = currentSubcategory();
+  if (!sub || !sub.slug) return [];
+  return (SWAAPIN_CAT_SCHEMA || {})[sub.slug] || [];
+}
+
+function populateSubcategorySelect(rootId, preselectId) {
+  const sel = document.getElementById('wz-subcategory');
+  const wrap = document.getElementById('wz-subcategory-group');
+  if (!sel) return;
+  const items = (SWAAPIN_SUBCATS || {})[String(rootId)] || [];
+  sel.innerHTML = '';
+  const ph = document.createElement('option');
+  ph.value = '';
+  ph.textContent = items.length ? 'انتخاب زیردسته…' : 'زیردسته‌ای ثبت نشده';
+  sel.appendChild(ph);
+  items.forEach((it) => {
+    const o = document.createElement('option');
+    o.value = String(it.id);
+    o.dataset.slug = it.slug;
+    o.textContent = it.name;
+    sel.appendChild(o);
+  });
+  if (wrap) wrap.style.display = (items.length ? '' : 'none');
+  if (preselectId) sel.value = String(preselectId);
+  if (!items.length) catDetailState = {};
+  renderCategoryDetails();
+}
+
+function renderCategoryDetails() {
+  const box = document.getElementById('wz-cat-fields');
+  const empty = document.getElementById('wz-cat-fields-empty');
+  if (!box) return;
+  const schema = currentDetailsSchema();
+  box.innerHTML = '';
+  if (!schema.length) {
+    if (empty) empty.style.display = '';
+    updateButtons();
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+
+  schema.forEach((f) => {
+    const name = 'cf_' + f.key;
+    const group = document.createElement('div');
+    group.className = 'wizard-form-group';
+
+    const label = document.createElement('label');
+    label.className = 'wizard-form-label';
+    label.setAttribute('for', name);
+    label.textContent = f.label + (f.required ? ' *' : '');
+    group.appendChild(label);
+
+    let input;
+    if (f.type === 'select') {
+      input = document.createElement('select');
+      input.className = 'wizard-form-select';
+      const ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = 'انتخاب کنید…';
+      input.appendChild(ph);
+      Object.keys(f.options || {}).forEach((v) => {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = f.options[v];
+        input.appendChild(o);
+      });
+    } else {
+      input = document.createElement('input');
+      input.type = (f.type === 'number') ? 'number' : 'text';
+      input.className = 'wizard-form-input';
+      if (f.placeholder) input.placeholder = f.placeholder;
+    }
+    input.id = name;
+    input.name = name;
+    if (f.required) input.required = true;
+    const saved = catDetailState[name];
+    if (saved !== undefined && saved !== null && saved !== '') input.value = saved;
+
+    const onChange = () => { catDetailState[name] = input.value; updateButtons(); };
+    input.addEventListener('input', onChange);
+    input.addEventListener('change', onChange);
+
+    group.appendChild(input);
+    box.appendChild(group);
+  });
+  updateButtons();
+}
+
+function initSubcategorySelect() {
+  const catHidden = document.getElementById('cat-pick-hidden');
+  const sel = document.getElementById('wz-subcategory');
+  if (!catHidden || !sel) return;
+
+  catHidden.addEventListener('change', () => {
+    catDetailState = {};
+    populateSubcategorySelect(catHidden.value, 0);
+  });
+  sel.addEventListener('change', renderCategoryDetails);
+
+  const rootId = parseInt(catHidden.value || '0', 10);
+  if (rootId > 0) {
+    populateSubcategorySelect(catHidden.value, SWAAPIN_SUBCAT_PRESELECT);
+  }
 }
 
 // ── هدف آگهی: معاوضه / فروش / فروش یا معاوضه ─────────────────────────────
@@ -809,6 +974,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalogPicker();
   initWizardCategoryPicker('cat-pick');
   initWizardCategoryPicker('want-cat-pick');
+  initSubcategorySelect();
   initPriceInputs();
   initWizardSubmit();
   restoreWizardDraft();
@@ -949,20 +1115,31 @@ function runWizardAiPricing() {
   const titleEl = document.getElementById('wz-title');
   const descEl = document.getElementById('wz-desc');
   const catEl = document.getElementById('cat-pick-hidden');
-  const condEl = document.getElementById('wz-condition');
+  const condEl = document.getElementById('cf_condition');
   const sellSuggestedInput = document.getElementById('wz-sell-suggested-price');
   const swapSuggestedInput = document.getElementById('wz-swap-suggested-price');
   const suggestedHiddenInput = document.getElementById('wz-suggested-value');
   const selectedHiddenInput = document.getElementById('wz-estimated-value');
   const customHiddenInput = document.getElementById('wz-custom-value');
-  if (!titleEl || !descEl || !catEl || !condEl || !suggestedHiddenInput) return;
+  if (!titleEl || !descEl || !catEl || !suggestedHiddenInput) return;
   if (typeof swaapinAiValuateFromBrowser !== 'function') return;
 
   const title = titleEl.value.trim();
   const desc = descEl.value.trim();
   const catId = catEl.value;
-  const cond = condEl.value;
-  const key = title + '|' + desc + '|' + catId + '|' + cond;
+  const cond = condEl ? (condEl.value || 'good') : 'good';
+  const sub = currentSubcategory();
+  const details = {};
+  currentDetailsSchema().forEach((f) => {
+    if (f.key === 'condition' || f.column === 'condition') return;
+    const el = document.getElementById('cf_' + f.key);
+    if (!el) return;
+    const v = String(el.value || '').trim();
+    if (v === '') return;
+    details[f.label] = (f.type === 'select' && f.options && f.options[v] !== undefined) ? f.options[v] : v;
+  });
+  const detailsJson = JSON.stringify(details);
+  const key = title + '|' + desc + '|' + catId + '|' + (sub ? sub.id : '') + '|' + cond + '|' + detailsJson;
   if (key === aiPricingKey || aiPricingBusy) return;
   if (title.length < 5 || desc.length < 20 || !(Number(catId) > 0)) return;
 
@@ -972,6 +1149,8 @@ function runWizardAiPricing() {
   fd.append('description', desc);
   fd.append('condition', cond);
   fd.append('category_id', catId);
+  if (sub) fd.append('subcategory_id', sub.id);
+  fd.append('details', detailsJson);
   if (typeof appendCsrf === 'function') appendCsrf(fd);
 
   aiPricingBusy = true;
@@ -1020,7 +1199,6 @@ function runWizardAiPricing() {
 
 function initInfoFields() {
   const catHidden = document.getElementById('cat-pick-hidden');
-  const condSelect = document.getElementById('wz-condition');
   const cityInput = document.getElementById('wz-city');
   const locationPicker = document.querySelector('.listing-location-picker');
   if (catHidden && typeof MutationObserver !== 'undefined') {
@@ -1028,7 +1206,6 @@ function initInfoFields() {
     obs.observe(catHidden, { attributes: true, attributeFilter: ['value'] });
   }
   document.addEventListener('change', () => updateButtons());
-  if (condSelect) condSelect.addEventListener('change', updateButtons);
   if (cityInput) cityInput.addEventListener('change', updateButtons);
   locationPicker?.addEventListener('listing-location-change', updateButtons);
 }
@@ -1201,7 +1378,7 @@ function initAiImproveButtons() {
       fd.append('field', field);
       fd.append('text', value);
       fd.append('title', document.getElementById('wz-title')?.value.trim() || '');
-      fd.append('condition', document.getElementById('wz-condition')?.value || 'good');
+      fd.append('condition', document.getElementById('cf_condition')?.value || 'good');
       const catLabelEl = document.getElementById('cat-pick-label');
       const catLabelText = catLabelEl ? (catLabelEl.textContent || '').trim() : '';
       if (catLabelText && !catLabelText.includes('انتخاب دسته‌بندی')) {
@@ -1368,6 +1545,18 @@ function restoreWizardDraft() {
     if (leaf) leaf.click();
   });
 
+  // زیردسته و جزئیات اختصاصی آن
+  const subSel = document.getElementById('wz-subcategory');
+  const rootId = String(data['category_id'] || '').replace(/["\\]/g, '');
+  if (subSel && rootId) {
+    populateSubcategorySelect(rootId, String(data['subcategory_id'] || '').replace(/["\\]/g, ''));
+    catDetailState = {};
+    Object.keys(data).forEach((k) => {
+      if (k.indexOf('cf_') === 0 && data[k] !== undefined) catDetailState[k] = data[k];
+    });
+    renderCategoryDetails();
+  }
+
   ['wz-title', 'wz-desc'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.dispatchEvent(new Event('input', { bubbles: true }));
@@ -1443,9 +1632,10 @@ function showWizardError(msg) {
 function validateCurrentStepWithMessage() {
   const stepMessages = {
     1: 'هدف آگهی را انتخاب کنید.',
-    2: 'عنوان و توضیحات، تصاویر، دسته‌بندی، وضعیت، شهر و موقعیت جغرافیایی را کامل کنید.',
-    3: 'اطلاعات معامله (قیمت یا کالای موردنظر) را کامل کنید.',
-    4: 'قبل از انتشار آگهی، اطلاعات را بررسی کنید.'
+    2: 'عنوان و توضیحات، تصاویر، دسته‌بندی، زیردسته، شهر و موقعیت جغرافیایی را کامل کنید.',
+    3: 'جزئیات لازم کالا را کامل کنید.',
+    4: 'اطلاعات معامله (قیمت یا کالای موردنظر) را کامل کنید.',
+    5: 'قبل از انتشار آگهی، اطلاعات را بررسی کنید.'
   };
 
   if (!validateCurrentStep()) {
@@ -1466,17 +1656,28 @@ function validateCurrentStep() {
       const desc = document.getElementById('wz-desc').value.trim();
       const hasImage = uploadedFiles.filter(Boolean).length > 0;
       const catId = document.getElementById('cat-pick-hidden')?.value || '';
+      const subId = document.getElementById('wz-subcategory')?.value || '';
       const city = document.getElementById('wz-city').value.trim();
       const lat = document.getElementById('wz-latitude').value.trim();
       const lng = document.getElementById('wz-longitude').value.trim();
       const neighborhood = document.getElementById('wz-neighborhood-hidden')?.value.trim()
         || document.getElementById('wz-neighborhood')?.value.trim()
         || document.getElementById('wz-neighborhood-text')?.value.trim();
-      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!city && !!lat && !!lng && !!neighborhood
+      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!subId && !!city && !!lat && !!lng && !!neighborhood
         && (typeof window.swaapinCatalogValid !== 'function' || window.swaapinCatalogValid());
     }
 
     case 3: {
+      const schema = currentDetailsSchema();
+      for (const f of schema) {
+        if (!f.required) continue;
+        const el = document.getElementById('cf_' + f.key);
+        if (!el || !String(el.value || '').trim()) return false;
+      }
+      return true;
+    }
+
+    case 4: {
       const mode = STORE_MODE ? 'both' : getDealType();
       const needSell = (mode === 'sell' || mode === 'both');
       const needSwap = (mode === 'swap' || mode === 'both');
@@ -1491,7 +1692,7 @@ function validateCurrentStep() {
       return true;
     }
 
-    case 4:
+    case 5:
       return true;
 
     default:
@@ -1521,11 +1722,15 @@ function goToStep(step) {
   updateButtons();
   
   if (step === 3) {
+    renderCategoryDetails();
+  }
+
+  if (step === 4) {
     applyDealType();
     runWizardAiPricing();
   }
 
-  if (step === 4) {
+  if (step === 5) {
     populateReview();
   }
 }
@@ -1594,14 +1799,45 @@ function populateReview() {
 
   const catLabel = document.getElementById('cat-pick-label');
   const catHidden = document.getElementById('cat-pick-hidden');
-  document.getElementById('wz-review-category').textContent =
-    (catHidden?.value && catLabel?.textContent && catLabel.textContent !== 'انتخاب دسته‌بندی…')
+  const rootLabel = (catHidden?.value && catLabel?.textContent && catLabel.textContent !== 'انتخاب دسته‌بندی…')
       ? catLabel.textContent
-      : 'انتخاب نشده';
+      : '';
+  const sub = currentSubcategory();
+  const subName = sub ? (document.getElementById('wz-subcategory')?.selectedOptions?.[0]?.textContent || '') : '';
+  document.getElementById('wz-review-category').textContent =
+    rootLabel ? (subName ? rootLabel + ' › ' + subName : rootLabel) : (subName || 'انتخاب نشده');
 
-  const condSelect = document.getElementById('wz-condition');
-  const condLabels = { 'new' : 'نو', 'like_new' : 'مثل نو', 'good' : 'خوب', 'fair' : 'متوسط', 'poor' : 'خورده'};
-  document.getElementById('wz-review-condition').textContent = condLabels[condSelect.value];
+  const schema = currentDetailsSchema();
+  const condField = schema.find((f) => (f.column === 'condition') || f.key === 'condition');
+  const condSection = document.getElementById('wz-review-condition-section');
+  const condEl = document.getElementById('cf_condition');
+  if (condField && condEl && condEl.value) {
+    condSection.style.display = '';
+    document.getElementById('wz-review-condition').textContent =
+      (SWAAPIN_CONDITION_LABELS && SWAAPIN_CONDITION_LABELS[condEl.value]) || condEl.value;
+  } else {
+    condSection.style.display = 'none';
+  }
+
+  const detailsSection = document.getElementById('wz-review-details-section');
+  const detailsEl = document.getElementById('wz-review-details');
+  const parts = [];
+  schema.forEach((f) => {
+    if (f.key === 'condition' || f.column === 'condition') return;
+    const el = document.getElementById('cf_' + f.key);
+    if (!el) return;
+    const val = String(el.value || '').trim();
+    if (val === '') return;
+    const display = (f.type === 'select' && f.options && f.options[val] !== undefined) ? f.options[val] : val;
+    parts.push(f.label + ': ' + display);
+  });
+  if (parts.length) {
+    detailsSection.style.display = '';
+    detailsEl.textContent = parts.join(' • ');
+  } else {
+    detailsSection.style.display = 'none';
+    detailsEl.textContent = '';
+  }
 
   const cityVal = document.getElementById('wz-city').value;
   document.getElementById('wz-review-city').textContent = cityVal || 'نامشخص';
