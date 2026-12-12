@@ -720,6 +720,17 @@ render_navbar($user);
     </a>
   </div>
   <?php endif; ?>
+
+  <?php if ($related): ?>
+  <section class="lv-related" aria-label="آگهی‌های مشابه">
+    <h2 class="lv-section__title" style="padding-inline:16px">آگهی‌های مشابه</h2>
+    <div class="listings-grid">
+      <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
+      <?php include __DIR__ . '/../includes/listing_card.php'; ?>
+      <?php endforeach; unset($cardLayout); ?>
+    </div>
+  </section>
+  <?php endif; ?>
 </main>
 
 <!-- Offer sheet modal -->
@@ -958,6 +969,20 @@ render_navbar($user);
         </section>
         <?php endif; ?>
 
+        <?php if ($related): ?>
+        <section class="lv-related-section" aria-label="آگهی‌های مشابه">
+          <h3 class="lv-related-title">آگهی‌های مشابه
+            <?php if (!empty($relatedTarget)): ?>
+            <a class="lv-related-all" href="<?= h($relatedTarget['url']) ?>" style="font-size:13px;font-weight:600;margin-inline-start:8px"><?= h($relatedTarget['label']) ?> <i class="bi bi-arrow-left"></i></a>
+            <?php endif; ?>
+          </h3>
+          <div class="listings-grid">
+            <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
+            <?php include __DIR__ . '/../includes/listing_card.php'; ?>
+            <?php endforeach; unset($cardLayout); ?>
+          </div>
+        </section>
+        <?php endif; ?>
       </div>
 
       <aside class="lv-right-col" aria-label="اطلاعات فروشنده و اقدامات">
