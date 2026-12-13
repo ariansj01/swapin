@@ -206,6 +206,19 @@
   color: var(--lv-navy);
   margin: 0 0 16px;
 }
+.lv-swap-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lv-swap-link {
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s;
+}
+.lv-swap-link:hover {
+  background: rgba(255, 193, 7, 0.22);
+  transform: translateY(-1px);
+}
 
 /* Right column (sidebar) */
 .lv-right-col {

@@ -452,6 +452,46 @@ if (function_exists('swaapin_swap_landing_for_category') && !empty($listing['cat
     }
 }
 
+// بلوک لینک‌های معاوضهٔ مرتبط با دستهٔ آگهی (جایگزین «آگهی‌های مشابه» در دسکتاپ — تا ۷ لینک)
+$swapLandingLinks = [];
+$swapCatSlug = strtolower(trim((string) ($listing['cat_slug'] ?? '')));
+if ($swapCatSlug !== '' && function_exists('swaapin_swap_landings_active') && function_exists('swaapin_swap_landing_indexable')) {
+    if ($_swapCatLanding) {
+        $swapLandingLinks[] = ['url' => $_swapCatLanding['url'], 'label' => $_swapCatLanding['label']];
+    }
+    foreach (swaapin_swap_landings_active() as $_landRow) {
+        if (count($swapLandingLinks) >= 7) {
+            break;
+        }
+        $isCat = strtolower(trim((string) ($_landRow['category_slug'] ?? ''))) === $swapCatSlug;
+        $isTgt = (string) ($_landRow['target_kind'] ?? '') === 'category'
+            && strtolower(trim((string) ($_landRow['target_slug'] ?? ''))) === $swapCatSlug;
+        if (!$isCat && !$isTgt) {
+            continue;
+        }
+        if (!swaapin_swap_landing_indexable($_landRow)) {
+            continue;
+        }
+        $landUrl = swaapin_swap_landing_url($_landRow);
+        $isDup = false;
+        foreach ($swapLandingLinks as $_lnk) {
+            if ($_lnk['url'] === $landUrl) { $isDup = true; break; }
+        }
+        if ($isDup) {
+            continue;
+        }
+        $_ctx   = swaapin_swap_landing_context($_landRow);
+        $_label = 'مشاهده آگهی‌های معاوضه ' . trim((string) ($_ctx['x'] ?? ''));
+        if (trim((string) ($_ctx['y'] ?? '')) !== '') {
+            $_label .= ' با ' . trim((string) $_ctx['y']);
+        }
+        if (trim((string) ($_ctx['location'] ?? '')) !== '') {
+            $_label .= ' در ' . trim((string) $_ctx['location']);
+        }
+        $swapLandingLinks[] = ['url' => $landUrl, 'label' => $_label];
+    }
+}
+
 $wantChips = array_values(array_filter(array_map(
     'trim',
     preg_split('/[,،]+/u', (string)($listing['want_in_return'] ?? ''))
@@ -993,17 +1033,13 @@ render_navbar($user);
         </section>
         <?php endif; ?>
 
-        <?php if ($related): ?>
-        <section class="lv-related-section" aria-label="آگهی‌های مشابه">
-          <h3 class="lv-related-title">آگهی‌های مشابه
-            <?php if (!empty($relatedTarget)): ?>
-            <a class="lv-related-all" href="<?= h($relatedTarget['url']) ?>" style="font-size:13px;font-weight:600;margin-inline-start:8px"><?= h($relatedTarget['label']) ?> <i class="bi bi-arrow-left"></i></a>
-            <?php endif; ?>
-          </h3>
-          <div class="listings-grid">
-            <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
-            <?php include __DIR__ . '/../includes/listing_card.php'; ?>
-            <?php endforeach; unset($cardLayout); ?>
+        <?php if ($swapLandingLinks): ?>
+        <section class="lv-related-section" aria-label="آگهی‌های معاوضه مرتبط">
+          <h3 class="lv-related-title">آگهی‌های معاوضه مرتبط</h3>
+          <div class="lv-swap-links">
+            <?php foreach ($swapLandingLinks as $_lnk): ?>
+            <a class="lv-chip lv-chip--gold lv-swap-link" href="<?= h($_lnk['url']) ?>"><i class="bi bi-arrow-left-right"></i> <?= h($_lnk['label']) ?></a>
+            <?php endforeach; ?>
           </div>
         </section>
         <?php endif; ?>
