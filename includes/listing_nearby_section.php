@@ -23,6 +23,20 @@ $radiusOptions = [5, 10, 15, 25, 50];
     <aside class="lv-nearby-panel" data-nearby-panel hidden aria-label="جزئیات آگهی انتخاب‌شده"></aside>
   </div>
 
+  <?php if (!empty($nearbyDesktop)): ?>
+  <?php if (!empty($nearbyStoreCard)): ?>
+  <a class="lv-nearby-store-card" href="<?= h($nearbyStoreCard['url']) ?>">
+    <span class="lv-nearby-store-card__icon"><i class="bi bi-shop"></i></span>
+    <span class="lv-nearby-store-card__info">
+      <span class="lv-nearby-store-card__label">فروشگاه این آگهی</span>
+      <span class="lv-nearby-store-card__name"><?= h($nearbyStoreCard['name']) ?></span>
+    </span>
+    <i class="bi bi-chevron-left lv-nearby-store-card__chev"></i>
+  </a>
+  <?php endif; ?>
+  <div class="lv-nearby-list" data-nearby-list></div>
+  <?php endif; ?>
+
   <div class="lv-nearby-sheet" data-nearby-sheet hidden aria-hidden="true">
     <button type="button" class="lv-nearby-sheet__backdrop" data-nearby-sheet-close aria-label="بستن"></button>
     <div class="lv-nearby-sheet__body" data-nearby-sheet-body role="dialog" aria-modal="true" aria-label="جزئیات آگهی"></div>

@@ -464,6 +464,16 @@ $storeOfferViewUrl = $myStoreOffer ? APP_URL . '/store-offers/view?id=' . (int) 
 $chatUrl = APP_URL . '/chat/view?listing_id=' . $id;
 $showNearbySection = listing_has_coordinates($listing);
 $showSwapSuggestions = $showNearbySection;
+
+// کارت فروشگاه این آگهی — نمایش زیر نقشه در نسخه دسکتاپ
+$nearbyStoreCard = null;
+$listingStoreSlug = trim((string) ($listing['store_slug'] ?? ''));
+if ($listingStoreSlug !== '' && !store_is_blocked_slug($listingStoreSlug) && listing_is_store_listing($listing)) {
+    $nearbyStoreCard = [
+        'url'  => shop_url($listingStoreSlug),
+        'name' => trim((string) ($listing['store_name'] ?? '')) ?: (string) ($listing['seller_name'] ?? 'فروشگاه'),
+    ];
+}
 $swapCanOffer = $isOwner && listing_swap_offer_listing_swappable($listing);
 $swapSourceTitle = (string) ($listing['title'] ?? '');
 $listingIsReserved = ($listing['status'] ?? '') === 'reserved';
@@ -650,7 +660,7 @@ render_navbar($user);
 
   <?php if ($showNearbySection): ?>
   <div class="container" style="padding-bottom:var(--sp-4)">
-    <?php $nearbyListingId = $id; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
+    <?php $nearbyListingId = $id; $nearbyDesktop = false; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
   </div>
   <?php endif; ?>
 
@@ -1263,7 +1273,7 @@ render_navbar($user);
 
         <?php if ($showNearbySection): ?>
         <div class="lv-nearby-col">
-          <?php $nearbyListingId = $id; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
+          <?php $nearbyListingId = $id; $nearbyDesktop = true; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
         </div>
         <?php endif; ?>
       </aside>

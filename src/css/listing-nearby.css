@@ -1213,9 +1213,69 @@ body.lv-swap-offer-open {
 
 .lv-nearby-col .lv-nearby-item {
   border-radius: var(--lv-radius-md, 14px);
+  width: 100%;
 }
 
 .lv-nearby-col .lv-nearby-item__thumb {
   width: 48px;
   height: 48px;
+}
+
+/* ── کارت فروشگاه این آگهی (زیر نقشه — دسکتاپ) ──────────────────────────── */
+.lv-nearby-store-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--lv-radius-md, 14px);
+  background: linear-gradient(135deg, #081B45, #12306B);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lv-nearby-store-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(8, 27, 69, 0.24);
+  color: #fff;
+}
+
+.lv-nearby-store-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--lv-gold, #FFC928);
+  font-size: 1.25rem;
+}
+
+.lv-nearby-store-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.lv-nearby-store-card__label {
+  font-size: 0.6875rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lv-nearby-store-card__name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lv-nearby-store-card__chev {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
 }
