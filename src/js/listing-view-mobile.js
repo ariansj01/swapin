@@ -2,11 +2,14 @@
 
 function initListingViewMobile() {
   const root = document.querySelector('.lv-mobile');
-  if (!root) return;
+  if (root) {
+    initLvGallery(root);
+    initLvReadMore(root);
+    initLvOfferSheet(root);
+  }
 
-  initLvGallery(root);
-  initLvReadMore(root);
-  initLvOfferSheet(root);
+  const desktopRoot = document.querySelector('.lv-desktop');
+  if (desktopRoot) initLvReadMore(desktopRoot);
 }
 
 function initLvGallery(root) {
@@ -71,7 +74,7 @@ function initLvGallery(root) {
 }
 
 function initLvReadMore(root) {
-  const desc = root.querySelector('.lv-desc');
+  const desc = root.querySelector('.lv-desc, .lv-description');
   const btn  = root.querySelector('.lv-read-more');
   if (!desc || !btn) return;
 
@@ -390,3 +393,59 @@ function initTradeNote() {
 
 document.addEventListener('DOMContentLoaded', initListingViewMobile);
 document.addEventListener('DOMContentLoaded', initTradeNote);
+
+/* ── Risk warning modal (زنگ خطرهای قبل از معامله) ──────────────────────── */
+let riskNoteHistoryPushed = false;
+
+function openRiskNote() {
+  const modal = document.getElementById('risk-note');
+  if (!modal) return;
+  if (!riskNoteHistoryPushed) {
+    history.pushState({ lvRiskNote: true }, '', location.href);
+    riskNoteHistoryPushed = true;
+  }
+  modal.classList.add('is-open');
+  document.body.classList.add('lv-modal-open');
+}
+
+function closeRiskNote() {
+  const modal = document.getElementById('risk-note');
+  if (!modal) return;
+  modal.classList.remove('is-open');
+  document.body.classList.remove('lv-modal-open');
+  if (riskNoteHistoryPushed) {
+    riskNoteHistoryPushed = false;
+    history.back();
+  }
+}
+
+function initRiskNote() {
+  const modal = document.getElementById('risk-note');
+  if (!modal) return;
+
+  document.querySelectorAll('[data-risk-open]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openRiskNote();
+    });
+  });
+
+  modal.querySelectorAll('[data-risk-close]').forEach((el) => {
+    el.addEventListener('click', () => closeRiskNote());
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeRiskNote();
+  });
+
+  // دکمه بازگشت مرورگر فقط مودال را می‌بندد و صفحه را ترک نمی‌کند
+  window.addEventListener('popstate', () => {
+    riskNoteHistoryPushed = false;
+    if (modal.classList.contains('is-open')) {
+      modal.classList.remove('is-open');
+      document.body.classList.remove('lv-modal-open');
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', initRiskNote);

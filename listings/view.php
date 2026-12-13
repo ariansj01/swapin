@@ -603,6 +603,10 @@ render_navbar($user);
 
     <?= render_listing_specs($listing) ?>
 
+    <button type="button" class="lv-risk-link" data-risk-open>
+      <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله
+    </button>
+
     <!-- Description -->
     <section class="lv-section">
       <h2 class="lv-section__title">درباره کالا</h2>
@@ -883,9 +887,14 @@ render_navbar($user);
         </div>
           <?= render_listing_specs($listing) ?>
 
+          <button type="button" class="lv-risk-link" data-risk-open>
+            <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله
+          </button>
+
           <div class="lv-divider"></div>
           <h3 class="lv-section-title">توضیحات</h3>
-          <div class="lv-description"><?= nl2br(h($listing['description'])) ?></div>
+          <div class="lv-description is-collapsed"><?= nl2br(h($listing['description'])) ?></div>
+          <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
 
           <?php 
           $wantText = $listing['want_in_return'] ?? '';
@@ -1345,6 +1354,31 @@ document.addEventListener('DOMContentLoaded', function () {
       سواَپین صرفاً بستر انتشار آگهی و ایجاد ارتباط میان کاربران است و در معاملات هیچ‌گونه دخالتی ندارد. مسئولیت صحت اطلاعات، شرایط تهاتر، ارزش‌گذاری و اجرای توافقات بر عهده کاربران می‌باشد. لطفاً پیش از هرگونه توافق، نسبت به بررسی دقیق آگهی، احراز هویت طرف مقابل و اطمینان از شرایط معامله اقدام نمایید. انجام معاملات آگاهانه و بررسی کامل، از بروز مشکلات احتمالی جلوگیری خواهد کرد.
     </p>
     <button type="button" class="trade-note__ok" data-trade-note-close>متوجه شدم</button>
+  </div>
+</div>
+
+<!-- Risk warning modal (زنگ خطرهای قبل از معامله) -->
+<div class="trade-note" id="risk-note" role="dialog" aria-modal="true" aria-labelledby="risk-note-title">
+  <div class="trade-note__backdrop" data-risk-close></div>
+  <div class="trade-note__panel trade-note__panel--risk">
+    <div class="trade-note__icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+    <h2 class="trade-note__title" id="risk-note-title">زنگ خطرهای قبل از معامله</h2>
+    <div class="risk-note__body">
+      <p class="risk-note__heading">روش‌های رایج کلاهبرداری</p>
+      <ul class="risk-note__list">
+        <li>دریافت بیعانه</li>
+        <li>دریافت پول به بهانهٔ هزینهٔ ارسال</li>
+        <li>تحویل کالای تقلبی یا معیوب</li>
+        <li>درخواست اطلاعات بانکی یا هویتی</li>
+        <li>درخواست «کد تأییدِ ۶ رقمی ورود به حساب سواپین»</li>
+      </ul>
+      <p class="risk-note__heading">در این موارد به شدت احتیاط کنید</p>
+      <ul class="risk-note__list risk-note__list--alert">
+        <li>آگهی‌گذار درخواست بیعانه دارد</li>
+        <li>قیمت کالا پایین و وسوسه‌کننده است</li>
+      </ul>
+    </div>
+    <button type="button" class="trade-note__ok" data-risk-close>متوجه شدم</button>
   </div>
 </div>
 

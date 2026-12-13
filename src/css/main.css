@@ -10107,6 +10107,82 @@ aside.home-sidebar,
     background: #14305e;
 }
 
+/* ── Risk warning link + modal (زنگ خطرهای قبل از معامله) ─────────────────── */
+.lv-risk-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #DC2626;
+    font-weight: 700;
+    font-size: .875rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.lv-risk-link i {
+    font-size: .95rem;
+}
+
+.lv-risk-link:hover {
+    text-decoration: underline;
+}
+
+.trade-note__panel--risk {
+    text-align: right;
+}
+
+.risk-note__body {
+    margin: 0 0 20px;
+    text-align: right;
+}
+
+.risk-note__heading {
+    margin: 0 0 10px;
+    font-size: .95rem;
+    font-weight: 800;
+    color: #071A33;
+}
+
+.risk-note__heading:not(:first-child) {
+    margin-top: 20px;
+}
+
+.risk-note__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.risk-note__list li {
+    position: relative;
+    padding-right: 18px;
+    font-size: .875rem;
+    line-height: 1.9;
+    color: #475569;
+}
+
+.risk-note__list li::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #DC2626;
+}
+
+.risk-note__list--alert li::before {
+    background: #F59E0B;
+}
+
 /* =========================================================
    HOME YELLOW SECTIONS (آگهی‌های ویژه + فروشگاه‌ها)
    مینیمال‌تر و خاص‌تر — رنگ پایه #FFC928 دست‌نخورده است
