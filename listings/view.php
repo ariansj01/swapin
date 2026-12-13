@@ -513,9 +513,18 @@ $showSwapSuggestions = $showNearbySection;
 $nearbyStoreCard = null;
 $listingStoreSlug = trim((string) ($listing['store_slug'] ?? ''));
 if ($listingStoreSlug !== '' && !store_is_blocked_slug($listingStoreSlug) && listing_is_store_listing($listing)) {
+    $storeActiveCount = 0;
+    try {
+        $storeActiveCount = (int) DB::fetch(
+            'SELECT COUNT(*) AS c FROM listings WHERE user_id = ? AND status = "active" AND review_status = "approved"',
+            [(int) $listing['user_id']]
+        )['c'];
+    } catch (Throwable $e) {
+    }
     $nearbyStoreCard = [
-        'url'  => shop_url($listingStoreSlug),
-        'name' => trim((string) ($listing['store_name'] ?? '')) ?: (string) ($listing['seller_name'] ?? 'فروشگاه'),
+        'url'   => shop_url($listingStoreSlug),
+        'name'  => trim((string) ($listing['store_name'] ?? '')) ?: (string) ($listing['seller_name'] ?? 'فروشگاه'),
+        'count' => $storeActiveCount,
     ];
 }
 $swapCanOffer = $isOwner && listing_swap_offer_listing_swappable($listing);

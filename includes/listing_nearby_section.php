@@ -26,12 +26,12 @@ $radiusOptions = [5, 10, 15, 25, 50];
   <?php if (!empty($nearbyDesktop)): ?>
   <?php if (!empty($nearbyStoreCard)): ?>
   <a class="lv-nearby-store-card" href="<?= h($nearbyStoreCard['url']) ?>">
-    <span class="lv-nearby-store-card__icon"><i class="bi bi-shop"></i></span>
+    <span class="lv-nearby-store-card__icon" aria-hidden="true">🏪</span>
     <span class="lv-nearby-store-card__info">
-      <span class="lv-nearby-store-card__label">فروشگاه این آگهی</span>
       <span class="lv-nearby-store-card__name"><?= h($nearbyStoreCard['name']) ?></span>
+      <span class="lv-nearby-store-card__meta"><?= h(fmt_num((int) ($nearbyStoreCard['count'] ?? 0))) ?> آگهی فعال</span>
     </span>
-    <i class="bi bi-chevron-left lv-nearby-store-card__chev"></i>
+    <span class="lv-nearby-store-card__all">همه آگهی‌ها <i class="bi bi-chevron-left"></i></span>
   </a>
   <?php endif; ?>
   <div class="lv-nearby-list" data-nearby-list></div>
