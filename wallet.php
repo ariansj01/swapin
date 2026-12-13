@@ -171,22 +171,22 @@ render_user_panel_open($user, 'wallet');
             [$txIcon, $txLabel, $txColor] = tx_type_label($tx['type']);
             $isPos = (float)$tx['amount'] >= 0;
           ?>
-          <div style="display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:flex-start;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--border)">
             <div style="width:40px;height:40px;border-radius:50%;background:var(--<?= $txColor ?>-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i class="bi bi-<?= $txIcon ?>" style="color:var(--<?= $txColor ?>);font-size:1.1rem"></i>
             </div>
-            <div style="flex:1">
+            <div style="flex:1;min-width:0">
               <div style="font-weight:600"><?= $txLabel ?></div>
               <?php if ($tx['note']): ?>
               <div class="fs-sm" style="color:var(--text-secondary)"><?= h($tx['note']) ?></div>
               <?php endif; ?>
               <div class="fs-xs" style="color:var(--text-muted)"><?= persian_datetime($tx['created_at']) ?></div>
-            </div>
-            <div style="text-align:left">
-              <div style="font-weight:800;font-size:1rem;color:var(--<?= $isPos ? 'success' : 'danger' ?>)">
-                <?= $isPos ? '+' : '' ?><?= fmt_credit((float)$tx['amount']) ?>
+              <div style="margin-top:var(--sp-2);display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap">
+                <span style="font-weight:800;font-size:1rem;color:var(--<?= $isPos ? 'success' : 'danger' ?>)">
+                  <?= $isPos ? '+' : '' ?><?= fmt_credit((float)$tx['amount']) ?>
+                </span>
+                <span class="fs-xs" style="color:var(--text-muted)">مانده: <?= fmt_credit((float)$tx['balance_after'], false) ?></span>
               </div>
-              <div class="fs-xs" style="color:var(--text-muted)">مانده: <?= fmt_credit((float)$tx['balance_after'], false) ?></div>
             </div>
           </div>
           <?php endforeach; ?>
