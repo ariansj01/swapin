@@ -439,56 +439,60 @@ foreach ($_catalogCrumbs as $_ccrumb) {
     $_breadcrumbItems[] = $_ccrumb;
 }
 
-// لینک به لندینگ معاوضهٔ مرتبط (سند — بخش ۱۰ بند ۵): همان دسته و مکانِ آگهی
-$_swapCatLanding = null;
-if (function_exists('swaapin_swap_landing_for_category') && !empty($listing['cat_slug'])) {
-    $_swapLocSlug = $_listingLoc ? (string) $_listingLoc['slug'] : 'iran';
-    $_landingRow  = swaapin_swap_landing_for_category($_swapLocSlug, (string) $listing['cat_slug']);
-    if ($_landingRow && function_exists('swaapin_swap_landing_indexable') && swaapin_swap_landing_indexable($_landingRow)) {
-        $_swapCatLanding = [
-            'url'   => swaapin_swap_landing_url($_landingRow),
-            'label' => 'مشاهده آگهی‌های معاوضه ' . (string) ($listing['cat_name'] ?? ''),
-        ];
+// بلوک لینک‌های معاوضهٔ مرتبط (جایگزین «آگهی‌های مشابه» در دسکتاپ — تا ۷ لینک).
+// «مرتبط» = همهٔ لندینگ‌های هم‌خانواده با دستهٔ آگهی؛ یعنی دستهٔ ریشهٔ لندینگ (یا مقصدش)
+// با دستهٔ ریشهٔ آگهی یکی باشد (مثلاً آپارتمان ⇒ خانوادهٔ «املاک»).
+$swapLandingLinks = [];
+$swapFamilySlug   = '';
+if (function_exists('swaapin_category_tree')) {
+    $_slugRoot = [];
+    foreach (swaapin_category_tree() as $_topSlug => $_topNode) {
+        $_topSlug = strtolower(trim((string) $_topSlug));
+        $_slugRoot[$_topSlug] = $_topSlug;
+        foreach ((array) ($_topNode['children'] ?? []) as $_l2) {
+            $_s2 = strtolower(trim((string) ($_l2['slug'] ?? '')));
+            if ($_s2 !== '') { $_slugRoot[$_s2] = $_topSlug; }
+            foreach ((array) ($_l2['children'] ?? []) as $_l3) {
+                $_s3 = strtolower(trim((string) ($_l3['slug'] ?? '')));
+                if ($_s3 !== '') { $_slugRoot[$_s3] = $_topSlug; }
+            }
+        }
     }
+    $_listingCatSlug = strtolower(trim((string) ($listing['cat_slug'] ?? '')));
+    $swapFamilySlug  = $_slugRoot[$_listingCatSlug] ?? '';
 }
 
-// بلوک لینک‌های معاوضهٔ مرتبط با دستهٔ آگهی (جایگزین «آگهی‌های مشابه» در دسکتاپ — تا ۷ لینک)
-$swapLandingLinks = [];
-$swapCatSlug = strtolower(trim((string) ($listing['cat_slug'] ?? '')));
-if ($swapCatSlug !== '' && function_exists('swaapin_swap_landings_active') && function_exists('swaapin_swap_landing_indexable')) {
-    if ($_swapCatLanding) {
-        $swapLandingLinks[] = ['url' => $_swapCatLanding['url'], 'label' => $_swapCatLanding['label']];
-    }
-    foreach (swaapin_swap_landings_active() as $_landRow) {
-        if (count($swapLandingLinks) >= 7) {
-            break;
+if ($swapFamilySlug !== '' && function_exists('swaapin_swap_landings_active') && function_exists('swaapin_swap_landing_indexable')) {
+    $_listingLocSlug = $_listingLoc ? strtolower((string) $_listingLoc['slug']) : 'iran';
+    $_swapSeenKeys   = [];
+    // دو پاس: اول لندینگ شهرِ آگهی، سپس سطح کشور (عمومی) — تا نسخهٔ شهری بر نسخهٔ کشوری ترجیح یابد.
+    foreach (array_unique([$_listingLocSlug, 'iran']) as $_passLoc) {
+        if ($_passLoc === '') { continue; }
+        foreach (swaapin_swap_landings_active() as $_landRow) {
+            if (count($swapLandingLinks) >= 7) { break 2; }
+            if (strtolower(trim((string) ($_landRow['location_slug'] ?? ''))) !== $_passLoc) { continue; }
+            $_catS = strtolower(trim((string) ($_landRow['category_slug'] ?? '')));
+            $_tgtS = ((string) ($_landRow['target_kind'] ?? '') === 'category')
+                ? strtolower(trim((string) ($_landRow['target_slug'] ?? ''))) : '';
+            $_catRoot = $_catS !== '' ? ($_slugRoot[$_catS] ?? '') : '';
+            $_tgtRoot = $_tgtS !== '' ? ($_slugRoot[$_tgtS] ?? '') : '';
+            if ($_catRoot !== $swapFamilySlug && $_tgtRoot !== $swapFamilySlug) { continue; }
+            if (!swaapin_swap_landing_indexable($_landRow)) { continue; }
+            $_ctx = swaapin_swap_landing_context($_landRow);
+            $_x   = trim((string) ($_ctx['x'] ?? ''));
+            $_y   = trim((string) ($_ctx['y'] ?? ''));
+            if ($_x === '') { continue; }
+            // پرهیز از ترکیب‌های تکراری مثل «املاک با املاک»
+            if ($_y !== '' && mb_strtolower($_x) === mb_strtolower($_y)) { continue; }
+            $_key = mb_strtolower($_x) . '|' . mb_strtolower($_y);
+            if (isset($_swapSeenKeys[$_key])) { continue; }
+            $_swapSeenKeys[$_key] = true;
+            $_label = 'مشاهده آگهی‌های معاوضه ' . $_x;
+            if ($_y !== '') { $_label .= ' با ' . $_y; }
+            $_locName = trim((string) ($_ctx['location'] ?? ''));
+            if ($_locName !== '') { $_label .= ' در ' . $_locName; }
+            $swapLandingLinks[] = ['url' => swaapin_swap_landing_url($_landRow), 'label' => $_label];
         }
-        $isCat = strtolower(trim((string) ($_landRow['category_slug'] ?? ''))) === $swapCatSlug;
-        $isTgt = (string) ($_landRow['target_kind'] ?? '') === 'category'
-            && strtolower(trim((string) ($_landRow['target_slug'] ?? ''))) === $swapCatSlug;
-        if (!$isCat && !$isTgt) {
-            continue;
-        }
-        if (!swaapin_swap_landing_indexable($_landRow)) {
-            continue;
-        }
-        $landUrl = swaapin_swap_landing_url($_landRow);
-        $isDup = false;
-        foreach ($swapLandingLinks as $_lnk) {
-            if ($_lnk['url'] === $landUrl) { $isDup = true; break; }
-        }
-        if ($isDup) {
-            continue;
-        }
-        $_ctx   = swaapin_swap_landing_context($_landRow);
-        $_label = 'مشاهده آگهی‌های معاوضه ' . trim((string) ($_ctx['x'] ?? ''));
-        if (trim((string) ($_ctx['y'] ?? '')) !== '') {
-            $_label .= ' با ' . trim((string) $_ctx['y']);
-        }
-        if (trim((string) ($_ctx['location'] ?? '')) !== '') {
-            $_label .= ' در ' . trim((string) $_ctx['location']);
-        }
-        $swapLandingLinks[] = ['url' => $landUrl, 'label' => $_label];
     }
 }
 
@@ -679,11 +683,6 @@ render_navbar($user);
       <div class="lv-chips">
           <span class="lv-chip lv-chip--gold"><?= h($wantText) ?></span>
       </div>
-      <?php if ($_swapCatLanding): ?>
-      <div style="margin-top:12px">
-        <a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip lv-chip--gold" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a>
-      </div>
-      <?php endif; ?>
     </section>
     <?php endif; ?>
 
@@ -959,11 +958,6 @@ render_navbar($user);
             <div class="lv-chips">
               <span class="lv-chip lv-chip--gold"><?= h($wantText) ?></span>
             </div>
-            <?php if ($_swapCatLanding): ?>
-            <div style="margin-top:16px">
-              <a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip lv-chip--gold" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a>
-            </div>
-            <?php endif; ?>
           </div>
           <?php endif; ?>
         </section>
