@@ -50,7 +50,7 @@ $listings = DB::fetchAll(
      JOIN categories c ON c.id = l.category_id
      JOIN users u ON u.id = l.user_id
      WHERE l.user_id = ? AND l.status = "active" AND l.review_status = "approved"
-     ORDER BY l.created_at DESC LIMIT 8',
+     ORDER BY l.created_at DESC LIMIT 40',
     [$profileId]
 );
 
@@ -181,21 +181,24 @@ render_navbar($currentUser);
           <?php endif; ?>
         </div>
         <?php else: ?>
-        <div class="listings-grid">
+        <div class="listings-grid pf-listings-grid" data-pf-grid>
           <?php
           $seller_name   = $profile['name'];
           $seller_rating = $profile['rating'];
+          $pfInitial     = 4;
           listing_card_prefetch($listings);
-          foreach ($listings as $l):
+          foreach ($listings as $pfIdx => $l):
             $l['seller_name']   = $seller_name;
             $l['seller_rating'] = $seller_rating;
           ?>
-          <?php include __DIR__ . '/includes/listing_card.php'; ?>
+          <div class="pf-card<?= $pfIdx >= $pfInitial ? ' is-pf-hidden' : '' ?>">
+            <?php include __DIR__ . '/includes/listing_card.php'; ?>
+          </div>
           <?php endforeach; ?>
         </div>
-        <?php if ($listingCount > 8): ?>
+        <?php if (count($listings) > $pfInitial): ?>
         <div style="text-align:center;margin-top:var(--sp-5)">
-          <a href="<?= APP_URL ?>/?seller=<?= $profileId ?>" class="btn btn-outline">مشاهده همه آگهی‌ها</a>
+          <button type="button" class="btn btn-outline" data-pf-more>مشاهده بیشتر</button>
         </div>
         <?php endif; ?>
         <?php endif; ?>
@@ -238,5 +241,23 @@ render_navbar($currentUser);
     </div>
   </div>
 </div>
+
+<script>
+(function () {
+  var grid = document.querySelector('[data-pf-grid]');
+  var btn  = document.querySelector('[data-pf-more]');
+  if (!grid || !btn) return;
+  var STEP = 4;
+  btn.addEventListener('click', function () {
+    var hidden = grid.querySelectorAll('.pf-card.is-pf-hidden');
+    for (var i = 0; i < hidden.length && i < STEP; i++) {
+      hidden[i].classList.remove('is-pf-hidden');
+    }
+    if (!grid.querySelector('.pf-card.is-pf-hidden')) {
+      btn.style.display = 'none';
+    }
+  });
+})();
+</script>
 
 <?php render_footer(); ?>

@@ -5,7 +5,9 @@ require_once __DIR__ . '/panel_nav.php';
 
 function render_panel_styles(array $extraCss = []): void {
     $url = APP_URL;
-    echo '<link rel="stylesheet" href="' . $url . '/src/css/dashboard.css">' . "\n";
+    $dashCss = __DIR__ . '/../src/css/dashboard.css';
+    $dashVer = is_file($dashCss) ? filemtime($dashCss) : '';
+    echo '<link rel="stylesheet" href="' . $url . '/src/css/dashboard.css?v=' . $dashVer . '">' . "\n";
     foreach ($extraCss as $css) {
         echo '<link rel="stylesheet" href="' . $url . '/' . ltrim($css, '/') . '">' . "\n";
     }

@@ -913,8 +913,11 @@ echo '<link rel="stylesheet" href="' . APP_URL . '/src/css/secure-trade.css">' .
 .mt-btn--primary { background:#071A33; color:#fff; }
 .mt-btn--gold { background:#FFC928; color:#071A33; }
 .mt-btn--danger { background:#ffe9e6; color:#c0392b; }
-.mt-parties { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px 18px; width:100%; padding:12px 6px; }
-.mt-party { display:flex; flex-direction:row; align-items:center; gap:12px; text-align:right; background:#f7f9fc; border:1px solid #e6ebf3; border-radius:16px; padding:10px 16px; min-width:160px; box-shadow:0 2px 8px rgba(7,26,51,.04); }
+.mt-parties { display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center; gap:14px 18px; width:100%; padding:12px 6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+.mt-parties::-webkit-scrollbar { height:6px; }
+.mt-parties::-webkit-scrollbar-thumb { background:#d5dce8; border-radius:3px; }
+.mt-parties::-webkit-scrollbar-track { background:transparent; }
+.mt-party { display:flex; flex-direction:row; align-items:center; gap:12px; text-align:right; background:#f7f9fc; border:1px solid #e6ebf3; border-radius:16px; padding:10px 16px; min-width:160px; flex:0 0 auto; box-shadow:0 2px 8px rgba(7,26,51,.04); }
 .mt-party__av { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex:0 0 auto; }
 .mt-party__name { font-size:14px; font-weight:800; color:#071A33; white-space:nowrap; }
 .mt-party__meta { font-size:11px; color:#6c7a92; margin-top:2px; }

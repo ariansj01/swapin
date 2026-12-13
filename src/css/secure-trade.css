@@ -1095,6 +1095,7 @@
 
 .trade-room__tabs {
   display: flex;
+  justify-content: center;
   gap: 25px;
   padding-bottom: 2px;
   border-bottom: 1px solid #E5E7EB;
@@ -1253,7 +1254,7 @@
 .trade-room__timeline::before {
   content: "";
   position: absolute;
-  inset-inline-start: 158px;
+  inset-inline-start: 215px;
   top: 0px;
   bottom: 8px;
   width: 2px;
@@ -1271,7 +1272,7 @@
 
 .trade-room__timeline-dot {
   position: absolute;
-  inset-inline-start: 150px;
+  inset-inline-start: 206px;
   top: 10px;
   margin-right: 2%;
   width: 18px;
@@ -1786,6 +1787,12 @@
   }
   .trade-room__mobile-steps-btn {
     width: 100%;
+  }
+  .trade-room__timeline::before {
+    inset-inline-start: 300px;
+  }
+  .trade-room__timeline-dot {
+    inset-inline-start: 288px;
   }
 }
 

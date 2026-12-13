@@ -1652,6 +1652,14 @@
   align-items: start;
 }
 
+/* پروفایل کاربر: شبکهٔ آگهی‌ها در دسکتاپ دوستونی + بارگذاری تدریجی */
+.pf-listings-grid { grid-template-columns: 1fr !important; }
+.pf-card { display: contents; }
+.pf-card.is-pf-hidden { display: none; }
+@media (min-width: 1024px) {
+  .pf-listings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+
 /* Settings / KYC horizontal */
 .settings-layout {
   max-width: 880px;
