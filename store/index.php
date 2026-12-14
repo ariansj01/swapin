@@ -400,31 +400,6 @@ render_navbar($user);
 <div class="store-page">
   <div class="store-container">
 
-    <div class="store-header">
-      <div class="store-header__info">
-        <div class="store-header__icon">
-          <i class="bi bi-shop"></i>
-        </div>
-        <div>
-          <h1 class="store-header__title"><?= h($panelCopy['panel_title']) ?></h1>
-          <p class="store-header__subtitle"><?= h($panelCopy['panel_subtitle']) ?></p>
-        </div>
-      </div>
-      <div class="store-header__actions">
-        <?php if ($isStore && !empty($user['store_name'])): ?>
-        <span class="store-badge-gold"><i class="bi bi-building"></i> <?= h($user['store_name']) ?></span>
-        <?php endif; ?>
-        <?php if (!empty($user['store_slug'])): ?>
-        <a href="<?= APP_URL ?>/shop/<?= h($user['store_slug']) ?>" target="_blank" class="store-btn store-btn--outline">
-          <i class="bi bi-box-arrow-up-right"></i> مشاهده صفحه فروشگاه
-        </a>
-        <?php endif; ?>
-        <a href="<?= APP_URL ?>/listings/create?as=store" class="store-btn store-btn--gradient">
-          <i class="bi bi-plus-lg"></i> <?= h($panelCopy['add_item']) ?>
-        </a>
-      </div>
-    </div>
-
     <?php if (!$isStore): ?>
     <div class="store-alert store-alert--info">
       <i class="bi bi-info-circle-fill"></i>
