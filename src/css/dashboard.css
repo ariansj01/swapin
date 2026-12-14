@@ -1693,6 +1693,23 @@
   flex: 1;
 }
 
+.settings-kyc-bar__head {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.settings-kyc-bar__head i {
+  font-size: 1.5rem;
+  color: var(--primary-light);
+}
+
+.settings-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
 .dash-sidebar__logout {
   margin: 0;
   padding-top: 8px;
@@ -1855,9 +1872,23 @@
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 12px !important;
-    padding: 16px !important;
+    padding: 14px 16px !important;
   }
-  .settings-kyc-bar > i { font-size: 1.75rem !important; }
+  .settings-kyc-bar__head { width: 100%; }
+
+  /* فیلدهای فشرده‌تر در موبایل */
+  .settings-layout .card-body { padding: 16px; }
+  .settings-layout .form-group { margin-bottom: 12px; }
+  .settings-layout .form-label { font-size: .8125rem; margin-bottom: 6px; }
+  .settings-layout .form-control {
+    min-height: 40px !important;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: .875rem;
+  }
+  .settings-layout textarea.form-control { min-height: 72px; }
+  .settings-layout .settings-kyc-form { gap: 12px !important; }
+  .settings-layout .settings-row-2 { gap: 10px; }
 }
 
 @media (max-width: 640px) {
