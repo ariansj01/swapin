@@ -130,7 +130,7 @@ render_navbar($user);
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5);align-items:stretch">
+    <div class="sub-plans-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5);align-items:stretch">
       <?php foreach ($plans as $plan):
         $isCurrent = ($user['subscription_plan'] ?? 'none') === $plan['slug'] && $activeSub;
         $features = [

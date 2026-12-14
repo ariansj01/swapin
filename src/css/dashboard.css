@@ -1952,6 +1952,46 @@
     gap: 16px !important;
   }
   .wallet-layout__side { order: -1; }
+
+  /* ── پلن‌های اشتراک — اسلایدر افقی در موبایل ───────────────── */
+  .sub-plans-grid {
+    grid-template-columns: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    padding-bottom: 8px !important;
+  }
+  .sub-plans-grid::-webkit-scrollbar { display: none; }
+  .sub-plans-grid { -ms-overflow-style: none; scrollbar-width: none; }
+  .sub-plans-grid > .card {
+    min-width: 74% !important;
+    max-width: 74% !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start !important;
+  }
+  /* کارت‌های کوچک‌تر */
+  .sub-plans-grid .card-body { padding: 16px !important; }
+  .sub-plans-grid .card-body h3 { font-size: 1.05rem !important; }
+  .sub-plans-grid .card-body > div[style*="font-size:2rem"] {
+    font-size: 1.375rem !important;
+    margin: 10px 0 !important;
+  }
+  .sub-plans-grid .card-body ul { margin: 12px 0 16px !important; }
+  .sub-plans-grid .card-body li {
+    font-size: .78rem !important;
+    margin-bottom: 6px !important;
+  }
+  /* دکمه و انتخاب مدت — عمودی و تمام‌عرض */
+  .sub-plans-grid form > div[style*="display:flex"] {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .sub-plans-grid form > div[style*="display:flex"] > select,
+  .sub-plans-grid form > div[style*="display:flex"] > .btn {
+    width: 100% !important;
+  }
 }
 
 @media (max-width: 640px) {

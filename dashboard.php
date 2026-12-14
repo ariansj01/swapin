@@ -782,6 +782,11 @@ window.SWAAPIN_TOUR.onFinish = function () {
     });
   } catch (e) {}
 };
+// اگر تور به‌صورت خودکار باز می‌شود، همان لحظه «دیده‌شده» ثبت شود
+// تا حتی اگر کاربر بدون بستن تور صفحه را ترک کند، دیگر تکرار نشود.
+if (window.SWAAPIN_TOUR.autoStart) {
+  window.SWAAPIN_TOUR.onFinish();
+}
 document.addEventListener('click', function (e) {
   var btn = e.target.closest('#tour-restart');
   if (!btn || !window.SwaapinTour) return;

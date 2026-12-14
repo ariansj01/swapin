@@ -26,9 +26,15 @@ if (!empty($user['tour_seen_at'])) {
 }
 
 if (!db_has_column('users', 'tour_seen_at')) {
-    http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'column_missing']);
-    exit;
+    // ستون در مهاجرت خودکار فقط در CLI/محیط توسعه ساخته می‌شود؛
+    // در پروداکشن ممکن است وجود نداشته باشد، پس اینجا خودترمیم می‌کنیم.
+    try {
+        DB::query('ALTER TABLE `users` ADD COLUMN `tour_seen_at` DATETIME DEFAULT NULL COMMENT "زمان مشاهده تور معرفی داشبورد" AFTER `updated_at`');
+    } catch (Throwable $e) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'error' => 'column_missing']);
+        exit;
+    }
 }
 
 DB::query('UPDATE users SET tour_seen_at = NOW() WHERE id = ? AND tour_seen_at IS NULL', [(int)$user['id']]);
