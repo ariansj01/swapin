@@ -245,7 +245,7 @@ render_user_panel_open($user, 'settings');
               </div>
             </div>
             <div class="form-group">
-              <label class="form-label">بیو</label>
+              <label class="form-label">بیوگرافی</label>
               <textarea name="bio" class="form-control" rows="3"><?= h($user['bio'] ?? '') ?></textarea>
             </div>
             <?php if (db_has_column('users', 'sms_iso_alerts')): ?>

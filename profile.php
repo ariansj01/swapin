@@ -97,9 +97,6 @@ render_navbar($currentUser);
               <?php if ($profile['city']): ?>
               <span class="badge badge-primary"><i class="bi bi-geo-alt"></i> <?= h($profile['city']) ?></span>
               <?php endif; ?>
-              <?php if ($kycPublic['phone_verified']): ?>
-              <span class="badge badge-info"><i class="bi bi-phone-fill"></i> موبایل تأییدشده</span>
-              <?php endif; ?>
               <?php if ($kycPublic['identity_verified']): ?>
               <span class="badge badge-success"><i class="bi bi-shield-check"></i> <?= h($kycPublic['advanced_verified'] ? 'احراز سطح ۲' : 'احراز سطح ۱') ?></span>
               <?php endif; ?>
