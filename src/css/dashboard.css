@@ -2137,3 +2137,145 @@
   .match-row { min-width: 90% !important; }
   .promote-plan { min-width: 86% !important; max-width: 86% !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   صفحه «حساب من» (منوی پروفایل — سبک دیوار، موبایل)
+   ═══════════════════════════════════════════════════════════════════════ */
+.my-page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--sp-5) var(--sp-4) var(--sp-8);
+}
+
+.my-title {
+  margin: 0 0 var(--sp-4);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--dash-navy);
+}
+
+.my-tabs {
+  display: flex;
+  align-items: stretch;
+  margin: 0 calc(var(--sp-4) * -1) var(--sp-4);
+  padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.my-tab {
+  flex: 1;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 12px 6px;
+  margin-bottom: -1px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color var(--duration) var(--ease), border-color var(--duration) var(--ease);
+}
+
+.my-tab.is-active {
+  color: var(--dash-navy);
+  border-bottom-color: var(--accent);
+}
+
+.my-panel { display: none; }
+.my-panel.is-active { display: block; }
+
+.my-group {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--dash-radius);
+  overflow: hidden;
+  margin-bottom: var(--sp-3);
+}
+
+.my-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  padding: 13px var(--sp-4);
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--text-primary);
+  text-decoration: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.my-row + .my-row { border-top: 1px solid var(--border); }
+.my-row:hover { background: var(--dash-muted-bg); }
+
+.my-row__icon {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--dash-muted-bg);
+  color: var(--dash-navy);
+  font-size: 1.05rem;
+}
+
+.my-row__body { flex: 1; min-width: 0; }
+
+.my-row__title {
+  display: block;
+  font-size: .9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.my-row__sub {
+  display: block;
+  margin-top: 2px;
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+
+.my-row__chev {
+  flex-shrink: 0;
+  font-size: .875rem;
+  color: var(--text-light);
+}
+
+.my-row__badge {
+  flex-shrink: 0;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--dash-navy);
+  font-size: .6875rem;
+  font-weight: 700;
+}
+
+.my-logout { margin-top: var(--sp-3); }
+.my-logout .my-row {
+  background: var(--dash-card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--dash-radius);
+}
+.my-row--danger .my-row__title { color: var(--danger); }
+.my-row--danger .my-row__icon { color: var(--danger); background: var(--danger-bg); }
+
+@media (max-width: 991px) {
+  .my-tabs {
+    position: sticky;
+    top: 60px;
+    z-index: 40;
+  }
+  .my-page { padding-top: var(--sp-4); }
+}

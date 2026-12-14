@@ -308,8 +308,8 @@ render_navbar($user);
   <div class="container-md">
 
     <div class="mb-6">
-      <a href="<?= APP_URL ?>/dashboard" style="color:var(--text-muted);font-size:.875rem">
-        <i class="bi bi-arrow-right"></i> بازگشت به داشبورد
+      <a href="<?= APP_URL ?>/my" style="color:var(--text-muted);font-size:.875rem">
+        <i class="bi bi-arrow-right"></i> بازگشت
       </a>
       <h2 class="mt-3">اتاق امن معاملات</h2>
     </div>

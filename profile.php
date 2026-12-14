@@ -83,7 +83,7 @@ render_navbar($currentUser);
 <div class="section-sm">
   <div class="container">
     <div style="margin-bottom:24px">
-      <a href="<?= APP_URL ?>/dashboard" class="btn btn-outline btn-sm"><i class="bi bi-arrow-right"></i> بازگشت</a>
+      <a href="<?= $isOwnProfile ? APP_URL . '/my' : APP_URL . '/dashboard' ?>" class="btn btn-outline btn-sm"><i class="bi bi-arrow-right"></i> بازگشت</a>
     </div>
     
     <div class="profile-compact">

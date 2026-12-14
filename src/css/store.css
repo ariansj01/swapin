@@ -1938,3 +1938,20 @@ a.store-message:focus-visible {
   .store-form-grid-2 { grid-template-columns: 1fr !important; }
   .store-stats-grid { gap: 10px !important; }
 }
+
+/* دکمه بازگشت به «حساب من» — فقط موبایل */
+.store-back-link { display: none; }
+
+@media (max-width: 991px) {
+  .store-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .store-back-link:hover { color: var(--primary); }
+}

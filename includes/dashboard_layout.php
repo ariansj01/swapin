@@ -68,7 +68,7 @@ function render_panel_page_header(string $title, string $subtitle = '', string|f
     $sub = $subtitle !== '' ? '<p class="dash-page-head__sub">' . h($subtitle) . '</p>' : '';
     $backHtml = '';
     if ($backUrl !== false) {
-        $back = ($backUrl === '') ? APP_URL . '/dashboard' : $backUrl;
+        $back = ($backUrl === '') ? APP_URL . '/my' : $backUrl;
         $backHtml = '<a href="' . h($back) . '" class="dash-back-btn"><i class="bi bi-arrow-right"></i> ' . h($backLabel) . '</a>';
     }
     echo '<div class="dash-page-head"><div class="dash-page-head__start">';

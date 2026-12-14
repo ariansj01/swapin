@@ -651,7 +651,7 @@ HTML;
 function render_mobile_bottom_nav(?array $user = null): void {
     $url      = APP_URL;
     $user     = $user ?? ($GLOBALS['_nav_user'] ?? null);
-    $profile  = $user ? $url . '/profile' : $url . '/auth/login';
+    $profile  = $user ? $url . '/my' : $url . '/auth/login';
     $trades   = $user ? $url . '/trades' : $url . '/auth/login';
     $aiChat   = $url . '/ai/chat';
     echo <<<HTML

@@ -400,6 +400,8 @@ render_navbar($user);
 <div class="store-page">
   <div class="store-container">
 
+    <a href="<?= APP_URL ?>/my" class="store-back-link"><i class="bi bi-arrow-right"></i> بازگشت</a>
+
     <?php if (!$isStore): ?>
     <div class="store-alert store-alert--info">
       <i class="bi bi-info-circle-fill"></i>
