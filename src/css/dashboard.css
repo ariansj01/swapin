@@ -1992,6 +1992,31 @@
   .sub-plans-grid form > div[style*="display:flex"] > .btn {
     width: 100% !important;
   }
+
+  /* ── پشتیبانی (تیکت) ────────────────────────────────────────── */
+  .support-quick-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+  .support-form__row {
+    display: flex !important;
+    gap: 10px !important;
+  }
+  .support-form__row > .form-group {
+    width: auto !important;
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    margin-bottom: 12px !important;
+  }
+  .support-form .form-group { margin-bottom: 12px; }
+  .support-form .form-label { font-size: .8125rem; margin-bottom: 6px; }
+  .support-form .form-control {
+    min-height: 40px !important;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    font-size: .875rem;
+  }
+  .support-form textarea.form-control { min-height: 72px; }
 }
 
 @media (max-width: 640px) {
