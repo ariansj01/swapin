@@ -85,16 +85,7 @@ $phone = (string)($user['phone'] ?? '');
 
     <?php $renderGroup(['promote', 'subscription', 'clubs', 'store_offers']); ?>
 
-    <?php $renderGroup(['dashboard', 'support']); ?>
-
-    <div class="my-group">
-      <?php
-      $renderRow(APP_URL . '/fraud-prevention', 'مقابله با مزاحمت و کلاهبرداری', 'bi-shield-exclamation');
-      $renderRow(APP_URL . '/about',            'دربارهٔ سواپین',              'bi-info-circle');
-      $renderRow(APP_URL . '/terms',            'قوانین و مقررات',             'bi-file-text');
-      $renderRow(APP_URL . '/app',              'دریافت برنامه',               'bi-download');
-      ?>
-    </div>
+    <?php $renderGroup(['support']); ?>
 
   </div>
 
