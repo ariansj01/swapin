@@ -381,7 +381,7 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
             <?php if ($room['status'] === 'active' || $room['status'] === 'completed'): ?>
               <span class="mt-badge <?= (int)$m['fee_paid'] ? 'mt-badge--ok' : 'mt-badge--wait' ?>">کارمزد <?= (int)$m['fee_paid'] ? 'پرداخت شد' : 'در انتظار' ?></span>
               <?php if ((float)$m['diff_amount'] != 0): ?>
-                <span class="mt-badge <?= (int)$m['diff_paid'] ? 'mt-badge--ok' : 'mt-badge--wait' ?>">ماب‌تفاوت <?= h(fmt_credit(abs((float)$m['diff_amount']))) ?></span>
+                <span class="mt-badge <?= (int)$m['diff_paid'] ? 'mt-badge--ok' : 'mt-badge--wait' ?>">مابتفاوت <?= h(fmt_credit(abs((float)$m['diff_amount']))) ?></span>
               <?php endif; ?>
             <?php else: ?>
               <span class="mt-badge <?= (int)$m['close_vote'] ? 'mt-badge--ok' : 'mt-badge--wait' ?>"><?= (int)$m['close_vote'] ? 'آماده بستن' : 'در انتظار' ?></span>
@@ -545,7 +545,7 @@ $statusClass = 'mt-pill--' . ($room['status'] === 'awaiting_seed' ? 'forming' : 
 
         <?php elseif ($step === MT_STEP_DIFF): ?>
           <div class="mt-track__step">
-            ماب‌تفاوت شما: <b><?= h(fmt_credit($myDiff)) ?></b>
+            مابتفاوتشما: <b><?= h(fmt_credit($myDiff)) ?></b>
             <?php if ($myDiff > 0 && $didDiff): ?> — پرداخت شد؛ منتظر تسویه گروه.
             <?php elseif ($myDiff > 0): ?> — باید پرداخت شود.
             <?php else: ?> — طلبکارید؛ پس از واریز سایر اعضا تسویه می‌شود.
