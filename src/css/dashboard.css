@@ -550,7 +550,7 @@
 .promote-plan__header--gold    { background: linear-gradient(90deg, #D97706, #FFC107); }
 
 .promote-plan__body {
-  padding: 24px 20px;
+  padding: 10px 20px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -600,7 +600,7 @@
   font-size: .8125rem;
   color: var(--text-muted);
   line-height: 1.5;
-  margin: 0 0 16px;
+  margin: 0 0 0px;
   min-height: 40px;
 }
 
@@ -986,9 +986,47 @@
 
 @media (max-width: 768px) {
   .promote-plans { grid-template-columns: repeat(2, 1fr); }
-  .promote-benefits__grid { grid-template-columns: 1fr; }
-  .promote-benefit::after { display: none !important; }
   .promote-header { flex-direction: column; }
+  .promote-benefit::after { display: none !important; }
+
+  /* دکمه راهنمای ارتقا در موبایل حذف می‌شود (فقط موبایل) */
+  .promote-guide-btn { display: none !important; }
+
+  /* متن توضیحی زیر عنوان با بک‌گراند (فقط موبایل) */
+  .promote-header__desc {
+    max-width: none;
+    background: linear-gradient(135deg, rgba(8, 27, 69, .05), rgba(255, 193, 7, .12));
+    border: 1px solid var(--border);
+    border-inline-start: 3px solid var(--dash-gold);
+    border-radius: 12px;
+    padding: 12px 14px;
+    line-height: 1.7;
+  }
+
+  /* کارت‌های مزایا به‌صورت اسلایدر افقی (فقط موبایل) */
+  .promote-benefits__grid {
+    grid-template-columns: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    padding-bottom: 6px !important;
+  }
+  .promote-benefits__grid::-webkit-scrollbar { display: none; }
+  .promote-benefits__grid { -ms-overflow-style: none; scrollbar-width: none; }
+  .promote-benefit {
+    min-width: 78% !important;
+    max-width: 78% !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start !important;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  /* آمار کارت عملکرد: وسط‌چین در موبایل */
+  .lp-card__stats { justify-content: center; }
+  .lp-card__stat { align-items: center; text-align: center; }
 }
 
 @media (max-width: 480px) {
@@ -1869,12 +1907,10 @@
   }
 
   .settings-kyc-bar {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 12px !important;
+    gap: 10px !important;
     padding: 14px 16px !important;
   }
-  .settings-kyc-bar__head { width: 100%; }
+  .settings-kyc-bar__head { width: auto; }
 
   /* فیلدهای فشرده‌تر در موبایل */
   .settings-layout .card-body { padding: 16px; }
@@ -1910,7 +1946,7 @@
     flex-shrink: 0 !important;
   }
   .promote-benefits { padding: 16px !important; }
-  .promote-benefits__grid { gap: 0 !important; }
+  .promote-benefits__grid { gap: 12px !important; }
 
   .promote-benefit {
     padding: 12px 10px !important;
@@ -1967,10 +2003,10 @@
   .lp-card__growth-box { min-width: 0 !important; padding: 14px !important; }
   .lp-card__growth-pct { font-size: 1.5rem !important; }
   .lp-card__stats {
-    justify-content: flex-start !important;
+    justify-content: center !important;
     gap: 16px !important;
   }
-  .lp-card__stat { align-items: flex-start !important; }
+  .lp-card__stat { align-items: center !important; text-align: center !important; }
   .lp-card__product { white-space: normal !important; }
 }
 
