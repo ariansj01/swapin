@@ -1925,6 +1925,33 @@
   .settings-layout textarea.form-control { min-height: 72px; }
   .settings-layout .settings-kyc-form { gap: 12px !important; }
   .settings-layout .settings-row-2 { gap: 10px; }
+
+  /* ── کیف پول ─────────────────────────────────────────────── */
+  .wallet-balance-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    margin-bottom: 20px !important;
+  }
+  .wallet-balance-grid > .wallet-card {
+    grid-column: 1 / -1;
+    padding: 18px 20px !important;
+    border-radius: 14px !important;
+  }
+  .wallet-card__label { margin-bottom: 6px !important; }
+  .wallet-card__balance { font-size: 1.875rem !important; }
+  .wallet-balance-grid > .card .card-body {
+    padding: 16px 12px !important;
+  }
+  .wallet-balance-grid > .card .card-body > div[style*="font-size:1.25rem"] {
+    font-size: 1.0625rem !important;
+  }
+
+  .wallet-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  .wallet-layout__side { order: -1; }
 }
 
 @media (max-width: 640px) {
