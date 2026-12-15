@@ -1036,7 +1036,7 @@ function shipping_label(string $method): string {
   };
 }
 
-function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = false, string $inputName = 'category_id', string $idPrefix = 'cat-pick'): string {
+function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = false, string $inputName = 'category_id', string $idPrefix = 'cat-pick', string $subSelectId = '', int $selectedSubId = 0): string {
     try {
         swaapin_ensure_category_tree();
     } catch (Throwable $e) {
@@ -1053,7 +1053,10 @@ function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = fa
     }
     $topLevel = $byParent[0] ?? [];
 
-    $selLabel = 'انتخاب دسته‌بندی…';
+    // حالت دو مرحله‌ای: دسته اصلی ← زیردسته (برای دسته‌بندی اصلی آگهی)
+    $twoStep = !$rootsOnly && $subSelectId !== '';
+
+    $selLabel = $twoStep ? 'انتخاب دسته‌بندی و زیردسته…' : 'انتخاب دسته‌بندی…';
     if ($selectedId > 0 && isset($byId[$selectedId])) {
         $parts = [];
         $cur = $byId[$selectedId];
@@ -1067,63 +1070,51 @@ function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = fa
         $parts = array_reverse($parts);
         $selLabel = implode(' › ', $parts);
     }
+    // افزودن نام زیردسته انتخاب‌شده به برچسب (پس از بازگشت از خطای اعتبارسنجی)
+    if ($selectedSubId > 0 && isset($byId[$selectedSubId])) {
+        $selLabel .= ' › ' . (string)$byId[$selectedSubId]['name'];
+    }
 
-    $renderer = null;
-    $renderer = function (array $nodes, int $depth) use (&$renderer, &$byParent, $selectedId, $byId): string {
-        $html = '';
-        foreach ($nodes as $cat) {
-            $cid = (int)$cat['id'];
-            $label = category_label($cat['slug'], $cat['name']);
-            $iconHtml = $depth === 0 ? '<i class="cat-pick-icon ' . h($cat['icon'] ?? 'bi bi-collection') . '"></i> ' : '';
-            $kids = $byParent[$cid] ?? [];
-            $isSelected = $selectedId === $cid ? ' cat-pick-selected' : '';
-
-            if (empty($kids)) {
-                $html .= '<a href="javascript:void(0)" class="dropdown-item cat-pick-leaf' . $isSelected . '" data-cat-id="' . $cid . '" data-cat-label="' . h($label) . '">'
-                    . $iconHtml . h($label) . '</a>';
-            } else {
-                $chevron = '<i class="bi bi-chevron-left cat-pick-chevron"></i>';
-                $kidsHtml = $renderer($kids, $depth + 1);
-                $html .= '<div class="dropdown-submenu">'
-                    . '<a href="javascript:void(0)" class="dropdown-item dropdown-item--parent cat-pick-parent">'
-                    . $iconHtml . h($label) . ' ' . $chevron . '</a>'
-                    . '<div class="dropdown-menu dropdown-menu--sub">' . $kidsHtml . '</div>'
-                    . '</div>';
-            }
-        }
-        return $html;
-    };
-
-    $topHtml = '';
+    $rootBtns = '';
     foreach ($topLevel as $cat) {
         $cid = (int)$cat['id'];
         $label = category_label($cat['slug'], $cat['name']);
-        $iconHtml = '<i class="cat-pick-icon ' . h($cat['icon'] ?? 'bi bi-collection') . '"></i> ';
-        $kids = $byParent[$cid] ?? [];
+        $hasKids = !empty($byParent[$cid]);
+        $iconHtml = '<i class="cat-pick-icon ' . h($cat['icon'] ?? 'bi bi-collection') . '"></i>';
         $isSelected = $selectedId === $cid ? ' cat-pick-selected' : '';
-
-        if ($rootsOnly || empty($kids)) {
-            $topHtml .= '<a href="javascript:void(0)" class="dropdown-item cat-pick-leaf' . $isSelected . '" data-cat-id="' . $cid . '" data-cat-label="' . h($label) . '">'
-                . $iconHtml . h($label) . '</a>';
-        } else {
-            $chevron = '<i class="bi bi-chevron-left cat-pick-chevron"></i>';
-            $kidsHtml = $renderer($kids, 1);
-            $topHtml .= '<div class="dropdown-submenu">'
-                . '<a href="javascript:void(0)" class="dropdown-item dropdown-item--parent cat-pick-parent">'
-                . $iconHtml . h($label) . ' ' . $chevron . '</a>'
-                . '<div class="dropdown-menu dropdown-menu--sub">' . $kidsHtml . '</div>'
-                . '</div>';
-        }
+        $chev = ($twoStep && $hasKids) ? '<i class="bi bi-chevron-left cat-modal__chev"></i>' : '';
+        $rootBtns .= '<button type="button" class="cat-modal__item cat-modal__root' . $isSelected . '"'
+            . ' data-cat-id="' . $cid . '"'
+            . ' data-cat-name="' . h($label) . '"'
+            . ' data-has-kids="' . ($hasKids ? '1' : '0') . '">'
+            . $iconHtml . '<span class="cat-modal__item-label">' . h($label) . '</span>' . $chev
+            . '</button>';
     }
 
-    $html = '<div class="wizard-category-picker" id="' . $idPrefix . '-picker">';
-    $html .= '<div class="cat-pick-trigger" id="' . $idPrefix . '-trigger" data-empty="' . ($selectedId === 0 ? '1' : '0') . '">';
+    $html  = '<div class="wizard-category-picker" id="' . h($idPrefix) . '-picker"'
+        . ' data-roots-only="' . ($twoStep ? '0' : '1') . '"'
+        . ($subSelectId !== '' ? ' data-sub-select="' . h($subSelectId) . '"' : '') . '>';
+    $html .= '<button type="button" class="cat-pick-trigger" id="' . h($idPrefix) . '-trigger" data-empty="' . ($selectedId === 0 ? '1' : '0') . '">';
     $html .= '<i class="bi bi-grid-3x3-gap-fill cat-pick-trigger-icon"></i>';
-    $html .= '<span class="cat-pick-trigger-label" id="' . $idPrefix . '-label">' . h($selLabel) . '</span>';
+    $html .= '<span class="cat-pick-trigger-label" id="' . h($idPrefix) . '-label">' . h($selLabel) . '</span>';
     $html .= '<i class="bi bi-chevron-down cat-pick-trigger-caret"></i>';
+    $html .= '</button>';
+
+    $html .= '<div class="cat-modal" id="' . h($idPrefix) . '-modal" hidden>';
+    $html .= '<div class="cat-modal__backdrop" data-cat-close="1"></div>';
+    $html .= '<div class="cat-modal__dialog" role="dialog" aria-modal="true" aria-label="انتخاب دسته‌بندی">';
+    $html .= '<div class="cat-modal__head">';
+    $html .= '<button type="button" class="cat-modal__back" id="' . h($idPrefix) . '-back" hidden><i class="bi bi-chevron-right"></i></button>';
+    $html .= '<span class="cat-modal__title" id="' . h($idPrefix) . '-title">' . ($twoStep ? 'انتخاب دسته اصلی' : 'انتخاب دسته‌بندی') . '</span>';
+    $html .= '<button type="button" class="cat-modal__close" data-cat-close="1" aria-label="بستن"><i class="bi bi-x-lg"></i></button>';
     $html .= '</div>';
-    $html .= '<div class="dropdown-menu cat-pick-menu categories-dropdown" id="' . $idPrefix . '-menu">' . $topHtml . '</div>';
-    $html .= '<input type="hidden" name="' . $inputName . '" id="' . $idPrefix . '-hidden" value="' . $selectedId . '">';
+    $html .= '<div class="cat-modal__body">';
+    $html .= '<div class="cat-modal__grid" id="' . h($idPrefix) . '-roots">' . $rootBtns . '</div>';
+    $html .= '<div class="cat-modal__grid" id="' . h($idPrefix) . '-subs" hidden></div>';
+    $html .= '</div>';
+    $html .= '</div></div>';
+
+    $html .= '<input type="hidden" name="' . h($inputName) . '" id="' . h($idPrefix) . '-hidden" value="' . $selectedId . '">';
     $html .= '</div>';
     return $html;
 }

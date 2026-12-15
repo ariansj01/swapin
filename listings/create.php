@@ -477,24 +477,18 @@ if ($storeMode) {
             <div class="image-previews" id="wz-preview-grid"></div>
           </div>
 
-          <div class="wizard-form-row">
-            <div class="wizard-form-group">
-              <label class="wizard-form-label">دسته‌بندی *</label>
-              <?= render_wizard_category_picker((int)$vals['category_id'], true) ?>
-              <?php if (isset($errors['category_id'])): ?>
-              <div class="invalid-feedback" style="display:block"><?= h($errors['category_id']) ?></div>
-              <?php endif; ?>
-            </div>
-
-            <div class="wizard-form-group" id="wz-subcategory-group" style="display:none">
-              <label class="wizard-form-label" for="wz-subcategory">زیردسته *</label>
-              <select name="subcategory_id" id="wz-subcategory" class="wizard-form-select">
-                <option value="">ابتدا دسته‌بندی را انتخاب کنید</option>
-              </select>
-              <?php if (isset($errors['subcategory_id'])): ?>
-              <div class="invalid-feedback" style="display:block"><?= h($errors['subcategory_id']) ?></div>
-              <?php endif; ?>
-            </div>
+          <div class="wizard-form-group">
+            <label class="wizard-form-label">دسته‌بندی و زیردسته *</label>
+            <?= render_wizard_category_picker((int)$vals['category_id'], false, 'category_id', 'cat-pick', 'wz-subcategory', (int)$vals['subcategory_id']) ?>
+            <select name="subcategory_id" id="wz-subcategory" class="wizard-form-select" style="display:none" tabindex="-1" aria-hidden="true">
+              <option value="">انتخاب زیردسته…</option>
+            </select>
+            <?php if (isset($errors['category_id'])): ?>
+            <div class="invalid-feedback" style="display:block"><?= h($errors['category_id']) ?></div>
+            <?php endif; ?>
+            <?php if (isset($errors['subcategory_id'])): ?>
+            <div class="invalid-feedback" style="display:block"><?= h($errors['subcategory_id']) ?></div>
+            <?php endif; ?>
           </div>
 
           <!-- برند / مدل / تیپ از فهرست (سند معماری سئو — بخش ۱ و ۲) -->
@@ -758,50 +752,52 @@ if ($storeMode) {
   width: 100%; min-height: 36px; padding: 6px 12px;
   background: #fff; border: 1.5px solid #e5e7eb; border-radius: 10px;
   cursor: pointer; transition: all .15s ease; user-select: none;
+  font: inherit; text-align: right;
 }
 .cat-pick-trigger:hover { border-color: var(--primary,#0066FF); box-shadow: 0 0 0 3px rgba(0,102,255,.08); }
-.cat-pick-trigger.cat-pick-open { border-color: var(--primary,#0066FF); box-shadow: 0 0 0 3px rgba(0,102,255,.12); }
 .cat-pick-trigger[data-empty="1"] .cat-pick-trigger-label { color: #9ca3af; }
 .cat-pick-trigger[data-empty="0"] .cat-pick-trigger-label { color: #111827; font-weight: 600; }
 .cat-pick-trigger-icon { color: var(--primary,#0066FF); font-size: .9rem; flex-shrink: 0; }
 .cat-pick-trigger-label { flex: 1; text-align: right; font-size: .8125rem; }
-.cat-pick-trigger-caret { color: #6b7280; font-size: .75rem; transition: transform .2s ease; }
-.cat-pick-trigger.cat-pick-open .cat-pick-trigger-caret { transform: rotate(180deg); }
+.cat-pick-trigger-caret { color: #6b7280; font-size: .75rem; }
 
-.cat-pick-menu {
-  position: absolute; top: calc(100% + 6px); right: 0; left: 0;
-  z-index: 9999; display: none;
-  max-height: 480px; overflow-y: auto; overflow-x: visible;
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
-  padding: 6px; box-shadow: 0 12px 40px rgba(17,24,39,.12);
-  direction: rtl; columns: 2; column-gap: 2px;
+.cat-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; }
+.cat-modal[hidden] { display: none; }
+body.cat-modal-open { overflow: hidden; }
+.cat-modal__backdrop { position: absolute; inset: 0; background: rgba(10,20,40,.45); }
+.cat-modal__dialog {
+  position: relative; z-index: 1; width: min(560px, 92vw); max-height: min(80vh, 620px);
+  background: #fff; border-radius: 16px; box-shadow: 0 24px 64px rgba(17,24,39,.28);
+  display: flex; flex-direction: column; overflow: hidden; direction: rtl;
 }
-.cat-pick-menu.show { display: block; }
-.wizard-form-row .cat-pick-menu { columns: 1; }
-@media (max-width: 640px) { .cat-pick-menu { columns: 1; } }
+.cat-modal__head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #eef0f3; }
+.cat-modal__title { flex: 1; text-align: center; font-weight: 800; font-size: .9375rem; color: #111827; }
+.cat-modal__back, .cat-modal__close {
+  width: 32px; height: 32px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #e5e7eb; border-radius: 9px; background: #fff; color: #374151; cursor: pointer; font-size: .8rem;
+}
+.cat-modal__back:hover, .cat-modal__close:hover { border-color: var(--primary,#0066FF); color: var(--primary,#0066FF); }
+.cat-modal__back[hidden] { display: none; }
+.cat-modal__body { padding: 12px; overflow-y: auto; }
+.cat-modal__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
+.cat-modal__grid[hidden] { display: none; }
+.cat-modal__item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 10px 12px; border: 1.5px solid #eceef1; border-radius: 10px;
+  background: #fff; color: #1f2937; cursor: pointer; text-align: right; font: inherit; font-size: .875rem;
+  transition: all .12s ease;
+}
+.cat-modal__item:hover { border-color: var(--primary,#0066FF); background: rgba(0,102,255,.05); color: var(--primary,#0066FF); }
+.cat-modal__item.cat-pick-selected { border-color: var(--primary,#0066FF); background: rgba(0,102,255,.1); color: var(--primary,#0066FF); font-weight: 700; }
+.cat-modal__item .cat-pick-icon { color: #6b7280; font-size: .95rem; width: 20px; text-align: center; flex-shrink: 0; }
+.cat-modal__item:hover .cat-pick-icon, .cat-modal__item.cat-pick-selected .cat-pick-icon { color: inherit; }
+.cat-modal__item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-modal__chev { margin-inline-start: auto; opacity: .5; font-size: .7rem; }
 
-.cat-pick-menu .dropdown-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 10px; border-radius: 8px; color: #1f2937;
-  font-size: .875rem; text-decoration: none; cursor: pointer;
-  break-inside: avoid; margin-bottom: 2px;
-  transition: background-color .1s ease;
+@media (max-width: 640px) {
+  .cat-modal__grid { grid-template-columns: 1fr 1fr; }
+  .cat-modal__item { padding: 10px; font-size: .8125rem; }
 }
-.cat-pick-menu .dropdown-item:hover { background: rgba(0,102,255,.08); color: var(--primary,#0066FF); }
-.cat-pick-menu .cat-pick-selected { background: rgba(0,102,255,.12) !important; color: var(--primary,#0066FF) !important; font-weight: 700; }
-.cat-pick-menu .cat-pick-icon { color: #6b7280; font-size: .95rem; width: 20px; text-align: center; flex-shrink: 0; }
-.cat-pick-menu .cat-pick-chevron { margin-inline-start: auto; opacity: .55; font-size: .7rem; }
-.cat-pick-menu .dropdown-submenu { position: relative; break-inside: avoid; }
-.cat-pick-menu .dropdown-submenu > .dropdown-menu--sub {
-  position: absolute; top: -6px; right: calc(100% + 4px);
-  min-width: 240px; max-height: 460px; overflow-y: auto; overflow-x: visible;
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
-  padding: 6px; box-shadow: 0 12px 40px rgba(17,24,39,.12);
-  display: none; z-index: 10000;
-}
-.cat-pick-menu .dropdown-submenu:hover > .dropdown-menu--sub,
-.cat-pick-menu .dropdown-submenu:focus-within > .dropdown-menu--sub,
-.cat-pick-menu .dropdown-submenu.cat-pick-sub-open > .dropdown-menu--sub { display: block; }
 
 #wz-review-category { padding-right: 0; }
 .wizard-form-group.is-invalid .cat-pick-trigger { border-color: var(--danger,#ef4444) !important; box-shadow: 0 0 0 3px rgba(239,68,68,.08); }
@@ -1100,90 +1096,120 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initWizardCategoryPicker(prefix) {
   prefix = prefix || 'cat-pick';
+  const picker = document.getElementById(prefix + '-picker');
   const trigger = document.getElementById(prefix + '-trigger');
-  const menu = document.getElementById(prefix + '-menu');
+  const modal = document.getElementById(prefix + '-modal');
   const labelEl = document.getElementById(prefix + '-label');
   const hiddenEl = document.getElementById(prefix + '-hidden');
-  if (!trigger || !menu) return;
+  const rootsWrap = document.getElementById(prefix + '-roots');
+  const subsWrap = document.getElementById(prefix + '-subs');
+  const backBtn = document.getElementById(prefix + '-back');
+  const titleEl = document.getElementById(prefix + '-title');
+  if (!trigger || !modal || !rootsWrap) return;
 
-  function closeMenu() {
-    menu.classList.remove('show');
-    trigger.classList.remove('cat-pick-open');
-    menu.querySelectorAll('.cat-pick-sub-open').forEach(el => el.classList.remove('cat-pick-sub-open'));
+  const twoStep = picker && picker.getAttribute('data-roots-only') === '0';
+  const subSelectId = picker ? (picker.getAttribute('data-sub-select') || '') : '';
+  const subSel = subSelectId ? document.getElementById(subSelectId) : null;
+  const baseTitle = twoStep ? 'انتخاب دسته اصلی' : 'انتخاب دسته‌بندی';
+
+  function openModal() {
+    showRoots();
+    modal.hidden = false;
+    document.body.classList.add('cat-modal-open');
   }
-  function openMenu() {
-    menu.classList.add('show');
-    trigger.classList.add('cat-pick-open');
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('cat-modal-open');
   }
+  function showRoots() {
+    if (subsWrap) { subsWrap.hidden = true; subsWrap.innerHTML = ''; }
+    rootsWrap.hidden = false;
+    if (backBtn) backBtn.hidden = true;
+    if (titleEl) titleEl.textContent = baseTitle;
+  }
+  function showSubs(rootId, rootName) {
+    const items = (SWAAPIN_SUBCATS || {})[String(rootId)] || [];
+    if (!subsWrap || !items.length) {
+      // زیردسته‌ای ثبت نشده؛ همان دسته اصلی انتخاب می‌شود
+      applySelection(rootId, rootName, '', '');
+      return;
+    }
+    subsWrap.innerHTML = '';
+    items.forEach((it) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-modal__item cat-modal__sub';
+      btn.setAttribute('data-sub-id', String(it.id));
+      btn.innerHTML = '<span class="cat-modal__item-label"></span>';
+      btn.querySelector('.cat-modal__item-label').textContent = it.name;
+      btn.addEventListener('click', () => applySelection(rootId, rootName, String(it.id), it.name));
+      subsWrap.appendChild(btn);
+    });
+    rootsWrap.hidden = true;
+    subsWrap.hidden = false;
+    if (backBtn) backBtn.hidden = false;
+    if (titleEl) titleEl.textContent = rootName;
+  }
+  function applySelection(rootId, rootName, subId, subName) {
+    if (hiddenEl) {
+      hiddenEl.value = rootId;
+      hiddenEl.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // زیردسته در سلکت پنهان ذخیره می‌شود تا سایر منطق‌ها دست‌نخورده بمانند
+    if (subSel) {
+      subSel.value = subId || '';
+      subSel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    const full = subName ? (rootName + ' › ' + subName) : rootName;
+    if (labelEl && full) {
+      labelEl.textContent = full;
+      trigger.setAttribute('data-empty', '0');
+    }
+    rootsWrap.querySelectorAll('.cat-pick-selected').forEach(el => el.classList.remove('cat-pick-selected'));
+    const rootBtn = rootsWrap.querySelector('.cat-modal__root[data-cat-id="' + rootId + '"]');
+    if (rootBtn) rootBtn.classList.add('cat-pick-selected');
+    closeModal();
+    updateButtons();
+  }
+
+  // متد سراسری برای بازگردانی پیش‌نویس ذخیره‌شده
+  window.__swaapinCatPickers = window.__swaapinCatPickers || {};
+  window.__swaapinCatPickers[prefix] = {
+    setCategory(rootId, subId) {
+      rootId = String(rootId || '');
+      subId = String(subId || '');
+      if (!rootId) return;
+      const rootBtn = rootsWrap.querySelector('.cat-modal__root[data-cat-id="' + rootId + '"]');
+      const rootName = rootBtn ? (rootBtn.getAttribute('data-cat-name') || '') : '';
+      applySelection(rootId, rootName, subId, '');
+      if (subSel && subId) {
+        const subName = subSel.selectedOptions?.[0]?.textContent || '';
+        if (labelEl && subName) labelEl.textContent = rootName ? (rootName + ' › ' + subName) : subName;
+      }
+    }
+  };
 
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (menu.classList.contains('show')) closeMenu(); else openMenu();
+    if (modal.hidden) openModal(); else closeModal();
+  });
+  modal.querySelectorAll('[data-cat-close]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeModal(); });
+  });
+  if (backBtn) backBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); showRoots(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
-  document.addEventListener('click', (e) => {
-    if (!menu.classList.contains('show')) return;
-    if (!menu.contains(e.target) && !trigger.contains(e.target)) closeMenu();
-  });
-
-  // Touch support for submenus
-  menu.querySelectorAll('.cat-pick-parent').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      if (window.matchMedia('(hover: none)').matches || 'ontouchstart' in window) {
-        e.preventDefault();
-        e.stopPropagation();
-        const sub = btn.closest('.dropdown-submenu');
-        if (sub) {
-          const isOpen = sub.classList.contains('cat-pick-sub-open');
-          menu.querySelectorAll('.cat-pick-sub-open').forEach(el => {
-            if (el !== sub) el.classList.remove('cat-pick-sub-open');
-          });
-          if (!isOpen) sub.classList.add('cat-pick-sub-open');
-          else sub.classList.remove('cat-pick-sub-open');
-        }
+  rootsWrap.querySelectorAll('.cat-modal__root').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rootId = btn.getAttribute('data-cat-id');
+      const rootName = btn.getAttribute('data-cat-name') || '';
+      if (twoStep && btn.getAttribute('data-has-kids') === '1') {
+        showSubs(rootId, rootName);
+      } else {
+        applySelection(rootId, rootName, '', '');
       }
-    });
-  });
-
-  // Leaf selection
-  menu.querySelectorAll('.cat-pick-leaf').forEach(leaf => {
-    leaf.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const catId = leaf.getAttribute('data-cat-id');
-      const catLabel = leaf.getAttribute('data-cat-label');
-      let fullPath = catLabel;
-      // Build path from ancestors' text
-      const parents = [];
-      let el = leaf.parentElement;
-      let safety = 10;
-      while (el && safety-- > 0) {
-        const sub = el.closest('.dropdown-submenu');
-        if (!sub) break;
-        const parentLink = sub.querySelector(':scope > .cat-pick-parent');
-        if (parentLink) {
-          const icon = parentLink.querySelector('.cat-pick-icon');
-          let txt = parentLink.textContent.trim().replace(/\s+/g, ' ');
-          if (icon) txt = txt.replace(icon.textContent.trim(), '').trim();
-          txt = txt.replace('‹', '').replace('›', '').trim();
-          parents.unshift(txt);
-        }
-        el = sub.parentElement;
-      }
-      if (parents.length) fullPath = parents.join(' › ') + ' › ' + catLabel;
-
-      if (hiddenEl) {
-        hiddenEl.value = catId;
-        // Trigger change event for validation
-        hiddenEl.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-      if (labelEl) {
-        labelEl.textContent = fullPath;
-        trigger.setAttribute('data-empty', '0');
-      }
-      menu.querySelectorAll('.cat-pick-selected').forEach(el => el.classList.remove('cat-pick-selected'));
-      leaf.classList.add('cat-pick-selected');
-      closeMenu();
-      updateButtons();
     });
   });
 }
@@ -1653,19 +1679,19 @@ function restoreWizardDraft() {
     }
   });
 
-  // بازسازی برچسب دسته‌بندی‌های انتخاب‌شده
-  [['cat-pick', 'category_id'], ['want-cat-pick', 'want_category_id']].forEach(([prefix, field]) => {
+  // بازسازی برچسب و انتخاب دسته‌بندی‌ها
+  [['cat-pick', 'category_id', 'subcategory_id'], ['want-cat-pick', 'want_category_id', '']].forEach(([prefix, field, subField]) => {
     const catId = String(data[field] || '').replace(/["\\]/g, '');
     if (!catId) return;
-    const leaf = document.querySelector('#' + prefix + '-menu .cat-pick-leaf[data-cat-id="' + catId + '"]');
-    if (leaf) leaf.click();
+    const subId = subField ? String(data[subField] || '').replace(/["\\]/g, '') : '';
+    const picker = window.__swaapinCatPickers && window.__swaapinCatPickers[prefix];
+    if (picker) picker.setCategory(catId, subId);
   });
 
-  // زیردسته و جزئیات اختصاصی آن
+  // جزئیات اختصاصی زیردسته
   const subSel = document.getElementById('wz-subcategory');
   const rootId = String(data['category_id'] || '').replace(/["\\]/g, '');
   if (subSel && rootId) {
-    populateSubcategorySelect(rootId, String(data['subcategory_id'] || '').replace(/["\\]/g, ''));
     catDetailState = {};
     Object.keys(data).forEach((k) => {
       if (k.indexOf('cf_') === 0 && data[k] !== undefined) catDetailState[k] = data[k];
@@ -1917,13 +1943,9 @@ function populateReview() {
 
   const catLabel = document.getElementById('cat-pick-label');
   const catHidden = document.getElementById('cat-pick-hidden');
-  const rootLabel = (catHidden?.value && catLabel?.textContent && catLabel.textContent !== 'انتخاب دسته‌بندی…')
-      ? catLabel.textContent
-      : '';
-  const sub = currentSubcategory();
-  const subName = sub ? (document.getElementById('wz-subcategory')?.selectedOptions?.[0]?.textContent || '') : '';
+  const catText = (catHidden?.value && catLabel?.textContent) ? catLabel.textContent.trim() : '';
   document.getElementById('wz-review-category').textContent =
-    rootLabel ? (subName ? rootLabel + ' › ' + subName : rootLabel) : (subName || 'انتخاب نشده');
+    (catText && !catText.includes('انتخاب')) ? catText : 'انتخاب نشده';
 
   const schema = currentDetailsSchema();
   const condField = schema.find((f) => (f.column === 'condition') || f.key === 'condition');
