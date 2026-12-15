@@ -73,6 +73,9 @@ if (!headers_sent() && !$homeHasFilter
     }
 }
 
+// کش صفحه (خانه) — فقط برای درخواست GET و بازدیدکنندهٔ بدون سشن (Googlebot).
+page_cache_try_serve('home', 300);
+
 // resolve category
 $category = $catSlug ? DB::fetch('SELECT * FROM categories WHERE slug = ? AND is_active = 1', [$catSlug]) : null;
 $catId    = $category['id'] ?? null;

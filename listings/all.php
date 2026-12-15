@@ -11,6 +11,9 @@ require_once __DIR__ . '/../includes/i18n.php';
 require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../includes/ai_category_keywords.php';
 
+// کش صفحه (دسته/مکان) — فقط برای درخواست GET و بازدیدکنندهٔ بدون سشن (Googlebot).
+page_cache_try_serve('category', 600);
+
 $user = auth_user();
 
 try {

@@ -12,6 +12,7 @@ uploads/*
 storage/rate_limit/*
 storage/private/*
 storage/sessions/*
+storage/page_cache/*
 storage/logs/*
 storage/market_raw/*
 storage/*.php

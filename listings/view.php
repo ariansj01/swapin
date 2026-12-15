@@ -5,6 +5,9 @@ require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../includes/iso.php';
 require_once __DIR__ . '/../includes/multi_trade.php';
 
+// کش صفحه (آگهی) — فقط برای درخواست GET و بازدیدکنندهٔ بدون سشن (Googlebot).
+page_cache_try_serve('listing', 300);
+
 $user = auth_user();
 $id   = (int)($_GET['id'] ?? 0);
 

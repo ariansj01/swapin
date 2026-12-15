@@ -144,6 +144,7 @@ define('DB_CHAR', 'utf8mb4');
 unset($_swapinDbHost, $_swapinDbName, $_swapinDbUser, $_swapinDbPass);
 
 require_once __DIR__ . '/security.php';
+require_once __DIR__ . '/page_cache.php';
 send_security_headers();
 
 // ─── Session ───────────────────────────────────────────────────────────────
