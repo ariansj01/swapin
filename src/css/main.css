@@ -1365,9 +1365,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 
 /* ── 11. Hero Section ──────────────────────────────────────────────────── */
 .hero {
-  background: var(--gradient-brand);
   color: #fff;
-  padding: var(--sp-10) 0 var(--sp-12);
   position: relative;
   overflow: hidden;
 }
@@ -8384,6 +8382,14 @@ body.is-offline::after {
   .home-sidebar-menu {
     margin-top: 20px;
   }
+}
+
+/* ── Override existing home-assurance & site-footer stats visibility ──── */
+.home-assurance {
+  display: none !important;
+}
+.site-footer__stats {
+  display: none !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════
