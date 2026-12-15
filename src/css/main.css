@@ -4773,6 +4773,31 @@ html body .categories-dropdown {
 
 .home-ai__actions .btn { flex-shrink: 0; }
 
+.home-ai__desc-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-ai__desc-link:hover { color: #fff; }
+
+.home-ai__desc-link-row {
+  position: relative;
+  z-index: 2;
+  margin: var(--sp-4) 0 0;
+  font-size: .9375rem;
+}
+.home-ai__desc-link-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,.9);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-ai__desc-link-row a:hover { color: var(--accent); }
+
 .home-ai__features {
   position: relative;
   z-index: 2;
@@ -10132,6 +10157,32 @@ aside.home-sidebar,
 
 .lv-risk-link:hover {
     text-decoration: underline;
+}
+
+.lv-valuation-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: .875rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+}
+
+.lv-valuation-cta i {
+    color: var(--accent);
+    font-size: .95rem;
+}
+
+.lv-valuation-cta a {
+    color: #0066FF;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.lv-valuation-cta a:hover {
+    color: var(--dash-navy);
 }
 
 .trade-note__panel--risk {

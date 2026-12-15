@@ -4,8 +4,8 @@ require_once __DIR__ . '/includes/layout.php';
 
 $user = auth_user();
 
-$metaTitle = 'ارزش‌گذاری تقریبی کالا با هوش مصنوعی | تخمین قیمت رایگان در سواَپین';
-$metaDesc  = 'ارزش تقریبی کالا یا وسیله‌ات را در چند ثانیه و کاملاً رایگان برآورد کن. هوش مصنوعی سواَپین بازار معاوضه را تحلیل می‌کند و محدوده قیمت تقریبی را نشان می‌دهد. بدون ثبت‌نام.';
+$metaTitle = 'قیمت‌گذاری هوشمند کالا | ارزش تقریبی رایگان';
+$metaDesc  = 'با قیمت‌گذاری هوشمند کالا در سواَپین، ارزش تقریبی کالایت را در چند ثانیه و رایگان برآورد کن؛ بدون ثبت‌نام و بر پایه بازار واقعی معاوضه.';
 $canonical = APP_URL . '/valuation';
 $ogImage   = LOGO_URL;
 
@@ -43,11 +43,11 @@ render_navbar($user);
     <div class="container vl-hero__inner">
 
       <div class="vl-hero__copy">
-        <span class="vl-badge"><i class="bi bi-stars"></i> دستیار هوشمند سواَپین</span>
-        <h1 class="vl-hero__title">ارزش تقریبی کالات<br>چقدره؟</h1>
+        <span class="vl-badge"><i class="bi bi-tag-fill"></i> قیمت‌گذاری هوشمند کالا</span>
+        <h1 class="vl-hero__title">ارزش تقریبی کالا<br>چقدر است؟</h1>
         <p class="vl-hero__desc">
-          فقط اسم و توضیح کوتاه کالا رو بنویس؛ هوش مصنوعی سواَپین با تحلیل بازار معاوضه،
-          محدوده قیمت تقریبی رو در چند ثانیه بهت نشون می‌ده.
+          برای قیمت‌گذاری هوشمند کالا فقط اسم و توضیح کوتاه کالا رو بنویس؛ هوش مصنوعی سواَپین با
+          تحلیل بازار معاوضه، محدوده ارزش تقریبی کالا رو در چند ثانیه بهت نشون می‌ده.
         </p>
         <ul class="vl-hero__points">
           <li><i class="bi bi-lightning-charge-fill"></i> در چند ثانیه</li>
@@ -126,12 +126,12 @@ render_navbar($user);
   <!-- ── How it works ──────────────────────────────────────────────────── -->
   <section class="vl-steps">
     <div class="container">
-      <h2 class="vl-section-title">چطور ارزش‌گذاری می‌کنیم؟</h2>
+      <h2 class="vl-section-title">قیمت‌گذاری هوشمند کالا چطور انجام می‌شود؟</h2>
       <div class="vl-steps__grid">
         <article class="vl-step">
           <span class="vl-step__num">۱</span>
           <h3>کالا رو معرفی کن</h3>
-          <p>اسم و توضیح کالا رو بنویس تا دستیار هوشمند مشخصاتش رو بفهمه.</p>
+          <p>اسم و توضیح کالا رو بنویس تا موتور قیمت‌گذاری هوشمند مشخصاتش رو بفهمه.</p>
         </article>
         <article class="vl-step">
           <span class="vl-step__num">۲</span>
@@ -144,6 +144,22 @@ render_navbar($user);
           <p>کمترین، بیشترین و ارزش پیشنهادی بازار رو در چند ثانیه ببین.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ── Cluster content ───────────────────────────────────────────────── -->
+  <section class="vl-about">
+    <div class="container">
+      <h2 class="vl-section-title">قیمت‌گذاری هوشمند کالا و ارزش تقریبی یعنی چه؟</h2>
+      <p class="vl-about__text">
+        قیمت‌گذاری هوشمند کالا یک برآورد رایگان از ارزش تقریبی کالای توست که بر پایه آگهی‌های
+        مشابه در بازار معاوضه سواَپین محاسبه می‌شود. این عدد فقط راهنماست و جای قیمت نهایی
+        توافق‌شده را نمی‌گیرد؛ اما کمکت می‌کند بفهمی کالایت تقریباً چقدر می‌ارزد و منطقی‌تر معامله کنی.
+      </p>
+      <p class="vl-about__text">
+        اگر به‌جای برآورد قیمت دنبال راهنمای ثبت آگهی، پیشنهاد معاوضه یا پاسخ به سؤال‌های معامله
+        هستی، به <a href="<?= APP_URL ?>/ai-assistant">دستیار هوشمند سواَپین</a> سر بزن.
+      </p>
     </div>
   </section>
 
@@ -343,6 +359,16 @@ render_navbar($user);
 }
 .vl-step h3 { margin: 0 0 8px; font-size: 1rem; font-weight: 800; color: #071A33; }
 .vl-step p { margin: 0; font-size: .875rem; line-height: 1.95; color: var(--text-muted); }
+
+/* ── Cluster content ── */
+.vl-about { background: #fff; padding: var(--sp-10) 0 var(--sp-12); }
+.vl-about__text {
+  max-width: 760px; margin: 0 auto var(--sp-4); text-align: center;
+  font-size: .95rem; line-height: 2; color: var(--text-secondary);
+}
+.vl-about__text:last-child { margin-bottom: 0; }
+.vl-about__text a { color: #0066FF; font-weight: 700; text-decoration: none; }
+.vl-about__text a:hover { text-decoration: underline; }
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {

@@ -884,7 +884,7 @@ render_navbar($user);
           <i class="bi bi-stars"></i> هوش مصنوعی
         </span>
         <h2 class="home-ai__title">ارزش‌گذاری و مشاوره معاوضه با <span class="home-ai__title-accent">AI</span></h2>
-        <p class="home-ai__desc">سواَپین AI کالا، شرایط فیزیکی و بازار معاوضه را تحلیل می‌کند، تخمین قیمت دقیق می‌دهد و بهترین پیشنهادهای معاوضه را متناسب با بودجه و سلایق شما پیدا می‌کند.</p>
+        <p class="home-ai__desc">سواَپین AI کالا، شرایط فیزیکی و بازار معاوضه را تحلیل می‌کند، <a href="<?= APP_URL ?>/valuation" class="home-ai__desc-link">قیمت‌گذاری هوشمند کالا</a> را برآورد می‌کند و بهترین پیشنهادهای معاوضه را متناسب با بودجه و سلایق شما پیدا می‌کند.</p>
         <div class="home-ai__actions">
           <a href="<?= APP_URL ?>/listings/create" class="btn btn-accent btn-lg">
             <i class="bi bi-plus-circle"></i> ثبت کالا + دریافت قیمت AI
@@ -893,6 +893,11 @@ render_navbar($user);
             <i class="bi bi-robot"></i> دستیار هوشمند
           </a>
         </div>
+        <p class="home-ai__desc-link-row">
+          <a href="<?= APP_URL ?>/valuation">
+            <i class="bi bi-tag-fill"></i> ارزش تقریبی کالا و قیمت‌گذاری هوشمند کالا را رایگان ببین
+          </a>
+        </p>
       </div>
     </div>
   </div>
