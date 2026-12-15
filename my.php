@@ -56,10 +56,10 @@ $phone = (string)($user['phone'] ?? '');
   <h1 class="my-title">حساب من</h1>
 
   <div class="my-tabs" role="tablist">
+    <button type="button" class="my-tab is-active" role="tab" aria-selected="true" data-my-tab="personal">حساب شخصی</button>
     <?php if ($isStore): ?>
     <button type="button" class="my-tab" role="tab" aria-selected="false" data-my-tab="store">فروشگاه</button>
     <?php endif; ?>
-    <button type="button" class="my-tab is-active" role="tab" aria-selected="true" data-my-tab="personal">حساب شخصی</button>
   </div>
 
   <!-- ========== تب حساب شخصی ========== -->
@@ -104,6 +104,15 @@ $phone = (string)($user['phone'] ?? '');
     </div>
   </div>
   <?php endif; ?>
+
+  <div class="my-group">
+    <?php
+    $renderRow(APP_URL . '/fraud-prevention', 'مقابله با مزاحمت و کالا‌برداری', 'bi-shield-exclamation');
+    $renderRow(APP_URL . '/about', 'دربارهٔ سواپین', 'bi-info-circle');
+    $renderRow(APP_URL . '/blog/', 'مرکز اخبار و شفافیت', 'bi-newspaper');
+    $renderRow(APP_URL . '/app', 'دریافت برنامه', 'bi-download');
+    ?>
+  </div>
 
   <form method="POST" action="<?= APP_URL ?>/auth/logout" class="my-logout">
     <?= csrf_field() ?>
