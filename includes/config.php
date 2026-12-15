@@ -2289,7 +2289,7 @@ function listing_slug(string $title): string {
         'store', 'orders', 'chat', 'store-offers', 'shops', 'search', 'shop', 'support', 'pwa', 'ai-lab', 'sep',
         'iso', 'listing', 'listings', 'auth', 'page', 'src', 'css', 'js', 'assets', 'scripts', 'ops', 'blog',
         'v', 's', 'list', 'iran', 'new', 'app', 'index', 'profile', 'dashboard', 'trades', 'wallet', 'sitemap',
-        'clubs', 'club', 'community',
+        'clubs', 'club', 'community', 'services',
     ];
 
     if ($title === '' || in_array($title, $reserved, true) || ctype_digit($title)) {
