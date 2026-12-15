@@ -19,7 +19,12 @@ $user = auth_user();
 // ─── Filters ─────────────────────────────────────────────────────────────────
 $search    = clean($_GET['q']         ?? '');
 $catSlug   = clean($_GET['cat']       ?? '');
-$city      = clean($_GET['city']      ?? '') ?: 'تهران';
+$city      = clean($_GET['city']      ?? '');
+// پیش‌فرض صفحهٔ اصلی «تهران» است، اما وقتی جستجو انجام می‌شود و شهری انتخاب نشده،
+// جستجو در همهٔ شهرها انجام می‌شود تا نتایج محدود به تهران نشود.
+if ($city === '' && $search === '') {
+    $city = 'تهران';
+}
 $wantType = clean($_GET['want'] ?? '');
 $wantCatId = (int)($_GET['want_category_id'] ?? 0);
 $dealType = clean($_GET['deal_type'] ?? '');
@@ -89,10 +94,13 @@ $whereClauses = [listing_public_sql('l'), 'l.listing_mode != "sell"', $homeExclu
 $params       = [];
 
 if ($search) {
-    $whereClauses[] = '(l.title LIKE ? OR l.description LIKE ? OR l.want_in_return LIKE ?)';
-    $params[] = "%{$search}%";
-    $params[] = "%{$search}%";
-    $params[] = "%{$search}%";
+    $searchFilter = swaapin_search_filter($search, 'l', 'c');
+    if ($searchFilter['where'] !== '') {
+        $whereClauses[] = $searchFilter['where'];
+        foreach ($searchFilter['where_params'] as $sp) { $params[] = $sp; }
+    }
+} else {
+    $searchFilter = ['where' => '', 'where_params' => [], 'relevance' => '', 'relevance_params' => []];
 }
 if ($catId) {
     $whereClauses[] = '(l.category_id = ? OR c.parent_id = ?)';
@@ -158,6 +166,10 @@ $orderBy = match($sort) {
     'value' => 'l.estimated_value DESC, l.id DESC',
     default => 'l.created_at DESC, l.id DESC',
 };
+// رتبه‌بندی بر اساس تطبیق جستجو (عنوان > نام دسته > توضیحات)؛ مرتب‌سازی کاربر ثانویه می‌ماند.
+if ($searchFilter['relevance'] !== '') {
+    $orderBy = 'search_score DESC, ' . $orderBy;
+}
 
 // #region debug-point homepage-500-before-queries
 if (function_exists('swapin_debug_log')) {
@@ -180,11 +192,17 @@ $total = (int)($totalRow['c'] ?? 0);
 $displayLimit = 20;
 $pag   = paginate($total, $displayLimit, $page);
 
-$listings = DB::fetchAll(
-    "SELECT l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
+$selectCols = "l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
             c.name AS cat_name, c.slug AS cat_slug,
             wc.name AS want_cat_name,
-            (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
+            (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb";
+$selectParams = [];
+if ($searchFilter['relevance'] !== '') {
+    $selectCols  .= ', (' . $searchFilter['relevance'] . ') AS search_score';
+    $selectParams = $searchFilter['relevance_params'];
+}
+$listings = DB::fetchAll(
+    "SELECT {$selectCols}
      FROM listings l
      JOIN users u ON u.id = l.user_id
      JOIN categories c ON c.id = l.category_id
@@ -192,7 +210,7 @@ $listings = DB::fetchAll(
      {$where}
      ORDER BY {$orderBy}
      LIMIT ? OFFSET ?",
-    [...$params, $displayLimit, $pag['offset']]
+    array_merge($selectParams, $params, [$displayLimit, $pag['offset']])
 );
 listing_card_prefetch($listings);
 

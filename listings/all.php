@@ -143,11 +143,13 @@ if ($swapInfo) {
 $whereClauses = [listing_public_sql('l'), 'l.listing_mode != "sell"'];
 $params       = [];
 
+$searchFilter = ['where' => '', 'where_params' => [], 'relevance' => '', 'relevance_params' => []];
 if ($search) {
-    $whereClauses[] = '(l.title LIKE ? OR l.description LIKE ? OR l.want_in_return LIKE ?)';
-    $params[] = "%{$search}%";
-    $params[] = "%{$search}%";
-    $params[] = "%{$search}%";
+    $searchFilter = swaapin_search_filter($search, 'l', 'c');
+    if ($searchFilter['where'] !== '') {
+        $whereClauses[] = $searchFilter['where'];
+        foreach ($searchFilter['where_params'] as $sp) { $params[] = $sp; }
+    }
 }
 // فیلتر برند/مدل/تیپ (سند — بخش ۱ و ۲)
 foreach ($catalogChain as $node) {
@@ -260,6 +262,10 @@ $orderBy = match($sort) {
     'value' => 'l.estimated_value DESC, l.id DESC',
     default => 'l.created_at DESC, l.id DESC',
 };
+// رتبه‌بندی بر اساس تطبیق جستجو (عنوان > نام دسته > توضیحات)؛ مرتب‌سازی کاربر ثانویه می‌ماند.
+if ($searchFilter['relevance'] !== '') {
+    $orderBy = 'search_score DESC, ' . $orderBy;
+}
 
 // شمارش و دریافت داده
 $totalRow = DB::fetch(
@@ -300,11 +306,17 @@ if ($pageRaw !== null) {
     }
 }
 
-$listings = DB::fetchAll(
-    "SELECT l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
+$selectCols = "l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
             c.name AS cat_name, c.slug AS cat_slug,
             wc.name AS want_cat_name,
-            (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
+            (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb";
+$selectParams = [];
+if ($searchFilter['relevance'] !== '') {
+    $selectCols  .= ', (' . $searchFilter['relevance'] . ') AS search_score';
+    $selectParams = $searchFilter['relevance_params'];
+}
+$listings = DB::fetchAll(
+    "SELECT {$selectCols}
      FROM listings l
      JOIN users u ON u.id = l.user_id
      JOIN categories c ON c.id = l.category_id
@@ -312,9 +324,36 @@ $listings = DB::fetchAll(
      {$where}
      ORDER BY {$orderBy}
      LIMIT ? OFFSET ?",
-    [...$params, $perPage, $pag['offset']]
+    array_merge($selectParams, $params, [$perPage, $pag['offset']])
 );
 listing_card_prefetch($listings);
+
+// دادهٔ نمایشی نقشه (لایهٔ JS): فقط آگهی‌های دارای مختصات. لینک آگهی‌ها بالاتر به‌صورت
+// SSR در HTML آمده‌اند؛ این داده صرفاً برای رسم نشانگرها روی نقشه استفاده می‌شود.
+$mapListings = [];
+if ($total > 0) {
+    $mapRows = DB::fetchAll(
+        "SELECT l.id, l.title, l.latitude AS lat, l.longitude AS lng, l.estimated_value,
+                (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
+         FROM listings l
+         JOIN categories c ON c.id = l.category_id
+         {$where}
+         AND l.latitude IS NOT NULL AND l.longitude IS NOT NULL
+         LIMIT 300",
+        $params
+    );
+    foreach ($mapRows as $ml) {
+        $mapListings[] = [
+            'id'  => (int) $ml['id'],
+            't'   => (string) $ml['title'],
+            'lat' => (float) $ml['lat'],
+            'lng' => (float) $ml['lng'],
+            'v'   => (float) $ml['estimated_value'],
+            'u'   => listing_url($ml),
+            'img' => !empty($ml['thumb']) ? UPLOAD_URL . $ml['thumb'] : '',
+        ];
+    }
+}
 
 // متادیتا — طبق قوانین سئو سواَپین 
 // الگو عنوان: معاوضه [عنوان] | در [شهر] | سواَپین  (حداکثر ۶۵ کاراکتر)
@@ -621,6 +660,13 @@ render_navbar($user);
 .breadcrumb-nav__sep{opacity:.6}
 .breadcrumb-nav [aria-current="page"]{color:var(--text-muted);font-weight:600}
 .all-listings-related-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.all-listings-map-toggle{display:flex}
+.all-listings-map{margin-bottom:32px}
+#listings-map{height:480px;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border);z-index:1}
+.map-marker-popup img{width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:6px}
+.map-marker-popup strong{font-size:.875rem}
+.map-marker-popup a{color:var(--primary);font-weight:600}
+@media(max-width:768px){#listings-map{height:320px}}
 </style>
 
 <!-- Filter Button (Mobile & Tablet Only) -->
@@ -639,7 +685,24 @@ render_navbar($user);
       </h1>
       <span class="badge badge-primary"><?= fmt_num($total) ?> آگهی</span>
     </header>
+    <?php if (!empty($mapListings)): ?>
+    <!-- نمای نقشه (کارت Q19): لایهٔ نمایشی JS — آدرس صفحه تغییر نمی‌کند و پارامتر کراولی اضافه نمی‌شود -->
+    <div class="all-listings-map-toggle mb-4">
+      <button type="button" id="toggle-listings-map" class="btn btn-outline"
+              aria-expanded="false" aria-controls="listings-map-wrap">
+        <i class="bi bi-map"></i> نمایش روی نقشه
+      </button>
+    </div>
+    <?php endif; ?>
   </div>
+
+  <?php if (!empty($mapListings)): ?>
+  <div class="container">
+    <div id="listings-map-wrap" class="all-listings-map" hidden>
+      <div id="listings-map"></div>
+    </div>
+  </div>
+  <?php endif; ?>
 
   <div class="container all-listings-layout">
     <!-- Filter Modal Overlay (Mobile Only) -->
@@ -1165,5 +1228,72 @@ render_navbar($user);
     <?= $allListingsSidebarHtml ?>
   </div>
 </main>
+
+<?php if (!empty($mapListings)): ?>
+<script>
+(function () {
+  var btn  = document.getElementById('toggle-listings-map');
+  var wrap = document.getElementById('listings-map-wrap');
+  if (!btn || !wrap) { return; }
+  var data = <?= json_encode($mapListings, JSON_UNESCAPED_UNICODE) ?>;
+  var map = null, loaded = false;
+
+  function loadLeaflet(cb) {
+    if (window.L) { cb(); return; }
+    if (!document.getElementById('leaflet-css')) {
+      var css = document.createElement('link');
+      css.id = 'leaflet-css'; css.rel = 'stylesheet';
+      css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(css);
+    }
+    var s = document.createElement('script');
+    s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    s.onload = cb;
+    document.head.appendChild(s);
+  }
+
+  function initMap() {
+    var L = window.L;
+    map = L.map('listings-map', { zoomControl: true, scrollWheelZoom: true })
+           .setView([35.6892, 51.3890], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    var fmt = new Intl.NumberFormat('fa-IR');
+    var markers = [];
+    data.forEach(function (l) {
+      if (!l.lat || !l.lng) { return; }
+      var m = L.marker([parseFloat(l.lat), parseFloat(l.lng)]).addTo(map);
+      var price = l.v > 0 ? '<span style="color:var(--accent)">' + fmt.format(l.v) + ' تومان</span>' : '';
+      m.bindPopup('<div class="map-marker-popup">'
+        + (l.img ? '<img src="' + l.img + '" alt="">' : '')
+        + '<strong>' + l.t + '</strong><br>' + price
+        + '<br><a href="' + l.u + '">مشاهده آگهی</a></div>');
+      markers.push(m);
+    });
+    if (markers.length) {
+      map.fitBounds(new L.featureGroup(markers).getBounds().pad(0.1));
+    }
+  }
+
+  btn.addEventListener('click', function () {
+    if (wrap.hasAttribute('hidden')) {
+      wrap.removeAttribute('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.innerHTML = '<i class="bi bi-x-lg"></i> بستن نقشه';
+      if (!loaded) {
+        loadLeaflet(function () { loaded = true; initMap(); });
+      } else if (map) {
+        setTimeout(function () { map.invalidateSize(); }, 50);
+      }
+    } else {
+      wrap.setAttribute('hidden', '');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.innerHTML = '<i class="bi bi-map"></i> نمایش روی نقشه';
+    }
+  });
+})();
+</script>
+<?php endif; ?>
 
 <?php render_footer(); ?>

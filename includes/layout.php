@@ -59,6 +59,7 @@ require_once __DIR__ . '/content_manager.php';
 require_once __DIR__ . '/seo.php';
 require_once __DIR__ . '/dashboard_layout.php';
 require_once __DIR__ . '/behavior.php';
+require_once __DIR__ . '/search.php';
 
 function render_head(string $title = '', string $desc = '', array $seo = []): void {
     // ثبت شناسه ناشناس بازدیدکننده پیش از ارسال هدرها (برای پیوند رفتار مهمان به کاربر پس از ورود)
@@ -330,12 +331,16 @@ function render_navbar(?array $user = null): void {
             }
         }
     }
+    // آیا شهر به‌صورت صریح (از پارامتر یا مسیر) تعیین شده است؟ (نه پیش‌فرض صفحه)
+    $cityExplicit = ($city !== '');
     if ($city === '') {
         $city = 'تهران';
     }
 
     $cityDisplay     = $cityLabel !== '' ? $cityLabel : h($city);
-    $cityHiddenInput = '<input type="hidden" name="city" value="' . h($city) . '">';
+    // جستجوی هدر: شهر فقط وقتی به فرم اضافه می‌شود که کاربر آن را صریحاً انتخاب کرده باشد؛
+    // در غیر این صورت جستجو در همهٔ شهرها انجام می‌شود (بدون محدود شدن به تهرانِ پیش‌فرض).
+    $cityHiddenInput = $cityExplicit ? '<input type="hidden" name="city" value="' . h($city) . '">' : '';
 
     $cities_list = iran_provinces();
     $allCitiesActive = ($cityLabel === 'همه شهرها') ? 'active' : '';
