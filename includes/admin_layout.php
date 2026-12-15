@@ -83,6 +83,7 @@ function render_admin_shell(array $admin, string $active, string $content): void
         'sms'            => ['/sms.php', 'ارسال پیامک', 'bi-chat-left-text', 0],
         'notifications'  => ['/notifications.php', 'ارسال اعلان', 'bi-megaphone', 0],
         'discounts'      => ['/discounts.php', 'کد تخفیف', 'bi-ticket-perforated', 0],
+        'seo_settings'   => ['/seo_settings.php', 'تنظیمات سئو', 'bi-search', 0],
     ];
 
     if (admin_has_permission('manage_admins', $admin)) {

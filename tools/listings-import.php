@@ -416,6 +416,10 @@ function insert_listing(PDO $pdo, array $ad, int $categoryId, int $ownerId): int
     if (has_col($pdo, 'listings', 'listing_mode')) {
         $data['listing_mode'] = $price !== null ? 'both' : 'swap';
     }
+    // منبع آگهی = import (seed): در شمارش موجودی واقعی، آستانهٔ ایندکس و سایت‌مپ شمرده نمی‌شود.
+    if (has_col($pdo, 'listings', 'source')) {
+        $data['source'] = 'import';
+    }
     if (has_col($pdo, 'listings', 'sell_price')) {
         $data['sell_price'] = $price ?? 0;
     }

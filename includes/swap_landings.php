@@ -404,9 +404,9 @@ function swaapin_swap_landing_intro(array $row, array $ctx = []): string {
         . '؛ در سواَپین کالای خود را با کالای موردنظرتان تهاتر کنید.';
 }
 
-/** شمارش آگهی‌های معاوضه‌ای متناظر با فیلتر لندینگ (برای آستانه‌ی ایندکس و سایتمپ). */
+/** شمارش آگهی‌های «واقعی» معاوضه‌ای متناظر با فیلتر لندینگ (برای آستانه‌ی ایندکس و سایتمپ). */
 function swaapin_swap_landing_count(array $row): int {
-    $where  = [listing_public_sql('l'), 'l.listing_mode != "sell"'];
+    $where  = [swaapin_real_listing_sql('l')];
     $params = [];
 
     $locSlug = strtolower(trim((string) ($row['location_slug'] ?? '')));
@@ -469,7 +469,8 @@ function swaapin_swap_landing_count(array $row): int {
     }
 
     try {
-        $r = DB::fetch('SELECT COUNT(*) AS c FROM listings l WHERE ' . implode(' AND ', $where), $params);
+        $key = swaapin_real_listing_dedup_key_sql('l');
+        $r = DB::fetch("SELECT COUNT(DISTINCT {$key}) AS c FROM listings l WHERE " . implode(' AND ', $where), $params);
         return (int) ($r['c'] ?? 0);
     } catch (Throwable $e) {
         return 0;
@@ -504,7 +505,8 @@ function swaapin_swap_landing_indexable(array $row): bool {
     if (swaapin_swap_landing_first_indexed_at($row) !== null) {
         return true;
     }
-    return swaapin_swap_landing_count($row) >= SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+    $min = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+    return swaapin_swap_landing_count($row) >= $min;
 }
 
 /** ثبت اولین ایندکس لندینگ و پایداری وضعیت آن. */

@@ -264,6 +264,24 @@ $totalRow = DB::fetch(
     $params
 );
 $total = (int)($totalRow['c'] ?? 0);
+
+// موجودی واقعی صفحه برای «تصمیم ایندکس» (سند — تغییر ۱): آگهی seed و نسخه‌های تکراری
+// یک فروشنده حذف/یک‌بار شمرده می‌شوند. آگهی تکمیلی سطح بالاتر (fallback) در این عدد نیست.
+$realTotal = $total;
+if (function_exists('swaapin_real_listing_sql') && function_exists('swaapin_real_listing_dedup_key_sql')) {
+    $realWhereClauses    = $whereClauses;
+    $realWhereClauses[0] = swaapin_real_listing_sql('l');
+    try {
+        $realRow = DB::fetch(
+            'SELECT COUNT(DISTINCT ' . swaapin_real_listing_dedup_key_sql('l') . ') AS c
+             FROM listings l JOIN categories c ON c.id = l.category_id WHERE ' . implode(' AND ', $realWhereClauses),
+            $params
+        );
+        $realTotal = (int) ($realRow['c'] ?? 0);
+    } catch (Throwable $e) {
+        $realTotal = $total;
+    }
+}
 $perPage = 25;
 $pag = paginate($total, $perPage, $page);
 
@@ -545,10 +563,10 @@ $pageIndexable = null;
 if ($swapLanding && function_exists('swaapin_swap_landing_indexable')) {
     $pageIndexable = swaapin_swap_landing_indexable($swapLanding);
     if ($pageIndexable && function_exists('swaapin_swap_landing_mark_indexed')) {
-        swaapin_swap_landing_mark_indexed($swapLanding, $total);
+        swaapin_swap_landing_mark_indexed($swapLanding, $realTotal);
     }
 } elseif (!$provinceDuplicate && !$hasOtherFilters && !$swapModelName && ($locRow || $category) && function_exists('seo_list_page_indexable')) {
-    $pageIndexable = seo_list_page_indexable($baseCanonical, $total);
+    $pageIndexable = seo_list_page_indexable($baseCanonical, $realTotal);
 }
 $robotsMeta = ($hasOtherFilters || $provinceDuplicate || $pageIndexable === false) ? 'noindex, follow' : null;
 
@@ -972,7 +990,8 @@ render_navbar($user);
                       }
                       $parentIndexable = function_exists('seo_page_indexed_at') && seo_page_indexed_at($parentPath) !== null;
                       if (!$parentIndexable) {
-                          $parentIndexable = $parentCount >= SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+                          $minIdx = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+                          $parentIndexable = $parentCount >= $minIdx;
                       }
                       if ($parentIndexable) {
                           $relatedCatLinks[] = [

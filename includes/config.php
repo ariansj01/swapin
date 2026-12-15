@@ -731,6 +731,15 @@ if ($shouldMigrate) {
             swapin_debug_log('migration-error-listing-status-changed-at', ['msg' => $e->getMessage()]);
         }
     }
+    // منبع آگهی (سند موجودی واقعی): user = کاربر واقعی، import = آگهی نمونه/ایمپورتی (seed).
+    // آگهی seed در «موجودی واقعی» صفحات، آستانهٔ ایندکس و سایت‌مپ شمرده نمی‌شود.
+    if (!in_array('source', $listingsColumns)) {
+        try {
+            DB::query("ALTER TABLE `listings` ADD COLUMN `source` VARCHAR(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user' COMMENT 'Listing origin: user|import (seed)' AFTER `status`");
+        } catch (Throwable $e) {
+            swapin_debug_log('migration-error-listing-source', ['msg' => $e->getMessage()]);
+        }
+    }
     // نگاشت ریدایرکت ۳۰۱ تأییدشدهٔ آگهی‌های غیرفعال (سند — Q17): آگهی → مقصد ۲۰۰ ایندکس‌پذیر.
     if (!db_has_table('listing_redirects')) {
         try {
@@ -2874,6 +2883,7 @@ require_once __DIR__ . '/listing_freshness.php';
 require_once __DIR__ . '/listing_nearby.php';
 require_once __DIR__ . '/locations.php';
 require_once __DIR__ . '/catalog.php';
+require_once __DIR__ . '/site_settings.php';
 require_once __DIR__ . '/listing_swap_suggestions.php';
 require_once __DIR__ . '/listing_swap_feedback.php';
 require_once __DIR__ . '/listing_swap_offers.php';

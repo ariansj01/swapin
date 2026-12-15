@@ -15,6 +15,7 @@ try {
 $base    = rtrim(APP_URL, '/');
 $indexed = swaapin_sitemap_indexed_paths();
 $lastmod = swaapin_sitemap_listing_lastmod();
+$minIndex = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
 $newly   = [];
 
 try {
@@ -31,7 +32,7 @@ foreach ($locs as $loc) {
     }
     $path  = '/' . $slug;
     $count = swaapin_location_active_listing_count($loc);
-    if ($count < SWAAPIN_MIN_LISTINGS_FOR_INDEX && !isset($indexed[$path])) {
+    if ($count < $minIndex && !isset($indexed[$path])) {
         continue;
     }
     swaapin_sitemap_url(
