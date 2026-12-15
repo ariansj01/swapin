@@ -325,8 +325,8 @@ render_navbar($user);
 <?php endif; ?>
 
 <?php if (!$search && !$catSlug && $page === 1): ?>
-<section class="hero hero--compact">
-  <div class="container hero__inner" style="background: var(--gradient-brand);border-radius: 10px;margin-top: 13px;padding: 15px;">
+<section class="hero">
+  <div class="container hero__inner">
     <div class="hero__visual">
       <picture>
         <source srcset="<?= APP_URL ?>/src/img/heropng.webp" type="image/webp">
@@ -347,7 +347,53 @@ render_navbar($user);
           <i class="bi bi-search"></i> <?= h(swapin_content_get('hero_secondary_cta')) ?>
         </a>
       </div>
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <div class="hero__stat-value"><?= fmt_num($total) ?>+</div>
+          <div class="hero__stat-label">آگهی فعال</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-value"><?= fmt_num((int)(DB::fetch('SELECT COUNT(*) AS c FROM trades WHERE status="completed"')['c'] ?? 0)) ?>+</div>
+          <div class="hero__stat-label">مبادله انجام‌شده</div>
+        </div>
+        <div class="hero__stat">
+          <div class="hero__stat-value"><?= fmt_num((int)(DB::fetch('SELECT COUNT(*) AS c FROM users WHERE is_active=1')['c'] ?? 0)) ?>+</div>
+          <div class="hero__stat-label">عضو</div>
+        </div>
+      </div>
     </div>
+  </div>
+  <div class="container home-assurance">
+    <dl class="site-footer__stats home-assurance__stats">
+      <div class="site-footer__stat">
+        <i class="bi bi-shield-lock site-footer__stat-icon"></i>
+        <div class="site-footer__stat-body">
+          <dt class="site-footer__stat-value">اتاق امن معامله</dt>
+          <dd class="site-footer__stat-lable">معامله مطمئن و امن</dd>
+        </div>
+      </div>
+      <div class="site-footer__stat">
+        <i class="bi bi-person-check site-footer__stat-icon"></i>
+        <div class="site-footer__stat-body">
+          <dt class="site-footer__stat-value">احراز هویت کاربران</dt>
+          <dd class="site-footer__stat-lable">برای تجربه ای امن و ایمن</dd>
+        </div>
+      </div>
+      <div class="site-footer__stat">
+        <i class="bi bi-chat-dots site-footer__stat-icon"></i>
+        <div class="site-footer__stat-body">
+          <dt class="site-footer__stat-value">پشتیبانی آنلاین</dt>
+          <dd class="site-footer__stat-lable">همراه شما در هر مرحله</dd>
+        </div>
+      </div>
+      <div class="site-footer__stat">
+        <i class="bi bi-trophy site-footer__stat-icon"></i>
+        <div class="site-footer__stat-body">
+          <dd class="site-footer__stat-value">توسط کاربران سواَپین</dd>
+          <dt class="site-footer__stat-lable">هزاران معامله موفق</dt>
+        </div>
+      </div>
+    </dl>
   </div>
 </section>
 
