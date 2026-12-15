@@ -325,7 +325,7 @@ render_navbar($user);
 <?php endif; ?>
 
 <?php if (!$search && !$catSlug && $page === 1): ?>
-<section class="hero hero--compact">
+<!-- <section class="hero hero--compact">
   <div class="container hero__inner" style="background: var(--gradient-brand);border-radius: 10px;margin-top: 13px;padding: 15px;">
     <div class="hero__visual">
       <picture>
@@ -349,7 +349,7 @@ render_navbar($user);
       </div>
     </div>
   </div>
-</section>
+</section> -->
 
 <!-- Mobile Categories -->
 <section class="mobile-categories-wrapper">
