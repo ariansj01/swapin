@@ -384,6 +384,22 @@ render_navbar($user);
 
   <div class="container">
 
+      <style>
+        /* رندر تنبل بخش‌های پایین صفحه.
+           HTML، لینک دسته‌ها و آگهی‌ها کامل در پاسخ اولیه می‌مانند (سئو-سالم)؛
+           فقط رنگ‌آمیزی/چیدمان بخش‌های خارج از دید به تعویق می‌افتد. */
+        #home-steps,
+        .home-ai--triple,
+        .home-trust--compact,
+        .home-listings-section--yellow:has(#home-stores-row) {
+          content-visibility: auto;
+        }
+        #home-steps { contain-intrinsic-size: auto 240px; }
+        .home-ai--triple { contain-intrinsic-size: auto 680px; }
+        .home-trust--compact { contain-intrinsic-size: auto 200px; }
+        .home-listings-section--yellow:has(#home-stores-row) { contain-intrinsic-size: auto 430px; }
+      </style>
+
       <!-- 4 Steps Cards — چطور معامله کنیم (عرض کامل) -->
     <section class="home-steps home-steps--compact mb-8" id="home-steps" aria-label="چطور معامله کنیم">
       <div class="steps-grid steps-grid--compact">
@@ -674,7 +690,7 @@ render_navbar($user);
                   $name = $store['store_name'] ?: $store['name'];
                   $slug = $store['store_slug'];
                   $storeCity = $hStoresCityCol ? ($store['store_city'] ?: $store['city']) : ($store['city'] ?? '');
-                  $bannerUrl = !empty($store['store_banner']) ? UPLOAD_URL . $store['store_banner'] : APP_URL . '/src/img/heropng.png';
+                  $bannerUrl = !empty($store['store_banner']) ? UPLOAD_URL . $store['store_banner'] : APP_URL . '/src/img/heropng.webp';
                   $storeTypeValue = $hStoresTypeCol ? normalize_store_type($store['store_type'] ?? 'both') : 'both';
                   $shopUrl = APP_URL . '/shop/' . h($slug);
                   $storeTypeLabels = store_type_labels();
@@ -694,7 +710,7 @@ render_navbar($user);
                   <div class="home-stores-card">
                     <article class="shop-card card">
                       <a href="<?= $shopUrl ?>" class="shop-card__banner-wrap">
-                        <img src="<?= h($bannerUrl) ?>" alt="<?= h($name) ?>" class="shop-card__banner" loading="lazy">
+                        <img src="<?= h($bannerUrl) ?>" alt="<?= h($name) ?>" class="shop-card__banner" loading="lazy" decoding="async">
                       </a>
                       <div class="shop-card__body">
                         <div class="shop-card__profile">
@@ -855,7 +871,10 @@ render_navbar($user);
       <div class="home-ai__visual home-ai__visual--center" aria-hidden="false">
         <div class="home-ai__phone-wrap home-ai__phone-wrap--center">
           <div class="home-ai__phone-blob" aria-hidden="true"></div>
-          <img src="<?= APP_URL ?>/91880dba-8120-4b5d-a963-7010f5abad9a.png" alt="ربات هوش مصنوعی سواَپین  برای تخمین قیمت کالا" class="home-ai__phone home-ai__phone--center" loading="lazy">
+          <picture>
+            <source srcset="<?= APP_URL ?>/91880dba-8120-4b5d-a963-7010f5abad9a.webp" type="image/webp">
+            <img src="<?= APP_URL ?>/91880dba-8120-4b5d-a963-7010f5abad9a.png" alt="ربات هوش مصنوعی سواَپین برای تخمین قیمت کالا" class="home-ai__phone home-ai__phone--center" width="1200" height="1086" loading="lazy" decoding="async">
+          </picture>
         </div>
       </div>
 

@@ -94,7 +94,7 @@ function banners_render_slider(): void {
                 <div class="banner-slide <?= $index === 0 ? 'active' : '' ?>" data-index="<?= $index ?>">
                     <a href="<?= h($b['link_url'] ?: 'javascript:void(0)') ?>" class="banner-card">
                         <div class="banner-card__image">
-                            <img src="<?= UPLOAD_URL . h($b['image']) ?>" alt="بنر" loading="lazy">
+                            <img src="<?= UPLOAD_URL . h($b['image']) ?>" alt="بنر" loading="lazy" decoding="async">
                         </div>
                     </a>
                 </div>
