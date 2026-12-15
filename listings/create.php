@@ -779,7 +779,7 @@ body.cat-modal-open { overflow: hidden; }
 .cat-modal__back:hover, .cat-modal__close:hover { border-color: var(--primary,#0066FF); color: var(--primary,#0066FF); }
 .cat-modal__back[hidden] { display: none; }
 .cat-modal__body { padding: 12px; overflow-y: auto; }
-.cat-modal__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
+.cat-modal__grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .cat-modal__grid[hidden] { display: none; }
 .cat-modal__item {
   display: flex; align-items: center; gap: 8px; width: 100%;
@@ -795,7 +795,6 @@ body.cat-modal-open { overflow: hidden; }
 .cat-modal__chev { margin-inline-start: auto; opacity: .5; font-size: .7rem; }
 
 @media (max-width: 640px) {
-  .cat-modal__grid { grid-template-columns: 1fr 1fr; }
   .cat-modal__item { padding: 10px; font-size: .8125rem; }
 }
 

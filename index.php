@@ -600,7 +600,7 @@ render_navbar($user);
 
         <!-- New Listings Section -->
         <section id="listings" class="home-listings-section home-listings-section--newest" aria-label="فهرست آگهی‌ها">
-          <div class="home-section-heading newest-home-section-heading home-section-heading--large mb-5">
+          <div class="home-section-heading newest-home-section-heading newest-home-section-heading--newest home-section-heading--large mb-5">
             <h2>جدیدترین آگهی‌ها</h2>
             <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
               مشاهده همه

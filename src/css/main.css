@@ -3686,9 +3686,9 @@ html body .categories-dropdown {
   .home-section-heading{
     margin-bottom: 20px;
   }
-  .newest-home-section-heading{
-    margin-right: -26% !important;
-    width: 155%;
+  .newest-home-section-heading--newest{
+    margin-right: -9% !important;
+    width: 120%;
   }
   .newest-listing-item{
     width: 135% !important;
