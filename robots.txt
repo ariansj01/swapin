@@ -15,10 +15,9 @@ Disallow: /dashboard.php
 # صفحهٔ ورود عمومی است تا گوگل‌بات بتواند دستور noindex را ببیند (رفع Indexed, though blocked by robots.txt)
 Allow: /auth/login
 Disallow: /auth/
+# "swap suggestions" و "nearby listings" الان سمت سرور در HTML صفحهٔ آگهی رندر می‌شوند؛
+# پس اندپوینت‌های /api/ دیگر برای کراولر لازم نیستند و بسته می‌مانند.
 Disallow: /api/
-# Public listing-hub data endpoints (required so JS-rendered "swap suggestions" and "nearby listings" load for crawlers)
-Allow: /api/listing_swap_suggestions.php
-Allow: /api/listing_nearby.php
 Disallow: /meta/base/
 Disallow: /storage/
 Disallow: /includes/

@@ -698,6 +698,12 @@ render_navbar($user);
     </section>
     <?php endif; ?>
 
+    <?php if ($showSwapSuggestions): ?>
+    <div class="container lv-swap-cta-wrap">
+      <?php $swapListingId = $id; include __DIR__ . '/../includes/listing_swap_suggestions_section.php'; ?>
+    </div>
+    <?php endif; ?>
+
     <?php if ($isOwner): ?>
     <section class="lv-section">
       <div class="lv-section__card">
@@ -979,6 +985,10 @@ render_navbar($user);
             می‌خواهی بدانی کالای تو چقدر می‌ارزد؟ با <a href="<?= APP_URL ?>/valuation">قیمت‌گذاری هوشمند کالا</a> ارزش تقریبی کالایت را رایگان و در چند ثانیه ببین.
           </div>
         </section>
+
+        <?php if ($showSwapSuggestions): ?>
+        <?php $swapListingId = $id; include __DIR__ . '/../includes/listing_swap_suggestions_section.php'; ?>
+        <?php endif; ?>
 
         <?php if (!empty($isoReverseMatches)): ?>
         <section id="iso-reverse-matches" class="lv-related-section" aria-label="کاربرانی که دنبال این کالا هستند">
