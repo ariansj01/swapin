@@ -4,7 +4,7 @@ function swapin_content_defaults(): array {
     return [
         'home_meta_title'         => 'سواپین؛ خرید، فروش و معاوضه کالا',
         'home_meta_desc'          => 'سواَپین - بزرگترین پلتفرم هوشمند مبادله کالا با کالا در ایران. کالاهای خود را ثبت کنید و با چیزهایی که نیاز دارید معاوضه کنید.',
-        'hero_title_line_1'       => 'سواپین؛ بازار',
+        'hero_title_line_1'       => 'سواَپین؛ بازار',
         'hero_title_line_2'       => 'خرید، فروش و معاوضه',
         'hero_subtitle_before'    => 'کمتر بخر، بیشتر',
         'hero_subtitle_highlight' => 'مبادله',
