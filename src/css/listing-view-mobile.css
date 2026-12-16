@@ -34,8 +34,9 @@
     max-width: 100%;
   }
 
-  /* بخش «آگهی‌های اطراف» در موبایل نمایش داده نمی‌شود (HTML برای کراولر باقی می‌ماند) */
-  .lv-nearby-mobile {
+  /* در موبایل نقشه «آگهی‌های اطراف» نمایش داده می‌شود اما لیست آگهی‌ها مخفی است (HTML برای کراولر باقی می‌ماند) */
+  .lv-nearby-mobile .lv-nearby-list,
+  .lv-nearby-mobile .lv-nearby-empty {
     display: none !important;
   }
 
