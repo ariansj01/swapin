@@ -697,6 +697,176 @@
 }
 .promote-plan__btn--credit:hover { background: var(--dash-gold); color: var(--dash-navy); transform: translateY(-1px); }
 
+/* ── Subscription plan cards ─────────────────────────────────────────── */
+.sub-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+  padding-top: 20px;
+}
+
+.sub-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1.5px solid #ECEFF6;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(8, 27, 69, 0.06);
+  padding: 30px 22px 22px;
+  text-align: center;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.sub-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 46px rgba(8, 27, 69, 0.1);
+}
+
+.sub-card--popular {
+  background: linear-gradient(160deg, #0E2359, #081B45);
+  border: 2px solid var(--dash-gold);
+  box-shadow: 0 16px 44px rgba(8, 27, 69, 0.22);
+}
+
+.sub-card__ribbon {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--dash-gold);
+  color: var(--dash-navy);
+  font-size: .72rem;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(255, 193, 7, 0.45);
+}
+
+.sub-card__icon {
+  font-size: 2.75rem;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.sub-card__name {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--dash-navy);
+}
+.sub-card--popular .sub-card__name { color: #FFFFFF; }
+
+.sub-card__price {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+.sub-card__amount {
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -.5px;
+  color: var(--dash-navy);
+}
+.sub-card--popular .sub-card__amount { color: var(--dash-gold); }
+.sub-card__unit {
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+.sub-card--popular .sub-card__unit { color: rgba(255, 255, 255, 0.72); }
+
+.sub-card__features {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  flex: 1;
+  text-align: start;
+}
+.sub-card__features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .85rem;
+  color: var(--text-secondary);
+  padding: 6px 0;
+}
+.sub-card__features li i { color: var(--success); font-size: .95rem; flex-shrink: 0; }
+.sub-card--popular .sub-card__features li { color: rgba(255, 255, 255, 0.9); }
+.sub-card--popular .sub-card__features li i { color: var(--dash-gold); }
+
+.sub-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.sub-card__duration {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: start;
+}
+.sub-card__duration > span {
+  font-size: .72rem;
+  color: var(--text-muted);
+}
+.sub-card--popular .sub-card__duration > span { color: rgba(255, 255, 255, 0.72); }
+
+.sub-card__select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 11px;
+  font: inherit;
+  font-size: .82rem;
+  background: #FFFFFF;
+  color: var(--dash-navy);
+  cursor: pointer;
+}
+
+.sub-card__btn {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 800;
+  font-size: .92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all .2s;
+}
+.sub-card__btn--default {
+  background: transparent;
+  border: 1.5px solid var(--dash-navy);
+  color: var(--dash-navy);
+}
+.sub-card__btn--default:hover { background: var(--dash-navy); color: #FFFFFF; }
+.sub-card__btn--popular {
+  background: var(--dash-gold);
+  color: var(--dash-navy);
+  box-shadow: 0 8px 20px rgba(255, 193, 7, 0.35);
+}
+.sub-card__btn--popular:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.sub-card__btn--current {
+  background: #EEF1F7;
+  color: var(--text-muted);
+  cursor: default;
+}
+
 /* Banner */
 .promote-banner {
   background: var(--dash-gold-bg);
@@ -1988,40 +2158,21 @@
     grid-template-columns: none !important;
     display: flex !important;
     flex-direction: row !important;
-    gap: 12px !important;
+    gap: 14px !important;
     overflow-x: auto !important;
     scroll-snap-type: x mandatory !important;
-    padding-bottom: 8px !important;
+    padding: 22px 4px 10px !important;
   }
   .sub-plans-grid::-webkit-scrollbar { display: none; }
   .sub-plans-grid { -ms-overflow-style: none; scrollbar-width: none; }
-  .sub-plans-grid > .card {
-    min-width: 74% !important;
-    max-width: 74% !important;
+  .sub-card {
+    min-width: 78% !important;
+    max-width: 78% !important;
     flex-shrink: 0 !important;
     scroll-snap-align: start !important;
   }
-  /* کارت‌های کوچک‌تر */
-  .sub-plans-grid .card-body { padding: 16px !important; }
-  .sub-plans-grid .card-body h3 { font-size: 1.05rem !important; }
-  .sub-plans-grid .card-body > div[style*="font-size:2rem"] {
-    font-size: 1.375rem !important;
-    margin: 10px 0 !important;
-  }
-  .sub-plans-grid .card-body ul { margin: 12px 0 16px !important; }
-  .sub-plans-grid .card-body li {
-    font-size: .78rem !important;
-    margin-bottom: 6px !important;
-  }
-  /* دکمه و انتخاب مدت — عمودی و تمام‌عرض */
-  .sub-plans-grid form > div[style*="display:flex"] {
-    flex-direction: column !important;
-    gap: 8px !important;
-  }
-  .sub-plans-grid form > div[style*="display:flex"] > select,
-  .sub-plans-grid form > div[style*="display:flex"] > .btn {
-    width: 100% !important;
-  }
+  .sub-card__amount { font-size: 1.6rem !important; }
+  .sub-card__icon { font-size: 2.4rem !important; }
 
   /* ── پشتیبانی (تیکت) ────────────────────────────────────────── */
   .support-quick-grid {
@@ -2066,6 +2217,76 @@
     max-width: 80% !important;
     scroll-snap-align: start !important;
     flex-shrink: 0 !important;
+  }
+
+  /* ── کارت‌های ارتقا در موبایل — طرح کارتی مشابه اشتراک ───────── */
+  .promote-plans { padding: 22px 4px 8px !important; }
+  .promote-plan {
+    position: relative;
+    min-height: auto !important;
+    border-radius: 20px !important;
+    border: 1.5px solid #ECEFF6 !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+  .promote-plan__header { display: none !important; }
+  .promote-plan__body { padding: 20px 18px 18px !important; }
+
+  .promote-plan__icon {
+    order: 1;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 auto 10px !important;
+    background: transparent !important;
+    font-size: 2.4rem !important;
+  }
+  .promote-plan__name { order: 2; font-size: 1.15rem !important; color: var(--dash-navy); }
+  .promote-plan__badge { order: 3; }
+  .promote-plan__desc { display: none !important; }
+  .promote-plan__price {
+    order: 4;
+    font-size: 1.55rem !important;
+    font-weight: 900 !important;
+    margin: 6px 0 14px !important;
+  }
+  .promote-plan__features { order: 5; margin-bottom: 16px !important; }
+  .promote-plan__features li { font-size: .82rem !important; }
+  .promote-plan__divider { display: none !important; }
+  .promote-plan__duration { order: 6; }
+  .promote-plan__form { order: 7; }
+  .promote-plan__credit-form { order: 8; }
+  .promote-plan__btn--default {
+    background: transparent !important;
+    border: 1.5px solid var(--dash-navy) !important;
+    color: var(--dash-navy) !important;
+  }
+
+  /* کارت محبوب (طلایی) — سرمه‌ای با حاشیه طلایی و ریبون بالای کارت */
+  .promote-plan--gold {
+    background: linear-gradient(160deg, #0E2359, #081B45) !important;
+    border: 2px solid var(--dash-gold) !important;
+    box-shadow: 0 16px 44px rgba(8, 27, 69, 0.22) !important;
+  }
+  .promote-plan--gold .promote-plan__name { color: #FFFFFF !important; }
+  .promote-plan--gold .promote-plan__price { color: var(--dash-gold) !important; }
+  .promote-plan--gold .promote-plan__features li { color: rgba(255, 255, 255, 0.9) !important; }
+  .promote-plan--gold .promote-plan__features li i { color: var(--dash-gold) !important; }
+  .promote-plan--gold .promote-plan__duration label { color: rgba(255, 255, 255, 0.72) !important; }
+  .promote-plan--gold .promote-plan__badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    background: var(--dash-gold);
+    color: var(--dash-navy);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 800;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(255, 193, 7, 0.45);
+    z-index: 2;
   }
   .promote-benefits { padding: 16px !important; }
   .promote-benefits__grid { gap: 12px !important; }

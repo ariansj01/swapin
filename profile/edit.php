@@ -68,7 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'profile') {
         $name = clean($_POST['name'] ?? '');
         $city = clean($_POST['city'] ?? '');
-        $bio  = clean($_POST['bio'] ?? '');
         $smsIsoAlerts = isset($_POST['sms_iso_alerts']) ? 1 : 0;
 
         if (mb_strlen($name) < 2) $errors['name'] = 'نام باید حداقل ۲ کاراکتر باشد';
@@ -79,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $updateData = [
                 'name' => $name,
                 'city' => $city ?: null,
-                'bio'  => $bio ?: null,
             ];
             if (db_has_column('users', 'sms_iso_alerts')) {
                 $updateData['sms_iso_alerts'] = $smsIsoAlerts;
@@ -243,10 +241,6 @@ render_user_panel_open($user, 'settings');
                   <?= render_city_options($user['city'] ?? '') ?>
                 </select>
               </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">بیوگرافی</label>
-              <textarea name="bio" class="form-control" rows="3"><?= h($user['bio'] ?? '') ?></textarea>
             </div>
             <?php if (db_has_column('users', 'sms_iso_alerts')): ?>
             <div class="form-check form-switch mb-3" style="padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom: 10px;">

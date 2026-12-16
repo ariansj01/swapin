@@ -41,7 +41,7 @@
 /* Main grid */
 .lv-main-grid {
   display: grid;
-  grid-template-columns: 1fr 320px;
+  grid-template-columns: 1fr 0.5fr;
   gap: 24px;
   align-items: flex-start;
 }

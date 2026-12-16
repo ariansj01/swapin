@@ -979,11 +979,11 @@ render_navbar($user);
           </div>
           <?php endif; ?>
 
-          <div class="lv-divider"></div>
+          <!-- <div class="lv-divider"></div>
           <div class="lv-valuation-cta">
             <i class="bi bi-cpu"></i>
             می‌خواهی بدانی کالای تو چقدر می‌ارزد؟ با <a href="<?= APP_URL ?>/valuation">قیمت‌گذاری هوشمند کالا</a> ارزش تقریبی کالایت را رایگان و در چند ثانیه ببین.
-          </div>
+          </div> -->
         </section>
 
         <?php if ($showSwapSuggestions): ?>

@@ -354,6 +354,10 @@
   padding-bottom: var(--sp-4, 1rem);
 }
 
+.lv-swap-cta-wrap:has(.lv-swap-cta[hidden]) {
+  padding-bottom: 0;
+}
+
 .lv-swap-cta {
   margin-top: var(--sp-5, 1.25rem);
   padding: var(--sp-5, 1.25rem);

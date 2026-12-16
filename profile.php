@@ -10,7 +10,7 @@ if (!$profileId) {
 }
 
 $usersCols = db_table_columns('users');
-$selectCols = ['id', 'name', 'email', 'city', 'bio', 'avatar', 'rating', 'rating_count', 'verification_level', 'credit_balance', 'created_at'];
+$selectCols = ['id', 'name', 'email', 'city', 'avatar', 'rating', 'rating_count', 'verification_level', 'credit_balance', 'created_at'];
 
 if (in_array('kyc_status', $usersCols)) $selectCols[] = 'kyc_status';
 if (in_array('kyc_level', $usersCols)) $selectCols[] = 'kyc_level';
@@ -111,11 +111,7 @@ render_navbar($currentUser);
               ][$profile['subscription_plan']] ?? $profile['subscription_plan']) ?></span>
               <?php endif; ?>
             </div>
-            <?php if ($profile['bio']): ?>
-            <p class="dash-page-head__sub" style="margin:0;max-width:620px;line-height:1.9"><?= nl2br(h($profile['bio'])) ?></p>
-            <?php else: ?>
             <p class="dash-page-head__sub" style="margin:0">پروفایل کاربری در سواَپین</p>
-            <?php endif; ?>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px">
