@@ -108,7 +108,7 @@ render_navbar($user);
 ?>
 
 <?php render_user_panel_open($user, 'subscription'); ?>
-  <div class="dash-panel">
+  <div class="dash-panel dash-panel--subscription">
     <?php render_panel_page_header('پلن‌های اشتراک', 'آگهی بیشتر، اعتبار بالا بردن و ابزارهای کسب‌وکار'); ?>
     <div class="dash-page-head__actions" style="justify-content:flex-end;margin-bottom:24px">
       <a href="<?= APP_URL ?>/dashboard" class="btn btn-outline btn-sm">
@@ -153,11 +153,17 @@ render_navbar($user);
           <span class="sub-card__amount"><?= fmt_num((float)$plan['price_month'], 0) ?></span>
           <span class="sub-card__unit"><?= CREDIT_UNIT ?> / ماه</span>
         </div>
-        <ul class="sub-card__features">
-          <?php foreach ($features as $f): ?>
-          <li><i class="bi bi-check-circle-fill"></i> <?= h($f) ?></li>
+        <ul class="sub-card__features" data-features-list>
+          <?php foreach ($features as $fIdx => $f): ?>
+          <li<?= $fIdx >= 3 ? ' class="is-extra"' : '' ?>><i class="bi bi-check-circle-fill"></i> <?= h($f) ?></li>
           <?php endforeach; ?>
         </ul>
+        <?php if (count($features) > 3): ?>
+        <button type="button" class="plan-features-more" data-features-more aria-expanded="false">
+          <span class="plan-features-more__label">مشاهده بیشتر</span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+        <?php endif; ?>
         <?php if ($isCurrent): ?>
         <button class="sub-card__btn sub-card__btn--current" disabled><i class="bi bi-check2"></i> پلن فعلی</button>
         <?php else: ?>

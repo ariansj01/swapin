@@ -49,3 +49,20 @@ initScrollReset();
     if (e.key === 'Escape') setSidebarOpen(false);
   });
 })();
+
+// Plan feature lists: "مشاهده بیشتر" toggle (mobile)
+(function () {
+  document.querySelectorAll('[data-features-more]').forEach(function (btn) {
+    const card = btn.closest('.sub-card, .promote-plan');
+    const list = card ? card.querySelector('[data-features-list]') : null;
+    if (!list) return;
+
+    btn.addEventListener('click', function () {
+      const expanded = list.classList.toggle('is-expanded');
+      btn.classList.toggle('is-open', expanded);
+      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      const label = btn.querySelector('.plan-features-more__label');
+      if (label) label.textContent = expanded ? 'مشاهده کمتر' : 'مشاهده بیشتر';
+    });
+  });
+})();

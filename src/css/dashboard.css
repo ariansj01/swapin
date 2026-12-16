@@ -1421,6 +1421,34 @@
   padding: 0;
 }
 
+/* صفحه اشتراک — محتوای باریک‌تر (فقط همین صفحه) */
+.dash-main .dash-panel--subscription {
+  max-width: 65%;
+}
+
+/* دکمه «مشاهده بیشتر» لیست ویژگی‌ها — پیش‌فرض پنهان، فقط در موبایل فعال می‌شود */
+.plan-features-more {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border: 1.5px dashed var(--border);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.plan-features-more:hover { color: var(--dash-navy); border-color: var(--dash-navy); }
+.plan-features-more i { font-size: .9rem; transition: transform .2s; }
+.plan-features-more.is-open i { transform: rotate(180deg); }
+
 .dash-page-head {
   display: flex;
   align-items: flex-start;
@@ -2174,6 +2202,15 @@
   .sub-card__amount { font-size: 1.6rem !important; }
   .sub-card__icon { font-size: 2.4rem !important; }
 
+  /* ── لیست ویژگی‌های کارت‌های پلن — ۳ مورد + «مشاهده بیشتر» ────── */
+  .plan-features-more {
+    display: inline-flex;
+  }
+  .sub-card__features li.is-extra,
+  .promote-plan__features li.is-extra { display: none !important; }
+  .sub-card__features.is-expanded li.is-extra,
+  .promote-plan__features.is-expanded li.is-extra { display: flex !important; }
+
   /* ── پشتیبانی (تیکت) ────────────────────────────────────────── */
   .support-quick-grid {
     grid-template-columns: 1fr 1fr !important;
@@ -2251,10 +2288,11 @@
   }
   .promote-plan__features { order: 5; margin-bottom: 16px !important; }
   .promote-plan__features li { font-size: .82rem !important; }
+  .plan-features-more { order: 6; }
   .promote-plan__divider { display: none !important; }
-  .promote-plan__duration { order: 6; }
-  .promote-plan__form { order: 7; }
-  .promote-plan__credit-form { order: 8; }
+  .promote-plan__duration { order: 7; }
+  .promote-plan__form { order: 8; }
+  .promote-plan__credit-form { order: 9; }
   .promote-plan__btn--default {
     background: transparent !important;
     border: 1.5px solid var(--dash-navy) !important;

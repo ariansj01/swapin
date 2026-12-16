@@ -255,11 +255,17 @@ ob_start();
           <?php endif; ?>
           <p class="promote-plan__desc"><?= h($plan['description']) ?></p>
 
-          <ul class="promote-plan__features">
-            <?php foreach ($planFeatures as $feat): ?>
-            <li><i class="bi bi-check-circle-fill"></i> <?= h($feat) ?></li>
+          <ul class="promote-plan__features" data-features-list>
+            <?php foreach ($planFeatures as $fIdx => $feat): ?>
+            <li<?= $fIdx >= 3 ? ' class="is-extra"' : '' ?>><i class="bi bi-check-circle-fill"></i> <?= h($feat) ?></li>
             <?php endforeach; ?>
           </ul>
+          <?php if (count($planFeatures) > 3): ?>
+          <button type="button" class="plan-features-more" data-features-more aria-expanded="false">
+            <span class="plan-features-more__label">مشاهده بیشتر</span>
+            <i class="bi bi-chevron-down"></i>
+          </button>
+          <?php endif; ?>
 
           <div class="promote-plan__divider"></div>
 
