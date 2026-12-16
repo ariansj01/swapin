@@ -13,7 +13,7 @@ $radiusOptions = [5, 10, 15, 25, 50];
 // آگهی‌به‌آگهی برای کراولر قابل‌مشاهده باشند (راه دائمی جایگزین Allow در robots.txt).
 $nearbyItems = [];
 if (function_exists('listing_nearby_fetch')) {
-    $nearbyResult = listing_nearby_fetch($nearbyListingId, $nearbyDefaultRadius, 5, 'relevant');
+    $nearbyResult = listing_nearby_fetch($nearbyListingId, $nearbyDefaultRadius, 4, 'relevant');
     if (!empty($nearbyResult['ok']) && !empty($nearbyResult['listings'])) {
         $nearbyItems = $nearbyResult['listings'];
     }

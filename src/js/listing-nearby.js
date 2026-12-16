@@ -627,7 +627,7 @@ class ListingNearbySection {
   }
 
   buildNearbyUrl() {
-    let url = `${this.appUrl}/api/listing_nearby.php?listing_id=${encodeURIComponent(this.listingId)}&limit=5&sort=relevant`;
+    let url = `${this.appUrl}/api/listing_nearby.php?listing_id=${encodeURIComponent(this.listingId)}&limit=4&sort=relevant`;
     if (this.isSmartRadius()) {
       url += '&smart_radius=1';
     } else {
