@@ -716,7 +716,7 @@ render_navbar($user);
   </div>
 
   <?php if ($showNearbySection): ?>
-  <div class="container" style="padding-bottom:var(--sp-4)">
+  <div class="container lv-nearby-mobile" style="padding-bottom:var(--sp-4)">
     <?php $nearbyListingId = $id; $nearbyDesktop = false; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
   </div>
   <?php endif; ?>
