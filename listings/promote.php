@@ -236,14 +236,25 @@ ob_start();
   <!-- Plans -->
   <section>
     <h2 class="promote-section-title">روش‌های ارتقای آگهی</h2>
-    <div class="promote-plans">
+    <div class="plans-picker" data-plans-picker>
+      <label class="plans-picker__label" for="promote-plans-picker-select">انتخاب پلن ارتقا</label>
+      <div class="plans-picker__field">
+        <select id="promote-plans-picker-select" class="plans-picker__select" data-plans-picker-select>
+          <?php foreach ($plans as $key => $plan): ?>
+          <option value="<?= h($key) ?>"><?= h($plan['name']) ?> — <?= fmt_credit((float)$plan['base_price']) ?></option>
+          <?php endforeach; ?>
+        </select>
+        <i class="bi bi-chevron-down plans-picker__chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="promote-plans" data-plans-list>
       <?php foreach ($plans as $key => $plan):
           $isGold = !empty($plan['featured']);
           $cardCls = 'promote-plan' . ($isGold ? ' promote-plan--gold' : '');
           $durationValues = array_values($plan['durations']);
           $baseDuration = max((int)$durationValues[0], 1);
       ?>
-      <article class="<?= $cardCls ?>">
+      <article class="<?= $cardCls ?>" data-plan-key="<?= h($key) ?>">
         <div class="promote-plan__header promote-plan__header--<?= h($plan['header']) ?>"></div>
         <div class="promote-plan__body">
           <div class="promote-plan__icon promote-plan__icon--<?= h($plan['color']) ?>">

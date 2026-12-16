@@ -506,6 +506,42 @@
   margin: 0 0 20px;
 }
 
+/* ── انتخابگر پلن در موبایل (دراپ‌دان) — پیش‌فرض در دسکتاپ مخفی ────────── */
+.plans-picker { display: none; }
+.plans-picker__label {
+  display: block;
+  font-size: .8125rem;
+  font-weight: 700;
+  color: var(--dash-navy);
+  margin-bottom: 8px;
+}
+.plans-picker__field { position: relative; }
+.plans-picker__select {
+  width: 100%;
+  min-height: 50px;
+  padding-block: 0;
+  padding-inline: 44px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  font-family: inherit;
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--dash-navy);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+.plans-picker__chevron {
+  position: absolute;
+  inset-inline-start: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--dash-navy);
+  font-size: .9rem;
+}
+
 .promote-plans {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -2181,24 +2217,23 @@
   }
   .wallet-layout__side { order: -1; }
 
-  /* ── پلن‌های اشتراک — اسلایدر افقی در موبایل ───────────────── */
+  /* ── پلن‌های اشتراک — دراپ‌دان + کارت جزئیات در موبایل ───────── */
+  .plans-picker { display: block !important; margin-bottom: 16px; }
   .sub-plans-grid {
     grid-template-columns: none !important;
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 14px !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-    padding: 22px 4px 10px !important;
+    display: block !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    padding-top: 0 !important;
   }
-  .sub-plans-grid::-webkit-scrollbar { display: none; }
-  .sub-plans-grid { -ms-overflow-style: none; scrollbar-width: none; }
   .sub-card {
-    min-width: 78% !important;
-    max-width: 78% !important;
-    flex-shrink: 0 !important;
-    scroll-snap-align: start !important;
+    display: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
   }
+  .sub-card.is-selected { display: flex !important; }
   .sub-card__amount { font-size: 1.6rem !important; }
   .sub-card__icon { font-size: 2.4rem !important; }
 
@@ -2238,26 +2273,25 @@
 }
 
 @media (max-width: 640px) {
+  /* ── پلن‌های ارتقا — دراپ‌دان + کارت جزئیات در موبایل ─────────── */
+  .plans-picker { display: block !important; margin-bottom: 16px; }
   .promote-plans {
     grid-template-columns: none !important;
-    display: flex !important;
-    flex-direction: row !important;
-    gap: 14px !important;
-    overflow-x: auto !important;
-    scroll-snap-type: x mandatory !important;
-    padding-bottom: 8px !important;
+    display: block !important;
+    gap: 0 !important;
+    overflow: visible !important;
+    padding: 20px 2px 6px !important;
   }
-  .promote-plans::-webkit-scrollbar { display: none; }
-  .promote-plans { -ms-overflow-style: none; scrollbar-width: none; }
   .promote-plan {
-    min-width: 80% !important;
-    max-width: 80% !important;
-    scroll-snap-align: start !important;
-    flex-shrink: 0 !important;
+    display: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
   }
+  .promote-plan.is-selected { display: flex !important; }
 
   /* ── کارت‌های ارتقا در موبایل — طرح کارتی مشابه اشتراک ───────── */
-  .promote-plans { padding: 22px 4px 8px !important; }
   .promote-plan {
     position: relative;
     min-height: auto !important;

@@ -130,7 +130,19 @@ render_navbar($user);
       </div>
     </div>
 
-    <div class="sub-plans-grid">
+    <div class="plans-picker" data-plans-picker>
+      <label class="plans-picker__label" for="sub-plans-picker-select">انتخاب پلن</label>
+      <div class="plans-picker__field">
+        <select id="sub-plans-picker-select" class="plans-picker__select" data-plans-picker-select>
+          <?php foreach ($plans as $plan): ?>
+          <option value="<?= h($plan['slug']) ?>"><?= h($plan['name']) ?> — <?= fmt_credit((float)$plan['price_month']) ?> / ماه</option>
+          <?php endforeach; ?>
+        </select>
+        <i class="bi bi-chevron-down plans-picker__chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <div class="sub-plans-grid" data-plans-list>
       <?php foreach ($plans as $plan):
         $isCurrent = ($user['subscription_plan'] ?? 'none') === $plan['slug'] && $activeSub;
         $isPopular = $plan['slug'] === 'gold';
@@ -143,7 +155,7 @@ render_navbar($user);
         if ($plan['has_panel'])   $features[] = 'پنل کسب‌وکار';
         if ($plan['has_api'])     $features[] = 'دستیار هوشمند';
       ?>
-      <article class="sub-card<?= $isPopular ? ' sub-card--popular' : '' ?>">
+      <article class="sub-card<?= $isPopular ? ' sub-card--popular' : '' ?><?= $isCurrent ? ' sub-card--current' : '' ?>" data-plan-key="<?= h($plan['slug']) ?>">
         <?php if ($isPopular): ?>
         <span class="sub-card__ribbon"><i class="bi bi-star-fill"></i> محبوب‌ترین پلن</span>
         <?php endif; ?>

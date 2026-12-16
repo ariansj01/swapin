@@ -734,45 +734,6 @@
   object-fit: cover;
 }
 
-/* ── Personal note box ──────────────────────────────────────────────────── */
-.lv-note-box {
-  background: #fff;
-  border-radius: var(--lv-radius-lg);
-  padding: 16px;
-  box-shadow: 0 4px 24px rgba(8, 27, 69, 0.04);
-}
-.lv-note-box__label {
-  display: block;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--lv-navy);
-  margin-bottom: 10px;
-}
-.lv-note-box__input {
-  width: 100%;
-  min-height: 96px;
-  padding: 12px 14px;
-  border: 1.5px solid var(--lv-border);
-  border-radius: var(--lv-radius-md);
-  background: #F9FAFB;
-  font-family: inherit;
-  font-size: 0.9375rem;
-  line-height: 1.8;
-  resize: vertical;
-  transition: border-color 0.15s, background 0.15s;
-}
-.lv-note-box__input:focus {
-  outline: none;
-  border-color: var(--lv-navy);
-  background: #fff;
-}
-.lv-note-box__hint {
-  margin: 10px 0 0;
-  font-size: 0.75rem;
-  line-height: 1.7;
-  color: var(--lv-muted);
-}
-
 /* ── Report link ────────────────────────────────────────────────────────── */
 .lv-report-link {
   display: flex;

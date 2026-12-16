@@ -66,3 +66,30 @@ initScrollReset();
     });
   });
 })();
+
+// Plans: mobile dropdown selects which plan card is shown
+(function () {
+  const picker = document.querySelector('[data-plans-picker]');
+  const list = document.querySelector('[data-plans-list]');
+  if (!picker || !list) return;
+  const select = picker.querySelector('[data-plans-picker-select]');
+  const cards = Array.prototype.slice.call(list.querySelectorAll('[data-plan-key]'));
+  if (!select || !cards.length) return;
+
+  const showCard = function (key) {
+    cards.forEach(function (card) {
+      card.classList.toggle('is-selected', card.getAttribute('data-plan-key') === key);
+    });
+  };
+
+  // Default: current plan, else the popular/gold plan, else first.
+  let initial = cards.find(function (c) { return c.classList.contains('sub-card--current'); })
+    || cards.find(function (c) { return c.classList.contains('sub-card--popular') || c.classList.contains('promote-plan--gold'); })
+    || cards[0];
+  const initialKey = initial ? initial.getAttribute('data-plan-key') : '';
+  if (initialKey) select.value = initialKey;
+  showCard(initialKey);
+
+  select.addEventListener('change', function () { showCard(select.value); });
+})();
+

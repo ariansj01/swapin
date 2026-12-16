@@ -1412,12 +1412,6 @@ render_navbar($user);
         </div>
         <?php endif; ?>
 
-        <div class="lv-note-box">
-          <label class="lv-note-box__label" for="lv-user-note">یادداشت شما...</label>
-          <textarea id="lv-user-note" class="lv-note-box__input" data-listing-note="<?= (int) $id ?>" rows="4" maxlength="1000"></textarea>
-          <p class="lv-note-box__hint">یادداشت تنها برای شما قابل دیدن است و پس از حذف آگهی، پاک خواهد شد.</p>
-        </div>
-
         <?php if ($showNearbySection): ?>
         <div class="lv-nearby-col">
           <?php $nearbyListingId = $id; $nearbyDesktop = true; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
@@ -1484,20 +1478,6 @@ $reportReasons = [
       thumbs.querySelectorAll('.lv-gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
       thumb.classList.add('active');
     });
-  });
-})();
-
-/* ── یادداشت شخصی (ذخیره محلی، مخصوص همین مرورگر) ────────────────────────── */
-(function () {
-  var note = document.querySelector('[data-listing-note]');
-  if (!note) return;
-  var key = 'lv_note_' + note.getAttribute('data-listing-note');
-  try {
-    var saved = localStorage.getItem(key);
-    if (saved) note.value = saved;
-  } catch (_) {}
-  note.addEventListener('input', function () {
-    try { localStorage.setItem(key, note.value); } catch (_) {}
   });
 })();
 
