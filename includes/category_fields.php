@@ -553,12 +553,12 @@ if (!function_exists('render_listing_specs')) {
         }
         if (!empty($groups['other'])) {
             // ردیف‌های «سایر ویژگی‌ها» پیش از دکمه رندر می‌شوند تا دکمه در پایین کارت بماند.
-            $html .= '<div class="lv-specs__more" hidden>';
+            $html .= '<div class="lv-specs__more">';
             foreach ($groups['other'] as $r) {
                 $html .= $row($r);
             }
             $html .= '</div>';
-            $html .= '<button type="button" class="lv-specs__toggle" aria-expanded="false">'
+            $html .= '<button type="button" class="lv-specs__toggle" aria-expanded="true">'
                 . '<span class="lv-specs__label">سایر ویژگی‌ها و امکانات</span>'
                 . '<i class="bi bi-chevron-down lv-specs__chevron" aria-hidden="true"></i>'
                 . '</button>';

@@ -41,7 +41,7 @@
 /* Main grid — دو ستون: محتوا (سمت راست) و رسانه (سمت چپ) */
 .lv-main-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.05fr);
   gap: 24px;
   align-items: flex-start;
 }
@@ -909,4 +909,23 @@
 }
 .lv-report-modal__submit:hover {
   background: #0052CC;
+}
+
+/* ── Offer modal (desktop) ──────────────────────────────────────────────── */
+.lv-offer-modal .lv-report-modal__panel {
+  max-width: 520px;
+}
+.lv-offer-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.lv-offer-modal__head .lv-offer-title {
+  margin: 0;
+}
+.lv-offer-modal__close {
+  flex: 0 0 auto;
+  padding: 8px 16px;
 }
