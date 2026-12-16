@@ -260,6 +260,24 @@
   .lv-specs__row:last-child { border-bottom: none; }
   .lv-specs__label { color: var(--text-muted); }
   .lv-specs__value { font-weight: 700; color: var(--lv-navy); text-align: left; }
+  .lv-specs__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.875rem;
+    color: var(--lv-navy);
+    text-align: right;
+    cursor: pointer;
+  }
+  .lv-specs__toggle .lv-specs__label { color: var(--lv-navy); font-weight: 600; }
+  .lv-specs__chevron { transition: transform .2s ease; }
+  .lv-specs__toggle[aria-expanded="true"] .lv-specs__chevron { transform: rotate(180deg); }
 
   /* ── فروشنده (فقط نام) ──────────────────────────────────────────────── */
   .lv-seller-name-line {

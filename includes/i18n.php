@@ -415,9 +415,9 @@ function wizard_allowed_category_slugs(): array {
 
 function wizard_category_seed(): array {
     return [
-        'real-estate'     => ['name' => 'املاک',                   'icon' => 'bi bi-buildings',   'sort_order' => 1],
-        'vehicles'        => ['name' => 'وسایل نقلیه',             'icon' => 'bi bi-car-front',   'sort_order' => 2],
-        'electronics'     => ['name' => 'کالای دیجیتال',           'icon' => 'bi bi-phone',       'sort_order' => 3],
+        'electronics'     => ['name' => 'کالای دیجیتال',           'icon' => 'bi bi-phone',       'sort_order' => 1],
+        'real-estate'     => ['name' => 'املاک',                   'icon' => 'bi bi-buildings',   'sort_order' => 2],
+        'vehicles'        => ['name' => 'وسایل نقلیه',             'icon' => 'bi bi-car-front',   'sort_order' => 3],
         'home-kitchen'    => ['name' => 'لوازم خانه و آشپزخانه',   'icon' => 'bi bi-house-heart', 'sort_order' => 4],
         'personal-items'  => ['name' => 'وسایل شخصی',              'icon' => 'bi bi-person-badge','sort_order' => 5],
         'leisure-hobbies' => ['name' => 'سرگرمی و فراغت',          'icon' => 'bi bi-joystick',    'sort_order' => 6],
@@ -428,31 +428,9 @@ function wizard_category_seed(): array {
 
 function swaapin_category_tree(): array {
     return [
-        // ─────────────────────────────────────────────── 1. املاک
-        'real-estate' => [
-            'name' => 'املاک', 'icon' => 'bi bi-buildings', 'sort_order' => 1,
-            'children' => [
-                ['slug' => 'apartment',      'name' => 'آپارتمان',            'sort_order' => 1],
-                ['slug' => 'villa',          'name' => 'خانه و ویلا',          'sort_order' => 2],
-                ['slug' => 'land',           'name' => 'زمین و کلنگی',         'sort_order' => 3],
-                ['slug' => 'commercial',     'name' => 'ملک اداری و تجاری',    'sort_order' => 4],
-                ['slug' => 'apartment-rent', 'name' => 'اجاره آپارتمان',       'sort_order' => 5],
-                ['slug' => 'villa-rent',     'name' => 'اجاره خانه و ویلا',    'sort_order' => 6],
-            ]
-        ],
-        // ─────────────────────────────────────────────── 2. وسایل نقلیه
-        'vehicles' => [
-            'name' => 'وسایل نقلیه', 'icon' => 'bi bi-car-front', 'sort_order' => 2,
-            'children' => [
-                ['slug' => 'car',            'name' => 'خودرو',                    'sort_order' => 1],
-                ['slug' => 'motorcycles',    'name' => 'موتورسیکلت',                'sort_order' => 2],
-                ['slug' => 'heavy-vehicles', 'name' => 'خودرو سنگین و ماشین‌آلات', 'sort_order' => 3],
-                ['slug' => 'car-parts',      'name' => 'قطعات و لوازم جانبی خودرو', 'sort_order' => 4],
-            ]
-        ],
-        // ─────────────────────────────────────────────── 3. کالای دیجیتال
+        // ─────────────────────────────────────────────── 1. کالای دیجیتال
         'electronics' => [
-            'name' => 'کالای دیجیتال', 'icon' => 'bi bi-phone', 'sort_order' => 3,
+            'name' => 'کالای دیجیتال', 'icon' => 'bi bi-phone', 'sort_order' => 1,
             'children' => [
                 ['slug' => 'mobile-phones',      'name' => 'گوشی موبایل',               'sort_order' => 1],
                 ['slug' => 'tablet',             'name' => 'تبلت',                      'sort_order' => 2],
@@ -463,6 +441,28 @@ function swaapin_category_tree(): array {
                 ['slug' => 'mobile-accessories', 'name' => 'لوازم جانبی موبایل',         'sort_order' => 7],
                 ['slug' => 'audio-video',        'name' => 'لوازم صوتی و تصویری',       'sort_order' => 8],
                 ['slug' => 'camera',             'name' => 'دوربین عکاسی و فیلم‌برداری', 'sort_order' => 9],
+            ]
+        ],
+        // ─────────────────────────────────────────────── 2. املاک
+        'real-estate' => [
+            'name' => 'املاک', 'icon' => 'bi bi-buildings', 'sort_order' => 2,
+            'children' => [
+                ['slug' => 'apartment',      'name' => 'آپارتمان',            'sort_order' => 1],
+                ['slug' => 'villa',          'name' => 'خانه و ویلا',          'sort_order' => 2],
+                ['slug' => 'land',           'name' => 'زمین و کلنگی',         'sort_order' => 3],
+                ['slug' => 'commercial',     'name' => 'ملک اداری و تجاری',    'sort_order' => 4],
+                ['slug' => 'apartment-rent', 'name' => 'اجاره آپارتمان',       'sort_order' => 5],
+                ['slug' => 'villa-rent',     'name' => 'اجاره خانه و ویلا',    'sort_order' => 6],
+            ]
+        ],
+        // ─────────────────────────────────────────────── 3. وسایل نقلیه
+        'vehicles' => [
+            'name' => 'وسایل نقلیه', 'icon' => 'bi bi-car-front', 'sort_order' => 3,
+            'children' => [
+                ['slug' => 'car',            'name' => 'خودرو',                    'sort_order' => 1],
+                ['slug' => 'motorcycles',    'name' => 'موتورسیکلت',                'sort_order' => 2],
+                ['slug' => 'heavy-vehicles', 'name' => 'خودرو سنگین و ماشین‌آلات', 'sort_order' => 3],
+                ['slug' => 'car-parts',      'name' => 'قطعات و لوازم جانبی خودرو', 'sort_order' => 4],
             ]
         ],
         // ─────────────────────────────────────────────── 4. خانه و آشپزخانه

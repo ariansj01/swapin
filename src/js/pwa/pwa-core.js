@@ -13,8 +13,10 @@
     INSTALL_LAST_SHOWN: 'swaapin_pwa_install_last_shown',
     INSTALL_ACCEPTED: 'swaapin_pwa_install_accepted',
     SW_UPDATED: 'swaapin_pwa_sw_updated',
+    NOTIFY_HINT_SHOWN: 'swaapin_pwa_notify_hint_shown',
   };
   const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000;
+  const NOTIFY_HINT_DELAY_MS = 15000;
 
   function getAppUrl() { return appUrl; }
 
@@ -122,6 +124,58 @@
     navigator.clearAppBadge().catch(() => {});
   }
 
+  function shouldShowNotifyHint() {
+    if (P.isStandalone()) return false;
+    try {
+      if (localStorage.getItem(STORAGE_KEYS.NOTIFY_HINT_SHOWN) === '1') return false;
+      if (localStorage.getItem(STORAGE_KEYS.INSTALL_ACCEPTED) === '1') return false;
+    } catch {}
+    return true;
+  }
+
+  function showNotifyHint(options) {
+    const opts = Object.assign({
+      container: 'body',
+      message: 'برای دریافت نوتیفیکیشن در این مرورگر لطفا سواَپین را از منوی مرورگر به صفحه اصلی خود اضافه کنید',
+      dismissLabel: 'باشه',
+    }, options || {});
+
+    if (!shouldShowNotifyHint()) return null;
+    if (document.querySelector('.pwa-notify-hint')) return null;
+
+    const banner = document.createElement('div');
+    banner.className = 'pwa-notify-hint';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-live', 'polite');
+    banner.innerHTML = `
+      <div class="pwa-install-banner__inner">
+        <img src="${appUrl}/src/img/fav_icon/web-app-manifest-192x192.png" alt="" aria-hidden="true" class="pwa-install-banner__icon">
+        <div class="pwa-install-banner__body">
+          <p class="pwa-install-banner__text">${opts.message}</p>
+        </div>
+        <div class="pwa-install-banner__actions">
+          <button type="button" class="btn btn-accent btn-sm pwa-notify-hint__close">${opts.dismissLabel}</button>
+        </div>
+      </div>
+    `;
+    document.querySelector(opts.container)?.appendChild(banner);
+
+    const close = () => {
+      try { localStorage.setItem(STORAGE_KEYS.NOTIFY_HINT_SHOWN, '1'); } catch {}
+      banner.remove();
+      emit('notify-hint:dismissed', {});
+    };
+    banner.querySelector('.pwa-notify-hint__close').addEventListener('click', close);
+    emit('notify-hint:shown', {});
+    return { element: banner, close };
+  }
+
+  function autoShowNotifyHint(options) {
+    return setTimeout(() => {
+      if (shouldShowNotifyHint()) showNotifyHint(options);
+    }, NOTIFY_HINT_DELAY_MS);
+  }
+
   const listeners = new Map();
   function on(event, handler) {
     if (!listeners.has(event)) listeners.set(event, new Set());
@@ -140,6 +194,7 @@
     ensureManifest();
     captureBeforeInstallPrompt();
     registerServiceWorker();
+    autoShowNotifyHint();
     emit('core:init-done', { platform: P.getPlatform() });
   }
 
@@ -157,6 +212,8 @@
     dismissInstallBanner,
     applyPlatformBadge,
     clearPlatformBadge,
+    showNotifyHint,
+    autoShowNotifyHint,
     STORAGE_KEYS,
     _platform: P,
   });

@@ -1399,6 +1399,16 @@ document.getElementById('share-listing-btn')?.addEventListener('click', function
     navigator.clipboard.writeText(location.href).then(() => showToast('لینک کپی شد!', 'success'));
   }
 });
+
+document.querySelectorAll('.lv-specs__toggle').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const more = btn.previousElementSibling;
+    if (!more || !more.classList.contains('lv-specs__more')) return;
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    more.hidden = isOpen;
+  });
+});
 </script>
 <?php if ($offerError && ($_POST['action'] ?? '') === 'make_offer' && ($_POST['offer_type'] ?? '') === 'item'): ?>
 <script>

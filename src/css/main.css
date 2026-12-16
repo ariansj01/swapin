@@ -7550,6 +7550,38 @@ html body .categories-dropdown {
   flex-shrink: 0;
 }
 
+/* ── Notification hint banner (add to home screen) ─────────────────── */
+
+.pwa-notify-hint {
+  position: fixed;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 940;
+  padding: 12px var(--sp-4) calc(12px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(7,26,51,.08);
+  animation: pwaBannerUp .3s ease;
+}
+
+@media (min-width: 769px) {
+  .pwa-notify-hint {
+    right: var(--sp-6);
+    left: auto;
+    bottom: var(--sp-6);
+    width: min(420px, 94vw);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    padding: var(--sp-4);
+  }
+}
+
+.pwa-notify-hint .pwa-install-banner__text {
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
 /* ── iOS Add to Home Sheet ─────────────────────────────────────────── */
 
 .pwa-ios-a2hs {
