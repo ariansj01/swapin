@@ -324,7 +324,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render_head('ثبت آگهی جدید');
+render_head('ثبت آگهی جدید', '', ['listing_create_css' => true]);
 render_navbar($user);
 
 // تعیین هدف آگهی برای نمایش اولیه (فروشگاه‌ها در پنل خود همیشه «فروش یا معاوضه»)
@@ -743,8 +743,7 @@ if ($storeMode) {
   </div>
 </div>
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="<?= APP_URL ?>/src/css/listing-wizard.css?v=<?= filemtime(__DIR__ . '/../src/css/listing-wizard.css') ?>">
+
 <style>
 .wizard-category-picker { position: relative; width: 100%; }
 .cat-pick-trigger {

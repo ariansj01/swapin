@@ -183,6 +183,14 @@ CLARITY;
     $biCssVer       = @filemtime(__DIR__ . '/../src/vendor/bootstrap-icons/bootstrap-icons.css') ?: time();
     $mainCssVer     = @filemtime(__DIR__ . '/../src/css/main.css') ?: time();
 
+    $listingCreateCss = '';
+    if (!empty($seo['listing_create_css'])) {
+        $wizardVersion = @filemtime(__DIR__ . '/../src/css/listing-wizard.css') ?: time();
+        $listingCreateCss =
+            '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">' . "\n" .
+            '<link rel="stylesheet" href="' . $url . '/src/css/listing-wizard.css?v=' . $wizardVersion . '">';
+    }
+
     echo <<<HTML
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -216,6 +224,7 @@ CLARITY;
 <link rel="stylesheet" href="{$url}/src/css/fonts.css?v={$fontsCssVer}">
 <link rel="stylesheet" href="{$url}/src/vendor/bootstrap-icons/bootstrap-icons.css?v={$biCssVer}">
 <link rel="stylesheet" href="{$url}/src/css/main.css?v={$mainCssVer}">
+{$listingCreateCss}
 <link rel="icon" type="image/svg+xml" href="{$url}/src/img/fav_icon/favicon.svg">
 <link rel="icon" type="image/x-icon" href="{$url}/src/img/fav_icon/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="{$url}/src/img/fav_icon/web-app-manifest-512x512.png">
