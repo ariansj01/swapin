@@ -651,3 +651,146 @@ function swaapin_location_active_listing_count(array $location): int {
     }
     return $total;
 }
+
+/* ── قاعدهٔ جنرال «تطبیق شهر و متن مکان» (Location Match Maker) ─────────────────
+ * هدف: کشف ناسازگاری بین «شهر اعلام‌شدهٔ فروشگاه» (کپشن هدر/عنوان) و متنی که
+ * کاربر آزاد نوشته (آدرس و توضیحات). منبع نام‌ها همان دادهٔ واحد کشوری است
+ * (iran_provinces / iran_cities_by_province) تا نگاشت دوباره‌ای ساخته نشود.
+ * فقط تشخیص می‌دهد؛ هیچ داده‌ای را تغییر نمی‌دهد.
+ * ------------------------------------------------------------------------- */
+
+if (!function_exists('swaapin_location_match_normalize')) {
+    /**
+     * یکسان‌سازی متن برای تطبیق مکان: ی/ک عربی، نیم‌فاصله و NBSP → فاصله،
+     * فاصله‌های تکراری حذف و حروف لاتین کوچک می‌شوند تا «اسلام‌شهر» با
+     * «اسلام شهر» هم برابر شود.
+     */
+    function swaapin_location_match_normalize(string $text): string
+    {
+        $text = str_replace(
+            ['ي', 'ك', 'ى', 'ة', "\xE2\x80\x8C", "\xC2\xA0", "\xA0"],
+            ['ی', 'ک', 'ی', 'ه', ' ', ' ', ' '],
+            $text
+        );
+        $text = mb_strtolower($text, 'UTF-8');
+        $text = (string) preg_replace('/\s+/u', ' ', $text);
+        return trim($text);
+    }
+}
+
+if (!function_exists('swaapin_iran_location_index')) {
+    /**
+     * فهرست یکتای نام‌های استان/شهر ایران + یک الگوی واحد برای یافتن آن‌ها در متن.
+     * (یک regex به‌جای صدها regex برای کارایی بهتر.)
+     *
+     * @return array{cities:array<string,string>,provinces:array<string,string>,pattern:?string}
+     */
+    function swaapin_iran_location_index(): array
+    {
+        static $index = null;
+        if ($index !== null) {
+            return $index;
+        }
+
+        $cities    = []; // نام نرمال‌شدهٔ شهر => استان اصلی
+        $provinces = []; // نام نرمال‌شدهٔ استان => نام اصلی
+        foreach (iran_provinces() as $prov) {
+            $provinces[swaapin_location_match_normalize($prov)] = $prov;
+            foreach (iran_cities_by_province($prov) as $city) {
+                $cityN = swaapin_location_match_normalize($city);
+                if ($cityN !== '' && !isset($cities[$cityN])) {
+                    $cities[$cityN] = $prov;
+                }
+            }
+        }
+
+        $names = array_values(array_unique(array_merge(array_keys($provinces), array_keys($cities))));
+        // بلندترین نام‌ها اول تا در alternation تقدم داشته باشند (مثلاً «اصفهان» قبل از «ف»).
+        usort($names, static fn(string $a, string $b): int => mb_strlen($b) <=> mb_strlen($a));
+
+        $pattern = $names
+            ? '/(?<![\p{L}\p{N}])(' . implode('|', array_map(static fn(string $n): string => preg_quote($n, '/'), $names)) . ')(?![\p{L}\p{N}])/u'
+            : null;
+
+        return $index = ['cities' => $cities, 'provinces' => $provinces, 'pattern' => $pattern];
+    }
+}
+
+if (!function_exists('swaapin_location_text_mentions')) {
+    /**
+     * مکان‌های شناخته‌شده (استان/شهر) را در یک متن آزاد پیدا می‌کند.
+     *
+     * @return array<int,array{name:string,level:string,province:string}>
+     */
+    function swaapin_location_text_mentions(string $text): array
+    {
+        $text = swaapin_location_match_normalize($text);
+        if ($text === '') {
+            return [];
+        }
+        $idx = swaapin_iran_location_index();
+        if ($idx['pattern'] === null || !preg_match_all($idx['pattern'], $text, $m)) {
+            return [];
+        }
+
+        $out  = [];
+        $seen = [];
+        foreach ($m[1] as $hit) {
+            if (isset($seen[$hit])) {
+                continue;
+            }
+            $seen[$hit] = true;
+            if (isset($idx['cities'][$hit])) {
+                $out[] = ['name' => $hit, 'level' => 'city', 'province' => $idx['cities'][$hit]];
+            } elseif (isset($idx['provinces'][$hit])) {
+                $out[] = ['name' => $hit, 'level' => 'province', 'province' => $idx['provinces'][$hit]];
+            }
+        }
+        return $out;
+    }
+}
+
+if (!function_exists('swaapin_store_location_conflict')) {
+    /**
+     * تطبیق «شهر اعلام‌شده» با مکان‌های ذکرشده در متن (آدرس/توضیحات).
+     * ناسازگاری یعنی مکان ذکرشده به استانی جز استانِ شهر اعلام‌شده تعلق دارد.
+     *
+     * @return array{judged:bool,ok:bool,declared:?string,declared_province:?string,mentions:array,conflicts:array}
+     */
+    function swaapin_store_location_conflict(?string $declaredCity, string $text): array
+    {
+        $idx      = swaapin_iran_location_index();
+        $declared = swaapin_location_match_normalize((string) $declaredCity);
+
+        $declaredProvince = null;
+        if ($declared !== '') {
+            if (isset($idx['cities'][$declared])) {
+                $declaredProvince = $idx['cities'][$declared];
+            } elseif (isset($idx['provinces'][$declared])) {
+                $declaredProvince = $idx['provinces'][$declared];
+            }
+        }
+
+        $mentions  = swaapin_location_text_mentions($text);
+        $conflicts = [];
+
+        // اگر شهر اعلام‌شده ناشناخته/خالی باشد، قضاوت ممکن نیست.
+        $judged = ($declared !== '' && $declaredProvince !== null);
+        if ($judged) {
+            foreach ($mentions as $mn) {
+                if ($mn['province'] !== $declaredProvince) {
+                    $conflicts[] = $mn;
+                }
+            }
+        }
+
+        return [
+            'judged'            => $judged,
+            'ok'                => $conflicts === [],
+            'declared'          => $declared !== '' ? $declared : null,
+            'declared_province' => $declaredProvince,
+            'mentions'          => $mentions,
+            'conflicts'         => $conflicts,
+        ];
+    }
+}

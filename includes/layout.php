@@ -865,7 +865,7 @@ function render_listing_simple_footer(): void {
     </nav>
     <div class="listing-footer__social" aria-label="شبکه‌های اجتماعی">
       <a href="https://www.instagram.com/swaapin_official" class="listing-footer__social-link" target="_blank" rel="noopener" aria-label="اینستاگرام"><i class="bi bi-instagram"></i></a>
-      <a href="#" class="listing-footer__social-link" target="_blank" rel="noopener" aria-label="تلگرام"><i class="bi bi-telegram"></i></a>
+      <a href="https://t.me/swaapin" class="listing-footer__social-link" target="_blank" rel="noopener" aria-label="تلگرام"><i class="bi bi-telegram"></i></a>
       <a href="#" class="listing-footer__social-link" target="_blank" rel="noopener" aria-label="توییتر"><i class="bi bi-twitter-x"></i></a>
       <a href="https://www.linkedin.com/company/swaapin" class="listing-footer__social-link" target="_blank" rel="noopener" aria-label="لینکدین"><i class="bi bi-linkedin"></i></a>
     </div>

@@ -16,12 +16,13 @@ rate_limit_ip_or_fail('ai_chat', 60, 3600, true);
 
 $user      = auth_user();
 $isGuest   = !$user;
-$guestLimit = 4;
+$guestLimit  = ai_limit('CHAT_GUEST', 4);
+$guestWindow = ai_window('CHAT_GUEST', 3600);
 $guestRemaining = null;
 
 if ($isGuest) {
-    // مهمان: حداکثر ۴ پیام در ساعت بر اساس IP؛ سپس ورود اجباری
-    $guestStatus = rate_limit_ip_status('ai_chat_guest', $guestLimit, 3600);
+    // مهمان: حداکثر AI_CHAT_GUEST_LIMIT پیام در پنجرهٔ زمانی بر اساس IP؛ سپس ورود اجباری
+    $guestStatus = rate_limit_ip_status('ai_chat_guest', $guestLimit, $guestWindow);
     if (!$guestStatus['allowed']) {
         http_response_code(429);
         echo json_encode([
@@ -32,7 +33,7 @@ if ($isGuest) {
         ], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    rate_limit_ip('ai_chat_guest', $guestLimit, 3600);
+    rate_limit_ip('ai_chat_guest', $guestLimit, $guestWindow);
     $guestRemaining = max(0, $guestLimit - ($guestStatus['count'] + 1));
 } else {
     rate_limit_user_or_fail(

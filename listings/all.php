@@ -143,6 +143,14 @@ if ($swapInfo) {
 $whereClauses = [listing_public_sql('l'), 'l.listing_mode != "sell"'];
 $params       = [];
 
+// قانون جنرال «فقط معاوضه» (کارت A16): هم در فیلتر پارامتری ?deal=swap روی صفحهٔ
+// ویترین/دسته و هم در همهٔ لندینگ‌های /list/swap، فقط آگهی‌های با نوع معاملهٔ
+// «فقط معاوضه» (listing_mode = 'swap') نمایش داده می‌شوند و آگهی‌های
+// «معاوضه یا فروش» (both) کنار گذاشته می‌شوند؛ بنابراین شمارنده و فهرست واقعاً تغییر می‌کند.
+if ($dealSwap || $swapInfo !== null) {
+    $whereClauses[] = "l.listing_mode = 'swap'";
+}
+
 $searchFilter = ['where' => '', 'where_params' => [], 'relevance' => '', 'relevance_params' => []];
 if ($search) {
     $searchFilter = swaapin_search_filter($search, 'l', 'c');
@@ -178,7 +186,9 @@ if ($swapTargetName !== '') {
 }
 if (!empty($catScopeIds)) {
     $placeholders = implode(',', array_fill(0, count($catScopeIds), '?'));
-    $whereClauses[] = "(l.category_id IN ({$placeholders}))";
+    // قاعدهٔ جنرال: فیلتر دسته روی «برگ مؤثر» آگهی (subcategory_id یا category_id)
+    // اعمال می‌شود تا آگهی در دستهٔ واقعیِ خودش دیده شود، نه ریشهٔ کهنه.
+    $whereClauses[] = '(' . swaapin_listing_leaf_id_sql('l') . " IN ({$placeholders}))";
     foreach ($catScopeIds as $cid) { $params[] = (int)$cid; }
 }
 if ($locRow) {
@@ -306,6 +316,7 @@ if ($pageRaw !== null) {
     }
 }
 
+$leafCategorySql = swaapin_listing_leaf_id_sql('l');
 $selectCols = "l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
             c.name AS cat_name, c.slug AS cat_slug,
             wc.name AS want_cat_name,
@@ -319,7 +330,7 @@ $listings = DB::fetchAll(
     "SELECT {$selectCols}
      FROM listings l
      JOIN users u ON u.id = l.user_id
-     JOIN categories c ON c.id = l.category_id
+     JOIN categories c ON c.id = {$leafCategorySql}
      LEFT JOIN categories wc ON wc.id = l.want_category_id
      {$where}
      ORDER BY {$orderBy}
@@ -336,7 +347,7 @@ if ($total > 0) {
         "SELECT l.id, l.title, l.latitude AS lat, l.longitude AS lng, l.estimated_value,
                 (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
          FROM listings l
-         JOIN categories c ON c.id = l.category_id
+         JOIN categories c ON c.id = {$leafCategorySql}
          {$where}
          AND l.latitude IS NOT NULL AND l.longitude IS NOT NULL
          LIMIT 300",
@@ -1152,7 +1163,9 @@ render_navbar($user);
 
         $qs = $_GET;
 
-        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo) {
+        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo, $dealSwap) {
+            // پارامتر فیلتر «فقط معاوضه» باید در صفحه‌بندی حفظ شود (کارت A16)
+            $dealQs = $dealSwap ? 'deal=swap' : '';
             // لندینگ معاوضه: صفحه‌بندی روی /[location/]list/swap...
             if ($swapInfo) {
                 $swapBase = $locRow ? rtrim(swaapin_location_url($locRow), '/') : APP_URL;
@@ -1164,7 +1177,7 @@ render_navbar($user);
                 foreach ($catalogChain as $node) {
                     $locBase .= '/' . $node['slug'];
                 }
-                return $locBase . '?page=' . $p;
+                return $locBase . '?page=' . $p . ($dealQs !== '' ? '&' . $dealQs : '');
             }
             // صفحه‌بندی روی مسیر تمیز دسته (Self-canonical) → بدون پارامترهای اضافی
             if ($categorySlugPath !== '' && $requestCanonicalPath !== '' && !$hasOtherFilters) {

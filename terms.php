@@ -40,8 +40,39 @@ render_navbar($user);
         <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:var(--sp-4)">
           • شما متعهد هستید که اطلاعات دقیق و صادقانه در آگهی‌های خود ارائه دهید.<br>
           • <?= APP_NAME ?> هیچ‌گاه مالک کالاها و خدمات ثبت‌شده در پلتفرم نیست.<br>
-          • مسئولیت صحت و قانونی کالاها و خدمات متعلق به کاربر ثبت‌کننده است.<br>
-          • <?= APP_NAME ?> کارمزد ۱ درصد از هر دو طرف معامله بر اساس ارزش تخمینی کالا دریافت می‌کند.
+          • مسئولیت صحت و قانونی کالاها و خدمات متعلق به کاربر ثبت‌کننده است.
+        </p>
+
+        <h3 style="font-size:1.0625rem;margin:var(--sp-5) 0 var(--sp-3)">کارمزد معامله (کمیسیون پلتفرم)</h3>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:var(--sp-3)">
+          کارمزد معامله بر عهدهٔ <strong>هر دو طرف</strong> است و هر طرف سهم خود را جداگانه می‌پردازد:
+        </p>
+        <ul style="color:var(--text-secondary);line-height:2;margin:0 0 var(--sp-4);padding-right:var(--sp-5)">
+          <li><strong>چه کسی:</strong> فروشنده و خریدار، هرکدام مستقل از دیگری.</li>
+          <li><strong>چند درصد:</strong> نرخ اختصاصی دستهٔ کالای همان طرف، طبق جدول زیر.</li>
+          <li><strong>از چه مبلغی:</strong> ارزش تخمینی همان کالا (نه مبلغ تفاضل یا مبلغ نهایی معامله).</li>
+          <li><strong>چه زمانی:</strong> یک‌بار، در آغاز معامله و پیش از تبادل کالا.</li>
+        </ul>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:.9375rem">
+            <thead>
+              <tr style="background:var(--bg)">
+                <th style="text-align:right;padding:var(--sp-3);border-bottom:1px solid var(--border)">دستهٔ کالا</th>
+                <th style="text-align:left;padding:var(--sp-3);border-bottom:1px solid var(--border)">کارمزد هر طرف</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php foreach (commission_public_table() as $cm): ?>
+              <tr>
+                <td style="text-align:right;padding:var(--sp-3);border-bottom:1px solid var(--border)"><?= h((string) $cm['label']) ?></td>
+                <td style="text-align:left;padding:var(--sp-3);border-bottom:1px solid var(--border);font-weight:700"><?= persian_digits(commission_rate_label((float) $cm['rate'])) ?></td>
+              </tr>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
+        <p class="fs-sm" style="color:var(--text-muted);margin-top:var(--sp-3);line-height:1.8">
+          نرخ‌های بالا از همان ضوابط محاسبهٔ کارمزد سیستم استخراج می‌شوند؛ بنابراین مبلغ کارمزد نمایش‌داده‌شده در جریان معامله با مبلغ کسر‌شده از کیف پول هر کاربر یکسان است.
         </p>
 
         <h2 style="font-size:1.25rem;margin-bottom:var(--sp-4)">۴. اعتبار پلتفرم (<?= CREDIT_UNIT ?>)</h2>

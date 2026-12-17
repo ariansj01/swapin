@@ -28,7 +28,7 @@ $listing = DB::fetch(
             t.id AS trade_id, t.status AS trade_status, t.user_a_id, t.user_b_id' . $selectStoreCols . '
      FROM listings l
      JOIN users u ON u.id = l.user_id
-     JOIN categories c ON c.id = l.category_id
+     JOIN categories c ON c.id = ' . swaapin_listing_leaf_id_sql('l') . '
      LEFT JOIN categories wc ON wc.id = l.want_category_id
      LEFT JOIN trades t ON (t.listing_a_id = l.id OR t.listing_b_id = l.id) AND t.status IN (\'in_progress\', \'user_a_confirmed\', \'user_b_confirmed\')
      WHERE l.id = ?',

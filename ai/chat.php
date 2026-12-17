@@ -21,10 +21,10 @@ render_navbar($user);
       <p>ارزش کالا، پیشنهاد معاوضه و راهنمای معامله — با کمک AI</p>
     </div>
 
-    <?php if (!$user): ?>
+    <?php if (!$user): $guestLimit = ai_limit('CHAT_GUEST', 4); ?>
     <div class="ai-chat-guest-note">
       <i class="bi bi-info-circle"></i>
-      <span>شما به‌عنوان مهمان وارد شده‌اید — تا <strong>۴ پیام رایگان</strong> می‌توانید با دستیار گفتگو کنید. برای گفتگوی نامحدود وارد شوید.</span>
+      <span>شما به‌عنوان مهمان وارد شده‌اید — تا <strong><?= fmt_num($guestLimit) ?> پیام رایگان</strong> می‌توانید با دستیار گفتگو کنید. برای گفتگوی نامحدود وارد شوید.</span>
       <a href="<?= $url ?>/auth/login?redirect=<?= urlencode('/ai/chat') ?>" class="ai-chat-guest-note__btn">ورود / ثبت‌نام</a>
     </div>
     <?php endif; ?>

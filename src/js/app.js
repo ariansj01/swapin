@@ -687,38 +687,84 @@ function initDropdowns() {
   });
 }
 
-/* ── Navbar dropdowns (desktop) — top-level opens on CLICK only, submenus on hover ── */
+/* ── قاعدهٔ جنرال «مرز هاور» (Hover Boundary) ──────────────────────────────
+ * هر گروه از پنل‌های هاور فقط یک عضوِ باز دارد؛ با بازشدن عضوِ جدید، عضوِ بازِ
+ * قبلی بی‌وقفه (بدون انتظار برای تایمر تأخیرش) بسته می‌شود تا پنل‌ها روی هم
+ * نیفتند (Overlapping). مشترک بین دسکتاپ و PWA.
+ */
+function createHoverGroup() {
+  const closers = new Map(); // el -> closeFn
+  const timers  = new Map(); // el -> timerId
+  const cancelTimer = el => {
+    const t = timers.get(el);
+    if (t) { clearTimeout(t); timers.delete(el); }
+  };
+  const close = el => {
+    cancelTimer(el);
+    const fn = closers.get(el);
+    if (fn) { closers.delete(el); fn(); }
+  };
+  return {
+    isOpen: el => closers.has(el),
+    open(el, closeFn) {           // بازکردن انحصاری: بقیه فوراً بسته می‌شوند
+      Array.from(closers.keys()).forEach(other => { if (other !== el) close(other); });
+      closers.set(el, closeFn);
+      cancelTimer(el);
+    },
+    scheduleClose(el, ms, closeFn) { // بستن با مهلتِ «مرز هاور»
+      if (!closers.has(el)) return;
+      closers.set(el, closeFn);
+      cancelTimer(el);
+      timers.set(el, setTimeout(() => { timers.delete(el); close(el); }, ms));
+    },
+    cancel: cancelTimer,
+    close,                        // بستنِ فوریِ یک عضو (بدون تأخیر)
+  };
+}
+
+/* ── Navbar dropdowns (desktop + PWA) — قاعدهٔ «مرز هاور»: فقط یک پنل باز ── */
 function initNavbarHoverDropdowns() {
   if (window.matchMedia('(max-width: 991px)').matches) return;
   const nav = document.querySelector('.navbar-nav');
   if (!nav) return;
 
-  // Top-level dropdowns: open on hover and stay open for a grace period after the mouse
-  // leaves, so the menu does not vanish while the user is reaching for it.
-  const TOP_CLOSE_DELAY = 1000;
+  // مهلت کوتاهِ «مرز هاور» (پلِ CSS در main.css فاصلهٔ نشانگر را می‌پوشاند)
+  const HOVER_GRACE_MS = 160;
+
+  // گروه منوهای سطح‌بالا: در هر لحظه فقط یکی باز می‌ماند
+  const topGroup = createHoverGroup();
+
+  // بستن زیرمنوهای بازِ یک منو + لغو تایمرهای بسته‌شدنشان
+  const closeSubmenusUnder = (root) => {
+    root.querySelectorAll('.dropdown-submenu').forEach(sm => {
+      const sub = sm.querySelector(':scope > .dropdown-menu--sub');
+      if (!sub) return;
+      subGroupFor(sm.parentNode).close(sm); // لغو تایمر + خروج فوری از حالت باز
+      sub.classList.remove('open');
+      forceSubmenuStyles(sub, false);
+    });
+  };
+
+  const closeTopDropdown = (dd) => {
+    closeSubmenusUnder(dd);
+    const menu = dd.querySelector(':scope > .dropdown-menu');
+    if (menu) menu.classList.remove('open');
+    dd.classList.remove('open');
+  };
+
   document.querySelectorAll('.navbar-nav > .dropdown').forEach(dd => {
     const menu = dd.querySelector(':scope > .dropdown-menu');
     if (!menu) return;
-    let closeTimer = null;
     dd.addEventListener('mouseenter', () => {
-      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      // منوی بازِ قبلی همین حالا بسته می‌شود (بدون تأخیر) تا Overlap نشود.
+      topGroup.open(dd, () => closeTopDropdown(dd));
       // کلاس open باید روی خودِ .dropdown بماند تا قاعدهٔ
       // «.navbar-nav .dropdown.open > .dropdown-menu» فعال شود.
-      // اگر فقط روی منو گذاشته شود، قاعدهٔ «.navbar-nav .dropdown > .dropdown-menu
-      // { display:none }» با تخصیص بالاتر آن را بی‌اثر می‌کند و منو در فاصلهٔ
-      // ۴ پیکسلی بین دکمه و منو ناپدید می‌شود (باگ «سریع بسته می‌شود»).
       dd.classList.add('open');
       menu.classList.add('open');
     });
     dd.addEventListener('mouseleave', () => {
-      if (closeTimer) clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => {
-        closeTimer = null;
-        if (!dd.matches(':hover')) {
-          dd.classList.remove('open');
-          menu.classList.remove('open');
-        }
-      }, TOP_CLOSE_DELAY);
+      topGroup.scheduleClose(dd, HOVER_GRACE_MS, () => closeTopDropdown(dd));
     });
   });
 
@@ -751,30 +797,34 @@ function initNavbarHoverDropdowns() {
     }
   };
 
-  // Nested submenus (any depth): add .open on hover inside dropdown-menu for sub-submenu display
+  // زیرمنوها (هر عمقی) — همان قاعدهٔ «مرز هاور»: برای هر والد یک گروه انحصاری.
+  // در هر لحظه فقط یک زیرمنو زیر همان والد باز می‌ماند؛ با ورود به زیرمنوی جدید،
+  // زیرمنوی قبلی بی‌وقفه (بدون تایمر قبلی) بسته می‌شود تا Overlap رخ ندهد.
+  const subGroups = new Map(); // parentEl -> hoverGroup
+  const subGroupFor = (parent) => {
+    let g = subGroups.get(parent);
+    if (!g) { g = createHoverGroup(); subGroups.set(parent, g); }
+    return g;
+  };
+  const closeSubmenu = (sub) => {
+    sub.classList.remove('open');
+    forceSubmenuStyles(sub, false);
+  };
+
   const applySubmenuHover = (root) => {
-    root.querySelectorAll('.dropdown-submenu').forEach(sm => {
+    // فقط فرزندانِ مستقیم تا هر __submenu__ یک‌بار bind شود (نه به‌صورت بازگشتی).
+    root.querySelectorAll(':scope > .dropdown-submenu').forEach(sm => {
       const sub = sm.querySelector(':scope > .dropdown-menu--sub');
       if (!sub) return;
+      const group = subGroupFor(sm.parentNode);
       sm.addEventListener('mouseenter', () => {
-        // Close siblings under same parent first
-        const parent = sm.parentNode;
-        parent.querySelectorAll(':scope > .dropdown-submenu > .dropdown-menu--sub.open').forEach(s => {
-          if (s !== sub) {
-            s.classList.remove('open');
-            forceSubmenuStyles(s, false);
-          }
-        });
+        // بستن آنیِ زیرمنوی بازِ هم‌سطح (رفع Overlapping)
+        group.open(sm, () => closeSubmenu(sub));
         sub.classList.add('open');
         forceSubmenuStyles(sub, true);
       });
       sm.addEventListener('mouseleave', () => {
-        setTimeout(() => {
-          if (!sm.matches(':hover')) {
-            sub.classList.remove('open');
-            forceSubmenuStyles(sub, false);
-          }
-        }, 220);
+        group.scheduleClose(sm, HOVER_GRACE_MS, () => closeSubmenu(sub));
       });
     });
   };

@@ -1743,7 +1743,7 @@ function ai_search_listings_by_need(string $needText, ?string $city = null, int 
          JOIN users u ON u.id = l.user_id
          JOIN categories c ON c.id = l.category_id
          {$where}
-         ORDER BY (l.featured_until > NOW()) DESC, (l.bump_until > NOW()) DESC, l.created_at DESC
+         ORDER BY " . listing_promotion_order_sql('l') . ", l.created_at DESC
          LIMIT ?",
         [...$params, $limit]
     );
