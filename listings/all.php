@@ -316,6 +316,7 @@ if ($pageRaw !== null) {
     }
 }
 
+$leafCategorySql = swaapin_listing_leaf_id_sql('l');
 $selectCols = "l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
             c.name AS cat_name, c.slug AS cat_slug,
             wc.name AS want_cat_name,
@@ -329,7 +330,7 @@ $listings = DB::fetchAll(
     "SELECT {$selectCols}
      FROM listings l
      JOIN users u ON u.id = l.user_id
-     JOIN categories c ON c.id = ' . swaapin_listing_leaf_id_sql('l') . '
+     JOIN categories c ON c.id = {$leafCategorySql}
      LEFT JOIN categories wc ON wc.id = l.want_category_id
      {$where}
      ORDER BY {$orderBy}
@@ -346,7 +347,7 @@ if ($total > 0) {
         "SELECT l.id, l.title, l.latitude AS lat, l.longitude AS lng, l.estimated_value,
                 (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
          FROM listings l
-         JOIN categories c ON c.id = ' . swaapin_listing_leaf_id_sql('l') . '
+         JOIN categories c ON c.id = {$leafCategorySql}
          {$where}
          AND l.latitude IS NOT NULL AND l.longitude IS NOT NULL
          LIMIT 300",
