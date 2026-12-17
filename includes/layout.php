@@ -531,12 +531,9 @@ HTML;
   <nav class="mobile-drawer__nav">
 HTML;
     echo "<a href=\"{$url}/ai/chat\" class=\"mobile-drawer__link\"><i class=\"bi bi-chat-dots-fill\"></i> چت با دستیار AI</a>";
-    echo "<a href=\"{$url}/ai-lab\" class=\"mobile-drawer__link\"><i class=\"bi bi-cpu\"></i> آزمایشگاه AI</a>";
     echo "<a href=\"{$url}/ai-assistant\" class=\"mobile-drawer__link\"><i class=\"bi bi-info-circle-fill\"></i> دستیار هوشمند چیست؟</a>";
     echo "<div class=\"mobile-drawer__divider\"></div>";
     echo "<a href=\"{$url}/shops\" class=\"mobile-drawer__link\"><i class=\"bi bi-shop\"></i> فروشگاه‌ها</a>";
-    echo "<a href=\"{$url}/shops/online\" class=\"mobile-drawer__link\"><i class=\"bi bi-globe2\"></i> فروشگاه‌های آنلاین</a>";
-    echo "<a href=\"{$url}/shops/physical\" class=\"mobile-drawer__link\"><i class=\"bi bi-building-check\"></i> فروشگاه‌های حضوری</a>";
     if (swaapin_feature_enabled('clubs')) {
         echo "<a href=\"{$url}/clubs\" class=\"mobile-drawer__link\"><i class=\"bi bi-people\"></i> کلاب‌ها</a>";
     }
@@ -668,10 +665,6 @@ function render_mobile_bottom_nav(?array $user = null): void {
         <i class="bi bi-info-circle-fill"></i>
         <span>آشنایی با دستیار</span>
       </a>
-      <!-- <a href="{$url}/ai-lab" class="mobile-ai-submenu__item" role="menuitem">
-        <i class="bi bi-cpu"></i>
-        <span>آزمایشگاه AI</span>
-      </a> -->
       <a href="{$url}/search/ai" class="mobile-ai-submenu__item" role="menuitem">
         <i class="bi bi-search-heart"></i>
         <span>جستجوی هوشمند</span>

@@ -200,9 +200,6 @@ Options -MultiViews -Indexes
   # و بالاتر در همین فایل مدیریت شده‌اند.
 
 
-  # AI capabilities lab (interactive demos, no DB writes)
-  RewriteRule ^ai-lab/?$ ai-lab.php [L,NC,QSA]
-
   # Handle /sep/callback route for backward compatibility
   RewriteRule ^sep/callback/?$ payment_callback.php [L,NC,QSA]
 
@@ -223,8 +220,8 @@ Options -MultiViews -Indexes
   # Must exclude real routes/files/dirs and known system prefixes
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_URI} !^/(api|admin|includes|seed|database|storage|tools|vendor|logs|backups|sql|store|orders|chat|store-offers|shops|search|shop|support|pwa|ai-lab|sep|iso|listing|listings|auth|page|src|css|js|assets|scripts|ops)/ [NC]
-  RewriteCond %{REQUEST_URI} !^/(index\.php|profile\.php|dashboard\.php|404\.php|500\.php|sitemap\.php|payment_callback\.php|ai-lab\.php|pwa\.php|migration_[^/]+\.php) [NC]
+  RewriteCond %{REQUEST_URI} !^/(api|admin|includes|seed|database|storage|tools|vendor|logs|backups|sql|store|orders|chat|store-offers|shops|search|shop|support|pwa|sep|iso|listing|listings|auth|page|src|css|js|assets|scripts|ops)/ [NC]
+  RewriteCond %{REQUEST_URI} !^/(index\.php|profile\.php|dashboard\.php|404\.php|500\.php|sitemap\.php|payment_callback\.php|pwa\.php|migration_[^/]+\.php) [NC]
   RewriteRule ^([^/].+)$ category/index.php?slug_path=$1 [L,QSA]
 
   # Handle subdirectories like /auth/login

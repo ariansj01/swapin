@@ -654,26 +654,42 @@ function toggleFaq(itemId, btnId, panelId) {
       d.type = 'button';
       d.className = 'inst-fade-dot';
       d.setAttribute('aria-label', 'رفتن به مورد ' + (i + 1));
-      d.addEventListener('click', function () { go(i); });
+      d.addEventListener('click', function () { go(i); startAuto(); });
       dotsWrap.appendChild(d);
       return d;
     });
 
     var idx = 0;
+    var timer = null;
+
     function render() {
       slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
       dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
     }
     function go(i) { idx = (i + slides.length) % slides.length; render(); }
-    prevBtn.addEventListener('click', function () { go(idx - 1); });
-    nextBtn.addEventListener('click', function () { go(idx + 1); });
+
+    function stopAuto() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function startAuto() {
+      stopAuto();
+      if (!mq.matches) return;
+      timer = setInterval(function () {
+        if (!document.hidden) { go(idx + 1); }
+      }, 4500);
+    }
+
+    prevBtn.addEventListener('click', function () { go(idx - 1); startAuto(); });
+    nextBtn.addEventListener('click', function () { go(idx + 1); startAuto(); });
 
     function onMq() {
       if (mq.matches) {
         slider.classList.add('is-mobile');
         idx = 0;
         render();
+        startAuto();
       } else {
+        stopAuto();
         slider.classList.remove('is-mobile');
         slides.forEach(function (s) { s.classList.remove('is-active'); });
         dots.forEach(function (d) { d.classList.remove('is-active'); });

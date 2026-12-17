@@ -1044,9 +1044,6 @@ if ($storeSample && !empty($storeSample['slug'])) {
 // ══════════════════════════════════════════════════════════════════════════
 // A21 — تعیین تکلیف صفحه‌های جانبی
 // ══════════════════════════════════════════════════════════════════════════
-$r = req($BASE . '/ai-lab', true);
-check('A21', '/ai-lab با noindex', $r['code'] === 200 && is_noindex($r['body'], $r['headers']), 'کد=' . $r['code'] . ' robots=' . html_robots($r['body']));
-
 foreach (['/installment-swap', '/valuation', '/ai-assistant'] as $p) {
     $r = req($BASE . $p, true);
     $ok = ($r['code'] === 200) && effective_indexable($r);

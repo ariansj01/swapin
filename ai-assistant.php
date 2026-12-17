@@ -65,6 +65,35 @@ render_head($metaTitle, $metaDesc, [
 render_navbar($user);
 ?>
 
+<style>
+/* ── افکت ظهور تدریجی عناصر با اسکرول ───────────────── */
+.ai-reveal { opacity: 0; translate: 0 28px; transition: opacity .6s cubic-bezier(.22,.61,.36,1), translate .6s cubic-bezier(.22,.61,.36,1), transform .2s ease, box-shadow .2s ease; }
+.ai-reveal.is-visible { opacity: 1; translate: none; }
+.ai-feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(10,37,64,.08); }
+
+/* ── رودمپ عمودی «چگونه استفاده کنیم؟» ───────────────── */
+.ai-roadmap { position: relative; display: flex; flex-direction: column; }
+.ai-roadmap__step { position: relative; padding: 0 68px 28px 0; }
+.ai-roadmap__step::before {
+  content: ''; position: absolute; top: 60px; bottom: 0; right: 27px; width: 2px;
+  background: linear-gradient(180deg, rgba(26,107,74,.5), rgba(26,107,74,.06));
+}
+.ai-roadmap__step:last-child { padding-bottom: 0; }
+.ai-roadmap__step:last-child::before { display: none; }
+.ai-roadmap__node {
+  position: absolute; top: 0; right: 0; width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent-dark));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700; color: #fff;
+  box-shadow: 0 6px 16px rgba(10,37,64,.16);
+}
+.ai-roadmap__step.is-visible .ai-roadmap__node { animation: ai-node-pop .5s cubic-bezier(.22,.61,.36,1) both; }
+@keyframes ai-node-pop { from { transform: scale(.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ai-roadmap__step h3 { font-size: 1.0625rem; margin: 4px 0 6px; font-weight: 700; }
+.ai-roadmap__step p { color: var(--text-secondary); line-height: 1.9; margin: 0; font-size: .9375rem; }
+</style>
+<noscript><style>.ai-reveal { opacity: 1 !important; translate: none !important; }</style></noscript>
+
 <main id="main-content" class="section-sm">
   <div class="container-md">
 
@@ -94,7 +123,7 @@ render_navbar($user);
         <h2 style="font-size:1.5rem;margin-bottom:var(--sp-6);text-align:center">
           دستیار هوشمند سواَپین چه کارهایی انجام می‌دهد؟
         </h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5)">
+        <div data-reveal-group style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5)">
           <?php
           $features = [
             [
@@ -121,16 +150,10 @@ render_navbar($user);
               'title' => 'راهنمای ثبت کالا',
               'desc'  => 'برای اینکه آگهی شما شانس بیشتری برای دیده شدن و انجام معامله داشته باشد، دستیار هوشمند در انتخاب عنوان، توضیحات، دسته‌بندی و مشخصات کالا نیز شما را راهنمایی می‌کند.',
             ],
-            [
-              'icon'  => 'bi-lightbulb-fill',
-              'color' => 'warning',
-              'title' => 'کمک به تصمیم‌گیری',
-              'desc'  => 'اگر بین چند پیشنهاد مردد هستید، دستیار هوشمند با مقایسه ارزش تقریبی کالاها و بررسی شرایط معامله، اطلاعات لازم را در اختیار شما قرار می‌دهد تا انتخاب آگاهانه‌تری داشته باشید.',
-            ],
           ];
           foreach ($features as $f):
           ?>
-          <div style="background:var(--bg);border-radius:20px;padding:var(--sp-5);border:1px solid var(--border);transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 8px 24px rgba(10,37,64,.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div class="ai-reveal ai-feature-card" style="background:var(--bg);border-radius:20px;padding:var(--sp-5);border:1px solid var(--border)">
             <div style="width:56px;height:56px;border-radius:16px;background:rgba(26,107,74,.08);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-4)">
               <i class="bi <?= $f['icon'] ?>" style="font-size:1.5rem;color:var(--<?= $f['color'] ?>)"></i>
             </div>
@@ -142,59 +165,12 @@ render_navbar($user);
       </div>
     </div>
 
-    <div class="card mb-6" id="decision-help" style="background:linear-gradient(135deg,rgba(255,193,7,.06),rgba(255,152,0,.08));border:1px solid rgba(255,193,7,.2);border-radius:24px;overflow:hidden">
-      <div class="card-body" style="padding:var(--sp-8)">
-        <div style="display:grid;grid-template-columns:1fr;gap:var(--sp-6);align-items:center">
-          <div>
-            <div style="display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4)">
-              <div style="width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--warning),#ff9800);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(255,152,0,.25);flex-shrink:0">
-                <i class="bi bi-lightbulb-fill" style="font-size:1.75rem;color:#fff"></i>
-              </div>
-              <h2 style="font-size:1.5rem;margin:0;font-weight:800">کارت کمک به تصمیم‌گیری</h2>
-            </div>
-            <p style="color:var(--text-secondary);line-height:2;margin:0 0 var(--sp-5);font-size:1.0625rem">
-              گاهی انتخاب بین چند پیشنهاد معامله، کار دشواری است. دستیار هوشمند سواَپین با تحلیل چند معیاره، بهترین گزینه را به شما پیشنهاد می‌دهد تا با اطمینان خاطر تصمیم بگیرید.
-            </p>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-5)">
-              <?php
-              $decisionItems = [
-                ['icon' => 'bi-cash-stack', 'title' => 'مقایسه ارزش مالی', 'desc' => 'مقایسه قیمت بازار و ارزش واقعی کالاها'],
-                ['icon' => 'bi-bar-chart-line-fill', 'title' => 'تحلیل احتمال موفقیت', 'desc' => 'بررسی شانس انجام شدن معامله بر اساس داده‌ها'],
-                ['icon' => 'bi-geo-alt-fill', 'title' => 'توسعه منطقه‌ای', 'desc' => 'در نظر گرفتن موقعیت جغرافیایی طرفین'],
-                ['icon' => 'bi-clock-history', 'title' => 'بررسی تاریخچه', 'desc' => 'تحلیل فعالیت و اعتبار کاربران طرف معامله'],
-              ];
-              foreach ($decisionItems as $di):
-              ?>
-              <div style="display:flex;gap:var(--sp-3);align-items:flex-start;background:rgba(255,255,255,.7);padding:var(--sp-4);border-radius:16px;border:1px solid rgba(255,193,7,.15)">
-                <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,152,0,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                  <i class="bi <?= $di['icon'] ?>" style="font-size:1.125rem;color:var(--warning)"></i>
-                </div>
-                <div>
-                  <h4 style="font-size:.9375rem;margin:0 0 var(--sp-1);font-weight:700"><?= $di['title'] ?></h4>
-                  <p style="font-size:.8125rem;color:var(--text-secondary);margin:0;line-height:1.7"><?= $di['desc'] ?></p>
-                </div>
-              </div>
-              <?php endforeach; ?>
-            </div>
-            <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap">
-              <a href="<?= APP_URL ?>/ai/chat" class="btn btn-warning btn-lg" style="font-weight:700;border-radius:14px;padding:12px 28px;color:#fff">
-                <i class="bi bi-lightbulb-fill"></i> شروع کمک به تصمیم‌گیری
-              </a>
-              <a href="<?= APP_URL ?>/dashboard" class="btn btn-outline btn-lg" style="border-radius:14px;padding:12px 28px">
-                <i class="bi bi-grid-fill"></i> مشاهده پیشنهادهای من
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <div class="card mb-6" style="border-right:4px solid var(--primary)">
       <div class="card-body" style="padding:var(--sp-8)">
         <h2 style="font-size:1.375rem;margin-bottom:var(--sp-5)">
           <i class="bi bi-lightbulb-fill" style="color:var(--primary)"></i> چرا از دستیار هوشمند سواَپین استفاده کنیم؟
         </h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--sp-4)">
+        <div data-reveal-group style="display:flex;flex-direction:column;gap:var(--sp-3)">
           <?php
           $benefits = [
             'صرفه‌جویی در زمان',
@@ -206,7 +182,7 @@ render_navbar($user);
           ];
           foreach ($benefits as $b):
           ?>
-          <div style="display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3);background:var(--bg);border-radius:12px">
+          <div class="ai-reveal" style="display:flex;gap:var(--sp-3);align-items:flex-start;padding:var(--sp-3) var(--sp-4);background:var(--bg);border-radius:12px">
             <i class="bi bi-check-circle-fill" style="color:var(--success);font-size:1.25rem;flex-shrink:0;margin-top:2px"></i>
             <span style="color:var(--text-secondary);font-weight:500;line-height:1.7"><?= $b ?></span>
           </div>
@@ -220,7 +196,7 @@ render_navbar($user);
         <h2 style="font-size:1.375rem;margin-bottom:var(--sp-6)">
           <i class="bi bi-list-stars" style="color:var(--accent-dark)"></i> چگونه از دستیار هوشمند استفاده کنیم؟
         </h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--sp-5)">
+        <div class="ai-roadmap" data-reveal-group>
           <?php
           $steps = [
             ['num' => '۱', 'title' => 'ورود به حساب کاربری', 'desc' => 'وارد حساب کاربری سواَپین شوید.'],
@@ -231,10 +207,10 @@ render_navbar($user);
           ];
           foreach ($steps as $s):
           ?>
-          <div style="text-align:center">
-            <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent-dark));display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-3);font-size:1.5rem;font-weight:700;color:#fff"><?= $s['num'] ?></div>
-            <h3 style="font-size:1rem;margin:0 0 var(--sp-2);font-weight:700"><?= $s['title'] ?></h3>
-            <p class="fs-sm" style="color:var(--text-muted);line-height:1.7;margin:0"><?= $s['desc'] ?></p>
+          <div class="ai-roadmap__step ai-reveal">
+            <div class="ai-roadmap__node"><?= $s['num'] ?></div>
+            <h3><?= $s['title'] ?></h3>
+            <p><?= $s['desc'] ?></p>
           </div>
           <?php endforeach; ?>
         </div>
@@ -246,11 +222,11 @@ render_navbar($user);
         <h2 style="font-size:1.375rem;margin-bottom:var(--sp-4);text-align:center">
           جمع‌بندی
         </h2>
-        <p style="color:var(--text-secondary);line-height:2;margin-bottom:var(--sp-5);font-size:1.0625rem;text-align:center">
-          سواَپین با استفاده از فناوری هوش مصنوعی، تجربه‌ای متفاوت از مبادله کالا را در اختیار کاربران قرار می‌دهد. هدف ما این است که شما بتوانید بدون اتلاف وقت، با اطلاعات بیشتر و اطمینان بالاتر، کالاهای خود را با بهترین گزینه‌های ممکن معاوضه کنید.
+        <p style="color:var(--text-secondary);line-height:2;margin-bottom:var(--sp-4);font-size:1.0625rem;text-align:center">
+          دستیار هوشمند سواَپین مبادله کالا را سریع‌تر، دقیق‌تر و مطمئن‌تر می‌کند تا با اطلاعات بیشتر و اطمینان بالاتر معاوضه کنید.
         </p>
         <p style="color:var(--text-secondary);line-height:2;margin:0;font-size:1.0625rem;text-align:center;font-weight:600">
-          اگر آماده‌اید مبادله‌ای هوشمند، سریع و مطمئن را تجربه کنید، همین حالا از دستیار هوشمند سواَپین استفاده کنید.
+          همین حالا مبادله‌ای هوشمند را تجربه کنید.
         </p>
         <div style="text-align:center;margin-top:var(--sp-6)">
           <a href="<?= APP_URL ?>/ai/chat" class="btn btn-primary btn-lg" style="font-size:1.0625rem;padding:14px 32px;border-radius:16px">
@@ -348,6 +324,32 @@ function toggleFaq(itemId, btnId, panelId) {
     });
   }
 }
+</script>
+
+<script>
+/* ── ظهور تدریجی کارت‌ها و مراحل با اسکرول ───────────────── */
+(function () {
+  var reveal = function (el, delay) {
+    el.style.transitionDelay = delay + 'ms';
+    el.classList.add('is-visible');
+  };
+
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.ai-reveal').forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var kids = entry.target.querySelectorAll('.ai-reveal');
+      kids.forEach(function (el, i) { reveal(el, i * 130); });
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('[data-reveal-group]').forEach(function (g) { io.observe(g); });
+})();
 </script>
 
 <?php render_footer(); ?>

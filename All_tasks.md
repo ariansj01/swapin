@@ -634,8 +634,6 @@ A21 · تعیین تکلیف صفحه‌های جانبی
 
 /community و زیرصفحه‌هایش: تعیین تکلیف
 
-/ai-lab: noindex
-
 /installment-swap، /valuation و /ai-assistant: ایندکس، هر کدام با کیوردهای خودش (Q24.1)
 
 ----------
