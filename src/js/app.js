@@ -336,7 +336,7 @@ function swaapinNormalisePricingFromAi(parsed) {
  * ثبت تخمین واقعی در حافظه‌ی AI سمت سرور (fire-and-forget).
  * هیچ‌گاه جریان UI را متوقف/خطا نمی‌کند.
  */
-function swaapinLogEstimate(appUrl, formData, result) {
+function swaapinLogEstimate(appUrl, formData, result, valuationRequestId) {
   try {
     if (!result || !result.ok) return;
     const value = Number(result.value) || 0;
@@ -354,6 +354,9 @@ function swaapinLogEstimate(appUrl, formData, result) {
     fd.append('range_high', String(Number(result.range_high) || 0));
     fd.append('confidence', String(Number(result.confidence) || 0));
     fd.append('ai_source', String(result.ai_source || ''));
+    if (/^[a-f0-9]{32}$/.test(String(valuationRequestId || ''))) {
+      fd.append('valuation_request_id', valuationRequestId);
+    }
     if (typeof appendCsrf === 'function') appendCsrf(fd);
 
     fetch(appUrl + '/api/ai_estimate_log.php', {
@@ -436,7 +439,7 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
       const normalised = swaapinNormalisePricingFromAi(parsed);
       if (normalised) {
         normalised.ai_source = done.provider || normalised.ai_source;
-        swaapinLogEstimate(appUrl, formData, normalised);
+        swaapinLogEstimate(appUrl, formData, normalised, prepare.meta?.valuation_request_id);
         return normalised;
       }
     }

@@ -37,6 +37,6 @@ Zero observations, unavailable data, and an unreconciled amount are different st
 
 ## AI and funnel boundaries
 
-`listing_ai_reviews.ai_confidence` and `listings.ai_suggestion` are **moderation**, not AI price valuation. `recommendation_log` describes shown recommendations and possible clicks; `iso_matches` is a separate matching source. No AI price/model-version dataset is currently persisted. The AI Pricing dashboard therefore displays event coverage and an explicit unavailable result, never a moderation score relabeled as valuation confidence.
+`listing_ai_reviews.ai_confidence` and `listings.ai_suggestion` are **moderation**, not AI price valuation. `recommendation_log` describes shown recommendations and possible clicks; `iso_matches` is a separate matching source. The authenticated browser pricing flow now gives each preparation an opaque session token. A result event is emitted only after the client-submitted result is stored in the separate AI memory database, and is labeled **client-reported**. It is not independently verified by the server; model version, user acceptance, and authoritative price remain unavailable. The AI Pricing dashboard never relabels moderation confidence as valuation confidence.
 
 The full product funnel requires Visitor → Signup → Listing → Match → Offer View → Offer Create → Negotiation → Agreement → Successful Trade in one ordered, attributable cohort. Event coverage alone is not conversion. The current Executive operational population card remains separate from the complete product funnel dashboard.

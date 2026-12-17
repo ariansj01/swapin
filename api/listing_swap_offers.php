@@ -59,8 +59,9 @@ rate_limit_user_or_fail('listing_swap_offers', $userId, 15, 3600, true);
 $body = listing_swap_offer_read_request_body();
 $targetListingId = (int) ($body['target_listing_id'] ?? 0);
 $message = isset($body['message']) ? (string) $body['message'] : listing_swap_offer_default_message();
+$matchExposureId = isset($body['match_exposure_id']) ? (string) $body['match_exposure_id'] : '';
 
-$result = listing_swap_offer_create($userId, $targetListingId, $message);
+$result = listing_swap_offer_create($userId, $targetListingId, $message, $matchExposureId);
 
 if (!$result['ok']) {
     $code = match ($result['error'] ?? '') {

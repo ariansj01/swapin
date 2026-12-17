@@ -50,18 +50,17 @@ class ListingSwapSuggestionsSection {
     this.csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
     this.pendingOfferTargetId = null;
     this.loggedMatchImpressions = new Set();
+    this.loggedMatchClicks = new Set();
+    this.matchExposureIds = new Map();
     this.swapEl?.addEventListener('click', (e) => {
       const link = e.target.closest('.lv-swap-card a[data-match-target-id]');
       if (!link || typeof window.swaapinTrack !== 'function') return;
       const targetId = Number(link.dataset.matchTargetId || 0);
-      if (targetId > 0) window.swaapinTrack('match_click', {
-        object_type: 'listing', object_id: targetId,
-        meta: { source_listing_id: Number(this.listingId), engine: this.matchEngine || 'unknown' },
-      });
+      if (targetId > 0) this.trackMatchClick(targetId);
       try {
         window.sessionStorage.setItem('swaapin_match_target', JSON.stringify({
           target_id: targetId, source_listing_id: Number(this.listingId),
-          engine: this.matchEngine || 'unknown', at: Date.now(),
+          engine: this.matchEngine || 'unknown', exposure_id: this.exposureId(targetId), at: Date.now(),
         }));
       } catch (e) { /* storage may be disabled */ }
     });
@@ -81,6 +80,26 @@ class ListingSwapSuggestionsSection {
       this.swapEl?.addEventListener('click', (e) => this.onOfferClick(e));
     }
     this.load();
+  }
+
+  exposureId(targetId) {
+    if (!this.matchExposureIds.has(targetId)) {
+      if (!window.crypto?.getRandomValues) return '';
+      const bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      this.matchExposureIds.set(targetId, Array.from(bytes, b => b.toString(16).padStart(2, '0')).join(''));
+    }
+    return this.matchExposureIds.get(targetId);
+  }
+
+  trackMatchClick(targetId) {
+    if (this.loggedMatchClicks.has(targetId) || typeof window.swaapinTrack !== 'function') return;
+    this.loggedMatchClicks.add(targetId);
+    window.swaapinTrack('match_click', {
+      object_type: 'listing', object_id: targetId,
+      meta: { source_listing_id: Number(this.listingId), engine: this.matchEngine || 'unknown',
+        exposure_id: this.exposureId(targetId) },
+    });
   }
 
   async fetchJson(url) {
@@ -149,7 +168,8 @@ class ListingSwapSuggestionsSection {
         this.loggedMatchImpressions.add(targetId);
         window.swaapinTrack('match_impression', {
           object_type: 'listing', object_id: targetId,
-          meta: { source_listing_id: Number(this.listingId), engine: source },
+          meta: { source_listing_id: Number(this.listingId), engine: source,
+            exposure_id: this.exposureId(targetId) },
         });
       });
     }
@@ -261,6 +281,7 @@ class ListingSwapSuggestionsSection {
 
     const targetId = btn.dataset.targetId;
     const targetTitle = btn.dataset.targetTitle || '';
+    this.trackMatchClick(Number(targetId));
     this.openOfferModal(targetId, targetTitle);
   }
 
@@ -343,6 +364,9 @@ class ListingSwapSuggestionsSection {
     if (this.offerErrorEl) this.offerErrorEl.hidden = true;
 
     try {
+      if (typeof window.swaapinTrackFlush === 'function') {
+        await window.swaapinTrackFlush();
+      }
       const res = await fetch(`${this.appUrl}/api/listing_swap_offers.php`, {
         method: 'POST',
         credentials: 'same-origin',
@@ -352,6 +376,7 @@ class ListingSwapSuggestionsSection {
         },
         body: JSON.stringify({
           target_listing_id: Number(this.pendingOfferTargetId),
+          match_exposure_id: this.exposureId(Number(this.pendingOfferTargetId)),
           message,
         }),
       });

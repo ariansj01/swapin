@@ -237,14 +237,42 @@ def q(name, sql, display='table', description=''):
     return {'name':name,'sql':sql.strip(),'display':display,'description':description or None}
 
 EXTRA_DASHBOARDS = [
-    ('Swaapin — AI Pricing & Valuations', 'Only observed valuation events. AI price and model-version reports remain unavailable until authoritative results are persisted.', [
-        q('AI pricing event coverage', "SELECT event_type,COUNT(*) observed_events,COUNT(DISTINCT user_id) identified_users,MIN(created_at) first_observed_utc FROM user_events WHERE event_type IN ('valuation_requested','valuation_completed','valuation_accepted','valuation_request') GROUP BY event_type ORDER BY event_type", description='Events are distinct from listing moderation. Client-side AI price responses are not yet authoritative persisted valuations.'),
+    ('Swaapin — AI Pricing & Valuations', 'Only observed valuation events. Browser-completed results are client-reported; authoritative price and model-version reports remain unavailable.', [
+        q('AI pricing event coverage', "SELECT event_type,COUNT(*) observed_events,COUNT(DISTINCT user_id) identified_users,MIN(created_at) first_observed_utc FROM user_events WHERE event_type IN ('valuation_requested','valuation_completed','valuation_accepted','valuation_request') GROUP BY event_type ORDER BY event_type", description='Events are distinct from listing moderation. Completed results are client-reported, not independently verified AI valuations.'),
+        q('Client-reported valuation request to result', """SELECT COUNT(*) prepared_requests,
+          SUM(EXISTS(SELECT 1 FROM user_events c WHERE c.user_id=r.user_id
+            AND c.event_type='valuation_completed' AND c.created_at>=r.created_at
+            AND JSON_UNQUOTE(JSON_EXTRACT(c.meta_json,'$.valuation_request_id'))=
+                JSON_UNQUOTE(JSON_EXTRACT(r.meta_json,'$.valuation_request_id')))) logged_client_results
+          FROM user_events r WHERE r.event_type='valuation_requested' AND r.user_id IS NOT NULL
+            AND JSON_UNQUOTE(JSON_EXTRACT(r.meta_json,'$.valuation_request_id')) REGEXP '^[a-f0-9]{32}$'""",
+          description='Future-only authenticated request-to-client-report linkage by opaque session token. No model verification, user acceptance, or authoritative price claim.'),
         q('AI pricing data availability', "SELECT 'UNAVAILABLE' status,'No persisted authoritative AI price, user price, model version, or price range' reason,CAST(NULL AS DECIMAL(20,2)) ai_price_toman", description='Explicit unavailable state; zero would falsely imply no valuations occurred.'),
     ]),
-    ('Swaapin — AI Matching & Recommendations', 'ISO matches and recommendation impressions are distinct systems; direct match-to-offer attribution is not available.', [
+    ('Swaapin — AI Matching & Recommendations', 'ISO matches and recommendation impressions are distinct systems. New listing-suggestion exposures have exact token attribution; historical and ISO attribution remain unavailable.', [
         q('Recommendations by surface', "SELECT surface,COUNT(*) impressions,SUM(clicked=1) clicks,ROUND(100*SUM(clicked=1)/NULLIF(COUNT(*),0),1) logged_click_share_pct FROM recommendation_log GROUP BY surface ORDER BY impressions DESC", description='Recommendation log, not ISO match exposure; clicked flag depends on user/listing event correlation.'),
         q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) impressions,SUM(clicked=1) clicked FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line'),
         q('ISO match score and status', "SELECT status,COUNT(*) matches,ROUND(AVG(score),2) avg_score,ROUND(AVG(distance_km),2) avg_distance_km FROM iso_matches GROUP BY status", description='No observed shown/clicked/offer-created identity on ISO matches.'),
+        q('Attributed suggestion exposure to offer', """SELECT COUNT(*) identified_impressions,
+          SUM(click_id IS NOT NULL) clicked_impressions,
+          SUM(offer_id IS NOT NULL) offer_attributed_impressions,
+          ROUND(100*SUM(click_id IS NOT NULL)/NULLIF(COUNT(*),0),1) click_share_pct,
+          ROUND(100*SUM(offer_id IS NOT NULL)/NULLIF(COUNT(*),0),1) offer_share_pct
+          FROM (SELECT i.id,
+            (SELECT MIN(c.id) FROM user_events c WHERE c.user_id=i.user_id
+             AND c.event_type='match_click' AND c.object_type='listing' AND c.object_id=i.object_id
+             AND JSON_UNQUOTE(JSON_EXTRACT(c.meta_json,'$.source_listing_id'))=JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.source_listing_id'))
+             AND JSON_UNQUOTE(JSON_EXTRACT(c.meta_json,'$.exposure_id'))=JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.exposure_id'))
+             AND c.created_at>=i.created_at) click_id,
+            (SELECT MIN(e.id) FROM user_events e JOIN trade_offers o ON o.id=e.object_id
+             WHERE e.user_id=i.user_id AND e.event_type='offer_create' AND e.object_type='offer'
+             AND o.listing_id=i.object_id
+             AND o.offer_listing_id=CAST(JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.source_listing_id')) AS UNSIGNED)
+             AND JSON_UNQUOTE(JSON_EXTRACT(e.meta_json,'$.exposure_id'))=JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.exposure_id'))
+             AND e.created_at>=i.created_at) offer_id
+          FROM user_events i WHERE i.event_type='match_impression' AND i.user_id IS NOT NULL
+            AND JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.exposure_id')) REGEXP '^[a-f0-9]{32}$') s""",
+          description='Future-only, identified listing-suggestion exposures. Client-reported impression and click share an opaque token with a server-validated offer on the same listing pair. No historical or ISO match attribution; zero rows means no observed eligible exposures.'),
     ]),
     ('Swaapin — Search & Demand', 'Actual search events, not saved-search subscriptions. Raw search terms are withheld pending privacy review.', [
         q('Search events by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) searches,COUNT(DISTINCT user_id) identified_searchers FROM user_events WHERE event_type='search' GROUP BY tehran_day ORDER BY tehran_day", 'line'),

@@ -99,6 +99,20 @@ if (empty($providers)) {
 // prepare mode:pricing messages here, complete from the visitor browser.
 $fallback = ai_sanitize_pricing_for_client(ai_price_listing_fallback($listing));
 
+// Correlate a browser-completed result with this authenticated preparation.
+// Only opaque IDs and the category are retained; title/description stay out
+// of the analytics event stream.
+$valuationRequestId = bin2hex(random_bytes(16));
+$pending = (array)($_SESSION['ai_valuation_requests'] ?? []);
+$pending = array_filter($pending, static fn($entry) => is_array($entry) &&
+    (int)($entry['at'] ?? 0) >= time() - 900);
+$pending[$valuationRequestId] = ['at' => time(), 'category_id' => $categoryId];
+$_SESSION['ai_valuation_requests'] = array_slice($pending, -20, null, true);
+behavior_track('valuation_requested', [
+    'object_type' => 'listing_draft', 'category_id' => $categoryId,
+    'meta' => ['valuation_request_id' => $valuationRequestId, 'engine' => 'browser_ai'],
+]);
+
 echo json_encode([
     'ok'          => true,
     'type'        => 'client_prepare',
@@ -111,5 +125,6 @@ echo json_encode([
         'similar_count' => count($similar),
         'category_id'   => $categoryId,
         'demand_level'  => $demandLevel,
+        'valuation_request_id' => $valuationRequestId,
     ],
 ], JSON_UNESCAPED_UNICODE);

@@ -44,6 +44,64 @@ DATE_FILTER_CARDS = {
     'Swaapin — Complete Product Funnel': ('Product funnel event coverage', 'e.created_at'),
 }
 
+# These cards use optional native variables. City is the recorded free-text
+# listing/user city until a canonical location ID is persisted on each entity.
+DIMENSION_FILTER_CARDS = {
+    'Swaapin — Users & Growth': ('Filtered user segments', {'city': 'text', 'seller_type': 'text', 'provider_type': 'text'}),
+    'Swaapin — Categories & Geography': ('Filtered listing segments', {'category_id': 'number', 'city': 'text', 'status': 'text'}),
+    'Swaapin — Offers & Swap Conversion': ('Filtered offer segments', {'category_id': 'number', 'city': 'text', 'status': 'text'}),
+    'Swaapin — Payments & Revenue': ('Filtered payment volume by status', {'status': 'text', 'payment_type': 'text'}),
+    'Swaapin — Search & Demand': ('Filtered search segments', {'category_id': 'number', 'source': 'text', 'device': 'text'}),
+}
+
+SEGMENT_CARDS = {
+    'Swaapin — Users & Growth': card('Filtered user segments', """SELECT COALESCE(city,'Unrecorded') recorded_city,
+      COALESCE(seller_type,'Unrecorded') seller_type,COALESCE(provider_type,'Unrecorded') provider_type,
+      COUNT(*) users FROM users WHERE 1=1
+      [[AND city={{city}}]] [[AND seller_type={{seller_type}}]] [[AND provider_type={{provider_type}}]]
+      GROUP BY city,seller_type,provider_type ORDER BY users DESC""",
+      description='Recorded free-text city; this is not a canonical location ID.'),
+    'Swaapin — Categories & Geography': card('Filtered listing segments', """SELECT COALESCE(c.name,'Unmapped') category,
+      COALESCE(l.city,'Unrecorded') recorded_city,l.status,COUNT(*) listings,SUM(l.views) view_counter
+      FROM listings l LEFT JOIN categories c ON c.id=l.category_id WHERE 1=1
+      [[AND l.category_id={{category_id}}]] [[AND l.city={{city}}]] [[AND l.status={{status}}]]
+      GROUP BY c.id,c.name,l.city,l.status ORDER BY listings DESC""",
+      description='Recorded city is free text. Views are a counter, not unique visitors.'),
+    'Swaapin — Offers & Swap Conversion': card('Filtered offer segments', """SELECT COALESCE(c.name,'Unmapped') target_category,
+      COALESCE(l.city,'Unrecorded') target_listing_city,o.status,COUNT(*) offers
+      FROM trade_offers o JOIN listings l ON l.id=o.listing_id
+      LEFT JOIN categories c ON c.id=l.category_id WHERE 1=1
+      [[AND l.category_id={{category_id}}]] [[AND l.city={{city}}]] [[AND o.status={{status}}]]
+      GROUP BY c.id,c.name,l.city,o.status ORDER BY offers DESC""",
+      description='Category and city belong to the target listing; offer sender location can differ.'),
+    'Swaapin — Payments & Revenue': card('Filtered payment volume by status', """SELECT status,type payment_type,COUNT(*) payment_rows,
+      COALESCE(SUM(amount),0) payment_volume_toman_not_revenue
+      FROM payments WHERE 1=1 [[AND status={{status}}]] [[AND type={{payment_type}}]]
+      GROUP BY status,type ORDER BY payment_rows DESC""",
+      description='All statuses shown separately. Amount is payment throughput in Toman, never recognized revenue.'),
+    'Swaapin — Search & Demand': card('Filtered search segments', """SELECT COALESCE(c.name,'Unmapped') category,
+      COALESCE(e.acquisition_source,'Unattributed') source,
+      COALESCE(e.device_category,'Unrecorded') device,COUNT(*) searches,
+      COUNT(DISTINCT e.user_id) identified_searchers
+      FROM user_events e LEFT JOIN categories c ON c.id=e.category_id
+      WHERE e.event_type='search' [[AND e.category_id={{category_id}}]]
+      [[AND e.acquisition_source={{source}}]] [[AND e.device_category={{device}}]]
+      GROUP BY c.id,c.name,e.acquisition_source,e.device_category ORDER BY searches DESC""",
+      description='Future-only source and device coverage; unattributed and unrecorded rows remain visible.'),
+}
+
+CANONICAL_CITY_CARD = card('Canonical listing city coverage', """SELECT
+  CASE WHEN l.city IS NULL OR l.city='' THEN 'Missing recorded city'
+       WHEN loc.id IS NULL THEN 'Unmapped or ambiguous city'
+       ELSE 'Mapped unique city' END mapping_status,
+  loc.id canonical_location_id,COALESCE(loc.name,'Unmapped') canonical_city,
+  COUNT(*) listings
+  FROM listings l LEFT JOIN
+    (SELECT MIN(id) id,name FROM locations WHERE level='city' AND is_active=1
+     GROUP BY name HAVING COUNT(*)=1) loc ON loc.name=l.city
+  GROUP BY mapping_status,loc.id,loc.name ORDER BY listings DESC""",
+  description='Exact unique-name join to the canonical locations table. Unmatched, missing, or ambiguous city names stay explicitly unresolved; no inferred assignment.')
+
 
 def filterable_query(sql, column, join_filter=False):
     clause = (f'[[AND {column} >= DATE_SUB({{{{from_date}}}}, INTERVAL 210 MINUTE)]] '
@@ -93,6 +151,13 @@ def native_query(dashboard_name, original_name, sql):
             name: {'id': str(uuid5(NAMESPACE_URL, f'swaapin/{dashboard_name}/{original_name}/{name}')),
                    'name': name, 'display-name': name.replace('_', ' ').title(), 'type': 'date'}
             for name in ('from_date', 'to_date')
+        }
+    dimension = DIMENSION_FILTER_CARDS.get(dashboard_name)
+    if dimension and dimension[0] == original_name:
+        native['template-tags'] = {
+            name: {'id': str(uuid5(NAMESPACE_URL, f'swaapin/{dashboard_name}/{original_name}/{name}')),
+                   'name': name, 'display-name': name.replace('_', ' ').title(), 'type': kind}
+            for name, kind in dimension[1].items()
         }
     return {'database': 2, 'type': 'native', 'native': native}
 
@@ -320,6 +385,11 @@ dashboards = [
     ]),
 ]
 dashboards.extend(EXTRA_DASHBOARDS)
+for dashboard_name, _, cards in dashboards:
+    if dashboard_name in SEGMENT_CARDS:
+        cards.append(SEGMENT_CARDS[dashboard_name])
+    if dashboard_name == 'Swaapin — Categories & Geography':
+        cards.append(CANONICAL_CITY_CARD)
 
 collection_id = state.get('collection_id')
 if not collection_id:
@@ -341,6 +411,7 @@ for dashboard_name, description, cards in dashboards:
         })
     dashcards = []
     filter_card_id = None
+    dimension_card_id = None
     for position, item in enumerate(cards):
         original_name = item['name']
         key = dashboard_name + ' / ' + original_name
@@ -379,6 +450,8 @@ for dashboard_name, description, cards in dashboards:
                           'col': (position%2)*12, 'size_x': 12, 'size_y': 4})
         if DATE_FILTER_CARDS.get(dashboard_name, (None,))[0] == original_name:
             filter_card_id = card_id
+        if DIMENSION_FILTER_CARDS.get(dashboard_name, (None,))[0] == original_name:
+            dimension_card_id = card_id
     if dashcards:
         try:
             current_cards = api.get(f'/api/dashboard/{dashboard_id}').get('dashcards') or []
@@ -400,15 +473,26 @@ for dashboard_name, description, cards in dashboards:
                 failed.append(dashboard_name + ': existing layout differs; review manually to preserve dashboard configuration')
         except RuntimeError as exc:
             failed.append(dashboard_name + ' layout: ' + str(exc))
-    if filter_card_id:
+    if filter_card_id or dimension_card_id:
         try:
             dashboard = api.get(f'/api/dashboard/{dashboard_id}')
             params = list(dashboard.get('parameters') or [])
             existing_param_ids = {param.get('id') for param in params}
-            for name in ('from_date', 'to_date'):
+            parameter_specs = []
+            if filter_card_id:
+                parameter_specs.extend((name, 'date/single', filter_card_id) for name in ('from_date', 'to_date'))
+            if dimension_card_id:
+                parameter_specs.extend((name, 'number/=' if kind == 'number' else 'string/=', dimension_card_id)
+                                       for name, kind in DIMENSION_FILTER_CARDS[dashboard_name][1].items())
+            for name, kind, _ in parameter_specs:
                 if name not in existing_param_ids:
-                    params.append({'id': name, 'name': name.replace('_', ' ').title() + ' (Tehran)',
-                                   'slug': name, 'type': 'date/single'})
+                    label = name.replace('_', ' ').title()
+                    if kind == 'date/single':
+                        label += ' (Tehran)'
+                    elif name == 'city':
+                        label += ' (recorded text)'
+                    params.append({'id': name, 'name': label,
+                                   'slug': name, 'type': kind})
             if params != (dashboard.get('parameters') or []):
                 api.put(f'/api/dashboard/{dashboard_id}', {'parameters': params})
             dashboard = api.get(f'/api/dashboard/{dashboard_id}')
@@ -418,11 +502,11 @@ for dashboard_name, description, cards in dashboards:
             for entry in current_cards:
                 item = {field: entry.get(field) for field in ('id', 'card_id', 'row', 'col', 'size_x', 'size_y')}
                 mappings = entry.get('parameter_mappings') or []
-                if entry.get('card_id') == filter_card_id:
+                if entry.get('card_id') in (filter_card_id, dimension_card_id):
                     known = {mapping.get('parameter_id') for mapping in mappings}
-                    for name in ('from_date', 'to_date'):
-                        if name not in known:
-                            mappings.append({'parameter_id': name, 'card_id': filter_card_id,
+                    for name, _, mapped_card_id in parameter_specs:
+                        if entry.get('card_id') == mapped_card_id and name not in known:
+                            mappings.append({'parameter_id': name, 'card_id': mapped_card_id,
                                              'target': ['variable', ['template-tag', name]]})
                             changed = True
                 item['parameter_mappings'] = mappings

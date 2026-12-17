@@ -47,12 +47,14 @@ foreach ($locs as $loc) {
             continue;
         }
         $path  = '/' . $locSlug . '/' . $catSlug;
-        $count = swaapin_sitemap_sum_counts($cityCat, $cities, $scopes[$catId] ?? [$catId]);
+        $count = swaapin_sitemap_location_category_count($cityCat, $loc, $cities, $scopes[$catId] ?? [$catId]);
         // مقصد تأییدشدهٔ نقشهٔ ۳۰۱ در سطح سراسری (‎/iran/{leaf}) مستقل از آستانه ایندکس‌پذیر است.
         $isLegacyDest = $locSlug === 'iran'
             && function_exists('swaapin_is_legacy_destination_slug')
             && swaapin_is_legacy_destination_slug($catSlug);
-        if ($count < $minIndex && !isset($indexed[$path]) && !$isLegacyDest) {
+        // A previously indexed path with no real listings is currently
+        // noindex on the landing page and must be absent from the sitemap.
+        if ($count === 0 || ($count < $minIndex && !isset($indexed[$path]) && !$isLegacyDest)) {
             continue;
         }
         // قاعدهٔ ضد-تکرار صفحهٔ استان+دسته: صفحهٔ استان تا رسیدن سایر شهرها به ≥۶ آگهی

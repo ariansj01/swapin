@@ -1555,7 +1555,16 @@ function multi_trade_leave_room(int $roomId, int $userId): array
 
         // لغو معامله دو نفره اصلی (اگر وجود داشته باشد)
         if (!empty($room['seed_trade_id'])) {
-            DB::update('trades', ['status' => 'cancelled'], 'id = ?', [(int)$room['seed_trade_id']]);
+            $seedTradeId = (int)$room['seed_trade_id'];
+            $seedTrade = DB::fetch('SELECT id,user_a_id,user_b_id,offer_id,status FROM trades WHERE id = ?', [$seedTradeId]);
+            DB::update('trades', ['status' => 'cancelled'], 'id = ?', [$seedTradeId]);
+            if ($seedTrade && (string)$seedTrade['status'] !== 'cancelled') {
+                foreach (array_unique([(int)$seedTrade['user_a_id'], (int)$seedTrade['user_b_id']]) as $participantId) {
+                    behavior_record_business_event('transaction_cancel', $participantId, 'trade', $seedTradeId, [
+                        'meta' => ['offer_id' => (int)$seedTrade['offer_id']],
+                    ]);
+                }
+            }
         }
 
         // بازگرداندن وضعیت آگهی‌های تمامی اعضا به «فعال»

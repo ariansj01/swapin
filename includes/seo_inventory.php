@@ -100,7 +100,7 @@ if (!function_exists('swaapin_inventory_list_paths')) {
                         continue;
                     }
                     $path = '/' . $locSlug . '/' . $catSlug;
-                    $out[$path] = swaapin_sitemap_sum_counts($cityCat, $cities, $scopes[$catId] ?? [$catId]);
+                    $out[$path] = swaapin_sitemap_location_category_count($cityCat, $loc, $cities, $scopes[$catId] ?? [$catId]);
                 }
             }
         }

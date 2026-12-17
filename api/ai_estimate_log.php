@@ -64,4 +64,21 @@ $result = [
 
 $ok = ai_estimate_log($listing, $result, $user ? (int) $user['id'] : null);
 
+$requestId = strtolower((string)($_POST['valuation_request_id'] ?? ''));
+$pendingRequest = preg_match('/^[a-f0-9]{32}$/', $requestId)
+    ? ($_SESSION['ai_valuation_requests'][$requestId] ?? null) : null;
+if ($ok && is_array($pendingRequest)
+    && (int)($pendingRequest['at'] ?? 0) >= time() - 900
+    && (int)($pendingRequest['category_id'] ?? 0) === $categoryId) {
+    // This is a client-reported result persisted in the separate AI memory DB.
+    // It is not an authoritative or independently verified AI valuation.
+    behavior_track('valuation_completed', [
+        'object_type' => 'listing_draft', 'category_id' => $categoryId,
+        'value' => $value,
+        'dedupe_key' => hash('sha256', 'valuation_completed|' . $requestId),
+        'meta' => ['valuation_request_id' => $requestId, 'engine' => 'client_reported'],
+    ]);
+    unset($_SESSION['ai_valuation_requests'][$requestId]);
+}
+
 echo json_encode(['ok' => true, 'stored' => $ok], JSON_UNESCAPED_UNICODE);

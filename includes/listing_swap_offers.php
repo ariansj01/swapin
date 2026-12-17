@@ -178,7 +178,7 @@ function listing_swap_offer_format_row(array $offer, array $source, array $targe
  *
  * @return array{ok:bool,offer?:array,message_user?:string,error?:string,message?:string}
  */
-function listing_swap_offer_create(int $userId, int $targetListingId, string $message): array {
+function listing_swap_offer_create(int $userId, int $targetListingId, string $message, string $matchExposureId = ''): array {
     if ($targetListingId <= 0) {
         return ['ok' => false, 'error' => 'invalid_target_listing_id'];
     }
@@ -267,9 +267,34 @@ function listing_swap_offer_create(int $userId, int $targetListingId, string $me
         'offer_id'     => $offerId,
         'body'         => $message,
     ]);
-    behavior_record_business_event('offer_create', $userId, 'offer', $offerId, [
-        'meta' => ['listing_id' => $targetListingId],
-    ]);
+    $eventMeta = ['listing_id' => $targetListingId, 'source_listing_id' => $sourceListingId];
+    // The browser token is only accepted for attribution if this same user
+    // actually logged the matching click for this exact source/target pair.
+    if (preg_match('/^[a-f0-9]{32}$/', $matchExposureId)) {
+        try {
+            $click = DB::fetch(
+                "SELECT c.id FROM user_events c WHERE c.user_id = ? AND c.event_type = 'match_click'
+                 AND c.object_type = 'listing' AND c.object_id = ?
+                 AND JSON_UNQUOTE(JSON_EXTRACT(c.meta_json, '$.source_listing_id')) = ?
+                 AND JSON_UNQUOTE(JSON_EXTRACT(c.meta_json, '$.exposure_id')) = ?
+                 AND c.created_at >= UTC_TIMESTAMP() - INTERVAL 1 DAY
+                 AND EXISTS (SELECT 1 FROM user_events i WHERE i.user_id = c.user_id
+                   AND i.event_type = 'match_impression' AND i.object_type = c.object_type
+                   AND i.object_id = c.object_id
+                   AND JSON_UNQUOTE(JSON_EXTRACT(i.meta_json, '$.source_listing_id')) = ?
+                   AND JSON_UNQUOTE(JSON_EXTRACT(i.meta_json, '$.exposure_id')) = ?
+                   AND i.created_at <= c.created_at) LIMIT 1",
+                [$userId, $targetListingId, (string)$sourceListingId, $matchExposureId,
+                 (string)$sourceListingId, $matchExposureId]
+            );
+            if ($click) {
+                $eventMeta['exposure_id'] = $matchExposureId;
+            }
+        } catch (Throwable $e) {
+            // Attribution is best effort and must never affect offer creation.
+        }
+    }
+    behavior_record_business_event('offer_create', $userId, 'offer', $offerId, ['meta' => $eventMeta]);
 
     return [
         'ok'           => true,

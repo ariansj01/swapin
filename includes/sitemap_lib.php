@@ -200,7 +200,7 @@ function swaapin_sitemap_brand_paths(): array
             foreach ($brands as $brand) {
                 $brandPath = '/' . $countrySlug . '/' . $catSlugById[$catId] . '/' . $brand['slug'];
                 $bCount    = swaapin_catalog_active_listing_count([$brand], $catId);
-                if ($bCount >= $minIndex || isset($indexed[$brandPath])) {
+                if ($bCount > 0 && ($bCount >= $minIndex || isset($indexed[$brandPath]))) {
                     $paths[] = $brandPath;
                 }
                 $models = DB::fetchAll(
@@ -210,7 +210,7 @@ function swaapin_sitemap_brand_paths(): array
                 foreach ($models as $model) {
                     $modelPath = $brandPath . '/' . $model['slug'];
                     $mCount    = swaapin_catalog_active_listing_count([$brand, $model], $catId);
-                    if ($mCount >= $minIndex || isset($indexed[$modelPath])) {
+                    if ($mCount > 0 && ($mCount >= $minIndex || isset($indexed[$modelPath]))) {
                         $paths[] = $modelPath;
                     }
                 }
@@ -224,7 +224,8 @@ function swaapin_sitemap_brand_paths(): array
 
 /**
  * شمارش آگهی‌های فعال به تفکیک (شهر × دسته) با یک کوئری مشترک.
- * خروجی: ['city' => [cityName => [catId => n]]]
+ * خروجی: ['city' => [cityName => [catId => n]],
+ *          'neighborhood' => [cityName => [neighborhoodName => [catId => n]]]]
  */
 function swaapin_sitemap_city_category_counts(): array
 {
@@ -232,7 +233,7 @@ function swaapin_sitemap_city_category_counts(): array
     if ($cache !== null) {
         return $cache;
     }
-    $out = ['city' => []];
+    $out = ['city' => [], 'neighborhood' => []];
     try {
         $key = swaapin_real_listing_dedup_key_sql('l');
         $pub = swaapin_real_listing_sql('l');
@@ -243,6 +244,14 @@ function swaapin_sitemap_city_category_counts(): array
         );
         foreach ($rows as $r) {
             $out['city'][(string) $r['c']][(int) $r['cat']] = (int) $r['n'];
+        }
+        $rows = DB::fetchAll(
+            "SELECT l.city AS c, l.neighborhood AS nb, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
+            . $pub
+            . ' AND l.city <> "" AND l.neighborhood <> "" AND l.category_id IS NOT NULL GROUP BY l.city, l.neighborhood, l.category_id'
+        );
+        foreach ($rows as $r) {
+            $out['neighborhood'][(string) $r['c']][(string) $r['nb']][(int) $r['cat']] = (int) $r['n'];
         }
     } catch (Throwable $e) {
         if (function_exists('swapin_debug_log')) {
@@ -271,17 +280,37 @@ function swaapin_sitemap_sum_counts(array $cityCat, array $cities, array $catIds
     if ($cities === [] || $catIds === []) {
         return 0;
     }
+    // swaapin_sitemap_city_category_counts() returns ['city' => [name => counts]].
+    // Reading the outer array treated every city as absent and returned zero.
+    $byCity = $cityCat['city'] ?? [];
     $catSet = array_flip($catIds);
     $sum    = 0;
     foreach ($cities as $city) {
-        if (empty($cityCat[$city])) {
+        if (empty($byCity[$city])) {
             continue;
         }
-        foreach ($cityCat[$city] as $catId => $n) {
+        foreach ($byCity[$city] as $catId => $n) {
             if (isset($catSet[$catId])) {
                 $sum += (int) $n;
             }
         }
+    }
+    return $sum;
+}
+
+/** Use the neighborhood predicate used by the landing page for neighborhood URLs. */
+function swaapin_sitemap_location_category_count(array $cityCat, array $loc, array $cities, array $catIds): int
+{
+    if ((string) ($loc['level'] ?? '') !== 'neighborhood') {
+        return swaapin_sitemap_sum_counts($cityCat, $cities, $catIds);
+    }
+    if (count($cities) !== 1) {
+        return 0;
+    }
+    $byCat = $cityCat['neighborhood'][(string) $cities[0]][(string) ($loc['name'] ?? '')] ?? [];
+    $sum = 0;
+    foreach ($catIds as $catId) {
+        $sum += (int) ($byCat[(int) $catId] ?? 0);
     }
     return $sum;
 }

@@ -764,6 +764,11 @@ function seo_list_path_indexable(string $path, int $count, ?int $min = null): bo
     if ($min === null) {
         $min = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
     }
+    // Keep read-only indexability checks aligned with seo_list_page_indexable():
+    // even a previously indexed URL is noindex while its real inventory is zero.
+    if ($count === 0) {
+        return false;
+    }
     if (seo_page_indexed_at($path) !== null) {
         return true;
     }

@@ -32,7 +32,7 @@ foreach ($locs as $loc) {
     }
     $path  = '/' . $slug;
     $count = swaapin_location_active_listing_count($loc);
-    if ($count < $minIndex && !isset($indexed[$path])) {
+    if ($count === 0 || ($count < $minIndex && !isset($indexed[$path]))) {
         continue;
     }
     swaapin_sitemap_url(

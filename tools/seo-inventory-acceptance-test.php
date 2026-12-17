@@ -28,6 +28,7 @@ if (PHP_SAPI !== 'cli') {
 
 require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/seo.php';
+require_once __DIR__ . '/../includes/sitemap_lib.php';
 
 // ─────────────────────────── چارچوب تست سبک ────────────────────────────────
 $GLOBALS['__acc'] = ['passed' => 0, 'failed' => 0, 'skipped' => 0];
@@ -55,6 +56,8 @@ function acc_skip(string $label, string $detail = ''): void
 }
 
 // ────────────────────────── پیش‌نیازها (DB و رکوردهای پایه) ──────────────────
+acc_assert('شمارش sitemap ساختار city را می‌خواند',
+    swaapin_sitemap_sum_counts(['city' => ['test-city' => [10 => 2]]], ['test-city'], [10]) === 2);
 try {
     DB::pdo();
 } catch (Throwable $e) {
@@ -210,6 +213,7 @@ try {
         $lp   = '/iran/' . rawurlencode($slug);
         acc_assert('اسلاگ مقصد قدیمی شناسایی شد: ' . $slug, swaapin_is_legacy_destination_slug($slug) === true);
         acc_assert('مسیر مقصد قدیمی شناسایی شد', seo_is_legacy_destination_path($lp) === true);
+        acc_assert('مقصد قدیمی بدون آگهی از سایت‌مپ حذف می‌شود', seo_list_path_indexable($lp, 0) === false);
         acc_assert(
             'معافیت: count=1 با آستانهٔ ۱۰ ایندکس‌پذیر است',
             seo_list_path_indexable($lp, 1) === true,

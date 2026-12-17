@@ -178,6 +178,14 @@ if (!function_exists('behavior_normalize_event')) {
                     $safeMeta[$key] = $meta[$key];
                 }
             }
+            if (isset($meta['exposure_id']) && is_string($meta['exposure_id'])
+                && preg_match('/^[a-f0-9]{32}$/', $meta['exposure_id'])) {
+                $safeMeta['exposure_id'] = $meta['exposure_id'];
+            }
+            if (isset($meta['valuation_request_id']) && is_string($meta['valuation_request_id'])
+                && preg_match('/^[a-f0-9]{32}$/', $meta['valuation_request_id'])) {
+                $safeMeta['valuation_request_id'] = $meta['valuation_request_id'];
+            }
             if ($safeMeta) {
                 $encoded = json_encode($safeMeta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
                 if ($encoded !== false && mb_strlen($encoded) <= 2000) {

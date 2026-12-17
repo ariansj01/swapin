@@ -1,0 +1,113 @@
+<?php
+/** Isolated staging only: exercise the real suggestion-offer service and roll back every row. */
+$_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 SwaapinStagingAcceptance';
+require_once __DIR__ . '/../includes/config.php';
+
+if (PHP_SAPI !== 'cli' || DB_NAME !== 'swapin_staging') {
+    fwrite(STDERR, "This test is restricted to swapin_staging CLI.\n");
+    exit(2);
+}
+
+$pdo = DB::pdo();
+$pdo->beginTransaction();
+$checks = [];
+$check = static function (string $name, bool $ok) use (&$checks): void {
+    $checks[$name] = $ok;
+    echo ($ok ? 'PASS ' : 'FAIL ') . $name . "\n";
+};
+
+try {
+    $cat = DB::fetch('SELECT id FROM categories WHERE is_active = 1 ORDER BY id LIMIT 1');
+    if (!$cat) {
+        throw new RuntimeException('No active staging category');
+    }
+    $makeUser = static function (string $role): int {
+        return DB::insert('users', db_filter_row('users', [
+            'name' => 'Staging Acceptance',
+            'email' => 'match-' . bin2hex(random_bytes(8)) . '@example.test',
+            'phone' => '+989' . str_pad((string) random_int(0, 999999999), 9, '0', STR_PAD_LEFT),
+            'password_hash' => password_hash(bin2hex(random_bytes(12)), PASSWORD_BCRYPT),
+            'role' => $role,
+            'city' => 'تهران',
+            'is_active' => 1,
+            'phone_verified_at' => gmdate('Y-m-d H:i:s'),
+            'kyc_status' => 'approved',
+            'kyc_level' => 1,
+        ]));
+    };
+    $sender = $makeUser('user');
+    $recipient = $makeUser('user');
+    $makeListing = static function (int $owner) use ($cat): int {
+        return DB::insert('listings', db_filter_row('listings', [
+            'user_id' => $owner,
+            'category_id' => (int)$cat['id'],
+            'title' => 'Staging match acceptance listing',
+            'description' => 'Synthetic staging listing for a transaction rollback test.',
+            'condition' => 'good',
+            'city' => 'تهران',
+            'estimated_value' => 100000,
+            'want_in_return' => 'Synthetic staging swap request',
+            'status' => 'active',
+            'review_status' => 'approved',
+            'listing_mode' => 'swap',
+            'deal_type' => 'swap',
+        ]));
+    };
+    $source = $makeListing($sender);
+    $target = $makeListing($recipient);
+    $otherTarget = $makeListing($recipient);
+    listing_swap_feedback_register_displayed($sender, $source,
+        [['listing_id' => $target], ['listing_id' => $otherTarget]], 'rules');
+
+    $token = bin2hex(random_bytes(16));
+    $meta = ['source_listing_id' => $source, 'engine' => 'rules', 'exposure_id' => $token];
+    $observed = behavior_log_events([
+        ['event_type' => 'match_impression', 'object_type' => 'listing', 'object_id' => $target, 'meta' => $meta],
+        ['event_type' => 'match_click', 'object_type' => 'listing', 'object_id' => $target, 'meta' => $meta],
+    ], $sender, bin2hex(random_bytes(16)));
+    $check('impression and click recorded', $observed === 2);
+
+    $offer = listing_swap_offer_create($sender, $target, 'Synthetic staging offer', $token);
+    $check('real offer service completed', !empty($offer['ok']));
+    $attributed = DB::fetch(
+        "SELECT COUNT(*) AS n FROM user_events WHERE user_id = ? AND event_type = 'offer_create'
+         AND JSON_UNQUOTE(JSON_EXTRACT(meta_json, '$.exposure_id')) = ?",
+        [$sender, $token]
+    );
+    $check('offer linked to matching exposure token', (int)($attributed['n'] ?? 0) === 1);
+
+    $forged = listing_swap_offer_create($sender, $otherTarget, 'Synthetic unmatched offer', bin2hex(random_bytes(16)));
+    $check('unmatched offer business flow unaffected', !empty($forged['ok']));
+    $unattributed = DB::fetch(
+        "SELECT COUNT(*) AS n FROM user_events WHERE user_id = ? AND event_type = 'offer_create'
+         AND object_id = ? AND JSON_EXTRACT(meta_json, '$.exposure_id') IS NULL",
+        [$sender, (int)($forged['offer']['id'] ?? 0)]
+    );
+    $check('forged token not attached', (int)($unattributed['n'] ?? 0) === 1);
+
+    $valuationToken = bin2hex(random_bytes(16));
+    $valuationAnon = bin2hex(random_bytes(16));
+    behavior_log_events([
+        ['event_type' => 'valuation_requested', 'object_type' => 'listing_draft',
+         'meta' => ['valuation_request_id' => $valuationToken, 'engine' => 'browser_ai',
+                    'title' => 'MUST_NOT_PERSIST']],
+        ['event_type' => 'valuation_completed', 'object_type' => 'listing_draft',
+         'value' => 100000, 'dedupe_key' => hash('sha256', 'valuation_completed|' . $valuationToken),
+         'meta' => ['valuation_request_id' => $valuationToken, 'engine' => 'client_reported']],
+    ], $sender, $valuationAnon);
+    $valuationRows = DB::fetch(
+        "SELECT COUNT(*) n,SUM(meta_json LIKE '%MUST_NOT_PERSIST%') leaked
+         FROM user_events WHERE user_id = ? AND event_type IN ('valuation_requested','valuation_completed')
+           AND JSON_UNQUOTE(JSON_EXTRACT(meta_json, '$.valuation_request_id')) = ?",
+        [$sender, $valuationToken]
+    );
+    $check('valuation request and client result correlated without title leakage',
+        (int)($valuationRows['n'] ?? 0) === 2 && (int)($valuationRows['leaked'] ?? 0) === 0);
+} catch (Throwable $e) {
+    $check('staging flow completed without exception', false);
+    fwrite(STDERR, get_class($e) . ': ' . $e->getMessage() . "\n");
+} finally {
+    $pdo->rollBack();
+    echo "ROLLBACK complete\n";
+}
+exit(in_array(false, $checks, true) ? 1 : 0);

@@ -77,6 +77,25 @@
 
   window.swaapinTrack = track;
 
+  // Used immediately before a recommendation-derived offer so the click is
+  // durably observed before the server validates its attribution token.
+  window.swaapinTrackFlush = async function () {
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (!queue.length) return true;
+    var events = queue.splice(0, 25);
+    try {
+      var res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': csrf },
+        body: JSON.stringify({ events: events, _csrf: csrf }),
+        credentials: 'same-origin'
+      });
+      return res.ok;
+    } catch (e) {
+      return false;
+    }
+  };
+
   // ─── رخداد صفحه: از context سرور، در غیر این صورت از پارامترهای URL ───
   function pageEvent() {
     var payload = {};
@@ -119,7 +138,8 @@
             && Date.now() - Number(savedMatch.at || 0) < 600000) {
           track('match_view', {
             object_type: 'listing', object_id: Number(ctx.listing_id),
-            meta: { source_listing_id: Number(savedMatch.source_listing_id || 0), engine: savedMatch.engine || 'unknown' },
+            meta: { source_listing_id: Number(savedMatch.source_listing_id || 0), engine: savedMatch.engine || 'unknown',
+              exposure_id: savedMatch.exposure_id || '' },
           });
           window.sessionStorage.removeItem('swaapin_match_target');
         }
