@@ -239,6 +239,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['offer_id'])) {
                     'offer_id'     => $offerId,
                     'body'         => $message,
                 ]);
+                behavior_record_business_event('offer_reject', (int)$uid, 'offer', $offerId);
                 $success = 'پیشنهاد رد شد.';
             }
         }
