@@ -1471,17 +1471,16 @@
   width: 100%;
   margin: 0 0 14px;
   padding: 8px 12px;
-  border: 1.5px dashed var(--border);
-  border-radius: 12px;
+  border: 0;
   background: transparent;
   color: var(--text-muted);
   font: inherit;
   font-size: .78rem;
   font-weight: 700;
   cursor: pointer;
-  transition: color .15s, border-color .15s;
+  transition: color .15s;
 }
-.plan-features-more:hover { color: var(--dash-navy); border-color: var(--dash-navy); }
+.plan-features-more:hover { color: var(--dash-navy); }
 .plan-features-more i { font-size: .9rem; transition: transform .2s; }
 .plan-features-more.is-open i { transform: rotate(180deg); }
 
@@ -2281,6 +2280,11 @@
     gap: 0 !important;
     overflow: visible !important;
     padding: 20px 2px 6px !important;
+    display: flex !important;
+    justify-content: center;
+  }
+  .plan-features-more{
+    margin-top: 10px;
   }
   .promote-plan {
     display: none !important;
