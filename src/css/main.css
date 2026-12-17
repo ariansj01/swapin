@@ -2898,7 +2898,8 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   display: block;
 }
 
-/* Keep the top-level dropdown open after the mouse leaves (2s grace period set in app.js) */
+/* «مرز هاور»: منوی سطح‌بالا فقط تا وقتی باز می‌ماند که نشانگر در ناحیهٔ آن باشد.
+   قاعدهٔ انحصاریِ JS تضمین می‌کند همزمان فقط یک منو باز بماند. */
 .navbar-nav .dropdown.open > .dropdown-menu {
   display: block;
 }
@@ -2966,6 +2967,32 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
+}
+
+/* ── قاعدهٔ جنرال «پل مرز هاور» (Hover Boundary Bridge) ──────────────────────
+   شکافِ چندپیکسلیِ بین دکمه/آیتمِ والد و پنلِ بازِ آن را با یک ناحیهٔ شفاف
+   می‌پوشاند تا نشانگر در حینِ حرکت، پنل را اشتباهاً نبندد. این «پل» مکملِ
+   قاعدهٔ JSِ «مرز هاور» است (فقط یک پنل باز می‌ماند) و در دسکتاپ/PWA مشترک است. */
+.navbar-nav > .dropdown > .dropdown-menu::before,
+.navbar-nav .dropdown-submenu > .dropdown-menu--sub::before {
+  content: '';
+  position: absolute;
+  background: transparent;
+  pointer-events: auto;
+}
+/* پلِ عمودی — روی شکافِ ۴px بالای منوی سطح‌بالا */
+.navbar-nav > .dropdown > .dropdown-menu::before {
+  top: -6px;
+  left: 0;
+  right: 0;
+  height: 6px;
+}
+/* پلِ افقی — روی شکافِ ۲px میان زیرمنو و والدش */
+.navbar-nav .dropdown-submenu > .dropdown-menu--sub::before {
+  top: 0;
+  right: -6px;
+  width: 6px;
+  height: 100%;
 }
 .dropdown-item--parent {
   justify-content: space-between;

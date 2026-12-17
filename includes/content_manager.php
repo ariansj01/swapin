@@ -8,7 +8,7 @@ function swapin_content_defaults(): array {
         'hero_title_line_2'       => 'مبادله کالا با کالا',
         'hero_subtitle_before'    => 'کمتر بخر، بیشتر',
         'hero_subtitle_highlight' => 'مبادله',
-        'hero_primary_cta'        => 'ثبت معامله',
+        'hero_primary_cta'        => 'ثبت آگهی',
         'hero_secondary_cta'      => 'مرور آگهی‌ها',
         'home_ai_badge'           => 'هوش مصنوعی',
         'home_ai_title'           => 'ارزش‌گذاری و مشاوره معاوضه با AI',

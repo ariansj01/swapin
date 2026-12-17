@@ -205,7 +205,7 @@
       <!-- <a href="https://wa.me/989000000000?text=<?= urlencode('سلام. از سایت سواَپین  دیدن کردم...') ?>" class="social-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
         <i class="bi bi-whatsapp"></i>
       </a> -->
-      <a href="#" class="social-btn" target="_blank" rel="noopener" aria-label="Telegram">
+      <a href="https://t.me/swaapin" class="social-btn" target="_blank" rel="noopener" aria-label="Telegram">
         <i class="bi bi-telegram"></i>
       </a>
       <a href="https://www.instagram.com/swaapin.official/" class="social-btn" target="_blank" rel="noopener" aria-label="Instagram">

@@ -2804,6 +2804,13 @@ if (!defined('AI_CHAT_USER_LIMIT')) {
 if (!defined('AI_CHAT_USER_WINDOW')) {
     define('AI_CHAT_USER_WINDOW', 3600);
 }
+// سقف گفتگوی مهمان (منبع واحد؛ هم API و هم متن صفحهٔ چت/معرفی از این عدد می‌خوانند)
+if (!defined('AI_CHAT_GUEST_LIMIT')) {
+    define('AI_CHAT_GUEST_LIMIT', 4);
+}
+if (!defined('AI_CHAT_GUEST_WINDOW')) {
+    define('AI_CHAT_GUEST_WINDOW', 3600);
+}
 if (!defined('AI_MATCH_REFRESH_LIMIT')) {
     define('AI_MATCH_REFRESH_LIMIT', 6);
 }
