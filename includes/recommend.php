@@ -146,7 +146,7 @@ if (!function_exists('recommend_candidates')) {
              JOIN users u ON u.id = l.user_id
              JOIN categories c ON c.id = l.category_id
              WHERE ' . implode(' AND ', $where) . '
-             ORDER BY (l.featured_until > NOW()) DESC, (l.bump_until > NOW()) DESC, l.created_at DESC
+             ORDER BY ' . listing_promotion_order_sql('l') . ', l.created_at DESC
              LIMIT ?',
             $params
         );

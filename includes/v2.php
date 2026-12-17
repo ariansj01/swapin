@@ -82,6 +82,39 @@ function commission_rate_label(float $rate): string {
     return rtrim(rtrim($s, '0'), '.') . '٪';
 }
 
+/**
+ * جدول عمومی کارمزد — تنها منبع نمایش کارمزد در صفحات عمومی (قوانین، مبادلهٔ قسطی).
+ * نرخ هر دسته از همان منطق محاسبهٔ کارمزدِ سیستم (get_commission_rate_for) خوانده
+ * می‌شود تا متن صفحات همیشه با مبلغ واقعیِ کسرشده از کیف پول یکسان بماند.
+ */
+function commission_public_table(): array {
+    static $cache = null;
+    if ($cache !== null) {
+        return $cache;
+    }
+    $slugs = [
+        'vehicles'        => 'وسایل نقلیه (خودرو، موتورسیکلت)',
+        'real-estate'     => 'املاک و مستغلات',
+        'electronics'     => 'کالای دیجیتال (موبایل، لپ‌تاپ، کنسول)',
+        'home-kitchen'    => 'لوازم خانه و آشپزخانه',
+        'personal-items'  => 'وسایل شخصی (پوشاک، ساعت، زیورآلات)',
+        'leisure-hobbies' => 'سرگرمی و فراغت (بازی، کتاب، ورزشی)',
+        'tools-equipment' => 'مصالح، ابزار و تجهیزات',
+        'jobs-services'   => 'استخدام و خدمات',
+    ];
+    $rows = [];
+    foreach ($slugs as $slug => $label) {
+        $row  = DB::fetch('SELECT id FROM categories WHERE slug = ? AND (parent_id IS NULL OR parent_id = 0) LIMIT 1', [$slug]);
+        $rows[] = [
+            'slug'  => $slug,
+            'label' => $label,
+            'rate'  => $row ? get_commission_rate_for((int) $row['id']) : (float) PLATFORM_FEE_RATE,
+        ];
+    }
+    $rows[] = ['slug' => '', 'label' => 'سایر دسته‌ها', 'rate' => (float) PLATFORM_FEE_RATE];
+    return $cache = $rows;
+}
+
 function validate_national_id(string $nid): bool {
     if (!preg_match('/^\d{10}$/', $nid)) return false;
     $check = (int)$nid[9];
@@ -99,6 +132,21 @@ function submit_kyc(int $userId, array $data): array {
 
 function user_kyc_approved(array $user): bool {
     return ($user['kyc_status'] ?? 'none') === 'approved';
+}
+
+/**
+ * قاعدهٔ مشترک «ترتیب جایگاه ویژه» (General rule).
+ *
+ * هر جای سایت که می‌خواهد آگهی‌های ویژه/VIP/فوری بالاتر دیده شوند، باید از همین
+ * یک تابع استفاده کند تا اولویت نمایش در همه‌جا یکسان بماند (ویژه فقط داخل
+ * همان دسته/فیلتری که کوئری در آن اجرا می‌شود، چون ORDER BY است نه فیلتر دسته).
+ */
+function listing_promotion_order_sql(string $alias = 'l'): string {
+    $a = preg_replace('/[^a-zA-Z0-9_]/', '', $alias);
+    if ($a === null || $a === '') {
+        $a = 'l';
+    }
+    return "({$a}.vip_until > NOW()) DESC, ({$a}.featured_until > NOW()) DESC, ({$a}.bump_until > NOW()) DESC";
 }
 
 function listing_is_featured(array $l): bool {

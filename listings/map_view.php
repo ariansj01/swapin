@@ -62,7 +62,8 @@ if ($search) {
 }
 if (!empty($catScopeIds)) {
     $placeholders = implode(',', array_fill(0, count($catScopeIds), '?'));
-    $whereClauses[] = "(l.category_id IN ({$placeholders}))";
+    // قاعدهٔ جنرال: فیلتر دسته روی «برگ مؤثر» آگهی (subcategory_id یا category_id).
+    $whereClauses[] = '(' . swaapin_listing_leaf_id_sql('l') . " IN ({$placeholders}))";
     foreach ($catScopeIds as $cid) { $params[] = (int)$cid; }
 }
 if ($city) {
@@ -117,7 +118,7 @@ if ($neighborhood) {
 $where   = 'WHERE ' . implode(' AND ', $whereClauses);
 
 // PHP 7.4 compatible orderBy
-$orderBy = '(l.vip_until > NOW()) DESC, (l.featured_until > NOW()) DESC, (l.bump_until > NOW()) DESC, l.created_at DESC, l.id DESC';
+$orderBy = listing_promotion_order_sql('l') . ', l.created_at DESC, l.id DESC';
 if ($sort === 'old') {
     $orderBy = 'l.created_at ASC, l.id ASC';
 } elseif ($sort === 'value') {
@@ -126,7 +127,7 @@ if ($sort === 'old') {
 
 // شمارش و دریافت داده
 $totalRow = DB::fetch(
-    "SELECT COUNT(*) AS c FROM listings l JOIN categories c ON c.id = l.category_id {$where}",
+    "SELECT COUNT(*) AS c FROM listings l JOIN categories c ON c.id = " . swaapin_listing_leaf_id_sql('l') . " {$where}",
     $params
 );
 $total = (int)($totalRow['c'] ?? 0);
@@ -142,7 +143,7 @@ $listings = DB::fetchAll(
             (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
      FROM listings l
      JOIN users u ON u.id = l.user_id
-     JOIN categories c ON c.id = l.category_id
+     JOIN categories c ON c.id = " . swaapin_listing_leaf_id_sql('l') . "
      {$where}
      ORDER BY {$orderBy}
      LIMIT ? OFFSET ?",
@@ -154,7 +155,7 @@ $mapListings = DB::fetchAll(
     "SELECT l.id, l.title, l.latitude as lat, l.longitude as lng, l.estimated_value,
             (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
      FROM listings l
-     JOIN categories c ON c.id = l.category_id
+     JOIN categories c ON c.id = " . swaapin_listing_leaf_id_sql('l') . "
      {$where}
      AND l.latitude IS NOT NULL AND l.longitude IS NOT NULL",
     $params

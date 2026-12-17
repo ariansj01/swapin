@@ -40,7 +40,7 @@ $faqJsonLd = [
             'name' => 'آیا اقساط در سواَپین سود دارد؟',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => 'خیر. درصد کمیسیون پلتفرم طبق دسته‌بندی کالا محاسبه می‌شود و سود اضافی برای اقساط دریافت نمی‌شود. مبلغ تفاضلی دقیقاً همان مبلغ توافق‌شده بین طرفین است.',
+                'text' => 'خیر. سود اضافی برای اقساط دریافت نمی‌شود. کارمزد پلتفرم را هر طرف معامله جداگانه بر اساس درصد اختصاصی دستهٔ کالای خودش، روی ارزش تخمینی همان کالا و تنها یک‌بار در آغاز معامله می‌پردازد. مبلغ تفاضلی دقیقاً همان مبلغ توافق‌شده بین طرفین است.',
             ],
         ],
         [
@@ -309,7 +309,7 @@ render_navbar($user);
               </g>
 
               <text x="300" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#0A2540">
-                کل پرداختی خریدار: ۵۰M + (۱۲ × ۱۰M) = <tspan fill="#0066FF">۱۷۰M</tspan> کمیسیون ۱.۲۵٪ خودرو: ۱.۸۷۵M
+                کل پرداختی خریدار: ۵۰M + (۱۲ × ۱۰M) = <tspan fill="#0066FF">۱۷۰M</tspan> · کارمزد هر طرف (خودرو ۱.۲۵٪): ۱.۸۷۵M
               </text>
             </svg>
           </div>
@@ -469,28 +469,45 @@ render_navbar($user);
         <h2 style="font-size:1.375rem;margin-bottom:var(--sp-4)">
           <i class="bi bi-cash-stack" style="color:var(--accent-dark)"></i> هزینه مبادله قسطی در سواَپین
         </h2>
-        <p style="color:var(--text-secondary);line-height:2;margin-bottom:var(--sp-5);font-size:1rem">
-          کمیسیون پلتفرم در مبادله قسطی، دقیقاً مشابه معامله عادی سواَپین محاسبه می‌شود؛ یعنی بر اساس درصد اختصاصی دسته‌بندی کالا (مثلاً ۱.۲۵٪ برای خودرو و ۰.۷۵٪ برای ملک) و تنها یک‌بار در شروع معامله دریافت می‌گردد.
+        <p style="color:var(--text-secondary);line-height:2;margin-bottom:var(--sp-3);font-size:1rem">
+          کارمزد پلتفرم در مبادله قسطی با همان ضوابط معامله عادی سواَپین محاسبه می‌شود:
         </p>
+        <ul style="color:var(--text-secondary);line-height:2;margin:0 0 var(--sp-5);padding-right:var(--sp-5);font-size:1rem">
+          <li><strong>چه کسی:</strong> فروشنده و خریدار، هرکدام مستقل از دیگری.</li>
+          <li><strong>چند درصد:</strong> نرخ اختصاصی دستهٔ کالای همان طرف، طبق جدول زیر.</li>
+          <li><strong>از چه مبلغی:</strong> ارزش تخمینی همان کالا (نه مبلغ تفاضل یا مبلغ کل اقساط).</li>
+          <li><strong>چه زمانی:</strong> یک‌بار، در آغاز معامله و پیش از تحویل کالا.</li>
+        </ul>
+        <p class="fs-sm" style="color:var(--text-muted);margin:0 0 var(--sp-5)">سود قسطی به این مبلغ اضافه نمی‌شود؛ مبلغ تفاضلی دقیقاً همان مبلغ توافق‌شدهٔ بین طرفین است.</p>
         <?php
-        $fees = [
-            ['auto', 'خودرو',       '۱.۲۵٪', 'bi-car-front-fill', 'primary'],
-            ['home', 'املاک',         '۰.۷۵٪', 'bi-house-fill',     'accent-dark'],
-            ['elec', 'الکترونیک',     '۳.۵٪',  'bi-phone-fill',     'info'],
-            ['home_k', 'خانه و آشپزخانه', '۳٪', 'bi-house-gear-fill','success'],
-            ['serv', 'خدمات',         '۵٪',    'bi-person-gear',    'warning'],
-            ['def',  'سایر دسته‌ها', '۱٪',     'bi-collection',     'primary'],
+        // نرخ‌ها از همان منبع واحد سیستم (commission_public_table) خوانده می‌شود تا
+        // متن صفحه هرگز با مبلغ واقعیِ کسرشده از کیف پول کاربر اختلاف پیدا نکند.
+        $feeMeta = [
+            'vehicles'        => ['bi-car-front-fill', 'primary'],
+            'real-estate'     => ['bi-house-fill',     'accent-dark'],
+            'electronics'     => ['bi-phone-fill',     'info'],
+            'home-kitchen'    => ['bi-house-gear-fill','success'],
+            'personal-items'  => ['bi-person-badge',   'primary'],
+            'leisure-hobbies' => ['bi-joystick',       'warning'],
+            'tools-equipment' => ['bi-hammer',         'accent-dark'],
+            'jobs-services'   => ['bi-person-gear',    'warning'],
+            ''                => ['bi-collection',     'primary'],
         ];
+        $fees = [];
+        foreach (commission_public_table() as $cm) {
+            [$icon, $color] = $feeMeta[$cm['slug']] ?? ['bi-collection', 'primary'];
+            $fees[] = [$cm['slug'], $cm['label'], persian_digits(commission_rate_label((float) $cm['rate'])), $icon, $color];
+        }
         ?>
-        <div class="inst-fee-grid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-4)">
+        <div class="inst-fee-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-4)">
           <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
           <div style="padding:var(--sp-4);border-radius:14px;background:var(--bg);text-align:center;border:1px solid var(--border)">
             <div style="width:44px;height:44px;border-radius:12px;background:rgba(26,107,74,.08);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-3)">
               <i class="bi <?= $icon ?>" style="font-size:1.125rem;color:var(--<?= $color ?>)"></i>
             </div>
-            <div style="font-weight:600;margin-bottom:4px"><?= $label ?></div>
+            <div style="font-weight:600;margin-bottom:4px"><?= h((string) $label) ?></div>
             <div style="font-size:1.5rem;font-weight:800;color:var(--<?= $color ?>)"><?= $pct ?></div>
-            <div class="fs-xs" style="color:var(--text-muted);margin-top:4px">بدون سود قسطی</div>
+            <div class="fs-xs" style="color:var(--text-muted);margin-top:4px">کارمزد هر طرف</div>
           </div>
           <?php endforeach; ?>
         </div>
@@ -498,7 +515,7 @@ render_navbar($user);
           <tbody>
             <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
             <tr>
-              <td class="inst-fee-table__cell"><i class="bi <?= $icon ?>" style="color:var(--<?= $color ?>)"></i> <?= $label ?></td>
+              <td class="inst-fee-table__cell"><i class="bi <?= $icon ?>" style="color:var(--<?= $color ?>)"></i> <?= h((string) $label) ?></td>
               <td class="inst-fee-table__pct" style="color:var(--<?= $color ?>)"><?= $pct ?></td>
             </tr>
             <?php endforeach; ?>
@@ -522,7 +539,7 @@ render_navbar($user);
             ],
             [
               'q' => 'آیا اقساط در سواَپین سود دارد؟',
-              'a' => 'خیر. درصد کمیسیون پلتفرم طبق دسته‌بندی کالا محاسبه می‌شود و سود اضافی برای اقساط دریافت نمی‌شود. مبلغ تفاضلی دقیقاً همان مبلغ توافق‌شده بین طرفین است.',
+              'a' => 'خیر. سود اضافی برای اقساط دریافت نمی‌شود. کارمزد پلتفرم را هر طرف معامله جداگانه بر اساس درصد اختصاصی دستهٔ کالای خودش، روی ارزش تخمینی همان کالا و تنها یک‌بار در آغاز معامله می‌پردازد. مبلغ تفاضلی دقیقاً همان مبلغ توافق‌شده بین طرفین است.',
             ],
             [
               'q' => 'در صورت پرداخت نشدن قسط چه می‌شود؟',
