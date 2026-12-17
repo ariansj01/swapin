@@ -128,6 +128,7 @@ function acc_scope_count(string $city): int
 }
 
 $origThreshold = swaapin_setting_get('seo_min_listings_for_index', '__none__');
+$syntheticIndexPath = '/acc-index-history-' . $stamp . '-' . $pid;
 
 echo str_repeat('=', 78) . PHP_EOL;
 echo 'تست پذیرش موجودی واقعی صفحات لیستی' . PHP_EOL;
@@ -225,6 +226,35 @@ try {
             seo_list_path_indexable($np, 1) === false
         );
     }
+
+    // ── E) سیاست صفر/آستانه/تاریخچه بدون دست‌زدن به مسیرهای واقعی ────────────
+    acc_case('E', 'موجودی صفر، ۱ تا ۵، ۶+ و سابقهٔ ایندکس مصنوعی');
+    acc_assert('صفحهٔ تازه با صفر noindex است', seo_list_page_indexable($syntheticIndexPath, 0, 6) === false);
+    acc_assert('صفحهٔ تازه با یک آگهی زیر آستانه است', seo_list_page_indexable($syntheticIndexPath, 1, 6) === false);
+    acc_assert('صفحهٔ تازه با پنج آگهی زیر آستانه است', seo_list_page_indexable($syntheticIndexPath, 5, 6) === false);
+    acc_assert('صفحهٔ تازه با شش آگهی واجدشرط است', seo_list_page_indexable($syntheticIndexPath, 6, 6) === true);
+    acc_assert('سابقهٔ ایندکس مصنوعی ثبت شد', seo_page_indexed_at($syntheticIndexPath) !== null);
+    acc_assert('سابقهٔ ایندکس، صفحهٔ خالی را به‌زور index نمی‌کند',
+        seo_list_page_indexable($syntheticIndexPath, 0, 6) === false);
+    acc_assert('سابقهٔ ایندکس، صفحهٔ مثبت زیر آستانه را حفظ می‌کند',
+        seo_list_page_indexable($syntheticIndexPath, 1, 6) === true);
+
+    // ── F) ضدتکرار استان و شمارندهٔ مکان/محله ───────────────────────────────
+    acc_case('F', 'جغرافیای تکراری و شمارش دامنهٔ محله');
+    swaapin_setting_set('seo_min_listings_for_index', '6');
+    acc_assert('آستانهٔ سناریوی جغرافیا شش است', swaapin_min_listings_for_index() === 6);
+    acc_assert('تمرکز تمام آگهی‌ها در یک شهر: استان تکراری', seo_province_duplicate_blocked([6]) === true);
+    acc_assert('کمتر از شش آگهی بیرون شهر اول: استان تکراری', seo_province_duplicate_blocked([10, 5]) === true);
+    acc_assert('شش آگهی بیرون شهر اول: استان یکتا', seo_province_duplicate_blocked([10, 6]) === false);
+    $syntheticCounts = [
+        'city' => ['test-city' => [10 => 4, 11 => 2]],
+        'neighborhood' => ['test-city' => ['test-hood' => [10 => 1, 11 => 1]]],
+    ];
+    acc_assert('شهر و دسته شامل شش آگهی است',
+        swaapin_sitemap_location_category_count($syntheticCounts, ['level' => 'city'], ['test-city'], [10, 11]) === 6);
+    acc_assert('محله به آگهی‌های شهر دیگر توسعه نمی‌یابد',
+        swaapin_sitemap_location_category_count($syntheticCounts,
+            ['level' => 'neighborhood', 'name' => 'test-hood'], ['test-city'], [10, 11]) === 2);
 } catch (Throwable $e) {
     acc_assert('اجرای آزمون بدون خطای غیرمنتظره', false, get_class($e) . ': ' . $e->getMessage());
 } finally {
@@ -239,6 +269,13 @@ try {
         }
     }
     // ── بازگردانی تنظیم آستانه ────────────────────────────────────────────────
+    try {
+        if (seo_index_status_table_exists()) {
+            DB::query('DELETE FROM listing_index_status WHERE path = ?', [$syntheticIndexPath]);
+        }
+    } catch (Throwable $e) {
+        fwrite(STDERR, 'هشدار: پاک‌سازی سابقهٔ مصنوعی ایندکس ناکام ماند — ' . $e->getMessage() . PHP_EOL);
+    }
     try {
         if ($origThreshold === '__none__') {
             DB::query('DELETE FROM site_settings WHERE k = ?', ['seo_min_listings_for_index']);
