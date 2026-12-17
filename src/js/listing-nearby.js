@@ -49,6 +49,22 @@ class ListingSwapSuggestionsSection {
     this.defaultOfferMessage = 'من این آگهی را دارم و علاقه‌مند به معاوضه با آگهی شما هستم.';
     this.csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
     this.pendingOfferTargetId = null;
+    this.loggedMatchImpressions = new Set();
+    this.swapEl?.addEventListener('click', (e) => {
+      const link = e.target.closest('.lv-swap-card a[data-match-target-id]');
+      if (!link || typeof window.swaapinTrack !== 'function') return;
+      const targetId = Number(link.dataset.matchTargetId || 0);
+      if (targetId > 0) window.swaapinTrack('match_click', {
+        object_type: 'listing', object_id: targetId,
+        meta: { source_listing_id: Number(this.listingId), engine: this.matchEngine || 'unknown' },
+      });
+      try {
+        window.sessionStorage.setItem('swaapin_match_target', JSON.stringify({
+          target_id: targetId, source_listing_id: Number(this.listingId),
+          engine: this.matchEngine || 'unknown', at: Date.now(),
+        }));
+      } catch (e) { /* storage may be disabled */ }
+    });
     this.negativeReasons = [
       { id: 'value_mismatch', label: 'ارزش نامناسب' },
       { id: 'wrong_category', label: 'دسته‌بندی اشتباه' },
@@ -115,6 +131,7 @@ class ListingSwapSuggestionsSection {
     }
 
     this.root.hidden = false;
+    this.matchEngine = source;
 
     const sourceLabel = source === 'rules'
       ? 'پیشنهاد بر اساس قوانین سیستم'
@@ -125,6 +142,17 @@ class ListingSwapSuggestionsSection {
       <div class="lv-swap-cta__grid">
         ${items.map((item) => this.suggestionHtml(item)).join('')}
       </div>`;
+    if (typeof window.swaapinTrack === 'function') {
+      items.forEach((item) => {
+        const targetId = Number(item.listing_id || 0);
+        if (targetId <= 0 || this.loggedMatchImpressions.has(targetId)) return;
+        this.loggedMatchImpressions.add(targetId);
+        window.swaapinTrack('match_impression', {
+          object_type: 'listing', object_id: targetId,
+          meta: { source_listing_id: Number(this.listingId), engine: source },
+        });
+      });
+    }
   }
 
   suggestionHtml(item) {
@@ -147,7 +175,7 @@ class ListingSwapSuggestionsSection {
       <div class="lv-swap-card__body">
         <div class="lv-swap-card__score">${this.escape(matchLabel)}</div>
         <h3 class="lv-swap-card__title">
-          <a href="${this.escapeAttr(item.url || '#')}">${this.escape(item.title || '')}</a>
+          <a href="${this.escapeAttr(item.url || '#')}" data-match-target-id="${Number(item.listing_id || 0)}">${this.escape(item.title || '')}</a>
           ${item.mutual ? '<span class="lv-swap-card__badge">معاوضه دوطرفه</span>' : ''}
         </h3>
         <div class="lv-swap-card__distance"><i class="bi bi-geo-alt"></i> فاصله: <strong>${this.escape(item.distance_fmt || '')}</strong></div>
@@ -160,7 +188,7 @@ class ListingSwapSuggestionsSection {
         </div>
         ${this.canFeedback ? this.feedbackHtml(item) : ''}
         ${this.offerActionHtml(item)}
-        <a href="${this.escapeAttr(item.url || '#')}" class="lv-swap-card__link">مشاهده آگهی <i class="bi bi-chevron-left"></i></a>
+        <a href="${this.escapeAttr(item.url || '#')}" data-match-target-id="${Number(item.listing_id || 0)}" class="lv-swap-card__link">مشاهده آگهی <i class="bi bi-chevron-left"></i></a>
       </div>
     </article>`;
   }

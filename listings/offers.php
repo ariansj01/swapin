@@ -67,6 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'offer_id'     => $offerId,
                     'body'         => $message,
                 ]);
+                behavior_record_business_event('offer_reject', (int)$uid, 'offer', $offerId);
                 $success = 'پیشنهاد رد شد.';
             }
         }
@@ -109,6 +110,22 @@ if ($listingId) {
          ORDER BY o.created_at DESC',
         [$uid]
     );
+}
+
+// Record exposure of actual received offers after the authorized list is loaded.
+if ($offers && !behavior_is_bot() && !behavior_optout()) {
+    $viewEvents = [];
+    foreach ($offers as $offer) {
+        $viewEvents[] = [
+            'event_type' => 'offer_view',
+            'object_type' => 'offer',
+            'object_id' => (int)$offer['id'],
+            'meta' => ['listing_id' => (int)$offer['listing_id']],
+        ];
+    }
+    foreach (array_chunk($viewEvents, 25) as $batch) {
+        behavior_log_events($batch, (int)$uid, (string)($_COOKIE['swapin_anon'] ?? ''));
+    }
 }
 
 render_head('پیشنهادهای معامله');

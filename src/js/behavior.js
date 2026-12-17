@@ -110,6 +110,21 @@
       }
     }
     track(type, payload);
+    // Keep the historical view_listing name while adding the product taxonomy.
+    if (type === 'view_listing') {
+      track('listing_view', payload);
+      try {
+        var savedMatch = JSON.parse(window.sessionStorage.getItem('swaapin_match_target') || 'null');
+        if (savedMatch && Number(savedMatch.target_id) === Number(ctx.listing_id)
+            && Date.now() - Number(savedMatch.at || 0) < 600000) {
+          track('match_view', {
+            object_type: 'listing', object_id: Number(ctx.listing_id),
+            meta: { source_listing_id: Number(savedMatch.source_listing_id || 0), engine: savedMatch.engine || 'unknown' },
+          });
+          window.sessionStorage.removeItem('swaapin_match_target');
+        }
+      } catch (e) { /* storage may be disabled */ }
+    }
   }
 
   // ─── ثبت کلیک روی کارت/لینک آگهی ───
@@ -125,6 +140,9 @@
         var payload = { object_type: 'listing', object_id: id };
         if (catId > 0) payload.category_id = catId;
         track('click_listing', payload);
+        try {
+          if (new URLSearchParams(window.location.search).has('q')) track('search_result_click', payload);
+        } catch (e) { /* malformed query string */ }
         return;
       }
     }

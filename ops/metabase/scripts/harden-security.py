@@ -21,6 +21,7 @@ private_names = {
     'birth_cert_image', 'selfie_image', 'bank_account', 'google_id',
     'phone', 'email', 'store_login', 'store_phone', 'api_key', 'token',
     'secret', 'access_token', 'refresh_token', 'otp', 'code',
+    'anon_id', 'session_key', 'dedupe_key', 'keywords', 'meta_json',
 }
 changed_fields = 0
 changed_tables = 0
@@ -28,11 +29,15 @@ metadata = api.get('/api/database/2/metadata')
 for table in metadata.get('tables', []):
     if table['name'] in private_tables:
         api.put(f"/api/table/{table['id']}", {'visibility_type': 'hidden'})
+        assert api.get(f"/api/table/{table['id']}").get('visibility_type') == 'hidden'
         changed_tables += 1
     for field in table.get('fields', []):
         name = field['name'].lower()
         if name in private_names or any(name.endswith('_' + suffix) for suffix in ('token', 'secret', 'password')):
             api.put(f"/api/field/{field['id']}", {'visibility_type': 'sensitive', 'data_sensitivity': 'PII'})
+            verified = api.get(f"/api/field/{field['id']}")
+            assert verified.get('visibility_type') == 'sensitive'
+            assert verified.get('data_sensitivity') == 'PII'
             changed_fields += 1
 
 for key in ('enable-public-sharing', 'enable-embedding'):

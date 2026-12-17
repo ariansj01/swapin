@@ -284,6 +284,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     'offer_id'     => $newOfferId,
                     'body'         => $offerBody,
                 ]);
+                behavior_record_business_event('offer_create', (int)$user['id'], 'offer', (int)$newOfferId, [
+                    'meta' => ['listing_id' => $id],
+                ]);
                 $offerSuccess = 'پیشنهاد ارسال شد! فروشنده مطلع می‌شود.';
                 if ((int)($_POST['as_group'] ?? 0) === 1 && multi_trade_enabled()) {
                     $res = multi_trade_request_on_offer($newOfferId, (int)$user['id']);
@@ -352,6 +355,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         } else {
             DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?,?)', [$user['id'], $id]);
             $isSaved = true;
+            behavior_record_business_event('listing_favorite', (int)$user['id'], 'listing', $id);
         }
     } elseif ($_POST['action'] === 'report_listing') {
         require_once __DIR__ . '/../includes/support.php';

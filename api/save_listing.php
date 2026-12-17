@@ -54,4 +54,5 @@ if ($existing) {
 }
 
 DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?, ?)', [$uid, $listingId]);
+behavior_record_business_event('listing_favorite', $uid, 'listing', $listingId);
 echo json_encode(['ok' => true, 'saved' => true]);

@@ -19,6 +19,13 @@ if (!function_exists('behavior_event_types')) {
             'click_listing', 'search', 'filter_apply',
             'save_listing', 'unsave_listing',
             'start_chat', 'send_offer', 'valuation_request', 'ai_turn',
+            // Version 1 product-funnel events. Historical names above stay valid.
+            'signup', 'login', 'listing_view', 'listing_create', 'listing_edit',
+            'listing_favorite', 'chat_start', 'match_impression', 'match_view', 'match_click',
+            'offer_view', 'offer_create', 'offer_accept', 'offer_reject',
+            'agreement_reached', 'transaction_start', 'transaction_complete',
+            'transaction_cancel', 'search_result_click',
+            'valuation_requested', 'valuation_completed', 'valuation_accepted',
         ];
     }
 }
@@ -46,13 +53,23 @@ if (!function_exists('behavior_ensure_tables')) {
                         `keywords` VARCHAR(255) DEFAULT NULL,
                         `event_value` DECIMAL(15,2) DEFAULT NULL,
                         `meta_json` JSON DEFAULT NULL,
+                        `event_version` SMALLINT UNSIGNED NOT NULL DEFAULT 1,
+                        `session_key` CHAR(64) DEFAULT NULL,
+                        `acquisition_source` VARCHAR(64) DEFAULT NULL,
+                        `acquisition_medium` VARCHAR(64) DEFAULT NULL,
+                        `acquisition_campaign` VARCHAR(64) DEFAULT NULL,
+                        `device_category` VARCHAR(16) DEFAULT NULL,
+                        `dedupe_key` CHAR(64) DEFAULT NULL,
                         `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
                         PRIMARY KEY (`id`),
                         KEY `idx_ue_user_time` (`user_id`,`created_at`),
                         KEY `idx_ue_anon_time` (`anon_id`,`created_at`),
                         KEY `idx_ue_type_time` (`event_type`,`created_at`),
                         KEY `idx_ue_object` (`object_type`,`object_id`),
-                        KEY `idx_ue_category` (`category_id`,`created_at`)
+                        KEY `idx_ue_category` (`category_id`,`created_at`),
+                        UNIQUE KEY `uq_user_events_dedupe_key` (`dedupe_key`),
+                        KEY `idx_user_events_session_time` (`session_key`,`created_at`),
+                        KEY `idx_user_events_source_time` (`acquisition_source`,`created_at`)
                     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                 ");
             }
@@ -148,9 +165,24 @@ if (!function_exists('behavior_normalize_event')) {
         $metaJson = null;
         $meta = $ev['meta'] ?? null;
         if (is_array($meta) && $meta) {
-            $encoded = json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
-            if ($encoded !== false && mb_strlen($encoded) <= 2000) {
-                $metaJson = $encoded;
+            // Only analytical IDs and fixed labels belong in the event stream.
+            // In particular, do not persist URLs, messages, credentials, or PII.
+            $safeMeta = [];
+            foreach (['listing_id', 'source_listing_id', 'offer_id'] as $key) {
+                if (isset($meta[$key]) && is_numeric($meta[$key])) {
+                    $safeMeta[$key] = max(0, (int)$meta[$key]);
+                }
+            }
+            foreach (['engine', 'role'] as $key) {
+                if (isset($meta[$key]) && is_string($meta[$key]) && preg_match('/^[a-z_]{1,32}$/', $meta[$key])) {
+                    $safeMeta[$key] = $meta[$key];
+                }
+            }
+            if ($safeMeta) {
+                $encoded = json_encode($safeMeta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
+                if ($encoded !== false && mb_strlen($encoded) <= 2000) {
+                    $metaJson = $encoded;
+                }
             }
         }
 
@@ -161,6 +193,26 @@ if (!function_exists('behavior_normalize_event')) {
 
         $value = $ev['value'] ?? null;
         $objectType = !empty($ev['object_type']) ? mb_substr((string)$ev['object_type'], 0, 20) : null;
+        $source = strtolower(trim((string)($ev['source'] ?? $_SESSION['acquisition_source'] ?? '')));
+        if ($source !== '' && !preg_match('/^[a-z0-9._-]{1,64}$/', $source)) {
+            $source = '';
+        }
+        $medium = strtolower(trim((string)($ev['medium'] ?? $_SESSION['acquisition_medium'] ?? '')));
+        if ($medium !== '' && !preg_match('/^[a-z0-9._-]{1,64}$/', $medium)) {
+            $medium = '';
+        }
+        $campaign = strtolower(trim((string)($ev['campaign'] ?? $_SESSION['acquisition_campaign'] ?? '')));
+        if ($campaign !== '' && !preg_match('/^[a-z0-9._-]{1,64}$/', $campaign)) {
+            $campaign = '';
+        }
+        $ua = strtolower((string)($_SERVER['HTTP_USER_AGENT'] ?? ''));
+        $device = str_contains($ua, 'tablet') || str_contains($ua, 'ipad') ? 'tablet'
+            : (str_contains($ua, 'mobile') || str_contains($ua, 'android') ? 'mobile' : 'desktop');
+        $dedupe = strtolower((string)($ev['dedupe_key'] ?? ''));
+        if (!preg_match('/^[a-f0-9]{64}$/', $dedupe)) {
+            $dedupe = null;
+        }
+        $sid = session_status() === PHP_SESSION_ACTIVE ? session_id() : '';
 
         return [
             'user_id'     => $userId,
@@ -174,7 +226,14 @@ if (!function_exists('behavior_normalize_event')) {
             'keywords'    => $keywords !== '' ? mb_substr($keywords, 0, 255) : null,
             'event_value' => ($value !== null && $value !== '' && is_numeric($value)) ? (float)$value : null,
             'meta_json'   => $metaJson,
-            'created_at'  => date('Y-m-d H:i:s'),
+            'event_version' => 1,
+            'session_key' => $sid !== '' ? hash('sha256', $sid) : null,
+            'acquisition_source' => $source !== '' ? $source : null,
+            'acquisition_medium' => $medium !== '' ? $medium : null,
+            'acquisition_campaign' => $campaign !== '' ? $campaign : null,
+            'device_category' => $device,
+            'dedupe_key' => $dedupe,
+            'created_at'  => gmdate('Y-m-d H:i:s'),
         ];
     }
 }
@@ -215,7 +274,8 @@ if (!function_exists('behavior_log_events')) {
         }
 
         try {
-            DB::query('INSERT INTO `user_events` (' . $colSql . ') VALUES ' . implode(', ', $groups), $params);
+            DB::query('INSERT INTO `user_events` (' . $colSql . ') VALUES ' . implode(', ', $groups)
+                . ' ON DUPLICATE KEY UPDATE id = id', $params);
         } catch (Throwable $e) {
             if (function_exists('swapin_debug_log')) {
                 swapin_debug_log('behavior-log-failed', ['error' => $e->getMessage()]);
@@ -240,6 +300,28 @@ if (!function_exists('behavior_track')) {
         }
         $data['event_type'] = $type;
         behavior_log_events([$data], $uid, $anon);
+    }
+}
+
+if (!function_exists('behavior_record_business_event')) {
+    /** Best-effort event after a successful server-side business action. */
+    function behavior_record_business_event(string $type, int $userId, string $objectType, int $objectId, array $data = []): void {
+        if ($userId <= 0 || $objectId <= 0 || behavior_is_bot() || behavior_optout()) {
+            return;
+        }
+        $data['event_type'] = $type;
+        $data['object_type'] = $objectType;
+        $data['object_id'] = $objectId;
+        // A lifecycle action is recorded once per entity and user, even after retries.
+        $oncePerEntity = [
+            'signup', 'listing_create', 'listing_favorite', 'offer_create',
+            'offer_accept', 'offer_reject', 'agreement_reached', 'transaction_start',
+            'transaction_complete', 'transaction_cancel', 'chat_start',
+        ];
+        if (!isset($data['dedupe_key']) && in_array($type, $oncePerEntity, true)) {
+            $data['dedupe_key'] = hash('sha256', 'v1|' . $type . '|' . $userId . '|' . $objectType . '|' . $objectId);
+        }
+        behavior_log_events([$data], $userId, (string)($_COOKIE['swapin_anon'] ?? ''));
     }
 }
 

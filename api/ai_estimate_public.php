@@ -57,6 +57,10 @@ $note   = trim((string)($fallback['note'] ?? ''));
 $geminiMessages = ai_pricing_build_gemini_messages($listing);
 $providers      = ai_pricing_client_providers($geminiMessages);
 
+// Request preparation succeeded. The actual client-side AI price is not yet a
+// server-verified valuation and must not be reported as a completed estimate.
+behavior_track('valuation_requested', ['object_type' => 'listing_draft', 'category_id' => $categoryId]);
+
 echo json_encode([
     'ok'          => true,
     'type'        => 'client_prepare',

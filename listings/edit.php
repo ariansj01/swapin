@@ -173,6 +173,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        behavior_record_business_event('listing_edit', $uid, 'listing', $id);
         header('Location: ' . listing_url($id, (string)($vals['title'] ?? '')) . '?edited=1');
         exit;
     }

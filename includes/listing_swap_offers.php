@@ -267,6 +267,9 @@ function listing_swap_offer_create(int $userId, int $targetListingId, string $me
         'offer_id'     => $offerId,
         'body'         => $message,
     ]);
+    behavior_record_business_event('offer_create', $userId, 'offer', $offerId, [
+        'meta' => ['listing_id' => $targetListingId],
+    ]);
 
     return [
         'ok'           => true,

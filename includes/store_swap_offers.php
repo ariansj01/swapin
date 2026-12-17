@@ -246,6 +246,10 @@ function store_swap_offer_create(int $userId, int $storeListingId, int $userList
 
         $pdo->commit();
 
+        behavior_record_business_event('offer_create', $userId, 'offer', (int)$offerId, [
+            'meta' => ['listing_id' => $storeListingId],
+        ]);
+
         return ['offer_id' => $offerId];
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) {
@@ -312,6 +316,9 @@ function store_swap_quick_listing_create(int $userId, array $input, ?array $file
         }
     }
 
+    behavior_record_business_event('listing_create', $userId, 'listing', (int)$listingId, [
+        'category_id' => $categoryId,
+    ]);
     return ['listing_id' => $listingId];
 }
 
@@ -391,6 +398,8 @@ function store_swap_offer_accept_counter(int $offerId, array $user): array {
     DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['listing_id']]);
     store_swap_offer_add_message($offerId, (int) $user['id'], 'پیشنهاد فروشگاه را پذیرفتم.', 'system');
 
+    behavior_record_business_event('offer_accept', (int)$user['id'], 'offer', $offerId);
+
     return ['ok' => true];
 }
 
@@ -412,6 +421,8 @@ function store_swap_offer_store_accept(int $offerId, array $storeUser, ?string $
         $message ?: 'فروشگاه پیشنهاد شما را پذیرفت.',
         'system'
     );
+
+    behavior_record_business_event('offer_accept', (int)$storeUser['id'], 'offer', $offerId);
 
     return ['ok' => true];
 }
@@ -440,6 +451,8 @@ function store_swap_offer_reject(int $offerId, array $user, ?string $reason = nu
         'offer_id'     => $offerId,
         'body'         => $body,
     ]);
+
+    behavior_record_business_event('offer_reject', (int)$user['id'], 'offer', $offerId);
 
     return ['ok' => true];
 }

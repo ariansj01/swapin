@@ -439,6 +439,7 @@ if (preg_match('#^listings/(\d+)/save$#', $path, $m) && $method === 'POST') {
         api_ok(['saved' => false]);
     }
     DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?, ?)', [(int)$user['id'], $listingId]);
+    behavior_record_business_event('listing_favorite', (int)$user['id'], 'listing', $listingId);
     api_ok(['saved' => true]);
 }
 
@@ -545,6 +546,9 @@ if ($path === 'listings' && $method === 'POST') {
         }
     } catch (Throwable) {
     }
+    behavior_record_business_event('listing_create', (int)$user['id'], 'listing', (int)$listingId, [
+        'category_id' => $categoryId,
+    ]);
     api_ok(['id' => (int)$listingId], 201);
 }
 
@@ -786,6 +790,9 @@ if ($path === 'store/listings' && $method === 'POST') {
     } catch (Throwable) {
     }
 
+    behavior_record_business_event('listing_create', (int)$store['id'], 'listing', (int)$listingId, [
+        'category_id' => $categoryId,
+    ]);
     api_ok([
         'id' => (int)$listingId,
         'store_id' => (int)$store['id'],
@@ -892,6 +899,7 @@ if (preg_match('#^store/listings/(\d+)$#', $path, $m)) {
                 'is_primary' => (bool)$img['is_primary'],
             ];
         }
+        behavior_record_business_event('listing_edit', $storeId, 'listing', $listingId);
         api_ok(['listing' => api_store_listing_detail($listing, $images)]);
     }
 

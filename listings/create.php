@@ -317,6 +317,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
             }
 
+            behavior_record_business_event('listing_create', (int)$user['id'], 'listing', (int)$listingId, [
+                'category_id' => (int)$vals['category_id'],
+            ]);
             // Redirect to success page
             header('Location: ' . APP_URL . '/listings/success?id=' . $listingId . ($attachClub > 0 ? '&club=' . $attachClub : ''));
             exit;
