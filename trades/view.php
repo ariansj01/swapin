@@ -484,7 +484,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'mt_pay_diff') {
         if ($multiRoom) {
             $res = multi_trade_pay_diff((int)$multiRoom['id'], $uid);
-            if (isset($res['error'])) $error = $res['error']; else $success = 'ماب‌تفاوت شما پرداخت شد.';
+            if (isset($res['error'])) $error = $res['error']; else $success = 'مابتفاوتشما پرداخت شد.';
         }
     } elseif ($action === 'mt_set_shipping') {
         $mtShipDate = parse_shipping_date_input(clean($_POST['shipping_date'] ?? ''));
@@ -913,8 +913,11 @@ echo '<link rel="stylesheet" href="' . APP_URL . '/src/css/secure-trade.css">' .
 .mt-btn--primary { background:#071A33; color:#fff; }
 .mt-btn--gold { background:#FFC928; color:#071A33; }
 .mt-btn--danger { background:#ffe9e6; color:#c0392b; }
-.mt-parties { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:14px 18px; width:100%; padding:12px 6px; }
-.mt-party { display:flex; flex-direction:row; align-items:center; gap:12px; text-align:right; background:#f7f9fc; border:1px solid #e6ebf3; border-radius:16px; padding:10px 16px; min-width:160px; box-shadow:0 2px 8px rgba(7,26,51,.04); }
+.mt-parties { display:flex; flex-wrap:nowrap; justify-content:flex-start; align-items:center; gap:14px 18px; width:100%; padding:12px 6px; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+.mt-parties::-webkit-scrollbar { height:6px; }
+.mt-parties::-webkit-scrollbar-thumb { background:#d5dce8; border-radius:3px; }
+.mt-parties::-webkit-scrollbar-track { background:transparent; }
+.mt-party { display:flex; flex-direction:row; align-items:center; gap:12px; text-align:right; background:#f7f9fc; border:1px solid #e6ebf3; border-radius:16px; padding:10px 16px; min-width:160px; flex:0 0 auto; box-shadow:0 2px 8px rgba(7,26,51,.04); }
 .mt-party__av { width:46px; height:46px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:18px; flex:0 0 auto; }
 .mt-party__name { font-size:14px; font-weight:800; color:#071A33; white-space:nowrap; }
 .mt-party__meta { font-size:11px; color:#6c7a92; margin-top:2px; }
@@ -976,7 +979,7 @@ render_user_panel_open($user, 'trades');
         <?php endif; ?>
       </button>
 
-      <?php if (!in_array((string)$trade['status'], ['completed', 'cancelled'], true) && !$multiRoom): ?>
+      <?php if (multi_trade_enabled() && !in_array((string)$trade['status'], ['completed', 'cancelled'], true) && !$multiRoom): ?>
       <form method="post" style="display:inline;">
         <?= csrf_field() ?>
         <input type="hidden" name="action" value="request_multi_trade">
@@ -1535,7 +1538,7 @@ render_user_panel_open($user, 'trades');
           <?php elseif ($tab === 'receive'): ?>
             <h3 class="trade-room__card-title"><i class="bi bi-check-circle"></i> دریافت و پایان</h3>
             <?php if (!$mtDiffSettled): ?>
-              <div class="trade-room__notice">ابتدا باید تسویه ماب‌تفاوت و مراحل قبلی تکمیل شود.</div>
+              <div class="trade-room__notice">ابتدا باید تسویه مابتفاوتو مراحل قبلی تکمیل شود.</div>
             <?php else: ?>
               <?php if ($mtCompleted): ?>
                 <div class="trade-room__notice" style="color:#128a4d; font-weight:700;">مبادله چندنفره با موفقیت تکمیل شد.</div>
@@ -1590,7 +1593,7 @@ render_user_panel_open($user, 'trades');
                             <option value="2">⭐⭐ 2</option>
                             <option value="1">⭐ 1</option>
                           </select>
-                          <textarea name="comment" rows="3" class="form-control" placeholder="نظر شما (اختیاری)"></textarea>
+                          <textarea name="comment" rows="1" class="form-control" placeholder="نظر شما (اختیاری)"></textarea>
                           <button type="submit" class="btn btn-primary">ثبت امتیاز</button>
                         </form>
                       <?php endif; ?>
@@ -1928,8 +1931,8 @@ render_user_panel_open($user, 'trades');
                     </div>
 
                     <div>
-                      <label class="form-label">نظر شما</label>
-                      <textarea name="comment" rows="4" class="form-control" placeholder="توضیح کوتاه درباره تجربه معامله"></textarea>
+                      <label class="form-label">نظر شما (اختیاری)</label>
+                      <textarea name="comment" rows="1" class="form-control" placeholder="توضیح کوتاه درباره تجربه معامله"></textarea>
                     </div>
 
                     <button type="submit" class="btn btn-primary">ثبت امتیاز</button>
@@ -1968,93 +1971,21 @@ render_user_panel_open($user, 'trades');
       <input type="hidden" name="action" value="select_payment_method">
       <?= csrf_field() ?>
       <h3 class="box-trade-room__title">تسویه اختلاف قیمت</h3>
-      <div class="box-trade-room__cards">
-        <label class="box-trade-room__card <?= $currentPaymentMethod === 'in_person' ? 'box-trade-room__card--selected' : '' ?>">
-          <input type="radio" name="payment_method" value="in_person" class="box-trade-room__radio" <?= $currentPaymentMethod === 'in_person' ? 'checked' : '' ?> <?= !$canChangePayment ? 'disabled' : '' ?>>
-          <div class="box-trade-room__card-icon">
-            <i class="bi bi-handbag"></i>
-          </div>
-          <div class="box-trade-room__card-content">
-            <h4>پرداخت در محل</h4>
-            <p>هنگام تحویل کالا</p>
-          </div>
-          <div class="box-trade-room__card-check">
-            <i class="bi bi-check-circle-fill"></i>
-          </div>
-        </label>
-        <label class="box-trade-room__card <?= $currentPaymentMethod === 'bnpl' ? 'box-trade-room__card--selected' : '' ?>">
-          <input type="radio" name="payment_method" value="bnpl" class="box-trade-room__radio" <?= $currentPaymentMethod === 'bnpl' ? 'checked' : '' ?> <?= !$canChangePayment ? 'disabled' : '' ?>>
-          <div class="box-trade-room__card-icon">
-            <i class="bi bi-calendar-check"></i>
-          </div>
-          <div class="box-trade-room__card-content">
-            <h4>پرداخت اقساط BNPL</h4>
-            <p>پرداخت در 4 قسط</p>
-          </div>
-          <div class="box-trade-room__card-check">
-            <i class="bi bi-check-circle-fill"></i>
-          </div>
-        </label>
-        <label class="box-trade-room__card <?= $currentPaymentMethod === 'cash' ? 'box-trade-room__card--selected' : '' ?>">
-          <input type="radio" name="payment_method" value="cash" class="box-trade-room__radio" <?= $currentPaymentMethod === 'cash' ? 'checked' : '' ?> <?= !$canChangePayment ? 'disabled' : '' ?>>
-          <div class="box-trade-room__card-icon">
-            <i class="bi bi-wallet2"></i>
-          </div>
-          <div class="box-trade-room__card-content">
-            <h4>پرداخت نقدی</h4>
-            <p>کم کردن از کیف پول</p>
-          </div>
-          <div class="box-trade-room__card-check">
-            <i class="bi bi-check-circle-fill"></i>
-          </div>
-        </label>
-      </div>
+      <select name="payment_method" class="form-control" <?= !$canChangePayment ? 'disabled' : '' ?>>
+        <option value="in_person" <?= $currentPaymentMethod === 'in_person' ? 'selected' : '' ?>>پرداخت در محل — هنگام تحویل کالا</option>
+        <option value="bnpl" <?= $currentPaymentMethod === 'bnpl' ? 'selected' : '' ?>>پرداخت اقساط BNPL — پرداخت در ۴ قسط</option>
+        <option value="cash" <?= $currentPaymentMethod === 'cash' ? 'selected' : '' ?>>پرداخت نقدی — کم کردن از کیف پول</option>
+      </select>
     </form>
     <form method="POST" class="send-metod" id="shippingMethodForm" <?= !$canChangeShipping ? 'data-disabled="true"' : '' ?>>
       <input type="hidden" name="action" value="select_shipping_method">
       <?= csrf_field() ?>
       <h3 class="box-trade-room__title">روش ارسال</h3>
-      <div class="box-trade-room__cards">
-        <label class="box-trade-room__card <?= $currentShippingMethod === 'courier' ? 'box-trade-room__card--selected' : '' ?>">
-          <input type="radio" name="shipping_method" value="courier" class="box-trade-room__radio" <?= $currentShippingMethod === 'courier' ? 'checked' : '' ?> <?= !$canChangeShipping ? 'disabled' : '' ?>>
-          <div class="box-trade-room__card-icon">
-            <i class="bi bi-motorcycle"></i>
-          </div>
-          <div class="box-trade-room__card-content">
-            <h4>پیک فوری</h4>
-            <p>ارسال سریع درون شهری</p>
-          </div>
-          <div class="box-trade-room__card-check">
-            <i class="bi bi-check-circle-fill"></i>
-          </div>
-        </label>
-        <label class="box-trade-room__card <?= $currentShippingMethod === 'post' ? 'box-trade-room__card--selected' : '' ?>">
-          <input type="radio" name="shipping_method" value="post" class="box-trade-room__radio" <?= $currentShippingMethod === 'post' ? 'checked' : '' ?> <?= !$canChangeShipping ? 'disabled' : '' ?>>
-          <div class="box-trade-room__card-icon">
-            <i class="bi bi-envelope-paper"></i>
-          </div>
-          <div class="box-trade-room__card-content">
-            <h4>پست پیشتاز</h4>
-            <p>ارسال به سراسر کشور</p>
-          </div>
-          <div class="box-trade-room__card-check">
-            <i class="bi bi-check-circle-fill"></i>
-          </div>
-        </label>
-        <label class="box-trade-room__card <?= $currentShippingMethod === 'swapin_secure' ? 'box-trade-room__card--selected' : '' ?>">
-          <input type="radio" name="shipping_method" value="swapin_secure" class="box-trade-room__radio" <?= $currentShippingMethod === 'swapin_secure' ? 'checked' : '' ?> <?= !$canChangeShipping ? 'disabled' : '' ?>>
-          <div class="box-trade-room__card-icon">
-            <i class="bi bi-shield-check"></i>
-          </div>
-          <div class="box-trade-room__card-content">
-            <h4>تحویل حضوری</h4>
-            <p>ارسال در محل</p>
-          </div>
-          <div class="box-trade-room__card-check">
-            <i class="bi bi-check-circle-fill"></i>
-          </div>
-        </label>
-      </div>
+      <select name="shipping_method" class="form-control" <?= !$canChangeShipping ? 'disabled' : '' ?>>
+        <option value="courier" <?= $currentShippingMethod === 'courier' ? 'selected' : '' ?>>پیک فوری — ارسال سریع درون شهری</option>
+        <option value="post" <?= $currentShippingMethod === 'post' ? 'selected' : '' ?>>پست پیشتاز — ارسال به سراسر کشور</option>
+        <option value="swapin_secure" <?= $currentShippingMethod === 'swapin_secure' ? 'selected' : '' ?>>تحویل حضوری — ارسال در محل</option>
+      </select>
     </form>
   </div>
   

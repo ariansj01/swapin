@@ -43,6 +43,7 @@ $vals = [
     'title'           => '',
     'description'     => '',
     'category_id'     => 0,
+    'subcategory_id'  => 0,
     'condition'       => 'good',
     'city'            => '',
     'latitude'        => '',
@@ -118,6 +119,19 @@ foreach ($catTreeByPar[0] ?? [] as $topRow) {
     }
 }
 
+// زیردسته‌ها به‌ازای هر دسته‌ی ریشه (برای انتخابگر زیردسته در ویزارد)
+$subcatMap = [];
+foreach ($catTreeByPar[0] ?? [] as $topRow) {
+    $rootId = (int)$topRow['id'];
+    foreach ($catTreeByPar[$rootId] ?? [] as $childRow) {
+        $subcatMap[$rootId][] = [
+            'id'   => (int)$childRow['id'],
+            'slug' => (string)$childRow['slug'],
+            'name' => category_label((string)$childRow['slug'], (string)$childRow['name']),
+        ];
+    }
+}
+
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify_or_fail();
@@ -132,6 +146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'title'           => clean($_POST['title']           ?? ''),
         'description'     => clean($_POST['description']     ?? ''),
         'category_id'     => (int)($_POST['category_id']     ?? 0),
+        'subcategory_id'  => (int)($_POST['subcategory_id']  ?? 0),
         'condition'       => clean($_POST['condition']       ?? 'good'),
         'city'            => clean($_POST['city']            ?? ''),
         'latitude'        => clean($_POST['latitude']        ?? ''),
@@ -162,6 +177,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (mb_strlen($vals['title']) > 200) $errors['title'] = 'عنوان باید کمتر از ۲۰۰ کاراکتر باشد';
     if (!$vals['category_id']) $errors['category_id'] = 'لطفا دسته‌بندی را انتخاب کنید';
     if ($vals['category_id'] && !wizard_validate_root_category_id($vals['category_id'])) $errors['category_id'] = 'دسته‌بندی انتخاب‌شده نامعتبر است';
+    if (!$vals['subcategory_id']) {
+        $errors['subcategory_id'] = 'لطفاً زیردسته را انتخاب کنید';
+    } elseif (!wizard_validate_subcategory_id($vals['subcategory_id'], (int)$vals['category_id'])) {
+        $errors['subcategory_id'] = 'زیردسته انتخاب‌شده نامعتبر است';
+    }
     if (!$vals['want_category_id'] && in_array($vals['listing_mode'], ['swap', 'both'], true)) {
         $errors['want_category_id'] = 'لطفاً دسته‌بندی درخواستی را انتخاب کنید';
     }
@@ -204,9 +224,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // برند/مدل/تیپ انتخاب‌شده از فهرست (سند معماری سئو — بخش ۱ و ۲)
         $catalogSel   = swaapin_catalog_selection_from_input((int) $vals['category_id'], $_POST);
         $listingAttrs = array_merge($listingAttrs, $catalogSel['attrs']);
+        // جزئیات اختصاصی زیردسته (گام «جزئیات آگهی»)
+        $subSlug   = swaapin_category_slug_by_id((int)$vals['subcategory_id']);
+        $detail    = category_detail_attrs_from_input($subSlug, $_POST);
+        $listingAttrs = array_merge($listingAttrs, $detail['attrs']);
+        if ($detail['condition'] !== null) {
+            $vals['condition'] = $detail['condition'];
+        }
         $listingId = DB::insert('listings', array_merge([
             'user_id'          => $user['id'],
             'category_id'      => $vals['category_id'],
+            'subcategory_id'   => $vals['subcategory_id'] ?: null,
             'want_category_id' => $vals['want_category_id'] ?: null,
             'title'            => $vals['title'],
             'description'      => $vals['description'],
@@ -316,10 +344,11 @@ if ($storeMode) {
         $stepLabels = [
           1 => 'هدف آگهی',
           2 => 'اطلاعات آگهی',
-          3 => 'جزئیات معامله',
-          4 => 'بررسی نهایی',
+          3 => 'جزئیات آگهی',
+          4 => 'جزئیات معامله',
+          5 => 'بررسی نهایی',
         ];
-        for ($i = 1; $i <= 4; $i++): ?>
+        for ($i = 1; $i <= 5; $i++): ?>
           <div class="stepper-step" data-step="<?= $i ?>" id="step-<?= $i ?>-indicator">
             <div class="stepper-circle">
               <i class="bi bi-check-lg" style="display: none;"></i>
@@ -448,25 +477,18 @@ if ($storeMode) {
             <div class="image-previews" id="wz-preview-grid"></div>
           </div>
 
-          <div class="wizard-form-row">
-            <div class="wizard-form-group">
-              <label class="wizard-form-label">دسته‌بندی *</label>
-              <?= render_wizard_category_picker((int)$vals['category_id'], true) ?>
-              <?php if (isset($errors['category_id'])): ?>
-              <div class="invalid-feedback" style="display:block"><?= h($errors['category_id']) ?></div>
-              <?php endif; ?>
-            </div>
-
-            <div class="wizard-form-group">
-              <label class="wizard-form-label" for="wz-condition">وضعیت کالا *</label>
-              <select name="condition" id="wz-condition" class="wizard-form-select">
-                <option value="new" <?= $vals['condition'] === 'new' ? 'selected' : '' ?>>نو</option>
-                <option value="like_new" <?= $vals['condition'] === 'like_new' ? 'selected' : '' ?>>مثل نو</option>
-                <option value="good" <?= $vals['condition'] === 'good' ? 'selected' : '' ?>>خوب</option>
-                <option value="fair" <?= $vals['condition'] === 'fair' ? 'selected' : '' ?>>متوسط</option>
-                <option value="poor" <?= $vals['condition'] === 'poor' ? 'selected' : '' ?>>خورده</option>
-              </select>
-            </div>
+          <div class="wizard-form-group">
+            <label class="wizard-form-label">دسته‌بندی و زیردسته *</label>
+            <?= render_wizard_category_picker((int)$vals['category_id'], false, 'category_id', 'cat-pick', 'wz-subcategory', (int)$vals['subcategory_id']) ?>
+            <select name="subcategory_id" id="wz-subcategory" class="wizard-form-select" style="display:none" tabindex="-1" aria-hidden="true">
+              <option value="">انتخاب زیردسته…</option>
+            </select>
+            <?php if (isset($errors['category_id'])): ?>
+            <div class="invalid-feedback" style="display:block"><?= h($errors['category_id']) ?></div>
+            <?php endif; ?>
+            <?php if (isset($errors['subcategory_id'])): ?>
+            <div class="invalid-feedback" style="display:block"><?= h($errors['subcategory_id']) ?></div>
+            <?php endif; ?>
           </div>
 
           <!-- برند / مدل / تیپ از فهرست (سند معماری سئو — بخش ۱ و ۲) -->
@@ -514,8 +536,22 @@ if ($storeMode) {
           <?= render_listing_type_fields($listingProviderType, listing_attrs_from_input($listingProviderType, $_POST ?? []), 'wizard', ['brand', 'model']) ?>
         </div>
 
-        <!-- Step 3: جزئیات معامله (داینامیک بر اساس هدف آگهی) -->
+        <!-- Step 3: جزئیات آگهی (داینامیک بر اساس زیردسته) -->
         <div class="wizard-step" data-step="3" id="step-3" style="display:none">
+          <h2 class="wizard-step-title">جزئیات آگهی</h2>
+          <p class="wizard-step-subtitle">مشخصات دقیق کالا را وارد کنید؛ این اطلاعات به تخمین دقیق‌تر قیمت کمک می‌کند.</p>
+          <div class="wz-cat-autofill" id="wz-cat-autofill" hidden>
+            <span class="wz-cat-autofill__spinner" aria-hidden="true"></span>
+            <span id="wz-cat-autofill-text">دستیار هوشمند در حال خواندن عنوان و توضیحات و پر کردن جزئیات…</span>
+          </div>
+          <div id="wz-cat-fields" class="wz-cat-fields"></div>
+          <p id="wz-cat-fields-empty" class="form-hint" style="display:none;font-size:.8125rem;color:var(--text-muted)">
+            برای این زیردسته فیلد ویژه‌ای ثبت نشده است؛ می‌توانید ادامه دهید.
+          </p>
+        </div>
+
+        <!-- Step 4: جزئیات معامله (داینامیک بر اساس هدف آگهی) -->
+        <div class="wizard-step" data-step="4" id="step-4" style="display:none">
 
           <!-- مسیر فروش: فقط قیمت فروش -->
           <div id="wz-sell-block" style="display:none">
@@ -604,15 +640,18 @@ if ($storeMode) {
         <input type="hidden" id="wz-custom-value" name="custom_value" value="<?= h($vals['custom_value']) ?>">
         <input type="hidden" id="wz-estimated-value" name="estimated_value" value="<?= h($vals['estimated_value'] ?: $suggestedValue) ?>">
 
-        <!-- Step 4: Review -->
-        <div class="wizard-step" data-step="4" id="step-4" style="display:none">
+        <!-- Step 5: Review -->
+        <div class="wizard-step" data-step="5" id="step-5" style="display:none">
           <div class="review-header">
             <h2 class="wizard-step-title" style="margin:0">بررسی نهایی</h2>
-            <div style="display:flex;gap:8px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
               <button type="button" class="edit-btn" onclick="goToStep(2)">
                 <i class="bi bi-pencil"></i> ویرایش اطلاعات
               </button>
-              <button type="button" class="edit-btn" id="wz-edit-deal-btn" onclick="goToStep(3)">
+              <button type="button" class="edit-btn" onclick="goToStep(3)">
+                <i class="bi bi-pencil"></i> ویرایش جزئیات آگهی
+              </button>
+              <button type="button" class="edit-btn" id="wz-edit-deal-btn" onclick="goToStep(4)">
                 <i class="bi bi-pencil"></i> ویرایش جزئیات معامله
               </button>
             </div>
@@ -645,9 +684,14 @@ if ($storeMode) {
               <p class="review-value" id="wz-review-category"></p>
             </div>
 
-            <div class="review-section">
+            <div class="review-section" id="wz-review-condition-section">
               <p class="review-label"><i class="bi bi-patch-check"></i> وضعیت کالا</p>
               <p class="review-value" id="wz-review-condition"></p>
+            </div>
+
+            <div class="review-section review-section--full" id="wz-review-details-section">
+              <p class="review-label"><i class="bi bi-list-check"></i> جزئیات آگهی</p>
+              <p class="review-value" id="wz-review-details"></p>
             </div>
 
             <div class="review-section">
@@ -708,53 +752,70 @@ if ($storeMode) {
   width: 100%; min-height: 36px; padding: 6px 12px;
   background: #fff; border: 1.5px solid #e5e7eb; border-radius: 10px;
   cursor: pointer; transition: all .15s ease; user-select: none;
+  font: inherit; text-align: right;
 }
 .cat-pick-trigger:hover { border-color: var(--primary,#0066FF); box-shadow: 0 0 0 3px rgba(0,102,255,.08); }
-.cat-pick-trigger.cat-pick-open { border-color: var(--primary,#0066FF); box-shadow: 0 0 0 3px rgba(0,102,255,.12); }
 .cat-pick-trigger[data-empty="1"] .cat-pick-trigger-label { color: #9ca3af; }
 .cat-pick-trigger[data-empty="0"] .cat-pick-trigger-label { color: #111827; font-weight: 600; }
 .cat-pick-trigger-icon { color: var(--primary,#0066FF); font-size: .9rem; flex-shrink: 0; }
 .cat-pick-trigger-label { flex: 1; text-align: right; font-size: .8125rem; }
-.cat-pick-trigger-caret { color: #6b7280; font-size: .75rem; transition: transform .2s ease; }
-.cat-pick-trigger.cat-pick-open .cat-pick-trigger-caret { transform: rotate(180deg); }
+.cat-pick-trigger-caret { color: #6b7280; font-size: .75rem; }
 
-.cat-pick-menu {
-  position: absolute; top: calc(100% + 6px); right: 0; left: 0;
-  z-index: 9999; display: none;
-  max-height: 480px; overflow-y: auto; overflow-x: visible;
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
-  padding: 6px; box-shadow: 0 12px 40px rgba(17,24,39,.12);
-  direction: rtl; columns: 2; column-gap: 2px;
+.cat-modal { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; }
+.cat-modal[hidden] { display: none; }
+body.cat-modal-open { overflow: hidden; }
+.cat-modal__backdrop { position: absolute; inset: 0; background: rgba(10,20,40,.45); }
+.cat-modal__dialog {
+  position: relative; z-index: 1; width: min(560px, 92vw); max-height: min(80vh, 620px);
+  background: #fff; border-radius: 16px; box-shadow: 0 24px 64px rgba(17,24,39,.28);
+  display: flex; flex-direction: column; overflow: hidden; direction: rtl;
 }
-.cat-pick-menu.show { display: block; }
-.wizard-form-row .cat-pick-menu { columns: 1; }
-@media (max-width: 640px) { .cat-pick-menu { columns: 1; } }
+.cat-modal__head { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid #eef0f3; }
+.cat-modal__title { flex: 1; text-align: center; font-weight: 800; font-size: .9375rem; color: #111827; }
+.cat-modal__back, .cat-modal__close {
+  width: 32px; height: 32px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #e5e7eb; border-radius: 9px; background: #fff; color: #374151; cursor: pointer; font-size: .8rem;
+}
+.cat-modal__back:hover, .cat-modal__close:hover { border-color: var(--primary,#0066FF); color: var(--primary,#0066FF); }
+.cat-modal__back[hidden] { display: none; }
+.cat-modal__body { padding: 12px; overflow-y: auto; }
+.cat-modal__grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.cat-modal__grid[hidden] { display: none; }
+.cat-modal__item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 10px 12px; border: 1.5px solid #eceef1; border-radius: 10px;
+  background: #fff; color: #1f2937; cursor: pointer; text-align: right; font: inherit; font-size: .875rem;
+  transition: all .12s ease;
+}
+.cat-modal__item:hover { border-color: var(--primary,#0066FF); background: rgba(0,102,255,.05); color: var(--primary,#0066FF); }
+.cat-modal__item.cat-pick-selected { border-color: var(--primary,#0066FF); background: rgba(0,102,255,.1); color: var(--primary,#0066FF); font-weight: 700; }
+.cat-modal__item .cat-pick-icon { color: #6b7280; font-size: .95rem; width: 20px; text-align: center; flex-shrink: 0; }
+.cat-modal__item:hover .cat-pick-icon, .cat-modal__item.cat-pick-selected .cat-pick-icon { color: inherit; }
+.cat-modal__item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-modal__chev { margin-inline-start: auto; opacity: .5; font-size: .7rem; }
 
-.cat-pick-menu .dropdown-item {
-  display: flex; align-items: center; gap: 8px;
-  padding: 8px 10px; border-radius: 8px; color: #1f2937;
-  font-size: .875rem; text-decoration: none; cursor: pointer;
-  break-inside: avoid; margin-bottom: 2px;
-  transition: background-color .1s ease;
+@media (max-width: 640px) {
+  .cat-modal__item { padding: 10px; font-size: .8125rem; }
 }
-.cat-pick-menu .dropdown-item:hover { background: rgba(0,102,255,.08); color: var(--primary,#0066FF); }
-.cat-pick-menu .cat-pick-selected { background: rgba(0,102,255,.12) !important; color: var(--primary,#0066FF) !important; font-weight: 700; }
-.cat-pick-menu .cat-pick-icon { color: #6b7280; font-size: .95rem; width: 20px; text-align: center; flex-shrink: 0; }
-.cat-pick-menu .cat-pick-chevron { margin-inline-start: auto; opacity: .55; font-size: .7rem; }
-.cat-pick-menu .dropdown-submenu { position: relative; break-inside: avoid; }
-.cat-pick-menu .dropdown-submenu > .dropdown-menu--sub {
-  position: absolute; top: -6px; right: calc(100% + 4px);
-  min-width: 240px; max-height: 460px; overflow-y: auto; overflow-x: visible;
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
-  padding: 6px; box-shadow: 0 12px 40px rgba(17,24,39,.12);
-  display: none; z-index: 10000;
-}
-.cat-pick-menu .dropdown-submenu:hover > .dropdown-menu--sub,
-.cat-pick-menu .dropdown-submenu:focus-within > .dropdown-menu--sub,
-.cat-pick-menu .dropdown-submenu.cat-pick-sub-open > .dropdown-menu--sub { display: block; }
 
 #wz-review-category { padding-right: 0; }
 .wizard-form-group.is-invalid .cat-pick-trigger { border-color: var(--danger,#ef4444) !important; box-shadow: 0 0 0 3px rgba(239,68,68,.08); }
+
+.wz-cat-autofill {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px; margin-bottom: var(--wizard-gap);
+  background: var(--wizard-accent-light, #eef2ff);
+  border: 1px solid rgba(0,102,255,.15); border-radius: 12px;
+  color: var(--primary, #0066FF); font-size: .8125rem; font-weight: 700;
+}
+.wz-cat-autofill[hidden] { display: none; }
+.wz-cat-autofill__spinner {
+  width: 16px; height: 16px; flex: 0 0 auto; border-radius: 50%;
+  border: 2px solid rgba(0,102,255,.25); border-top-color: var(--primary, #0066FF);
+  animation: ai-improve-spin .8s linear infinite;
+}
+.wz-cat-autofill.is-done { color: var(--success,#16a34a); background: #f0fdf4; border-color: rgba(22,163,74,.2); }
+.wz-cat-autofill.is-done .wz-cat-autofill__spinner { display: none; }
 
 </style>
 <link rel="stylesheet" href="<?= APP_URL ?>/src/css/listing-location.css?v=<?= filemtime(__DIR__ . '/../src/css/listing-location.css') ?>">
@@ -765,9 +826,16 @@ const STORE_MODE = <?= $storeMode ? 'true' : 'false' ?>;
 const IS_GUEST = <?= $isGuest ? 'true' : 'false' ?>;
 const DRAFT_KEY = <?= json_encode('swaapin_listing_draft_' . ($user ? 'u' . (int)$user['id'] : 'guest')) ?>;
 const DRAFT_KEY_GUEST = 'swaapin_listing_draft_guest';
+const SWAAPIN_SUBCATS = <?= json_encode($subcatMap ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+const SWAAPIN_CAT_SCHEMA = <?= json_encode(category_detail_schema(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+const SWAAPIN_SUBCAT_PRESELECT = <?= (int)($vals['subcategory_id'] ?? 0) ?>;
+const SWAAPIN_CONDITION_LABELS = <?= json_encode(swaapin_condition_options(), JSON_UNESCAPED_UNICODE) ?>;
 let currentStep = 1;
-const totalSteps = 4;
+const totalSteps = 5;
 let uploadedFiles = [];
+let catDetailState = {};
+let catDetailsFillKey = '';
+let catDetailsFillBusy = false;
 
 function syncUploadedFilesInput() {
   const input = document.getElementById('wz-images');
@@ -776,6 +844,214 @@ function syncUploadedFilesInput() {
   uploadedFiles.filter(Boolean).forEach(f => dt.items.add(f));
   input.files = dt.files;
   return dt.files.length;
+}
+
+// ── زیردسته‌ها و جزئیات اختصاصی آن ─────────────────────────────────────────
+function currentSubcategory() {
+  const sel = document.getElementById('wz-subcategory');
+  if (!sel || !sel.value) return null;
+  const opt = sel.options[sel.selectedIndex];
+  return { id: sel.value, slug: (opt && opt.dataset.slug) ? opt.dataset.slug : '' };
+}
+
+function currentDetailsSchema() {
+  const sub = currentSubcategory();
+  if (!sub || !sub.slug) return [];
+  return (SWAAPIN_CAT_SCHEMA || {})[sub.slug] || [];
+}
+
+function populateSubcategorySelect(rootId, preselectId) {
+  const sel = document.getElementById('wz-subcategory');
+  const wrap = document.getElementById('wz-subcategory-group');
+  if (!sel) return;
+  const items = (SWAAPIN_SUBCATS || {})[String(rootId)] || [];
+  sel.innerHTML = '';
+  const ph = document.createElement('option');
+  ph.value = '';
+  ph.textContent = items.length ? 'انتخاب زیردسته…' : 'زیردسته‌ای ثبت نشده';
+  sel.appendChild(ph);
+  items.forEach((it) => {
+    const o = document.createElement('option');
+    o.value = String(it.id);
+    o.dataset.slug = it.slug;
+    o.textContent = it.name;
+    sel.appendChild(o);
+  });
+  if (wrap) wrap.style.display = (items.length ? '' : 'none');
+  if (preselectId) sel.value = String(preselectId);
+  if (!items.length) catDetailState = {};
+  renderCategoryDetails();
+}
+
+function renderCategoryDetails() {
+  const box = document.getElementById('wz-cat-fields');
+  const empty = document.getElementById('wz-cat-fields-empty');
+  if (!box) return;
+  const schema = currentDetailsSchema();
+  box.innerHTML = '';
+  if (!schema.length) {
+    if (empty) empty.style.display = '';
+    updateButtons();
+    return;
+  }
+  if (empty) empty.style.display = 'none';
+
+  schema.forEach((f) => {
+    const name = 'cf_' + f.key;
+    const group = document.createElement('div');
+    group.className = 'wizard-form-group';
+
+    const label = document.createElement('label');
+    label.className = 'wizard-form-label';
+    label.setAttribute('for', name);
+    label.textContent = f.label + (f.required ? ' *' : '');
+    group.appendChild(label);
+
+    let input;
+    if (f.type === 'select') {
+      input = document.createElement('select');
+      input.className = 'wizard-form-select';
+      const ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = 'انتخاب کنید…';
+      input.appendChild(ph);
+      Object.keys(f.options || {}).forEach((v) => {
+        const o = document.createElement('option');
+        o.value = v;
+        o.textContent = f.options[v];
+        input.appendChild(o);
+      });
+    } else {
+      input = document.createElement('input');
+      input.type = (f.type === 'number') ? 'number' : 'text';
+      input.className = 'wizard-form-input';
+      if (f.placeholder) input.placeholder = f.placeholder;
+    }
+    input.id = name;
+    input.name = name;
+    if (f.required) input.required = true;
+    const saved = catDetailState[name];
+    if (saved !== undefined && saved !== null && saved !== '') input.value = saved;
+
+    const onChange = () => { catDetailState[name] = input.value; updateButtons(); };
+    input.addEventListener('input', onChange);
+    input.addEventListener('change', onChange);
+
+    group.appendChild(input);
+    box.appendChild(group);
+  });
+  updateButtons();
+}
+
+// ── پرکردن خودکار جزئیات با هوش مصنوعی از روی عنوان و توضیحات ──────────────
+function detailsFillSignature() {
+  const title = (document.getElementById('wz-title')?.value || '').trim();
+  const desc = (document.getElementById('wz-desc')?.value || '').trim();
+  const sub = currentSubcategory();
+  return [title, desc, sub ? sub.id : ''].join('|');
+}
+
+function normaliseDigits(str) {
+  return String(str)
+    .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+    .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+}
+
+function applyAiDetailValue(field, rawValue) {
+  const el = document.getElementById('cf_' + field.key);
+  if (!el) return false;
+  let value = String(rawValue == null ? '' : rawValue).trim();
+  if (value === '') return false;
+
+  if ((field.type || 'text') === 'select') {
+    const options = field.options || {};
+    if (options[value] === undefined) {
+      // ممکن است مدل برچسب فارسی برگردانده باشد، آن را به کلید گزینه نگاشت می‌کنیم.
+      const norm = (s) => normaliseDigits(s).replace(/[\s\u200c\u200f]+/g, '').trim();
+      const target = norm(value);
+      let matched = '';
+      Object.keys(options).forEach((k) => { if (norm(options[k]) === target) matched = k; });
+      if (!matched) return false;
+      value = matched;
+    }
+  } else if (field.type === 'number') {
+    value = normaliseDigits(value).replace(/[^\d.]/g, '');
+    if (value === '' || value === '.') return false;
+  }
+
+  el.value = value;
+  catDetailState['cf_' + field.key] = value;
+  return true;
+}
+
+function maybeAutoFillDetails(prevStep) {
+  if (prevStep !== 2) return;                       // فقط هنگام عبور از گام اطلاعات به گام جزئیات
+  if (IS_GUEST) return;                             // استخراج با هوش مصنوعی نیاز به ورود دارد
+  const schema = currentDetailsSchema();
+  if (!schema.length) return;
+  const title = (document.getElementById('wz-title')?.value || '').trim();
+  const desc = (document.getElementById('wz-desc')?.value || '').trim();
+  if (title.length < 5 && desc.length < 20) return;
+  const sig = detailsFillSignature();
+  if (sig === catDetailsFillKey || catDetailsFillBusy) return;
+  if (typeof swaapinAiFillDetailsFromBrowser !== 'function') return;
+
+  const sub = currentSubcategory();
+  if (!sub) return;
+
+  const appUrl = document.querySelector('meta[name="app-url"]')?.content || '';
+  const fd = new FormData();
+  fd.append('title', title);
+  fd.append('description', desc);
+  fd.append('category_id', document.getElementById('cat-pick-hidden')?.value || '');
+  fd.append('subcategory_id', sub.id);
+  if (typeof appendCsrf === 'function') appendCsrf(fd);
+
+  const box = document.getElementById('wz-cat-autofill');
+  const boxText = document.getElementById('wz-cat-autofill-text');
+  if (box) { box.hidden = false; box.classList.remove('is-done'); }
+  if (boxText) boxText.textContent = 'دستیار هوشمند در حال خواندن عنوان و توضیحات و پر کردن جزئیات…';
+  catDetailsFillBusy = true;
+
+  swaapinAiFillDetailsFromBrowser(appUrl, fd).then((fields) => {
+    catDetailsFillKey = sig;
+    if (!fields || !Object.keys(fields).length) return;
+    const applied = [];
+    schema.forEach((f) => {
+      if (!Object.prototype.hasOwnProperty.call(fields, f.key)) return;
+      const el = document.getElementById('cf_' + f.key);
+      if (el && String(el.value || '').trim() !== '') return; // مقدار واردشده کاربر را بازنویسی نکن
+      if (applyAiDetailValue(f, fields[f.key])) applied.push(f.label || f.key);
+    });
+    if (applied.length) {
+      updateButtons();
+      if (typeof showToast === 'function') {
+        showToast('دستیار هوشمند ' + applied.length + ' مورد را از روی متن آگهی پر کرد. می‌توانید ویرایش کنید.', 'success');
+      }
+    }
+  }).catch(() => {
+    /* بی‌صدا — کاربر می‌تواند دستی پر کند */
+  }).finally(() => {
+    catDetailsFillBusy = false;
+    if (box) box.hidden = true;
+  });
+}
+
+function initSubcategorySelect() {
+  const catHidden = document.getElementById('cat-pick-hidden');
+  const sel = document.getElementById('wz-subcategory');
+  if (!catHidden || !sel) return;
+
+  catHidden.addEventListener('change', () => {
+    catDetailState = {};
+    populateSubcategorySelect(catHidden.value, 0);
+  });
+  sel.addEventListener('change', renderCategoryDetails);
+
+  const rootId = parseInt(catHidden.value || '0', 10);
+  if (rootId > 0) {
+    populateSubcategorySelect(catHidden.value, SWAAPIN_SUBCAT_PRESELECT);
+  }
 }
 
 // ── هدف آگهی: معاوضه / فروش / فروش یا معاوضه ─────────────────────────────
@@ -809,6 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCatalogPicker();
   initWizardCategoryPicker('cat-pick');
   initWizardCategoryPicker('want-cat-pick');
+  initSubcategorySelect();
   initPriceInputs();
   initWizardSubmit();
   restoreWizardDraft();
@@ -818,90 +1095,120 @@ document.addEventListener('DOMContentLoaded', () => {
 
 function initWizardCategoryPicker(prefix) {
   prefix = prefix || 'cat-pick';
+  const picker = document.getElementById(prefix + '-picker');
   const trigger = document.getElementById(prefix + '-trigger');
-  const menu = document.getElementById(prefix + '-menu');
+  const modal = document.getElementById(prefix + '-modal');
   const labelEl = document.getElementById(prefix + '-label');
   const hiddenEl = document.getElementById(prefix + '-hidden');
-  if (!trigger || !menu) return;
+  const rootsWrap = document.getElementById(prefix + '-roots');
+  const subsWrap = document.getElementById(prefix + '-subs');
+  const backBtn = document.getElementById(prefix + '-back');
+  const titleEl = document.getElementById(prefix + '-title');
+  if (!trigger || !modal || !rootsWrap) return;
 
-  function closeMenu() {
-    menu.classList.remove('show');
-    trigger.classList.remove('cat-pick-open');
-    menu.querySelectorAll('.cat-pick-sub-open').forEach(el => el.classList.remove('cat-pick-sub-open'));
+  const twoStep = picker && picker.getAttribute('data-roots-only') === '0';
+  const subSelectId = picker ? (picker.getAttribute('data-sub-select') || '') : '';
+  const subSel = subSelectId ? document.getElementById(subSelectId) : null;
+  const baseTitle = twoStep ? 'انتخاب دسته اصلی' : 'انتخاب دسته‌بندی';
+
+  function openModal() {
+    showRoots();
+    modal.hidden = false;
+    document.body.classList.add('cat-modal-open');
   }
-  function openMenu() {
-    menu.classList.add('show');
-    trigger.classList.add('cat-pick-open');
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('cat-modal-open');
   }
+  function showRoots() {
+    if (subsWrap) { subsWrap.hidden = true; subsWrap.innerHTML = ''; }
+    rootsWrap.hidden = false;
+    if (backBtn) backBtn.hidden = true;
+    if (titleEl) titleEl.textContent = baseTitle;
+  }
+  function showSubs(rootId, rootName) {
+    const items = (SWAAPIN_SUBCATS || {})[String(rootId)] || [];
+    if (!subsWrap || !items.length) {
+      // زیردسته‌ای ثبت نشده؛ همان دسته اصلی انتخاب می‌شود
+      applySelection(rootId, rootName, '', '');
+      return;
+    }
+    subsWrap.innerHTML = '';
+    items.forEach((it) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-modal__item cat-modal__sub';
+      btn.setAttribute('data-sub-id', String(it.id));
+      btn.innerHTML = '<span class="cat-modal__item-label"></span>';
+      btn.querySelector('.cat-modal__item-label').textContent = it.name;
+      btn.addEventListener('click', () => applySelection(rootId, rootName, String(it.id), it.name));
+      subsWrap.appendChild(btn);
+    });
+    rootsWrap.hidden = true;
+    subsWrap.hidden = false;
+    if (backBtn) backBtn.hidden = false;
+    if (titleEl) titleEl.textContent = rootName;
+  }
+  function applySelection(rootId, rootName, subId, subName) {
+    if (hiddenEl) {
+      hiddenEl.value = rootId;
+      hiddenEl.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    // زیردسته در سلکت پنهان ذخیره می‌شود تا سایر منطق‌ها دست‌نخورده بمانند
+    if (subSel) {
+      subSel.value = subId || '';
+      subSel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    const full = subName ? (rootName + ' › ' + subName) : rootName;
+    if (labelEl && full) {
+      labelEl.textContent = full;
+      trigger.setAttribute('data-empty', '0');
+    }
+    rootsWrap.querySelectorAll('.cat-pick-selected').forEach(el => el.classList.remove('cat-pick-selected'));
+    const rootBtn = rootsWrap.querySelector('.cat-modal__root[data-cat-id="' + rootId + '"]');
+    if (rootBtn) rootBtn.classList.add('cat-pick-selected');
+    closeModal();
+    updateButtons();
+  }
+
+  // متد سراسری برای بازگردانی پیش‌نویس ذخیره‌شده
+  window.__swaapinCatPickers = window.__swaapinCatPickers || {};
+  window.__swaapinCatPickers[prefix] = {
+    setCategory(rootId, subId) {
+      rootId = String(rootId || '');
+      subId = String(subId || '');
+      if (!rootId) return;
+      const rootBtn = rootsWrap.querySelector('.cat-modal__root[data-cat-id="' + rootId + '"]');
+      const rootName = rootBtn ? (rootBtn.getAttribute('data-cat-name') || '') : '';
+      applySelection(rootId, rootName, subId, '');
+      if (subSel && subId) {
+        const subName = subSel.selectedOptions?.[0]?.textContent || '';
+        if (labelEl && subName) labelEl.textContent = rootName ? (rootName + ' › ' + subName) : subName;
+      }
+    }
+  };
 
   trigger.addEventListener('click', (e) => {
     e.stopPropagation();
-    if (menu.classList.contains('show')) closeMenu(); else openMenu();
+    if (modal.hidden) openModal(); else closeModal();
+  });
+  modal.querySelectorAll('[data-cat-close]').forEach(el => {
+    el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); closeModal(); });
+  });
+  if (backBtn) backBtn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); showRoots(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
   });
 
-  document.addEventListener('click', (e) => {
-    if (!menu.classList.contains('show')) return;
-    if (!menu.contains(e.target) && !trigger.contains(e.target)) closeMenu();
-  });
-
-  // Touch support for submenus
-  menu.querySelectorAll('.cat-pick-parent').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      if (window.matchMedia('(hover: none)').matches || 'ontouchstart' in window) {
-        e.preventDefault();
-        e.stopPropagation();
-        const sub = btn.closest('.dropdown-submenu');
-        if (sub) {
-          const isOpen = sub.classList.contains('cat-pick-sub-open');
-          menu.querySelectorAll('.cat-pick-sub-open').forEach(el => {
-            if (el !== sub) el.classList.remove('cat-pick-sub-open');
-          });
-          if (!isOpen) sub.classList.add('cat-pick-sub-open');
-          else sub.classList.remove('cat-pick-sub-open');
-        }
+  rootsWrap.querySelectorAll('.cat-modal__root').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const rootId = btn.getAttribute('data-cat-id');
+      const rootName = btn.getAttribute('data-cat-name') || '';
+      if (twoStep && btn.getAttribute('data-has-kids') === '1') {
+        showSubs(rootId, rootName);
+      } else {
+        applySelection(rootId, rootName, '', '');
       }
-    });
-  });
-
-  // Leaf selection
-  menu.querySelectorAll('.cat-pick-leaf').forEach(leaf => {
-    leaf.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const catId = leaf.getAttribute('data-cat-id');
-      const catLabel = leaf.getAttribute('data-cat-label');
-      let fullPath = catLabel;
-      // Build path from ancestors' text
-      const parents = [];
-      let el = leaf.parentElement;
-      let safety = 10;
-      while (el && safety-- > 0) {
-        const sub = el.closest('.dropdown-submenu');
-        if (!sub) break;
-        const parentLink = sub.querySelector(':scope > .cat-pick-parent');
-        if (parentLink) {
-          const icon = parentLink.querySelector('.cat-pick-icon');
-          let txt = parentLink.textContent.trim().replace(/\s+/g, ' ');
-          if (icon) txt = txt.replace(icon.textContent.trim(), '').trim();
-          txt = txt.replace('‹', '').replace('›', '').trim();
-          parents.unshift(txt);
-        }
-        el = sub.parentElement;
-      }
-      if (parents.length) fullPath = parents.join(' › ') + ' › ' + catLabel;
-
-      if (hiddenEl) {
-        hiddenEl.value = catId;
-        // Trigger change event for validation
-        hiddenEl.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-      if (labelEl) {
-        labelEl.textContent = fullPath;
-        trigger.setAttribute('data-empty', '0');
-      }
-      menu.querySelectorAll('.cat-pick-selected').forEach(el => el.classList.remove('cat-pick-selected'));
-      leaf.classList.add('cat-pick-selected');
-      closeMenu();
-      updateButtons();
     });
   });
 }
@@ -949,20 +1256,31 @@ function runWizardAiPricing() {
   const titleEl = document.getElementById('wz-title');
   const descEl = document.getElementById('wz-desc');
   const catEl = document.getElementById('cat-pick-hidden');
-  const condEl = document.getElementById('wz-condition');
+  const condEl = document.getElementById('cf_condition');
   const sellSuggestedInput = document.getElementById('wz-sell-suggested-price');
   const swapSuggestedInput = document.getElementById('wz-swap-suggested-price');
   const suggestedHiddenInput = document.getElementById('wz-suggested-value');
   const selectedHiddenInput = document.getElementById('wz-estimated-value');
   const customHiddenInput = document.getElementById('wz-custom-value');
-  if (!titleEl || !descEl || !catEl || !condEl || !suggestedHiddenInput) return;
+  if (!titleEl || !descEl || !catEl || !suggestedHiddenInput) return;
   if (typeof swaapinAiValuateFromBrowser !== 'function') return;
 
   const title = titleEl.value.trim();
   const desc = descEl.value.trim();
   const catId = catEl.value;
-  const cond = condEl.value;
-  const key = title + '|' + desc + '|' + catId + '|' + cond;
+  const cond = condEl ? (condEl.value || 'good') : 'good';
+  const sub = currentSubcategory();
+  const details = {};
+  currentDetailsSchema().forEach((f) => {
+    if (f.key === 'condition' || f.column === 'condition') return;
+    const el = document.getElementById('cf_' + f.key);
+    if (!el) return;
+    const v = String(el.value || '').trim();
+    if (v === '') return;
+    details[f.label] = (f.type === 'select' && f.options && f.options[v] !== undefined) ? f.options[v] : v;
+  });
+  const detailsJson = JSON.stringify(details);
+  const key = title + '|' + desc + '|' + catId + '|' + (sub ? sub.id : '') + '|' + cond + '|' + detailsJson;
   if (key === aiPricingKey || aiPricingBusy) return;
   if (title.length < 5 || desc.length < 20 || !(Number(catId) > 0)) return;
 
@@ -972,6 +1290,8 @@ function runWizardAiPricing() {
   fd.append('description', desc);
   fd.append('condition', cond);
   fd.append('category_id', catId);
+  if (sub) fd.append('subcategory_id', sub.id);
+  fd.append('details', detailsJson);
   if (typeof appendCsrf === 'function') appendCsrf(fd);
 
   aiPricingBusy = true;
@@ -1020,7 +1340,6 @@ function runWizardAiPricing() {
 
 function initInfoFields() {
   const catHidden = document.getElementById('cat-pick-hidden');
-  const condSelect = document.getElementById('wz-condition');
   const cityInput = document.getElementById('wz-city');
   const locationPicker = document.querySelector('.listing-location-picker');
   if (catHidden && typeof MutationObserver !== 'undefined') {
@@ -1028,7 +1347,6 @@ function initInfoFields() {
     obs.observe(catHidden, { attributes: true, attributeFilter: ['value'] });
   }
   document.addEventListener('change', () => updateButtons());
-  if (condSelect) condSelect.addEventListener('change', updateButtons);
   if (cityInput) cityInput.addEventListener('change', updateButtons);
   locationPicker?.addEventListener('listing-location-change', updateButtons);
 }
@@ -1201,7 +1519,7 @@ function initAiImproveButtons() {
       fd.append('field', field);
       fd.append('text', value);
       fd.append('title', document.getElementById('wz-title')?.value.trim() || '');
-      fd.append('condition', document.getElementById('wz-condition')?.value || 'good');
+      fd.append('condition', document.getElementById('cf_condition')?.value || 'good');
       const catLabelEl = document.getElementById('cat-pick-label');
       const catLabelText = catLabelEl ? (catLabelEl.textContent || '').trim() : '';
       if (catLabelText && !catLabelText.includes('انتخاب دسته‌بندی')) {
@@ -1360,13 +1678,25 @@ function restoreWizardDraft() {
     }
   });
 
-  // بازسازی برچسب دسته‌بندی‌های انتخاب‌شده
-  [['cat-pick', 'category_id'], ['want-cat-pick', 'want_category_id']].forEach(([prefix, field]) => {
+  // بازسازی برچسب و انتخاب دسته‌بندی‌ها
+  [['cat-pick', 'category_id', 'subcategory_id'], ['want-cat-pick', 'want_category_id', '']].forEach(([prefix, field, subField]) => {
     const catId = String(data[field] || '').replace(/["\\]/g, '');
     if (!catId) return;
-    const leaf = document.querySelector('#' + prefix + '-menu .cat-pick-leaf[data-cat-id="' + catId + '"]');
-    if (leaf) leaf.click();
+    const subId = subField ? String(data[subField] || '').replace(/["\\]/g, '') : '';
+    const picker = window.__swaapinCatPickers && window.__swaapinCatPickers[prefix];
+    if (picker) picker.setCategory(catId, subId);
   });
+
+  // جزئیات اختصاصی زیردسته
+  const subSel = document.getElementById('wz-subcategory');
+  const rootId = String(data['category_id'] || '').replace(/["\\]/g, '');
+  if (subSel && rootId) {
+    catDetailState = {};
+    Object.keys(data).forEach((k) => {
+      if (k.indexOf('cf_') === 0 && data[k] !== undefined) catDetailState[k] = data[k];
+    });
+    renderCategoryDetails();
+  }
 
   ['wz-title', 'wz-desc'].forEach(id => {
     const el = document.getElementById(id);
@@ -1443,9 +1773,10 @@ function showWizardError(msg) {
 function validateCurrentStepWithMessage() {
   const stepMessages = {
     1: 'هدف آگهی را انتخاب کنید.',
-    2: 'عنوان و توضیحات، تصاویر، دسته‌بندی، وضعیت، شهر و موقعیت جغرافیایی را کامل کنید.',
-    3: 'اطلاعات معامله (قیمت یا کالای موردنظر) را کامل کنید.',
-    4: 'قبل از انتشار آگهی، اطلاعات را بررسی کنید.'
+    2: 'عنوان و توضیحات، تصاویر، دسته‌بندی، زیردسته، شهر و موقعیت جغرافیایی را کامل کنید.',
+    3: 'جزئیات لازم کالا را کامل کنید.',
+    4: 'اطلاعات معامله (قیمت یا کالای موردنظر) را کامل کنید.',
+    5: 'قبل از انتشار آگهی، اطلاعات را بررسی کنید.'
   };
 
   if (!validateCurrentStep()) {
@@ -1466,17 +1797,28 @@ function validateCurrentStep() {
       const desc = document.getElementById('wz-desc').value.trim();
       const hasImage = uploadedFiles.filter(Boolean).length > 0;
       const catId = document.getElementById('cat-pick-hidden')?.value || '';
+      const subId = document.getElementById('wz-subcategory')?.value || '';
       const city = document.getElementById('wz-city').value.trim();
       const lat = document.getElementById('wz-latitude').value.trim();
       const lng = document.getElementById('wz-longitude').value.trim();
       const neighborhood = document.getElementById('wz-neighborhood-hidden')?.value.trim()
         || document.getElementById('wz-neighborhood')?.value.trim()
         || document.getElementById('wz-neighborhood-text')?.value.trim();
-      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!city && !!lat && !!lng && !!neighborhood
+      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!subId && !!city && !!lat && !!lng && !!neighborhood
         && (typeof window.swaapinCatalogValid !== 'function' || window.swaapinCatalogValid());
     }
 
     case 3: {
+      const schema = currentDetailsSchema();
+      for (const f of schema) {
+        if (!f.required) continue;
+        const el = document.getElementById('cf_' + f.key);
+        if (!el || !String(el.value || '').trim()) return false;
+      }
+      return true;
+    }
+
+    case 4: {
       const mode = STORE_MODE ? 'both' : getDealType();
       const needSell = (mode === 'sell' || mode === 'both');
       const needSwap = (mode === 'swap' || mode === 'both');
@@ -1491,7 +1833,7 @@ function validateCurrentStep() {
       return true;
     }
 
-    case 4:
+    case 5:
       return true;
 
     default:
@@ -1501,6 +1843,7 @@ function validateCurrentStep() {
 
 function goToStep(step) {
   if (step < 1 || step > totalSteps) return;
+  const prevStep = currentStep;
 
   if (step === 2) {
     setTimeout(() => {
@@ -1521,11 +1864,16 @@ function goToStep(step) {
   updateButtons();
   
   if (step === 3) {
+    renderCategoryDetails();
+    maybeAutoFillDetails(prevStep);
+  }
+
+  if (step === 4) {
     applyDealType();
     runWizardAiPricing();
   }
 
-  if (step === 4) {
+  if (step === 5) {
     populateReview();
   }
 }
@@ -1594,14 +1942,41 @@ function populateReview() {
 
   const catLabel = document.getElementById('cat-pick-label');
   const catHidden = document.getElementById('cat-pick-hidden');
+  const catText = (catHidden?.value && catLabel?.textContent) ? catLabel.textContent.trim() : '';
   document.getElementById('wz-review-category').textContent =
-    (catHidden?.value && catLabel?.textContent && catLabel.textContent !== 'انتخاب دسته‌بندی…')
-      ? catLabel.textContent
-      : 'انتخاب نشده';
+    (catText && !catText.includes('انتخاب')) ? catText : 'انتخاب نشده';
 
-  const condSelect = document.getElementById('wz-condition');
-  const condLabels = { 'new' : 'نو', 'like_new' : 'مثل نو', 'good' : 'خوب', 'fair' : 'متوسط', 'poor' : 'خورده'};
-  document.getElementById('wz-review-condition').textContent = condLabels[condSelect.value];
+  const schema = currentDetailsSchema();
+  const condField = schema.find((f) => (f.column === 'condition') || f.key === 'condition');
+  const condSection = document.getElementById('wz-review-condition-section');
+  const condEl = document.getElementById('cf_condition');
+  if (condField && condEl && condEl.value) {
+    condSection.style.display = '';
+    document.getElementById('wz-review-condition').textContent =
+      (SWAAPIN_CONDITION_LABELS && SWAAPIN_CONDITION_LABELS[condEl.value]) || condEl.value;
+  } else {
+    condSection.style.display = 'none';
+  }
+
+  const detailsSection = document.getElementById('wz-review-details-section');
+  const detailsEl = document.getElementById('wz-review-details');
+  const parts = [];
+  schema.forEach((f) => {
+    if (f.key === 'condition' || f.column === 'condition') return;
+    const el = document.getElementById('cf_' + f.key);
+    if (!el) return;
+    const val = String(el.value || '').trim();
+    if (val === '') return;
+    const display = (f.type === 'select' && f.options && f.options[val] !== undefined) ? f.options[val] : val;
+    parts.push(f.label + ': ' + display);
+  });
+  if (parts.length) {
+    detailsSection.style.display = '';
+    detailsEl.textContent = parts.join(' • ');
+  } else {
+    detailsSection.style.display = 'none';
+    detailsEl.textContent = '';
+  }
 
   const cityVal = document.getElementById('wz-city').value;
   document.getElementById('wz-review-city').textContent = cityVal || 'نامشخص';

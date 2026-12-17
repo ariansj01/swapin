@@ -42,6 +42,22 @@ define('WELCOME_BONUS',     10000000);
 define('PLATFORM_FEE_RATE', 0.01); // ۱٪ کارمزد روی معاملات موفق
 define('STORE_LISTING_BONUS', 50);  // سقف اضافه برای فروشگاه‌ها
 
+// ─── Feature Flags (فازبندی UX) ────────────────────────────────────────────
+// امکانات پیشرفته به‌صورت موقت خاموش‌اند تا کاربر تازه‌وارد ابتدا «ثبت آگهی» و
+// «معامله ساده» را تجربه کند. برای فعال‌سازی مجدد، مقدار را true کنید.
+define('FEATURE_CLUBS',       false); // کلاب‌ها
+define('FEATURE_MULTI_TRADE', false); // مبادله چندنفره (اتاق گروهی)
+
+if (!function_exists('swaapin_feature_enabled')) {
+    function swaapin_feature_enabled(string $key): bool {
+        return match ($key) {
+            'clubs'       => FEATURE_CLUBS,
+            'multi_trade' => FEATURE_MULTI_TRADE,
+            default       => false,
+        };
+    }
+}
+
 // ─── APP_URL (Production: fail-fast on missing) ────────────────────────────
 $_swapinAppUrl = getenv('SWAPIN_APP_URL');
 if ($_swapinAppUrl === false || $_swapinAppUrl === '') {
@@ -128,6 +144,7 @@ define('DB_CHAR', 'utf8mb4');
 unset($_swapinDbHost, $_swapinDbName, $_swapinDbUser, $_swapinDbPass);
 
 require_once __DIR__ . '/security.php';
+require_once __DIR__ . '/page_cache.php';
 send_security_headers();
 
 // ─── Session ───────────────────────────────────────────────────────────────
@@ -323,6 +340,9 @@ if ($shouldMigrate) {
     }
     if (!in_array('permissions', $usersColumns)) {
         DB::query('ALTER TABLE `users` ADD COLUMN `permissions` JSON DEFAULT NULL AFTER `role`');
+    }
+    if (!in_array('tour_seen_at', $usersColumns)) {
+        DB::query('ALTER TABLE `users` ADD COLUMN `tour_seen_at` DATETIME DEFAULT NULL COMMENT "زمان مشاهده تور معرفی داشبورد" AFTER `updated_at`');
     }
     if (!db_has_index('users', 'uq_google_id')) {
         DB::query('ALTER TABLE `users` ADD UNIQUE KEY `uq_google_id` (`google_id`)');
@@ -663,6 +683,13 @@ if ($shouldMigrate) {
             swapin_debug_log('migration-error-listing-attrs', ['msg' => $e->getMessage()]);
         }
     }
+    if (!in_array('subcategory_id', $listingsColumns)) {
+        try {
+            DB::query("ALTER TABLE `listings` ADD COLUMN `subcategory_id` INT UNSIGNED DEFAULT NULL COMMENT 'Leaf category (categories.id child of category_id)' AFTER `category_id`");
+        } catch (Throwable $e) {
+            swapin_debug_log('migration-error-listing-subcategory-id', ['msg' => $e->getMessage()]);
+        }
+    }
     if (!in_array('brand_id', $listingsColumns)) {
         try {
             DB::query("ALTER TABLE `listings` ADD COLUMN `brand_id` INT UNSIGNED DEFAULT NULL COMMENT 'catalog_nodes brand node' AFTER `listing_attrs`");
@@ -703,6 +730,15 @@ if ($shouldMigrate) {
             DB::query("ALTER TABLE `listings` ADD COLUMN `status_changed_at` DATETIME DEFAULT NULL COMMENT 'When status last changed away from active (SEO 30-day window, Q17)' AFTER `status`");
         } catch (Throwable $e) {
             swapin_debug_log('migration-error-listing-status-changed-at', ['msg' => $e->getMessage()]);
+        }
+    }
+    // منبع آگهی (سند موجودی واقعی): user = کاربر واقعی، import = آگهی نمونه/ایمپورتی (seed).
+    // آگهی seed در «موجودی واقعی» صفحات، آستانهٔ ایندکس و سایت‌مپ شمرده نمی‌شود.
+    if (!in_array('source', $listingsColumns)) {
+        try {
+            DB::query("ALTER TABLE `listings` ADD COLUMN `source` VARCHAR(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'user' COMMENT 'Listing origin: user|import (seed)' AFTER `status`");
+        } catch (Throwable $e) {
+            swapin_debug_log('migration-error-listing-source', ['msg' => $e->getMessage()]);
         }
     }
     // نگاشت ریدایرکت ۳۰۱ تأییدشدهٔ آگهی‌های غیرفعال (سند — Q17): آگهی → مقصد ۲۰۰ ایندکس‌پذیر.
@@ -2254,7 +2290,7 @@ function listing_slug(string $title): string {
         'store', 'orders', 'chat', 'store-offers', 'shops', 'search', 'shop', 'support', 'pwa', 'ai-lab', 'sep',
         'iso', 'listing', 'listings', 'auth', 'page', 'src', 'css', 'js', 'assets', 'scripts', 'ops', 'blog',
         'v', 's', 'list', 'iran', 'new', 'app', 'index', 'profile', 'dashboard', 'trades', 'wallet', 'sitemap',
-        'clubs', 'club', 'community',
+        'clubs', 'club', 'community', 'services',
     ];
 
     if ($title === '' || in_array($title, $reserved, true) || ctype_digit($title)) {
@@ -2649,6 +2685,7 @@ function timeago(string $datetime): string {
 }
 
 require_once __DIR__ . '/i18n.php';
+require_once __DIR__ . '/category_fields.php';
 require_once __DIR__ . '/discounts.php';
 require_once __DIR__ . '/listing_validator.php';
 require_once __DIR__ . '/kyc_service.php';
@@ -2847,6 +2884,7 @@ require_once __DIR__ . '/listing_freshness.php';
 require_once __DIR__ . '/listing_nearby.php';
 require_once __DIR__ . '/locations.php';
 require_once __DIR__ . '/catalog.php';
+require_once __DIR__ . '/site_settings.php';
 require_once __DIR__ . '/listing_swap_suggestions.php';
 require_once __DIR__ . '/listing_swap_feedback.php';
 require_once __DIR__ . '/listing_swap_offers.php';

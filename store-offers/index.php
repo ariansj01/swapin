@@ -21,9 +21,9 @@ render_navbar($user);
   <div class="ex-container">
 
     <div class="ex-header">
-      <a href="<?= APP_URL ?>/dashboard" class="ex-header__back">
+      <a href="<?= APP_URL ?>/my" class="ex-header__back">
         <i class="bi bi-arrow-right"></i>
-        بازگشت به داشبورد
+        بازگشت
       </a>
       <div class="ex-header__row">
         <div>

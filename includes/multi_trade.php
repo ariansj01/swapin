@@ -16,10 +16,22 @@ const MT_ROOM_MAX = 5;
 
 // فلوی ساده‌شده‌ی ۴ مرحله‌ای مبادله چندنفره
 const MT_STEP_PREPARE  = 'prepare';  // مرحله ۱: کارمزد + پذیرش قرارداد (با یک اقدام)
-const MT_STEP_DIFF     = 'diff';     // مرحله ۲: تسویه ماب‌تفاوت (در صورت وجود اختلاف)
+const MT_STEP_DIFF     = 'diff';     // مرحله ۲: تسویه مابتفاوت(در صورت وجود اختلاف)
 const MT_STEP_SHIPPING = 'shipping'; // مرحله ۳: ارسال (تاریخ/ساعت/روش + کد رهگیری)
 const MT_STEP_RECEIVE  = 'receive';  // مرحله ۴: تأیید دریافت + امتیاز اختیاری
 const MT_STEP_DONE     = 'done';
+
+/**
+ * وضعیت فعال/غیرفعال بودن قابلیت مبادله چندنفره.
+ * با غیرفعال بودن، هیچ اتاق گروهی جدیدی ساخته یا نمایش داده نمی‌شود؛
+ * معامله دو‌نفره (اتاق امن) دست‌نخورده باقی می‌ماند.
+ */
+if (!function_exists('multi_trade_enabled')) {
+    function multi_trade_enabled(): bool
+    {
+        return swaapin_feature_enabled('multi_trade');
+    }
+}
 
 function multi_trade_room_url(int $roomId): string
 {
@@ -348,6 +360,9 @@ function multi_trade_open_room_for_user(int $userId): ?array
 function multi_trade_open_rooms_by_owner(): array
 {
     static $map = null;
+    if (!multi_trade_enabled()) {
+        return [];
+    }
     if ($map !== null) {
         return $map;
     }
@@ -387,6 +402,9 @@ function multi_trade_room_for_owner(int $userId): ?int
 function multi_trade_open_rooms_by_listing(): array
 {
     static $map = null;
+    if (!multi_trade_enabled()) {
+        return [];
+    }
     if ($map !== null) {
         return $map;
     }
@@ -420,6 +438,9 @@ function multi_trade_open_rooms_by_listing(): array
  */
 function multi_trade_rooms_for_user(int $userId): array
 {
+    if (!multi_trade_enabled()) {
+        return [];
+    }
     if (!db_has_table('multi_trade_rooms')) {
         return [];
     }
@@ -463,6 +484,9 @@ function multi_trade_pending_invites_for_user(int $userId): array
  */
 function multi_trade_request_on_offer(int $offerId, int $userId): array
 {
+    if (!multi_trade_enabled()) {
+        return ['error' => 'مبادله چندنفره در حال حاضر غیرفعال است.'];
+    }
     if (!multi_trade_ensure_tables()) {
         return ['error' => 'سامانه مبادله چندنفره در دسترس نیست.'];
     }
@@ -526,6 +550,9 @@ function multi_trade_redirect_after_accept(int $tradeId, int $userId, bool $asGr
  */
 function multi_trade_create_from_trade(int $tradeId, int $initiatorId, bool $bothAccepted): array
 {
+    if (!multi_trade_enabled()) {
+        return ['error' => 'مبادله چندنفره در حال حاضر غیرفعال است.'];
+    }
     if (!multi_trade_ensure_tables()) {
         return ['error' => 'سامانه مبادله چندنفره در دسترس نیست.'];
     }
@@ -631,6 +658,9 @@ function multi_trade_create_from_trade(int $tradeId, int $initiatorId, bool $bot
  */
 function multi_trade_create_from_accepted_offer(int $offerId, int $tradeId, int $acceptorId): void
 {
+    if (!multi_trade_enabled()) {
+        return;
+    }
     if (!multi_trade_ensure_tables()) {
         return;
     }
@@ -702,6 +732,9 @@ function multi_trade_decline_invite(int $roomId, int $userId): array
  */
 function multi_trade_join_request(int $roomId, int $userId, int $listingId): array
 {
+    if (!multi_trade_enabled()) {
+        return ['error' => 'مبادله چندنفره در حال حاضر غیرفعال است.'];
+    }
     if (!multi_trade_ensure_tables()) {
         return ['error' => 'سامانه در دسترس نیست.'];
     }
@@ -1079,7 +1112,7 @@ function multi_trade_activate_room(int $roomId): array
         // کارمزد کالایی که این عضو می‌گیرد (آگهی عضوی که به او تحویل می‌دهد)
         $receivedFrom = $giverToMe[$mid] ?? 0;
         $feeGet       = isset($byId[$receivedFrom]) ? $feeOfListing((int)($byId[$receivedFrom]['listing_id'] ?? 0)) : 0;
-        // ماب‌تفاوت = ارزش کالای دریافتی − ارزش کالای خودم
+        // مابتفاوت= ارزش کالای دریافتی − ارزش کالای خودم
         $receivedVal  = isset($byId[$receivedFrom]) ? $valOf($byId[$receivedFrom]) : 0.0;
         $diff = (int)round($receivedVal - $valOf($m));
 
@@ -1100,7 +1133,7 @@ function multi_trade_activate_room(int $roomId): array
 
     DB::update('multi_trade_rooms', ['status' => 'active', 'diff_settled' => 0], 'id = ?', [$roomId]);
 
-    // اگر هیچ‌کس بدهکار ماب‌تفاوت نیست، همان لحظه تسویه اعلام شود.
+    // اگر هیچ‌کس بدهکار مابتفاوتنیست، همان لحظه تسویه اعلام شود.
     multi_trade_settle_diff_if_ready($roomId);
     multi_trade_system_message($roomId, 'چرخه‌ی معامله تأیید شد و مسیرهای جفتی ساخته شدند. فرآیند معامله آغاز شد.');
     foreach ($members as $m) {
@@ -1207,7 +1240,7 @@ function multi_trade_pay_diff(int $roomId, int $userId): array
 {
     $room = multi_trade_room($roomId);
     if (!$room || $room['status'] !== 'active' || (int)$room['diff_settled']) {
-        return ['error' => 'تسویه ماب‌تفاوت در این اتاق فعال نیست.'];
+        return ['error' => 'تسویه مابتفاوتدر این اتاق فعال نیست.'];
     }
     $member = multi_trade_member($roomId, $userId);
     if (!$member || $member['status'] !== 'active') {
@@ -1230,20 +1263,20 @@ function multi_trade_pay_diff(int $roomId, int $userId): array
 
     if ($paymentMethod === 'in_person') {
         DB::query('UPDATE multi_trade_members SET diff_paid = 1 WHERE id = ?', [(int)$member['id']]);
-        multi_trade_system_message($roomId, $member['user_name'] . ' روش پرداخت در محل را برای ماب‌تفاوت انتخاب کرد.');
+        multi_trade_system_message($roomId, $member['user_name'] . ' روش پرداخت در محل را برای مابتفاوتانتخاب کرد.');
         multi_trade_settle_diff_if_ready($roomId);
         return ['ok' => true];
     }
 
     $u = DB::fetch('SELECT credit_balance FROM users WHERE id = ?', [$userId]);
     if ((float)($u['credit_balance'] ?? 0) < $diff) {
-        return ['error' => 'موجودی کیف پول برای ماب‌تفاوت کافی نیست. نیاز به ' . fmt_credit($diff - (float)($u['credit_balance'] ?? 0)) . ' دارید.'];
+        return ['error' => 'موجودی کیف پول برای مابتفاوتکافی نیست. نیاز به ' . fmt_credit($diff - (float)($u['credit_balance'] ?? 0)) . ' دارید.'];
     }
-    credit_transact($userId, 'trade_debit', -$diff, 'نگهداری ماب‌تفاوت مبادله چندنفره اتاق #' . $roomId, [
+    credit_transact($userId, 'trade_debit', -$diff, 'نگهداری مابتفاوتمبادله چندنفره اتاق #' . $roomId, [
         'ref_type' => 'external', 'listing_id' => (int)($member['listing_id'] ?? 0),
     ]);
     DB::query('UPDATE multi_trade_members SET diff_paid = 1 WHERE id = ?', [(int)$member['id']]);
-    multi_trade_system_message($roomId, $member['user_name'] . ' ماب‌تفاوت خود را واریز کرد.');
+    multi_trade_system_message($roomId, $member['user_name'] . ' مابتفاوتخود را واریز کرد.');
     multi_trade_settle_diff_if_ready($roomId);
     return ['ok' => true];
 }
@@ -1268,14 +1301,14 @@ function multi_trade_settle_diff_if_ready(int $roomId): void
     }
     foreach ($receivers as $m) {
         credit_transact((int)$m['user_id'], 'trade_credit', abs((float)$m['diff_amount']),
-            'دریافت ماب‌تفاوت مبادله چندنفره اتاق #' . $roomId, [
+            'دریافت مابتفاوتمبادله چندنفره اتاق #' . $roomId, [
                 'ref_type' => 'external', 'listing_id' => (int)($m['listing_id'] ?? 0),
             ]);
     }
     DB::query('UPDATE multi_trade_members SET diff_settled = 1 WHERE room_id = ?', [$roomId]);
     DB::update('multi_trade_rooms', ['diff_settled' => 1], 'id = ?', [$roomId]);
     if ($total > 0) {
-        multi_trade_system_message($roomId, 'ماب‌تفاوت گروه تسویه شد.');
+        multi_trade_system_message($roomId, 'مابتفاوتگروه تسویه شد.');
     } else {
         multi_trade_system_message($roomId, 'ماب‌تفاوتی برای تسویه وجود نداشت.');
     }

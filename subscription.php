@@ -108,7 +108,7 @@ render_navbar($user);
 ?>
 
 <?php render_user_panel_open($user, 'subscription'); ?>
-  <div class="dash-panel">
+  <div class="dash-panel dash-panel--subscription">
     <?php render_panel_page_header('پلن‌های اشتراک', 'آگهی بیشتر، اعتبار بالا بردن و ابزارهای کسب‌وکار'); ?>
     <div class="dash-page-head__actions" style="justify-content:flex-end;margin-bottom:24px">
       <a href="<?= APP_URL ?>/dashboard" class="btn btn-outline btn-sm">
@@ -130,9 +130,23 @@ render_navbar($user);
       </div>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5);align-items:stretch">
+    <div class="plans-picker" data-plans-picker>
+      <label class="plans-picker__label" for="sub-plans-picker-select">انتخاب پلن</label>
+      <div class="plans-picker__field">
+        <select id="sub-plans-picker-select" class="plans-picker__select" data-plans-picker-select>
+          <?php foreach ($plans as $plan): ?>
+          <option value="<?= h($plan['slug']) ?>"><?= h($plan['name']) ?> — <?= fmt_credit((float)$plan['price_month']) ?> / ماه</option>
+          <?php endforeach; ?>
+        </select>
+        <i class="bi bi-chevron-down plans-picker__chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <div class="sub-plans-grid" data-plans-list>
       <?php foreach ($plans as $plan):
         $isCurrent = ($user['subscription_plan'] ?? 'none') === $plan['slug'] && $activeSub;
+        $isPopular = $plan['slug'] === 'gold';
+        $planIcon  = ['bronze' => '🚀', 'silver' => '💎', 'gold' => '👑'][$plan['slug']] ?? '⭐';
         $features = [
             fmt_num($plan['listings_max']) . ' آگهی فعال',
             fmt_num($plan['bump_credits']) . ' اعتبار بالا بردن رایگان/ماه',
@@ -141,47 +155,57 @@ render_navbar($user);
         if ($plan['has_panel'])   $features[] = 'پنل کسب‌وکار';
         if ($plan['has_api'])     $features[] = 'دستیار هوشمند';
       ?>
-      <div class="card" style="display:flex;flex-direction:column;<?= $plan['slug'] === 'gold' ? 'border:2px solid var(--accent-dark)' : '' ?>">
-        <div class="card-body" style="padding:var(--sp-6);flex:1;display:flex;flex-direction:column;position: relative;">
-          <?php if ($plan['slug'] === 'gold'): ?>
-          <span class="badge badge-warning mb-3" style="position: absolute;left: 20px;"><i class="bi bi-star-fill"></i> محبوب</span>
-          <?php endif; ?>
-          <h3><?= h($plan['name']) ?></h3>
-          <div style="font-size:2rem;font-weight:800;color:var(--primary);margin:var(--sp-3) 0">
-            <?= fmt_num((float)$plan['price_month'], 0) ?> <span class="fs-sm fw-600" style="color:var(--text-muted)"><?= CREDIT_UNIT ?>/ماه</span>
-          </div>
-          <ul style="margin:var(--sp-4) 0 var(--sp-6);padding:0;flex:1">
-            <?php foreach ($features as $f): ?>
-            <li style="display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-2);font-size:.875rem;color:var(--text-secondary)">
-              <i class="bi bi-check-circle-fill" style="color:var(--success)"></i> <?= h($f) ?>
-            </li>
-            <?php endforeach; ?>
-          </ul>
-          <?php if ($isCurrent): ?>
-          <button class="btn btn-outline w-100" disabled>پلن فعلی</button>
-          <?php else: ?>
-          <form method="POST" style="margin-top:auto"<?= $showDiscount ? ' data-discount-form' : '' ?>>
-            <?= csrf_field() ?>
-            <input type="hidden" name="plan" value="<?= h($plan['slug']) ?>">
-            <?php if ($showDiscount): ?>
-            <input type="hidden" name="discount_code" value="">
-            <input type="hidden" data-discount-amount-input value="<?= (int)$plan['price_month'] ?>">
-            <?php endif; ?>
-            <div style="display:flex;gap:var(--sp-2);align-items:center">
-              <select name="months" class="form-control" style="flex:1;margin:0"
-                      <?= $showDiscount ? 'onchange="this.form.querySelector(\'[data-discount-amount-input]\').value = this.value * ' . (int)$plan['price_month'] . '"' : '' ?>>
-                <?php foreach ([1,3,6,12] as $m): ?>
-                <option value="<?= $m ?>"><?= fmt_num($m) ?> ماه — <?= fmt_credit((float)$plan['price_month'] * $m) ?></option>
-                <?php endforeach; ?>
-              </select>
-              <input type="hidden" name="payment_method" value="wallet" class="payment-method-input">
-              <button type="submit" class="btn btn-primary" style="flex-shrink:0;white-space:nowrap">خرید اشتراک</button>
-            </div>
-          </form>
-
-          <?php endif; ?>
+      <article class="sub-card<?= $isPopular ? ' sub-card--popular' : '' ?><?= $isCurrent ? ' sub-card--current' : '' ?>" data-plan-key="<?= h($plan['slug']) ?>">
+        <?php if ($isPopular): ?>
+        <span class="sub-card__ribbon"><i class="bi bi-star-fill"></i> محبوب‌ترین پلن</span>
+        <?php endif; ?>
+        <div class="sub-card__icon" aria-hidden="true"><?= $planIcon ?></div>
+        <h3 class="sub-card__name"><?= h($plan['name']) ?></h3>
+        <div class="sub-card__price">
+          <span class="sub-card__amount"><?= fmt_num((float)$plan['price_month'], 0) ?></span>
+          <span class="sub-card__unit"><?= CREDIT_UNIT ?> / ماه</span>
         </div>
-      </div>
+        <ul class="sub-card__features" data-features-list>
+          <?php foreach ($features as $fIdx => $f): ?>
+          <li<?= $fIdx >= 3 ? ' class="is-extra"' : '' ?>><i class="bi bi-check-circle-fill"></i> <?= h($f) ?></li>
+          <?php endforeach; ?>
+        </ul>
+        <?php if (count($features) > 3): ?>
+        <button type="button" class="plan-features-more" data-features-more aria-expanded="false">
+          <span class="plan-features-more__label">مشاهده بیشتر</span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+        <?php endif; ?>
+        <?php if ($isCurrent): ?>
+        <button class="sub-card__btn sub-card__btn--current" disabled><i class="bi bi-check2"></i> پلن فعلی</button>
+        <?php else: ?>
+        <form method="POST" class="sub-card__form"<?= $showDiscount ? ' data-discount-form' : '' ?>>
+          <?= csrf_field() ?>
+          <input type="hidden" name="plan" value="<?= h($plan['slug']) ?>">
+          <?php if ($showDiscount): ?>
+          <input type="hidden" name="discount_code" value="">
+          <input type="hidden" data-discount-amount-input value="<?= (int)$plan['price_month'] ?>">
+          <?php endif; ?>
+          <label class="sub-card__duration">
+            <span>مدت اشتراک</span>
+            <select name="months" class="sub-card__select"
+                    <?= $showDiscount ? 'onchange="this.form.querySelector(\'[data-discount-amount-input]\').value = this.value * ' . (int)$plan['price_month'] . '"' : '' ?>>
+              <?php foreach ([1,3,6,12] as $m): ?>
+              <option value="<?= $m ?>"><?= fmt_num($m) ?> ماه — <?= fmt_credit((float)$plan['price_month'] * $m) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <input type="hidden" name="payment_method" value="wallet" class="payment-method-input">
+          <button type="submit" class="sub-card__btn <?= $isPopular ? 'sub-card__btn--popular' : 'sub-card__btn--default' ?>">
+            <?php if ($isPopular): ?>
+            خرید اشتراک <i class="bi bi-arrow-left"></i>
+            <?php else: ?>
+            <i class="bi bi-check2-circle"></i> انتخاب پلن
+            <?php endif; ?>
+          </button>
+        </form>
+        <?php endif; ?>
+      </article>
       <?php endforeach; ?>
     </div>
 

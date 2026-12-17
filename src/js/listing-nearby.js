@@ -14,7 +14,9 @@ function initListingNearbySections() {
 
   document.querySelectorAll('[data-swap-cta][data-listing-id]').forEach((section) => {
     if (section.dataset.initialized === '1') return;
-    if (!isNearbySectionVisible(section)) return;
+    // بخش‌هایی که سمت سرور پنهان شده‌اند هم باید مقداردهی شوند تا در صورت یافتن پیشنهاد نمایان گردند.
+    const pendingReveal = section.hasAttribute('hidden');
+    if (!pendingReveal && !isNearbySectionVisible(section)) return;
     section.dataset.initialized = '1';
     new ListingSwapSuggestionsSection(section);
   });
@@ -90,7 +92,8 @@ class ListingSwapSuggestionsSection {
       }
       this.renderSuggestions(swapData.suggestions || [], swapData.source || 'rules', swapData.offer_context || null);
     } catch {
-      this.swapEl.innerHTML = '<div class="lv-swap-cta__empty">در حال حاضر پیشنهاد معاوضه در دسترس نیست.</div>';
+      this.root.hidden = true;
+      this.swapEl.innerHTML = '';
     }
   }
 
@@ -105,14 +108,13 @@ class ListingSwapSuggestionsSection {
     }
 
     if (!items.length) {
-      this.swapEl.innerHTML = `
-        <div class="lv-swap-cta__empty">
-          <i class="bi bi-search"></i>
-          <p>فعلاً پیشنهاد معاوضه‌ای برای این آگهی در محدوده نزدیک یافت نشد.</p>
-          <span>با گسترش جستجو در بخش «آگهی‌های اطراف» می‌توانید گزینه‌های بیشتری ببینید.</span>
-        </div>`;
+      // اگر پیشنهادی وجود ندارد، کل باکس پنهان می‌شود (نه فقط پیام خالی).
+      this.root.hidden = true;
+      this.swapEl.innerHTML = '';
       return;
     }
+
+    this.root.hidden = false;
 
     const sourceLabel = source === 'rules'
       ? 'پیشنهاد بر اساس قوانین سیستم'
@@ -625,7 +627,7 @@ class ListingNearbySection {
   }
 
   buildNearbyUrl() {
-    let url = `${this.appUrl}/api/listing_nearby.php?listing_id=${encodeURIComponent(this.listingId)}&limit=5&sort=relevant`;
+    let url = `${this.appUrl}/api/listing_nearby.php?listing_id=${encodeURIComponent(this.listingId)}&limit=4&sort=relevant`;
     if (this.isSmartRadius()) {
       url += '&smart_radius=1';
     } else {

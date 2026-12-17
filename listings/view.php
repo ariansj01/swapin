@@ -5,6 +5,9 @@ require_once __DIR__ . '/../includes/geo.php';
 require_once __DIR__ . '/../includes/iso.php';
 require_once __DIR__ . '/../includes/multi_trade.php';
 
+// کش صفحه (آگهی) — فقط برای درخواست GET و بازدیدکنندهٔ بدون سشن (Googlebot).
+page_cache_try_serve('listing', 300);
+
 $user = auth_user();
 $id   = (int)($_GET['id'] ?? 0);
 
@@ -282,7 +285,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     'body'         => $offerBody,
                 ]);
                 $offerSuccess = 'پیشنهاد ارسال شد! فروشنده مطلع می‌شود.';
-                if ((int)($_POST['as_group'] ?? 0) === 1) {
+                if ((int)($_POST['as_group'] ?? 0) === 1 && multi_trade_enabled()) {
                     $res = multi_trade_request_on_offer($newOfferId, (int)$user['id']);
                     if (!isset($res['error'])) {
                         $offerSuccess = 'پیشنهاد ارسال شد و درخواست مبادله چندنفره ثبت شد.';
@@ -349,6 +352,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         } else {
             DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?,?)', [$user['id'], $id]);
             $isSaved = true;
+        }
+    } elseif ($_POST['action'] === 'report_listing') {
+        require_once __DIR__ . '/../includes/support.php';
+        $reportReasonMap = [
+            'fake'      => 'آگهی جعلی یا تلاش برای کلاهبرداری',
+            'wrong'     => 'اطلاعات یا دسته‌بندی نادرست',
+            'sold'      => 'کالا فروخته یا معاوضه شده است',
+            'duplicate' => 'آگهی تکراری',
+            'offensive' => 'محتوای نامناسب یا توهین‌آمیز',
+            'other'     => 'سایر موارد',
+        ];
+        $reportReason = clean($_POST['report_reason'] ?? 'other');
+        if (!isset($reportReasonMap[$reportReason])) {
+            $reportReason = 'other';
+        }
+        $reportNote = clean($_POST['report_note'] ?? '');
+        $reportMsg  = 'گزارش آگهی #' . $id . ' — دلیل: ' . $reportReasonMap[$reportReason];
+        if ($reportNote !== '') {
+            $reportMsg .= ' — ' . $reportNote;
+        }
+        $reportRes = submit_error_report(
+            $user ? (int) $user['id'] : null,
+            $reportMsg,
+            '',
+            listing_url($listing)
+        );
+        if (isset($reportRes['errors'])) {
+            $offerError = 'ثبت گزارش ناموفق بود. لطفاً دوباره تلاش کنید.';
+        } else {
+            $offerSuccess = 'گزارش شما ثبت شد. از همکاری شما سپاسگزاریم.';
         }
     }
 }
@@ -439,16 +472,60 @@ foreach ($_catalogCrumbs as $_ccrumb) {
     $_breadcrumbItems[] = $_ccrumb;
 }
 
-// لینک به لندینگ معاوضهٔ مرتبط (سند — بخش ۱۰ بند ۵): همان دسته و مکانِ آگهی
-$_swapCatLanding = null;
-if (function_exists('swaapin_swap_landing_for_category') && !empty($listing['cat_slug'])) {
-    $_swapLocSlug = $_listingLoc ? (string) $_listingLoc['slug'] : 'iran';
-    $_landingRow  = swaapin_swap_landing_for_category($_swapLocSlug, (string) $listing['cat_slug']);
-    if ($_landingRow && function_exists('swaapin_swap_landing_indexable') && swaapin_swap_landing_indexable($_landingRow)) {
-        $_swapCatLanding = [
-            'url'   => swaapin_swap_landing_url($_landingRow),
-            'label' => 'مشاهده آگهی‌های معاوضه ' . (string) ($listing['cat_name'] ?? ''),
-        ];
+// بلوک لینک‌های معاوضهٔ مرتبط (جایگزین «آگهی‌های مشابه» در دسکتاپ — تا ۷ لینک).
+// «مرتبط» = همهٔ لندینگ‌های هم‌خانواده با دستهٔ آگهی؛ یعنی دستهٔ ریشهٔ لندینگ (یا مقصدش)
+// با دستهٔ ریشهٔ آگهی یکی باشد (مثلاً آپارتمان ⇒ خانوادهٔ «املاک»).
+$swapLandingLinks = [];
+$swapFamilySlug   = '';
+if (function_exists('swaapin_category_tree')) {
+    $_slugRoot = [];
+    foreach (swaapin_category_tree() as $_topSlug => $_topNode) {
+        $_topSlug = strtolower(trim((string) $_topSlug));
+        $_slugRoot[$_topSlug] = $_topSlug;
+        foreach ((array) ($_topNode['children'] ?? []) as $_l2) {
+            $_s2 = strtolower(trim((string) ($_l2['slug'] ?? '')));
+            if ($_s2 !== '') { $_slugRoot[$_s2] = $_topSlug; }
+            foreach ((array) ($_l2['children'] ?? []) as $_l3) {
+                $_s3 = strtolower(trim((string) ($_l3['slug'] ?? '')));
+                if ($_s3 !== '') { $_slugRoot[$_s3] = $_topSlug; }
+            }
+        }
+    }
+    $_listingCatSlug = strtolower(trim((string) ($listing['cat_slug'] ?? '')));
+    $swapFamilySlug  = $_slugRoot[$_listingCatSlug] ?? '';
+}
+
+if ($swapFamilySlug !== '' && function_exists('swaapin_swap_landings_active') && function_exists('swaapin_swap_landing_indexable')) {
+    $_listingLocSlug = $_listingLoc ? strtolower((string) $_listingLoc['slug']) : 'iran';
+    $_swapSeenKeys   = [];
+    // دو پاس: اول لندینگ شهرِ آگهی، سپس سطح کشور (عمومی) — تا نسخهٔ شهری بر نسخهٔ کشوری ترجیح یابد.
+    foreach (array_unique([$_listingLocSlug, 'iran']) as $_passLoc) {
+        if ($_passLoc === '') { continue; }
+        foreach (swaapin_swap_landings_active() as $_landRow) {
+            if (count($swapLandingLinks) >= 7) { break 2; }
+            if (strtolower(trim((string) ($_landRow['location_slug'] ?? ''))) !== $_passLoc) { continue; }
+            $_catS = strtolower(trim((string) ($_landRow['category_slug'] ?? '')));
+            $_tgtS = ((string) ($_landRow['target_kind'] ?? '') === 'category')
+                ? strtolower(trim((string) ($_landRow['target_slug'] ?? ''))) : '';
+            $_catRoot = $_catS !== '' ? ($_slugRoot[$_catS] ?? '') : '';
+            $_tgtRoot = $_tgtS !== '' ? ($_slugRoot[$_tgtS] ?? '') : '';
+            if ($_catRoot !== $swapFamilySlug && $_tgtRoot !== $swapFamilySlug) { continue; }
+            if (!swaapin_swap_landing_indexable($_landRow)) { continue; }
+            $_ctx = swaapin_swap_landing_context($_landRow);
+            $_x   = trim((string) ($_ctx['x'] ?? ''));
+            $_y   = trim((string) ($_ctx['y'] ?? ''));
+            if ($_x === '') { continue; }
+            // پرهیز از ترکیب‌های تکراری مثل «املاک با املاک»
+            if ($_y !== '' && mb_strtolower($_x) === mb_strtolower($_y)) { continue; }
+            $_key = mb_strtolower($_x) . '|' . mb_strtolower($_y);
+            if (isset($_swapSeenKeys[$_key])) { continue; }
+            $_swapSeenKeys[$_key] = true;
+            $_label = 'مشاهده آگهی‌های معاوضه ' . $_x;
+            if ($_y !== '') { $_label .= ' با ' . $_y; }
+            $_locName = trim((string) ($_ctx['location'] ?? ''));
+            if ($_locName !== '') { $_label .= ' در ' . $_locName; }
+            $swapLandingLinks[] = ['url' => swaapin_swap_landing_url($_landRow), 'label' => $_label];
+        }
     }
 }
 
@@ -464,6 +541,25 @@ $storeOfferViewUrl = $myStoreOffer ? APP_URL . '/store-offers/view?id=' . (int) 
 $chatUrl = APP_URL . '/chat/view?listing_id=' . $id;
 $showNearbySection = listing_has_coordinates($listing);
 $showSwapSuggestions = $showNearbySection;
+
+// کارت فروشگاه این آگهی — نمایش زیر نقشه در نسخه دسکتاپ
+$nearbyStoreCard = null;
+$listingStoreSlug = trim((string) ($listing['store_slug'] ?? ''));
+if ($listingStoreSlug !== '' && !store_is_blocked_slug($listingStoreSlug) && listing_is_store_listing($listing)) {
+    $storeActiveCount = 0;
+    try {
+        $storeActiveCount = (int) DB::fetch(
+            'SELECT COUNT(*) AS c FROM listings WHERE user_id = ? AND status = "active" AND review_status = "approved"',
+            [(int) $listing['user_id']]
+        )['c'];
+    } catch (Throwable $e) {
+    }
+    $nearbyStoreCard = [
+        'url'   => shop_url($listingStoreSlug),
+        'name'  => trim((string) ($listing['store_name'] ?? '')) ?: (string) ($listing['seller_name'] ?? 'فروشگاه'),
+        'count' => $storeActiveCount,
+    ];
+}
 $swapCanOffer = $isOwner && listing_swap_offer_listing_swappable($listing);
 $swapSourceTitle = (string) ($listing['title'] ?? '');
 $listingIsReserved = ($listing['status'] ?? '') === 'reserved';
@@ -596,89 +692,16 @@ render_navbar($user);
         <div class="lv-meta-mobile">
           <span class="lv-meta-item seller-label">فروشنده:</span>
           <span class="lv-meta-item seller-name"><?= h($listing['seller_name']) ?></span>
-          <?php if ($listing['seller_city']): ?>
-          <span class="lv-meta-separator">·</span>
-          <span class="lv-meta-item seller-city"><?= h($listing['seller_city']) ?></span>
-          <?php endif; ?>
         </div>
-        <?php if ($_swapCatLanding): ?>
-        <a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip" style="display:inline-flex;align-items:center;gap:4px;margin-top:8px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a>
-        <?php endif; ?>
       </div>
       <button type="button" class="lv-note-btn" data-disclaimer-open aria-label="اطلاعیه مهم" title="اطلاعیه مهم">!</button>
     </div>
 
-    <div class="lv-price-badge-row">
-      <div class="lv-price-col">
-        <?php if ($canBuy): ?>
-        <span class="lv-price"><?= fmt_credit($buyPrice) ?></span>
-        <?php elseif ((float)$listing['estimated_value'] > 0): ?>
-        <span class="lv-price"><?= fmt_credit((float)$listing['estimated_value']) ?></span>
-        <?php endif; ?>
-      </div>
+    <?= render_listing_specs($listing) ?>
 
-      <div class="lv-badges-col">
-        <?php if ($listing['verification_level'] >= 2): ?>
-        <span class="lv-badge-verified"><i class="bi bi-patch-check-fill"></i> تأییدشده</span>
-        <?php endif; ?>
-
-        <?php if ($listingIsReserved): ?>
-        <span class="lv-badge-swap is-reserved"><i class="bi bi-lock-fill"></i> رزرو شده</span>
-        <?php elseif ($hasBothBuySwap): ?>
-        <span class="lv-badge-swap is-dual"><i class="bi bi-shop"></i> خرید و معاوضه</span>
-        <?php elseif ($canBuy): ?>
-        <span class="lv-badge-swap is-sell"><i class="bi bi-cart-check"></i> فروش</span>
-        <?php elseif ($isStoreSwappable || ($listing['listing_mode'] ?? 'swap') !== 'sell'): ?>
-        <span class="lv-badge-swap is-swap"><i class="bi bi-arrow-left-right"></i> معاوضه</span>
-        <?php endif; ?>
-
-        <?php
-        // بدج «مبادله چندنفره» — نقطه ورود برای درخواست پیوستن به اتاق گروهی در حال تشکیل
-        $mtListingRoom = multi_trade_open_rooms_by_listing()[(int)$listing['id']] ?? null;
-        if ($mtListingRoom):
-        ?>
-        <a href="<?= h(multi_trade_room_url((int)$mtListingRoom)) ?>" class="lv-badge-swap"
-           style="background:linear-gradient(135deg,rgba(0,102,255,.9),rgba(13,148,136,.9));color:#fff;border:none;text-decoration:none;">
-          <i class="bi bi-people-fill"></i> مبادله چندنفره
-        </a>
-        <?php endif; ?>
-      </div>
-    </div>
-
-    <!-- Seller -->
-    <div class="lv-seller">
-      <?= avatar_html($listing['seller_avatar'] ?? null, $listing['seller_name'], 'md') ?>
-      <div class="lv-seller__info">
-        <?php if (!empty($listing['store_name']) && !empty($listing['store_slug']) && !store_is_blocked_slug($listing['store_slug'])): ?>
-        <a href="<?= APP_URL ?>/shop/<?= h($listing['store_slug']) ?>" class="badge badge-primary lv-store-chip" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:600;margin-bottom:4px;"><i class="bi bi-shop"></i> <?= h($listing['store_name']) ?></a>
-        <?php endif; ?>
-        <div class="lv-seller__name"><a href="<?= APP_URL ?>/profile?id=<?= $listing['user_id'] ?>" class="lv-seller-name-link"><?= h($listing['seller_name']) ?></a></div>
-        <div class="lv-seller__meta">
-          <?php if ($listing['seller_city']): ?><span><?= h($listing['seller_city']) ?></span><?php endif; ?>
-          <span><?= timeago($listing['created_at']) ?></span>
-          <?php if ($listing['seller_rating'] > 0): ?>
-          <span class="lv-chip lv-chip--gold"><i class="bi bi-star-fill"></i> <?= fmt_num((float)$listing['seller_rating'], 1) ?></span>
-          <?php endif; ?>
-          <span class="lv-chip lv-chip--info"><i class="bi bi-star"></i> <?= fmt_num((int)$sellerSwapScore['score']) ?></span>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <?php if (!$isOwner && !$listingInactive): ?>
-        <?php if ($user): ?>
-        <a href="<?= h($chatUrl) ?>" class="lv-seller__link" aria-label="چت با فروشنده" title="چت با فروشنده" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
-          <i class="bi bi-chat-dots"></i>
-        </a>
-        <?php else: ?>
-        <button type="button" class="lv-seller__link" aria-label="چت با فروشنده" title="چت با فروشنده" data-auth-gate data-trade-gate>
-          <i class="bi bi-chat-dots"></i>
-        </button>
-        <?php endif; ?>
-        <?php endif; ?>
-        <a href="<?= APP_URL ?>/profile?id=<?= $listing['user_id'] ?>" class="lv-seller__link" aria-label="پروفایل فروشنده">
-          <i class="bi bi-chevron-left"></i>
-        </a>
-      </div>
-    </div>
+    <button type="button" class="lv-risk-link" data-risk-open>
+      <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله
+    </button>
 
     <!-- Description -->
     <section class="lv-section">
@@ -686,26 +709,6 @@ render_navbar($user);
       <div class="lv-section__card">
         <p class="lv-desc is-collapsed"><?= h($listing['description']) ?></p>
         <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
-      </div>
-    </section>
-
-    <!-- Features -->
-    <section class="lv-section">
-      <h2 class="lv-section__title">ویژگی‌های کالا</h2>
-      <div class="lv-chips">
-        <span class="lv-chip"><?= condition_label($listing['condition']) ?></span>
-        <span class="lv-chip"><i class="bi bi-tag"></i> <?= h($listing['cat_name']) ?></span>
-        <?php if (($listing['listing_mode'] ?? 'swap') === 'sell'): ?>
-        <span class="lv-chip lv-chip--gold"><i class="bi bi-cart-check"></i> فروش نقدی</span>
-        <?php else: ?>
-        <span class="lv-chip lv-chip--gold"><i class="bi bi-arrow-left-right"></i> معاوضه</span>
-        <?php endif; ?>
-        <?php if (!empty($listing['inspection_status']) && $listing['inspection_status'] !== 'none'): ?>
-        <span class="lv-chip"><i class="bi bi-search"></i> <?= $inspectionLabels[$listing['inspection_status']] ?? $listing['inspection_status'] ?></span>
-        <?php endif; ?>
-        <?php if ($listing['city']): ?>
-        <span class="lv-chip"><i class="bi bi-geo-alt"></i> <?= h($listing['city']) ?><?= !empty($listing['neighborhood']) ? ' — ' . h($listing['neighborhood']) : '' ?></span>
-        <?php endif; ?>
       </div>
     </section>
 
@@ -743,20 +746,9 @@ render_navbar($user);
   </div>
 
   <?php if ($showNearbySection): ?>
-  <div class="container" style="padding-bottom:var(--sp-4)">
-    <?php $nearbyListingId = $id; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
+  <div class="container lv-nearby-mobile" style="padding-bottom:var(--sp-4)">
+    <?php $nearbyListingId = $id; $nearbyDesktop = false; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
   </div>
-  <?php endif; ?>
-
-  <?php if ($related): ?>
-  <section class="lv-related" aria-label="آگهی‌های مشابه">
-    <h2 class="lv-section__title" style="padding-inline:16px">آگهی‌های مشابه</h2>
-    <div class="listings-grid">
-      <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
-      <?php include __DIR__ . '/../includes/listing_card.php'; ?>
-      <?php endforeach; unset($cardLayout); ?>
-    </div>
-  </section>
   <?php endif; ?>
 
   <!-- Bottom bar -->
@@ -830,6 +822,17 @@ render_navbar($user);
       <i class="bi bi-arrow-left-right"></i> مشاهده معامله
     </a>
   </div>
+  <?php endif; ?>
+
+  <?php if ($related): ?>
+  <section class="lv-related" aria-label="آگهی‌های مشابه">
+    <h2 class="lv-section__title" style="padding-inline:16px">آگهی‌های مشابه</h2>
+    <div class="listings-grid">
+      <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
+      <?php include __DIR__ . '/../includes/listing_card.php'; ?>
+      <?php endforeach; unset($cardLayout); ?>
+    </div>
+  </section>
   <?php endif; ?>
 </main>
 
@@ -916,7 +919,7 @@ render_navbar($user);
           <textarea class="lv-sheet__textarea" name="message" rows="4"
                     placeholder="پیام خود را برای فروشنده بنویسید..."></textarea>
         </div>
-        <?php if (!$mtListingRoom): ?>
+        <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
         <div class="lv-sheet__section">
           <label class="form-check" style="display:flex;align-items:flex-start;gap:8px;margin:0">
             <input type="checkbox" name="as_group" value="1" class="form-check-input" style="margin-top:3px">
@@ -947,27 +950,14 @@ render_navbar($user);
     </nav>
 
     <div class="lv-main-grid">
-      <div class="lv-left-col">
-        <section class="lv-gallery-section">
-          <div class="lv-gallery-main" style="cursor: zoom-in;" onclick="openImageLightbox(this.querySelector('img').src)">
-            <?php if ($images): ?>
-            <img id="lv-main-img" src="<?= UPLOAD_URL . h($images[0]['filename']) ?>" alt="<?= h($listing['title']) ?>" width="800" height="500" fetchpriority="high" decoding="async" style="object-fit: contain;">
-            <?php else: ?>
-            <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--lv-muted);font-size:3rem"><i class="bi bi-image"></i></div>
-            <?php endif; ?>
-          </div>
-          <?php if ($images && count($images) > 1): ?>
-          <div class="lv-gallery-thumbs" aria-label="تصاویر آگهی">
-            <?php foreach ($images as $i => $img): ?>
-            <img src="<?= UPLOAD_URL . h($img['filename']) ?>"
-                 alt="تصویر <?= $i + 1 ?>"
-                 width="80" height="60" loading="lazy" decoding="async"
-                 class="lv-gallery-thumb<?= $i === 0 ? ' active' : '' ?>"
-                 onclick="event.stopPropagation();document.getElementById('lv-main-img').src='<?= UPLOAD_URL . h($img['filename']) ?>';document.querySelectorAll('.lv-gallery-thumb').forEach(function(t){t.classList.remove('active')});this.classList.add('active')">
-            <?php endforeach; ?>
-          </div>
-          <?php endif; ?>
-        </section>
+      <div class="lv-content-col">
+
+        <?php if ($offerError): ?>
+        <div class="lv-desk-alert lv-desk-alert--error"><i class="bi bi-exclamation-circle"></i> <?= h($offerError) ?></div>
+        <?php endif; ?>
+        <?php if ($offerSuccess): ?>
+        <div class="lv-desk-alert lv-desk-alert--success"><i class="bi bi-check-circle"></i> <?= h($offerSuccess) ?></div>
+        <?php endif; ?>
 
         <section class="lv-details-section">
           <div class="lv-title-row">
@@ -975,63 +965,101 @@ render_navbar($user);
             <button type="button" class="lv-note-btn" data-disclaimer-open aria-label="اطلاعیه مهم" title="اطلاعیه مهم">!</button>
           </div>
 
-          <div class="lv-meta-top">
-            <span class="lv-chip lv-chip--primary"><i class="bi bi-tag"></i> <?= h($listing['cat_name']) ?></span>
-            <span class="lv-chip lv-chip--success"><i class="bi bi-check-circle"></i> <?= condition_label($listing['condition']) ?></span>
-            <?php if ($hasBothBuySwap): ?>
-            <span class="lv-chip lv-chip--gold"><i class="bi bi-shop"></i> قابل خرید و معاوضه</span>
-            <?php elseif (($listing['listing_mode'] ?? 'swap') !== 'sell'): ?>
-            <span class="lv-chip lv-chip--gold"><i class="bi bi-arrow-left-right"></i> قابل معاوضه</span>
+          <?php
+          $_lvLocParts = [];
+          if (!empty($listing['city'])) { $_lvLocParts[] = (string) $listing['city']; }
+          if ($_listingLoc && !empty($_listingLoc['name']) && (string) $_listingLoc['name'] !== (string) ($listing['city'] ?? '')) {
+              $_lvLocParts[] = (string) $_listingLoc['name'];
+          }
+          $_lvPostedAt = function_exists('listing_published_at') ? listing_published_at($listing) : ($listing['created_at'] ?? null);
+          ?>
+          <div class="lv-subline">
+            <?php if ($_lvPostedAt && function_exists('timeago')): ?>
+            <span class="lv-subline__time"><?= h(timeago((string) $_lvPostedAt)) ?></span>
+            <span class="lv-subline__sep">·</span>
             <?php endif; ?>
-            <?php if (!empty($listing['inspection_status']) && $listing['inspection_status'] !== 'none'): ?>
-            <span class="lv-chip lv-chip--info"><i class="bi bi-search"></i> <?= $inspectionLabels[$listing['inspection_status']] ?? $listing['inspection_status'] ?></span>
+            <span class="lv-subline__seller">فروشنده: <?= h($listing['seller_name']) ?></span>
+            <?php if ($_lvLocParts): ?>
+            <span class="lv-subline__sep">·</span>
+            <span class="lv-subline__loc"><i class="bi bi-geo-alt"></i> <?= h(implode('، ', $_lvLocParts)) ?></span>
             <?php endif; ?>
-            <?php if ($listing['city']): ?>
-            <span class="lv-chip lv-chip--primary"><i class="bi bi-geo-alt"></i> <?= h($listing['city']) ?><?= !empty($listing['neighborhood']) ? ' — ' . h($listing['neighborhood']) : '' ?></span>
-            <?php endif; ?>
-            <span class="lv-chip lv-chip--primary"><i class="bi bi-eye"></i> <?= fmt_num((int)$listing['views']) ?> بازدید</span>
-            <span class="lv-chip lv-chip--primary"><i class="bi bi-clock"></i> <?= timeago($listing['created_at']) ?></span>
           </div>
 
-          <?php if ($_swapCatLanding): ?>
-          <p style="margin:0 0 16px"><a href="<?= h($_swapCatLanding['url']) ?>" class="lv-chip lv-chip--gold" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none"><i class="bi bi-arrow-left-right"></i> <?= h($_swapCatLanding['label']) ?></a></p>
-          <?php endif; ?>
+          <button type="button" class="lv-risk-link" data-risk-open>
+            <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله
+          </button>
 
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:.875rem;color:var(--text-muted);">
-            <span>فروشنده:</span>
-            <?php if (!empty($listing['store_name']) && !empty($listing['store_slug']) && !store_is_blocked_slug($listing['store_slug'])): ?>
-            <div style="display:flex;flex-direction:column;gap:2px;">
-              <a href="<?= APP_URL ?>/shop/<?= h($listing['store_slug']) ?>" class="badge badge-primary" style="display:inline-flex;align-items:center;gap:4px;text-decoration:none;font-weight:600;"><i class="bi bi-shop"></i> <?= h($listing['store_name']) ?></a>
-              <a href="<?= APP_URL ?>/profile?id=<?= $listing['user_id'] ?>" style="color:var(--dash-navy);text-decoration:none;font-weight:bold;font-size:.8125rem;"><?= h($listing['seller_name']) ?></a>
-            </div>
-            <?php else: ?>
-            <a href="<?= APP_URL ?>/profile?id=<?= $listing['user_id'] ?>" style="color:var(--dash-navy);text-decoration:none;font-weight:bold;"><?= h($listing['seller_name']) ?></a>
+          <div class="lv-action-row">
+            <?php if ($canBuy && !$isOwner && $listing['status'] === 'active'): ?>
+              <?php if ($user): ?>
+              <a href="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>" class="lv-row-btn lv-row-btn--primary" data-navigate="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>">
+                <i class="bi bi-cart-check"></i> خرید با قیمت <?= fmt_credit($buyPrice) ?>
+              </a>
+              <?php else: ?>
+              <button type="button" class="lv-row-btn lv-row-btn--primary" data-auth-gate data-trade-gate><i class="bi bi-box-arrow-in-left"></i> ورود برای خرید</button>
+              <?php endif; ?>
             <?php endif; ?>
-            <?php if ($listing['seller_city']): ?>
-            <span>(<?= h($listing['seller_city']) ?>)</span>
+
+            <?php if ((($listing['listing_mode'] ?? 'swap') !== 'sell') && $canOfferMobile): ?>
+              <?php if ($isStoreSwappable): ?>
+                <?php if ($user): ?>
+                <a href="<?= $storeSwapUrl ?>" class="lv-row-btn lv-row-btn--swap" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate><i class="bi bi-arrow-left-right"></i> درخواست معامله</a>
+                <?php else: ?>
+                <button type="button" class="lv-row-btn lv-row-btn--swap" data-auth-gate data-trade-gate><i class="bi bi-arrow-left-right"></i> درخواست معامله</button>
+                <?php endif; ?>
+              <?php elseif ($user): ?>
+              <button type="button" class="lv-row-btn lv-row-btn--swap" data-offer-open data-trade-gate><i class="bi bi-arrow-left-right"></i> درخواست معامله</button>
+              <?php else: ?>
+              <button type="button" class="lv-row-btn lv-row-btn--swap" data-auth-gate data-trade-gate><i class="bi bi-arrow-left-right"></i> درخواست معامله</button>
+              <?php endif; ?>
             <?php endif; ?>
-            <?php if ($listing['verification_level'] >= 2): ?>
-            <span class="badge badge-success"><i class="bi bi-patch-check-fill"></i> تأییدشده</span>
+
+            <?php if (!$isOwner && $listing['status'] === 'active' && !$canBuy): ?>
+              <?php if ($user): ?>
+              <a href="<?= h($chatUrl) ?>" class="lv-row-btn lv-row-btn--outline" data-navigate="<?= h($chatUrl) ?>" data-trade-gate><i class="bi bi-chat-dots"></i> چت</a>
+              <?php else: ?>
+              <button type="button" class="lv-row-btn lv-row-btn--outline" data-auth-gate data-trade-gate><i class="bi bi-chat-dots"></i> چت</button>
+              <?php endif; ?>
             <?php endif; ?>
-            <?php if ($listing['seller_rating'] > 0): ?>
-            <span class="badge badge-primary"><i class="bi bi-star-fill"></i> <?= fmt_num((float)$listing['seller_rating'], 1) ?></span>
+
+            <?php if ($isOwner): ?>
+            <a href="<?= APP_URL ?>/listings/edit?id=<?= $id ?>" class="lv-row-btn lv-row-btn--primary" data-navigate="<?= APP_URL ?>/listings/edit?id=<?= $id ?>"><i class="bi bi-pencil"></i> ویرایش آگهی</a>
+            <?php elseif ($tradeAccepted): ?>
+            <a href="<?= APP_URL ?>/trades?trade=<?= (int) $listing['trade_id'] ?>" class="lv-row-btn lv-row-btn--primary"><i class="bi bi-arrow-left-right"></i> مشاهده معامله</a>
+            <?php elseif ($myStoreOffer): ?>
+            <a href="<?= $storeOfferViewUrl ?>" class="lv-row-btn lv-row-btn--outline" data-navigate="<?= $storeOfferViewUrl ?>"><i class="bi bi-hourglass-split"></i> مشاهده پیشنهاد معاوضه</a>
+            <?php elseif ($myOffer): ?>
+            <span class="lv-row-note"><i class="bi bi-check-circle"></i> پیشنهاد شما در انتظار پاسخ فروشنده است</span>
+            <?php elseif ($listingIsReserved): ?>
+            <span class="lv-row-note"><i class="bi bi-lock-fill"></i> این کالا رزرو شده است</span>
+            <?php elseif ($listing['status'] !== 'active'): ?>
+              <?php if (!empty($relatedTarget)): ?>
+              <a class="lv-row-btn lv-row-btn--outline" href="<?= h($relatedTarget['url']) ?>"><?= h($relatedTarget['label']) ?> <i class="bi bi-arrow-left"></i></a>
+              <?php else: ?>
+              <span class="lv-row-note"><i class="bi bi-exclamation-triangle"></i> این آگهی فعلاً در دسترس نیست</span>
+              <?php endif; ?>
             <?php endif; ?>
+
+            <button type="button" id="share-listing-btn" class="lv-icon-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
+              <i class="bi bi-share"></i>
+            </button>
+            <button type="button"
+                    class="lv-icon-btn <?= $isSaved ? 'is-saved' : '' ?>"
+                    data-save-toggle="<?= $isSaved ? 'true' : 'false' ?>"
+                    data-listing-id="<?= $id ?>"
+                    aria-pressed="<?= $isSaved ? 'true' : 'false' ?>"
+                    aria-label="<?= $isSaved ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها' ?>"
+                    title="ذخیره">
+              <i class="bi bi-<?= $isSaved ? 'heart-fill' : 'heart' ?>"></i>
+            </button>
           </div>
-          <?php if ($canBuy): ?>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
-            <span style="font-size:.8125rem;color:var(--lv-muted)">قیمت فروش</span>
-            <strong style="font-size:1.35rem;color:var(--lv-navy)"><?= fmt_credit($buyPrice) ?></strong>
-          </div>
-          <?php elseif ((float)$listing['estimated_value'] > 0): ?>
-          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
-            <span style="font-size:.8125rem;color:var(--lv-muted)">ارزش تقریبی</span>
-            <strong style="font-size:1.35rem;color:var(--lv-navy)"><?= fmt_credit((float)$listing['estimated_value']) ?></strong>
-          </div>
-          <?php endif; ?>
+
+          <?= render_listing_specs($listing) ?>
 
           <div class="lv-divider"></div>
           <h3 class="lv-section-title">توضیحات</h3>
-          <div class="lv-description"><?= nl2br(h($listing['description'])) ?></div>
+          <div class="lv-description is-collapsed"><?= nl2br(h($listing['description'])) ?></div>
+          <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
 
           <?php 
           $wantText = $listing['want_in_return'] ?? '';
@@ -1043,97 +1071,20 @@ render_navbar($user);
           <div class="lv-divider"></div>
           <div class="lv-wants">
             <div class="lv-wants-label"><i class="bi bi-stars"></i> <?= h($listing['seller_name']) ?> در ازای این کالا به دنبال چه چیزی است؟</div>
-            <p class="lv-wants-text"><?= h($wantText) ?></p>
+            <div class="lv-chips">
+              <span class="lv-chip lv-chip--gold"><?= h($wantText) ?></span>
+            </div>
           </div>
           <?php endif; ?>
+
+          <!-- <div class="lv-divider"></div>
+          <div class="lv-valuation-cta">
+            <i class="bi bi-cpu"></i>
+            می‌خواهی بدانی کالای تو چقدر می‌ارزد؟ با <a href="<?= APP_URL ?>/valuation">قیمت‌گذاری هوشمند کالا</a> ارزش تقریبی کالایت را رایگان و در چند ثانیه ببین.
+          </div> -->
         </section>
 
-        <?php if ($showSwapSuggestions): ?>
-        <?php $swapListingId = $id; include __DIR__ . '/../includes/listing_swap_suggestions_section.php'; ?>
-        <?php endif; ?>
-
-        <?php if (!empty($isoReverseMatches)): ?>
-        <section id="iso-reverse-matches" class="lv-related-section" aria-label="کاربرانی که دنبال این کالا هستند">
-          <h3 class="lv-related-title">
-            <i class="bi bi-search-heart" style="color:var(--accent)"></i>
-            کاربرانی که دنبال کالای شبیه این هستند
-            <span class="badge badge-accent" style="margin-inline-start:8px;font-size:.7rem"><?= fmt_num(count($isoReverseMatches)) ?> مورد</span>
-          </h3>
-          <div style="color:var(--text-muted);font-size:.85rem;margin:8px 0 16px;padding-inline:4px">
-            این کاربران کالایی مشابه با این آگهی را در لیست نیازهایشان (ISO) ثبت کرده‌اند. می‌توانید با مراجعه به آگهی آن‌ها، پیشنهاد معاوضه بدهید.
-          </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--sp-4)">
-          <?php foreach ($isoReverseMatches as $rm):
-            $rScore = (int)($rm['match_score'] ?? 0);
-          ?>
-            <div class="card" style="margin:0;overflow:hidden;display:flex;flex-direction:column">
-              <a href="<?= h(listing_url($rm['listing_id'], $rm['title'] ?? '')) ?>" style="display:block">
-                <div style="position:relative;aspect-ratio:16/9;background:var(--border);overflow:hidden">
-                  <?php
-                    $rmThumb = DB::fetch('SELECT filename FROM listing_images WHERE listing_id = ? AND is_primary = 1 LIMIT 1', [(int)$rm['listing_id']]);
-                  ?>
-                  <?php if (!empty($rmThumb['filename'])): ?>
-                    <img src="<?= UPLOAD_URL . h($rmThumb['filename']) ?>" alt="<?= h($rm['source_listing_title'] ?? $rm['title']) ?>" style="width:100%;height:100%;object-fit:cover">
-                  <?php else: ?>
-                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><i class="bi bi-image" style="font-size:2.5rem"></i></div>
-                  <?php endif; ?>
-                  <div style="position:absolute;top:10px;inset-inline-end:10px">
-                    <span class="match-score-pill match-score-pill--<?= $rScore >= 80 ? 'excellent' : ($rScore >= 60 ? 'good' : 'possible') ?>">
-                      <?= $rScore ?>٪
-                    </span>
-                  </div>
-                </div>
-              </a>
-              <div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:6px;flex:1">
-                <div class="fs-xs" style="color:var(--text-muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap">
-                  <i class="bi bi-person"></i> <?= h($rm['iso_user_name'] ?? 'کاربر') ?>
-                  <?php if (!empty($rm['city'])): ?> · <i class="bi bi-geo-alt"></i> <?= h($rm['city']) ?><?php endif; ?>
-                  <?php if (!empty($rm['distance_km'])): ?> · <?= fmt_num($rm['distance_km']) ?>km<?php endif; ?>
-                </div>
-                <div style="font-size:.85rem;color:var(--text-secondary);display:flex;gap:4px;align-items:flex-start">
-                  <i class="bi bi-arrow-left-right" style="color:var(--accent);flex-shrink:0;margin-top:2px"></i>
-                  <span>
-                    من <strong style="color:var(--primary)"><?= h(mb_strimwidth($rm['source_listing_title'] ?? '', 0, 50, '…')) ?></strong> رو دارم
-                  </span>
-                </div>
-                <div style="font-size:.85rem;display:flex;gap:4px;align-items:flex-start">
-                  <i class="bi bi-search-heart" style="color:var(--accent-dark);flex-shrink:0;margin-top:2px"></i>
-                  <span>
-                    دنبال <strong><?= h(mb_strimwidth($rm['title'], 0, 50, '…')) ?></strong> می‌گردم
-                  </span>
-                </div>
-                <?php if (!empty($rm['match_reason'])): ?>
-                <div class="match-reason-box" style="margin-top:auto;font-size:.75rem"><?= h($rm['match_reason']) ?></div>
-                <?php endif; ?>
-                <div style="margin-top:8px">
-                  <a href="<?= h(listing_url($rm['listing_id'], $rm['title'] ?? '')) ?>" class="btn btn-sm" style="width:100%;background:var(--accent);color:#fff;border:1px solid var(--accent)">
-                    <i class="bi bi-eye"></i> مشاهده آگهی <?= h($rm['iso_user_name'] ?? 'او') ?>
-                  </a>
-                </div>
-              </div>
-            </div>
-          <?php endforeach; ?>
-          </div>
-        </section>
-        <?php endif; ?>
-
-        <?php if ($related): ?>
-        <section class="lv-related-section" aria-label="آگهی‌های مشابه">
-          <h3 class="lv-related-title">آگهی‌های مشابه
-            <?php if (!empty($relatedTarget)): ?>
-            <a class="lv-related-all" href="<?= h($relatedTarget['url']) ?>" style="font-size:13px;font-weight:600;margin-inline-start:8px"><?= h($relatedTarget['label']) ?> <i class="bi bi-arrow-left"></i></a>
-            <?php endif; ?>
-          </h3>
-          <div class="listings-grid">
-            <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
-            <?php include __DIR__ . '/../includes/listing_card.php'; ?>
-            <?php endforeach; unset($cardLayout); ?>
-          </div>
-        </section>
-        <?php endif; ?>
-      </div>
-
-      <aside class="lv-right-col" aria-label="اطلاعات فروشنده و اقدامات">
+        <!-- ── فرم پیشنهاد / وضعیت معامله ───────────────────────────────── -->
         <?php if ($isOwner): ?>
         <section class="lv-offer-card">
           <h3 class="lv-offer-title"><i class="bi bi-gear"></i> مدیریت آگهی</h3>
@@ -1191,6 +1142,7 @@ render_navbar($user);
           <div class="alert alert-success" style="margin-bottom:12px">پیشنهاد شما در انتظار پاسخ فروشنده است.</div>
           <?php endif; ?>
           <?php if ($requestedBy === 0): ?>
+          <?php if (multi_trade_enabled()): ?>
           <form method="POST">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="request_group">
@@ -1199,6 +1151,7 @@ render_navbar($user);
               <i class="bi bi-people-fill"></i> درخواست مبادله چندنفره
             </button>
           </form>
+          <?php endif; ?>
           <?php elseif ($requestedBy === (int)$user['id']): ?>
           <div class="alert alert-info py-2 px-3" style="font-size:13px;margin:0">
             <i class="bi bi-people-fill"></i> درخواست مبادله چندنفره ثبت شد. در انتظار پاسخ طرف مقابل هستید.
@@ -1243,40 +1196,18 @@ render_navbar($user);
           <?php endif; ?>
         </section>
         <?php endif; ?>
-        <?php if (!$isOwner): ?>
-        <section class="lv-offer-card">
-          <h3 class="lv-offer-title"><i class="bi bi-chat-dots" style="color:var(--lv-navy)"></i> چت با فروشنده</h3>
-          <p class="fs-sm mb-4" style="color:var(--text-muted)">سؤال یا ابهامی دارید؟ مستقیم با فروشنده گفتگو کنید.</p>
-          <?php if ($user): ?>
-          <a href="<?= h($chatUrl) ?>" class="lv-btn lv-btn--outline w-100" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
-            <i class="bi bi-chat-dots"></i> شروع گفتگو
-          </a>
-          <?php else: ?>
-          <button type="button" class="lv-btn lv-btn--outline w-100" data-auth-gate data-trade-gate>
-            <i class="bi bi-chat-dots"></i> شروع گفتگو
-          </button>
-          <?php endif; ?>
-        </section>
-        <?php endif; ?>
-        <?php if ($isStoreSwappable): ?>
-        <section class="lv-offer-card">
-          <h3 class="lv-offer-title"><i class="bi bi-arrow-left-right" style="color:var(--lv-gold)"></i> پیشنهاد معاوضه با فروشگاه</h3>
-          <p class="fs-sm mb-4" style="color:var(--text-muted)">کالای خود را انتخاب کنید و در صورت نیاز مبلغ تکمیلی پیشنهاد دهید.</p>
-          <?php if ($user): ?>
-          <a href="<?= $storeSwapUrl ?>" class="lv-btn lv-btn--outline lv-btn--swap w-100" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
-            <i class="bi bi-arrow-left-right"></i> پیشنهاد معاوضه
-          </a>
-          <?php else: ?>
-          <button type="button" class="lv-btn lv-btn--outline lv-btn--swap w-100" data-auth-gate data-trade-gate><i class="bi bi-box-arrow-in-left"></i> ورود برای پیشنهاد معاوضه</button>
-          <?php endif; ?>
-        </section>
-        <?php else: ?>
+        <?php if (!$isStoreSwappable): ?>
         <?php
           $isoFromListingId = (int)($_GET['iso_from'] ?? 0);
           $isoBannerShown = false;
         ?>
-        <section class="lv-offer-card" id="iso-offer-start">
-          <h3 class="lv-offer-title"><i class="bi bi-send" style="color:var(--lv-gold)"></i> ارسال پیشنهاد</h3>
+        <div class="lv-report-modal lv-offer-modal" id="lv-offer-modal" role="dialog" aria-modal="true" aria-labelledby="lv-offer-modal-title"<?= ((($_GET['iso_from'] ?? 0) > 0) || ($offerError && ($_POST['action'] ?? '') === 'make_offer')) ? ' data-auto-open' : '' ?>>
+          <div class="lv-report-modal__backdrop" data-offer-close></div>
+          <div class="lv-report-modal__panel">
+          <div class="lv-offer-modal__head">
+            <h3 class="lv-offer-title" id="lv-offer-modal-title"><i class="bi bi-send" style="color:var(--lv-gold)"></i> ارسال پیشنهاد</h3>
+            <button type="button" class="lv-report-modal__cancel lv-offer-modal__close" data-offer-close>بستن</button>
+          </div>
 
           <?php if ($user && $isoFromListingId > 0): ?>
             <?php
@@ -1360,7 +1291,7 @@ render_navbar($user);
               <textarea class="lv-offer-textarea" name="message" id="lv-offer-message" placeholder="در مورد پیشنهادتان کمی توضیح بدهید..."></textarea>
             </div>
 
-            <?php if (!$mtListingRoom): ?>
+            <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
             <div class="form-check" style="margin:12px 0">
               <input type="checkbox" name="as_group" value="1" id="lv-as-group" class="form-check-input">
               <label class="form-check-label" for="lv-as-group" style="font-size:13px;">
@@ -1374,46 +1305,217 @@ render_navbar($user);
             </button>
           </form>
           <?php endif; ?>
-        </section>
+          </div>
+        </div>
         <?php endif; ?>
         <?php endif; ?>
 
-        <section class="lv-action-card">
-          <form method="POST" style="flex:1">
-            <?= csrf_field() ?>
-            <input type="hidden" name="action" value="save_listing">
-            <button type="submit" class="lv-action-btn<?= $isSaved ? ' saved' : '' ?>">
-              <i class="bi bi-<?= $isSaved ? 'heart-fill' : 'heart' ?>"></i>
-              <?= $isSaved ? 'ذخیره شده' : 'ذخیره' ?>
-            </button>
-          </form>
-          <button type="button" id="share-listing-btn" class="lv-action-btn">
-            <i class="bi bi-share"></i>
-            اشتراک
-          </button>
-        </section>
+        <?php if ($showSwapSuggestions): ?>
+        <?php $swapListingId = $id; include __DIR__ . '/../includes/listing_swap_suggestions_section.php'; ?>
+        <?php endif; ?>
 
-        <?php if (!empty($listing['city'])): ?>
-        <section class="lv-location-card" aria-label="موقعیت آگهی">
-          <h3 class="lv-location-card__title"><i class="bi bi-geo-alt-fill"></i> موقعیت آگهی</h3>
-          <p class="lv-location-card__text">
-            <i class="bi bi-geo-alt"></i>
-            <?= h($listing['city']) ?><?= !empty($listing['neighborhood']) ? ' — ' . h($listing['neighborhood']) : '' ?>
-          </p>
+        <?php if (!empty($isoReverseMatches)): ?>
+        <section id="iso-reverse-matches" class="lv-related-section" aria-label="کاربرانی که دنبال این کالا هستند">
+          <h3 class="lv-related-title">
+            <i class="bi bi-search-heart" style="color:var(--accent)"></i>
+            کاربرانی که دنبال کالای شبیه این هستند
+            <span class="badge badge-accent" style="margin-inline-start:8px;font-size:.7rem"><?= fmt_num(count($isoReverseMatches)) ?> مورد</span>
+          </h3>
+          <div style="color:var(--text-muted);font-size:.85rem;margin:8px 0 16px;padding-inline:4px">
+            این کاربران کالایی مشابه با این آگهی را در لیست نیازهایشان (ISO) ثبت کرده‌اند. می‌توانید با مراجعه به آگهی آن‌ها، پیشنهاد معاوضه بدهید.
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--sp-4)">
+          <?php foreach ($isoReverseMatches as $rm):
+            $rScore = (int)($rm['match_score'] ?? 0);
+          ?>
+            <div class="card" style="margin:0;overflow:hidden;display:flex;flex-direction:column">
+              <a href="<?= h(listing_url($rm['listing_id'], $rm['title'] ?? '')) ?>" style="display:block">
+                <div style="position:relative;aspect-ratio:16/9;background:var(--border);overflow:hidden">
+                  <?php
+                    $rmThumb = DB::fetch('SELECT filename FROM listing_images WHERE listing_id = ? AND is_primary = 1 LIMIT 1', [(int)$rm['listing_id']]);
+                  ?>
+                  <?php if (!empty($rmThumb['filename'])): ?>
+                    <img src="<?= UPLOAD_URL . h($rmThumb['filename']) ?>" alt="<?= h($rm['source_listing_title'] ?? $rm['title']) ?>" style="width:100%;height:100%;object-fit:cover">
+                  <?php else: ?>
+                    <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-muted)"><i class="bi bi-image" style="font-size:2.5rem"></i></div>
+                  <?php endif; ?>
+                  <div style="position:absolute;top:10px;inset-inline-end:10px">
+                    <span class="match-score-pill match-score-pill--<?= $rScore >= 80 ? 'excellent' : ($rScore >= 60 ? 'good' : 'possible') ?>">
+                      <?= $rScore ?>٪
+                    </span>
+                  </div>
+                </div>
+              </a>
+              <div style="padding:var(--sp-4);display:flex;flex-direction:column;gap:6px;flex:1">
+                <div class="fs-xs" style="color:var(--text-muted);display:flex;align-items:center;gap:4px;flex-wrap:wrap">
+                  <i class="bi bi-person"></i> <?= h($rm['iso_user_name'] ?? 'کاربر') ?>
+                  <?php if (!empty($rm['city'])): ?> · <i class="bi bi-geo-alt"></i> <?= h($rm['city']) ?><?php endif; ?>
+                  <?php if (!empty($rm['distance_km'])): ?> · <?= fmt_num($rm['distance_km']) ?>km<?php endif; ?>
+                </div>
+                <div style="font-size:.85rem;color:var(--text-secondary);display:flex;gap:4px;align-items:flex-start">
+                  <i class="bi bi-arrow-left-right" style="color:var(--accent);flex-shrink:0;margin-top:2px"></i>
+                  <span>
+                    من <strong style="color:var(--primary)"><?= h(mb_strimwidth($rm['source_listing_title'] ?? '', 0, 50, '…')) ?></strong> رو دارم
+                  </span>
+                </div>
+                <div style="font-size:.85rem;display:flex;gap:4px;align-items:flex-start">
+                  <i class="bi bi-search-heart" style="color:var(--accent-dark);flex-shrink:0;margin-top:2px"></i>
+                  <span>
+                    دنبال <strong><?= h(mb_strimwidth($rm['title'], 0, 50, '…')) ?></strong> می‌گردم
+                  </span>
+                </div>
+                <?php if (!empty($rm['match_reason'])): ?>
+                <div class="match-reason-box" style="margin-top:auto;font-size:.75rem"><?= h($rm['match_reason']) ?></div>
+                <?php endif; ?>
+                <div style="margin-top:8px">
+                  <a href="<?= h(listing_url($rm['listing_id'], $rm['title'] ?? '')) ?>" class="btn btn-sm" style="width:100%;background:var(--accent);color:#fff;border:1px solid var(--accent)">
+                    <i class="bi bi-eye"></i> مشاهده آگهی <?= h($rm['iso_user_name'] ?? 'او') ?>
+                  </a>
+                </div>
+              </div>
+            </div>
+          <?php endforeach; ?>
+          </div>
         </section>
+        <?php endif; ?>
+
+        <?php if ($swapLandingLinks): ?>
+        <section class="lv-related-section" aria-label="آگهی‌های معاوضه مرتبط">
+          <h3 class="lv-related-title">آگهی‌های معاوضه مرتبط</h3>
+          <div class="lv-swap-links">
+            <?php foreach ($swapLandingLinks as $_lnk): ?>
+            <a class="lv-chip lv-chip--gold lv-swap-link" href="<?= h($_lnk['url']) ?>"><i class="bi bi-arrow-left-right"></i> <?= h($_lnk['label']) ?></a>
+            <?php endforeach; ?>
+          </div>
+        </section>
+        <?php endif; ?>
+      </div>
+
+      <!-- ── ستون رسانه (گالری، یادداشت، نقشه، گزارش) ─────────────────── -->
+      <aside class="lv-media-col" aria-label="تصاویر و اطلاعات مکانی آگهی">
+        <?php if ($images): ?>
+        <div class="lv-gallery-section">
+          <div class="lv-gallery-main" id="lv-gallery-main" onclick="openImageLightbox('<?= UPLOAD_URL . h($images[0]['filename']) ?>')">
+            <img id="lv-gallery-main-img" src="<?= UPLOAD_URL . h($images[0]['filename']) ?>" alt="<?= h($listing['title']) ?>" width="800" height="500" loading="eager" fetchpriority="high" decoding="async">
+          </div>
+          <?php if (count($images) > 1): ?>
+          <div class="lv-gallery-thumbs" id="lv-gallery-thumbs">
+            <?php foreach ($images as $i => $img): ?>
+            <img class="lv-gallery-thumb<?= $i === 0 ? ' active' : '' ?>" src="<?= UPLOAD_URL . h($img['filename']) ?>" alt="" width="80" height="60" loading="lazy" decoding="async" data-full="<?= UPLOAD_URL . h($img['filename']) ?>">
+            <?php endforeach; ?>
+          </div>
+          <?php endif; ?>
+        </div>
+        <?php else: ?>
+        <div class="lv-gallery-section">
+          <div class="lv-gallery-main lv-gallery-main--empty"><i class="bi bi-image"></i></div>
+        </div>
         <?php endif; ?>
 
         <?php if ($showNearbySection): ?>
         <div class="lv-nearby-col">
-          <?php $nearbyListingId = $id; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
+          <?php $nearbyListingId = $id; $nearbyDesktop = true; include __DIR__ . '/../includes/listing_nearby_section.php'; ?>
         </div>
         <?php endif; ?>
+
+        <button type="button" class="lv-report-link" data-report-open>
+          <i class="bi bi-flag"></i> گزارش آگهی
+        </button>
       </aside>
     </div>
   </div>
 </main>
 
+<?php
+$reportReasons = [
+    'fake'      => 'آگهی جعلی یا تلاش برای کلاهبرداری',
+    'wrong'     => 'اطلاعات یا دسته‌بندی نادرست',
+    'sold'      => 'کالا فروخته یا معاوضه شده است',
+    'duplicate' => 'آگهی تکراری',
+    'offensive' => 'محتوای نامناسب یا توهین‌آمیز',
+    'other'     => 'سایر موارد',
+];
+?>
+<!-- Report listing modal -->
+<div class="lv-report-modal" id="lv-report-modal" role="dialog" aria-modal="true" aria-labelledby="lv-report-title">
+  <div class="lv-report-modal__backdrop" data-report-close></div>
+  <div class="lv-report-modal__panel">
+    <h2 class="lv-report-modal__title" id="lv-report-title">گزارش آگهی</h2>
+    <p class="lv-report-modal__lead">دلیل گزارش این آگهی را انتخاب کنید. گزارش شما برای بررسی به تیم <?= h(APP_NAME) ?> ارسال می‌شود.</p>
+    <form method="POST" class="lv-report-modal__form">
+      <?= csrf_field() ?>
+      <input type="hidden" name="action" value="report_listing">
+      <div class="lv-report-modal__reasons">
+        <?php foreach ($reportReasons as $_rk => $_rv): ?>
+        <label class="lv-report-modal__reason">
+          <input type="radio" name="report_reason" value="<?= h($_rk) ?>"<?= $_rk === 'other' ? ' checked' : '' ?>>
+          <span><?= h($_rv) ?></span>
+        </label>
+        <?php endforeach; ?>
+      </div>
+      <textarea name="report_note" class="lv-report-modal__note" rows="3" maxlength="500" placeholder="توضیحات بیشتر (اختیاری)"></textarea>
+      <div class="lv-report-modal__actions">
+        <button type="button" class="lv-report-modal__cancel" data-report-close>انصراف</button>
+        <button type="submit" class="lv-report-modal__submit"><i class="bi bi-flag"></i> ثبت گزارش</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
+/* ── گالری دسکتاپ: تغییر تصویر اصلی با انتخاب بندانگشتی ─────────────────── */
+(function () {
+  var mainImg = document.getElementById('lv-gallery-main-img');
+  var thumbs  = document.getElementById('lv-gallery-thumbs');
+  if (!mainImg || !thumbs) return;
+  thumbs.querySelectorAll('.lv-gallery-thumb').forEach(function (thumb) {
+    thumb.addEventListener('click', function () {
+      var full = thumb.getAttribute('data-full');
+      if (!full) return;
+      mainImg.src = full;
+      var main = document.getElementById('lv-gallery-main');
+      if (main) main.setAttribute('onclick', "openImageLightbox('" + full + "')");
+      thumbs.querySelectorAll('.lv-gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
+      thumb.classList.add('active');
+    });
+  });
+})();
+
+/* ── مودال گزارش آگهی ───────────────────────────────────────────────────── */
+(function () {
+  var modal = document.getElementById('lv-report-modal');
+  if (!modal) return;
+  document.querySelectorAll('[data-report-open]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      modal.classList.add('is-open');
+      document.body.classList.add('lv-modal-open');
+    });
+  });
+  modal.querySelectorAll('[data-report-close]').forEach(function (el) {
+    el.addEventListener('click', function () { modal.classList.remove('is-open'); document.body.classList.remove('lv-modal-open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) { modal.classList.remove('is-open'); document.body.classList.remove('lv-modal-open'); }
+  });
+})();
+
+/* ── مودال ارسال پیشنهاد (دسکتاپ) ───────────────────────────────────────── */
+(function () {
+  var modal = document.getElementById('lv-offer-modal');
+  if (!modal) return;
+  function open() { modal.classList.add('is-open'); document.body.classList.add('lv-modal-open'); }
+  function close() { modal.classList.remove('is-open'); document.body.classList.remove('lv-modal-open'); }
+  document.querySelectorAll('[data-offer-open]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) { e.preventDefault(); open(); });
+  });
+  modal.querySelectorAll('[data-offer-close]').forEach(function (el) { el.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
+  });
+  if (modal.hasAttribute('data-auto-open')) open();
+})();
+
 const offerTypeInput = document.getElementById('lv-offer-type-input');
 const offerItemSection = document.getElementById('lv-offer-item-section');
 const offerTypeButtons = document.querySelectorAll('.lv-offer-type');
@@ -1473,6 +1575,16 @@ document.getElementById('share-listing-btn')?.addEventListener('click', function
     navigator.clipboard.writeText(location.href).then(() => showToast('لینک کپی شد!', 'success'));
   }
 });
+
+document.querySelectorAll('.lv-specs__toggle').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    const more = btn.previousElementSibling;
+    if (!more || !more.classList.contains('lv-specs__more')) return;
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    more.hidden = isOpen;
+  });
+});
 </script>
 <?php if ($offerError && ($_POST['action'] ?? '') === 'make_offer' && ($_POST['offer_type'] ?? '') === 'item'): ?>
 <script>
@@ -1496,6 +1608,31 @@ document.addEventListener('DOMContentLoaded', function () {
       سواَپین صرفاً بستر انتشار آگهی و ایجاد ارتباط میان کاربران است و در معاملات هیچ‌گونه دخالتی ندارد. مسئولیت صحت اطلاعات، شرایط تهاتر، ارزش‌گذاری و اجرای توافقات بر عهده کاربران می‌باشد. لطفاً پیش از هرگونه توافق، نسبت به بررسی دقیق آگهی، احراز هویت طرف مقابل و اطمینان از شرایط معامله اقدام نمایید. انجام معاملات آگاهانه و بررسی کامل، از بروز مشکلات احتمالی جلوگیری خواهد کرد.
     </p>
     <button type="button" class="trade-note__ok" data-trade-note-close>متوجه شدم</button>
+  </div>
+</div>
+
+<!-- Risk warning modal (زنگ خطرهای قبل از معامله) -->
+<div class="trade-note" id="risk-note" role="dialog" aria-modal="true" aria-labelledby="risk-note-title">
+  <div class="trade-note__backdrop" data-risk-close></div>
+  <div class="trade-note__panel trade-note__panel--risk">
+    <div class="trade-note__icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+    <h2 class="trade-note__title" id="risk-note-title">زنگ خطرهای قبل از معامله</h2>
+    <div class="risk-note__body">
+      <p class="risk-note__heading">روش‌های رایج کلاهبرداری</p>
+      <ul class="risk-note__list">
+        <li>دریافت بیعانه</li>
+        <li>دریافت پول به بهانهٔ هزینهٔ ارسال</li>
+        <li>تحویل کالای تقلبی یا معیوب</li>
+        <li>درخواست اطلاعات بانکی یا هویتی</li>
+        <li>درخواست «کد تأییدِ ۶ رقمی ورود به حساب سواپین»</li>
+      </ul>
+      <p class="risk-note__heading">در این موارد به شدت احتیاط کنید</p>
+      <ul class="risk-note__list risk-note__list--alert">
+        <li>آگهی‌گذار درخواست بیعانه دارد</li>
+        <li>قیمت کالا پایین و وسوسه‌کننده است</li>
+      </ul>
+    </div>
+    <button type="button" class="trade-note__ok" data-risk-close>متوجه شدم</button>
   </div>
 </div>
 

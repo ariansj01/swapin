@@ -119,14 +119,12 @@ render_user_panel_open($user, 'wallet');
     <?php endif; ?>
 
     <!-- Balance Cards Row -->
-    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-8)">
+    <div class="wallet-balance-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-8)">
 
       <!-- Main Wallet Card -->
       <div class="wallet-card">
         <div class="wallet-card__label"><i class="bi bi-wallet2"></i> موجودی کل</div>
         <div class="wallet-card__balance"><?= persian_digits(number_format($user['credit_balance'], 0)) ?></div>
-        <div class="wallet-card__symbol"><?= CREDIT_UNIT ?> — اعتبار <?= APP_NAME ?></div>
-        <p style="font-size:.8125rem; margin-top:var(--sp-2);color: #FFC107;">اعتبار کیف پول برای تعادل ارزش در معاملات استفاده می‌شود</p>
       </div>
 
       <div class="card">
@@ -147,10 +145,10 @@ render_user_panel_open($user, 'wallet');
 
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 340px;gap:var(--sp-6);align-items:start">
+    <div class="wallet-layout" style="display:grid;grid-template-columns:1fr 340px;gap:var(--sp-6);align-items:start">
 
       <!-- ── Transaction History ────────────────────────────────── -->
-      <div>
+      <div class="wallet-layout__main">
         <div class="card">
           <div class="card-header">
             <h3 style="margin:0;font-size:1.0625rem">تاریخچه تراکنش‌ها</h3>
@@ -171,22 +169,22 @@ render_user_panel_open($user, 'wallet');
             [$txIcon, $txLabel, $txColor] = tx_type_label($tx['type']);
             $isPos = (float)$tx['amount'] >= 0;
           ?>
-          <div style="display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--border)">
+          <div style="display:flex;align-items:flex-start;gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);border-bottom:1px solid var(--border)">
             <div style="width:40px;height:40px;border-radius:50%;background:var(--<?= $txColor ?>-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i class="bi bi-<?= $txIcon ?>" style="color:var(--<?= $txColor ?>);font-size:1.1rem"></i>
             </div>
-            <div style="flex:1">
+            <div style="flex:1;min-width:0">
               <div style="font-weight:600"><?= $txLabel ?></div>
               <?php if ($tx['note']): ?>
               <div class="fs-sm" style="color:var(--text-secondary)"><?= h($tx['note']) ?></div>
               <?php endif; ?>
               <div class="fs-xs" style="color:var(--text-muted)"><?= persian_datetime($tx['created_at']) ?></div>
-            </div>
-            <div style="text-align:left">
-              <div style="font-weight:800;font-size:1rem;color:var(--<?= $isPos ? 'success' : 'danger' ?>)">
-                <?= $isPos ? '+' : '' ?><?= fmt_credit((float)$tx['amount']) ?>
+              <div style="margin-top:var(--sp-2);display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap">
+                <span style="font-weight:800;font-size:1rem;color:var(--<?= $isPos ? 'success' : 'danger' ?>)">
+                  <?= $isPos ? '+' : '' ?><?= fmt_credit((float)$tx['amount']) ?>
+                </span>
+                <span class="fs-xs" style="color:var(--text-muted)">مانده: <?= fmt_credit((float)$tx['balance_after'], false) ?></span>
               </div>
-              <div class="fs-xs" style="color:var(--text-muted)">مانده: <?= fmt_credit((float)$tx['balance_after'], false) ?></div>
             </div>
           </div>
           <?php endforeach; ?>
@@ -213,7 +211,7 @@ render_user_panel_open($user, 'wallet');
       </div>
 
       <!-- ── Deposit Sidebar ───────────────────────────────────── -->
-      <div style="">
+      <div class="wallet-layout__side">
 
         <!-- Deposit Card -->
         <div class="card mb-4" id="deposit-form-card">
@@ -225,18 +223,9 @@ render_user_panel_open($user, 'wallet');
             <?= csrf_field() ?>
               <div class="form-group">
                 <label class="form-label">مبلغ (<?= CREDIT_UNIT ?>)</label>
-                <input type="number" class="form-control" name="deposit_amount"
+                <input type="number" class="form-control" name="deposit_amount" id="deposit-amount-input"
                        placeholder="مثلاً ۵۰٬۰۰۰" min="1000" max="100000000" step="1000" required>
-              </div>
-
-              <!-- Quick amounts -->
-              <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-4)">
-                <?php foreach ([10000, 50000, 100000, 500000] as $amt): ?>
-                <button type="button" class="btn btn-outline btn-sm"
-                        onclick="document.querySelector('[name=deposit_amount]').value=<?= $amt ?>">
-                  +<?= persian_digits(number_format($amt)) ?>
-                </button>
-                <?php endforeach; ?>
+                <div id="deposit-amount-words" class="fs-xs" style="color:var(--text-muted);margin-top:6px;min-height:1em"></div>
               </div>
 
               <?= render_discount_box('[name=deposit_amount]') ?>
@@ -296,6 +285,62 @@ render_user_panel_open($user, 'wallet');
 document.getElementById('deposit-form-card').scrollIntoView({behavior:'smooth',block:'center'});
 document.querySelector('[name=deposit_amount]')?.focus();
 <?php endif; ?>
+
+// نمایش مبلغ به حروف زیر فیلد
+(function () {
+  const input = document.getElementById('deposit-amount-input');
+  const out   = document.getElementById('deposit-amount-words');
+  const unit  = <?= json_encode(CREDIT_UNIT, JSON_UNESCAPED_UNICODE) ?>;
+  if (!input || !out) return;
+
+  const yekan  = ['', 'یک', 'دو', 'سه', 'چهار', 'پنج', 'شش', 'هفت', 'هشت', 'نه'];
+  const dahgan = ['', '', 'بیست', 'سی', 'چهل', 'پنجاه', 'شصت', 'هفتاد', 'هشتاد', 'نود'];
+  const dah    = ['ده', 'یازده', 'دوازده', 'سیزده', 'چهارده', 'پانزده', 'شانزده', 'هفده', 'هجده', 'نوزده'];
+  const sadgan = ['', 'صد', 'دویست', 'سیصد', 'چهارصد', 'پانصد', 'ششصد', 'هفتصد', 'هشتصد', 'نهصد'];
+  const scales = ['', 'هزار', 'میلیون', 'میلیارد'];
+
+  function threeDigit(n) {
+    const parts = [];
+    const s = Math.floor(n / 100);
+    const r = n % 100;
+    if (s > 0) parts.push(sadgan[s]);
+    if (r >= 10 && r < 20) {
+      parts.push(dah[r - 10]);
+    } else {
+      const d = Math.floor(r / 10);
+      const y = r % 10;
+      if (d > 0) parts.push(dahgan[d]);
+      if (y > 0) parts.push(yekan[y]);
+    }
+    return parts.join(' و ');
+  }
+
+  function toWords(num) {
+    num = Math.floor(Math.abs(parseInt(num, 10)));
+    if (!num) return '';
+    const groups = [];
+    let n = num, idx = 0;
+    while (n > 0) {
+      const chunk = n % 1000;
+      if (chunk > 0) {
+        let w = threeDigit(chunk);
+        if (idx > 0) w += ' ' + scales[idx];
+        groups.unshift(w);
+      }
+      n = Math.floor(n / 1000);
+      idx++;
+    }
+    return groups.join(' و ');
+  }
+
+  function render() {
+    const words = toWords(input.value);
+    out.textContent = words ? words + ' ' + unit : '';
+  }
+
+  input.addEventListener('input', render);
+  render();
+})();
 </script>
 
 <?php render_discount_assets(); ?>

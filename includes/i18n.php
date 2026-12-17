@@ -415,9 +415,9 @@ function wizard_allowed_category_slugs(): array {
 
 function wizard_category_seed(): array {
     return [
-        'real-estate'     => ['name' => 'املاک',                   'icon' => 'bi bi-buildings',   'sort_order' => 1],
-        'vehicles'        => ['name' => 'وسایل نقلیه',             'icon' => 'bi bi-car-front',   'sort_order' => 2],
-        'electronics'     => ['name' => 'کالای دیجیتال',           'icon' => 'bi bi-phone',       'sort_order' => 3],
+        'electronics'     => ['name' => 'کالای دیجیتال',           'icon' => 'bi bi-phone',       'sort_order' => 1],
+        'real-estate'     => ['name' => 'املاک',                   'icon' => 'bi bi-buildings',   'sort_order' => 2],
+        'vehicles'        => ['name' => 'وسایل نقلیه',             'icon' => 'bi bi-car-front',   'sort_order' => 3],
         'home-kitchen'    => ['name' => 'لوازم خانه و آشپزخانه',   'icon' => 'bi bi-house-heart', 'sort_order' => 4],
         'personal-items'  => ['name' => 'وسایل شخصی',              'icon' => 'bi bi-person-badge','sort_order' => 5],
         'leisure-hobbies' => ['name' => 'سرگرمی و فراغت',          'icon' => 'bi bi-joystick',    'sort_order' => 6],
@@ -428,31 +428,9 @@ function wizard_category_seed(): array {
 
 function swaapin_category_tree(): array {
     return [
-        // ─────────────────────────────────────────────── 1. املاک
-        'real-estate' => [
-            'name' => 'املاک', 'icon' => 'bi bi-buildings', 'sort_order' => 1,
-            'children' => [
-                ['slug' => 'apartment',      'name' => 'آپارتمان',            'sort_order' => 1],
-                ['slug' => 'villa',          'name' => 'خانه و ویلا',          'sort_order' => 2],
-                ['slug' => 'land',           'name' => 'زمین و کلنگی',         'sort_order' => 3],
-                ['slug' => 'commercial',     'name' => 'ملک اداری و تجاری',    'sort_order' => 4],
-                ['slug' => 'apartment-rent', 'name' => 'اجاره آپارتمان',       'sort_order' => 5],
-                ['slug' => 'villa-rent',     'name' => 'اجاره خانه و ویلا',    'sort_order' => 6],
-            ]
-        ],
-        // ─────────────────────────────────────────────── 2. وسایل نقلیه
-        'vehicles' => [
-            'name' => 'وسایل نقلیه', 'icon' => 'bi bi-car-front', 'sort_order' => 2,
-            'children' => [
-                ['slug' => 'car',            'name' => 'خودرو',                    'sort_order' => 1],
-                ['slug' => 'motorcycles',    'name' => 'موتورسیکلت',                'sort_order' => 2],
-                ['slug' => 'heavy-vehicles', 'name' => 'خودرو سنگین و ماشین‌آلات', 'sort_order' => 3],
-                ['slug' => 'car-parts',      'name' => 'قطعات و لوازم جانبی خودرو', 'sort_order' => 4],
-            ]
-        ],
-        // ─────────────────────────────────────────────── 3. کالای دیجیتال
+        // ─────────────────────────────────────────────── 1. کالای دیجیتال
         'electronics' => [
-            'name' => 'کالای دیجیتال', 'icon' => 'bi bi-phone', 'sort_order' => 3,
+            'name' => 'کالای دیجیتال', 'icon' => 'bi bi-phone', 'sort_order' => 1,
             'children' => [
                 ['slug' => 'mobile-phones',      'name' => 'گوشی موبایل',               'sort_order' => 1],
                 ['slug' => 'tablet',             'name' => 'تبلت',                      'sort_order' => 2],
@@ -463,6 +441,28 @@ function swaapin_category_tree(): array {
                 ['slug' => 'mobile-accessories', 'name' => 'لوازم جانبی موبایل',         'sort_order' => 7],
                 ['slug' => 'audio-video',        'name' => 'لوازم صوتی و تصویری',       'sort_order' => 8],
                 ['slug' => 'camera',             'name' => 'دوربین عکاسی و فیلم‌برداری', 'sort_order' => 9],
+            ]
+        ],
+        // ─────────────────────────────────────────────── 2. املاک
+        'real-estate' => [
+            'name' => 'املاک', 'icon' => 'bi bi-buildings', 'sort_order' => 2,
+            'children' => [
+                ['slug' => 'apartment',      'name' => 'آپارتمان',            'sort_order' => 1],
+                ['slug' => 'villa',          'name' => 'خانه و ویلا',          'sort_order' => 2],
+                ['slug' => 'land',           'name' => 'زمین و کلنگی',         'sort_order' => 3],
+                ['slug' => 'commercial',     'name' => 'ملک اداری و تجاری',    'sort_order' => 4],
+                ['slug' => 'apartment-rent', 'name' => 'اجاره آپارتمان',       'sort_order' => 5],
+                ['slug' => 'villa-rent',     'name' => 'اجاره خانه و ویلا',    'sort_order' => 6],
+            ]
+        ],
+        // ─────────────────────────────────────────────── 3. وسایل نقلیه
+        'vehicles' => [
+            'name' => 'وسایل نقلیه', 'icon' => 'bi bi-car-front', 'sort_order' => 3,
+            'children' => [
+                ['slug' => 'car',            'name' => 'خودرو',                    'sort_order' => 1],
+                ['slug' => 'motorcycles',    'name' => 'موتورسیکلت',                'sort_order' => 2],
+                ['slug' => 'heavy-vehicles', 'name' => 'خودرو سنگین و ماشین‌آلات', 'sort_order' => 3],
+                ['slug' => 'car-parts',      'name' => 'قطعات و لوازم جانبی خودرو', 'sort_order' => 4],
             ]
         ],
         // ─────────────────────────────────────────────── 4. خانه و آشپزخانه
@@ -826,6 +826,23 @@ function wizard_validate_root_category_id(int $categoryId): bool {
         && (int)($row['parent_id'] ?? 0) <= 0;
 }
 
+function wizard_validate_subcategory_id(int $subId, int $rootId = 0): bool {
+    if ($subId <= 0) {
+        return false;
+    }
+    try {
+        swaapin_ensure_category_tree();
+    } catch (Throwable) {}
+    $row = DB::fetch('SELECT id, parent_id, is_active FROM categories WHERE id = ? LIMIT 1', [$subId]);
+    if (!$row || (int)($row['is_active'] ?? 0) !== 1) {
+        return false;
+    }
+    if ($rootId > 0 && (int)($row['parent_id'] ?? 0) !== $rootId) {
+        return false;
+    }
+    return true;
+}
+
 function want_type_label(string $type): string {
     return match ($type) {
         'item'    => 'کالا',
@@ -1019,7 +1036,7 @@ function shipping_label(string $method): string {
   };
 }
 
-function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = false, string $inputName = 'category_id', string $idPrefix = 'cat-pick'): string {
+function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = false, string $inputName = 'category_id', string $idPrefix = 'cat-pick', string $subSelectId = '', int $selectedSubId = 0): string {
     try {
         swaapin_ensure_category_tree();
     } catch (Throwable $e) {
@@ -1036,7 +1053,10 @@ function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = fa
     }
     $topLevel = $byParent[0] ?? [];
 
-    $selLabel = 'انتخاب دسته‌بندی…';
+    // حالت دو مرحله‌ای: دسته اصلی ← زیردسته (برای دسته‌بندی اصلی آگهی)
+    $twoStep = !$rootsOnly && $subSelectId !== '';
+
+    $selLabel = $twoStep ? 'انتخاب دسته‌بندی و زیردسته…' : 'انتخاب دسته‌بندی…';
     if ($selectedId > 0 && isset($byId[$selectedId])) {
         $parts = [];
         $cur = $byId[$selectedId];
@@ -1050,63 +1070,51 @@ function render_wizard_category_picker(int $selectedId = 0, bool $rootsOnly = fa
         $parts = array_reverse($parts);
         $selLabel = implode(' › ', $parts);
     }
+    // افزودن نام زیردسته انتخاب‌شده به برچسب (پس از بازگشت از خطای اعتبارسنجی)
+    if ($selectedSubId > 0 && isset($byId[$selectedSubId])) {
+        $selLabel .= ' › ' . (string)$byId[$selectedSubId]['name'];
+    }
 
-    $renderer = null;
-    $renderer = function (array $nodes, int $depth) use (&$renderer, &$byParent, $selectedId, $byId): string {
-        $html = '';
-        foreach ($nodes as $cat) {
-            $cid = (int)$cat['id'];
-            $label = category_label($cat['slug'], $cat['name']);
-            $iconHtml = $depth === 0 ? '<i class="cat-pick-icon ' . h($cat['icon'] ?? 'bi bi-collection') . '"></i> ' : '';
-            $kids = $byParent[$cid] ?? [];
-            $isSelected = $selectedId === $cid ? ' cat-pick-selected' : '';
-
-            if (empty($kids)) {
-                $html .= '<a href="javascript:void(0)" class="dropdown-item cat-pick-leaf' . $isSelected . '" data-cat-id="' . $cid . '" data-cat-label="' . h($label) . '">'
-                    . $iconHtml . h($label) . '</a>';
-            } else {
-                $chevron = '<i class="bi bi-chevron-left cat-pick-chevron"></i>';
-                $kidsHtml = $renderer($kids, $depth + 1);
-                $html .= '<div class="dropdown-submenu">'
-                    . '<a href="javascript:void(0)" class="dropdown-item dropdown-item--parent cat-pick-parent">'
-                    . $iconHtml . h($label) . ' ' . $chevron . '</a>'
-                    . '<div class="dropdown-menu dropdown-menu--sub">' . $kidsHtml . '</div>'
-                    . '</div>';
-            }
-        }
-        return $html;
-    };
-
-    $topHtml = '';
+    $rootBtns = '';
     foreach ($topLevel as $cat) {
         $cid = (int)$cat['id'];
         $label = category_label($cat['slug'], $cat['name']);
-        $iconHtml = '<i class="cat-pick-icon ' . h($cat['icon'] ?? 'bi bi-collection') . '"></i> ';
-        $kids = $byParent[$cid] ?? [];
+        $hasKids = !empty($byParent[$cid]);
+        $iconHtml = '<i class="cat-pick-icon ' . h($cat['icon'] ?? 'bi bi-collection') . '"></i>';
         $isSelected = $selectedId === $cid ? ' cat-pick-selected' : '';
-
-        if ($rootsOnly || empty($kids)) {
-            $topHtml .= '<a href="javascript:void(0)" class="dropdown-item cat-pick-leaf' . $isSelected . '" data-cat-id="' . $cid . '" data-cat-label="' . h($label) . '">'
-                . $iconHtml . h($label) . '</a>';
-        } else {
-            $chevron = '<i class="bi bi-chevron-left cat-pick-chevron"></i>';
-            $kidsHtml = $renderer($kids, 1);
-            $topHtml .= '<div class="dropdown-submenu">'
-                . '<a href="javascript:void(0)" class="dropdown-item dropdown-item--parent cat-pick-parent">'
-                . $iconHtml . h($label) . ' ' . $chevron . '</a>'
-                . '<div class="dropdown-menu dropdown-menu--sub">' . $kidsHtml . '</div>'
-                . '</div>';
-        }
+        $chev = ($twoStep && $hasKids) ? '<i class="bi bi-chevron-left cat-modal__chev"></i>' : '';
+        $rootBtns .= '<button type="button" class="cat-modal__item cat-modal__root' . $isSelected . '"'
+            . ' data-cat-id="' . $cid . '"'
+            . ' data-cat-name="' . h($label) . '"'
+            . ' data-has-kids="' . ($hasKids ? '1' : '0') . '">'
+            . $iconHtml . '<span class="cat-modal__item-label">' . h($label) . '</span>' . $chev
+            . '</button>';
     }
 
-    $html = '<div class="wizard-category-picker" id="' . $idPrefix . '-picker">';
-    $html .= '<div class="cat-pick-trigger" id="' . $idPrefix . '-trigger" data-empty="' . ($selectedId === 0 ? '1' : '0') . '">';
+    $html  = '<div class="wizard-category-picker" id="' . h($idPrefix) . '-picker"'
+        . ' data-roots-only="' . ($twoStep ? '0' : '1') . '"'
+        . ($subSelectId !== '' ? ' data-sub-select="' . h($subSelectId) . '"' : '') . '>';
+    $html .= '<button type="button" class="cat-pick-trigger" id="' . h($idPrefix) . '-trigger" data-empty="' . ($selectedId === 0 ? '1' : '0') . '">';
     $html .= '<i class="bi bi-grid-3x3-gap-fill cat-pick-trigger-icon"></i>';
-    $html .= '<span class="cat-pick-trigger-label" id="' . $idPrefix . '-label">' . h($selLabel) . '</span>';
+    $html .= '<span class="cat-pick-trigger-label" id="' . h($idPrefix) . '-label">' . h($selLabel) . '</span>';
     $html .= '<i class="bi bi-chevron-down cat-pick-trigger-caret"></i>';
+    $html .= '</button>';
+
+    $html .= '<div class="cat-modal" id="' . h($idPrefix) . '-modal" hidden>';
+    $html .= '<div class="cat-modal__backdrop" data-cat-close="1"></div>';
+    $html .= '<div class="cat-modal__dialog" role="dialog" aria-modal="true" aria-label="انتخاب دسته‌بندی">';
+    $html .= '<div class="cat-modal__head">';
+    $html .= '<button type="button" class="cat-modal__back" id="' . h($idPrefix) . '-back" hidden><i class="bi bi-chevron-right"></i></button>';
+    $html .= '<span class="cat-modal__title" id="' . h($idPrefix) . '-title">' . ($twoStep ? 'انتخاب دسته اصلی' : 'انتخاب دسته‌بندی') . '</span>';
+    $html .= '<button type="button" class="cat-modal__close" data-cat-close="1" aria-label="بستن"><i class="bi bi-x-lg"></i></button>';
     $html .= '</div>';
-    $html .= '<div class="dropdown-menu cat-pick-menu categories-dropdown" id="' . $idPrefix . '-menu">' . $topHtml . '</div>';
-    $html .= '<input type="hidden" name="' . $inputName . '" id="' . $idPrefix . '-hidden" value="' . $selectedId . '">';
+    $html .= '<div class="cat-modal__body">';
+    $html .= '<div class="cat-modal__grid" id="' . h($idPrefix) . '-roots">' . $rootBtns . '</div>';
+    $html .= '<div class="cat-modal__grid" id="' . h($idPrefix) . '-subs" hidden></div>';
+    $html .= '</div>';
+    $html .= '</div></div>';
+
+    $html .= '<input type="hidden" name="' . h($inputName) . '" id="' . h($idPrefix) . '-hidden" value="' . $selectedId . '">';
     $html .= '</div>';
     return $html;
 }

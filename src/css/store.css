@@ -1823,6 +1823,25 @@ a.store-message:focus-visible {
     font-size: 1.25rem !important;
   }
   .store-stat-card__value { font-size: 1.25rem !important; }
+
+  /* امکانات ویژه فروشگاه — اسلایدر افقی در موبایل */
+  .store-features-grid {
+    grid-template-columns: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 12px !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    padding-bottom: 8px !important;
+  }
+  .store-features-grid::-webkit-scrollbar { display: none; }
+  .store-features-grid { -ms-overflow-style: none; scrollbar-width: none; }
+  .store-feature-card {
+    min-width: 46% !important;
+    max-width: 46% !important;
+    flex-shrink: 0 !important;
+    scroll-snap-align: start !important;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1915,7 +1934,24 @@ a.store-message:focus-visible {
 }
 
 @media (max-width: 480px) {
-  .store-stat-card { min-width: 88% !important; }
+  .store-stat-card { min-width: 35% !important; }
   .store-form-grid-2 { grid-template-columns: 1fr !important; }
   .store-stats-grid { gap: 10px !important; }
+}
+
+/* دکمه بازگشت به «حساب من» — فقط موبایل */
+.store-back-link { display: none; }
+
+@media (max-width: 991px) {
+  .store-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .store-back-link:hover { color: var(--primary); }
 }

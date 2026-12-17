@@ -10,6 +10,7 @@ swaapin_sitemap_boot();
 $base    = rtrim(APP_URL, '/');
 $indexed = swaapin_sitemap_indexed_paths();
 $lastmod = swaapin_sitemap_store_lastmod();
+$minIndex = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
 $newly   = [];
 
 $where = ['is_active = 1'];
@@ -28,11 +29,12 @@ try {
     $rows = [];
 }
 
-// شمارش آگهی‌های فعال هر فروشنده با یک کوئری تجمیعی (قانون A11).
+// شمارش آگهی‌های «واقعی» هر فروشنده با یک کوئری تجمیعی بدون تکرار (قانون A11).
 $countByUser = [];
 try {
+    $key = swaapin_real_listing_dedup_key_sql('l');
     $countRows = DB::fetchAll(
-        'SELECT l.user_id AS uid, COUNT(*) AS n FROM listings l WHERE ' . listing_public_sql('l')
+        "SELECT l.user_id AS uid, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE " . swaapin_real_listing_sql('l')
         . ' AND l.user_id IS NOT NULL GROUP BY l.user_id'
     );
     foreach ($countRows as $r) {
@@ -50,7 +52,7 @@ foreach ($rows as $r) {
     }
     $path  = '/shop/' . $slug;
     $count = $countByUser[(int) ($r['id'] ?? 0)] ?? 0;
-    if ($count < SWAAPIN_MIN_LISTINGS_FOR_INDEX && !isset($indexed[$path])) {
+    if ($count < $minIndex && !isset($indexed[$path])) {
         continue;
     }
     swaapin_sitemap_url($base . '/shop/' . rawurlencode($slug), '0.6', 'weekly', $lastmod);

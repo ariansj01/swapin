@@ -18,6 +18,7 @@ $indexed  = swaapin_sitemap_indexed_paths();
 $lastmod  = swaapin_sitemap_listing_lastmod();
 $cityCat  = swaapin_sitemap_city_category_counts();
 $allCities = array_keys($cityCat['city']);
+$minIndex = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
 $newly    = [];
 
 try {
@@ -51,7 +52,7 @@ foreach ($locs as $loc) {
         $isLegacyDest = $locSlug === 'iran'
             && function_exists('swaapin_is_legacy_destination_slug')
             && swaapin_is_legacy_destination_slug($catSlug);
-        if ($count < SWAAPIN_MIN_LISTINGS_FOR_INDEX && !isset($indexed[$path]) && !$isLegacyDest) {
+        if ($count < $minIndex && !isset($indexed[$path]) && !$isLegacyDest) {
             continue;
         }
         // قاعدهٔ ضد-تکرار صفحهٔ استان+دسته: صفحهٔ استان تا رسیدن سایر شهرها به ≥۶ آگهی

@@ -1512,7 +1512,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 20px 0;
+  margin: 5px 0;
 }
 
 .home-section-heading::after {
@@ -3686,9 +3686,9 @@ html body .categories-dropdown {
   .home-section-heading{
     margin-bottom: 20px;
   }
-  .newest-home-section-heading{
-    /* margin-right: -26% !important;
-    width: 155%; */
+  .newest-home-section-heading--newest{
+    margin-right: -9% !important;
+    width: 120%;
   }
   .newest-listing-item{
     width: 135% !important;
@@ -3977,7 +3977,7 @@ html body .categories-dropdown {
     flex-wrap: nowrap;
     min-width: 0;
     max-width: 100%;
-    gap: 10%;
+    gap: 5%;
     overflow-x: auto;
     overflow-y: visible;
     padding: var(--sp-1) 0 var(--sp-2);
@@ -3994,7 +3994,7 @@ html body .categories-dropdown {
   }
 
   .listings-scroll-card {
-    flex: 0 0 clamp(240px, 78vw, 300px);
+    flex: 0 0 clamp(240px, 78vw, 335px);
     max-width: clamp(240px, 78vw, 300px);
     scroll-snap-align: start;
   }
@@ -4772,6 +4772,31 @@ html body .categories-dropdown {
 }
 
 .home-ai__actions .btn { flex-shrink: 0; }
+
+.home-ai__desc-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-ai__desc-link:hover { color: #fff; }
+
+.home-ai__desc-link-row {
+  position: relative;
+  z-index: 2;
+  margin: var(--sp-4) 0 0;
+  font-size: .9375rem;
+}
+.home-ai__desc-link-row a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,.9);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-ai__desc-link-row a:hover { color: var(--accent); }
 
 .home-ai__features {
   position: relative;
@@ -6217,6 +6242,10 @@ html body .categories-dropdown {
   }
   .listings-row-wrapper {
     width: 100%;
+    /* margin-right: 9%; */
+    margin-right: 0%;
+  }
+  .listings-row-wrapper-shop{
     margin-right: 9%;
   }
   #listings-row-premium-parent {
@@ -7521,6 +7550,38 @@ html body .categories-dropdown {
   flex-shrink: 0;
 }
 
+/* ── Notification hint banner (add to home screen) ─────────────────── */
+
+.pwa-notify-hint {
+  position: fixed;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 940;
+  padding: 12px var(--sp-4) calc(12px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -6px 24px rgba(7,26,51,.08);
+  animation: pwaBannerUp .3s ease;
+}
+
+@media (min-width: 769px) {
+  .pwa-notify-hint {
+    right: var(--sp-6);
+    left: auto;
+    bottom: var(--sp-6);
+    width: min(420px, 94vw);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    padding: var(--sp-4);
+  }
+}
+
+.pwa-notify-hint .pwa-install-banner__text {
+  font-size: .82rem;
+  line-height: 1.6;
+}
+
 /* ── iOS Add to Home Sheet ─────────────────────────────────────────── */
 
 .pwa-ios-a2hs {
@@ -8333,6 +8394,9 @@ body.is-offline::after {
   }
   .site-footer__province-link {
     font-size: 0.68rem;
+  }
+  .home-listings-section--newest{
+    margin-top: 25%;
   }
 }
 
@@ -9165,14 +9229,14 @@ aside.home-sidebar,
 /* -- 25.5 Home Stores Section (Yellow BG like Premium on mobile) ----------- */
 @media (max-width: 1024px) {
     .home-listings-section--yellow {
-        background: #FFC928;
+        background: #ffc9289e;
         width: 100vw;
         position: relative;
         left: 50%;
         right: 50%;
         margin-left: -50vw;
         margin-right: -50vw;
-        padding: var(--sp-5) 5px;
+        /* padding: var(--sp-5) 5px; */
         border-radius: 0;
     }
 
@@ -10103,6 +10167,108 @@ aside.home-sidebar,
     background: #14305e;
 }
 
+/* ── Risk warning link + modal (زنگ خطرهای قبل از معامله) ─────────────────── */
+.lv-risk-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #DC2626;
+    font-weight: 700;
+    font-size: .875rem;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.lv-risk-link i {
+    font-size: .95rem;
+}
+
+.lv-risk-link:hover {
+    text-decoration: underline;
+}
+
+.lv-valuation-cta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: .875rem;
+    line-height: 1.9;
+    color: var(--text-muted);
+}
+
+.lv-valuation-cta i {
+    color: var(--accent);
+    font-size: .95rem;
+}
+
+.lv-valuation-cta a {
+    color: #0066FF;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.lv-valuation-cta a:hover {
+    color: var(--dash-navy);
+}
+
+.trade-note__panel--risk {
+    text-align: right;
+}
+
+.risk-note__body {
+    margin: 0 0 20px;
+    text-align: right;
+}
+
+.risk-note__heading {
+    margin: 0 0 10px;
+    font-size: .95rem;
+    font-weight: 800;
+    color: #071A33;
+}
+
+.risk-note__heading:not(:first-child) {
+    margin-top: 20px;
+}
+
+.risk-note__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.risk-note__list li {
+    position: relative;
+    padding-right: 18px;
+    font-size: .875rem;
+    line-height: 1.9;
+    color: #475569;
+}
+
+.risk-note__list li::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 11px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #DC2626;
+}
+
+.risk-note__list--alert li::before {
+    background: #F59E0B;
+}
+
 /* =========================================================
    HOME YELLOW SECTIONS (آگهی‌های ویژه + فروشگاه‌ها)
    مینیمال‌تر و خاص‌تر — رنگ پایه #FFC928 دست‌نخورده است
@@ -10111,12 +10277,7 @@ aside.home-sidebar,
     /* باند زرد به یک پنل گرد و نرم با درخشش محو سفید تبدیل می‌شود */
     .home-listings-section--yellow,
     .home-listings-section--premium {
-        padding-top: 24px;
-        padding-bottom: 24px;
-        border-radius: 30px;
-        background-image:
-            radial-gradient(125% 85% at 100% -15%, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 60%),
-            radial-gradient(110% 80% at -10% 115%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 62%);
+        border-radius: 10px;
         box-shadow:
             inset 0 1px 0 rgba(255, 255, 255, 0.75),
             inset 0 -1px 0 rgba(7, 26, 51, 0.06),

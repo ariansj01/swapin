@@ -3,8 +3,14 @@
 
 require_once __DIR__ . '/panel_nav.php';
 
-function render_panel_styles(): void {
-    echo '<link rel="stylesheet" href="' . APP_URL . '/src/css/dashboard.css">' . "\n";
+function render_panel_styles(array $extraCss = []): void {
+    $url = APP_URL;
+    $dashCss = __DIR__ . '/../src/css/dashboard.css';
+    $dashVer = is_file($dashCss) ? filemtime($dashCss) : '';
+    echo '<link rel="stylesheet" href="' . $url . '/src/css/dashboard.css?v=' . $dashVer . '">' . "\n";
+    foreach ($extraCss as $css) {
+        echo '<link rel="stylesheet" href="' . $url . '/' . ltrim($css, '/') . '">' . "\n";
+    }
 }
 
 function render_user_panel_open(array $user, string $active, array $navOverrides = []): void {
@@ -62,7 +68,7 @@ function render_panel_page_header(string $title, string $subtitle = '', string|f
     $sub = $subtitle !== '' ? '<p class="dash-page-head__sub">' . h($subtitle) . '</p>' : '';
     $backHtml = '';
     if ($backUrl !== false) {
-        $back = ($backUrl === '') ? APP_URL . '/dashboard' : $backUrl;
+        $back = ($backUrl === '') ? APP_URL . '/my' : $backUrl;
         $backHtml = '<a href="' . h($back) . '" class="dash-back-btn"><i class="bi bi-arrow-right"></i> ' . h($backLabel) . '</a>';
     }
     echo '<div class="dash-page-head"><div class="dash-page-head__start">';

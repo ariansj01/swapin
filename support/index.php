@@ -110,7 +110,7 @@ else:
 ?>
 
   <div class="dash-panel">
-    <?php render_panel_page_header('پشتیبانی', 'ثبت تیکت، گزارش خطا و پیگیری پاسخ‌ها'); ?>
+    <?php render_panel_page_header('پشتیبانی'); ?>
     <div class="dash-page-head__actions" style="justify-content:flex-end;margin-bottom:24px">
       <a href="<?= APP_URL ?>/dashboard" class="btn btn-outline btn-sm">
         <i class="bi bi-arrow-right"></i> بازگشت
@@ -125,7 +125,7 @@ else:
       <p style="color:var(--text-muted)">سؤال یا مشکلی دارید؟ تیکت ثبت کنید — معمولاً ظرف ۲۴ ساعت پاسخ می‌دهیم.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-6)">
+    <div class="support-quick-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-bottom:var(--sp-6)">
       <a href="<?= APP_URL ?>/support/report" class="card" style="text-decoration:none;color:inherit">
         <div class="card-body" style="text-align:center;padding:var(--sp-5)">
           <i class="bi bi-bug" style="font-size:1.5rem;color:var(--danger);display:block;margin-bottom:var(--sp-2)"></i>
@@ -145,8 +145,9 @@ else:
     <div class="card mb-6">
       <div class="card-header"><h2 style="margin:0;font-size:1.125rem"><i class="bi bi-plus-circle"></i> ثبت تیکت جدید</h2></div>
       <div class="card-body">
-        <form method="POST" novalidate>
+        <form method="POST" novalidate class="support-form">
           <?= csrf_field() ?>
+          <div class="support-form__row">
           <div class="form-group" style="width: 50%;">
             <label class="form-label" for="category">دسته‌بندی</label>
             <select id="category" name="category" class="form-control">
@@ -160,6 +161,7 @@ else:
             <input type="text" id="subject" name="subject" class="form-control <?= isset($errors['subject']) ? 'is-invalid' : '' ?>"
                    value="<?= h($_POST['subject'] ?? '') ?>" placeholder="خلاصه مشکل یا سؤال" required>
             <?php if (isset($errors['subject'])): ?><div class="invalid-feedback"><?= h($errors['subject']) ?></div><?php endif; ?>
+          </div>
           </div>
           <div class="form-group">
             <label class="form-label" for="body">توضیحات <span class="required">*</span></label>

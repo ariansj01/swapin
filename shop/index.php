@@ -62,6 +62,22 @@ $listings = DB::fetchAll(
 
 $storeListingCount = count($listings);
 
+// موجودی واقعی فروشگاه برای تصمیم ایندکس (سند — تغییر ۱): seed حذف و نسخه‌های تکراری
+// یک فروشنده برای همان کالا یک‌بار شمرده می‌شوند.
+$storeRealCount = $storeListingCount;
+if (function_exists('swaapin_real_listing_sql') && function_exists('swaapin_real_listing_dedup_key_sql')) {
+    try {
+        $rc = DB::fetch(
+            'SELECT COUNT(DISTINCT ' . swaapin_real_listing_dedup_key_sql('l') . ') AS c
+             FROM listings l WHERE ' . swaapin_real_listing_sql('l') . ' AND l.user_id = ?',
+            [(int) $storeUser['id']]
+        );
+        $storeRealCount = (int) ($rc['c'] ?? 0);
+    } catch (Throwable $e) {
+        $storeRealCount = $storeListingCount;
+    }
+}
+
 // سئو: قالب صفحه فروشگاه طبق شیت «قالب تایتل و H1» — Title: «فروشگاه {نام} در {شهر}»،
 // H1: نام کامل فروشگاه؛ در نبود مکان، قالب کوتاه استفاده میشود و متن وسط کلمه بریده نمیشود.
 $storeName = trim((string)($storeUser['store_name'] ?? '')) ?: trim((string)($storeUser['name'] ?? ''));
@@ -101,8 +117,8 @@ $canonical = APP_URL . '/shop/' . $slug;
 // قانون A11: فروشگاه فقط با حداقل ۶ آگهی فعال ایندکس می‌شود؛ پس از اولین ایندکس
 // همیشه ایندکس می‌ماند (ثبت تاریخ اولین ایندکس در listing_index_status).
 $storeIndexable = function_exists('seo_list_page_indexable')
-    ? seo_list_page_indexable($canonical, $storeListingCount)
-    : ($storeListingCount >= SWAAPIN_MIN_LISTINGS_FOR_INDEX);
+    ? seo_list_page_indexable($canonical, $storeRealCount)
+    : ($storeRealCount >= SWAAPIN_MIN_LISTINGS_FOR_INDEX);
 $robotsMeta = $storeIndexable ? 'index, follow' : 'noindex, follow';
 
 $ogImage = LOGO_URL;

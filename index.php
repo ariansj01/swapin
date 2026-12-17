@@ -19,7 +19,12 @@ $user = auth_user();
 // ─── Filters ─────────────────────────────────────────────────────────────────
 $search    = clean($_GET['q']         ?? '');
 $catSlug   = clean($_GET['cat']       ?? '');
-$city      = clean($_GET['city']      ?? '') ?: 'تهران';
+$city      = clean($_GET['city']      ?? '');
+// پیش‌فرض صفحهٔ اصلی «تهران» است، اما وقتی جستجو انجام می‌شود و شهری انتخاب نشده،
+// جستجو در همهٔ شهرها انجام می‌شود تا نتایج محدود به تهران نشود.
+if ($city === '' && $search === '') {
+    $city = 'تهران';
+}
 $wantType = clean($_GET['want'] ?? '');
 $wantCatId = (int)($_GET['want_category_id'] ?? 0);
 $dealType = clean($_GET['deal_type'] ?? '');
@@ -73,6 +78,9 @@ if (!headers_sent() && !$homeHasFilter
     }
 }
 
+// کش صفحه (خانه) — فقط برای درخواست GET و بازدیدکنندهٔ بدون سشن (Googlebot).
+page_cache_try_serve('home', 300);
+
 // resolve category
 $category = $catSlug ? DB::fetch('SELECT * FROM categories WHERE slug = ? AND is_active = 1', [$catSlug]) : null;
 $catId    = $category['id'] ?? null;
@@ -86,10 +94,13 @@ $whereClauses = [listing_public_sql('l'), 'l.listing_mode != "sell"', $homeExclu
 $params       = [];
 
 if ($search) {
-    $whereClauses[] = '(l.title LIKE ? OR l.description LIKE ? OR l.want_in_return LIKE ?)';
-    $params[] = "%{$search}%";
-    $params[] = "%{$search}%";
-    $params[] = "%{$search}%";
+    $searchFilter = swaapin_search_filter($search, 'l', 'c');
+    if ($searchFilter['where'] !== '') {
+        $whereClauses[] = $searchFilter['where'];
+        foreach ($searchFilter['where_params'] as $sp) { $params[] = $sp; }
+    }
+} else {
+    $searchFilter = ['where' => '', 'where_params' => [], 'relevance' => '', 'relevance_params' => []];
 }
 if ($catId) {
     $whereClauses[] = '(l.category_id = ? OR c.parent_id = ?)';
@@ -155,6 +166,10 @@ $orderBy = match($sort) {
     'value' => 'l.estimated_value DESC, l.id DESC',
     default => 'l.created_at DESC, l.id DESC',
 };
+// رتبه‌بندی بر اساس تطبیق جستجو (عنوان > نام دسته > توضیحات)؛ مرتب‌سازی کاربر ثانویه می‌ماند.
+if ($searchFilter['relevance'] !== '') {
+    $orderBy = 'search_score DESC, ' . $orderBy;
+}
 
 // #region debug-point homepage-500-before-queries
 if (function_exists('swapin_debug_log')) {
@@ -177,11 +192,17 @@ $total = (int)($totalRow['c'] ?? 0);
 $displayLimit = 20;
 $pag   = paginate($total, $displayLimit, $page);
 
-$listings = DB::fetchAll(
-    "SELECT l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
+$selectCols = "l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
             c.name AS cat_name, c.slug AS cat_slug,
             wc.name AS want_cat_name,
-            (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
+            (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb";
+$selectParams = [];
+if ($searchFilter['relevance'] !== '') {
+    $selectCols  .= ', (' . $searchFilter['relevance'] . ') AS search_score';
+    $selectParams = $searchFilter['relevance_params'];
+}
+$listings = DB::fetchAll(
+    "SELECT {$selectCols}
      FROM listings l
      JOIN users u ON u.id = l.user_id
      JOIN categories c ON c.id = l.category_id
@@ -189,7 +210,7 @@ $listings = DB::fetchAll(
      {$where}
      ORDER BY {$orderBy}
      LIMIT ? OFFSET ?",
-    [...$params, $displayLimit, $pag['offset']]
+    array_merge($selectParams, $params, [$displayLimit, $pag['offset']])
 );
 listing_card_prefetch($listings);
 
@@ -381,6 +402,22 @@ render_navbar($user);
 
   <div class="container">
 
+      <style>
+        /* رندر تنبل بخش‌های پایین صفحه.
+           HTML، لینک دسته‌ها و آگهی‌ها کامل در پاسخ اولیه می‌مانند (سئو-سالم)؛
+           فقط رنگ‌آمیزی/چیدمان بخش‌های خارج از دید به تعویق می‌افتد. */
+        #home-steps,
+        .home-ai--triple,
+        .home-trust--compact,
+        .home-listings-section--yellow:has(#home-stores-row) {
+          content-visibility: auto;
+        }
+        #home-steps { contain-intrinsic-size: auto 240px; }
+        .home-ai--triple { contain-intrinsic-size: auto 680px; }
+        .home-trust--compact { contain-intrinsic-size: auto 200px; }
+        .home-listings-section--yellow:has(#home-stores-row) { contain-intrinsic-size: auto 430px; }
+      </style>
+
       <!-- 4 Steps Cards — چطور معامله کنیم (عرض کامل) -->
     <section class="home-steps home-steps--compact mb-8" id="home-steps" aria-label="چطور معامله کنیم">
       <div class="steps-grid steps-grid--compact">
@@ -567,11 +604,11 @@ render_navbar($user);
 
         <!-- Featured Listings Section (Active promotion plans) -->
         <?php if (!empty($premiumListings)): ?>
-        <section class="home-listings-section home-listings-section--newest" aria-label="آگهی‌های ویژه">
+        <section class="home-listings-section home-listings-section--yellow" aria-label="آگهی‌های ویژه">
           <div class="home-section-heading newest-home-section-heading home-section-heading--large mb-5">
             <h2>آگهی‌های ویژه</h2>
             <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
-              مشاهده همه
+              <i class="bi bi-chevron-left" style="color:var(--text-muted)"></i>
             </a>
           </div>
           <div class="listings-rows-container">
@@ -600,7 +637,7 @@ render_navbar($user);
 
         <!-- New Listings Section -->
         <section id="listings" class="home-listings-section home-listings-section--newest" aria-label="فهرست آگهی‌ها">
-          <div class="home-section-heading newest-home-section-heading home-section-heading--large mb-5">
+          <div class="home-section-heading newest-home-section-heading newest-home-section-heading--newest home-section-heading--large mb-5">
             <h2>جدیدترین آگهی‌ها</h2>
             <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
               مشاهده همه
@@ -655,14 +692,14 @@ render_navbar($user);
           }
         </style>
         <section class="home-listings-section home-listings-section--yellow" aria-label="فروشگاه‌ها" style="margin-top:48px">
-          <div class="home-section-heading home-section-heading--large mb-5" style="width: 90%;margin-right: 5%;">
+          <div class="home-section-heading home-section-heading--large" style="width: 90%;margin-right: 5%;">
             <h2>فروشگاه‌ها</h2>
             <a href="<?= APP_URL ?>/shops" class="home-section-heading__link">
               <i class="bi bi-chevron-left" style="color:var(--text-muted)"></i>
             </a>
           </div>
           <div class="listings-rows-container">
-            <div class="listings-row-wrapper">
+            <div class="listings-row-wrapper listings-row-wrapper-shop">
               <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="home-stores-row" aria-label="فروشگاه بعدی">
                 <i class="bi bi-chevron-right"></i>
               </button>
@@ -671,7 +708,7 @@ render_navbar($user);
                   $name = $store['store_name'] ?: $store['name'];
                   $slug = $store['store_slug'];
                   $storeCity = $hStoresCityCol ? ($store['store_city'] ?: $store['city']) : ($store['city'] ?? '');
-                  $bannerUrl = !empty($store['store_banner']) ? UPLOAD_URL . $store['store_banner'] : APP_URL . '/src/img/heropng.png';
+                  $bannerUrl = !empty($store['store_banner']) ? UPLOAD_URL . $store['store_banner'] : APP_URL . '/src/img/heropng.webp';
                   $storeTypeValue = $hStoresTypeCol ? normalize_store_type($store['store_type'] ?? 'both') : 'both';
                   $shopUrl = APP_URL . '/shop/' . h($slug);
                   $storeTypeLabels = store_type_labels();
@@ -691,7 +728,7 @@ render_navbar($user);
                   <div class="home-stores-card">
                     <article class="shop-card card">
                       <a href="<?= $shopUrl ?>" class="shop-card__banner-wrap">
-                        <img src="<?= h($bannerUrl) ?>" alt="<?= h($name) ?>" class="shop-card__banner" loading="lazy">
+                        <img src="<?= h($bannerUrl) ?>" alt="<?= h($name) ?>" class="shop-card__banner" loading="lazy" decoding="async">
                       </a>
                       <div class="shop-card__body">
                         <div class="shop-card__profile">
@@ -852,7 +889,10 @@ render_navbar($user);
       <div class="home-ai__visual home-ai__visual--center" aria-hidden="false">
         <div class="home-ai__phone-wrap home-ai__phone-wrap--center">
           <div class="home-ai__phone-blob" aria-hidden="true"></div>
-          <img src="<?= APP_URL ?>/91880dba-8120-4b5d-a963-7010f5abad9a.png" alt="ربات هوش مصنوعی سواَپین  برای تخمین قیمت کالا" class="home-ai__phone home-ai__phone--center" loading="lazy">
+          <picture>
+            <source srcset="<?= APP_URL ?>/91880dba-8120-4b5d-a963-7010f5abad9a.webp" type="image/webp">
+            <img src="<?= APP_URL ?>/91880dba-8120-4b5d-a963-7010f5abad9a.png" alt="ربات هوش مصنوعی سواَپین برای تخمین قیمت کالا" class="home-ai__phone home-ai__phone--center" width="1200" height="1086" loading="lazy" decoding="async">
+          </picture>
         </div>
       </div>
 
@@ -862,7 +902,7 @@ render_navbar($user);
           <i class="bi bi-stars"></i> هوش مصنوعی
         </span>
         <h2 class="home-ai__title">ارزش‌گذاری و مشاوره معاوضه با <span class="home-ai__title-accent">AI</span></h2>
-        <p class="home-ai__desc">سواَپین AI کالا، شرایط فیزیکی و بازار معاوضه را تحلیل می‌کند، تخمین قیمت دقیق می‌دهد و بهترین پیشنهادهای معاوضه را متناسب با بودجه و سلایق شما پیدا می‌کند.</p>
+        <p class="home-ai__desc">سواَپین AI کالا، شرایط فیزیکی و بازار معاوضه را تحلیل می‌کند، <a href="<?= APP_URL ?>/valuation" class="home-ai__desc-link">قیمت‌گذاری هوشمند کالا</a> را برآورد می‌کند و بهترین پیشنهادهای معاوضه را متناسب با بودجه و سلایق شما پیدا می‌کند.</p>
         <div class="home-ai__actions">
           <a href="<?= APP_URL ?>/listings/create" class="btn btn-accent btn-lg">
             <i class="bi bi-plus-circle"></i> ثبت کالا + دریافت قیمت AI
@@ -871,6 +911,11 @@ render_navbar($user);
             <i class="bi bi-robot"></i> دستیار هوشمند
           </a>
         </div>
+        <p class="home-ai__desc-link-row">
+          <a href="<?= APP_URL ?>/valuation">
+            <i class="bi bi-tag-fill"></i> ارزش تقریبی کالا و قیمت‌گذاری هوشمند کالا را رایگان ببین
+          </a>
+        </p>
       </div>
     </div>
   </div>

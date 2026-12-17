@@ -174,6 +174,7 @@ function swaapin_sitemap_brand_paths(): array
         }
         $countrySlug = 'iran';
         $indexed     = swaapin_sitemap_indexed_paths();
+        $minIndex    = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
         $catSlugById = [];
         foreach (DB::fetchAll('SELECT id, slug FROM categories WHERE is_active = 1') as $cr) {
             $catSlugById[(int) $cr['id']] = (string) $cr['slug'];
@@ -199,7 +200,7 @@ function swaapin_sitemap_brand_paths(): array
             foreach ($brands as $brand) {
                 $brandPath = '/' . $countrySlug . '/' . $catSlugById[$catId] . '/' . $brand['slug'];
                 $bCount    = swaapin_catalog_active_listing_count([$brand], $catId);
-                if ($bCount >= SWAAPIN_MIN_LISTINGS_FOR_INDEX || isset($indexed[$brandPath])) {
+                if ($bCount >= $minIndex || isset($indexed[$brandPath])) {
                     $paths[] = $brandPath;
                 }
                 $models = DB::fetchAll(
@@ -209,7 +210,7 @@ function swaapin_sitemap_brand_paths(): array
                 foreach ($models as $model) {
                     $modelPath = $brandPath . '/' . $model['slug'];
                     $mCount    = swaapin_catalog_active_listing_count([$brand, $model], $catId);
-                    if ($mCount >= SWAAPIN_MIN_LISTINGS_FOR_INDEX || isset($indexed[$modelPath])) {
+                    if ($mCount >= $minIndex || isset($indexed[$modelPath])) {
                         $paths[] = $modelPath;
                     }
                 }
@@ -233,9 +234,11 @@ function swaapin_sitemap_city_category_counts(): array
     }
     $out = ['city' => []];
     try {
+        $key = swaapin_real_listing_dedup_key_sql('l');
+        $pub = swaapin_real_listing_sql('l');
         $rows = DB::fetchAll(
-            'SELECT l.city AS c, l.category_id AS cat, COUNT(*) AS n FROM listings l WHERE '
-            . listing_public_sql('l') . ' AND l.listing_mode != "sell"'
+            "SELECT l.city AS c, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
+            . $pub
             . ' AND l.city <> "" AND l.category_id IS NOT NULL GROUP BY l.city, l.category_id'
         );
         foreach ($rows as $r) {

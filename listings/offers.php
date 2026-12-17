@@ -44,7 +44,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (empty($message)) {
                 $error = 'لطفاً پیامی برای طرفین بنویسید.';
             } else {
-                $asGroup = ((int)($_POST['as_group'] ?? 0) === 1) || ((int)($offer['group_requested_by'] ?? 0) > 0);
+                $asGroup = multi_trade_enabled()
+                    && (((int)($_POST['as_group'] ?? 0) === 1) || ((int)($offer['group_requested_by'] ?? 0) > 0));
                 $result = accept_trade_offer($offerId, $uid, $message);
                 if (isset($result['error'])) {
                     $error = $result['error'];
@@ -262,7 +263,7 @@ render_navbar($user);
                   </div>
                   <?php elseif ($mtListingRoom): ?>
                     <!-- Listing already in multi-trade, don't show checkbox -->
-                  <?php else: ?>
+                  <?php elseif (multi_trade_enabled()): ?>
                   <div class="form-check mb-3">
                     <input type="checkbox" name="as_group" value="1" id="asGroup<?= (int)$offer['id'] ?>" class="form-check-input">
                     <label class="form-check-label" for="asGroup<?= (int)$offer['id'] ?>" style="font-size:13px;">
@@ -276,7 +277,7 @@ render_navbar($user);
                   </button>
                 </form>
 
-                <?php if ($requestedBy === 0 && !$mtListingRoom): ?>
+                <?php if ($requestedBy === 0 && !$mtListingRoom && multi_trade_enabled()): ?>
                 <form method="POST">
                   <?= csrf_field() ?>
                   <input type="hidden" name="action" value="request_group">

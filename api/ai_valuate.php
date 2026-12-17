@@ -33,6 +33,21 @@ $title       = clean($_POST['title'] ?? '');
 $description = clean($_POST['description'] ?? '');
 $condition   = clean($_POST['condition'] ?? 'good');
 $categoryId  = (int)($_POST['category_id'] ?? 0);
+$subcategoryId = (int)($_POST['subcategory_id'] ?? 0);
+
+$details = [];
+if (!empty($_POST['details'])) {
+    $decoded = json_decode((string)$_POST['details'], true);
+    if (is_array($decoded)) {
+        foreach ($decoded as $k => $v) {
+            $k = clean((string)$k);
+            $v = clean((string)$v);
+            if ($k !== '' && $v !== '') {
+                $details[$k] = mb_substr($v, 0, 80);
+            }
+        }
+    }
+}
 
 if (mb_strlen($title) < 5) {
     http_response_code(400);
@@ -49,6 +64,15 @@ $cat = $categoryId
     : null;
 
 $categoryLabel = $cat ? category_label($cat['slug'], $cat['name']) : 'عمومی';
+
+$subcategoryLabel = '';
+if ($subcategoryId > 0) {
+    $sub = DB::fetch('SELECT name, slug FROM categories WHERE id = ?', [$subcategoryId]);
+    if ($sub) {
+        $subcategoryLabel = category_label($sub['slug'], $sub['name']);
+    }
+}
+
 $demandLevel   = ai_demand_level($categoryId);
 $similar       = $categoryId > 0 ? ai_fetch_similar_listings($categoryId, 6) : [];
 
@@ -58,6 +82,8 @@ $listing = [
     'condition'       => $condition,
     'category_id'     => $categoryId,
     'category_label'  => $categoryLabel,
+    'subcategory_label' => $subcategoryLabel,
+    'details'         => $details,
     'demand_level'    => $demandLevel,
 ];
 

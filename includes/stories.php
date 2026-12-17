@@ -136,7 +136,7 @@ body.sw-story-open { overflow: hidden; }
       <?php foreach ($stories as $i => $s): ?>
       <button type="button" class="sw-story" data-story-index="<?= (int)$i ?>" aria-label="مشاهده استوری <?= h($s['title'] !== '' ? $s['title'] : '') ?>">
         <span class="sw-story__ring">
-          <img src="<?= UPLOAD_URL . h($s['image']) ?>" alt="<?= h($s['title'] !== '' ? $s['title'] : 'استوری') ?>" loading="lazy">
+          <img src="<?= UPLOAD_URL . h($s['image']) ?>" alt="<?= h($s['title'] !== '' ? $s['title'] : 'استوری') ?>" loading="lazy" decoding="async">
         </span>
         <span class="sw-story__name"><?= h($s['title'] !== '' ? $s['title'] : '') ?></span>
       </button>

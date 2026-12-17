@@ -10,7 +10,7 @@ if (!$profileId) {
 }
 
 $usersCols = db_table_columns('users');
-$selectCols = ['id', 'name', 'email', 'city', 'bio', 'avatar', 'rating', 'rating_count', 'verification_level', 'credit_balance', 'created_at'];
+$selectCols = ['id', 'name', 'email', 'city', 'avatar', 'rating', 'rating_count', 'verification_level', 'credit_balance', 'created_at'];
 
 if (in_array('kyc_status', $usersCols)) $selectCols[] = 'kyc_status';
 if (in_array('kyc_level', $usersCols)) $selectCols[] = 'kyc_level';
@@ -50,7 +50,7 @@ $listings = DB::fetchAll(
      JOIN categories c ON c.id = l.category_id
      JOIN users u ON u.id = l.user_id
      WHERE l.user_id = ? AND l.status = "active" AND l.review_status = "approved"
-     ORDER BY l.created_at DESC LIMIT 8',
+     ORDER BY l.created_at DESC LIMIT 40',
     [$profileId]
 );
 
@@ -83,7 +83,7 @@ render_navbar($currentUser);
 <div class="section-sm">
   <div class="container">
     <div style="margin-bottom:24px">
-      <a href="<?= APP_URL ?>/dashboard" class="btn btn-outline btn-sm"><i class="bi bi-arrow-right"></i> بازگشت</a>
+      <a href="<?= $isOwnProfile ? APP_URL . '/my' : APP_URL . '/dashboard' ?>" class="btn btn-outline btn-sm"><i class="bi bi-arrow-right"></i> بازگشت</a>
     </div>
     
     <div class="profile-compact">
@@ -96,9 +96,6 @@ render_navbar($currentUser);
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
               <?php if ($profile['city']): ?>
               <span class="badge badge-primary"><i class="bi bi-geo-alt"></i> <?= h($profile['city']) ?></span>
-              <?php endif; ?>
-              <?php if ($kycPublic['phone_verified']): ?>
-              <span class="badge badge-info"><i class="bi bi-phone-fill"></i> موبایل تأییدشده</span>
               <?php endif; ?>
               <?php if ($kycPublic['identity_verified']): ?>
               <span class="badge badge-success"><i class="bi bi-shield-check"></i> <?= h($kycPublic['advanced_verified'] ? 'احراز سطح ۲' : 'احراز سطح ۱') ?></span>
@@ -114,11 +111,7 @@ render_navbar($currentUser);
               ][$profile['subscription_plan']] ?? $profile['subscription_plan']) ?></span>
               <?php endif; ?>
             </div>
-            <?php if ($profile['bio']): ?>
-            <p class="dash-page-head__sub" style="margin:0;max-width:620px;line-height:1.9"><?= nl2br(h($profile['bio'])) ?></p>
-            <?php else: ?>
             <p class="dash-page-head__sub" style="margin:0">پروفایل کاربری در سواَپین</p>
-            <?php endif; ?>
           </div>
 
           <div style="display:flex;flex-direction:column;gap:10px">
@@ -181,21 +174,24 @@ render_navbar($currentUser);
           <?php endif; ?>
         </div>
         <?php else: ?>
-        <div class="listings-grid">
+        <div class="listings-grid pf-listings-grid" data-pf-grid>
           <?php
           $seller_name   = $profile['name'];
           $seller_rating = $profile['rating'];
+          $pfInitial     = 4;
           listing_card_prefetch($listings);
-          foreach ($listings as $l):
+          foreach ($listings as $pfIdx => $l):
             $l['seller_name']   = $seller_name;
             $l['seller_rating'] = $seller_rating;
           ?>
-          <?php include __DIR__ . '/includes/listing_card.php'; ?>
+          <div class="pf-card<?= $pfIdx >= $pfInitial ? ' is-pf-hidden' : '' ?>">
+            <?php include __DIR__ . '/includes/listing_card.php'; ?>
+          </div>
           <?php endforeach; ?>
         </div>
-        <?php if ($listingCount > 8): ?>
+        <?php if (count($listings) > $pfInitial): ?>
         <div style="text-align:center;margin-top:var(--sp-5)">
-          <a href="<?= APP_URL ?>/?seller=<?= $profileId ?>" class="btn btn-outline">مشاهده همه آگهی‌ها</a>
+          <button type="button" class="btn btn-outline" data-pf-more>مشاهده بیشتر</button>
         </div>
         <?php endif; ?>
         <?php endif; ?>
@@ -238,5 +234,23 @@ render_navbar($currentUser);
     </div>
   </div>
 </div>
+
+<script>
+(function () {
+  var grid = document.querySelector('[data-pf-grid]');
+  var btn  = document.querySelector('[data-pf-more]');
+  if (!grid || !btn) return;
+  var STEP = 4;
+  btn.addEventListener('click', function () {
+    var hidden = grid.querySelectorAll('.pf-card.is-pf-hidden');
+    for (var i = 0; i < hidden.length && i < STEP; i++) {
+      hidden[i].classList.remove('is-pf-hidden');
+    }
+    if (!grid.querySelector('.pf-card.is-pf-hidden')) {
+      btn.style.display = 'none';
+    }
+  });
+})();
+</script>
 
 <?php render_footer(); ?>

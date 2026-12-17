@@ -206,6 +206,11 @@ if (!defined('SWAAPIN_MIN_LISTINGS_DISPLAY')) {
     define('SWAAPIN_MIN_LISTINGS_DISPLAY', 12);
 }
 
+// توابع «موجودی واقعی» (swaapin_listings_has_source / swaapin_real_listing_sql /
+// swaapin_real_listing_dedup_key_sql) در includes/listing_validator.php تعریف شده‌اند
+// تا مستقل از ترتیب لود seo.php در همهٔ صفحات و سایتمپ‌ها در دسترس باشند.
+
+
 function seo_index_status_table_exists(): bool {
     return function_exists('db_has_table') && db_has_table('listing_index_status');
 }
@@ -328,10 +333,11 @@ function seo_province_category_city_counts(array $provinceCities, array $catScop
     $cityPh = implode(',', array_fill(0, count($provinceCities), '?'));
     $catPh  = implode(',', array_fill(0, count($catScopeIds), '?'));
     $params = array_merge($provinceCities, $catScopeIds);
+    $key    = swaapin_real_listing_dedup_key_sql('l');
     try {
         $rows = DB::fetchAll(
-            'SELECT l.city AS c, COUNT(*) AS n FROM listings l'
-            . ' WHERE ' . listing_public_sql('l') . " AND l.listing_mode != 'sell'"
+            'SELECT l.city AS c, COUNT(DISTINCT ' . $key . ') AS n FROM listings l'
+            . ' WHERE ' . swaapin_real_listing_sql('l')
             . " AND l.city IN ({$cityPh}) AND l.category_id IN ({$catPh})"
             . ' GROUP BY l.city',
             $params
@@ -357,7 +363,8 @@ function seo_province_duplicate_blocked(array $perCityCounts): bool {
     if ($counts === []) {
         return true;
     }
-    return (array_sum($counts) - max($counts)) < SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+    $min = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+    return (array_sum($counts) - max($counts)) < $min;
 }
 
 /**
@@ -366,18 +373,22 @@ function seo_province_duplicate_blocked(array $perCityCounts): bool {
  * فقط شهرهایی برگردانده می‌شوند که صفحهٔ آن‌ها واجد آستانهٔ ایندکس است.
  * خروجی: [['city' => name, 'n' => count], ...] مرتب‌شده نزولی.
  */
-function seo_category_top_cities(array $catScopeIds, int $limit = 10, int $min = SWAAPIN_MIN_LISTINGS_FOR_INDEX): array {
+function seo_category_top_cities(array $catScopeIds, int $limit = 10, ?int $min = null): array {
     $catScopeIds = array_values(array_filter(array_map('intval', $catScopeIds), static fn($c) => $c > 0));
     if ($catScopeIds === []) {
         return [];
     }
     $limit = max(1, min(50, $limit));
+    if ($min === null) {
+        $min = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+    }
     $min   = max(1, $min);
     $catPh = implode(',', array_fill(0, count($catScopeIds), '?'));
+    $key   = swaapin_real_listing_dedup_key_sql('l');
     try {
         $rows = DB::fetchAll(
-            'SELECT l.city AS c, COUNT(*) AS n FROM listings l'
-            . ' WHERE ' . listing_public_sql('l') . " AND l.listing_mode != 'sell'"
+            'SELECT l.city AS c, COUNT(DISTINCT ' . $key . ') AS n FROM listings l'
+            . ' WHERE ' . swaapin_real_listing_sql('l')
             . " AND l.city <> '' AND l.category_id IN ({$catPh})"
             . ' GROUP BY l.city HAVING n >= ' . $min . ' ORDER BY n DESC LIMIT ' . $limit,
             $catScopeIds
@@ -393,10 +404,13 @@ function seo_category_top_cities(array $catScopeIds, int $limit = 10, int $min =
  * اگر قبلاً ایندکس شده باشد همیشه true؛ اگر مقصد تأییدشدهٔ نقشهٔ ۳۰۱ باشد
  * (مستقل از آستانه) true؛ در غیر این صورت با رسیدن به حداقل تعداد، ایندکس ثبت می‌شود.
  */
-function seo_list_page_indexable(string $path, int $count, int $min = SWAAPIN_MIN_LISTINGS_FOR_INDEX): bool {
+function seo_list_page_indexable(string $path, int $count, ?int $min = null): bool {
     $path = seo_normalize_index_path($path);
     if ($path === '') {
         return false;
+    }
+    if ($min === null) {
+        $min = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
     }
     // صفحهٔ خالی (صفر آگهی) هرگز ایندکس نمی‌شود — حتی اگر قبلاً ایندکس شده باشد
     if ($count === 0) {
@@ -615,7 +629,7 @@ function swaapin_fallback_listings(?array $locationRow, ?array $categoryRow, arr
             if (count($rows) >= $need) {
                 break 2;
             }
-            $where  = [listing_public_sql('l'), 'l.listing_mode != "sell"'];
+            $where  = [swaapin_real_listing_sql('l')];
             $params = [];
             if (!empty($scopeIds)) {
                 $where[] = 'l.category_id IN (' . implode(',', array_fill(0, count($scopeIds), '?')) . ')';
@@ -742,10 +756,13 @@ function swaapin_listing_redirect_target(int $listingId): ?string {
 /**
  * آیا مسیر یک صفحهٔ لیستی ایندکس‌پذیر است؟ (فقط بررسی، بدون ثبت ایندکس)
  */
-function seo_list_path_indexable(string $path, int $count, int $min = SWAAPIN_MIN_LISTINGS_FOR_INDEX): bool {
+function seo_list_path_indexable(string $path, int $count, ?int $min = null): bool {
     $path = seo_normalize_index_path($path);
     if ($path === '') {
         return false;
+    }
+    if ($min === null) {
+        $min = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
     }
     if (seo_page_indexed_at($path) !== null) {
         return true;
@@ -756,9 +773,12 @@ function seo_list_path_indexable(string $path, int $count, int $min = SWAAPIN_MI
     return $count >= $min;
 }
 
-/** شمارش آگهی‌های فعال یک دامنهٔ مکان+دسته (+برند) — برای سنجش ایندکس‌پذیری مقصد. */
+/**
+ * شمارش آگهی‌های «واقعی» یک دامنهٔ مکان+دسته (+برند) — برای سنجش ایندکس‌پذیری مقصد.
+ * موجودی واقعی = فعال + تأییدشده + غیرفروشی + غیر-seed، با شمارش یک‌بارهٔ نسخه‌های تکراری.
+ */
 function swaapin_listing_scope_count(?array $locationRow, int $categoryId, ?array $brandNode = null): int {
-    $where  = [listing_public_sql('l')];
+    $where  = [swaapin_real_listing_sql('l')];
     $params = [];
     if ($categoryId > 0) {
         $scope = function_exists('swaapin_category_descendant_ids') ? swaapin_category_descendant_ids($categoryId) : [];
@@ -785,7 +805,10 @@ function swaapin_listing_scope_count(?array $locationRow, int $categoryId, ?arra
         $params[] = (int) $brandNode['id'];
     }
     try {
-        $row = DB::fetch('SELECT COUNT(*) AS c FROM listings l WHERE ' . implode(' AND ', $where), $params);
+        $row = DB::fetch(
+            'SELECT COUNT(DISTINCT ' . swaapin_real_listing_dedup_key_sql('l') . ') AS c FROM listings l WHERE ' . implode(' AND ', $where),
+            $params
+        );
         return (int) ($row['c'] ?? 0);
     } catch (Throwable $e) {
         return 0;

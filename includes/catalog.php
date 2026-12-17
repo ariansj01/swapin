@@ -243,7 +243,7 @@ function swaapin_catalog_node_match_parts(array $node, string $alias = 'l'): arr
     return [$parts, $params];
 }
 
-/** تعداد آگهی‌های فعال یک گرهٔ کاتالوگ (برای قاعدهٔ حداقل ۶ آگهی). */
+/** تعداد آگهی‌های «واقعی» یک گرهٔ کاتالوگ (برای قاعدهٔ حداقل آگهی برای ایندکس). */
 function swaapin_catalog_active_listing_count(array $chain, int $categoryId): int {
     if (empty($chain) || $categoryId <= 0) {
         return 0;
@@ -259,11 +259,12 @@ function swaapin_catalog_active_listing_count(array $chain, int $categoryId): in
         $scope = swaapin_category_descendant_ids($categoryId);
     }
     $ph  = implode(',', array_fill(0, count($scope), '?'));
-    $pub = listing_public_sql('l');
+    $pub = swaapin_real_listing_sql('l');
+    $key = swaapin_real_listing_dedup_key_sql('l');
     try {
         $row = DB::fetch(
-            "SELECT COUNT(*) AS c FROM listings l
-             WHERE l.category_id IN ({$ph}) AND {$pub} AND l.listing_mode != 'sell' AND (" . implode(' OR ', $parts) . ')',
+            "SELECT COUNT(DISTINCT {$key}) AS c FROM listings l
+             WHERE l.category_id IN ({$ph}) AND {$pub} AND (" . implode(' OR ', $parts) . ')',
             [...$scope, ...$params]
         );
         return (int) ($row['c'] ?? 0);

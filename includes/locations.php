@@ -297,7 +297,7 @@ function swaapin_ensure_location_tree(): int {
     // اسلاگ‌های دسته‌بندی و کلمات رزروشده هم باید یکتا بمانند تا مسیر مکان با آن‌ها تداخل نکند.
     // نکته: «iran» کلمه رزروشده است اما اسلاگ رسمی سطح کشور است و مستثنی می‌شود.
     $used = [];
-    foreach (['list', 'v', 's', 'shop', 'blog', 'app', 'page', 'new', 'search', 'community'] as $reserved) {
+    foreach (['list', 'v', 's', 'shop', 'blog', 'app', 'page', 'new', 'search', 'community', 'services'] as $reserved) {
         $used[$reserved] = true;
     }
     try {
@@ -589,7 +589,7 @@ function swaapin_location_search_url(string $locationName, string $catSlug = '',
     return $qs !== '' ? $url . '?' . $qs : $url;
 }
 
-/** تعداد آگهی‌های فعال به تفکیک شهر و محله (کش‌شده در طول درخواست). */
+/** تعداد آگهی‌های «واقعی» به تفکیک شهر و محله (کش‌شده در طول درخواست). */
 function swaapin_location_listing_counts(): array {
     static $cache = null;
     if ($cache !== null) {
@@ -597,11 +597,12 @@ function swaapin_location_listing_counts(): array {
     }
     $byCity = [];
     $byNb   = [];
-    $pub    = listing_public_sql('l');
+    $pub    = swaapin_real_listing_sql('l');
+    $key    = swaapin_real_listing_dedup_key_sql('l');
     try {
         $rows = DB::fetchAll(
-            "SELECT l.city AS c, COUNT(*) AS n FROM listings l
-             WHERE {$pub} AND l.listing_mode <> 'sell' AND l.city <> '' GROUP BY l.city"
+            "SELECT l.city AS c, COUNT(DISTINCT {$key}) AS n FROM listings l
+             WHERE {$pub} AND l.city <> '' GROUP BY l.city"
         );
         foreach ($rows as $r) {
             $byCity[(string) $r['c']] = (int) $r['n'];
@@ -610,8 +611,8 @@ function swaapin_location_listing_counts(): array {
     }
     try {
         $rows = DB::fetchAll(
-            "SELECT l.city AS c, l.neighborhood AS nb, COUNT(*) AS n FROM listings l
-             WHERE {$pub} AND l.listing_mode <> 'sell' AND l.neighborhood <> '' GROUP BY l.city, l.neighborhood"
+            "SELECT l.city AS c, l.neighborhood AS nb, COUNT(DISTINCT {$key}) AS n FROM listings l
+             WHERE {$pub} AND l.neighborhood <> '' GROUP BY l.city, l.neighborhood"
         );
         foreach ($rows as $r) {
             $byNb[(string) $r['c'] . "\x1f" . (string) $r['nb']] = (int) $r['n'];

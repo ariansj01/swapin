@@ -126,6 +126,54 @@ function listing_public_sql(string $alias = 'l'): string {
     return "{$alias}.status = 'active' AND {$alias}.review_status = 'approved'";
 }
 
+/**
+ * ── موجودی واقعی صفحات لیستی (هستهٔ مشترک) ─────────────────────────────────
+ * موجودی واقعی = آگهی فعال، تأییدشده، غیر-seed و یکتا در محدودهٔ همان صفحه.
+ *  • آگهی seed (source = import/seed) و آگهی غیرفعال شمرده نمی‌شود.
+ *  • آگهی تکمیلیِ سطح بالاتر (fallback) بخشی از دامنهٔ کوئری نیست و شمرده نمی‌شود.
+ *  • نسخه‌های تکراری تأییدشدهٔ یک فروشنده برای «همان کالا» (فروشنده + دسته +
+ *    عنوان نرمال‌شده) یک‌بار شمرده می‌شوند؛ دو آگهی متفاوت همان فروشنده جدا شمرده می‌شوند.
+ * این توابع در listing_validator.php هستند تا مستقل از ترتیب لود seo.php در دسترس باشند.
+ */
+if (!function_exists('swaapin_listings_has_source')) {
+    function swaapin_listings_has_source(): bool {
+        static $has = null;
+        if ($has === null) {
+            $has = function_exists('db_has_column') && db_has_column('listings', 'source');
+        }
+        return $has;
+    }
+}
+
+if (!function_exists('swaapin_real_listing_sql')) {
+    /** شرط SQL آگهی «واقعی»: فعال + تأییدشده + غیرفروشی + غیر-seed. */
+    function swaapin_real_listing_sql(string $alias = 'l'): string {
+        $sql = listing_public_sql($alias) . " AND {$alias}.listing_mode != 'sell'";
+        if (swaapin_listings_has_source()) {
+            $sql .= " AND ({$alias}.source IS NULL OR {$alias}.source NOT IN ('import','seed'))";
+        }
+        return $sql;
+    }
+}
+
+if (!function_exists('swaapin_real_listing_dedup_key_sql')) {
+    /**
+     * عبارت کلید یکتایی آگهی برای شمارش بدون تکرار:
+     * CONCAT(user_id, '|', category_id, '|', عنوان نرمال‌شده).
+     * نرمال‌سازی: کوچک‌حروف + حذف فاصله/نیم‌فاصله/نویسهٔ اتصال + یکسان‌سازی ی/ك/ـ.
+     */
+    function swaapin_real_listing_dedup_key_sql(string $alias = 'l'): string {
+        $t = "LOWER(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(TRIM({$alias}.title),"
+            . " ' ', ''),"
+            . " CHAR(226,128,140), ''),"
+            . " CHAR(226,128,141), ''),"
+            . " 'ي', 'ی'),"
+            . " 'ك', 'ک'),"
+            . " 'ـ', ''))";
+        return "CONCAT(COALESCE({$alias}.user_id, 0), '|', {$alias}.category_id, '|', {$t})";
+    }
+}
+
 function listing_review_label(string $status): string {
     return match ($status) {
         'pending'  => 'در انتظار تأیید',

@@ -68,7 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($action === 'profile') {
         $name = clean($_POST['name'] ?? '');
         $city = clean($_POST['city'] ?? '');
-        $bio  = clean($_POST['bio'] ?? '');
         $smsIsoAlerts = isset($_POST['sms_iso_alerts']) ? 1 : 0;
 
         if (mb_strlen($name) < 2) $errors['name'] = 'نام باید حداقل ۲ کاراکتر باشد';
@@ -79,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $updateData = [
                 'name' => $name,
                 'city' => $city ?: null,
-                'bio'  => $bio ?: null,
             ];
             if (db_has_column('users', 'sms_iso_alerts')) {
                 $updateData['sms_iso_alerts'] = $smsIsoAlerts;
@@ -157,39 +155,22 @@ render_user_panel_open($user, 'settings');
     <?php endif; ?>
 
     <!-- KYC Status -->
-    <?php $kycInfo = kyc_public_info($user); ?>
+    <?php
+    $kycInfo = kyc_public_info($user);
+    $tierBadge = match($kycInfo['status']) {
+        'IDENTITY_VERIFIED', 'ADVANCED_VERIFIED' => 'success',
+        'IDENTITY_PENDING', 'MANUAL_REVIEW' => 'warning',
+        'IDENTITY_REJECTED' => 'danger',
+        'PHONE_VERIFIED' => 'info',
+        default => 'info',
+    };
+    ?>
     <div class="settings-kyc-bar">
-        <div style="font-size:2rem;color:var(--primary-light)"><i class="bi bi-shield-check"></i></div>
-        <div style="flex:1">
-          <div class="fw-700">وضعیت احراز هویت</div>
-          <div class="fs-sm" style="color:var(--text-muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-            <?php
-            $tierBadge = match($kycInfo['status']) {
-                'IDENTITY_VERIFIED', 'ADVANCED_VERIFIED' => 'success',
-                'IDENTITY_PENDING', 'MANUAL_REVIEW' => 'warning',
-                'IDENTITY_REJECTED' => 'danger',
-                'PHONE_VERIFIED' => 'info',
-                default => 'info',
-            };
-            ?>
-            <span class="badge badge-<?= $tierBadge ?>"><?= h($kycInfo['label']) ?></span>
-            <?php if ($kycInfo['phone_verified']): ?>
-            <span class="badge badge-success"><i class="bi bi-phone-fill"></i> موبایل</span>
-            <?php endif; ?>
-            <?php if ($kycInfo['advanced_verified']): ?>
-            <span class="badge badge-warning"><i class="bi bi-shield-lock"></i> سطح ۲</span>
-            <?php elseif ($kycInfo['identity_verified']): ?>
-            <span class="badge badge-success"><i class="bi bi-person-badge"></i> سطح ۱</span>
-            <?php endif; ?>
-          </div>
-          <p class="fs-xs" style="color:var(--text-muted);margin:8px 0 0">
-            معاملات زیر <?= number_format(KYC_VALUE_THRESHOLD) ?> تومان → سطح ۱ |
-            بالاتر → سطح ۲ (کارت ملی + شناسنامه + سلفی)
-          </p>
+        <div class="settings-kyc-bar__head">
+          <i class="bi bi-shield-check"></i>
+          <span class="fw-700">وضعیت احراز هویت</span>
         </div>
-        <?php if ($kycInfo['identity_verified']): ?>
-        <span class="badge badge-success"><i class="bi bi-patch-check-fill"></i> فروشنده تأیید‌شده</span>
-        <?php endif; ?>
+        <span class="badge badge-<?= $tierBadge ?>"><?= h($kycInfo['label']) ?></span>
     </div>
 
     <div class="settings-grid">
@@ -246,32 +227,30 @@ render_user_panel_open($user, 'settings');
           <?= csrf_field() ?>
             <input type="hidden" name="action" value="profile">
             <?php if ($safeRedirectUrl !== ''): ?><input type="hidden" name="redirect" value="<?= h($redirectTo) ?>"><?php endif; ?>
-            <div class="form-group">
-              <label class="form-label">نام کامل</label>
-              <input type="text" name="name" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
-                     value="<?= h($user['name']) ?>" required>
-              <?php if (isset($errors['name'])): ?><div class="invalid-feedback"><?= h($errors['name']) ?></div><?php endif; ?>
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="city">شهر</label>
-              <select id="city" name="city" class="form-control">
-                <option value="">انتخاب شهر</option>
-                <?= render_city_options($user['city'] ?? '') ?>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">بیو</label>
-              <textarea name="bio" class="form-control" rows="3"><?= h($user['bio'] ?? '') ?></textarea>
+            <div class="settings-row-2">
+              <div class="form-group">
+                <label class="form-label">نام کامل</label>
+                <input type="text" name="name" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
+                       value="<?= h($user['name']) ?>" required>
+                <?php if (isset($errors['name'])): ?><div class="invalid-feedback"><?= h($errors['name']) ?></div><?php endif; ?>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="city">شهر</label>
+                <select id="city" name="city" class="form-control">
+                  <option value="">انتخاب شهر</option>
+                  <?= render_city_options($user['city'] ?? '') ?>
+                </select>
+              </div>
             </div>
             <?php if (db_has_column('users', 'sms_iso_alerts')): ?>
-            <div class="form-check form-switch mb-3" style="padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md)">
+            <div class="form-check form-switch mb-3" style="padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);margin-bottom: 10px;">
               <input type="checkbox" id="sms_iso_alerts" name="sms_iso_alerts" class="form-check-input"
                      style="width:38px;height:22px;margin-inline-end:12px"
                      <?= !empty($user['sms_iso_alerts']) ? 'checked' : '' ?>>
-              <label class="form-check-label fw-600" for="sms_iso_alerts">ارسال SMS برای تطبیق‌های هوشمند ISO</label>
+              <label class="form-check-label fw-600" for="sms_iso_alerts">پیامک برای معاوضه‌های هم‌خوان</label>
               <p class="fs-xs mt-2 mb-0" style="color:var(--text-muted)">
                 <i class="bi bi-info-circle"></i>
-                در صورت فعال بودن، با هر تطبیق جدید کالاهای شما با درخواست‌های معاوضه (ISO)، به صورت پترن به شماره موبایل شما SMS اطلاع‌رسانی می‌شود.
+                اگر روشن باشد، هر بار کالای شما با درخواست معاوضه یک نفر هم‌خوانی داشته باشد، به شما پیامک می‌فرستیم.
               </p>
             </div>
             <?php endif; ?>
@@ -284,7 +263,7 @@ render_user_panel_open($user, 'settings');
       <div class="card">
         <div class="card-header"><h3 style="margin:0;font-size:1rem">احراز هویت (KYC)</h3></div>
         <div class="card-body">
-          <form method="POST" enctype="multipart/form-data" style="display: flex; flex-wrap: wrap; gap: 20px;">
+          <form method="POST" enctype="multipart/form-data" class="settings-kyc-form" style="display: flex; flex-wrap: wrap; gap: 20px;">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="kyc">
 
@@ -310,7 +289,7 @@ render_user_panel_open($user, 'settings');
               </select>
             </div>
 
-            <div class="form-group" id="store-name-group" style="<?= ($user['seller_type'] ?? '') === 'store' ? '' : 'display:none' ?>">
+            <div class="form-group" id="store-name-group" style="width: 45%;<?= ($user['seller_type'] ?? '') === 'store' ? '' : ' display:none' ?>">
               <label class="form-label">نام فروشگاه</label>
               <input type="text" name="store_name" class="form-control" value="<?= h($user['store_name'] ?? '') ?>">
             </div>
