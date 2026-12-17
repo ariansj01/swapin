@@ -986,12 +986,16 @@ function kyc_status_label(string $status): string {
 // ─── Platform fee & trade completion ─────────────────────────────────────
 
 function complete_trade(int $tradeId): array {
-    $trade = DB::fetch('SELECT * FROM trades WHERE id = ?', [$tradeId]);
-    if (!$trade) return ['error' => 'معامله یافت نشد'];
+    $pdo = DB::pdo();
+    $ownsTransaction = !$pdo->inTransaction();
+    if ($ownsTransaction) $pdo->beginTransaction();
+    try {
+    $trade = DB::fetch('SELECT * FROM trades WHERE id = ? FOR UPDATE', [$tradeId]);
+    if (!$trade || in_array((string)$trade['status'], ['completed', 'cancelled', 'canceled'], true)) {
+        if ($ownsTransaction) $pdo->rollBack();
+        return ['error' => !$trade ? 'معامله یافت نشد' : 'این معامله قبلاً بسته شده است'];
+    }
 
-    DB::query('UPDATE trades SET status = "completed", completed_at = NOW() WHERE id = ?', [$tradeId]);
-
-    $fee = 0.0;
     if ($trade['escrow_status'] === 'held') {
         $listingA = DB::fetch('SELECT id, category_id, estimated_value FROM listings WHERE id = ?', [$trade['listing_a_id']]);
         $listingB = $trade['listing_b_id'] ? DB::fetch('SELECT id, category_id, estimated_value FROM listings WHERE id = ?', [$trade['listing_b_id']]) : null;
@@ -1008,14 +1012,17 @@ function complete_trade(int $tradeId): array {
         $feeB = $valueB > 0 ? max(1, (int)round($valueB * $rateB)) : 0;
 
         if ($feeA > 0 && (float)($userA['credit_balance'] ?? 0) < $feeA) {
+            if ($ownsTransaction) $pdo->rollBack();
             return ['error' => 'موجودی شما برای پرداخت کارمزد پلتفرم کافی نیست. نیاز به ' . fmt_credit($feeA - (float)($userA['credit_balance'] ?? 0)) . ' دارید.', 'required_amount' => $feeA - (float)($userA['credit_balance'] ?? 0), 'user_id' => (int)$trade['user_a_id']];
         }
         if ($feeB > 0 && (float)($userB['credit_balance'] ?? 0) < $feeB) {
+            if ($ownsTransaction) $pdo->rollBack();
             return ['error' => 'موجودی طرف مقابل برای پرداخت کارمزد پلتفرم کافی نیست. نیاز به ' . fmt_credit($feeB - (float)($userB['credit_balance'] ?? 0)) . ' دارید.', 'required_amount' => $feeB - (float)($userB['credit_balance'] ?? 0), 'user_id' => (int)$trade['user_b_id']];
         }
-
-        $fee = escrow_release_with_fee($tradeId);
     }
+
+    DB::query('UPDATE trades SET status = "completed", completed_at = NOW() WHERE id = ?', [$tradeId]);
+    $fee = $trade['escrow_status'] === 'held' ? escrow_release_with_fee($tradeId) : 0.0;
 
     credit_transact((int)$trade['user_a_id'], 'trade_credit', 10, 'پاداش تکمیل معامله #' . $tradeId, [
         'ref_type'   => 'trade',
@@ -1037,7 +1044,12 @@ function complete_trade(int $tradeId): array {
         'meta' => ['offer_id' => (int)$trade['offer_id'], 'role' => 'offer_sender'],
     ]);
 
+    if ($ownsTransaction) $pdo->commit();
     return ['success' => true, 'fee' => $fee];
+    } catch (Throwable $e) {
+        if ($ownsTransaction && $pdo->inTransaction()) $pdo->rollBack();
+        throw $e;
+    }
 }
 
 function escrow_release_with_fee(int $tradeId): float {

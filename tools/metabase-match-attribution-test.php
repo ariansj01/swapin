@@ -105,7 +105,7 @@ try {
     $accepted = accept_trade_offer((int)($offer['offer']['id'] ?? 0), $recipient,
         'Synthetic staging acceptance');
     $tradeId = (int)($accepted['trade_id'] ?? 0);
-    $trade = DB::fetch('SELECT offer_id,user_a_id,user_b_id,status FROM trades WHERE id = ?', [$tradeId]);
+    $trade = DB::fetch('SELECT offer_id,user_a_id,user_b_id,status,escrow_status FROM trades WHERE id = ?', [$tradeId]);
     $check('accepted offer creates directly linked trade',
         $tradeId > 0 && $trade && (int)$trade['offer_id'] === (int)$offer['offer']['id']
         && (int)$trade['user_a_id'] === $recipient && (int)$trade['user_b_id'] === $sender);
@@ -124,6 +124,32 @@ try {
                                     AND object_id = ?", [(int)$offer['offer']['id']]);
     $check('repeated acceptance does not duplicate offer event',
         empty($duplicateAcceptance['trade_id']) && (int)($acceptAfterRepeat['n'] ?? 0) === 1);
+
+    DB::query('UPDATE users SET credit_balance = 0 WHERE id IN (?, ?)', [$sender, $recipient]);
+    DB::query('UPDATE trades SET escrow_status = "held" WHERE id = ?', [$tradeId]);
+    $insufficient = complete_trade($tradeId);
+    $afterInsufficient = DB::fetch('SELECT status FROM trades WHERE id = ?', [$tradeId]);
+    $check('insufficient fee leaves trade open and wallet untouched',
+        isset($insufficient['error']) && $afterInsufficient['status'] === $trade['status']
+        && (int) DB::fetch('SELECT COUNT(*) n FROM wallet_transactions WHERE trade_id = ?', [$tradeId])['n'] === 0);
+
+    DB::query('UPDATE trades SET escrow_status = ? WHERE id = ?', [$trade['escrow_status'], $tradeId]);
+    $completed = complete_trade($tradeId);
+    $afterComplete = DB::fetch('SELECT status, completed_at FROM trades WHERE id = ?', [$tradeId]);
+    $completeEvents = DB::fetch("SELECT COUNT(*) n,COUNT(DISTINCT user_id) people FROM user_events
+                                 WHERE event_type = 'transaction_complete' AND object_type = 'trade' AND object_id = ?", [$tradeId]);
+    $rewardCount = DB::fetch("SELECT COUNT(*) n FROM wallet_transactions
+                              WHERE trade_id = ? AND type = 'trade_credit' AND amount = 10", [$tradeId]);
+    $check('real trade completion records two participants and two rewards',
+        !empty($completed['success']) && $afterComplete['status'] === 'completed'
+        && !empty($afterComplete['completed_at']) && (int)$completeEvents['n'] === 2
+        && (int)$completeEvents['people'] === 2 && (int)$rewardCount['n'] === 2);
+
+    $repeatComplete = complete_trade($tradeId);
+    $rewardAfterRepeat = DB::fetch("SELECT COUNT(*) n FROM wallet_transactions
+                                   WHERE trade_id = ? AND type = 'trade_credit' AND amount = 10", [$tradeId]);
+    $check('repeated completion cannot issue duplicate wallet rewards',
+        isset($repeatComplete['error']) && (int)$rewardAfterRepeat['n'] === 2);
 
     $valuationToken = bin2hex(random_bytes(16));
     $valuationAnon = bin2hex(random_bytes(16));
