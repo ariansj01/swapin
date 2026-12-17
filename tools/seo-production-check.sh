@@ -400,11 +400,31 @@ check_legacy_redirect \
     "$BASE/blog/%D9%85%D8%B9%D8%A7%D9%88%D8%B6%D9%87-%DA%A9%D8%A7%D9%84%D8%A7-%D8%A8%D8%A7-%DA%A9%D8%A7%D9%84%D8%A7/"
 
 # --------------------------------------------------
-# 5c. مقصدهای تأییدشدهٔ نقشهٔ ۳۰۱ — مستقل از آستانهٔ ۶ ایندکس‌پذیرند
-# معیار: پاسخ ۲۰۰، کنونیکال به خودش، و بدون noindex ناشی از آستانه.
+# 5c. Approved 301 destinations retain their URL and self-canonical.
+# The independent read-only DB inventory determines indexability: zero real
+# listings must be noindex; positive inventory is exempt from the threshold.
 # --------------------------------------------------
-check_indexable_self_canonical() {
+guard_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+if approved_counts=$(php "$guard_root/tools/seo-approved-dest-inventory.php"); then
+    pass "approved destination inventory independently read from database"
+else
+    fail "approved destination inventory could not be independently read from database"
+    approved_counts=''
+fi
+
+approved_destination_count() {
+    printf '%s\n' "$approved_counts" | awk -F '\t' -v slug="$1" '$1 == slug { print $2 }'
+}
+
+check_approved_destination() {
     local url="$1"
+    local slug="$2"
+    local count
+    count=$(approved_destination_count "$slug")
+    if ! [[ "$count" =~ ^[0-9]+$ ]]; then
+        fail "$url has no valid independent inventory count"
+        return
+    fi
 
     code=$(status_code "$url")
 
@@ -422,18 +442,23 @@ check_indexable_self_canonical() {
 
     robots=$(robots_meta_of "$url")
 
-    if echo "$robots" | grep -qi 'noindex'; then
-        fail "$url is a 301-map approved destination but declares noindex: $robots"
-        return
+    if [ "$count" -eq 0 ]; then
+        if echo "$robots" | grep -qi 'noindex'; then
+            pass "$url has zero real listings, remains 200/self-canonical and declares noindex"
+        else
+            fail "$url has zero real listings but is indexable: $robots"
+        fi
+    elif echo "$robots" | grep -qi 'noindex'; then
+        fail "$url has $count real listings but declares noindex: $robots"
+    else
+        pass "$url has $count real listings, remains 200/self-canonical and indexable"
     fi
-
-    pass "$url is 200, self-canonical and indexable (approved destination)"
 }
 
-check_indexable_self_canonical "$BASE/iran/building-materials"
-check_indexable_self_canonical "$BASE/iran/shoes"
-check_indexable_self_canonical "$BASE/iran/jewellery"
-check_indexable_self_canonical "$BASE/iran/bicycles"
+check_approved_destination "$BASE/iran/building-materials" building-materials
+check_approved_destination "$BASE/iran/shoes" shoes
+check_approved_destination "$BASE/iran/jewellery" jewellery
+check_approved_destination "$BASE/iran/bicycles" bicycles
 
 # --------------------------------------------------
 # 6. Sitemap endpoints
@@ -554,15 +579,25 @@ if [ "$noindex_in_sitemap" -eq 0 ]; then
 fi
 
 # --------------------------------------------------
-# 8d. مقصدهای تأییدشده باید در sitemap-categories.xml حاضر باشند
+# 8d. Approved destinations with real inventory belong in the sitemap;
+# zero-inventory destinations must be absent regardless of historical status.
 # --------------------------------------------------
 cats_xml=$(curl -sS "$BASE/sitemap-categories.xml")
 
 for dest in building-materials shoes jewellery bicycles; do
-    if echo "$cats_xml" | grep -Fq "$BASE/iran/$dest"; then
-        pass "approved destination present in sitemap-categories.xml: /iran/$dest"
+    count=$(approved_destination_count "$dest")
+    if ! [[ "$count" =~ ^[0-9]+$ ]]; then
+        fail "approved destination /iran/$dest has no valid independent inventory count"
+    elif [ "$count" -eq 0 ]; then
+        if echo "$cats_xml" | grep -Fq "$BASE/iran/$dest"; then
+            fail "zero-inventory approved destination present in sitemap-categories.xml: /iran/$dest"
+        else
+            pass "zero-inventory approved destination absent from sitemap-categories.xml: /iran/$dest"
+        fi
+    elif echo "$cats_xml" | grep -Fq "$BASE/iran/$dest"; then
+        pass "approved destination with $count real listings present in sitemap-categories.xml: /iran/$dest"
     else
-        fail "approved destination missing from sitemap-categories.xml: /iran/$dest"
+        fail "approved destination with $count real listings missing from sitemap-categories.xml: /iran/$dest"
     fi
 done
 

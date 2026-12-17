@@ -237,18 +237,19 @@ function swaapin_sitemap_city_category_counts(): array
     try {
         $key = swaapin_real_listing_dedup_key_sql('l');
         $pub = swaapin_real_listing_sql('l');
+        $leaf = swaapin_listing_leaf_id_sql('l');
         $rows = DB::fetchAll(
-            "SELECT l.city AS c, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
+            "SELECT l.city AS c, {$leaf} AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
             . $pub
-            . ' AND l.city <> "" AND l.category_id IS NOT NULL GROUP BY l.city, l.category_id'
+            . " AND {$leaf} IS NOT NULL GROUP BY l.city, cat"
         );
         foreach ($rows as $r) {
             $out['city'][(string) $r['c']][(int) $r['cat']] = (int) $r['n'];
         }
         $rows = DB::fetchAll(
-            "SELECT l.city AS c, l.neighborhood AS nb, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
+            "SELECT l.city AS c, l.neighborhood AS nb, {$leaf} AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
             . $pub
-            . ' AND l.city <> "" AND l.neighborhood <> "" AND l.category_id IS NOT NULL GROUP BY l.city, l.neighborhood, l.category_id'
+            . " AND l.city <> '' AND l.neighborhood <> '' AND {$leaf} IS NOT NULL GROUP BY l.city, l.neighborhood, cat"
         );
         foreach ($rows as $r) {
             $out['neighborhood'][(string) $r['c']][(string) $r['nb']][(int) $r['cat']] = (int) $r['n'];

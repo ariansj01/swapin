@@ -338,7 +338,7 @@ function seo_province_category_city_counts(array $provinceCities, array $catScop
         $rows = DB::fetchAll(
             'SELECT l.city AS c, COUNT(DISTINCT ' . $key . ') AS n FROM listings l'
             . ' WHERE ' . swaapin_real_listing_sql('l')
-            . " AND l.city IN ({$cityPh}) AND l.category_id IN ({$catPh})"
+            . " AND l.city IN ({$cityPh}) AND " . swaapin_listing_leaf_id_sql('l') . " IN ({$catPh})"
             . ' GROUP BY l.city',
             $params
         );
@@ -389,7 +389,7 @@ function seo_category_top_cities(array $catScopeIds, int $limit = 10, ?int $min 
         $rows = DB::fetchAll(
             'SELECT l.city AS c, COUNT(DISTINCT ' . $key . ') AS n FROM listings l'
             . ' WHERE ' . swaapin_real_listing_sql('l')
-            . " AND l.city <> '' AND l.category_id IN ({$catPh})"
+            . " AND l.city <> '' AND " . swaapin_listing_leaf_id_sql('l') . " IN ({$catPh})"
             . ' GROUP BY l.city HAVING n >= ' . $min . ' ORDER BY n DESC LIMIT ' . $limit,
             $catScopeIds
         );
@@ -401,8 +401,8 @@ function seo_category_top_cities(array $catScopeIds, int $limit = 10, ?int $min 
 
 /**
  * آیا صفحه لیستی با «count» آگهی مجاز به ایندکس است؟
- * اگر قبلاً ایندکس شده باشد همیشه true؛ اگر مقصد تأییدشدهٔ نقشهٔ ۳۰۱ باشد
- * (مستقل از آستانه) true؛ در غیر این صورت با رسیدن به حداقل تعداد، ایندکس ثبت می‌شود.
+ * موجودی صفر همیشه noindex است. با موجودی مثبت، سابقهٔ ایندکس یا مقصد
+ * تأییدشدهٔ نقشهٔ ۳۰۱ از آستانه معاف است؛ صفحهٔ تازه تابع حداقل تعداد است.
  */
 function seo_list_page_indexable(string $path, int $count, ?int $min = null): bool {
     $path = seo_normalize_index_path($path);
@@ -791,7 +791,7 @@ function swaapin_listing_scope_count(?array $locationRow, int $categoryId, ?arra
             $scope = [$categoryId];
         }
         $scope = array_values(array_unique(array_map('intval', $scope)));
-        $where[] = 'l.category_id IN (' . implode(',', array_fill(0, count($scope), '?')) . ')';
+        $where[] = swaapin_listing_leaf_id_sql('l') . ' IN (' . implode(',', array_fill(0, count($scope), '?')) . ')';
         foreach ($scope as $sid) {
             $params[] = $sid;
         }
