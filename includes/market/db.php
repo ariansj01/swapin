@@ -48,6 +48,20 @@ if (!function_exists('market_db_name')) {
     }
 }
 
+if (!function_exists('market_db_port')) {
+    function market_db_port(): int
+    {
+        $raw = market_cfg('MARKET_DB_PORT', 'MARKET_DB_PORT', '3306');
+        $port = filter_var($raw, FILTER_VALIDATE_INT, [
+            'options' => ['min_range' => 1, 'max_range' => 65535],
+        ]);
+        if ($port === false) {
+            throw new InvalidArgumentException('Invalid market database port');
+        }
+        return $port;
+    }
+}
+
 if (!function_exists('market_db_user')) {
     function market_db_user(): string
     {
@@ -76,7 +90,7 @@ if (!function_exists('market_db_server_pdo')) {
     /** اتصال در سطح سرور (بدون انتخاب دیتابیس) — برای ساخت دیتابیس. */
     function market_db_server_pdo(): PDO
     {
-        $dsn = 'mysql:host=' . market_db_host() . ';charset=utf8mb4';
+        $dsn = 'mysql:host=' . market_db_host() . ';port=' . market_db_port() . ';charset=utf8mb4';
         return new PDO($dsn, market_db_user(), market_db_pass(), [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -93,7 +107,7 @@ if (!function_exists('market_db_pdo')) {
         if ($pdo instanceof PDO) {
             return $pdo;
         }
-        $dsn = 'mysql:host=' . market_db_host() . ';dbname=' . market_db_name() . ';charset=utf8mb4';
+        $dsn = 'mysql:host=' . market_db_host() . ';port=' . market_db_port() . ';dbname=' . market_db_name() . ';charset=utf8mb4';
         $pdo = new PDO($dsn, market_db_user(), market_db_pass(), [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
