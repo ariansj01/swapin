@@ -69,7 +69,40 @@ render_navbar($user);
 /* ── افکت ظهور تدریجی عناصر با اسکرول ───────────────── */
 .ai-reveal { opacity: 0; translate: 0 28px; transition: opacity .6s cubic-bezier(.22,.61,.36,1), translate .6s cubic-bezier(.22,.61,.36,1), transform .2s ease, box-shadow .2s ease; }
 .ai-reveal.is-visible { opacity: 1; translate: none; }
+.ai-feature-card { transition: transform .2s, box-shadow .2s; }
 .ai-feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(10,37,64,.08); }
+
+/* ── اسلایدر محوشونده کارت‌های «چه کارهایی» (فقط موبایل) ───────────────── */
+.ai-fade-nav { display: none; }
+.ai-fade-nav__btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid var(--border); background: #fff; color: var(--text-secondary);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .85rem; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.ai-fade-nav__btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.ai-fade-dots { display: inline-flex; align-items: center; gap: 6px; }
+.ai-fade-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border); border: 0; padding: 0; cursor: pointer;
+  transition: background .2s, width .2s;
+}
+.ai-fade-dot.is-active { background: var(--primary); width: 18px; border-radius: 4px; }
+
+@media (max-width: 767px) {
+  .ai-features-slider.is-mobile { grid-template-columns: 1fr !important; }
+  .ai-features-slider.is-mobile .ai-feature-card {
+    grid-area: 1 / 1;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .4s ease, visibility 0s linear .4s;
+  }
+  .ai-features-slider.is-mobile .ai-feature-card.is-active {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity .4s ease;
+  }
+  .ai-fade-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+}
 
 /* ── رودمپ عمودی «چگونه استفاده کنیم؟» ───────────────── */
 .ai-roadmap { position: relative; display: flex; flex-direction: column; }
@@ -113,7 +146,7 @@ render_navbar($user);
     <div class="card mb-6">
       <div class="card-body" style="padding:var(--sp-8)">
         <p style="color:var(--text-secondary);line-height:2;margin:0;font-size:1.0625rem">
-          دستیار هوشمند سواَپین با بهره‌گیری از هوش مصنوعی طراحی شده است تا فرآیند مبادله کالا را ساده‌تر، سریع‌تر و دقیق‌تر کند. فرقی نمی‌کند قصد ثبت کالا، ارزش‌گذاری، پیدا کردن کالای مناسب برای معاوضه یا دریافت راهنمایی درباره روند معامله را داشته باشید؛ دستیار هوشمند در تمام مراحل کنار شماست.
+          دستیار هوشمند سواَپین با هوش مصنوعی، مبادله کالا را ساده‌تر، سریع‌تر و دقیق‌تر می‌کند. چه قصد ثبت کالا و ارزش‌گذاری داشته باشید و چه پیدا کردن گزینه مناسب معاوضه، در تمام مراحل کنار شماست.
         </p>
       </div>
     </div>
@@ -123,37 +156,37 @@ render_navbar($user);
         <h2 style="font-size:1.5rem;margin-bottom:var(--sp-6);text-align:center">
           دستیار هوشمند سواَپین چه کارهایی انجام می‌دهد؟
         </h2>
-        <div data-reveal-group style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5)">
+        <div class="ai-features-slider" data-fade-slider style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-5)">
           <?php
           $features = [
             [
               'icon'  => 'bi-tag-fill',
               'color' => 'primary',
               'title' => 'تحلیل کالا برای معامله بهتر',
-              'desc'  => 'دستیار هوشمند با بررسی نوع کالا، برند، مدل و وضعیت ظاهری بهت کمک می‌کند معامله‌ی منطقی‌تری انجام دهی. برای برآورد عددی قیمت، به <a href="' . APP_URL . '/valuation">صفحه قیمت‌گذاری هوشمند کالا</a> سر بزن.',
+              'desc'  => 'با بررسی نوع، برند، مدل و وضعیت کالا کمکت می‌کند معامله‌ی منطقی‌تری انجام دهی. برای برآورد قیمت، به <a href="' . APP_URL . '/valuation">صفحه قیمت‌گذاری هوشمند کالا</a> سر بزن.',
             ],
             [
               'icon'  => 'bi-arrow-left-right',
               'color' => 'accent-dark',
               'title' => 'پیشنهاد بهترین گزینه‌های معاوضه',
-              'desc'  => 'اگر نمی‌دانید کالای شما با چه کالاهایی ارزش مبادله دارد، دستیار هوشمند با تحلیل اطلاعات ثبت‌شده، پیشنهادهایی متناسب با ارزش و دسته‌بندی کالا ارائه می‌کند و پیدا کردن معامله مناسب را آسان‌تر می‌سازد.',
+              'desc'  => 'اگر نمی‌دانی کالایت با چه چیزی ارزش مبادله دارد، پیشنهادهایی متناسب با ارزش و دسته‌بندی کالا ارائه می‌دهد تا گزینه مناسب را سریع‌تر پیدا کنی.',
             ],
             [
               'icon'  => 'bi-chat-dots-fill',
               'color' => 'info',
               'title' => 'پاسخ به سوالات شما',
-              'desc'  => 'از نحوه ثبت کالا و ارسال پیشنهاد معاوضه گرفته تا قوانین و نکات مربوط به معاملات، می‌توانید سوالات خود را از دستیار هوشمند بپرسید و در کمترین زمان پاسخ دریافت کنید.',
+              'desc'  => 'از ثبت کالا و ارسال پیشنهاد معاوضه تا قوانین و نکات معاملات، سوالاتت را بپرس و در کمترین زمان پاسخ بگیر.',
             ],
             [
               'icon'  => 'bi-clipboard-check-fill',
               'color' => 'success',
               'title' => 'راهنمای ثبت کالا',
-              'desc'  => 'برای اینکه آگهی شما شانس بیشتری برای دیده شدن و انجام معامله داشته باشد، دستیار هوشمند در انتخاب عنوان، توضیحات، دسته‌بندی و مشخصات کالا نیز شما را راهنمایی می‌کند.',
+              'desc'  => 'در انتخاب عنوان، توضیحات، دسته‌بندی و مشخصات کالا راهنماییت می‌کند تا آگهی‌ات بیشتر دیده شود.',
             ],
           ];
           foreach ($features as $f):
           ?>
-          <div class="ai-reveal ai-feature-card" style="background:var(--bg);border-radius:20px;padding:var(--sp-5);border:1px solid var(--border)">
+          <div class="ai-feature-card" style="background:var(--bg);border-radius:20px;padding:var(--sp-5);border:1px solid var(--border)">
             <div style="width:56px;height:56px;border-radius:16px;background:rgba(26,107,74,.08);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-4)">
               <i class="bi <?= $f['icon'] ?>" style="font-size:1.5rem;color:var(--<?= $f['color'] ?>)"></i>
             </div>
@@ -349,6 +382,82 @@ function toggleFaq(itemId, btnId, panelId) {
   }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
 
   document.querySelectorAll('[data-reveal-group]').forEach(function (g) { io.observe(g); });
+})();
+</script>
+
+<script>
+/* ── اسلایدر محوشونده کارت‌های «چه کارهایی» (فقط موبایل، خودکار) ───────────────── */
+(function () {
+  var mq = window.matchMedia('(max-width: 767px)');
+
+  document.querySelectorAll('.ai-features-slider').forEach(function (slider) {
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.ai-feature-card'));
+    if (slides.length < 2) return;
+
+    var nav = document.createElement('div');
+    nav.className = 'ai-fade-nav';
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'ai-fade-nav__btn';
+    prevBtn.setAttribute('aria-label', 'قبلی');
+    prevBtn.innerHTML = '<i class="bi bi-chevron-right"></i>';
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'ai-fade-nav__btn';
+    nextBtn.setAttribute('aria-label', 'بعدی');
+    nextBtn.innerHTML = '<i class="bi bi-chevron-left"></i>';
+    var dotsWrap = document.createElement('div');
+    dotsWrap.className = 'ai-fade-dots';
+    nav.appendChild(prevBtn);
+    nav.appendChild(dotsWrap);
+    nav.appendChild(nextBtn);
+    slider.parentNode.insertBefore(nav, slider.nextSibling);
+
+    var dots = slides.map(function (s, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'ai-fade-dot';
+      d.setAttribute('aria-label', 'رفتن به کارت ' + (i + 1));
+      d.addEventListener('click', function () { go(i); startAuto(); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    var idx = 0;
+    var timer = null;
+
+    function render() {
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+    }
+    function go(i) { idx = (i + slides.length) % slides.length; render(); }
+    function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
+    function startAuto() {
+      stopAuto();
+      if (!mq.matches) return;
+      timer = setInterval(function () { if (!document.hidden) { go(idx + 1); } }, 4000);
+    }
+
+    prevBtn.addEventListener('click', function () { go(idx - 1); startAuto(); });
+    nextBtn.addEventListener('click', function () { go(idx + 1); startAuto(); });
+
+    function onMq() {
+      if (mq.matches) {
+        slider.classList.add('is-mobile');
+        idx = 0;
+        render();
+        startAuto();
+      } else {
+        stopAuto();
+        slider.classList.remove('is-mobile');
+        slides.forEach(function (s) { s.classList.remove('is-active'); });
+        dots.forEach(function (d) { d.classList.remove('is-active'); });
+      }
+    }
+    if (mq.addEventListener) { mq.addEventListener('change', onMq); }
+    else if (mq.addListener) { mq.addListener(onMq); }
+    onMq();
+  });
 })();
 </script>
 
