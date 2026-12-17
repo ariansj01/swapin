@@ -4,8 +4,11 @@ $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 SwaapinStagingAcceptance';
 ob_start();
 require_once __DIR__ . '/../includes/config.php';
 
-if (PHP_SAPI !== 'cli' || DB_NAME !== 'swapin_staging') {
-    fwrite(STDERR, "This test is restricted to swapin_staging CLI.\n");
+$isolatedReleaseQa = DB_NAME === 'swapin_release_qa'
+    && DB_HOST === '127.0.0.1;port=3307'
+    && (int) DB::pdo()->query('SELECT @@port')->fetchColumn() === 3307;
+if (PHP_SAPI !== 'cli' || (DB_NAME !== 'swapin_staging' && !$isolatedReleaseQa)) {
+    fwrite(STDERR, "This test is restricted to isolated staging CLI databases.\n");
     exit(2);
 }
 

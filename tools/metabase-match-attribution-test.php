@@ -5,8 +5,11 @@ require_once __DIR__ . '/../includes/config.php';
 require_once __DIR__ . '/../includes/user_chat.php';
 require_once __DIR__ . '/../includes/v2.php';
 
-if (PHP_SAPI !== 'cli' || DB_NAME !== 'swapin_staging') {
-    fwrite(STDERR, "This test is restricted to swapin_staging CLI.\n");
+$isolatedReleaseQa = DB_NAME === 'swapin_release_qa'
+    && DB_HOST === '127.0.0.1;port=3307'
+    && (int) DB::pdo()->query('SELECT @@port')->fetchColumn() === 3307;
+if (PHP_SAPI !== 'cli' || (DB_NAME !== 'swapin_staging' && !$isolatedReleaseQa)) {
+    fwrite(STDERR, "This test is restricted to isolated staging CLI databases.\n");
     exit(2);
 }
 
