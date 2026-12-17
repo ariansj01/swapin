@@ -2,6 +2,8 @@
 /** Isolated staging only: exercise the real suggestion-offer service and roll back every row. */
 $_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 SwaapinStagingAcceptance';
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/user_chat.php';
+require_once __DIR__ . '/../includes/v2.php';
 
 if (PHP_SAPI !== 'cli' || DB_NAME !== 'swapin_staging') {
     fwrite(STDERR, "This test is restricted to swapin_staging CLI.\n");
@@ -84,6 +86,41 @@ try {
         [$sender, (int)($forged['offer']['id'] ?? 0)]
     );
     $check('forged token not attached', (int)($unattributed['n'] ?? 0) === 1);
+
+    $conversationId = user_chat_start($target, $sender, $recipient);
+    $sameConversationId = user_chat_start($target, $sender, $recipient);
+    $chatStart = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE user_id = ? AND event_type = 'chat_start'
+                            AND object_id = ?", [$sender, (int)$conversationId]);
+    $check('real conversation starts once with listing attribution',
+        (int)$conversationId > 0 && $sameConversationId === $conversationId
+        && (int)($chatStart['n'] ?? 0) === 1);
+    $message = user_chat_send((int)$conversationId, $sender, 'Synthetic staging negotiation');
+    $storedMessage = DB::fetch('SELECT id FROM user_messages WHERE id = ? AND conversation_id = ? AND sender_id = ?',
+        [(int)($message['id'] ?? 0), (int)$conversationId, $sender]);
+    $check('negotiation message belongs to conversation and sender', (bool)$storedMessage);
+
+    $accepted = accept_trade_offer((int)($offer['offer']['id'] ?? 0), $recipient,
+        'Synthetic staging acceptance');
+    $tradeId = (int)($accepted['trade_id'] ?? 0);
+    $trade = DB::fetch('SELECT offer_id,user_a_id,user_b_id,status FROM trades WHERE id = ?', [$tradeId]);
+    $check('accepted offer creates directly linked trade',
+        $tradeId > 0 && $trade && (int)$trade['offer_id'] === (int)$offer['offer']['id']
+        && (int)$trade['user_a_id'] === $recipient && (int)$trade['user_b_id'] === $sender);
+    $startEvents = DB::fetch("SELECT COUNT(*) n,COUNT(DISTINCT user_id) people FROM user_events
+                             WHERE event_type = 'transaction_start' AND object_type = 'trade' AND object_id = ?",
+        [$tradeId]);
+    $acceptEvents = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE event_type = 'offer_accept'
+                              AND object_type = 'offer' AND object_id = ?", [(int)$offer['offer']['id']]);
+    $check('acceptance and trade start events have correct entity and two participants',
+        (int)($acceptEvents['n'] ?? 0) === 1 && (int)($startEvents['n'] ?? 0) === 2
+        && (int)($startEvents['people'] ?? 0) === 2);
+
+    $duplicateAcceptance = accept_trade_offer((int)$offer['offer']['id'], $recipient,
+        'Duplicate staging acceptance');
+    $acceptAfterRepeat = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE event_type = 'offer_accept'
+                                    AND object_id = ?", [(int)$offer['offer']['id']]);
+    $check('repeated acceptance does not duplicate offer event',
+        empty($duplicateAcceptance['trade_id']) && (int)($acceptAfterRepeat['n'] ?? 0) === 1);
 
     $valuationToken = bin2hex(random_bytes(16));
     $valuationAnon = bin2hex(random_bytes(16));
