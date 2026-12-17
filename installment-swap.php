@@ -68,6 +68,71 @@ render_head($metaTitle, $metaDesc, [
 ]);
 render_navbar($user);
 ?>
+<style>
+/* ── استایل اختصاصی صفحه مبادله قسطی (نسخه موبایل) ───────────────── */
+.inst-fade-nav { display: none; }
+.inst-fade-nav__btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text-secondary);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .85rem; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.inst-fade-nav__btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.inst-fade-dots { display: inline-flex; align-items: center; gap: 6px; }
+.inst-fade-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--border); border: 0; padding: 0; cursor: pointer;
+  transition: background .2s, width .2s;
+}
+.inst-fade-dot.is-active { background: var(--primary); width: 18px; border-radius: 4px; }
+
+.inst-fee-table { display: none; width: 100%; border-collapse: collapse; font-size: .95rem; }
+.inst-fee-table td { padding: 11px 4px; }
+.inst-fee-table tr + tr td { border-top: 1px solid var(--border); }
+.inst-fee-table__cell { text-align: right; font-weight: 600; color: var(--text); }
+.inst-fee-table__cell i { margin-inline-end: 8px; font-size: 1.05rem; }
+.inst-fee-table__pct { text-align: left; font-weight: 800; font-size: 1.1rem; }
+
+@media (max-width: 767px) {
+  /* بخش «مبادله قسطی چیست؟» — چیدمان عمودی کامل */
+  .inst-overview-grid { grid-template-columns: 1fr !important; }
+  .inst-overview-subgrid { grid-template-columns: 1fr !important; }
+
+  /* بخش‌های کارتی — اسلایدر محوشونده */
+  .inst-fade-slider.is-mobile { grid-template-columns: 1fr !important; }
+  .inst-fade-slider.is-mobile .inst-fade-slide {
+    grid-area: 1 / 1;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity .4s ease, visibility 0s linear .4s;
+  }
+  .inst-fade-slider.is-mobile .inst-fade-slide.is-active {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: opacity .4s ease;
+  }
+  .inst-fade-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 18px; }
+
+  /* مراحل انجام مبادله — رودمپ عمودی گرافیکی */
+  .inst-steps { display: flex !important; flex-direction: column !important; gap: 0 !important; }
+  .inst-step { position: relative; padding: 4px 68px 26px 0; }
+  .inst-step::before {
+    content: '';
+    position: absolute;
+    top: 62px; bottom: 0; right: 27px; width: 2px;
+    background: linear-gradient(180deg, rgba(26,107,74,.55), rgba(26,107,74,.08));
+  }
+  .inst-step:last-child { padding-bottom: 0; }
+  .inst-step:last-child::before { display: none; }
+  .inst-step__node { position: absolute !important; top: 0; right: 0; margin: 0 !important; }
+
+  /* هزینه‌ها — جدول فشرده */
+  .inst-fee-grid { display: none !important; }
+  .inst-fee-table { display: table !important; }
+}
+</style>
 <div class="installment-swap-hero-image" style="width: 100%; text-align: center; margin-bottom: var(--sp-6);">
   <img src="<?= APP_URL ?>/src/img/017221ab-2787-4a9e-b661-1b51030e8b2d.png" alt="خرید قسطی و معاوضه کالا با سواَپین" style="height: auto;display: block;margin: 40px auto;max-width: 75%;">
 </div>
@@ -93,14 +158,14 @@ render_navbar($user);
         <h2 style="font-size:1.375rem;margin-bottom:var(--sp-5)">
           <i class="bi bi-info-circle-fill" style="color:var(--primary)"></i> مبادله قسطی چیست؟
         </h2>
-        <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:var(--sp-6);align-items:center">
+        <div class="inst-overview-grid" style="display:grid;grid-template-columns:1.1fr 1fr;gap:var(--sp-6);align-items:center">
           <div>
             <p style="color:var(--text-secondary);line-height:2;margin-bottom:var(--sp-4);font-size:1rem">
               در مبادله‌های معمول، دو کالا ممکن است ارزش یکسانی نداشته باشند. برای مثال شما یک پراید ۹۰ دارید و می‌خواهید آن را با یک پژو ۲۰۶ معاوضه کنید؛ تفاوت ارزش مثلاً ۱۵۰ میلیون تومان است.
               <br><br>
               در <strong>مبادله قسطی سواَپین</strong>، به‌جای یک‌باره پرداخت این تفاوت، می‌توانید آن را به اقساط ماهانه ۶، ۱۲ یا ۲۴ ماهه تقسیم کنید و در عین حال کالای طرف مقابل را همین حالا دریافت کنید.
             </p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)">
+            <div class="inst-overview-subgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)">
               <div style="padding:var(--sp-4);background:var(--bg);border-radius:14px;border:1px solid var(--border)">
                 <div style="font-weight:700;margin-bottom:6px;color:var(--primary)"><i class="bi bi-shield-check"></i> بدون ریسک فروشنده</div>
                 <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">کالا تا قبل از پرداخت آخرین قسط به امانت سواَپین است.</p>
@@ -258,7 +323,7 @@ render_navbar($user);
         <h2 style="font-size:1.5rem;margin-bottom:var(--sp-6);text-align:center">
           چه مواردی برای مبادله قسطی مناسب‌اند؟
         </h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5)">
+        <div class="inst-fade-slider" data-fade-slider style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5)">
           <?php
           $cases = [
             ['icon' => 'bi-car-front-fill',    'color' => 'primary',     'title' => 'خودرو',           'desc' => 'تجارت پراید با پژو، ایران خودرو با صبا و هر خودروی دیگری با پرداخت تفاوت به اقساط ۶ تا ۲۴ ماهه.'],
@@ -270,7 +335,7 @@ render_navbar($user);
           ];
           foreach ($cases as $c):
           ?>
-          <div style="background:var(--bg);padding:var(--sp-5);border-radius:18px;border:1px solid var(--border);transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 28px rgba(10,37,64,.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+          <div class="inst-fade-slide" style="background:var(--bg);padding:var(--sp-5);border-radius:18px;border:1px solid var(--border);transition:transform .2s,box-shadow .2s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 10px 28px rgba(10,37,64,.08)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
             <div style="width:56px;height:56px;border-radius:16px;background:rgba(26,107,74,.08);display:flex;align-items:center;justify-content:center;margin-bottom:var(--sp-4)">
               <i class="bi <?= $c['icon'] ?>" style="font-size:1.5rem;color:var(--<?= $c['color'] ?>)"></i>
             </div>
@@ -288,7 +353,7 @@ render_navbar($user);
         <h2 style="font-size:1.5rem;margin-bottom:var(--sp-7);text-align:center;margin-bottom: 30px;">
           <i class="bi bi-diagram-3" style="color:var(--primary)"></i> مراحل انجام مبادله قسطی
         </h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-6)">
+        <div class="inst-steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--sp-6)">
           <?php
           $steps = [
             [
@@ -336,8 +401,8 @@ render_navbar($user);
           ];
           foreach ($steps as $s):
           ?>
-          <div>
-            <div style="position:relative;margin-bottom:var(--sp-3)">
+          <div class="inst-step">
+            <div class="inst-step__node" style="position:relative;margin-bottom:var(--sp-3)">
               <div style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--<?= $s['color'] ?>),#38b2ac);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700;color:#fff;box-shadow:0 6px 16px rgba(26,107,74,.14)">
                 <?= $s['num'] ?>
               </div>
@@ -357,8 +422,8 @@ render_navbar($user);
         <h2 style="font-size:1.5rem;margin-bottom:var(--sp-6);text-align:center">
           <i class="bi bi-shield-lock-fill" style="color:var(--success)"></i> چرا مبادله قسطی در سواَپین امن است؟
         </h2>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5)">
-          <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
+        <div class="inst-fade-slider" data-fade-slider style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5)">
+          <div class="inst-fade-slide" style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
             <div style="width:48px;height:48px;border-radius:14px;background:rgba(25,135,84,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i class="bi bi-box-seam-fill" style="font-size:1.375rem;color:var(--success)"></i>
             </div>
@@ -367,7 +432,7 @@ render_navbar($user);
               <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">قبل از شروع اقساط، کالا توسط تیم سواَپین از نظر فیزیکی و اسناد بررسی می‌شود تا مغایرتی در تحویل نهایی نداشته باشید.</p>
             </div>
           </div>
-          <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
+          <div class="inst-fade-slide" style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
             <div style="width:48px;height:48px;border-radius:14px;background:rgba(13,110,253,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i class="bi bi-bell-fill" style="font-size:1.375rem;color:var(--info)"></i>
             </div>
@@ -376,7 +441,7 @@ render_navbar($user);
               <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">۳ روز قبل از سررسید هر قسط، پیامک و اعلان در سیستم برای خریدار ارسال می‌شود تا از تأخیر پرداخت جلوگیری گردد.</p>
             </div>
           </div>
-          <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
+          <div class="inst-fade-slide" style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
             <div style="width:48px;height:48px;border-radius:14px;background:rgba(220,53,69,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i class="bi bi-arrow-repeat" style="font-size:1.375rem;color:#dc3545"></i>
             </div>
@@ -385,7 +450,7 @@ render_navbar($user);
               <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">چنانچه خریدار بیش از دو سررسید متوالی اقساط را پرداخت نکند، کالا به فروشنده بازگردانده می‌شود و از امتیاز خریدار کسر می‌گردد.</p>
             </div>
           </div>
-          <div style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
+          <div class="inst-fade-slide" style="display:flex;gap:var(--sp-4);align-items:flex-start;background:rgba(255,255,255,.6);padding:var(--sp-5);border-radius:16px;border:1px solid rgba(25,135,84,.1)">
             <div style="width:48px;height:48px;border-radius:14px;background:rgba(255,193,7,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0">
               <i class="bi bi-stars" style="font-size:1.375rem;color:var(--warning)"></i>
             </div>
@@ -407,18 +472,18 @@ render_navbar($user);
         <p style="color:var(--text-secondary);line-height:2;margin-bottom:var(--sp-5);font-size:1rem">
           کمیسیون پلتفرم در مبادله قسطی، دقیقاً مشابه معامله عادی سواَپین محاسبه می‌شود؛ یعنی بر اساس درصد اختصاصی دسته‌بندی کالا (مثلاً ۱.۲۵٪ برای خودرو و ۰.۷۵٪ برای ملک) و تنها یک‌بار در شروع معامله دریافت می‌گردد.
         </p>
-        <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-4)">
-          <?php
-          $fees = [
+        <?php
+        $fees = [
             ['auto', 'خودرو',       '۱.۲۵٪', 'bi-car-front-fill', 'primary'],
             ['home', 'املاک',         '۰.۷۵٪', 'bi-house-fill',     'accent-dark'],
             ['elec', 'الکترونیک',     '۳.۵٪',  'bi-phone-fill',     'info'],
             ['home_k', 'خانه و آشپزخانه', '۳٪', 'bi-house-gear-fill','success'],
             ['serv', 'خدمات',         '۵٪',    'bi-person-gear',    'warning'],
             ['def',  'سایر دسته‌ها', '۱٪',     'bi-collection',     'primary'],
-          ];
-          foreach ($fees as [$k, $label, $pct, $icon, $color]):
-          ?>
+        ];
+        ?>
+        <div class="inst-fee-grid" style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-4)">
+          <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
           <div style="padding:var(--sp-4);border-radius:14px;background:var(--bg);text-align:center;border:1px solid var(--border)">
             <div style="width:44px;height:44px;border-radius:12px;background:rgba(26,107,74,.08);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-3)">
               <i class="bi <?= $icon ?>" style="font-size:1.125rem;color:var(--<?= $color ?>)"></i>
@@ -429,6 +494,16 @@ render_navbar($user);
           </div>
           <?php endforeach; ?>
         </div>
+        <table class="inst-fee-table">
+          <tbody>
+            <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
+            <tr>
+              <td class="inst-fee-table__cell"><i class="bi <?= $icon ?>" style="color:var(--<?= $color ?>)"></i> <?= $label ?></td>
+              <td class="inst-fee-table__pct" style="color:var(--<?= $color ?>)"><?= $pct ?></td>
+            </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -511,7 +586,6 @@ render_navbar($user);
         <a href="<?= APP_URL ?>/iran" class="btn btn-outline btn-lg" style="border-radius:14px;padding:14px 32px"><i class="bi bi-grid"></i> مرور آگهی‌های اقساطی</a>
         <?php else: ?>
         <a href="<?= APP_URL ?>/auth/login" class="btn btn-primary btn-lg" style="padding:14px 32px;font-size:1.0625rem;border-radius:14px"><i class="bi bi-person-plus"></i> ورود / ثبت‌نام رایگان</a>
-        <a href="<?= APP_URL ?>/" class="btn btn-outline btn-lg" style="border-radius:14px;padding:14px 32px"><i class="bi bi-arrow-left-right"></i> آشنایی با نحوه کار سواَپین</a>
         <?php endif; ?>
       </div>
     </div>
@@ -548,6 +622,68 @@ function toggleFaq(itemId, btnId, panelId) {
     });
   }
 }
+
+/* ── اسلایدر محوشونده (فقط موبایل) برای بخش‌های کارتی ───────────────── */
+(function () {
+  var mq = window.matchMedia('(max-width: 767px)');
+  document.querySelectorAll('[data-fade-slider]').forEach(function (slider) {
+    var slides = Array.prototype.slice.call(slider.querySelectorAll('.inst-fade-slide'));
+    if (slides.length < 2) return;
+
+    var nav = document.createElement('div');
+    nav.className = 'inst-fade-nav';
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'inst-fade-nav__btn';
+    prevBtn.setAttribute('aria-label', 'قبلی');
+    prevBtn.innerHTML = '<i class="bi bi-chevron-right"></i>';
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'inst-fade-nav__btn';
+    nextBtn.setAttribute('aria-label', 'بعدی');
+    nextBtn.innerHTML = '<i class="bi bi-chevron-left"></i>';
+    var dotsWrap = document.createElement('div');
+    dotsWrap.className = 'inst-fade-dots';
+    nav.appendChild(prevBtn);
+    nav.appendChild(dotsWrap);
+    nav.appendChild(nextBtn);
+    slider.parentNode.insertBefore(nav, slider.nextSibling);
+
+    var dots = slides.map(function (s, i) {
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'inst-fade-dot';
+      d.setAttribute('aria-label', 'رفتن به مورد ' + (i + 1));
+      d.addEventListener('click', function () { go(i); });
+      dotsWrap.appendChild(d);
+      return d;
+    });
+
+    var idx = 0;
+    function render() {
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+    }
+    function go(i) { idx = (i + slides.length) % slides.length; render(); }
+    prevBtn.addEventListener('click', function () { go(idx - 1); });
+    nextBtn.addEventListener('click', function () { go(idx + 1); });
+
+    function onMq() {
+      if (mq.matches) {
+        slider.classList.add('is-mobile');
+        idx = 0;
+        render();
+      } else {
+        slider.classList.remove('is-mobile');
+        slides.forEach(function (s) { s.classList.remove('is-active'); });
+        dots.forEach(function (d) { d.classList.remove('is-active'); });
+      }
+    }
+    if (mq.addEventListener) { mq.addEventListener('change', onMq); }
+    else if (mq.addListener) { mq.addListener(onMq); }
+    onMq();
+  });
+})();
 </script>
 
 <?php render_footer(); ?>

@@ -505,15 +505,7 @@ HTML;
       </div>
 
       <div class="navbar-nav navbar-bottom__secondary">
-        <div class="dropdown">
-          <button class="navbar-nav__link" id="how-dropdown-btn" style="border:none;background:none;cursor:pointer">
-            سواَپین چگونه کار می‌کند؟ <i class="bi bi-chevron-down" style="font-size:.75rem"></i>
-          </button>
-          <div class="dropdown-menu" id="how-dropdown">
-            <!-- <a href="{$url}/#home-steps" class="dropdown-item"><i class="bi bi-diagram-3"></i> نحوه کار سواَپین</a> -->
-            <a href="{$url}/installment-swap" class="dropdown-item"><i class="bi bi-calendar-check"></i> مبادله قسطی</a>
-          </div>
-        </div>
+        <a href="{$url}/installment-swap" class="navbar-nav__link"><i class="bi bi-calendar-check"></i> مبادله قسطی</a>
 HTML;
     foreach ($navItems as [$href, $label, $icon, $extraClass]) {
         $fullHref = str_starts_with($href, '/#') ? $url . $href : $url . $href;
