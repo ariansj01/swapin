@@ -17,12 +17,13 @@
   const IOS_HINT_COOLDOWN = 7 * 24 * 60 * 60 * 1000;
 
   function applyIosMetaTags() {
+    const dark = !!(global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches);
     const tags = [
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
       { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' },
       { name: 'apple-mobile-web-app-title', content: 'سواَپین' },
       { name: 'format-detection', content: 'telephone=no' },
-      { name: 'theme-color', content: '#0a2540' },
+      { name: 'theme-color', content: dark ? '#0E1117' : '#0a2540' },
     ];
     tags.forEach((t) => {
       const existing = document.querySelector(`meta[name="${t.name}"]`);

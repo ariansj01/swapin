@@ -2479,6 +2479,63 @@ function h(?string $val): string {
     return htmlspecialchars((string)$val ?? '', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+/**
+ * تشخیص شمارهٔ تماس ایرانی از یک رشتهٔ ارقام لاتین (بدون جداکننده).
+ *  • موبایل: 9xxxxxxxxx / 09xxxxxxxxx / 98xxxxxxxxxx / 0098xxxxxxxxxx
+ *  • ثابت:   0 + پیش‌شماره (۲ یا ۳ رقم) + ۸ رقم → ۱۰ یا ۱۱ رقم با شروع صفر
+ */
+function contact_number_is_phone(string $digits): bool {
+    if ($digits === '') {
+        return false;
+    }
+    if (preg_match('/^(?:0?9\d{9}|(?:00)?98\d{10})$/', $digits)) {
+        return true;
+    }
+    return (bool) preg_match('/^0\d{9,10}$/', $digits);
+}
+
+/** الگوی مشترک یافتن کاندیدهای عددی (ارقام فارسی/عربی + جداکننده‌های رایج). */
+function contact_number_pattern(): string {
+    $digit = '0-9\x{06F0}-\x{06F9}\x{0660}-\x{0669}';
+    $sep   = '[\s\x{200C}\.\-_\/\(\)]{0,4}';
+    return "/(?<![\p{L}\p{N}])([{$digit}](?:{$sep}[{$digit}])*)(?![\p{L}\p{N}])/u";
+}
+
+/**
+ * پنهان‌سازی شماره‌های تماس در متن آزاد و جایگزینی آن‌ها با «**».
+ * ارقام فارسی/عربی و جداکننده‌های رایج (فاصله، خط تیره، نقطه، پرانتز) پوشش داده می‌شوند.
+ */
+function mask_contact_numbers(string $text): string {
+    if ($text === '') {
+        return $text;
+    }
+    return (string) preg_replace_callback(
+        contact_number_pattern(),
+        static function (array $m): string {
+            $digits = (string) preg_replace('/\D+/', '', normalize_digits($m[1]));
+            return contact_number_is_phone($digits) ? '**' : $m[1];
+        },
+        $text
+    );
+}
+
+/** فهرست شماره‌های تماس پیداشده در متن (برای گزارش/ممیزی، بدون تغییر متن). */
+function find_contact_numbers(string $text): array {
+    if ($text === '') {
+        return [];
+    }
+    $found = [];
+    if (preg_match_all(contact_number_pattern(), $text, $m)) {
+        foreach ($m[1] as $candidate) {
+            $digits = (string) preg_replace('/\D+/', '', normalize_digits($candidate));
+            if (contact_number_is_phone($digits)) {
+                $found[] = $candidate;
+            }
+        }
+    }
+    return array_values(array_unique($found));
+}
+
 function paginate(int $total, int $perPage, int $page): array {
     $pages  = (int)ceil($total / $perPage);
     $page   = max(1, min($page, max(1, $pages)));

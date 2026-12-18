@@ -223,3 +223,70 @@
   justify-content: center;
   text-decoration: none;
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+  .page-club { background: var(--bg); }
+
+  /* Navy banner / button surfaces */
+  .clubp-banner,
+  .clubp-new { background: var(--primary-surface); }
+
+  /* Light surfaces -> surface */
+  .clubc,
+  .clubp-chat,
+  .clubp-chat__mention,
+  .clubp-mentions,
+  .clubp-reqs,
+  .clubp-mtabs,
+  .clubp-locked { background: var(--surface); }
+
+  /* Nested panels / inputs -> surface-2 */
+  .clubp-switch select,
+  .clubp-filters select,
+  .clubc__media,
+  .clubc__fav,
+  .clubc__view,
+  .clubp-chat__bubble,
+  .clubp-chat__form input,
+  .clubp-ai,
+  .club-join-pick__item img, .club-join-pick__ph,
+  .clubp-swap-card { background: var(--surface-2); }
+
+  /* Light borders -> border tokens */
+  .clubc,
+  .clubp-chat,
+  .clubp-mentions,
+  .clubp-switch select,
+  .clubp-filters select,
+  .clubp-chat__form input,
+  .club-join-pick__item { border-color: var(--border); }
+  .clubp-req { border-bottom-color: var(--border); }
+
+  /* Inputs */
+  .clubp-switch select,
+  .clubp-filters select,
+  .clubp-chat__form input { color: var(--text-primary); }
+  .clubp-switch span { color: var(--text-secondary); }
+
+  /* Dark text -> text-primary */
+  .clubc__title,
+  .clubc__price,
+  .clubc__view,
+  .clubp-mtabs a.is-on,
+  .clubp-locked i,
+  .clubp-locked h2 { color: var(--text-primary); }
+
+  .clubp-chat__bubble p { color: var(--text-secondary); }
+
+  /* Muted text */
+  .clubc__want,
+  .clubc__user,
+  .clubp-locked p { color: var(--text-muted); }
+
+  /* Semantic tints + error alert */
+  .clubc__badge.is-swap { background: var(--surface-2); color: #34D399; }
+  .clubp-fire { background: var(--surface-2); color: #FBBF24; }
+  .clubp-fire.is-on { background: var(--surface-2); }
+  .club-join-err { background: var(--surface-2); color: #F87171; }
+}

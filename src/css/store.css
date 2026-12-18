@@ -1955,3 +1955,219 @@ a.store-message:focus-visible {
   }
   .store-back-link:hover { color: var(--primary); }
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+
+  /* —— صفحه و ریل تب‌ها —— */
+  .store-page,
+  .store-subtabs { background: var(--bg); }
+
+  /* —— کارت‌های اصلی —— */
+  .store-tabs,
+  .store-stat-card,
+  .store-card,
+  .store-swap-product,
+  .store-swap-gallery__item,
+  .store-feature-card__icon,
+  .store-category-card:hover { background: var(--surface); }
+
+  /* —— سطوح تو‌رفته / کاشی‌های داخلی / هاور —— */
+  .store-subtab.is-active,
+  .store-tab:hover,
+  .store-notification:hover,
+  .store-feature-card,
+  .store-financial-item,
+  .store-financial-progress__bar,
+  .store-product:hover,
+  .store-product__thumb,
+  .store-request,
+  .store-message:hover,
+  .store-message__attachment,
+  .store-chat-actions,
+  .store-upload__logo,
+  .store-upload-banner,
+  .store-map-placeholder,
+  .store-branch,
+  .store-category-card,
+  .store-category-card.is-empty:hover,
+  .store-category-card__icon--empty,
+  .store-stat-card__icon--navy,
+  .store-category-card__icon--navy,
+  .store-top-product__rank--normal,
+  .store-top-product__bar,
+  .store-user { background: var(--surface-2); }
+
+  /* —— پس‌زمینه‌های کهربایی/طلایی روشن → تیره کهربایی —— */
+  .store-message.is-unread,
+  .store-message.is-unread:hover,
+  .store-notification-item.is-unread,
+  .store-notification-item.is-unread:hover,
+  .store-product__status--outstock,
+  .store-request__status--pending,
+  .store-notification-item__icon--review,
+  .store-kyc-status--pending,
+  .store-message__attachment--image,
+  .store-notification__icon,
+  .store-product__offers,
+  .store-swap-product__thumb--gold,
+  .store-stat-card__icon--gold,
+  .store-category-card__icon--gold,
+  .store-top-product__rank--top,
+  .store-feature-card:hover,
+  .store-upload__logo:hover,
+  .store-upload-banner:hover { background: var(--accent-light); }
+
+  /* —— سطوح سرمه‌ای → primary-surface —— */
+  .store-header,
+  .store-btn--navy,
+  .store-btn--navy:hover,
+  .store-tab.is-active,
+  .store-avatar,
+  .store-switch input:checked + span { background: var(--primary-surface); }
+
+  /* —— نشان‌ها/آیکون‌های رنگی روشن → سطح تیره —— */
+  .store-stat-card__icon--blue,
+  .store-stat-card__icon--purple,
+  .store-stat-card__icon--orange,
+  .store-stat-card__icon--green,
+  .store-product__status--active,
+  .store-product__status--sold,
+  .store-request__status--accepted,
+  .store-request__status--rejected,
+  .store-branch__status--active,
+  .store-category-card__icon--blue,
+  .store-category-card__icon--green,
+  .store-category-card__icon--purple,
+  .store-category-card__icon--orange,
+  .store-category-card__icon--red,
+  .store-notification-item__icon--swap,
+  .store-notification-item__icon--like,
+  .store-notification-item__icon--offer,
+  .store-notification-item__icon--success,
+  .store-notification-item__icon--info,
+  .store-user__badge,
+  .store-alert--info,
+  .store-alert--success,
+  .store-alert--danger,
+  .store-kyc-status--verified,
+  .store-kyc-status--rejected { background: var(--surface-2); }
+
+  /* —— متن‌های سرمه‌ای/تیره → روشن —— */
+  .store-btn--outline,
+  .store-tab:hover,
+  .store-subtab.is-active,
+  .store-card__link,
+  .store-feature-card__icon,
+  .store-stat-card__icon--navy,
+  .store-category-card__icon--navy,
+  .store-stat-card__value,
+  .store-card__title,
+  .store-notification__text,
+  .store-feature-card__title,
+  .store-financial-item__value,
+  .store-financial-progress__label,
+  .store-form-label,
+  .store-radio,
+  .store-product__name,
+  .store-request__name,
+  .store-request__title,
+  .store-request__amount,
+  .store-swap-product__name,
+  .store-swap-product__price,
+  .store-message__name,
+  .store-upload-banner__title,
+  .store-branches__title,
+  .store-branch__name,
+  .store-category-card__name,
+  .store-top-product__name,
+  .store-notification-item__title,
+  .store-user__name,
+  .store-notif-setting__title,
+  .store-alert--info,
+  .store-alert--success,
+  .store-alert--danger,
+  .store-kyc-status--verified,
+  .store-kyc-status--pending,
+  .store-kyc-status--rejected { color: var(--text-primary); }
+
+  .store-product__status--sold { color: var(--text-muted); }
+
+  /* —— متن‌های خاکستری → muted —— */
+  .store-stat-card__total,
+  .store-stat-card__label,
+  .store-card__legend,
+  .store-legend,
+  .store-tab,
+  .store-subtab,
+  .store-notification__time,
+  .store-feature-card__desc,
+  .store-financial-item__label,
+  .store-chart__labels,
+  .store-product__cat,
+  .store-product__price,
+  .store-request__time,
+  .store-request__label,
+  .store-message__time,
+  .store-message__preview,
+  .store-message__listing,
+  .store-upload-banner > i,
+  .store-map-placeholder,
+  .store-branch__address,
+  .store-category-card__count,
+  .store-category-card.is-empty,
+  .store-top-product__stat,
+  .store-top-product__stat i,
+  .store-notification-item__desc,
+  .store-notification-item__time,
+  .store-user__role,
+  .store-notif-setting__desc,
+  .store-empty,
+  .store-divider { color: var(--text-muted); }
+
+  /* —— حاشیه‌ها —— */
+  .store-stat-card,
+  .store-card,
+  .store-card__header,
+  .store-swap-product,
+  .store-swap-gallery__item,
+  .store-feature-card,
+  .store-product,
+  .store-request,
+  .store-message,
+  .store-map-placeholder,
+  .store-top-product,
+  .store-notification-item,
+  .store-notif-setting,
+  .store-btn--outline,
+  .store-upload__logo,
+  .store-upload-banner,
+  .store-category-card.is-empty { border-color: var(--border); }
+
+  .store-request__footer,
+  .store-chat-actions,
+  .store-chart__labels { border-top-color: var(--border); }
+
+  .store-product,
+  .store-message,
+  .store-top-product,
+  .store-notification-item,
+  .store-notif-setting { border-bottom-color: var(--border); }
+
+  .store-offer-form + .store-offer-form { border-top-color: var(--border); }
+
+  .store-divider::before,
+  .store-divider::after { background: var(--border); }
+
+  /* —— ورودی‌ها —— */
+  .store-form-input {
+    background: var(--surface-2);
+    color: var(--text-primary);
+    border-color: var(--border);
+  }
+  .store-form-input:focus { border-color: var(--border-strong); }
+
+  /* —— کلید روشن/خاموش —— */
+  .store-switch span { background: var(--border-strong); }
+  .store-switch span::before { background: var(--text-secondary); }
+}

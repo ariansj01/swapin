@@ -14,10 +14,15 @@
 
   const appUrl = Core.getAppUrl();
 
+  function isDarkPreferred() {
+    return !!(global.matchMedia && global.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
   function applyAndroidThemeHints() {
+    const dark = isDarkPreferred();
     const meta = document.createElement('meta');
     meta.name = 'theme-color';
-    meta.content = '#0a2540';
+    meta.content = dark ? '#0E1117' : '#0a2540';
     document.head.appendChild(meta);
     const navBar = document.createElement('meta');
     navBar.name = 'mobile-web-app-capable';
@@ -25,7 +30,7 @@
     document.head.appendChild(navBar);
     const navBarColor = document.createElement('meta');
     navBarColor.name = 'navigation-bar-color';
-    navBarColor.content = '#ffffff';
+    navBarColor.content = dark ? '#161B22' : '#ffffff';
     document.head.appendChild(navBarColor);
   }
 

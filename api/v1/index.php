@@ -451,7 +451,7 @@ if ($path === 'listings' && $method === 'POST') {
         api_error('profile_incomplete', 403, $kycErr);
     }
     $title = clean($_POST['title'] ?? '');
-    $description = clean($_POST['description'] ?? '');
+    $description = mask_contact_numbers(clean($_POST['description'] ?? ''));
     $categoryId = (int)($_POST['category_id'] ?? 0);
     $condition = clean($_POST['condition'] ?? 'good');
     $want = clean($_POST['want_description'] ?? '');
@@ -637,7 +637,7 @@ if ($path === 'store/listings' && $method === 'POST') {
     $input = api_body();
 
     $title = clean((string)($input['title'] ?? ''));
-    $description = clean((string)($input['description'] ?? ''));
+    $description = mask_contact_numbers(clean((string)($input['description'] ?? '')));
     $categoryId = (int)($input['category_id'] ?? 0);
     $condition = clean((string)($input['condition'] ?? 'good'));
     if (!in_array($condition, ['new', 'like_new', 'good', 'fair', 'poor'], true)) {
@@ -914,7 +914,7 @@ if (preg_match('#^store/listings/(\d+)$#', $path, $m)) {
         }
 
         if (array_key_exists('description', $input)) {
-            $description = clean((string)$input['description']);
+            $description = mask_contact_numbers(clean((string)$input['description']));
             if (mb_strlen($description) < 20) {
                 $errors['description'] = 'توضیحات باید حداقل ۲۰ کاراکتر باشد';
             }

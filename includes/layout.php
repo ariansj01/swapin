@@ -208,7 +208,9 @@ CLARITY;
 <meta name="twitter:title" content="{$ogTitle}">
 <meta name="twitter:description" content="{$d}">
 <meta name="twitter:image" content="{$ogImage}">
-<meta name="theme-color" content="#0a2540">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a2540" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1117" media="(prefers-color-scheme: dark)">
 {$keywords}{$jsonLd}
 <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin>
 <link rel="dns-prefetch" href="https://www.google-analytics.com">

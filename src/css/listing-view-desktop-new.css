@@ -890,3 +890,52 @@
   flex: 0 0 auto;
   padding: 8px 16px;
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lv-navy:   #7DA9F5;
+    --lv-gray:   #0E1117;
+    --lv-border: #262D38;
+    --lv-muted:  #94A0AC;
+  }
+
+  .lv-desktop {
+    background: var(--bg);
+  }
+
+  .lv-gallery-section,
+  .lv-details-section,
+  .lv-seller-card,
+  .lv-specs,
+  .lv-btn--outline,
+  .lv-offer-card,
+  .lv-offer-type,
+  .lv-action-card,
+  .lv-action-btn,
+  .lv-location-card,
+  .lv-icon-btn,
+  .lv-report-link,
+  .lv-report-modal__panel,
+  .lv-report-modal__cancel {
+    background: var(--surface);
+  }
+
+  .lv-btn--primary {
+    background: var(--primary-surface);
+  }
+
+  .lv-btn--outline:hover,
+  .lv-report-modal__cancel:hover {
+    background: var(--surface-2);
+  }
+
+  .lv-description {
+    color: var(--text-secondary);
+  }
+
+  .lv-desk-alert--success {
+    background: var(--surface-2);
+    color: #34D399;
+  }
+}

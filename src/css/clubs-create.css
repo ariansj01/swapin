@@ -954,3 +954,104 @@
   flex-direction: column;
   gap: 14px;
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+  .page-club-create { background: var(--bg); }
+
+  /* Light surfaces -> surface */
+  .club-create__badge,
+  .club-create__form,
+  .club-privacy,
+  .club-join-pick__item,
+  .club-create__actions .btn-outline,
+  .club-preview,
+  .club-tips,
+  .club-success { background: var(--surface); }
+
+  /* Nested panels / inputs -> surface-2 */
+  .club-cover,
+  .club-cover:hover,
+  .club-avatar,
+  .club-privacy__radio,
+  .club-switch span,
+  .club-owner-listing__empty,
+  .club-join-pick__item img, .club-join-pick__ph,
+  .club-terms__box,
+  .club-preview__tag,
+  .club-preview__avatar,
+  .club-preview.is-private .club-preview__privacy,
+  .club-create__mtips,
+  .club-optional { background: var(--surface-2); }
+
+  .club-switch span::after { background: var(--surface); }
+  .club-create__divider { background: var(--border); }
+
+  /* Navy preview surfaces */
+  .club-preview__cover,
+  .club-terms.is-on .club-terms__box { background: var(--primary-surface); }
+
+  /* Light borders -> border tokens */
+  .club-create__badge,
+  .club-create__form,
+  .club-privacy,
+  .club-join-pick__item,
+  .club-create__actions .btn-outline,
+  .club-preview,
+  .club-success,
+  .club-optional,
+  .club-optional[open] > summary,
+  .club-owner-listing__empty { border-color: var(--border); }
+
+  .club-cover { border-color: var(--border-strong); }
+  .club-privacy__radio,
+  .club-terms__box { border-color: var(--border-strong); }
+  .club-avatar,
+  .club-preview__avatar { border-color: var(--surface); }
+  .club-avatar { box-shadow: 0 0 0 1px var(--border); }
+  .club-field .form-control { background: var(--surface-2); color: var(--text-primary); border-color: var(--border); }
+
+  /* Dark text -> text-primary */
+  .club-create__title,
+  .club-create__section-title,
+  .club-create__crumb a:hover,
+  .club-avatar__title,
+  .club-field label,
+  .club-privacy-head h2,
+  .club-privacy__title,
+  .club-approve__text h3,
+  .club-owner-listing__head h3,
+  .club-preview__head,
+  .club-preview__name,
+  .club-tips__title,
+  .club-create__mhead,
+  .club-create__mhead a,
+  .club-optional > summary { color: var(--text-primary); }
+
+  /* Secondary text */
+  .club-cover__title,
+  .club-join-pick__item,
+  .club-terms,
+  .club-create__actions .btn-outline,
+  .club-tips li,
+  .club-create__mtips,
+  .club-preview.is-private .club-preview__privacy { color: var(--text-secondary); }
+
+  /* Muted text */
+  .club-create__crumb span,
+  .club-create__badge,
+  .club-create__lead,
+  .club-avatar__link,
+  .club-privacy-head i,
+  .club-privacy__title i,
+  .club-owner-listing__empty,
+  .club-tips li i,
+  .club-success p,
+  .club-optional > summary i { color: var(--text-muted); }
+
+  /* Links */
+  .club-owner-listing__empty a { color: var(--primary); }
+
+  /* Error alert */
+  .club-alert { background: var(--surface-2); color: #F87171; }
+}

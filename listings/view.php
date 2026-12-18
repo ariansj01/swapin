@@ -707,7 +707,7 @@ render_navbar($user);
     <section class="lv-section">
       <h2 class="lv-section__title">درباره کالا</h2>
       <div class="lv-section__card">
-        <p class="lv-desc is-collapsed"><?= h($listing['description']) ?></p>
+        <p class="lv-desc is-collapsed"><?= h(mask_contact_numbers((string)$listing['description'])) ?></p>
         <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
       </div>
     </section>
@@ -1058,7 +1058,7 @@ render_navbar($user);
 
           <div class="lv-divider"></div>
           <h3 class="lv-section-title">توضیحات</h3>
-          <div class="lv-description is-collapsed"><?= nl2br(h($listing['description'])) ?></div>
+          <div class="lv-description is-collapsed"><?= nl2br(h(mask_contact_numbers((string)$listing['description']))) ?></div>
           <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
 
           <?php 

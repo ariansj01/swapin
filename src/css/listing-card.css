@@ -607,3 +607,84 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
     font-size: 0.9rem;
   }
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+  /* —— کارت اصلی و نسخه افقی —— */
+  .listing-card--v2,
+  .listing-card.listing-card--v2.listing-card--horizontal {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  .listing-card--v2:hover,
+  .listing-card.listing-card--v2.listing-card--horizontal:hover {
+    border-color: var(--border-strong);
+  }
+
+  /* —— کادر تصویر/جانگهدار —— */
+  .lc-media-wrapper,
+  .listing-card.listing-card--v2.listing-card--horizontal .lc-media-wrapper {
+    background: var(--surface-2);
+  }
+
+  /* —— دکمه علاقه‌مندی —— */
+  html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-fav-btn,
+  .lc-fav-btn {
+    background: var(--surface);
+    color: var(--text-primary);
+  }
+  html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-fav-btn:hover,
+  .lc-fav-btn:hover {
+    background: var(--surface-2);
+  }
+
+  /* —— نشان‌ها و راهنما —— */
+  .lc-badge-q {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text-primary);
+  }
+  .lc-badge-q i { color: var(--text-primary) !important; }
+  .lc-badge-tip {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text-primary);
+  }
+  .lc-badge--deal {
+    background: var(--surface-2);
+    color: var(--text-primary);
+  }
+  .lc-badge--swap,
+  .lc-badge--deal-swap {
+    background: var(--primary-surface);
+  }
+
+  /* —— متن‌های تیره → روشن —— */
+  .lc-title,
+  .lc-want-text,
+  .lc-store-link,
+  .listing-card.listing-card--v2.listing-card--horizontal .lc-title,
+  .listing-card.listing-card--v2.listing-card--horizontal .lc-h-price,
+  .listing-card.listing-card--v2.listing-card--horizontal .lc-h-unit {
+    color: var(--text-primary);
+  }
+  .lc-value-label,
+  .lc-meta,
+  .listing-card.listing-card--v2.listing-card--horizontal .lc-h-condition,
+  .listing-card.listing-card--v2.listing-card--horizontal .lc-h-meta {
+    color: var(--text-muted);
+  }
+
+  /* —— جعبه «می‌خواهم» —— */
+  .lc-want-box {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+
+  /* —— دکمه‌ها —— */
+  .lc-btn--swap { color: var(--text-primary); }
+  .lc-btn--view {
+    background: var(--primary-surface);
+    border-color: var(--primary-surface);
+  }
+}

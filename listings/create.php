@@ -144,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     
     $vals = [
         'title'           => clean($_POST['title']           ?? ''),
-        'description'     => clean($_POST['description']     ?? ''),
+        'description'     => mask_contact_numbers(clean($_POST['description'] ?? '')),
         'category_id'     => (int)($_POST['category_id']     ?? 0),
         'subcategory_id'  => (int)($_POST['subcategory_id']  ?? 0),
         'condition'       => clean($_POST['condition']       ?? 'good'),

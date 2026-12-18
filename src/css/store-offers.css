@@ -474,3 +474,70 @@
   }
   .so-swap-icon { margin: 0 auto; }
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+  /* —— متن‌های سرمه‌ای → روشن —— */
+  .so-title,
+  .so-item__title,
+  .so-item__price,
+  .so-cash-row strong,
+  .so-input-label,
+  .so-success__title,
+  .so-modal__title,
+  .so-btn--outline,
+  .so-msg--theirs,
+  .so-msg--counter,
+  .so-back:hover { color: var(--text-primary); }
+
+  /* —— متن‌های ملایم —— */
+  .so-back,
+  .so-subtitle,
+  .so-card__label,
+  .so-item__meta,
+  .so-meta-row span:first-child,
+  .so-item__thumb--empty,
+  .so-tab { color: var(--text-muted); }
+
+  /* —— سطح‌های سفید → تیره —— */
+  .so-step,
+  .so-card,
+  .so-btn--outline,
+  .so-btn--danger,
+  .so-tab,
+  .so-modal { background: var(--surface); }
+
+  .so-item__thumb,
+  .so-cash-box,
+  .so-meta-list,
+  .so-msg--theirs,
+  .so-btn--outline:hover { background: var(--surface-2); }
+
+  /* —— پیام پیشنهاد متقابل (کهربایی روشن) —— */
+  .so-msg--counter { background: var(--accent-light); }
+
+  /* —— حاشیه‌های روشن → تیره —— */
+  .so-step,
+  .so-card,
+  .so-item-pick,
+  .so-btn--outline,
+  .so-chat-form textarea,
+  .so-offer-list-item,
+  .so-msg--theirs,
+  .so-tab { border-color: var(--border); }
+
+  .so-step-line { background: var(--border); }
+  .so-cash-row + .so-cash-row { border-top-color: var(--border); }
+  .so-item-pick:hover { border-color: var(--border-strong); }
+
+  /* —— سطح سرمه‌ای → primary-surface —— */
+  .so-tab.is-active { background: var(--primary-surface); border-color: var(--primary-surface); }
+
+  /* —— دکمه طلایی: متن سرمه‌ای روی طلایی —— */
+  .so-btn--gold { color: var(--primary-on-accent); }
+
+  /* —— اعلان‌ها و موفقیت —— */
+  .so-alert--error { background: var(--surface-2); color: var(--danger); border-color: var(--border); }
+  .so-alert--info { background: var(--surface-2); color: var(--info); border-color: var(--border); }
+  .so-success__icon { background: var(--surface-2); color: var(--success); }
+}

@@ -1286,3 +1286,53 @@ body.lv-swap-offer-open {
 .lv-nearby-store-card__all i {
   font-size: 0.9rem;
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+  /* —— مرتب‌سازی و نقشه —— */
+  .lv-nearby-sort { background: var(--surface-2); }
+  .lv-nearby-sort__btn.is-active { background: var(--primary-surface); }
+  .lv-nearby-sort__btn:hover:not(.is-active) { color: var(--text-primary); }
+  .lv-nearby-map.is-empty { background: var(--surface-2); }
+
+  /* —— تصاویر و برچسب‌های لیست —— */
+  .lv-nearby-item__thumb,
+  .lv-swap-card__thumb,
+  .lv-nearby-detail__media { background: var(--surface-2); }
+  .lv-freshness-label { background: var(--surface-2); }
+
+  /* —— متن‌های تیره → روشن —— */
+  .lv-nearby-smart-msg strong,
+  .lv-swap-cta__title,
+  .lv-swap-card__title a,
+  .lv-swap-card__distance strong,
+  .lv-swap-suggestion__headline a,
+  .lv-nearby-detail__value { color: var(--text-primary); }
+
+  /* —— پاپ‌آپ نشانگر نقشه —— */
+  .lv-nearby-marker-popup__meta { color: var(--text-muted); }
+
+  /* —— جزئیات و دکمه‌ها —— */
+  .lv-nearby-detail__close { background: var(--surface); }
+  .lv-nearby-detail__btn { background: var(--primary-surface); }
+
+  /* —— نشان‌ها و بازخورد معاوضه —— */
+  .lv-swap-card__badge { background: var(--surface-2); color: var(--success); }
+  .lv-swap-feedback__btn,
+  .lv-swap-feedback__reason,
+  .lv-swap-offer-modal__pair { background: var(--surface-2); }
+  .lv-swap-feedback__btn--up.is-selected,
+  .lv-swap-feedback__reason.is-selected { background: var(--surface-2); color: var(--success); }
+  .lv-swap-feedback__status.is-positive { color: var(--success); }
+  .lv-swap-feedback__status.is-error { color: var(--danger); }
+
+  /* —— دکمه‌ها و کارت‌های سرمه‌ای → primary-surface —— */
+  .lv-swap-offer-btn,
+  .lv-swap-suggestion__score,
+  .lv-nearby-store-card { background: var(--primary-surface); }
+
+  /* —— نسخه ستون سایدبار —— */
+  .lv-nearby-col .lv-nearby-section { background: var(--surface); }
+  .lv-nearby-col .lv-nearby-section__title { color: var(--text-primary); }
+  .lv-nearby-col .lv-nearby-sort__btn.is-active { background: var(--primary-surface); }
+}

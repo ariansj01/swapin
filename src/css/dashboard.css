@@ -2576,3 +2576,155 @@
   }
   .my-page { padding-top: var(--sp-4); }
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+
+  /* —— صفحه و کارت‌های اصلی —— */
+  .dashboard-body,
+  .user-panel { background: var(--bg); }
+
+  .dash-sidebar,
+  .dash-sidebar-mobile-toggle,
+  .dash-stat,
+  .dash-listing-card,
+  .dash-panel-card,
+  .my-listing-card,
+  .my-tab-pill,
+  .my-group,
+  .my-logout .my-row,
+  .promote-guide-btn,
+  .promote-benefits,
+  .promote-plan,
+  .promote-card,
+  .promote-support,
+  .settings-kyc-bar,
+  .lp-card,
+  .sub-card { background: var(--surface); }
+
+  .dash-sidebar__link:hover,
+  .promote-wallet-chip,
+  .promote-performance__thumb,
+  .promote-stat,
+  .my-row:hover,
+  .my-row__icon,
+  .sub-card__btn--current { background: var(--surface-2); }
+
+  /* —— پس‌زمینه‌های طلایی روشن → تیره کهربایی —— */
+  .dash-sidebar__link--active,
+  .promote-credit-chip,
+  .promote-plan__badge--special,
+  .promote-plan__btn--credit,
+  .promote-banner,
+  .my-listing-card--pending { background: var(--accent-light); }
+
+  /* —— سطح‌های سرمه‌ای → primary-surface —— */
+  .dash-topbar,
+  .dash-sidebar__pro,
+  .promote-plan__btn--default,
+  .promote-support__btn,
+  .sub-card--popular { background: var(--primary-surface); }
+
+  /* —— متن‌های تیره → روشن —— */
+  .dash-sidebar-mobile-toggle,
+  .dash-sidebar__link:hover,
+  .dash-sidebar__link--active,
+  .dash-footer a:hover,
+  .promote-header__title,
+  .promote-back-link:hover,
+  .promote-wallet-chip,
+  .promote-benefit h4,
+  .promote-section-title,
+  .plans-picker__label,
+  .plans-picker__chevron,
+  .promote-plan__name,
+  .promote-plan__price,
+  .sub-card__name,
+  .sub-card__amount,
+  .promote-banner p,
+  .promote-card__title,
+  .promote-performance__name,
+  .promote-stat__value,
+  .promote-accordion__trigger,
+  .promote-support h4,
+  .dash-page-head__title,
+  .dash-stat__value,
+  .my-title,
+  .my-tab.is-active,
+  .my-row__icon,
+  .plan-features-more:hover { color: var(--text-primary); }
+
+  /* —— متن سرمه‌ای روی طلایی → primary-on-accent —— */
+  .dash-topbar__avatar,
+  .dash-topbar__badge,
+  .dash-topbar__cta,
+  .dash-sidebar__badge,
+  .dash-sidebar__pro-btn,
+  .promote-banner__icon,
+  .promote-plan__btn--gold,
+  .sub-card__ribbon,
+  .sub-card__btn--popular,
+  .my-row__badge { color: var(--primary-on-accent); }
+
+  /* —— کارت‌های آیکون/نشان رنگی روشن → سطح تیره —— */
+  .promote-benefit__icon--eye,
+  .promote-benefit__icon--rocket,
+  .promote-benefit__icon--shield,
+  .promote-benefit__icon--chart,
+  .promote-plan__icon--purple,
+  .promote-plan__icon--orange,
+  .promote-plan__icon--violet,
+  .promote-plan__icon--green,
+  .promote-plan__icon--blue,
+  .promote-plan__icon--gold,
+  .promote-plan__badge--popular,
+  .promote-plan__badge--new,
+  .promote-plan__badge--pro,
+  .promote-alert--success,
+  .promote-alert--error { background: var(--surface-2); }
+
+  /* —— ورودی‌ها —— */
+  .plans-picker__select,
+  .promote-plan__duration select,
+  .sub-card__select {
+    background: var(--surface-2);
+    color: var(--text-primary);
+    border-color: var(--border);
+  }
+
+  /* —— کارت عملکرد آگهی —— */
+  .sub-card,
+  .lp-card { border-color: var(--border); }
+
+  .lp-card__title,
+  .lp-card__product,
+  .lp-card__stat-value { color: var(--text-primary); }
+
+  .lp-card__id,
+  .lp-card__stat-label,
+  .lp-card__growth-label,
+  .lp-card__growth-period { color: var(--text-muted); }
+
+  .lp-card__thumb,
+  .lp-card__growth-box { background: var(--surface-2); }
+
+  /* —— هاور دکمه‌ها/لینک‌ها —— */
+  .promote-guide-btn:hover,
+  .dash-sidebar-mobile-toggle:hover { color: var(--text-primary); border-color: var(--border-strong); }
+
+  .sub-card__btn--default { color: var(--text-primary); border-color: var(--border-strong); }
+  .sub-card__btn--default:hover { background: var(--primary-surface); }
+
+  /* —— اصلاح حالت موبایل —— */
+  @media (max-width: 640px) {
+    .promote-plan { background: var(--surface) !important; border-color: var(--border) !important; }
+    .promote-plan--gold { background: var(--primary-surface) !important; }
+    .promote-plan--gold .promote-plan__badge { color: var(--primary-on-accent) !important; }
+    .promote-plan__btn--default { border-color: var(--border-strong) !important; color: var(--text-primary) !important; }
+  }
+
+  @media (max-width: 768px) {
+    .match-row { background: var(--surface) !important; }
+    .match-pillar { background: var(--surface-2) !important; }
+  }
+}

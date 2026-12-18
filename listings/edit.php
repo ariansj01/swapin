@@ -55,7 +55,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $vals['title']           = clean($_POST['title']           ?? '');
     $vals['category_id']     = (int)($_POST['category_id']     ?? 0);
     $vals['want_category_id'] = (int)($_POST['want_category_id'] ?? 0);
-    $vals['description']     = clean($_POST['description']     ?? '');
+    $vals['description']     = mask_contact_numbers(clean($_POST['description'] ?? ''));
     $vals['condition']       = clean($_POST['condition']       ?? 'good');
     $vals['estimated_value'] = (float)($_POST['estimated_value'] ?? 0);
     $vals['estimated_value'] = max(0, min($vals['estimated_value'], 999999999999.99));

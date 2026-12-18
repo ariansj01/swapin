@@ -935,3 +935,67 @@
     margin-top: 4px !important;
   }
 }
+
+/* ==== DARK MODE (auto, follows OS/browser) ==== */
+@media (prefers-color-scheme: dark) {
+  /* —— پس‌زمینه صفحه و بدنه —— */
+  #main-content.lv-mobile,
+  .lv-body { background: var(--bg); }
+
+  /* —— گالری —— */
+  .lv-gallery { background: var(--primary-surface); }
+  .lv-gallery__btn { background: var(--surface); color: var(--text-primary); }
+
+  /* —— سطح‌های سفید → تیره —— */
+  .lv-specs,
+  .lv-seller,
+  .lv-section__card,
+  .lv-bottom-bar,
+  .lv-sheet__panel,
+  .lv-offer-item,
+  .lv-sheet__footer { background: var(--surface); }
+
+  /* —— سطح‌های سرمه‌ای → primary-surface —— */
+  .lv-seller .avatar,
+  .lv-seller__avatar { background: var(--primary-surface); }
+  .lv-bottom-bar__btn--chat { background: var(--primary-surface) !important; }
+
+  /* —— چیپ‌ها و بخش‌های ملایم —— */
+  .lv-chip { background: var(--surface-2); color: var(--text-primary); border-color: var(--border); }
+  .lv-want-section,
+  .lv-sheet__close,
+  .lv-offer-item.is-selected,
+  .lv-radio-option:has(input:checked) { background: var(--surface-2); }
+
+  /* —— دکمه ثانویه نوار پایین —— */
+  .lv-bottom-bar--dual .lv-bottom-bar__btn:not(.lv-bottom-bar__btn--buy) {
+    background: var(--surface);
+    color: var(--text-primary);
+  }
+
+  /* —— متن سرمه‌ای روی طلایی → primary-on-accent —— */
+  .lv-bottom-bar__btn,
+  .lv-sheet__submit { color: var(--primary-on-accent); }
+
+  /* —— متن‌های سرمه‌ای → روشن —— */
+  .lv-title,
+  .lv-price,
+  .lv-specs__value,
+  .lv-specs__toggle,
+  .lv-specs__toggle .lv-specs__label,
+  .lv-seller__name,
+  .lv-seller__link,
+  .lv-section__title,
+  .lv-read-more,
+  .lv-sheet__title,
+  .lv-sheet__section-title,
+  .lv-offer-item__title,
+  .lv-offer-item__price,
+  .lv-radio-option label,
+  .lv-seller-name-line .lv-seller-name-link,
+  .lv-sheet__close,
+  .lv-meta-item.seller-name { color: var(--text-primary); }
+
+  /* —— نشان تأیید (سبز) —— */
+  .lv-badge-verified { background: var(--surface-2); color: var(--success); }
+}
