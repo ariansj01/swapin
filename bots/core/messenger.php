@@ -27,6 +27,19 @@ if (!class_exists('BotMessenger')) {
             return rtrim((string) bot_cfg('telegram_api_base', 'https://api.telegram.org'), '/');
         }
 
+        /**
+         * آیا درخواست‌ها از طریق پروکسی سفارشی (مثل Cloudflare Worker) می‌روند؟
+         * پروکسی‌ها معمولاً بدنه‌ی multipart را منتقل نمی‌کنند؛ پس باید از ارسال فایل خودداری کرد.
+         */
+        private function proxyMode(): bool
+        {
+            if ($this->platform !== 'telegram') {
+                return false;
+            }
+            $base = rtrim((string) bot_cfg('telegram_api_base', 'https://api.telegram.org'), '/');
+            return $base !== '' && $base !== 'https://api.telegram.org';
+        }
+
         public function platform(): string
         {
             return $this->platform;
@@ -109,13 +122,22 @@ if (!class_exists('BotMessenger')) {
                 $params['reply_markup'] = json_encode($inlineKb, JSON_UNESCAPED_UNICODE);
             }
 
-            if ($localPath !== null) {
+            // در حالت پروکسی (Cloudflare Worker) ارسال multipart پشتیبانی نمی‌شود و با
+            // خطای 400 یا هنگ شکست می‌خورد؛ پس عکس با URL عمومی و بدنه‌ی JSON ارسال می‌شود.
+            if ($localPath !== null && !$this->proxyMode()) {
                 $params['photo'] = new CURLFile($localPath);
-                return $this->callMultipart('sendPhoto', $params);
+                $res = $this->callMultipart('sendPhoto', $params);
+            } else {
+                $params['photo'] = $this->resolveRemoteUrl($photoOrPath);
+                $res = $this->call('sendPhoto', $params);
             }
 
-            $params['photo'] = $this->resolveRemoteUrl($photoOrPath);
-            return $this->call('sendPhoto', $params);
+            // تضمین نمایش آگهی: اگر عکس ارسال نشد، متن (caption) به‌صورت پیام فرستاده می‌شود
+            // تا کاربر بدون پاسخ نماند.
+            if (empty($res['ok'])) {
+                return $this->sendMessage($chatId, $caption !== '' ? $caption : '🖼', $inlineKb);
+            }
+            return $res;
         }
 
         public function editMessageText(int $chatId, int $messageId, string $text, ?array $inlineKb = null): array
