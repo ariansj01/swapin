@@ -1950,23 +1950,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   scroll-snap-align: start;
 }
 
-/* Desktop: newest listings shown across 3 stacked rows (columns scroll horizontally) */
-@media (min-width: 769px) {
-  #newest-listings-row {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    grid-auto-columns: clamp(240px, 24vw, 290px);
-    align-items: stretch;
-  }
-
-  #newest-listings-row > .listings-scroll-card {
-    flex: initial;
-    width: 100%;
-    max-width: none;
-  }
-}
-
 .listing-card {
   background: var(--surface);
   border: 1px solid var(--border);
