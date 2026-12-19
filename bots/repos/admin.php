@@ -504,7 +504,11 @@ if (!function_exists('bot_admin_publish_listing')) {
             $res = $mq->sendMessage($chatId, $caption);
         }
         if (empty($res['ok'])) {
-            return ['ok' => false, 'error' => 'ارسال به مقصد ناموفق بود. دسترسی ربات به کانال/گروه را بررسی کنید.'];
+            $detail = '';
+            if (is_array($res['body']) && !empty($res['body']['description'])) {
+                $detail = ' (' . $res['body']['description'] . ')';
+            }
+            return ['ok' => false, 'error' => 'ارسال به مقصد ناموفق بود. دسترسی ربات به کانال/گروه را بررسی کنید.' . $detail];
         }
         return ['ok' => true];
     }

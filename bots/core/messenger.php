@@ -68,6 +68,7 @@ if (!class_exists('BotMessenger')) {
                     'method'   => $method,
                     'status'   => $res['status'],
                     'error'    => $res['error'],
+                    'body'     => is_array($res['body']) ? ($res['body']['description'] ?? $res['body']) : bot_short($res['raw'], 200),
                 ]);
             }
             return $res;
