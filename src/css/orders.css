@@ -57,26 +57,3 @@
   .order-detail-grid,
   .form-grid-2 { grid-template-columns: 1fr; }
 }
-
-/* ==== DARK MODE (auto, follows OS/browser) ==== */
-@media (prefers-color-scheme: dark) {
-  /* —— نشانه کد سفارش —— */
-  .order-code-chip { background: var(--surface-2); }
-
-  /* —— بنر وضعیت سفارش —— */
-  .order-status-banner { background: var(--surface-2); color: var(--info); }
-  .order-status-banner--preparing { background: var(--surface-2); color: var(--warning); }
-  .order-status-banner--shipped { background: var(--surface-2); color: var(--info); }
-  .order-status-banner--delivered { background: var(--surface-2); color: var(--success); }
-  .order-status-banner--canceled { background: var(--surface-2); color: var(--danger); }
-
-  /* —— تایم‌لاین —— */
-  .order-timeline__item:not(:last-child)::before { background: var(--border); }
-  .order-timeline__dot { background: var(--surface); border-color: var(--border-strong); }
-
-  /* —— پیل وضعیت —— */
-  .order-status-pill { background: var(--surface-2); color: var(--info); }
-  .order-status-pill--preparing { background: var(--surface-2); color: var(--warning); }
-  .order-status-pill--shipped { background: var(--surface-2); color: var(--info); }
-  .order-status-pill--delivered { background: var(--surface-2); color: var(--success); }
-}
