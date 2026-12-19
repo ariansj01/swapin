@@ -973,6 +973,8 @@ if (!function_exists('bot_h_admin_publish')) {
             );
             return;
         }
+        // پاسخ فوری به callback پیش از انتشار تا مهلت answerCallbackQuery منقضی نشود.
+        bot_answer_callback($ctx, '⏳ در حال انتشار در کانال…');
         bot_h_admin_publish_to($ctx, $listingId, $channel);
     }
 }
@@ -1174,9 +1176,21 @@ if (!function_exists('bot_h_admin_pubreq_approve')) {
             return;
         }
 
+        // پاسخ فوری به callback پیش از انتشار؛ انتشار در کانال ممکن است چند ثانیه طول بکشد
+        // و باعث منقضی‌شدن مهلت answerCallbackQuery تلگرام («query is too old») شود.
+        bot_answer_callback($ctx, '⏳ در حال انتشار در کانال…');
+
         $res = bot_admin_approve_publish_request($id);
-        bot_answer_callback($ctx, !empty($res['ok']) ? '✅ منتشر شد' : '❌ ' . ($res['error'] ?? 'خطا'), true);
-        bot_h_admin_publish_request_view($ctx, $id);
+        $ctx['messenger']->sendMessage(
+            bot_ctx_chat($ctx),
+            !empty($res['ok'])
+                ? "✅ آگهی درخواست #" . $id . " در کانال منتشر شد."
+                : "❌ " . bot_esc($res['error'] ?? 'انتشار ناموفق بود.'),
+            bot_kb([
+                [bot_btn('📄 مشاهده درخواست', 'adm:pr:v:' . $id)],
+                [bot_btn('🔙 پنل', 'adm')],
+            ])
+        );
     }
 }
 
