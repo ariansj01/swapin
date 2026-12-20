@@ -123,6 +123,22 @@ if (!function_exists('swapin_debug_log')) {
     function swapin_debug_log($message, $context = null): void {}
 }
 
+if (!function_exists('db_has_table')) {
+    function db_has_table(string $table): bool
+    {
+        $t = preg_replace('/[^a-z0-9_]/i', '', $table);
+        try {
+            $stmt = DB::query(
+                'SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = ?',
+                [$t]
+            );
+            return (int)$stmt->fetchColumn() > 0;
+        } catch (Throwable $e) {
+            return false;
+        }
+    }
+}
+
 require_once __DIR__ . '/../includes/i18n.php';         // swaapin_ensure_category_tree / category tree
 require_once __DIR__ . '/../includes/store_orders.php'; // iran_provinces / iran_cities_by_province
 require_once __DIR__ . '/../includes/locations.php';    // swaapin_location_text_mentions و…
