@@ -490,10 +490,13 @@ if (!function_exists('listing_spec_groups')) {
         }
 
         // ۴) قیمت (فروش یا ارزش تقریبی)
+        $hasPriceRow = false;
         if (($listing['listing_mode'] ?? 'swap') === 'sell' && !empty($listing['sell_price'])) {
             $primary[] = ['label' => 'قیمت', 'value' => fmt_credit((float)$listing['sell_price'])];
+            $hasPriceRow = true;
         } elseif (!empty($listing['estimated_value']) && (float)$listing['estimated_value'] > 0) {
             $primary[] = ['label' => 'قیمت', 'value' => fmt_credit((float)$listing['estimated_value'])];
+            $hasPriceRow = true;
         }
 
         // ۵) آمار و زمان
@@ -512,6 +515,12 @@ if (!function_exists('listing_spec_groups')) {
             }
             $val = trim((string)$val);
             if ($val === '') {
+                continue;
+            }
+            // قاعدهٔ کلی: اگر ردیف «قیمت» بالا رندر شده، کلیدهای قیمتیِ تکراری (مثل
+            // «قیمت کل ملک») که همان مبلغ را به‌صورت «… تومان» تکرار می‌کنند نمایش داده نمی‌شوند.
+            if ($hasPriceRow && mb_stripos($key, 'قیمت') !== false && mb_stripos($val, 'تومان') !== false) {
+                $usedKeys[] = $key;
                 continue;
             }
             $other[] = ['label' => $labelMap[$key] ?? $key, 'value' => $val];

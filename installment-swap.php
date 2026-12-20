@@ -163,7 +163,7 @@ render_navbar($user);
             <p style="color:var(--text-secondary);line-height:2;margin-bottom:var(--sp-4);font-size:1rem">
               در مبادله‌های معمول، دو کالا ممکن است ارزش یکسانی نداشته باشند. برای مثال شما یک پراید ۹۰ دارید و می‌خواهید آن را با یک پژو ۲۰۶ معاوضه کنید؛ تفاوت ارزش مثلاً ۱۵۰ میلیون تومان است.
               <br><br>
-              در <strong>مبادله قسطی سواَپین</strong>، به‌جای یک‌باره پرداخت این تفاوت، می‌توانید آن را به اقساط ماهانه ۶، ۱۲ یا ۲۴ ماهه تقسیم کنید و در عین حال کالای طرف مقابل را همین حالا دریافت کنید.
+              در <strong>مبادله قسطی سواَپین</strong>، به‌جای یک‌باره پرداخت این تفاوت، می‌توانید آن را به اقساط ماهانه ۶ ماهه تقسیم کنید و در عین حال کالای طرف مقابل را همین حالا دریافت کنید.
             </p>
             <div class="inst-overview-subgrid" style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)">
               <div style="padding:var(--sp-4);background:var(--bg);border-radius:14px;border:1px solid var(--border)">
@@ -181,7 +181,7 @@ render_navbar($user);
               <i class="bi bi-bar-chart-line-fill"></i> نمودار واقعی یک معامله اقساطی
             </div>
             <div style="font-size:.875rem;color:var(--text-muted);text-align:center;margin-bottom:var(--sp-4);line-height:1.8">
-              مثال: پراید ۹۰ (۳۰۰M) معاوضه با پژو ۲۰۶ (۴۵۰M) | تفاوت: ۱۵۰M | پیش‌پرداخت: ۵۰M | اقساط ۱۲ ماهه
+              مثال: پراید ۹۰ (۳۰۰M) معاوضه با پژو ۲۰۶ (۴۵۰M) | تفاوت: ۱۵۰M | پیش‌پرداخت: ۳۰M | اقساط ۶ ماهه
             </div>
             <svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;direction:ltr;font-family:IRANSans,Tahoma,sans-serif">
               <defs>
@@ -238,9 +238,9 @@ render_navbar($user);
               <polygon points="440 71.5, 449 75, 440 78.5" fill="#198754"/>
               <text x="405" y="63" text-anchor="middle" font-size="9" font-weight="600" fill="#198754">استفاده موقت</text>
 
-              <text x="90" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#FF6600">۵۰M پیش‌پرداخت</text>
+              <text x="90" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#FF6600">۳۰M پیش‌پرداخت</text>
               <path d="M90 138 C 90 155, 300 155, 300 150" stroke="#FF6600" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
-              <text x="510" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#FF6600">۱۰M × ۱۲ قسط</text>
+              <text x="510" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#FF6600">۲۰M × ۶ قسط</text>
               <path d="M510 138 C 510 165, 300 165, 300 160" stroke="#FF6600" stroke-width="2" fill="none" marker-end="url(#arrowOrange)"/>
               <text x="300" y="182" text-anchor="middle" font-size="10" fill="#6B7A92">پس از آخرین قسط → آزادسازی سند نهایی به خریدار</text>
 
@@ -254,62 +254,50 @@ render_navbar($user);
               <text x="30" y="245" text-anchor="middle" font-size="9" font-weight="600" fill="#0A2540" transform="rotate(-90 30 330)">مبلغ (M)</text>
 
               <g font-size="8" fill="#6B7A92" text-anchor="end">
-                <line x1="42" y1="240" x2="45" y2="240" stroke="#B8C4D6"/><text x="40" y="243">۱۲</text>
-                <line x1="42" y1="270" x2="45" y2="270" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="273">۱۰</text>
-                <line x1="42" y1="300" x2="45" y2="300" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="303">۸</text>
-                <line x1="42" y1="330" x2="45" y2="330" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="333">۶</text>
-                <line x1="42" y1="360" x2="45" y2="360" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="363">۴</text>
-                <line x1="42" y1="390" x2="45" y2="390" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="393">۲</text>
+                <line x1="42" y1="240" x2="45" y2="240" stroke="#B8C4D6"/><text x="40" y="243">۲۴</text>
+                <line x1="42" y1="270" x2="45" y2="270" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="273">۲۰</text>
+                <line x1="42" y1="300" x2="45" y2="300" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="303">۱۶</text>
+                <line x1="42" y1="330" x2="45" y2="330" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="333">۱۲</text>
+                <line x1="42" y1="360" x2="45" y2="360" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="363">۸</text>
+                <line x1="42" y1="390" x2="45" y2="390" stroke="#E8EEF7" stroke-dasharray="3 3"/><text x="40" y="393">۴</text>
                 <line x1="42" y1="420" x2="45" y2="420" stroke="#B8C4D6"/><text x="40" y="423">۰</text>
               </g>
 
               <g>
-                <rect x="55" y="320" width="30" height="100" rx="4" fill="url(#gOrange)" filter="url(#shadow)"/>
-                <text x="70" y="312" text-anchor="middle" font-size="9" font-weight="700" fill="#FF6600">۵۰M</text>
+                <rect x="55" y="308" width="30" height="112" rx="4" fill="url(#gOrange)" filter="url(#shadow)"/>
+                <text x="70" y="300" text-anchor="middle" font-size="9" font-weight="700" fill="#FF6600">۳۰M</text>
                 <text x="70" y="440" text-anchor="middle" font-size="8" font-weight="600" fill="#0A2540">پیش</text>
               </g>
 
               <g fill="url(#gBlue)" filter="url(#shadow)">
-                <rect x="102" y="270" width="28" height="150" rx="3"/>
-                <rect x="138" y="270" width="28" height="150" rx="3"/>
-                <rect x="174" y="270" width="28" height="150" rx="3"/>
-                <rect x="210" y="270" width="28" height="150" rx="3"/>
-                <rect x="246" y="270" width="28" height="150" rx="3"/>
-                <rect x="282" y="270" width="28" height="150" rx="3"/>
-                <rect x="318" y="270" width="28" height="150" rx="3"/>
-                <rect x="354" y="270" width="28" height="150" rx="3"/>
-                <rect x="390" y="270" width="28" height="150" rx="3"/>
-                <rect x="426" y="270" width="28" height="150" rx="3"/>
-                <rect x="462" y="270" width="28" height="150" rx="3"/>
+                <rect x="125" y="270" width="44" height="150" rx="3"/>
+                <rect x="187" y="270" width="44" height="150" rx="3"/>
+                <rect x="249" y="270" width="44" height="150" rx="3"/>
+                <rect x="311" y="270" width="44" height="150" rx="3"/>
+                <rect x="373" y="270" width="44" height="150" rx="3"/>
               </g>
 
               <g>
-                <rect x="498" y="270" width="28" height="150" rx="4" fill="url(#gGreen)" filter="url(#shadow)"/>
-                <polygon points="498 264, 526 264, 512 248" fill="#198754"/>
-                <text x="512" y="242" text-anchor="middle" font-size="8" font-weight="700" fill="#198754">آخرین قسط</text>
-                <text x="512" y="260" text-anchor="middle" font-size="8" font-weight="700" fill="#198754">+ آزادسازی</text>
+                <rect x="435" y="270" width="44" height="150" rx="4" fill="url(#gGreen)" filter="url(#shadow)"/>
+                <polygon points="435 264, 479 264, 457 248" fill="#198754"/>
+                <text x="457" y="240" text-anchor="middle" font-size="8" font-weight="700" fill="#198754">آخرین قسط</text>
+                <text x="457" y="258" text-anchor="middle" font-size="8" font-weight="700" fill="#198754">+ آزادسازی</text>
               </g>
 
-              <g font-size="7.5" fill="#0A2540" text-anchor="middle" font-weight="600">
-                <text x="116" y="262">۱۰M</text><text x="152" y="262">۱۰M</text>
-                <text x="188" y="262">۱۰M</text><text x="224" y="262">۱۰M</text>
-                <text x="260" y="262">۱۰M</text><text x="296" y="262">۱۰M</text>
-                <text x="332" y="262">۱۰M</text><text x="368" y="262">۱۰M</text>
-                <text x="404" y="262">۱۰M</text><text x="440" y="262">۱۰M</text>
-                <text x="476" y="262">۱۰M</text><text x="512" y="262" fill="#198754">۱۰M</text>
+              <g font-size="8" fill="#0A2540" text-anchor="middle" font-weight="600">
+                <text x="147" y="262">۲۰M</text><text x="209" y="262">۲۰M</text>
+                <text x="271" y="262">۲۰M</text><text x="333" y="262">۲۰M</text>
+                <text x="395" y="262">۲۰M</text><text x="457" y="262" fill="#198754">۲۰M</text>
               </g>
 
               <g font-size="7" fill="#6B7A92" text-anchor="middle">
-                <text x="116" y="440">ماه ۱</text><text x="152" y="440">۲</text>
-                <text x="188" y="440">۳</text><text x="224" y="440">۴</text>
-                <text x="260" y="440">۵</text><text x="296" y="440">۶</text>
-                <text x="332" y="440">۷</text><text x="368" y="440">۸</text>
-                <text x="404" y="440">۹</text><text x="440" y="440">۱۰</text>
-                <text x="476" y="440">۱۱</text><text x="512" y="440" fill="#198754" font-weight="700">۱۲</text>
+                <text x="147" y="440">ماه ۱</text><text x="209" y="440">۲</text>
+                <text x="271" y="440">۳</text><text x="333" y="440">۴</text>
+                <text x="395" y="440">۵</text><text x="457" y="440" fill="#198754" font-weight="700">۶</text>
               </g>
 
               <text x="300" y="462" text-anchor="middle" font-size="10" font-weight="700" fill="#0A2540">
-                کل پرداختی خریدار: ۵۰M + (۱۲ × ۱۰M) = <tspan fill="#0066FF">۱۷۰M</tspan> · کارمزد هر طرف (خودرو ۱.۲۵٪): ۱.۸۷۵M
+                کل پرداختی خریدار: ۳۰M + (۶ × ۲۰M) = <tspan fill="#0066FF">۱۵۰M</tspan> · کارمزد هر طرف (خودرو ۱.۲۵٪): ۱.۸۷۵M
               </text>
             </svg>
           </div>
@@ -326,9 +314,9 @@ render_navbar($user);
         <div class="inst-fade-slider" data-fade-slider style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5)">
           <?php
           $cases = [
-            ['icon' => 'bi-car-front-fill',    'color' => 'primary',     'title' => 'خودرو',           'desc' => 'تجارت پراید با پژو، ایران خودرو با صبا و هر خودروی دیگری با پرداخت تفاوت به اقساط ۶ تا ۲۴ ماهه.'],
+            ['icon' => 'bi-car-front-fill',    'color' => 'primary',     'title' => 'خودرو',           'desc' => 'تجارت پراید با پژو، ایران خودرو با صبا و هر خودروی دیگری با پرداخت تفاوت به اقساط ۶ ماهه.'],
             ['icon' => 'bi-house-heart-fill',  'color' => 'accent-dark', 'title' => 'املاک و مسکونی', 'desc' => 'مبادله زمین، آپارتمان یا واحد تجاری با توجه به سند و سابقه اعتباری خریدار.'],
-            ['icon' => 'bi-phone-fill',        'color' => 'info',        'title' => 'کالاهای دیجیتال', 'desc' => 'گوشی پرچمدار، لپ‌تاپ، کنسول بازی و تجهیزات گران‌قیمت با اقساط ۳ تا ۱۲ ماهه.'],
+            ['icon' => 'bi-phone-fill',        'color' => 'info',        'title' => 'کالاهای دیجیتال', 'desc' => 'گوشی پرچمدار، لپ‌تاپ، کنسول بازی و تجهیزات گران‌قیمت با اقساط ۶ ماهه.'],
             ['icon' => 'bi-truck-flatbed',     'color' => 'success',     'title' => 'لوازم خانگی بزرگ', 'desc' => 'یخچال، ماشین لباسشویی، کولر گازی و مبلمان منزل با پرداخت اقساطی آسان.'],
             ['icon' => 'bi-music-player-fill', 'color' => 'warning',     'title' => 'سرگرمی و بازی',   'desc' => 'پیانو، تجهیزات استودیویی، دوچرخه‌های گران‌قیمت و تجهیزات ورزشی حرفه‌ای.'],
             ['icon' => 'bi-briefcase-fill',    'color' => 'primary',     'title' => 'خدمات بلندمدت',  'desc' => 'مبادله خدمات آموزشی، فنی یا اداری ماهانه به صورت تعاونی بین ارائه‌دهندگان.'],

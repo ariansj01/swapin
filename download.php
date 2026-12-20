@@ -79,4 +79,94 @@ render_navbar($user);
   </div>
 </main>
 
+<style>
+.pwa-guide-overlay{position:fixed;inset:0;background:rgba(10,20,40,.55);display:flex;align-items:flex-end;justify-content:center;z-index:2000;opacity:0;transition:opacity .25s}
+.pwa-guide-overlay.is-open{opacity:1}
+.pwa-guide{width:100%;max-width:480px;background:var(--surface,#fff);border-radius:18px 18px 0 0;padding:var(--sp-5) var(--sp-5) calc(var(--sp-5) + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(10,20,40,.25);transform:translateY(24px);transition:transform .28s}
+.pwa-guide-overlay.is-open .pwa-guide{transform:translateY(0)}
+.pwa-guide__title{font-size:1.05rem;font-weight:700;margin:0 0 var(--sp-3);text-align:center}
+.pwa-guide__steps{list-style:none;margin:0 0 var(--sp-4);padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.pwa-guide__steps li{display:flex;align-items:flex-start;gap:var(--sp-3);line-height:1.8;font-size:.92rem}
+.pwa-guide__steps i{color:var(--primary);font-size:1.15rem;margin-top:.15rem}
+@media(min-width:576px){.pwa-guide-overlay{align-items:center}.pwa-guide{border-radius:18px}}
+</style>
+
+<script>
+(function () {
+  function platform() {
+    return (window.SwaapinPlatform && window.SwaapinPlatform.getPlatform()) || 'other';
+  }
+  function guideSteps() {
+    var pf = platform();
+    if (pf === 'ios') {
+      return {
+        title: 'نصب سواپین روی آیفون',
+        steps: [
+          ['bi-share-fill', 'روی دکمهٔ اشتراک‌گذاری (Share) در پایین مرورگر بزنید.'],
+          ['bi-plus-square', 'گزینهٔ «افزودن به صفحه اصلی» (Add to Home Screen) را انتخاب کنید.'],
+          ['bi-check2-square', 'روی «افزودن» بزنید تا آیکون سواپین روی صفحه‌خانه بیاید.'],
+        ],
+      };
+    }
+    if (pf === 'android') {
+      return {
+        title: 'نصب سواپین روی اندروید',
+        steps: [
+          ['bi-three-dots-vertical', 'اگر در مرورگر داخلی هستید، صفحه را در کروم یا سامسونگ اینترنت باز کنید.'],
+          ['bi-list', 'روی دکمهٔ منوی مرورگر (سه‌نقطه یا خط‌ها) بزنید.'],
+          ['bi-plus-square', 'گزینهٔ «افزودن به صفحه اصلی» / «نصب برنامه» را بزنید.'],
+        ],
+      };
+    }
+    return {
+      title: 'نصب سواپین روی رایانه',
+      steps: [
+        ['bi-browser-chrome', 'در کروم یا اِج، آیکون «نصب» را در نوار آدرس ببینید و بزنید.'],
+        ['bi-three-dots-vertical', 'یا از منوی مرورگر گزینهٔ «نصب سواپین» را انتخاب کنید.'],
+        ['bi-check2-square', 'پنجرهٔ تأیید را بزنید تا سواپین مثل یک برنامه باز شود.'],
+      ],
+    };
+  }
+  function showGuide(customTitle) {
+    if (document.querySelector('.pwa-guide-overlay')) return;
+    var data = guideSteps();
+    var overlay = document.createElement('div');
+    overlay.className = 'pwa-guide-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    var items = data.steps.map(function (s) {
+      return '<li><i class="bi ' + s[0] + '"></i><span>' + s[1] + '</span></li>';
+    }).join('');
+    overlay.innerHTML =
+      '<div class="pwa-guide">' +
+        '<h2 class="pwa-guide__title">' + (customTitle || data.title) + '</h2>' +
+        '<ul class="pwa-guide__steps">' + items + '</ul>' +
+        '<button type="button" class="btn btn-primary w-100 pwa-guide__close">باشه، متوجه شدم</button>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    requestAnimationFrame(function () { overlay.classList.add('is-open'); });
+    function close() {
+      overlay.classList.remove('is-open');
+      setTimeout(function () { overlay.remove(); }, 280);
+    }
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    overlay.querySelector('.pwa-guide__close').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); }, { once: true });
+  }
+
+  function bind() {
+    if (!window.SwaapinPWA || typeof window.SwaapinPWA.on !== 'function') return;
+    window.SwaapinPWA.on('install:manual-instructions', function () { showGuide(); });
+    window.SwaapinPWA.on('install:already-installed', function () {
+      showGuide('سواپین همین حالا روی دستگاه شما نصب است');
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bind, { once: true });
+  } else {
+    bind();
+  }
+})();
+</script>
+
 <?php render_footer(); ?>
