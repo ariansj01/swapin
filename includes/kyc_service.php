@@ -305,14 +305,10 @@ function kyc_submit(int $userId, array $data): array {
         $errors['id_card_image'] = 'تصویر کارت ملی الزامی است';
     }
 
+    // تصویر سلفی اختیاری است؛ برای سطح ۲ تنها تصویر شناسنامه الزامی است.
     $wantsAdvanced = !empty($data['birth_cert_image']) || !empty($data['selfie_image']);
-    if ($wantsAdvanced) {
-        if (empty($data['birth_cert_image'])) {
-            $errors['birth_cert_image'] = 'تصویر شناسنامه برای سطح ۲ الزامی است';
-        }
-        if (empty($data['selfie_image'])) {
-            $errors['selfie_image'] = 'تصویر سلفی برای سطح ۲ الزامی است';
-        }
+    if ($wantsAdvanced && empty($data['birth_cert_image'])) {
+        $errors['birth_cert_image'] = 'تصویر شناسنامه برای سطح ۲ الزامی است';
     }
 
     if (!empty($errors)) {
@@ -344,7 +340,7 @@ function kyc_submit(int $userId, array $data): array {
 function kyc_admin_approve(int $userId, string $note = ''): void {
     $user = DB::fetch('SELECT id, birth_cert_image, selfie_image FROM users WHERE id = ?', [$userId]);
     $level = 1;
-    if ($user && !empty($user['birth_cert_image']) && !empty($user['selfie_image'])) {
+    if ($user && !empty($user['birth_cert_image'])) {
         $level = 2;
     }
 
