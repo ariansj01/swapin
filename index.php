@@ -637,6 +637,40 @@ render_navbar($user);
           .home-stores-card .shop-card {
             height: 100%;
           }
+          /* دسکتاپ: کارت‌های فروشگاه تا حد امکان کوچک شوند */
+          @media (min-width: 1025px) {
+            #home-stores-row {
+              gap: 0.75rem;
+            }
+            #home-stores-row .listings-scroll-card {
+              flex: 0 0 168px;
+              max-width: 168px;
+            }
+            #home-stores-row .shop-card__banner-wrap {
+              aspect-ratio: 16 / 8;
+            }
+            #home-stores-row .shop-card__body {
+              padding: 0.5rem;
+              gap: 0.35rem;
+            }
+            #home-stores-row .shop-card__name {
+              font-size: 0.78rem;
+            }
+            #home-stores-row .shop-card__city {
+              font-size: 0.68rem;
+            }
+            #home-stores-row .shop-card__desc {
+              display: none;
+            }
+            #home-stores-row .shop-card__meta {
+              font-size: 0.68rem;
+              gap: 0.35rem;
+            }
+            #home-stores-row .shop-card__body .btn {
+              font-size: 0.7rem;
+              padding: 0.28rem 0.5rem;
+            }
+          }
         </style>
         <section class="home-listings-section home-listings-section--yellow" aria-label="فروشگاه‌ها" style="margin-top:48px">
           <div class="home-section-heading home-section-heading--large" style="width: 90%;margin-right: 5%;">
