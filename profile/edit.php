@@ -312,7 +312,7 @@ render_user_panel_open($user, 'settings');
             </div>
 
             <div class="form-group">
-              <label class="form-label">تصویر سلفی با کارت ملی <small>(سطح ۲)</small></label>
+              <label class="form-label">تصویر سلفی با کارت ملی <small>(سطح ۲ — اختیاری)</small></label>
               <input type="file" name="selfie_image" class="form-control" accept="image/*">
               <?php if (isset($errors['selfie_image'])): ?><div class="invalid-feedback"><?= h($errors['selfie_image']) ?></div><?php endif; ?>
             </div>
