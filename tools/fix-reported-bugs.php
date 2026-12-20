@@ -21,6 +21,7 @@
  *   --ids=1249,1348,1356  فقط همین شناسه‌ها را بررسی/اصلاح کن (پیش‌فرض).
  *   --all               همه‌ی آگهی‌ها را با قاعده‌ی مکان بررسی کن (فقط‌خواندنی برای بقیه).
  *   --value-1348=مبلغ   اگر مقدار جدید قیمت آگهی ۱۳۴۸ را می‌دانی، همان را بنویس (تومان).
+ *   --set-city=ID:Name  شهر آگهی را دستی و قطعی عوض کن (مثال: --set-city=1356:تهران).
  *
  * اجرا روی سرور (از ریشه‌ی پروژه):
  *   php tools/fix-reported-bugs.php                 # پیش‌نمایش
@@ -44,6 +45,7 @@ $scanAll = in_array('--all', $args, true);
 $ids     = [1249, 1348, 1356];
 $idsSet  = false;
 $value1348 = null;
+$setCity = []; // id => نام شهر (تنظیم دستی و قطعی)
 
 foreach ($args as $a) {
     if (str_starts_with($a, '--ids=')) {
@@ -58,6 +60,16 @@ foreach ($args as $a) {
         $ids    = array_values(array_unique($ids));
     } elseif (str_starts_with($a, '--value-1348=')) {
         $value1348 = (float) preg_replace('/[^\d.]/', '', substr($a, 13));
+    } elseif (str_starts_with($a, '--set-city=')) {
+        $pair = substr($a, 11);
+        if (str_contains($pair, ':')) {
+            [$cid, $cname] = explode(':', $pair, 2);
+            $cid   = (int) trim($cid);
+            $cname = trim($cname);
+            if ($cid > 0 && $cname !== '') {
+                $setCity[$cid] = $cname;
+            }
+        }
     }
 }
 
@@ -163,6 +175,40 @@ function rb_money(float $n): string
     return number_format($n, 0, '.', ',');
 }
 
+/**
+ * آیا همهٔ رخدادهای «$needle» در متن، در بافت آدرس (خیابان/کوچه/گذر/منطقه…) هستند؟
+ * اگر بله، آن نام یک شهرِ واقعی نیست (مثل «فردوس» که در «فردوس عقیل» نام محله است)
+ * و نباید به‌عنوان شهر آگهی استفاده شود.
+ */
+function rb_all_in_address_context(string $normText, string $needle): bool
+{
+    if ($needle === '' || $normText === '') {
+        return false;
+    }
+    $tokens = ['خیابان', 'کوچه', 'گذر', 'بلوار', 'میدان', 'فلکه', 'جاده', 'بزرگراه', 'منطقه', 'ناحیه', 'محله', 'شهرک', 'کوی', 'مجتمع', 'برج', 'بلوک', 'پلاک', 'نبش', 'تقاطع', 'شرق', 'غرب', 'شمال', 'جنوب'];
+    $needleLen = mb_strlen($needle);
+    $pos = 0;
+    $found = false;
+    while (($p = mb_strpos($normText, $needle, $pos)) !== false) {
+        $found = true;
+        $before = mb_substr($normText, max(0, $p - 16), min(16, $p));
+        $after  = mb_substr($normText, $p + $needleLen, 12);
+        $ctx = $before . ' ' . $after;
+        $isAddr = false;
+        foreach ($tokens as $tok) {
+            if (mb_strpos($ctx, $tok) !== false) {
+                $isAddr = true;
+                break;
+            }
+        }
+        if (!$isAddr) {
+            return false; // حداقل یک رخداد در بافت غیرِ آدرس → نام قابل اعتماد است
+        }
+        $pos = $p + $needleLen;
+    }
+    return $found;
+}
+
 echo rb_line('=') . "\n";
 echo "سواپین — رفع ایرادهای گزارش‌شده (" . ($apply ? 'APPLY — تغییر می‌دهد' : 'DRY-RUN — فقط گزارش') . ")\n";
 echo "زمان: " . date('Y-m-d H:i') . " | DB: {$dbName} | PHP: " . PHP_VERSION . "\n";
@@ -210,7 +256,20 @@ foreach ($ids as $id) {
         continue;
     }
     $declared = trim((string) ($row['city'] ?? ''));
+    $title    = mb_substr((string) ($row['title'] ?? ''), 0, 42);
     $text     = trim((string) ($row['title'] ?? '') . ' ' . (string) ($row['description'] ?? ''));
+
+    // تنظیم دستی و قطعی: --set-city=ID:Name (برای مواردی که قاعده خودکار تشخیص نمی‌دهد)
+    if (isset($setCity[$id])) {
+        $want = (string) $setCity[$id];
+        if ($want !== '' && $want !== $declared) {
+            echo "  [#{$id}] «{$title}»\n";
+            echo "      تنظیم دستی شهر: «{$declared}» → «{$want}»\n";
+            $cityFixes[$id] = ['target' => $want, 'from' => $declared];
+        }
+        continue;
+    }
+
     $declaredN = function_exists('swaapin_location_match_normalize')
         ? swaapin_location_match_normalize($declared)
         : $declared;
@@ -241,7 +300,20 @@ foreach ($ids as $id) {
         continue;
     }
 
-    $title = mb_substr((string) ($row['title'] ?? ''), 0, 42);
+    // اگر نام شهر تنها در بافت آدرس آمده باشد (خیابان/محله/گذر…)، شهرِ واقعی آگهی نیست.
+    // نمونه: «فردوس» در «گذر ۱۲ فردوس شرق عقیل» نام محلهٔ تهران است، نه شهرِ فردوس.
+    $needleNorm = function_exists('swaapin_location_match_normalize')
+        ? swaapin_location_match_normalize($target)
+        : $target;
+    $textNorm = function_exists('swaapin_location_match_normalize')
+        ? swaapin_location_match_normalize($text)
+        : $text;
+    if (rb_all_in_address_context($textNorm, $needleNorm)) {
+        echo "  [#{$id}] «{$title}»\n";
+        echo "      «{$target}» فقط در بافت آدرس آمده (محله/گذر/خیابان) → شهر «{$declared}» درست است و دست‌نخورده می‌ماند.\n";
+        continue;
+    }
+
     echo "  [#{$id}] «{$title}»\n";
     echo "      شهر فعلی: «{$declared}» — در متن نیامده؛ تنها شهرِ ذکرشده: «{$target}»\n";
     echo "      → پیشنهاد: city → «{$target}»\n";
