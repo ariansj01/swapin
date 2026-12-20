@@ -106,7 +106,8 @@
       dismissLabel: 'باشه، فهمیدم',
     }, options || {});
 
-    if (!shouldShowIosAddHint()) return null;
+    // اگر کاربرْ خودش دکمهٔ نصب را زده باشد (force)، محدودیت‌های «نمایش خودکار» نادیده گرفته می‌شود.
+    if (!opts.force && !shouldShowIosAddHint()) return null;
 
     const sheet = document.createElement('div');
     sheet.className = 'pwa-ios-a2hs';

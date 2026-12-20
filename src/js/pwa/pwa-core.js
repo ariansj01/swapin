@@ -97,15 +97,31 @@
   }
 
   function showInstallPrompt() {
-    if (!canShowInstallBanner()) return Promise.resolve(false);
+    // اگر همین حالا به‌صورت اپ نصب/باز شده باشد، پنجرهٔ نصب معنایی ندارد.
+    if (P.isStandalone()) {
+      SwaapinPWA.emit('install:already-installed', { platform: P.getPlatform() });
+      return Promise.resolve(false);
+    }
+    // ۱) اندروید: پنجرهٔ نصب بومی مرورگر (در صورت موجود بودن رویداد).
     if (P.isAndroid() && deferredPrompt) {
       return deferredPrompt.prompt().then((choice) => {
         deferredPrompt = null;
         return choice.outcome === 'accepted';
       });
     }
+    // ۲) آیفون: شیت راهنمای «افزودن به صفحه اصلی» (با force تا کلیک کاربر نادیده گرفته نشود).
+    if (P.isIos() && global.SwaapinPWAIos && typeof global.SwaapinPWAIos.showIosAddToHomeSheet === 'function') {
+      const sheet = global.SwaapinPWAIos.showIosAddToHomeSheet({ force: true });
+      if (sheet) return Promise.resolve(null);
+    }
+    // ۳) اندروید بدون پنجرهٔ بومی (مثلاً رویداد capture نشده): بنر نصب/راهنما.
+    if (P.isAndroid() && global.SwaapinPWAAndroid && typeof global.SwaapinPWAAndroid.showInstallBanner === 'function') {
+      const banner = global.SwaapinPWAAndroid.showInstallBanner({ force: true });
+      if (banner) return Promise.resolve(null);
+    }
+    // ۴) سایر حالت‌ها (مرورگر داخلی/دسکتاپ): اعلام درخواست راهنمای دستی برای صفحهٔ میزبان.
     SwaapinPWA.emit('install:manual-instructions', { platform: P.getPlatform() });
-    return Promise.resolve(null);
+    return Promise.resolve(false);
   }
 
   function dismissInstallBanner() {

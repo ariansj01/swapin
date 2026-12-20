@@ -44,7 +44,11 @@
       position: 'bottom',
     }, options || {});
 
-    if (!Core.canShowInstallBanner()) return null;
+    // اگر کاربرْ خودش دکمهٔ نصب را زده باشد (force)، شرایط «نمایش خودکار» نادیده گرفته می‌شود.
+    if (!opts.force && !Core.canShowInstallBanner()) return null;
+    // جلوگیری از نمایش چند بنر پشت‌سرهم.
+    const existingBanner = document.querySelector('.pwa-install-banner--android');
+    if (existingBanner) return existingBanner;
 
     const banner = document.createElement('div');
     banner.className = 'pwa-install-banner pwa-install-banner--android';
