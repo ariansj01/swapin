@@ -505,7 +505,15 @@ HTML;
       </div>
 
       <div class="navbar-nav navbar-bottom__secondary">
-        <a href="{$url}/installment-swap" class="navbar-nav__link"><i class="bi bi-calendar-check"></i> مبادله قسطی</a>
+        <div class="dropdown">
+          <button class="navbar-nav__link" id="how-swapin-dropdown-btn" style="border:none;background:none;cursor:pointer">
+            <i class="bi bi-question-circle"></i> سواپین چگونه کار می‌کند <i class="bi bi-chevron-down" style="font-size:.75rem"></i>
+          </button>
+          <div class="dropdown-menu" id="how-swapin-dropdown">
+            <a href="{$url}/#home-steps" class="dropdown-item"><i class="bi bi-diagram-3"></i> مراحل معامله در سواپین</a>
+            <a href="{$url}/installment-swap" class="dropdown-item"><i class="bi bi-calendar-check"></i> مبادله قسطی</a>
+          </div>
+        </div>
 HTML;
     foreach ($navItems as [$href, $label, $icon, $extraClass]) {
         $fullHref = str_starts_with($href, '/#') ? $url . $href : $url . $href;
@@ -539,7 +547,9 @@ HTML;
     }
     echo "<div class=\"mobile-drawer__divider\"></div>";
     // echo "<a href=\"{$url}/#home-steps\" class=\"mobile-drawer__link\"><i class=\"bi bi-diagram-3\"></i> سواَپین چگونه کار می‌کند؟</a>";
-    echo "<a href=\"{$url}/installment-swap\" class=\"mobile-drawer__link\"><i class=\"bi bi-calendar-check\"></i> مبادله قسطی</a>";
+    echo "<div class=\"mobile-drawer__group-title\"><i class=\"bi bi-question-circle\"></i> سواپین چگونه کار می‌کند</div>";
+    echo "<a href=\"{$url}/#home-steps\" class=\"mobile-drawer__link mobile-drawer__link--sub\"><i class=\"bi bi-diagram-3\"></i> مراحل معامله در سواپین</a>";
+    echo "<a href=\"{$url}/installment-swap\" class=\"mobile-drawer__link mobile-drawer__link--sub\"><i class=\"bi bi-calendar-check\"></i> مبادله قسطی</a>";
     echo "<div class=\"mobile-drawer__divider\"></div>";
     foreach ($navItems as [$href, $label, $icon, $extraClass]) {
         $fullHref = str_starts_with($href, '/#') ? $url . $href : $url . $href;

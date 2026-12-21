@@ -614,6 +614,22 @@ p { color: var(--text-secondary); line-height: 1.6; }
 
 .mobile-drawer__link:hover { background: var(--bg); color: var(--primary); }
 
+.mobile-drawer__group-title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4) var(--sp-2);
+  font-size: .8125rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.mobile-drawer__link--sub {
+  padding-right: calc(var(--sp-4) + var(--sp-5));
+  font-size: .875rem;
+  font-weight: 600;
+}
+
 .mobile-drawer__divider {
   height: 1px;
   background: var(--border);

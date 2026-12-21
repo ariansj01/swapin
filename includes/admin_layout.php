@@ -81,6 +81,7 @@ function render_admin_shell(array $admin, string $active, string $content): void
         'live_chat'      => ['/live_chat.php', 'چت زنده', 'bi-chat-dots', $counts['live_chat']],
         'users'          => ['/users.php', 'کاربران', 'bi-people', 0],
         'sms'            => ['/sms.php', 'ارسال پیامک', 'bi-chat-left-text', 0],
+        'notify_admin'   => ['/notify.php', 'اطلاع‌رسانی', 'bi-bell', 0],
         'notifications'  => ['/notifications.php', 'ارسال اعلان', 'bi-megaphone', 0],
         'discounts'      => ['/discounts.php', 'کد تخفیف', 'bi-ticket-perforated', 0],
         'seo_settings'   => ['/seo_settings.php', 'تنظیمات سئو', 'bi-search', 0],

@@ -182,6 +182,12 @@ function ai_chat_completion(array $messages, float $temperature = 0.25, bool $us
     }
 
     $debug['reason'] = 'all_providers_failed';
+    if (function_exists('notify_admin_event')) {
+        try {
+            notify_admin_event('ai_error', ['feature' => 'دستیار هوشمند']);
+        } catch (Throwable) {
+        }
+    }
     return ['parsed' => null, 'provider' => null, 'debug' => $debug];
 }
 
