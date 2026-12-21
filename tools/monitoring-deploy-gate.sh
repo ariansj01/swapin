@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-cd /var/www/swapin
+cd "$(dirname "$0")/.."
 
 echo "===== SWAAPIN MONITORING DEPLOY GATE ====="
 
@@ -25,9 +25,20 @@ grep -Fq 'SWAAPIN_CLIENT_ERROR' api/monitor_client_error.php ||
 php -l api/monitor_client_error.php >/dev/null ||
   fail "Endpoint PHP syntax invalid"
 
-systemctl is-active --quiet swaapin-error-monitor ||
-  fail "Monitoring service inactive"
+grep -Fq '/api/monitor_client_error.php' src/js/app.js || fail "Browser endpoint disconnected"
+grep -Fq "report('RESOURCE_LOAD_FAILED'" src/js/app.js || fail "Resource reporting missing"
+grep -Fq '/src/js/app.js' includes/layout.php || fail "Layout script missing"
+test -s tools/monitor-health.py || fail "Independent health check missing"
+case "${1:-post}" in
+  pre) echo MONITORING_PRE_DEPLOY_PASS; exit 0 ;;
+  post) ;;
+  *) fail "Unknown monitoring gate mode" ;;
+esac
 
+python3 tools/monitor-health.py || fail "Service or event database unhealthy"
+for unit in nginx php8.4-fpm mariadb; do
+  systemctl is-active --quiet "$unit" || fail "Service inactive: $unit"
+done
 HTTP=$(curl --max-time 12 -sS -o /dev/null \
   -w '%{http_code}' \
   https://swaapin.ir/api/monitor_client_error.php) ||
@@ -36,12 +47,16 @@ HTTP=$(curl --max-time 12 -sS -o /dev/null \
 test "$HTTP" = "405" ||
   fail "Unexpected endpoint HTTP status: $HTTP"
 
-REV=$(git rev-parse --short HEAD)
+curl --max-time 15 -fsS https://swaapin.ir/ | grep -F '/src/js/app.js' >/dev/null ||
+  fail "Live layout missing app.js"
 
-curl --max-time 15 -fsS \
-  -H 'Cache-Control: no-cache' \
-  "https://swaapin.ir/src/js/app.js?monitor_gate=$REV" \
-  | grep -F 'SWAAPIN_ERROR_MONITOR_V3' >/dev/null ||
-  fail "Live JavaScript monitor missing"
+REV=$(sha256sum src/js/app.js | cut -c1-16)
+
+live=$(mktemp)
+trap 'rm -f "$live"' EXIT
+curl --max-time 15 -fsS -H 'Cache-Control: no-cache' \
+  "https://swaapin.ir/src/js/app.js?monitor_gate=$REV" -o "$live" ||
+  fail "Live JavaScript unavailable"
+cmp -s "$live" src/js/app.js || fail "Live JavaScript differs from release"
 
 echo "MONITORING_DEPLOY_GATE_PASS"

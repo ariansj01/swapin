@@ -13,13 +13,24 @@ $raw = file_get_contents('php://input', false, null, 0, 2049);
 if (!is_string($raw) || strlen($raw) > 2048) fail(413);
 $data = json_decode($raw, true);
 if (!is_array($data)) fail(400);
-$code = (string)($data['code'] ?? '');
+$code = $data['code'] ?? '';
+if (!is_string($code)) fail(400);
 if (!preg_match('/^(JS_RUNTIME_ERROR|JS_PROMISE_REJECTION|RESOURCE_LOAD_FAILED|API_NETWORK_ERROR|API_HTTP_[45][0-9]{2}|XHR_HTTP_[45][0-9]{2}|TEST_CLIENT_MONITOR)$/D', $code)) fail(400);
-$route = (string)($data['route'] ?? '');
-$route = explode('?', explode('#', $route, 2)[0], 2)[0];
-if (!preg_match('~^/[a-zA-Z0-9/_-]{0,150}$~D', $route)) $route = '/unknown';
-// Only category-like routes are recorded; dynamic/user-specific paths are suppressed.
-if (!preg_match('~^/(?:iran(?:/[a-z0-9-]+)?|listings/create|listings/view|auth/login|search/ai|api/[a-z0-9_-]+(?:\.php)?|trades|dashboard)(?:/|$)~i', $route)) $route = '/unknown';
+$route = $data['route'] ?? '';
+if (!is_string($route)) fail(400);
+$route = preg_match('~^/(iran|listings/create|listings/view|auth/login|search/ai|ai-assistant|trades|dashboard|app|valuation|shops)(?:[/?#]|$)~D', $route, $parts)
+    ? '/' . $parts[1] : ($route === '/' ? '/' : '/unknown');
+$file = $data['file'] ?? '';
+if (!is_string($file)) fail(400);
+if (!preg_match('~^/(?:src/js/(?:pwa/)?[\w-]+\.js|src/css/[\w-]+\.css|api/[\w-]+\.php)$~D', $file)
+    || !is_file(dirname(__DIR__) . $file)) {
+    $file = $file === 'external' ? 'external' : 'unknown';
+}
+$kind = $data['kind'] ?? '';
+if (!in_array($kind, ['js', 'css', 'api', 'other'], true)) $kind = 'other';
+$status = $data['status'] ?? null;
+if (preg_match('/_HTTP_(\d{3})$/D', $code, $parts)) $status = (int)$parts[1];
+if (!is_int($status) || $status < 400 || $status > 599) $status = 'unknown';
 // Limits public endpoint abuse. Never stores client IP or user data in event log.
 $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
 $keys = [hash('sha256', 'swaapin-monitor-user|' . $ip) => 12, 'global' => 180];
@@ -39,5 +50,5 @@ foreach ($keys as $key => $limit) {
 }
 $logFile = '/var/www/swapin/storage/logs/error.log';
 if (!is_file($logFile) || is_link($logFile) || !is_writable($logFile)) fail(503);
-if (error_log("SWAAPIN_CLIENT_ERROR code={$code} route={$route}\n", 3, $logFile) === false) fail(503);
+if (error_log("SWAAPIN_CLIENT_ERROR code={$code} route={$route} source=browser file={$file} kind={$kind} http={$status}\n", 3, $logFile) === false) fail(503);
 http_response_code(204);

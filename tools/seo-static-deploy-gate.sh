@@ -30,13 +30,21 @@ if grep -qE "\['loc'.*/trades" sitemap-*.php; then
     exit 1
 fi
 
-if grep -Fq 'sitemap-pages.php' sitemap.xml || grep -Fq 'sitemap-pages.php' sitemap-staging.php; then
-    echo "[FAIL] Retired page sitemap is still referenced by a sitemap index"
+indexes=(sitemap-index.php sitemap-staging.php)
+if [[ -f sitemap.xml ]]; then indexes+=(sitemap.xml); fi
+if grep -Fq 'sitemap-pages.php' "${indexes[@]}"; then
+    echo "[FAIL] Sitemap indexes must link to the public XML route"
     exit 1
 fi
 
-if ! grep -Fq 'http_response_code(410)' sitemap-pages.php; then
-    echo "[FAIL] Retired page sitemap must return HTTP 410"
+if ! grep -Eq "^\\s*[$]children\\[\\] = \\['/sitemap-pages\\.xml'," sitemap-index.php ||
+   ! awk '/^[[:space:]]*location = \/sitemap-pages\.xml *\{/ {pages=1}
+         pages && /^[[:space:]]*rewrite \^ \/sitemap-pages\.php last;/ {ok=1}
+         /}/ {pages=0} END {exit !ok}' ops/nginx/swaapin.ir.conf ||
+   grep -Eq 'http_response_code[[:space:]]*\([[:space:]]*410|410 Gone' sitemap-pages.php ||
+   ! grep -Eq '^[[:space:]]*swaapin_sitemap_url\(' sitemap-pages.php ||
+   ! grep -Fxq 'swaapin_sitemap_close();' sitemap-pages.php; then
+    echo "[FAIL] Active page sitemap contract broken"
     exit 1
 fi
 

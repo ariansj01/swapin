@@ -5,8 +5,31 @@ on:
     branches:
       - main
 
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: swaapin-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --check src/js/app.js
+          bash tests/deploy-gates.sh
+          bash tests/monitor-intake.sh
+          python3 tests/monitor_health_test.py
+
   deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -17,6 +40,7 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
+          command_timeout: 30m
           script: |
             set -Eeuo pipefail
 
@@ -35,7 +59,19 @@ jobs:
             id
 
             echo "[1/8] Fetching main..."
+            exec 9>"$(git rev-parse --git-dir)/swaapin-deploy.lock"
+            flock -n 9 || exit 1
             git fetch origin
+            test "$(git rev-parse origin/main)" = "${{ github.sha }}"
+            git diff --quiet HEAD --
+            git merge-base --is-ancestor HEAD origin/main
+            candidate=$(mktemp -d)
+            trap 'rm -rf "$candidate"' EXIT
+            git archive origin/main | tar -x -C "$candidate"
+            APP_DIR="$candidate" bash "$candidate/tools/seo-static-deploy-gate.sh"
+            bash "$candidate/tools/monitoring-deploy-gate.sh" pre
+            bash "$candidate/tools/seo-production-check.sh"
+            bash "$candidate/scripts/check-seo-analytics.sh"
 
             echo "Checking monitoring in target release..."
             git cat-file -e origin/main:api/monitor_client_error.php
@@ -45,7 +81,12 @@ jobs:
             echo "MONITORING_PRE_DEPLOY_PASS"
 
             echo "[2/8] Syncing production with origin/main..."
-            git reset --hard origin/main
+            python3 "$candidate/tools/monitor-health.py"
+            backup=$(mktemp -d "$HOME/swaapin-backup.XXXXXXXX")
+            git rev-parse HEAD > "$backup/revision"
+            git archive HEAD | gzip > "$backup/release.tar.gz"
+            cp "$NGINX_TARGET" "$backup/nginx.conf"
+            git merge --ff-only --no-overwrite-ignore "${{ github.sha }}"
 
             echo "[3/8] Installing dependencies..."
             if [ -f composer.json ]; then
@@ -96,6 +137,8 @@ jobs:
             fi
 
             "$APP_DIR/tools/swaapin-production-guard.sh"
+            bash tools/seo-production-check.sh
+            bash scripts/check-seo-analytics.sh
 
             echo
             echo "========================================"

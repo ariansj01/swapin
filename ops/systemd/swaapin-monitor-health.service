@@ -1,0 +1,15 @@
+[Unit]
+Description=Swaapin independent monitor and live intake checks
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/var/www/swapin
+ExecStart=/bin/bash tools/monitoring-deploy-gate.sh post
+TimeoutStartSec=90
+DynamicUser=yes
+SupplementaryGroups=systemd-journal
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
