@@ -90,6 +90,7 @@ $sections = [
     'live_chat'      => 'چت زنده',
     'users'          => 'کاربران',
     'sms'            => 'پیامک',
+    'notify_admin'   => 'اطلاع‌رسانی',
     'notifications'  => 'اعلان‌ها',
     'discounts'      => 'کد تخفیف',
     'manage_admins'  => 'مدیریت ادمین‌ها (فقط مدیر اصلی)'

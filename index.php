@@ -162,9 +162,9 @@ if ($pmax > 0) {
 
 $where   = 'WHERE ' . implode(' AND ', $whereClauses);
 $orderBy = match($sort) {
-    'old'   => 'l.created_at ASC, l.id ASC',
+    'old'   => listing_recency_order_sql('l', 'ASC'),
     'value' => 'l.estimated_value DESC, l.id DESC',
-    default => 'l.created_at DESC, l.id DESC',
+    default => listing_recency_order_sql('l', 'DESC'),
 };
 // رتبه‌بندی بر اساس تطبیق جستجو (عنوان > نام دسته > توضیحات)؛ مرتب‌سازی کاربر ثانویه می‌ماند.
 if ($searchFilter['relevance'] !== '') {

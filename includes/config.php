@@ -2203,7 +2203,7 @@ function register_phone_user(string $phoneIntl): int {
         return (int)$existing['id'];
     }
     try {
-        return (int) DB::insert('users', db_filter_row('users', [
+        $newId = (int) DB::insert('users', db_filter_row('users', [
             'name'               => '',
             'email'              => null,
             'phone'              => $phoneIntl,
@@ -2213,6 +2213,13 @@ function register_phone_user(string $phoneIntl): int {
             'verification_level' => 1,
             'credit_balance'     => 0,
         ]));
+        if (function_exists('notify_admin_event')) {
+            try {
+                notify_admin_event('new_user', ['phone' => $phoneIntl]);
+            } catch (Throwable) {
+            }
+        }
+        return $newId;
     } catch (Throwable $e) {
         // درخواست هم‌زمان با همین شماره — ردیف موجود را برگردان
         $existing = DB::fetch('SELECT id FROM users WHERE phone = ? LIMIT 1', [$phoneIntl]);
@@ -2784,6 +2791,7 @@ if (!defined('SMS_OTP_ATTRIBUTE_MAP')) {
 ]);
 }
 require_once __DIR__ . '/sms.php';
+require_once __DIR__ . '/notify_admin.php';
 
 // AI configuration from ai_secrets.php or defaults
 $aiSecretsPath = __DIR__ . '/ai_secrets.php';

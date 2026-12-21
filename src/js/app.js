@@ -83,6 +83,12 @@ function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSear
   if (toolDefs.length) {
     body.tools = toolDefs;
   }
+  // همه‌ی مسیرهای client_prepare انتظار JSON دارند؛ برای مدل‌های سبک Gemini
+  // که دستور JSON در پرامپت را نادیده می‌گیرند، خروجی JSON را در سطح API اجبار می‌کنیم.
+  // در حالت جستجو یا فراخوانی ابزار این گزینه مجاز نیست.
+  if (!useSearch && toolDefs.length === 0) {
+    body.generationConfig.responseMimeType = 'application/json';
+  }
   return body;
 }
 
@@ -531,11 +537,21 @@ async function swaapinAiImproveTextFromBrowser(appUrl, formData) {
   if (!done || !done.content) {
     throw new Error('دستیار هوشمند پاسخ نداد. کمی بعد دوباره تلاش کنید.');
   }
+  const field = String(formData.get('field') || '').trim();
   const parsed = swaapinExtractJsonFromText(done.content);
-  const text = parsed && typeof parsed.text === 'string' ? parsed.text.trim() : '';
-  if (text) return text;
+  if (parsed && typeof parsed === 'object') {
+    // خروجی مورد انتظار {"type":"rewrite","text":"..."} است، اما مدل ممکن است
+    // کلید فیلد را برگرداند (مثلاً {"title":"..."} یا {"description":"..."}).
+    const preferred = [parsed.text, field ? parsed[field] : undefined];
+    for (const candidate of preferred) {
+      if (typeof candidate === 'string' && candidate.trim()) return candidate.trim();
+    }
+    for (const candidate of Object.values(parsed)) {
+      if (typeof candidate === 'string' && candidate.trim()) return candidate.trim();
+    }
+  }
   const raw = String(done.content).trim();
-  return raw.startsWith('{') ? '' : raw;
+  return (raw.startsWith('{') || raw.startsWith('[')) ? '' : raw;
 }
 
 /**
