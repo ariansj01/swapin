@@ -248,8 +248,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'needs_inspection' => 0,
             'city'             => $vals['city'] ?: null,
             'status'           => 'active',
-            'review_status'    => 'pending',
+            // آگهی‌ای که خودِ ادمین ثبت می‌کند بلافاصله منتشر می‌شود و نیازی به بازبینی ندارد.
+            'review_status'    => is_admin_user($user) ? 'approved' : 'pending',
         ], listing_location_db_payload($location), listing_attrs_db_payload($listingAttrs), swaapin_catalog_columns_payload($catalogSel)));
+        if (is_admin_user($user)) {
+            listing_ensure_published_at((int)$listingId);
+        }
 
         // Handle image uploads
         $uploadedImages = 0;
@@ -294,15 +298,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             // AI Moderation (always best-effort — never block user flow)
-            try {
-                if (function_exists('ai_mod_review_listing')) {
-                    ai_mod_review_listing((int)$listingId);
+            // آگهی‌های ادمین مستقیم منتشر می‌شوند؛ بازبینی خودکار نباید آن‌ها را رد کند.
+            if (!is_admin_user($user)) {
+                try {
+                    if (function_exists('ai_mod_review_listing')) {
+                        ai_mod_review_listing((int)$listingId);
+                    }
+                } catch (Throwable $e) {
+                    swapin_debug_log('ai-moderation-create-failed', [
+                        'listing_id' => $listingId,
+                        'err'        => $e->getMessage(),
+                    ]);
                 }
-            } catch (Throwable $e) {
-                swapin_debug_log('ai-moderation-create-failed', [
-                    'listing_id' => $listingId,
-                    'err'        => $e->getMessage(),
-                ]);
             }
 
             // اطلاع‌رسانی به مدیران (پیامک) — best-effort
