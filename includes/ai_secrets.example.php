@@ -3,7 +3,7 @@
 // Never commit ai_secrets.php to version control.
 
 define('GEMINI_API_KEY', '');
-define('GEMINI_MODEL', 'gemini-3.1-flash-lite');
+define('GEMINI_MODEL', 'gemini-flash-lite-latest');
 
 // آدرس پایهٔ API جمینای. خالی = گوگل مستقیم.
 // اگر IP سرور تحریم/فیلتر است، آدرس یک واسط (مثل Cloudflare Worker) را بگذارید:

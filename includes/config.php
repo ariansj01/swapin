@@ -2804,7 +2804,7 @@ if (!defined('GEMINI_API_KEY')) {
     define('GEMINI_API_KEY', '');
 }
 if (!defined('GEMINI_MODEL')) {
-    define('GEMINI_MODEL', 'gemini-3.1-flash-lite');
+    define('GEMINI_MODEL', 'gemini-flash-lite-latest');
 }
 if (!defined('AI_CHAT_USER_LIMIT')) {
     define('AI_CHAT_USER_LIMIT', 30);
