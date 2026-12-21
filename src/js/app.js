@@ -2730,3 +2730,83 @@ document.addEventListener('click', (e) => {
     bindAutoSubmitFilterForm();
   }
 })();
+
+/* SWAAPIN_ERROR_MONITOR_V3 - privacy-preserving frontend reporting; no raw messages or URLs with queries. */
+;(function () {
+  'use strict';
+  if (window.__swaapinErrorMonitorV3) return;
+  window.__swaapinErrorMonitorV3 = true;
+  var endpoint = '/api/monitor_client_error.php';
+  var sent = 0;
+  var sentAt = {};
+  function report(code) {
+    if (sent >= 25 || !navigator.onLine) return;
+    var path = location.pathname;
+    var key = code + '|' + path;
+    var now = Date.now();
+    if (sentAt[key] && now - sentAt[key] < 10000) return;
+    sentAt[key] = now;
+    sent++;
+    var payload = JSON.stringify({ code: code, route: path });
+    try {
+      if (navigator.sendBeacon) {
+        var blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
+        if (navigator.sendBeacon(endpoint, blob)) return;
+      }
+      if (window.fetch) {
+        window.fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: payload,
+          keepalive: true, credentials: 'same-origin' }).catch(function () {});
+      }
+    } catch (ignore) {}
+  }
+  window.addEventListener('error', function (e) {
+    try {
+      if (e.target && e.target !== window) {
+        var el = e.target;
+        if (el.tagName === 'SCRIPT' || el.tagName === 'LINK') report('RESOURCE_LOAD_FAILED');
+      } else {
+        report('JS_RUNTIME_ERROR');
+      }
+    } catch (ignore) {}
+  }, true);
+  window.addEventListener('unhandledrejection', function () { report('JS_PROMISE_REJECTION'); });
+  if (typeof window.fetch === 'function') {
+    var originalFetch = window.fetch;
+    window.fetch = function () {
+      var args = arguments;
+      var target;
+      try {
+        target = args[0] && (typeof args[0] === 'string' ? args[0] : args[0].url);
+        target = new URL(target, location.href);
+      } catch (ignore) { target = null; }
+      var watch = target && target.origin === location.origin && target.pathname.indexOf('/api/') === 0 && target.pathname !== endpoint;
+      return originalFetch.apply(this, args).then(function (response) {
+        if (watch && response.status >= 400) report('API_HTTP_' + response.status);
+        return response;
+      }, function (error) {
+        if (watch) report('API_NETWORK_ERROR');
+        throw error;
+      });
+    };
+  }
+  if (window.XMLHttpRequest && XMLHttpRequest.prototype) {
+    var originalOpen = XMLHttpRequest.prototype.open;
+    var originalSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function (method, url) {
+      try {
+        var target = new URL(url, location.href);
+        this.__swaapinMonitorWatch = target.origin === location.origin && target.pathname.indexOf('/api/') === 0 && target.pathname !== endpoint;
+      } catch (ignore) { this.__swaapinMonitorWatch = false; }
+      return originalOpen.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.send = function () {
+      if (this.__swaapinMonitorWatch) {
+        this.addEventListener('loadend', function () {
+          if (this.status >= 400) report('XHR_HTTP_' + this.status);
+          else if (this.status === 0) report('API_NETWORK_ERROR');
+        });
+      }
+      return originalSend.apply(this, arguments);
+    };
+  }
+})();
