@@ -37,6 +37,13 @@ jobs:
             echo "[1/8] Fetching main..."
             git fetch origin
 
+            echo "Checking monitoring in target release..."
+            git cat-file -e origin/main:api/monitor_client_error.php
+            git cat-file -e origin/main:tools/monitoring-deploy-gate.sh
+            git show origin/main:src/js/app.js | grep -F 'SWAAPIN_ERROR_MONITOR_V3' >/dev/null
+            git show origin/main:api/monitor_client_error.php | grep -F 'SWAAPIN_CLIENT_ERROR' >/dev/null
+            echo "MONITORING_PRE_DEPLOY_PASS"
+
             echo "[2/8] Syncing production with origin/main..."
             git reset --hard origin/main
 
@@ -92,6 +99,9 @@ jobs:
 
             echo
             echo "========================================"
+            echo "Running monitoring post-deploy gate..."
+            bash "$APP_DIR/tools/monitoring-deploy-gate.sh"
+
             echo "DEPLOY COMPLETED SUCCESSFULLY"
             echo "SEO PRODUCTION GUARD PASSED"
             echo "========================================"
