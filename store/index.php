@@ -259,7 +259,7 @@ $inventory   = DB::fetchAll(
      FROM listings l
      JOIN categories c ON c.id = l.category_id
      WHERE l.user_id = ? AND l.status = "active"
-     ORDER BY l.created_at DESC',
+     ORDER BY ' . listing_recency_order_sql('l', 'DESC'),
     [$uid]
 );
 $totalValue = array_sum(array_map(fn($r) => (float)$r['estimated_value'], $inventory));

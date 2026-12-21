@@ -305,6 +305,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ]);
             }
 
+            // اطلاع‌رسانی به مدیران (پیامک) — best-effort
+            try {
+                if (function_exists('notify_admin_event')) {
+                    $catRow = DB::fetch('SELECT name FROM categories WHERE id = ?', [(int) $vals['category_id']]);
+                    notify_admin_event('new_listing', [
+                        'title'    => (string) $vals['title'],
+                        'category' => (string) ($catRow['name'] ?? ''),
+                        'city'     => (string) ($vals['city'] ?? ''),
+                        'user'     => (string) ($user['name'] ?? ''),
+                        'link'     => listing_url((int) $listingId, (string) $vals['title']),
+                    ]);
+                }
+            } catch (Throwable) {
+            }
+
             // اتصال آگهی به کلاب مبدأ (ثبت آگهی از داخل کلاب)
             if ($attachClub > 0) {
                 try {
@@ -731,7 +746,7 @@ if ($storeMode) {
           </div>
           <div class="wizard-footer-right">
             <button type="button" id="wizard-next-btn" class="wizard-btn wizard-btn-primary">
-              <i class="bi bi-chevron-right" aria-hidden="true"></i> ادامه
+              <i class="bi bi-chevron-left" aria-hidden="true"></i> ادامه
             </button>
             <button type="submit" id="wizard-submit-btn" class="wizard-btn wizard-btn-primary" style="display:none">
               انتشار آگهی

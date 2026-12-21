@@ -118,9 +118,9 @@ if ($neighborhood) {
 $where   = 'WHERE ' . implode(' AND ', $whereClauses);
 
 // PHP 7.4 compatible orderBy
-$orderBy = listing_promotion_order_sql('l') . ', l.created_at DESC, l.id DESC';
+$orderBy = listing_promotion_order_sql('l') . ', ' . listing_recency_order_sql('l', 'DESC');
 if ($sort === 'old') {
-    $orderBy = 'l.created_at ASC, l.id ASC';
+    $orderBy = listing_recency_order_sql('l', 'ASC');
 } elseif ($sort === 'value') {
     $orderBy = 'l.estimated_value DESC, l.id DESC';
 }

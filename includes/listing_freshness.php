@@ -87,6 +87,19 @@ function listing_freshness_meta(array $row): array {
     ];
 }
 
+/**
+ * SQL expression for recency ordering. Uses published_at (set when admin approves
+ * or when the listing first goes public) so freshly-approved listings jump to the
+ * top of every listing page; falls back to created_at for legacy rows.
+ */
+function listing_recency_order_sql(string $alias = 'l', string $direction = 'DESC'): string {
+    $dir = strtoupper($direction) === 'ASC' ? 'ASC' : 'DESC';
+    if (listing_has_published_at_column()) {
+        return "COALESCE({$alias}.published_at, {$alias}.created_at) {$dir}, {$alias}.id {$dir}";
+    }
+    return "{$alias}.created_at {$dir}, {$alias}.id {$dir}";
+}
+
 /** Set published_at on first public activation; never overwrite on edit. */
 function listing_ensure_published_at(int $listingId, ?string $when = null): void {
     if ($listingId <= 0 || !listing_has_published_at_column()) {
