@@ -209,12 +209,19 @@ function ai_gemini_body_from_messages(array $messages, float $temperature, bool 
         ];
     }
 
+    $generationConfig = [
+        'temperature'     => $temperature,
+        'maxOutputTokens' => 2048,
+    ];
+    // مدل‌های سبک ممکن است دستور JSON در پرامپت را نادیده بگیرند؛ خروجی JSON را
+    // در سطح API اجبار می‌کنیم. در حالت جستجو (google_search) این گزینه اعمال نمی‌شود.
+    if (!$useSearch) {
+        $generationConfig['responseMimeType'] = 'application/json';
+    }
+
     $body = [
         'contents'         => $contents,
-        'generationConfig' => [
-            'temperature'     => $temperature,
-            'maxOutputTokens' => 2048,
-        ],
+        'generationConfig' => $generationConfig,
     ];
     if ($systemText !== '') {
         $body['systemInstruction'] = ['parts' => [['text' => $systemText]]];
