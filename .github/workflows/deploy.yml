@@ -40,7 +40,8 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
-          command_timeout: 30m
+          # Two full SEO passes each check status, robots and canonical targets.
+          command_timeout: 3h
           script: |
             set -Eeuo pipefail
 
@@ -64,6 +65,7 @@ jobs:
             git fetch origin
             test "$(git rev-parse origin/main)" = "${{ github.sha }}"
             git diff --quiet HEAD --
+            git diff --cached --quiet HEAD --
             git merge-base --is-ancestor HEAD origin/main
             candidate=$(mktemp -d)
             trap 'rm -rf "$candidate"' EXIT
@@ -82,6 +84,7 @@ jobs:
 
             echo "[2/8] Syncing production with origin/main..."
             python3 "$candidate/tools/monitor-health.py"
+            test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "${{ github.sha }}"
             backup=$(mktemp -d "$HOME/swaapin-backup.XXXXXXXX")
             git rev-parse HEAD > "$backup/revision"
             git archive HEAD | gzip > "$backup/release.tar.gz"

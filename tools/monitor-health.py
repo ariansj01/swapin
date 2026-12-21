@@ -1,4 +1,5 @@
 """Read-only checks for the installed Swaapin monitor. No event content is printed."""
+import re
 import sqlite3
 import subprocess
 import sys
@@ -44,7 +45,8 @@ def check_delivery_log():
         if b"smtp" in line and any(word in line for word in
                                    (b"fail", b"error", b"timeout", b"refused", b"exception")):
             raise RuntimeError("Recent SMTP failure")
-        if b"queue" in line and any(word in line for word in (b"backlog", b"stalled", b"full", b"error")):
+        if b"queue" in line and re.search(
+                rb"\b(?:stalled|full|error|backlog(?!\s*[:=]?\s*0\b))\b", line):
             raise RuntimeError("Recent queue warning")
 
 

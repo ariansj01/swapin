@@ -37,7 +37,7 @@ with patch("subprocess.check_output") as run:
 print("PASS SQLite and service checks")
 
 with patch("subprocess.check_output") as run:
-    run.return_value = b"SMTP accepted"
+    run.return_value = b"SMTP accepted\nqueue backlog=0"
     health["check_delivery_log"]()
     for msg in (b"SMTP connection refused", b"queue backlog"):
         run.return_value = msg
