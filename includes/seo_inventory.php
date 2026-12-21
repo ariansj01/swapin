@@ -90,6 +90,7 @@ if (!function_exists('swaapin_inventory_list_paths')) {
                     continue;
                 }
                 $cities = swaapin_sitemap_location_cities($loc, $allCities);
+                $neighborhood = $loc['level'] === 'neighborhood' ? (string) swaapin_location_filter($loc)['neighborhood'] : '';
                 if ($cities === []) {
                     continue;
                 }
@@ -100,7 +101,7 @@ if (!function_exists('swaapin_inventory_list_paths')) {
                         continue;
                     }
                     $path = '/' . $locSlug . '/' . $catSlug;
-                    $out[$path] = swaapin_sitemap_sum_counts($cityCat, $cities, $scopes[$catId] ?? [$catId]);
+                    $out[$path] = swaapin_sitemap_sum_counts($cityCat, $cities, $scopes[$catId] ?? [$catId], $neighborhood);
                 }
             }
         }

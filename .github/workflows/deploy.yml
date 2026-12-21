@@ -23,6 +23,8 @@ jobs:
           persist-credentials: false
       - run: |
           node --check src/js/app.js
+          php tests/sitemap-inventory.php
+          bash tests/seo-destinations.sh
           bash tests/deploy-gates.sh
           bash tests/monitor-intake.sh
           python3 tests/monitor_health_test.py
@@ -41,7 +43,7 @@ jobs:
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
           # Two full SEO passes each check status, robots and canonical targets.
-          command_timeout: 3h
+          command_timeout: 45m
           script: |
             set -Eeuo pipefail
 
@@ -83,6 +85,7 @@ jobs:
             echo "MONITORING_PRE_DEPLOY_PASS"
 
             echo "[2/8] Syncing production with origin/main..."
+            systemctl is-active --quiet swaapin-monitor-health.timer
             python3 "$candidate/tools/monitor-health.py"
             test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "${{ github.sha }}"
             backup=$(mktemp -d "$HOME/swaapin-backup.XXXXXXXX")
@@ -90,6 +93,7 @@ jobs:
             git archive HEAD | gzip > "$backup/release.tar.gz"
             cp "$NGINX_TARGET" "$backup/nginx.conf"
             git merge --ff-only --no-overwrite-ignore "${{ github.sha }}"
+            test "$(git rev-parse HEAD)" = "${{ github.sha }}"
 
             echo "[3/8] Installing dependencies..."
             if [ -f composer.json ]; then

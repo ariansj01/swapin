@@ -1,0 +1,16 @@
+[Unit]
+Description=Send Swaapin monitoring failures independently of the queue
+StartLimitIntervalSec=1800
+StartLimitBurst=1
+
+[Service]
+Type=oneshot
+User=www-data
+LoadCredential=sender.php:/opt/swaapin-error-monitor/send-alert.php
+LoadCredential=recipients:/opt/swaapin-error-monitor/health-recipients
+ExecStart=/usr/bin/python3 -I /usr/local/lib/swaapin-health/notify.py
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+TimeoutStartSec=55

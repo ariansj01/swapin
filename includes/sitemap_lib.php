@@ -244,6 +244,14 @@ function swaapin_sitemap_city_category_counts(): array
         foreach ($rows as $r) {
             $out['city'][(string) $r['c']][(int) $r['cat']] = (int) $r['n'];
         }
+        $rows = DB::fetchAll(
+            "SELECT l.city AS c, l.neighborhood AS nb, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n
+             FROM listings l WHERE {$pub} AND l.neighborhood <> '' AND l.category_id IS NOT NULL
+             GROUP BY l.city, l.neighborhood, l.category_id"
+        );
+        foreach ($rows as $r) {
+            $out['neighborhood'][$r['nb']][$r['c']][(int) $r['cat']] = (int) $r['n'];
+        }
     } catch (Throwable $e) {
         if (function_exists('swapin_debug_log')) {
             swapin_debug_log('sitemap_city_cat_counts_skip', ['msg' => $e->getMessage()]);
@@ -266,24 +274,18 @@ function swaapin_sitemap_location_cities(array $loc, array $allCities): array
 }
 
 /** جمع تعداد آگهی برای مجموعه‌ای از شهرها و مجموعه‌ای از دسته‌ها. */
-function swaapin_sitemap_sum_counts(array $cityCat, array $cities, array $catIds): int
+function swaapin_sitemap_sum_counts(array $cityCat, array $cities, array $catIds, string $neighborhood = ''): int
 {
-    if ($cities === [] || $catIds === []) {
-        return 0;
+    if ($neighborhood !== '') {
+        $cityCat = ['city' => $cityCat['neighborhood'][$neighborhood] ?? []];
     }
-    $catSet = array_flip($catIds);
-    $sum    = 0;
-    foreach ($cities as $city) {
-        if (empty($cityCat[$city])) {
-            continue;
-        }
-        foreach ($cityCat[$city] as $catId => $n) {
-            if (isset($catSet[$catId])) {
-                $sum += (int) $n;
-            }
-        }
-    }
-    return $sum;
+    return array_sum(swaapin_sitemap_province_city_counts($cityCat, $cities, $catIds));
+}
+
+function swaapin_sitemap_has_inventory(int $count, int $min, bool $indexed, bool $destination): bool
+{
+    // Match seo_list_page_indexable: previous indexing never exempts zero inventory.
+    return $count > 0 && ($count >= $min || $indexed || $destination);
 }
 
 /**

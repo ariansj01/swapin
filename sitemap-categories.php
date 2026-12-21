@@ -37,6 +37,7 @@ foreach ($locs as $loc) {
         continue;
     }
     $cities = swaapin_sitemap_location_cities($loc, $allCities);
+    $neighborhood = $loc['level'] === 'neighborhood' ? (string) swaapin_location_filter($loc)['neighborhood'] : '';
     if ($cities === []) {
         continue;
     }
@@ -47,12 +48,12 @@ foreach ($locs as $loc) {
             continue;
         }
         $path  = '/' . $locSlug . '/' . $catSlug;
-        $count = swaapin_sitemap_sum_counts($cityCat, $cities, $scopes[$catId] ?? [$catId]);
+        $count = swaapin_sitemap_sum_counts($cityCat, $cities, $scopes[$catId] ?? [$catId], $neighborhood);
         // مقصد تأییدشدهٔ نقشهٔ ۳۰۱ در سطح سراسری (‎/iran/{leaf}) مستقل از آستانه ایندکس‌پذیر است.
         $isLegacyDest = $locSlug === 'iran'
             && function_exists('swaapin_is_legacy_destination_slug')
             && swaapin_is_legacy_destination_slug($catSlug);
-        if ($count < $minIndex && !isset($indexed[$path]) && !$isLegacyDest) {
+        if (!swaapin_sitemap_has_inventory($count, $minIndex, isset($indexed[$path]), $isLegacyDest)) {
             continue;
         }
         // قاعدهٔ ضد-تکرار صفحهٔ استان+دسته: صفحهٔ استان تا رسیدن سایر شهرها به ≥۶ آگهی

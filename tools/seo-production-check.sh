@@ -403,6 +403,7 @@ check_legacy_redirect \
 # 5c. مقصدهای تأییدشدهٔ نقشهٔ ۳۰۱ — مستقل از آستانهٔ ۶ ایندکس‌پذیرند
 # معیار: پاسخ ۲۰۰، کنونیکال به خودش، و بدون noindex ناشی از آستانه.
 # --------------------------------------------------
+declare -A empty_destinations=()
 check_indexable_self_canonical() {
     local url="$1"
 
@@ -420,14 +421,23 @@ check_indexable_self_canonical() {
         return
     fi
 
-    robots=$(robots_meta_of "$url")
-
-    if echo "$robots" | grep -qi 'noindex'; then
-        fail "$url is a 301-map approved destination but declares noindex: $robots"
-        return
+    local html robots
+    html=$(curl --max-time 25 -fsS "$url") || { fail "Destination unavailable: $url"; return; }
+    robots=$(grep -ioE '<meta[^>]+name=["'"'"']robots["'"'"'][^>]*>' <<<"$html") || { fail "Missing robots: $url"; return; }
+    # Require both the results badge and the server-rendered empty state.
+    if grep -Fq 'class="empty-state"' <<<"$html"; then
+        if ! grep -Eq 'class="badge badge-primary">(۰|0) آگهی</span>' <<<"$html" ||
+           ! grep -qi 'noindex' <<<"$robots"; then
+            fail "Unconfirmed empty inventory or missing noindex: $url"
+            return
+        fi
+        empty_destinations["$url"]=1
+        pass "Empty destination is self-canonical, 200 and noindex: $url"
+    elif grep -qi 'noindex' <<<"$robots" || ! grep -Eq 'class="badge badge-primary">(۱|۲|۳|۴|۵|۶|۷|۸|۹|[1-9])' <<<"$html"; then
+        fail "Destination lacks positive inventory or is noindex: $url"
+    else
+        pass "$url is 200, self-canonical and indexable (approved destination)"
     fi
-
-    pass "$url is 200, self-canonical and indexable (approved destination)"
 }
 
 check_indexable_self_canonical "$BASE/iran/building-materials"
@@ -559,7 +569,14 @@ fi
 cats_xml=$(curl -sS "$BASE/sitemap-categories.xml")
 
 for dest in building-materials shoes jewellery bicycles; do
-    if echo "$cats_xml" | grep -Fq "$BASE/iran/$dest"; then
+    target="$BASE/iran/$dest"
+    if [[ -n "${empty_destinations[$target]:-}" ]]; then
+        if grep -Fq "<loc>$target</loc>" <<<"$cats_xml"; then
+            fail "Empty destination present in sitemap: $target"
+        else
+            pass "Empty destination excluded: $target"
+        fi
+    elif grep -Fq "<loc>$target</loc>" <<<"$cats_xml"; then
         pass "approved destination present in sitemap-categories.xml: /iran/$dest"
     else
         fail "approved destination missing from sitemap-categories.xml: /iran/$dest"

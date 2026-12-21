@@ -1,14 +1,15 @@
 [Unit]
 Description=Swaapin independent monitor and live intake checks
-After=network-online.target
+Wants=swaapin-monitor-probe.service
+After=network-online.target swaapin-monitor-probe.service
+OnFailure=swaapin-monitor-notify.service
 
 [Service]
 Type=oneshot
 WorkingDirectory=/var/www/swapin
-ExecStart=/bin/bash tools/monitoring-deploy-gate.sh post
+ExecStart=/bin/bash /usr/local/lib/swaapin-health/live.sh
 TimeoutStartSec=90
 DynamicUser=yes
-SupplementaryGroups=systemd-journal
 NoNewPrivileges=yes
 PrivateTmp=yes
 ProtectSystem=strict

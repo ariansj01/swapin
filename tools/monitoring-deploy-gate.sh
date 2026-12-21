@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-cd "$(dirname "$0")/.."
+if [[ "$0" == /usr/local/lib/swaapin-health/live.sh ]]; then
+  cd /var/www/swapin
+  probe=/usr/local/lib/swaapin-health/probe.py
+else
+  cd "$(dirname "$0")/.."
+  probe=tools/monitor-health.py
+fi
 
 echo "===== SWAAPIN MONITORING DEPLOY GATE ====="
 
@@ -28,17 +34,19 @@ php -l api/monitor_client_error.php >/dev/null ||
 grep -Fq '/api/monitor_client_error.php' src/js/app.js || fail "Browser endpoint disconnected"
 grep -Fq "report('RESOURCE_LOAD_FAILED'" src/js/app.js || fail "Resource reporting missing"
 grep -Fq '/src/js/app.js' includes/layout.php || fail "Layout script missing"
-test -s tools/monitor-health.py || fail "Independent health check missing"
+test -s "$probe" || fail "Independent health check missing"
 case "${1:-post}" in
   pre) echo MONITORING_PRE_DEPLOY_PASS; exit 0 ;;
   post) ;;
   *) fail "Unknown monitoring gate mode" ;;
 esac
 
-python3 tools/monitor-health.py || fail "Service or event database unhealthy"
-for unit in nginx php8.4-fpm mariadb; do
-  systemctl is-active --quiet "$unit" || fail "Service inactive: $unit"
-done
+# The DynamicUser unit also starts the private probe, which also checks the stack.
+if [[ "$probe" == tools/monitor-health.py ]]; then
+  for unit in swaapin-error-monitor nginx php8.4-fpm mariadb; do
+    systemctl is-active --quiet "$unit" || fail "Service inactive: $unit"
+  done
+fi
 HTTP=$(curl --max-time 12 -sS -o /dev/null \
   -w '%{http_code}' \
   https://swaapin.ir/api/monitor_client_error.php) ||
@@ -59,4 +67,6 @@ curl --max-time 15 -fsS -H 'Cache-Control: no-cache' \
   fail "Live JavaScript unavailable"
 cmp -s "$live" src/js/app.js || fail "Live JavaScript differs from release"
 
+echo "LIVE_BROWSER_MONITOR_PASS"
+python3 "$probe" || fail "Service or event database unhealthy"
 echo "MONITORING_DEPLOY_GATE_PASS"
