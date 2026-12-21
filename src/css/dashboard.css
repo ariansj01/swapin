@@ -1981,6 +1981,38 @@
   gap: 16px;
 }
 
+.settings-kyc-section-title {
+  width: 100%;
+  margin: 0;
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--text);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-kyc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.settings-kyc-doctype {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+}
+
+.settings-kyc-doctype label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
 .dash-sidebar__logout {
   margin: 0;
   padding-top: 8px;
@@ -2188,6 +2220,7 @@
   .settings-layout textarea.form-control { min-height: 72px; }
   .settings-layout .settings-kyc-form { gap: 12px !important; }
   .settings-layout .settings-row-2 { gap: 10px; }
+  .settings-layout .settings-kyc-grid { grid-template-columns: 1fr; gap: 12px; }
 
   /* ── کیف پول ─────────────────────────────────────────────── */
   .wallet-balance-grid {

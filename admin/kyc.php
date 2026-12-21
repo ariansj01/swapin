@@ -58,6 +58,7 @@ ob_start();
       <div><strong>ایمیل:</strong> <?= h($kycUser['email']) ?></div>
       <div><strong>تلفن:</strong> <?= h($kycUser['phone']) ?> <?= !empty($kycUser['phone_verified_at']) ? '(تأییدشده)' : '' ?></div>
       <div><strong>کد ملی:</strong> <?= h(mask_national_id($kycUser['national_id'] ?: '')) ?></div>
+      <div><strong>تاریخ تولد:</strong> <?= !empty($kycUser['birth_date']) ? h(persian_date($kycUser['birth_date'])) : '—' ?></div>
       <div><strong>شبا/حساب:</strong> <?= h(mask_bank_account($kycUser['bank_account'] ?: '')) ?></div>
       <div><strong>نوع:</strong> <?= ($kycUser['seller_type'] ?? '') === 'store' ? 'فروشگاه — ' . h($kycUser['store_name'] ?? '') : 'شخصی' ?></div>
       <div><strong>سطح احراز:</strong> <?= h($kycDetail['label']) ?> (سطح <?= (int)$kycDetail['level'] ?>)</div>
@@ -74,7 +75,7 @@ ob_start();
       <?php endif; ?>
       <?php if ($kycUser['id_card_image']): ?>
       <div style="margin-top:var(--sp-3)">
-        <strong>تصویر کارت ملی (سطح ۱):</strong><br>
+        <strong>تصویر کارت ملی (سطح ۲):</strong><br>
         <a href="<?= private_media_url($kycUser['id']) ?>" target="_blank">
           <img src="<?= private_media_url($kycUser['id']) ?>" alt="کارت ملی" style="max-width:100%;max-height:320px;margin-top:var(--sp-2);border-radius:var(--radius-md);border:1px solid var(--border)">
         </a>
@@ -83,7 +84,9 @@ ob_start();
       <?php if (!empty($kycUser['birth_cert_image'])): ?>
       <div style="margin-top:var(--sp-3)">
         <strong>تصویر شناسنامه (سطح ۲):</strong><br>
-        <span class="fs-xs" style="color:var(--text-muted)">فایل: <?= h($kycUser['birth_cert_image']) ?></span>
+        <a href="<?= private_media_url($kycUser['id'], 'birth_cert') ?>" target="_blank">
+          <img src="<?= private_media_url($kycUser['id'], 'birth_cert') ?>" alt="شناسنامه" style="max-width:100%;max-height:320px;margin-top:var(--sp-2);border-radius:var(--radius-md);border:1px solid var(--border)">
+        </a>
       </div>
       <?php endif; ?>
       <?php if (!empty($kycUser['selfie_image'])): ?>

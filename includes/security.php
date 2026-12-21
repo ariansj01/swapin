@@ -296,8 +296,12 @@ function safe_redirect_path(string $path): string {
     return $path;
 }
 
-function private_media_url(int $userId): string {
-    return APP_URL . '/media/private?u=' . $userId;
+function private_media_url(int $userId, string $field = 'id_card'): string {
+    $url = APP_URL . '/media/private?u=' . $userId;
+    if ($field === 'birth_cert') {
+        $url .= '&f=birth_cert';
+    }
+    return $url;
 }
 
 function resolve_private_upload_path(string $filename): ?string {

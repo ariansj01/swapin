@@ -24,6 +24,9 @@ function kyc_run_migrations(): void {
     if (!in_array('kyc_level', $cols, true)) {
         $add("ALTER TABLE `users` ADD COLUMN `kyc_level` TINYINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '0=none,1=identity,2=advanced' AFTER `kyc_status`");
     }
+    if (!in_array('birth_date', $cols, true)) {
+        $add("ALTER TABLE `users` ADD COLUMN `birth_date` DATE DEFAULT NULL AFTER `national_id`");
+    }
     if (!in_array('birth_cert_image', $cols, true)) {
         $add("ALTER TABLE `users` ADD COLUMN `birth_cert_image` VARCHAR(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `id_card_image`");
     }
@@ -168,7 +171,7 @@ function kyc_check_trade(array $user, float $estimatedValue): ?string {
         return 'برای پیشنهاد و معامله، ابتدا پروفایل خود را تکمیل کنید (نام و شهر).';
     }
     if (!kyc_can_offer_and_trade($user)) {
-        return 'برای پیشنهاد و معامله، احراز هویت سطح ۱ (کد ملی) لازم است.';
+        return 'برای پیشنهاد و معامله، احراز هویت سطح ۱ (نام، کد ملی و تاریخ تولد) لازم است.';
     }
 
     $required = kyc_required_level_for_value($estimatedValue);
@@ -176,7 +179,7 @@ function kyc_check_trade(array $user, float $estimatedValue): ?string {
     if ($required === 2 && $current < 2) {
         return 'ارزش تقریبی این معامله بالای '
             . number_format(KYC_VALUE_THRESHOLD)
-            . ' تومان است — احراز هویت سطح ۲ (کارت ملی + شناسنامه + سلفی) لازم است.';
+            . ' تومان است — احراز هویت سطح ۲ (تصویر کارت ملی یا شناسنامه) لازم است.';
     }
 
     return null;
@@ -284,14 +287,32 @@ function kyc_persist_risk(int $userId): array {
 
 function kyc_submit(int $userId, array $data): array {
     $errors = [];
+    $name   = clean($data['name'] ?? '');
     $nid    = clean($data['national_id'] ?? '');
     $bank   = clean($data['bank_account'] ?? '');
     $type   = clean($data['seller_type'] ?? 'personal');
     $store  = clean($data['store_name'] ?? '');
 
+    // سطح ۱ — نام و نام خانوادگی
+    if (mb_strlen($name) < 2) {
+        $errors['name'] = 'نام و نام خانوادگی را وارد کنید';
+    }
+    // سطح ۱ — کد ملی
     if (!$nid || !validate_national_id($nid)) {
         $errors['national_id'] = 'کد ملی معتبر ۱۰ رقمی وارد کنید';
     }
+    // سطح ۱ — تاریخ تولد (ورودی شمسی یا میلادی قابل‌قبول است)
+    $birthDateRaw = clean($data['birth_date'] ?? '');
+    $birthDate    = null;
+    if ($birthDateRaw !== '') {
+        $birthDate = preg_match('/^\d{4}-\d{2}-\d{2}$/', $birthDateRaw)
+            ? $birthDateRaw
+            : parse_jalali_date_input($birthDateRaw);
+    }
+    if (!$birthDate) {
+        $errors['birth_date'] = 'تاریخ تولد را وارد کنید';
+    }
+
     if (!$bank || !preg_match('/^IR?\d{24}$|^(\d{10,30})$/', str_replace([' ', '-'], '', $bank))) {
         $errors['bank_account'] = 'شماره شبا یا حساب بانکی معتبر وارد کنید';
     }
@@ -301,34 +322,31 @@ function kyc_submit(int $userId, array $data): array {
     if ($type === 'store' && mb_strlen($store) < 2) {
         $errors['store_name'] = 'نام فروشگاه الزامی است';
     }
-    if (empty($data['id_card_image'])) {
-        $errors['id_card_image'] = 'تصویر کارت ملی الزامی است';
-    }
 
-    // تصویر سلفی اختیاری است؛ برای سطح ۲ تنها تصویر شناسنامه الزامی است.
-    $wantsAdvanced = !empty($data['birth_cert_image']) || !empty($data['selfie_image']);
-    if ($wantsAdvanced && empty($data['birth_cert_image'])) {
-        $errors['birth_cert_image'] = 'تصویر شناسنامه برای سطح ۲ الزامی است';
-    }
+    // سطح ۲ — تصویر «کارت ملی» یا «شناسنامه» (اختیاری؛ در صورت ارسال فقط یکی پذیرفته می‌شود)
 
     if (!empty($errors)) {
         return $errors;
     }
 
     $payload = [
+        'name'          => $name,
         'national_id'   => $nid,
         'bank_account'  => str_replace([' ', '-'], '', $bank),
-        'id_card_image' => $data['id_card_image'],
         'seller_type'   => $type,
         'store_name'    => $type === 'store' ? $store : null,
         'kyc_status'    => 'pending',
         'kyc_level'     => 0,
     ];
-    if (!empty($data['birth_cert_image']) && db_has_column('users', 'birth_cert_image')) {
-        $payload['birth_cert_image'] = $data['birth_cert_image'];
+    if (db_has_column('users', 'birth_date')) {
+        $payload['birth_date'] = $birthDate;
     }
-    if (!empty($data['selfie_image']) && db_has_column('users', 'selfie_image')) {
-        $payload['selfie_image'] = $data['selfie_image'];
+
+    if (db_has_column('users', 'id_card_image')) {
+        $payload['id_card_image'] = !empty($data['id_card_image']) ? $data['id_card_image'] : null;
+    }
+    if (db_has_column('users', 'birth_cert_image')) {
+        $payload['birth_cert_image'] = !empty($data['birth_cert_image']) ? $data['birth_cert_image'] : null;
     }
 
     DB::update('users', $payload, 'id = ?', [$userId]);
@@ -338,9 +356,9 @@ function kyc_submit(int $userId, array $data): array {
 }
 
 function kyc_admin_approve(int $userId, string $note = ''): void {
-    $user = DB::fetch('SELECT id, birth_cert_image, selfie_image FROM users WHERE id = ?', [$userId]);
+    $user = DB::fetch('SELECT id, id_card_image, birth_cert_image FROM users WHERE id = ?', [$userId]);
     $level = 1;
-    if ($user && !empty($user['birth_cert_image'])) {
+    if ($user && (!empty($user['id_card_image']) || !empty($user['birth_cert_image']))) {
         $level = 2;
     }
 
