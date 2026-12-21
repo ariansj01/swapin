@@ -28,6 +28,18 @@ function gemini_model_name(): string {
     return defined('GEMINI_MODEL') && GEMINI_MODEL !== '' ? GEMINI_MODEL : 'gemini-3.1-flash-lite';
 }
 
+/**
+ * آدرس پایهٔ API جمینای.
+ * اگر سرور به گوگل دسترسی ندارد (تحریم/فیلترینگ)، مقدار GEMINI_API_BASE را
+ * روی یک واسط (مثل Cloudflare Worker) تنظیم کنید.
+ */
+function gemini_api_base_url(): string {
+    $base = defined('GEMINI_API_BASE') && GEMINI_API_BASE !== ''
+        ? GEMINI_API_BASE
+        : 'https://generativelanguage.googleapis.com';
+    return rtrim($base, '/');
+}
+
 function ai_is_configured(): bool {
     return gemini_is_configured();
 }
@@ -240,7 +252,7 @@ function gemini_chat_completion_once(array $messages, float $temperature, bool $
     }
 
     $model    = gemini_model_name();
-    $url      = 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent';
+    $url      = gemini_api_base_url() . '/v1beta/models/' . $model . ':generateContent';
     $payload  = ai_gemini_body_from_messages($messages, $temperature, $useSearch);
 
     $response = ai_http_chat_request(
@@ -350,8 +362,20 @@ function ai_http_chat_request(string $url, array $headers, array $payload, strin
 
     $body = json_decode($raw, true);
     $rawLower = strtolower((string)$raw);
-    $rateLimited = $code === 429
-        || ($code === 403 && $rawLower !== '' && str_contains($rawLower, 'rate'));
+
+    // ۴۰۳ تنها وقتی «محدودیت نرخ» شمرده می‌شود که بدنهٔ JSON صریحاً به نرخ/سهمیه اشاره کند.
+    // صفحهٔ HTML گوگل (مثل خطای تحریم) شامل عبارت generateContent است و کلمهٔ rate را دارد؛
+    // نباید سبب تشخیص اشتباه لیمیت شود.
+    $quotaHit = false;
+    if (is_array($body)) {
+        foreach (['resource_exhausted', 'rate limit', 'rate_limit', 'too many requests', 'quota', 'rate exceeded'] as $marker) {
+            if (str_contains($rawLower, $marker)) {
+                $quotaHit = true;
+                break;
+            }
+        }
+    }
+    $rateLimited = $code === 429 || ($code === 403 && $quotaHit);
     $modelNotFound = ($code === 404 || $code === 400)
         && $rawLower !== ''
         && (str_contains($rawLower, 'model_not_found') || str_contains($rawLower, 'does not exist') || str_contains($rawLower, 'not found'));
@@ -465,7 +489,7 @@ function ai_client_providers(): array {
     return [[
         'id'            => 'gemini',
         'api'           => 'gemini',
-        'url'           => 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent',
+        'url'           => gemini_api_base_url() . '/v1beta/models/' . $model . ':generateContent',
         'model'         => $model,
         'google_search' => false,
         'headers'       => [
@@ -532,7 +556,7 @@ function ai_pricing_client_providers(array $geminiMessages = []): array {
     $base  = [
         'id'            => 'gemini',
         'api'           => 'gemini',
-        'url'           => 'https://generativelanguage.googleapis.com/v1beta/models/' . $model . ':generateContent',
+        'url'           => gemini_api_base_url() . '/v1beta/models/' . $model . ':generateContent',
         'model'         => $model,
         'messages'      => $geminiMessages,
         'headers'       => [
