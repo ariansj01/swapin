@@ -57,16 +57,19 @@ if (!$isAdmin && (int)$viewer['id'] !== $userId) {
     exit('Forbidden.');
 }
 
-$row = DB::fetch('SELECT id_card_image FROM users WHERE id = ?', [$userId]);
-if (!$row || empty($row['id_card_image'])) {
+$field  = (string)($_GET['f'] ?? 'id_card');
+$column = $field === 'birth_cert' ? 'birth_cert_image' : 'id_card_image';
+
+$row = DB::fetch("SELECT `{$column}` AS filename FROM users WHERE id = ?", [$userId]);
+if (!$row || empty($row['filename'])) {
     http_response_code(404);
     exit;
 }
 
-$path = resolve_private_upload_path($row['id_card_image']);
+$path = resolve_private_upload_path($row['filename']);
 if (!$path) {
     http_response_code(404);
     exit;
 }
 
-serve_private_file($path, $row['id_card_image']);
+serve_private_file($path, $row['filename']);
