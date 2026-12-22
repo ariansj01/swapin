@@ -340,9 +340,59 @@ function swaapin_catalog_node_by_id(int $id, int $categoryId, string $level): ?a
     }
 }
 
+/** گرهٔ فعال با نام مشخص، محدود به یک دسته و سطح (و در صورت نیاز والد). */
+function swaapin_catalog_node_by_name(string $name, int $categoryId, string $level, int $parentId = 0): ?array {
+    $name = trim($name);
+    if ($name === '' || $categoryId <= 0 || !in_array($level, swaapin_catalog_levels(), true)) {
+        return null;
+    }
+    swaapin_ensure_catalog_table();
+    if (!swaapin_catalog_table_exists()) {
+        return null;
+    }
+    try {
+        if ($parentId > 0) {
+            $row = DB::fetch(
+                'SELECT * FROM catalog_nodes WHERE category_id = ? AND level = ? AND parent_id = ? AND name = ? AND is_active = 1 LIMIT 1',
+                [$categoryId, $level, $parentId, $name]
+            );
+        } else {
+            $row = DB::fetch(
+                'SELECT * FROM catalog_nodes WHERE category_id = ? AND level = ? AND parent_id = 0 AND name = ? AND is_active = 1 LIMIT 1',
+                [$categoryId, $level, $name]
+            );
+        }
+        return $row ?: null;
+    } catch (Throwable $e) {
+        return null;
+    }
+}
+
+/**
+ * یافتن گره از ورودی کاربر: اگر «عدد» بود شناسه، وگرنه «نامِ تایپ‌شده».
+ * ورودی می‌تواند از فهرست انتخاب شده باشد یا کاربر آزادانه تایپ کرده باشد.
+ */
+function swaapin_catalog_resolve_node(string $value, int $categoryId, string $level, int $parentId = 0): ?array {
+    $value = trim($value);
+    if ($value === '') {
+        return null;
+    }
+    if (ctype_digit($value)) {
+        $node = swaapin_catalog_node_by_id((int) $value, $categoryId, $level);
+        if ($node && ($parentId <= 0 || (int) $node['parent_id'] === $parentId)) {
+            return $node;
+        }
+    }
+    return swaapin_catalog_node_by_name($value, $categoryId, $level, $parentId);
+}
+
 /**
  * تجزیه و اعتبارسنجی انتخاب برند/مدل/تیپ از ورودی فرم ثبت آگهی.
- * فقط گره‌هایی پذیرفته می‌شوند که در همان دسته و با زنجیرهٔ والد درست باشند.
+ *
+ * فیلدهای «برند/مدل/تیپ» قابل تایپ هستند: اگر کاربر گزینه‌ای از فهرست را انتخاب
+ * کند و نامش با یک گرهٔ فعال همان دسته/والد بخواند، شناسهٔ گره ثبت می‌شود؛ در غیر
+ * این صورت متن تایپ‌شده به‌عنوان مقدار آزاد در attrs ذخیره می‌گردد تا کاربر در
+ * صورت نبودن مورد دلخواهش در فهرست، بتواند خودش آن را بنویسد.
  *
  * @return array{brand_id:int,model_id:int,trim_id:int,attrs:array<string,string>}
  */
@@ -351,25 +401,36 @@ function swaapin_catalog_selection_from_input(int $categoryId, array $input): ar
     if ($categoryId <= 0) {
         return $out;
     }
-    $brand = swaapin_catalog_node_by_id((int) ($input['catalog_brand'] ?? 0), $categoryId, 'brand');
-    if (!$brand) {
-        return $out;
-    }
-    $out['brand_id']         = (int) $brand['id'];
-    $out['attrs']['brand']   = (string) $brand['name'];
 
-    $model = swaapin_catalog_node_by_id((int) ($input['catalog_model'] ?? 0), $categoryId, 'model');
-    if (!$model || (int) $model['parent_id'] !== $out['brand_id']) {
-        return $out;
+    $brandRaw = trim((string) ($input['catalog_brand'] ?? ''));
+    $brand    = swaapin_catalog_resolve_node($brandRaw, $categoryId, 'brand');
+    if ($brand) {
+        $out['brand_id']       = (int) $brand['id'];
+        $out['attrs']['brand'] = (string) $brand['name'];
+    } elseif ($brandRaw !== '') {
+        $out['attrs']['brand'] = clean($brandRaw);
     }
-    $out['model_id']         = (int) $model['id'];
-    $out['attrs']['model']   = (string) $model['name'];
 
-    $trim = swaapin_catalog_node_by_id((int) ($input['catalog_trim'] ?? 0), $categoryId, 'trim');
-    if ($trim && (int) $trim['parent_id'] === $out['model_id']) {
-        $out['trim_id']        = (int) $trim['id'];
-        $out['attrs']['trim']  = (string) $trim['name'];
+    $modelRaw = trim((string) ($input['catalog_model'] ?? ''));
+    $model    = ($brand || $brandRaw !== '')
+        ? swaapin_catalog_resolve_node($modelRaw, $categoryId, 'model', $out['brand_id'])
+        : null;
+    if ($model) {
+        $out['model_id']       = (int) $model['id'];
+        $out['attrs']['model'] = (string) $model['name'];
+    } elseif ($modelRaw !== '') {
+        $out['attrs']['model'] = clean($modelRaw);
     }
+
+    $trimRaw = trim((string) ($input['catalog_trim'] ?? ''));
+    $trim    = swaapin_catalog_resolve_node($trimRaw, $categoryId, 'trim', $out['model_id']);
+    if ($trim) {
+        $out['trim_id']       = (int) $trim['id'];
+        $out['attrs']['trim'] = (string) $trim['name'];
+    } elseif ($trimRaw !== '') {
+        $out['attrs']['trim'] = clean($trimRaw);
+    }
+
     return $out;
 }
 

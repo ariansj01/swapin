@@ -14,14 +14,16 @@
  * published_at=NOW، status_changed_at=NULL) — همان کاری که دکمهٔ «تأیید» ادمین انجام می‌دهد.
  *
  * گزینه‌ها:
- *   --id=1413     شناسهٔ آگهی هدف (پیش‌فرض ۱۴۱۳).
- *   --scan        علاوه بر آگهی هدف، همهٔ آگهی‌های «تأییدشدهٔ پنهان» را هم فهرست کن.
- *   --apply       اعمال واقعی (بدون آن فقط پیش‌نمایش).
+ *   --id=1413       شناسهٔ آگهی هدف (پیش‌فرض ۱۴۱۳).
+ *   --scan          علاوه بر آگهی هدف، همهٔ آگهی‌های «تأییدشدهٔ پنهان» را هم فهرست کن.
+ *   --apply         اعمال واقعی (بدون آن فقط پیش‌نمایش).
+ *   --clear-cache   کش صفحهٔ سمت سرور را (storage/page_cache) پاک کن.
  *
  * اجرا روی سرور (از ریشهٔ پروژه):
  *   php tools/listing-visibility-fix.php               # پیش‌نمایش آگهی ۱۴۱۳
  *   php tools/listing-visibility-fix.php --scan        # + فهرست بقیهٔ موارد پنهان
  *   php tools/listing-visibility-fix.php --apply       # اعمال اصلاح
+ *   php tools/listing-visibility-fix.php --clear-cache # پاک‌کردن کش صفحه‌ها
  */
 
 declare(strict_types=1);
@@ -42,6 +44,20 @@ foreach ($args as $a) {
     if (str_starts_with($a, '--id=')) {
         $id = (int) trim(substr($a, 5));
     }
+}
+
+// ── پاک‌کردن کش صفحه (اختیاری؛ پیش از اتصال DB تا مستقل کار کند) ─────────────
+if (in_array('--clear-cache', $args, true)) {
+    $cacheDir = __DIR__ . '/../storage/page_cache';
+    $removed  = 0;
+    foreach (['*.html', '*.tmp'] as $pattern) {
+        foreach ((array) @glob($cacheDir . '/' . $pattern) as $f) {
+            if (@unlink($f)) {
+                $removed++;
+            }
+        }
+    }
+    echo "کش صفحه پاک شد: {$removed} فایل حذف شد ({$cacheDir}).\n\n";
 }
 
 $dbHost = getenv('SWAPIN_DB_HOST');
@@ -76,6 +92,7 @@ foreach ($pdo->query('SHOW COLUMNS FROM listings') as $c) {
 }
 $hasStatusChanged = isset($cols['status_changed_at']);
 $hasPublished     = isset($cols['published_at']);
+$hasMode          = isset($cols['listing_mode']);
 
 $line = static fn(string $ch = '─', int $n = 78): string => str_repeat($ch, $n);
 
@@ -85,6 +102,7 @@ echo 'زمان: ' . date('Y-m-d H:i') . " | DB: {$dbName} | PHP: " . PHP_VERSION
 echo $line('=') . "\n\n";
 
 $selectCols = 'id, title, user_id, category_id, status, review_status'
+    . ($hasMode ? ', listing_mode' : '')
     . ($hasPublished ? ', published_at' : '')
     . ($hasStatusChanged ? ', status_changed_at' : '')
     . ', created_at';
@@ -138,6 +156,19 @@ echo $fmtRow($target);
 
 [$blocked, $reason] = $diagnose($target);
 echo '  نتیجه: ' . ($blocked ? "پنهان است → {$reason}" : $reason) . "\n";
+
+// وضعیت نوع معامله: آگهی «فروش» از فهرست‌های معاوضهٔ خانه/دسته حذف می‌شود
+// (فقط در صفحهٔ خودِ آگهی و لندینگ فروش دیده می‌شود) — علتِ رایجِ «دیده نمی‌شود».
+if ($hasMode && !$blocked) {
+    $mode = (string) ($target['listing_mode'] ?? '');
+    if ($mode === 'sell') {
+        echo "  توجه: listing_mode=sell است؛ آگهی فروش در فهرست‌های معاوضه (خانه/دسته) نمایش\n"
+            . "        داده نمی‌شود و فقط در صفحهٔ خودِ آگهی دیده می‌شود. اگر باید در فهرست‌ها\n"
+            . "        دیده شود، نوع معامله را به «معاوضه» یا «معاوضه یا فروش» تغییر بده.\n";
+    } elseif ($mode === '') {
+        echo "  توجه: listing_mode خالی/NULL است؛ برای نمایش در فهرست‌های معاوضه باید ست شود.\n";
+    }
+}
 
 // تعداد تصاویر (اطلاعی؛ نبودِ تصویر مانع نمایش نیست اما بی‌کیفیت است)
 try {

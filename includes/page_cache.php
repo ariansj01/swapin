@@ -19,7 +19,7 @@ if (!defined('SWAPIN_PAGE_CACHE_CSRF_PLACEHOLDER')) {
 }
 if (!defined('SWAPIN_PAGE_CACHE_VERSION')) {
     // با تغییر این نسخه، کل کش قبلی بی‌اعتبار می‌شود.
-    define('SWAPIN_PAGE_CACHE_VERSION', '1');
+    define('SWAPIN_PAGE_CACHE_VERSION', '2');
 }
 
 if (!function_exists('page_cache_enabled')) {
@@ -213,6 +213,23 @@ if (!function_exists('page_cache_current_content_type')) {
             }
         }
         return 'text/html';
+    }
+}
+
+if (!function_exists('page_cache_flush')) {
+    /**
+     * پاک‌کردن کل کش صفحه. هنگام تغییر محتوای عمومی (مثل تأیید/انتشار/حذف آگهی)
+     * صدا زده می‌شود تا نسخهٔ تازهٔ صفحات فوراً به بازدیدکننده‌ها نمایش داده شود؛
+     * در غیر این صورت صفحهٔ کش‌شده تا انقضای TTL (۵ تا ۱۰ دقیقه) قدیمی می‌ماند.
+     */
+    function page_cache_flush(): void {
+        $dir = page_cache_dir();
+        foreach ((array)@glob($dir . '/*.html') as $f) {
+            @unlink($f);
+        }
+        foreach ((array)@glob($dir . '/*.tmp') as $f) {
+            @unlink($f);
+        }
     }
 }
 
