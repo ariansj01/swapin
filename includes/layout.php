@@ -737,19 +737,24 @@ function render_vpn_notice(): void {
     if (b) b.addEventListener('click', function () { el.remove(); });
   }
 
+  function remember(code) {
+    if (/^[A-Z]{2}$/.test(code)) { try { sessionStorage.setItem('swaapin_vpn_country', code); } catch (e) {} }
+  }
+
   function decide(code) {
     code = (code || '').toUpperCase();
-    if (code.length === 2) { try { sessionStorage.setItem('swaapin_vpn_country', code); } catch (e) {} }
+    remember(code);
     if (isNonIran(code)) show();
   }
 
   // ۱) اگر سرور (کلودفلر) کشور را مشخص کرده باشد، همان مبنا است.
   if (serverCountry) { if (isNonIran(serverCountry)) show(); return; }
 
-  // ۲) نتیجهٔ همین نشست.
+  // ۲) اگر در همین نشست قبلاً کشور غیرایران تشخیص داده شد، فوری نمایش بده.
+  //    مقدار «IR» عمداً کوتاه‌قطع نمی‌شود تا روشن‌کردن VPN در همین نشست هم شناسایی شود.
   var cached = '';
   try { cached = sessionStorage.getItem('swaapin_vpn_country') || ''; } catch (e) {}
-  if (cached) { if (isNonIran(cached)) show(); return; }
+  if (isNonIran(cached)) { show(); }
 
   function timezoneFallback() {
     var tz = '';
@@ -758,28 +763,32 @@ function render_vpn_notice(): void {
   }
 
   // ۳) استعلام سمت مرورگر روی اتصال خودِ کاربر (کاربر داخل ایران با فیلترشکن هم شناسایی می‌شود).
+  //    چند منبع با CORS باز تا در صورت در‌دسترس‌نبودن یک منبع، بقیه پاسخ دهند.
   var sources = [
-    { url: 'https://ipapi.co/country/', text: function (t) { return (t || '').trim().toUpperCase().slice(0, 2); } },
-    { url: 'https://ipwho.is/', json: 'country_code' }
+    { url: 'https://ipwho.is/', json: 'country_code' },
+    { url: 'https://api.country.is/', json: 'country' },
+    { url: 'https://get.geojs.io/v1/ip/country.json', json: 'country' }
   ];
 
+  var answered = false;
+
   function trySource(i) {
+    if (answered) { return; }
     if (i >= sources.length) { timezoneFallback(); return; }
     var s = sources[i];
     var done = false;
     function finish(code) {
-      if (done) { return; }
+      if (done || answered) { return; }
       done = true;
       code = (code || '').toUpperCase();
-      if (/^[A-Z]{2}$/.test(code)) { decide(code); } else { trySource(i + 1); }
+      if (/^[A-Z]{2}$/.test(code)) { answered = true; decide(code); } else { trySource(i + 1); }
     }
     try {
       fetch(s.url, { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.text() : ''; })
-        .then(function (t) {
-          if (s.text) { finish(s.text(t)); return; }
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
           var code = '';
-          try { code = JSON.parse(t)[s.json] || ''; } catch (e) {}
+          try { code = (j && j[s.json]) ? String(j[s.json]) : ''; } catch (e) {}
           finish(code);
         })
         .catch(function () { finish(''); });
