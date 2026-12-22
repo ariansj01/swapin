@@ -26,7 +26,7 @@ jobs:
           node --check src/js/listing-location.js
           node --check src/js/pwa/platform-detector.js
           php tools/analytics-event-contract-test.php
-          for file in api/v1/index.php includes/behavior.php includes/config.php includes/google_auth.php includes/listing_swap_offers.php includes/store_swap_offers.php includes/user_chat.php includes/v2.php listings/create.php listings/view.php store/index.php tools/analytics-auth-flow-test.php tools/analytics-offer-chat-flow-test.php; do php -l "$file"; done
+          for file in api/v1/index.php includes/behavior.php includes/config.php includes/google_auth.php includes/listing_swap_offers.php includes/store_swap_offers.php includes/user_chat.php includes/v2.php listings/create.php listings/view.php listings/offers.php trades.php store/index.php tools/analytics-auth-flow-test.php tools/analytics-offer-chat-flow-test.php tools/analytics-offer-rejection-flow-test.php; do php -l "$file"; done
           bash tests/product.sh
           php tests/sitemap-inventory.php
           php tests/wp-local-errors.php
