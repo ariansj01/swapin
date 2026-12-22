@@ -115,10 +115,12 @@ if (!function_exists('swaapin_estimate_config')) {
                 'pricing' => [
                     // حداقل «نمونه‌ی معتبر» به تفکیک سطح Retriever.
                     // سطح پایین‌تر = شواهد نزدیک‌تر (مدل/حافظه‌ی دقیق) ⇒ آستانه‌ی کمتر.
+                    // initial_assumption: با آستانه‌ی کفایت (min_valid_samples=3) هم‌تراز شد تا
+                    // مدل‌های کم‌نمونه هم تخمین بگیرند؛ با رسیدن داده به حجم کافی باید بازگردد.
                     'min_samples_by_level' => [
-                        1 => 3, 2 => 5, 3 => 8, 4 => 12,
+                        1 => 2, 2 => 3, 3 => 5, 4 => 8,
                     ],
-                    'min_samples_default' => 5,
+                    'min_samples_default' => 3,
 
                     // شناسایی قیمت پرت (Outlier) — قابل تنظیم.
                     'outlier' => [
