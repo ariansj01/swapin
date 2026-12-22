@@ -387,11 +387,13 @@ function store_swap_offer_accept_counter(int $offerId, array $user): array {
         return ['error' => 'پیشنهاد جدیدی برای پذیرش وجود ندارد.'];
     }
 
-    DB::query('UPDATE trade_offers SET status = "accepted", updated_at = NOW() WHERE id = ?', [$offerId]);
-    DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['listing_id']]);
-    store_swap_offer_add_message($offerId, (int) $user['id'], 'پیشنهاد فروشگاه را پذیرفتم.', 'system');
+    return with_available_offer($offer, (int)$offer['store_user_id'], static function () use ($offerId, $offer, $user): array {
+        DB::query('UPDATE trade_offers SET status = "accepted", updated_at = NOW() WHERE id = ?', [$offerId]);
+        DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['listing_id']]);
+        store_swap_offer_add_message($offerId, (int) $user['id'], 'پیشنهاد فروشگاه را پذیرفتم.', 'system');
 
-    return ['ok' => true];
+        return ['ok' => true];
+    });
 }
 
 /** @return array{ok?:bool,error?:string} */
@@ -404,16 +406,18 @@ function store_swap_offer_store_accept(int $offerId, array $storeUser, ?string $
         return ['error' => 'در این وضعیت امکان پذیرش مستقیم نیست.'];
     }
 
-    DB::query('UPDATE trade_offers SET status = "accepted", updated_at = NOW() WHERE id = ?', [$offerId]);
-    DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['listing_id']]);
-    store_swap_offer_add_message(
-        $offerId,
-        (int) $storeUser['id'],
-        $message ?: 'فروشگاه پیشنهاد شما را پذیرفت.',
-        'system'
-    );
+    return with_available_offer($offer, (int)$offer['store_user_id'], static function () use ($offerId, $offer, $storeUser, $message): array {
+        DB::query('UPDATE trade_offers SET status = "accepted", updated_at = NOW() WHERE id = ?', [$offerId]);
+        DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['listing_id']]);
+        store_swap_offer_add_message(
+            $offerId,
+            (int) $storeUser['id'],
+            $message ?: 'فروشگاه پیشنهاد شما را پذیرفت.',
+            'system'
+        );
 
-    return ['ok' => true];
+        return ['ok' => true];
+    });
 }
 
 /** @return array{ok?:bool,error?:string} */

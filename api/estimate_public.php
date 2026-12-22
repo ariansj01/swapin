@@ -3,7 +3,7 @@
  * سواپین — API موتور تخمین عمومی: فاز «استخراج مشخصات» (مرحله ۹).
  *
  * این نقطه‌ی ورود، متن آزاد کاربر (عنوان + توضیحات) را می‌گیرد و پیام استخراج
- * مشخصات را برای LLM آماده می‌کند تا مرورگر کاربر (نه IP سرور) آن را تکمیل کند.
+ * مشخصات را روی سرور استخراج می‌کند.
  * همچنین یک استخراج قاعدمند (بدون AI) به‌عنوان fallback برمی‌گرداند.
  *
  * نکته: اجرای واقعی Pipeline در این فایل نیست؛ پس از استخراج، کلاینت مشخصات
@@ -68,16 +68,14 @@ if (mb_strlen($title) < max(1, $minTitle)) {
 $fallbackInput = estimate_public_extract_rules($title, $description, $condition);
 
 $messages  = estimate_public_extract_messages($title, $description, $condition);
-$providers = function_exists('ai_client_providers') ? ai_client_providers() : [];
 
-estimate_public_json([
+estimate_public_json(ai_delivery([
     'ok'            => true,
     'type'          => 'client_prepare',
     'messages'      => $messages,
     'temperature'   => (float) estimate_public_cfg('extract_temperature', 0.0),
     'max_tokens'    => (int) estimate_public_cfg('extract_max_tokens', 640),
-    'providers'     => $providers,
     'fallback_input'=> estimate_public_sanitize_input($fallbackInput),
     'supported'     => estimate_public_supported_subcategories(),
     'fields'        => estimate_public_field_map(),
-]);
+]));

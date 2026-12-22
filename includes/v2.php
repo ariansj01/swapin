@@ -486,6 +486,44 @@ function get_trade_contract(int $tradeId): ?array {
     return DB::fetch('SELECT * FROM trade_contracts WHERE trade_id = ?', [$tradeId]);
 }
 
+// Serialize acceptance with listing expiry and other reservations. Store checkout
+// alone can use its own already-reserved target and an offer-only source.
+function with_available_offer(array $offer, int $ownerId, callable $accept): array {
+    $db = DB::pdo();
+    $db->beginTransaction();
+    try {
+        $fresh = DB::fetch('SELECT * FROM trade_offers WHERE id = ? FOR UPDATE', [$offer['id']]);
+        foreach (['status', 'listing_id', 'offer_listing_id', 'from_user_id', 'flow_type', 'offer_credit', 'counter_offer_credit', 'group_requested_by'] as $key) {
+            if ((string)($fresh[$key] ?? '') !== (string)($offer[$key] ?? '')) {
+                $db->rollBack();
+                return ['error' => 'پیشنهاد تغییر کرده است. صفحه را تازه کنید.'];
+            }
+        }
+        $store = ($offer['flow_type'] ?? '') === 'user_to_store';
+        $reserved = $store && $offer['status'] === 'accepted';
+        $target = (int)$offer['listing_id'];
+        $source = (int)($offer['offer_listing_id'] ?? 0);
+        $rows = DB::fetchAll('SELECT id,user_id,status,review_status FROM listings
+            WHERE id IN (?,?) ORDER BY id FOR UPDATE', [$target, $source]);
+        $rows = array_column($rows, null, 'id');
+        if ((int)$offer['from_user_id'] === $ownerId ||
+            ($rows[$target]['status'] ?? '') !== ($reserved ? 'reserved' : 'active') ||
+            (int)$rows[$target]['user_id'] !== $ownerId || $rows[$target]['review_status'] !== 'approved' ||
+            ($source && (($rows[$source]['status'] ?? '') !== 'active' ||
+                (int)$rows[$source]['user_id'] !== (int)$offer['from_user_id'] ||
+                !in_array($rows[$source]['review_status'], $store ? ['approved','offer_only'] : ['approved'], true)))) {
+            $db->rollBack();
+            return ['error' => 'آگهی منقضی شده یا دیگر برای معامله در دسترس نیست.'];
+        }
+        $result = $accept();
+        $db->commit();
+        return $result;
+    } catch (Throwable $e) {
+        if ($db->inTransaction()) $db->rollBack();
+        throw $e;
+    }
+}
+
 function accept_trade_offer(int $offerId, int $ownerId, string $message): array {
     if (function_exists('db_ensure_enum_values')) {
         db_ensure_enum_values(
@@ -547,41 +585,49 @@ function accept_trade_offer(int $offerId, int $ownerId, string $message): array 
         db_ensure_signed_money_column('trades', 'credit_diff', 'مابه‌التفاوت ارزش آگهی‌ها (تومان)');
     }
 
-    DB::query('UPDATE trade_offers SET status = "accepted" WHERE id = ?', [$offerId]);
-    if (!$asGroup) {
-        DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['listing_id']]);
-        if (!empty($offer['offer_listing_id'])) {
-            DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['offer_listing_id']]);
+    $result = with_available_offer($offer, $ownerId, static function () use (
+        $offerId, $ownerId, $offer, $message, $creditDiff, $asGroup
+    ): array {
+        DB::query('UPDATE trade_offers SET status = "accepted" WHERE id = ?', [$offerId]);
+        if (!$asGroup) {
+            DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['listing_id']]);
+            if (!empty($offer['offer_listing_id'])) {
+                DB::update('listings', ['status' => 'reserved'], 'id = ? AND status = "active"', [(int)$offer['offer_listing_id']]);
+            }
         }
-    }
 
-    $tradeId = DB::insert('trades', [
-        'offer_id'     => $offerId,
-        'user_a_id'    => $ownerId,
-        'user_b_id'    => $offer['from_user_id'],
-        'listing_a_id' => $offer['listing_id'],
-        'listing_b_id' => $offer['offer_listing_id'] ?: null,
-        'credit_diff'  => $creditDiff,
-        'status'       => 'in_progress',
-        'step'         => 1,
-        'fee_paid'     => 0,
-    ]);
-
-    if ($message !== '') {
-        DB::insert('secure_room_messages', [
-            'trade_id' => $tradeId,
-            'user_id'  => $ownerId,
-            'type'     => 'text',
-            'body'     => $message,
-        ]);
-        DB::insert('messages', [
-            'thread_id'    => 'trade_' . $tradeId,
-            'from_user_id' => $ownerId,
-            'to_user_id'   => $offer['from_user_id'],
+        $tradeId = DB::insert('trades', [
             'offer_id'     => $offerId,
-            'body'         => $message,
+            'user_a_id'    => $ownerId,
+            'user_b_id'    => $offer['from_user_id'],
+            'listing_a_id' => $offer['listing_id'],
+            'listing_b_id' => $offer['offer_listing_id'] ?: null,
+            'credit_diff'  => $creditDiff,
+            'status'       => 'in_progress',
+            'step'         => 1,
+            'fee_paid'     => 0,
         ]);
-    }
+
+        if ($message !== '') {
+            DB::insert('secure_room_messages', [
+                'trade_id' => $tradeId,
+                'user_id'  => $ownerId,
+                'type'     => 'text',
+                'body'     => $message,
+            ]);
+            DB::insert('messages', [
+                'thread_id'    => 'trade_' . $tradeId,
+                'from_user_id' => $ownerId,
+                'to_user_id'   => $offer['from_user_id'],
+                'offer_id'     => $offerId,
+                'body'         => $message,
+            ]);
+        }
+
+        return ['trade_id' => $tradeId];
+    });
+    if (isset($result['error'])) return $result;
+    $tradeId = $result['trade_id'];
 
     if (function_exists('multi_trade_create_from_accepted_offer')) {
         try {

@@ -88,28 +88,24 @@ $listing = [
 ];
 
 $geminiMessages = ai_pricing_build_gemini_messages($listing, $similar);
-$providers      = ai_pricing_client_providers($geminiMessages);
-if (empty($providers)) {
+if (!gemini_is_configured()) {
     http_response_code(503);
     echo json_encode(['ok' => false, 'error' => 'ai_not_configured']);
     exit;
 }
 
-// Server IP is often blocked (403) by AI providers; same as chat:
-// prepare mode:pricing messages here, complete from the visitor browser.
 $fallback = ai_sanitize_pricing_for_client(ai_price_listing_fallback($listing));
 
-echo json_encode([
+echo json_encode(ai_delivery([
     'ok'          => true,
     'type'        => 'client_prepare',
-    'messages'    => ai_pricing_build_messages($listing, $similar),
+    'messages'    => $geminiMessages,
     'temperature' => 0.10,
     'max_tokens'  => 2048,
-    'providers'   => $providers,
     'fallback'    => $fallback,
     'meta'        => [
         'similar_count' => count($similar),
         'category_id'   => $categoryId,
         'demand_level'  => $demandLevel,
     ],
-], JSON_UNESCAPED_UNICODE);
+], true), JSON_UNESCAPED_UNICODE);

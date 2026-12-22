@@ -1244,50 +1244,7 @@ render_navbar($user);
   }
 
   async function browserCompleteChat(prepare) {
-    // ابتدا از تابع جهانی app.js استفاده کن (پشتیبانی از Gemini و OpenAI)
-    if (typeof swaapinBrowserCompleteChat === 'function') {
-      try {
-        const done = await swaapinBrowserCompleteChat(prepare);
-        if (done && done.content) return done;
-      } catch (_) { /* در صورت خطا به پیاده‌سازی محلی برمی‌گردیم */ }
-    }
-    const providers = Array.isArray(prepare.providers) ? prepare.providers : [];
-    const msgs = Array.isArray(prepare.messages) ? prepare.messages : [];
-    const temperature = typeof prepare.temperature === 'number' ? prepare.temperature : 0.15;
-    const maxTokens = Number(prepare.max_tokens) || 1200;
-    let lastErr = null;
-    for (const p of providers) {
-      try {
-        const url = p.url;
-        const headers = Object.assign({ 'Content-Type': 'application/json' }, p.headers || {});
-        const body = Object.assign({}, p.body || {}, {
-          messages: msgs,
-          temperature: temperature,
-          max_tokens: maxTokens,
-        });
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: headers,
-          body: JSON.stringify(body),
-          signal: AbortSignal ? AbortSignal.timeout ? AbortSignal.timeout(20000) : void 0 : void 0,
-        });
-        if (!res.ok) { lastErr = new Error('http_' + res.status); continue; }
-        const j = await res.json();
-        let content = '';
-        if (j && j.choices && j.choices[0]) {
-          const c = j.choices[0];
-          if (c.message && typeof c.message.content === 'string') content = c.message.content;
-          else if (typeof c.text === 'string') content = c.text;
-          else if (c.delta && typeof c.delta.content === 'string') content = c.delta.content;
-        }
-        if (!content && j && typeof j.content === 'string') content = j.content;
-        if (!content && j && j.output && typeof j.output === 'string') content = j.output;
-        if (content && content.trim().length > 10) {
-          return { provider: p.id || 'client', content: content };
-        }
-      } catch (e) { lastErr = e; }
-    }
-    return null;
+    return prepare?.completion || null;
   }
 
   /* Main form handler */

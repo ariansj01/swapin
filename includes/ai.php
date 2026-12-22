@@ -121,7 +121,7 @@ function ai_provider_chat_once(string $provider, array $messages, float $tempera
 function ai_chat_completion(array $messages, float $temperature = 0.25, bool $useSearch = false): array {
     $debug = [
         'providers_available' => ai_provider_order(),
-        'proxy_configured'    => defined('AI_PROXY_URL') && AI_PROXY_URL !== '' ? AI_PROXY_URL : null,
+        'proxy_configured'    => defined('AI_PROXY_URL') && AI_PROXY_URL !== '' ? true : false,
         'attempts'            => [],
     ];
 
@@ -327,7 +327,7 @@ function ai_log_error(string $message, ?array $context = null): void {
 /** @return array{body:?array,code:int,rate_limited:bool,model_not_found:bool,raw?:?string} */
 function ai_http_chat_request(string $url, array $headers, array $payload, string $provider = 'unknown', int $timeoutSec = 0): array {
     if ($timeoutSec <= 0) {
-        $timeoutSec = 120;
+        $timeoutSec = 15;
     }
     $ch = curl_init($url);
     $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36';
@@ -340,10 +340,10 @@ function ai_http_chat_request(string $url, array $headers, array $payload, strin
         ),
         CURLOPT_POSTFIELDS     => json_encode($payload, JSON_UNESCAPED_UNICODE),
         CURLOPT_TIMEOUT        => $timeoutSec,
-        CURLOPT_CONNECTTIMEOUT => max(45, (int)min($timeoutSec, 60)),
-        CURLOPT_SSL_VERIFYPEER => false,
-        CURLOPT_SSL_VERIFYHOST => false,
-        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_CONNECTTIMEOUT => min(5, $timeoutSec),
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+        CURLOPT_FOLLOWLOCATION => false,
         CURLOPT_ENCODING       => '',
         CURLOPT_IPRESOLVE      => CURL_IPRESOLVE_V4,
         CURLOPT_DNS_CACHE_TIMEOUT => 3600,
@@ -358,7 +358,7 @@ function ai_http_chat_request(string $url, array $headers, array $payload, strin
 
     $raw  = curl_exec($ch);
     $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $err  = curl_error($ch);
+    $err  = curl_errno($ch);
     $dns  = curl_getinfo($ch, CURLINFO_NAMELOOKUP_TIME);
     $conn = curl_getinfo($ch, CURLINFO_CONNECT_TIME);
     curl_close($ch);
@@ -366,7 +366,6 @@ function ai_http_chat_request(string $url, array $headers, array $payload, strin
     if ($raw === false) {
         ai_log_error("{$provider} curl failed", [
             'error' => $err,
-            'url'   => $url,
             'dns_time' => $dns,
             'connect_time' => $conn,
         ]);
@@ -394,7 +393,7 @@ function ai_http_chat_request(string $url, array $headers, array $payload, strin
         && (str_contains($rawLower, 'model_not_found') || str_contains($rawLower, 'does not exist') || str_contains($rawLower, 'not found'));
 
     if ($code >= 400 && !$rateLimited && !$modelNotFound) {
-        ai_log_error("{$provider} HTTP {$code}", ['response' => substr((string)$raw, 0, 800)]);
+        ai_log_error("{$provider} HTTP {$code}", ['bytes' => strlen((string)$raw)]);
     }
 
     return [
@@ -436,7 +435,7 @@ function ai_parse_completion_text(?array $body, ?string $provider = null): ?arra
     }
 
     if (!is_array($parsed)) {
-        ai_log_error("{$provider} cannot parse JSON from completion", ['text_snippet' => mb_substr($text, 0, 400)]);
+        ai_log_error("{$provider} cannot parse JSON from completion", ['bytes' => strlen($text)]);
         return null;
     }
 
@@ -493,24 +492,6 @@ function ai_parse_json_response(?array $parsed): ?array {
     return $parsed;
 }
 
-/** @return list<array<string,mixed>> */
-function ai_client_providers(): array {
-    if (!gemini_is_configured()) {
-        return [];
-    }
-    $model = gemini_model_name();
-    return [[
-        'id'            => 'gemini',
-        'api'           => 'gemini',
-        'url'           => gemini_api_base_url() . '/v1beta/models/' . $model . ':generateContent',
-        'model'         => $model,
-        'google_search' => false,
-        'headers'       => [
-            'x-goog-api-key' => GEMINI_API_KEY,
-        ],
-    ]];
-}
-
 /**
  * اعلان ابزار «کوئری دیتابیس بازار» برای function calling هوش مصنوعی.
  * AI می‌تواند هنگام تخمین، داده‌ی مرجع تازه را مستقیماً از market_comps بخواند.
@@ -554,38 +535,7 @@ function ai_pricing_market_tool(): array {
     ];
 }
 
-/**
- * Pricing providers: Gemini با تلاش اول Google Search grounding و در صورت
- * شکست (مثلاً اتمام سهمیه/۴۲۹) تلاش دوم بدون grounding بر پایه‌ی داده‌ی داخلی.
- *
- * @param list<array{role:string,content:string}> $geminiMessages
- * @return list<array<string,mixed>>
- */
-function ai_pricing_client_providers(array $geminiMessages = []): array {
-    if (!gemini_is_configured()) {
-        return [];
-    }
-    $model = gemini_model_name();
-    $base  = [
-        'id'            => 'gemini',
-        'api'           => 'gemini',
-        'url'           => gemini_api_base_url() . '/v1beta/models/' . $model . ':generateContent',
-        'model'         => $model,
-        'messages'      => $geminiMessages,
-        'headers'       => [
-            'x-goog-api-key' => GEMINI_API_KEY,
-        ],
-    ];
-    $tools = [ai_pricing_market_tool()];
-    return [
-        // ۱) جست‌وجوی وب + ابزار کوئری دیتابیس بازار
-        ['id' => 'gemini-tools-search', 'google_search' => true,  'tools' => $tools] + $base,
-        // ۲) فقط ابزار کوئری دیتابیس (اگر ترکیب جست‌وجو+ابزار پشتیبانی نشد)
-        ['id' => 'gemini-tools',        'google_search' => false, 'tools' => $tools] + $base,
-        // ۳) پشتیبان بدون ابزار (رفتار پیشین)
-        ['id' => 'gemini',              'google_search' => false] + $base,
-    ];
-}
+require_once __DIR__ . '/ai_delivery.php';
 
 /** @return list<array{role:string,content:string}> */
 function ai_chat_build_messages(string $userMessage, array $history = [], ?array $user = null): array {

@@ -65,20 +65,16 @@ $categoryLabel = $cat ? category_label($cat['slug'], $cat['name']) : '';
 $subRow = DB::fetch('SELECT name, slug FROM categories WHERE id = ?', [$subcategoryId]);
 $subcategoryLabel = $subRow ? category_label($subRow['slug'], $subRow['name']) : '';
 
-$providers = ai_client_providers();
-if (empty($providers)) {
+if (!gemini_is_configured()) {
     http_response_code(503);
     echo json_encode(['ok' => false, 'error' => 'ai_not_configured']);
     exit;
 }
 
-// Server IP is often blocked (403) by AI providers; build the messages here
-// and complete the request from the visitor browser (same as ai_chat/ai_valuate).
-echo json_encode([
+echo json_encode(ai_delivery([
     'ok'          => true,
     'type'        => 'client_prepare',
     'messages'    => ai_fill_details_build_messages($title, $description, $categoryLabel, $subcategoryLabel, $fields),
     'temperature' => 0.10,
     'max_tokens'  => 700,
-    'providers'   => $providers,
-], JSON_UNESCAPED_UNICODE);
+]), JSON_UNESCAPED_UNICODE);

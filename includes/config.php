@@ -1601,11 +1601,6 @@ if ($shouldMigrate && !SWAAPIN_READ_ONLY_PREVIEW) {
     }
 }
 
-// Run auto-expire only occasionally (e.g., 1% of requests or via CLI)
-if (!SWAAPIN_READ_ONLY_PREVIEW && (defined('STDIN') || mt_rand(1, 100) === 1)) {
-    auto_expire_listings();
-}
-
 function swapin_debug_log(string $message, array $context = []): void {
     $parts = ['[swapin-debug]', '[req:' . SWAPIN_REQUEST_ID . ']', $message];
     if (!empty($context)) {
@@ -2009,38 +2004,6 @@ function render_city_options(string $selected = ''): string {
         $options = '<option value="' . h($selected) . '" selected>' . h($selected) . '</option>' . $options;
     }
     return $options;
-}
-
-function auto_expire_listings(): int {
-    if (!db_has_table('listings')) {
-        return 0;
-    }
-    try {
-        db_ensure_enum_values(
-            'listings',
-            'status',
-            ['active', 'reserved', 'expired', 'traded', 'deleted', 'inactive', 'sold', 'paused', 'draft'],
-            'active'
-        );
-        // ثبت زمان تغییر وضعیت برای شروع پنجرهٔ ۳۰روزهٔ سئوی آگهی غیرفعال (سند — Q17).
-        $changedAt = db_has_column('listings', 'status_changed_at') ? ', status_changed_at = NOW()' : '';
-        // مبنای انقضا «تاریخ انتشار» است نه «تاریخ ثبت»؛ در غیر این صورت
-        // آگهیِ قدیمی‌تر از ۶۰ روز بلافاصله پس از تأیید مجدد توسط ادمین دوباره
-        // منقضی می‌شد و روی سایت نمایش داده نمی‌شد. (updated_at مناسب نیست چون
-        // با هر بازدید تغییر می‌کند.)
-        $refExpr = db_has_column('listings', 'published_at')
-            ? 'COALESCE(published_at, created_at)'
-            : 'created_at';
-        $stmt = DB::query(
-            "UPDATE listings
-             SET status = 'expired', updated_at = NOW(){$changedAt}
-             WHERE status = 'active' AND {$refExpr} < DATE_SUB(NOW(), INTERVAL 60 DAY)"
-        );
-        return $stmt->rowCount();
-    } catch (Throwable $e) {
-        swapin_debug_log('auto-expire-listings', ['msg' => $e->getMessage()]);
-        return 0;
-    }
 }
 
 /**

@@ -19,6 +19,8 @@ function initListingLocationPicker(container) {
   let map = null;
   let marker = null;
   let detectTimer = null;
+  let cityRevision = 0;
+  let selectionRevision = 0;
   let neighborhoods = [];
 
   function setLoading(isLoading) {
@@ -86,19 +88,22 @@ function initListingLocationPicker(container) {
     return data;
   }
 
-  async function detectNeighborhood(lat, lng, city) {
+  async function detectNeighborhood(lat, lng, city, revision) {
     const data = await fetchJson(
       `${appUrl}/api/listing_location.php?action=detect&city=${encodeURIComponent(city)}&lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lng)}`
     );
+    if (selectionRevision !== revision || city !== citySelect.value) return;
     neighborhoods = data.neighborhoods || [];
     fillNeighborhoodOptions(neighborhoods, data.neighborhood || '');
     dispatchChange();
   }
 
   function scheduleDetect(lat, lng, city) {
+    const revision = ++selectionRevision;
+    dispatchChange();
     clearTimeout(detectTimer);
     detectTimer = setTimeout(() => {
-      detectNeighborhood(lat, lng, city).catch(() => {});
+      detectNeighborhood(lat, lng, city, revision).catch(() => {});
     }, 250);
   }
 
@@ -157,6 +162,9 @@ function initListingLocationPicker(container) {
   }
 
   async function onCityChange() {
+    const request = ++cityRevision;
+    ++selectionRevision;
+    clearTimeout(detectTimer);
     const city = citySelect.value.trim();
     const hadCoords = !!(latInput.value && lngInput.value);
     if (!hadCoords) {
@@ -182,6 +190,7 @@ function initListingLocationPicker(container) {
       const data = await fetchJson(
         `${appUrl}/api/listing_location.php?action=city_center&city=${encodeURIComponent(city)}`
       );
+      if (request !== cityRevision) return;
       neighborhoods = data.neighborhoods || [];
       const zoom = data.approximate ? 7 : 13;
 
@@ -194,10 +203,12 @@ function initListingLocationPicker(container) {
         ensureMap(data.lat, data.lng, zoom);
       }
     } catch {
+      if (request !== cityRevision) return;
+      if (typeof showToast === 'function') showToast('بارگذاری موقعیت ناموفق بود. شهر را دوباره انتخاب کنید.', 'error');
       container.classList.add('is-hidden');
       if (mapWrap) mapWrap.hidden = true;
     } finally {
-      setLoading(false);
+      if (request === cityRevision) setLoading(false);
       dispatchChange();
     }
   }
@@ -212,17 +223,22 @@ function initListingLocationPicker(container) {
     if (neighborhoodHidden) neighborhoodHidden.value = container.dataset.initialNeighborhood;
   }
 
+  container.addEventListener('restore-location', () => {
+    container.dataset.initialNeighborhood = neighborhoodHidden?.value || '';
+    if (citySelect.value) onCityChange();
+  });
   citySelect.addEventListener('change', () => {
     // User changed city deliberately — reset coords
     latInput.value = '';
     lngInput.value = '';
+    if (neighborhoodInput) neighborhoodInput.value = '';
     container.dataset.initialLat = '';
     container.dataset.initialLng = '';
     container.dataset.initialNeighborhood = '';
     onCityChange();
   });
-  neighborhoodSelect?.addEventListener('change', () => { syncNeighborhoodHidden(); dispatchChange(); });
-  neighborhoodInput?.addEventListener('input', () => { syncNeighborhoodHidden(); dispatchChange(); });
+  neighborhoodSelect?.addEventListener('change', () => { ++selectionRevision; syncNeighborhoodHidden(); dispatchChange(); });
+  neighborhoodInput?.addEventListener('input', () => { ++selectionRevision; syncNeighborhoodHidden(); dispatchChange(); });
 
   if (citySelect.value) {
     onCityChange();

@@ -63,8 +63,7 @@ if (!is_array($history)) {
     $history = [];
 }
 
-$providers = ai_client_providers();
-if (empty($providers)) {
+if (!gemini_is_configured()) {
     http_response_code(503);
     echo json_encode(['ok' => false, 'error' => 'ai_not_configured']);
     exit;
@@ -72,15 +71,14 @@ if (empty($providers)) {
 
 $isPricing = str_contains($message, '"mode":"pricing"') || str_contains($message, 'pricing');
 
-echo json_encode([
+echo json_encode(ai_delivery([
     'ok'               => true,
     'type'             => 'client_prepare',
     'messages'         => ai_chat_build_messages($message, $history, $user),
     'temperature'      => 0.35,
     'max_tokens'       => $isPricing ? 500 : 1200,
-    'providers'        => $providers,
     'fallback_message' => ai_chat_fallback($message),
     'is_guest'         => $isGuest,
     'guest_limit'      => $isGuest ? $guestLimit : null,
     'guest_remaining'  => $guestRemaining,
-], JSON_UNESCAPED_UNICODE);
+]), JSON_UNESCAPED_UNICODE);
