@@ -155,11 +155,18 @@ function admin_reject_kyc(int $userId, string $note): void {
 }
 
 function admin_approve_listing(int $listingId, string $note = ''): void {
-    DB::update('listings', [
+    $set = [
         'review_status' => 'approved',
         'review_note'   => $note ?: null,
+        // تأیید باید آگهی را منتشر کند؛ اگر وضعیت فعال نیست (مثلاً با انقضای
+        // خودکارِ ۶۰روزه به expired رفته) دوباره فعال می‌شود تا در سایت دیده شود.
+        'status'        => 'active',
         'updated_at'    => date('Y-m-d H:i:s'),
-    ], 'id = ?', [$listingId]);
+    ];
+    if (db_has_column('listings', 'status_changed_at')) {
+        $set['status_changed_at'] = null;
+    }
+    DB::update('listings', $set, 'id = ?', [$listingId]);
 
     listing_ensure_published_at($listingId);
 

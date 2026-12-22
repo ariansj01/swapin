@@ -513,24 +513,6 @@ if ($storeMode) {
             <?php endif; ?>
           </div>
 
-          <!-- برند / مدل / تیپ از فهرست (سند معماری سئو — بخش ۱ و ۲) -->
-          <div class="wizard-form-group" id="catalog-picker" style="display:none">
-            <label class="wizard-form-label" for="catalog-brand">برند *</label>
-            <select name="catalog_brand" id="catalog-brand" class="wizard-form-select">
-              <option value="">انتخاب برند…</option>
-            </select>
-            <label class="wizard-form-label" for="catalog-model" style="margin-top:10px">مدل *</label>
-            <select name="catalog_model" id="catalog-model" class="wizard-form-select" disabled>
-              <option value="">انتخاب مدل…</option>
-            </select>
-            <div id="catalog-trim-wrap" style="display:none">
-              <label class="wizard-form-label" for="catalog-trim" style="margin-top:10px">تیپ</label>
-              <select name="catalog_trim" id="catalog-trim" class="wizard-form-select" disabled>
-                <option value="">انتخاب تیپ…</option>
-              </select>
-            </div>
-          </div>
-
           <div class="wizard-form-group">
             <label class="wizard-form-label" for="wz-city">شهر *</label>
             <select name="city" id="wz-city" class="wizard-form-select <?= isset($errors['city']) ? 'is-invalid' : '' ?>">
@@ -565,6 +547,23 @@ if ($storeMode) {
           <div class="wz-cat-autofill" id="wz-cat-autofill" hidden>
             <span class="wz-cat-autofill__spinner" aria-hidden="true"></span>
             <span id="wz-cat-autofill-text">دستیار هوشمند در حال خواندن عنوان و توضیحات و پر کردن جزئیات…</span>
+          </div>
+          <!-- برند / مدل / تیپ از فهرست (سند معماری سئو — بخش ۱ و ۲) -->
+          <div class="wizard-form-group" id="catalog-picker" style="display:none">
+            <label class="wizard-form-label" for="catalog-brand">برند *</label>
+            <select name="catalog_brand" id="catalog-brand" class="wizard-form-select">
+              <option value="">انتخاب برند…</option>
+            </select>
+            <label class="wizard-form-label" for="catalog-model" style="margin-top:10px">مدل *</label>
+            <select name="catalog_model" id="catalog-model" class="wizard-form-select" disabled>
+              <option value="">انتخاب مدل…</option>
+            </select>
+            <div id="catalog-trim-wrap" style="display:none">
+              <label class="wizard-form-label" for="catalog-trim" style="margin-top:10px">تیپ</label>
+              <select name="catalog_trim" id="catalog-trim" class="wizard-form-select" disabled>
+                <option value="">انتخاب تیپ…</option>
+              </select>
+            </div>
           </div>
           <div id="wz-cat-fields" class="wz-cat-fields"></div>
           <p id="wz-cat-fields-empty" class="form-hint" style="display:none;font-size:.8125rem;color:var(--text-muted)">
@@ -1448,10 +1447,19 @@ function initCatalogPicker() {
     return res.json();
   }
 
-  async function loadBrands() {
+  let loadedCatId = 0;
+
+  async function loadBrands(force) {
     const catId = parseInt(catHidden.value || '0', 10);
+    // اگر فهرست همین دسته قبلاً بارگذاری شده، دوباره درخواست نمی‌زنیم
+    // تا انتخاب کاربر هنگام رفت‌وبرگشت بین مراحل از دست نرود.
+    if (!force && catId > 0 && loadedCatId === catId) {
+      updateButtons();
+      return;
+    }
     brandSel.value = '';
     resetModels();
+    loadedCatId = 0;
     if (!catId) {
       wrap.style.display = 'none';
       updateButtons();
@@ -1467,6 +1475,7 @@ function initCatalogPicker() {
       }
       fillSelect(brandSel, brands, 'انتخاب برند…');
       wrap.style.display = '';
+      loadedCatId = catId;
     } catch (e) {
       wrap.style.display = 'none';
     }
@@ -1518,13 +1527,16 @@ function initCatalogPicker() {
     return !!brandSel.value && !!modelSel.value;
   };
 
-  catHidden.addEventListener('change', loadBrands);
+  // هنگام ورود به مرحله ۳ (محل نمایش انتخاب‌گر) فهرست برندها را تضمین می‌کنیم.
+  window.swaapinCatalogEnsure = () => loadBrands(false);
+
+  catHidden.addEventListener('change', () => loadBrands(true));
   brandSel.addEventListener('change', loadModels);
   modelSel.addEventListener('change', loadTrims);
 
   // فرم پس از خطا دوباره رندر شده و دسته از قبل انتخاب است
   if (parseInt(catHidden.value || '0', 10) > 0) {
-    loadBrands();
+    loadBrands(true);
   }
 }
 
@@ -1824,7 +1836,7 @@ function validateCurrentStepWithMessage() {
   const stepMessages = {
     1: 'هدف آگهی را انتخاب کنید.',
     2: 'عنوان و توضیحات، تصاویر، دسته‌بندی، زیردسته، شهر و موقعیت جغرافیایی را کامل کنید.',
-    3: 'جزئیات لازم کالا را کامل کنید.',
+    3: 'برند و مدل (در صورت وجود) و جزئیات لازم کالا را کامل کنید.',
     4: 'اطلاعات معامله (قیمت یا کالای موردنظر) را کامل کنید.',
     5: 'قبل از انتشار آگهی، اطلاعات را بررسی کنید.'
   };
@@ -1854,11 +1866,12 @@ function validateCurrentStep() {
       const neighborhood = document.getElementById('wz-neighborhood-hidden')?.value.trim()
         || document.getElementById('wz-neighborhood')?.value.trim()
         || document.getElementById('wz-neighborhood-text')?.value.trim();
-      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!subId && !!city && !!lat && !!lng && !!neighborhood
-        && (typeof window.swaapinCatalogValid !== 'function' || window.swaapinCatalogValid());
+      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!subId && !!city && !!lat && !!lng && !!neighborhood;
     }
 
     case 3: {
+      // برند/مدل در همین مرحله نمایش داده می‌شوند؛ پس اعتبارسنجی هم اینجاست.
+      if (typeof window.swaapinCatalogValid === 'function' && !window.swaapinCatalogValid()) return false;
       const schema = currentDetailsSchema();
       for (const f of schema) {
         if (!f.required) continue;
@@ -1914,6 +1927,7 @@ function goToStep(step) {
   updateButtons();
   
   if (step === 3) {
+    if (typeof window.swaapinCatalogEnsure === 'function') window.swaapinCatalogEnsure();
     renderCategoryDetails();
     maybeAutoFillDetails(prevStep);
   }
