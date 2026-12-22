@@ -757,7 +757,7 @@ if ($storeMode) {
           </div>
           <div class="wizard-footer-right">
             <button type="button" id="wizard-next-btn" class="wizard-btn wizard-btn-primary">
-              <i class="bi bi-chevron-left" aria-hidden="true"></i> ادامه
+              ادامه <i class="bi bi-chevron-left" aria-hidden="true"></i>
             </button>
             <button type="submit" id="wizard-submit-btn" class="wizard-btn wizard-btn-primary" style="display:none">
               انتشار آگهی
