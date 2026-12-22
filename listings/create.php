@@ -507,7 +507,7 @@ if ($storeMode) {
           </div>
 
           <div class="wizard-form-group">
-            <label class="wizard-form-label">تصاویر *</label>
+            <label class="wizard-form-label" for="wz-images">تصاویر *</label>
             <div class="upload-zone" id="wz-upload-zone">
               <div class="upload-zone-icon">
                 <i class="bi bi-cloud-arrow-up"></i>
@@ -519,7 +519,7 @@ if ($storeMode) {
           </div>
 
           <div class="wizard-form-group">
-            <label class="wizard-form-label">دسته‌بندی و زیردسته *</label>
+            <label class="wizard-form-label" for="cat-pick-trigger">دسته‌بندی و زیردسته *</label>
             <?= render_wizard_category_picker((int)$vals['category_id'], false, 'category_id', 'cat-pick', 'wz-subcategory', (int)$vals['subcategory_id']) ?>
             <select name="subcategory_id" id="wz-subcategory" class="wizard-form-select" style="display:none" tabindex="-1" aria-hidden="true">
               <option value="">انتخاب زیردسته…</option>
@@ -639,7 +639,7 @@ if ($storeMode) {
             <p class="wizard-step-subtitle">دسته کالایی که قصد دریافت آن را دارید انتخاب کنید.</p>
 
             <div class="wizard-form-group">
-              <label class="wizard-form-label">دسته‌بندی کالای موردنظر <span style="color:var(--danger)">*</span></label>
+              <label class="wizard-form-label" for="want-cat-pick-trigger">دسته‌بندی کالای موردنظر <span style="color:var(--danger)">*</span></label>
               <?= render_wizard_category_picker((int)($vals['want_category_id'] ?? 0), true, 'want_category_id', 'want-cat-pick') ?>
               <p class="form-hint" style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
                 انتخاب دقیق دسته‌بندی به ما کمک می‌کند آگهی شما را به افراد مناسب‌تری نشان دهیم.

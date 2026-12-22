@@ -118,10 +118,10 @@
 
       <!-- Price Min/Max -->
       <div class="home-sidebar-field">
-        <label class="home-sidebar-field__label">
+        <span class="home-sidebar-field__label" id="sidebar-price-range">
           <i class="bi bi-tag"></i> محدوده قیمت
-        </label>
-        <div class="home-sidebar-field__row">
+        </span>
+        <div class="home-sidebar-field__row" role="group" aria-labelledby="sidebar-price-range">
           <div class="home-sidebar-field__col">
             <span class="home-sidebar-field__sub">از</span>
             <input type="number" name="price_min" class="form-control" min="0" step="1000"
