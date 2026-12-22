@@ -500,6 +500,11 @@ if (!function_exists('estimate_pipeline_run')) {
                     'excluded_count' => (int) ($pricingOut['excluded_sample_count'] ?? 0),
                     'outlier_count'  => (int) ($pricingOut['outlier_count'] ?? 0),
                     'insufficient_reason' => (string) ($pricingOut['insufficient_reason'] ?? ''),
+                    'min_price'    => $pricingOut['min_price'] ?? null,
+                    'median_price' => $pricingOut['median_price'] ?? null,
+                    'max_price'    => $pricingOut['max_price'] ?? null,
+                    'q1'           => $pricingOut['q1'] ?? null,
+                    'q3'           => $pricingOut['q3'] ?? null,
                 ],
                 'adjustment'   => [
                     'adjusted_price' => $adjOut['adjusted_price'] ?? null,

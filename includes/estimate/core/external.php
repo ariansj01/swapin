@@ -648,6 +648,8 @@ if (!function_exists('estimate_external_run')) {
             $out['cache_hit'] = true;
             $out['external']['retrieved_at'] = (int) ($cached['cached_at'] ?? 0);
             $out['log']['steps'][] = 'cache_hit';
+            // در حالت cache-hit هم داده‌ی خارجی «استفاده‌شده» است و باید true گزارش شود.
+            $out['external_used'] = $items !== [];
         } else {
             // ۵) محدودیت نرخ.
             if (empty($opts['no_ratelimit'])) {
