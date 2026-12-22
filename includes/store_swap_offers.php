@@ -451,6 +451,9 @@ function store_swap_offer_reject(int $offerId, array $user, ?string $reason = nu
         'body'         => $body,
     ]);
 
+    require_once __DIR__ . '/behavior.php';
+    behavior_record_business_event('offer_reject', (int)$user['id'], 'offer', $offerId);
+
     return ['ok' => true];
 }
 

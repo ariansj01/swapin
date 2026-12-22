@@ -66,6 +66,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['offer_id'])) {
                     'offer_id'     => $offerId,
                     'body'         => $message,
                 ]);
+                require_once __DIR__ . '/includes/behavior.php';
+                behavior_record_business_event('offer_reject', $uid, 'offer', $offerId);
                 $success = 'پیشنهاد رد شد.';
             }
         }
