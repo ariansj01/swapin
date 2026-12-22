@@ -299,7 +299,11 @@ if (!function_exists('behavior_log_events')) {
                 . ' ON DUPLICATE KEY UPDATE id = id', $params);
         } catch (Throwable $e) {
             if (function_exists('swapin_debug_log')) {
-                swapin_debug_log('behavior-log-failed', ['error' => $e->getMessage()]);
+                try {
+                    swapin_debug_log('behavior-log-failed', ['msg' => 'event_insert_failed']);
+                } catch (Throwable) {
+                    // Telemetry must not interrupt a business operation.
+                }
             }
             return 0;
         }
@@ -346,7 +350,11 @@ if (!function_exists('behavior_record_business_event')) {
             behavior_log_events([$data], $userId, (string)($_COOKIE['swapin_anon'] ?? ''), true);
         } catch (Throwable $e) {
             if (function_exists('swapin_debug_log')) {
-                swapin_debug_log('behavior-business-event-failed', ['type' => $type]);
+                try {
+                    swapin_debug_log('behavior-business-event-failed', ['msg' => $type]);
+                } catch (Throwable) {
+                    // Telemetry must not interrupt a business operation.
+                }
             }
         }
     }
