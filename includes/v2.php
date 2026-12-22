@@ -473,6 +473,9 @@ function sign_trade_contract(int $tradeId, int $userId): bool {
     $updated = DB::fetch('SELECT * FROM trade_contracts WHERE id = ?', [$contract['id']]);
     if ($updated['user_a_signed'] && $updated['user_b_signed']) {
         DB::update('trades', ['contract_signed_at' => date('Y-m-d H:i:s')], 'id = ?', [$tradeId]);
+        require_once __DIR__ . '/behavior.php';
+        behavior_record_business_event('agreement_reached', (int)$contract['user_a_id'], 'trade', $tradeId);
+        behavior_record_business_event('agreement_reached', (int)$contract['user_b_id'], 'trade', $tradeId);
     }
     return true;
 }
@@ -636,6 +639,15 @@ function accept_trade_offer(int $offerId, int $ownerId, string $message): array 
             swapin_debug_log('multi-trade-from-accepted-offer', ['msg' => $e->getMessage(), 'offer_id' => $offerId]);
         }
     }
+
+    require_once __DIR__ . '/behavior.php';
+    behavior_record_business_event('offer_accept', $ownerId, 'offer', $offerId);
+    behavior_record_business_event('transaction_start', $ownerId, 'trade', (int)$tradeId, [
+        'meta' => ['offer_id' => $offerId, 'role' => 'listing_owner'],
+    ]);
+    behavior_record_business_event('transaction_start', (int)$offer['from_user_id'], 'trade', (int)$tradeId, [
+        'meta' => ['offer_id' => $offerId, 'role' => 'offer_sender'],
+    ]);
 
     return ['trade_id' => $tradeId];
 }
