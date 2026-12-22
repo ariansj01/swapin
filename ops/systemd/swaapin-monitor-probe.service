@@ -1,6 +1,5 @@
 [Unit]
-Description=Swaapin private read-only SQLite and queue probe
-OnFailure=swaapin-monitor-notify.service
+Description=Swaapin private read-only SQLite and local capture probe
 
 [Service]
 Type=oneshot

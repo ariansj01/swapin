@@ -1,6 +1,5 @@
 """Read-only checks for the installed Swaapin monitor. No event content is printed."""
 import time
-import re
 import sqlite3
 import subprocess
 import sys
@@ -16,20 +15,8 @@ def check_database(path):
     with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=3)) as db:
         if db.execute("PRAGMA quick_check(1)").fetchone() != ("ok",):
             raise RuntimeError("SQLite quick_check failed")
-        pending, oldest, attempts, failed = db.execute("""
-            SELECT count(*) FILTER(WHERE state='pending'),
-                   min(e.created) FILTER(WHERE state='pending'),
-                   max(attempts) FILTER(WHERE state='pending'),
-                   count(*) FILTER(WHERE state NOT IN ('sent','pending','suppressed_loop') OR e.id IS NULL)
-            FROM deliveries d LEFT JOIN events e ON d.event_id=e.id
-            WHERE state!='sent'""").fetchone()
-        problems = []
-        if failed or (attempts or 0) >= 3:
-            problems.append("Delivery failures")
-        if pending > 100 or (oldest is not None and time.time()-oldest > 300):
-            problems.append("Queue backlog")
-        if problems:
-            raise RuntimeError(", ".join(problems))
+        db.execute("SELECT id, created FROM events LIMIT 1")
+        db.execute("SELECT inode, offset FROM offsets LIMIT 1")
 
 
 def verify_snapshot(path):
@@ -56,21 +43,12 @@ def check_service():
             raise RuntimeError("Repeated restarts")
 
 
-def check_delivery_log():
-    # A fallback for transport and queue faults logged by the existing worker.
-    # Limit the read and never echo journal content or SMTP replies.
+def check_capture_log():
     recent = subprocess.check_output(
         ["journalctl", "--quiet", "-u", "swaapin-error-monitor", "--since=-10min",
          "-n", "500", "-o", "cat"], timeout=8)
-    for line in recent.lower().splitlines():
-        if b"mail_retry_scheduled" in line or b"capture_loop_error" in line or b"delivery_loop_error" in line:
-            raise RuntimeError("Recent monitor worker failure")
-        if b"smtp" in line and any(word in line for word in
-                                   (b"fail", b"error", b"timeout", b"refused", b"exception")):
-            raise RuntimeError("Recent SMTP failure")
-        if b"queue" in line and re.search(
-                rb"\b(?:stalled|full|error|backlog(?!\s*[:=]?\s*0\b))\b", line):
-            raise RuntimeError("Recent queue warning")
+    if b"CAPTURE_LOOP_ERROR" in recent:
+        raise RuntimeError("Recent capture failure")
 
 
 def check_stack():
@@ -87,7 +65,7 @@ def main():
             print("Monitor snapshot or service unavailable", file=sys.stderr)
             return 1
     failed = False
-    for name, check in (("systemd", check_service), ("web services", check_stack), ("delivery journal", check_delivery_log),
+    for name, check in (("systemd", check_service), ("web services", check_stack), ("capture journal", check_capture_log),
                         ("SQLite", lambda: check_database(DB))):
         try:
             check()

@@ -223,7 +223,7 @@ function swaapin_sitemap_brand_paths(): array
 }
 
 /**
- * شمارش آگهی‌های فعال به تفکیک (شهر × دسته) با یک کوئری مشترک.
+ * شمارش آگهی‌های فعال به تفکیک (شهر × دسته) و محله با همان دسته مؤثر صفحه آگهی‌ها.
  * خروجی: ['city' => [cityName => [catId => n]]]
  */
 function swaapin_sitemap_city_category_counts(): array
@@ -232,22 +232,23 @@ function swaapin_sitemap_city_category_counts(): array
     if ($cache !== null) {
         return $cache;
     }
-    $out = ['city' => []];
+    $out = ['city' => [], 'neighborhood' => []];
     try {
         $key = swaapin_real_listing_dedup_key_sql('l');
         $pub = swaapin_real_listing_sql('l');
+        $leaf = swaapin_listing_leaf_id_sql('l');
+        $source = "FROM listings l JOIN categories c ON c.id = l.category_id WHERE {$pub}";
         $rows = DB::fetchAll(
-            "SELECT l.city AS c, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
-            . $pub
-            . ' AND l.city <> "" AND l.category_id IS NOT NULL GROUP BY l.city, l.category_id'
+            "SELECT l.city AS c, {$leaf} AS cat, COUNT(DISTINCT {$key}) AS n
+             {$source} GROUP BY l.city, {$leaf}"
         );
         foreach ($rows as $r) {
             $out['city'][(string) $r['c']][(int) $r['cat']] = (int) $r['n'];
         }
         $rows = DB::fetchAll(
-            "SELECT l.city AS c, l.neighborhood AS nb, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n
-             FROM listings l WHERE {$pub} AND l.neighborhood <> '' AND l.category_id IS NOT NULL
-             GROUP BY l.city, l.neighborhood, l.category_id"
+            "SELECT l.city AS c, l.neighborhood AS nb, {$leaf} AS cat, COUNT(DISTINCT {$key}) AS n
+             {$source} AND l.neighborhood <> ''
+             GROUP BY l.city, l.neighborhood, {$leaf}"
         );
         foreach ($rows as $r) {
             $out['neighborhood'][$r['nb']][$r['c']][(int) $r['cat']] = (int) $r['n'];

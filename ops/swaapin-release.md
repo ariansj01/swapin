@@ -14,12 +14,10 @@ from /usr/local/lib/swaapin-health/probe.py with no capabilities or network.
 It publishes only a short-lived root-owned health result. The public check
 uses DynamicUser and a reviewed copy of tools/monitoring-deploy-gate.sh at
 /usr/local/lib/swaapin-health/live.sh. Keep both copies synchronized after review.
-The direct notification unit uses tools/monitor-notify.py as notify.py and
-systemd credentials sourced from the existing PHP sender and a root-only
-health-recipients file with one approved address per line. It bypasses SQLite.
-If SMTP itself is unavailable the journal retains the failure.
-Enable the timer only after one-shot checks and recipient acceptance succeed.
-Check status freshness as deploy. Complete server outages need an external check.
+Keep failure reporting in the system journal. Check the probe as deploy and
+verify the live health unit before enabling the timer. The local collector must
+only record events in SQLite. Retain historical data during upgrades.
+Complete server outages need an external check.
 
 ## Recovery
 
@@ -33,7 +31,6 @@ Check status freshness as deploy. Complete server outages need an external check
    through the revert, run nginx -t and reload only affected services.
 4. Use reviewed CI and a fast-forward to the approved recovery SHA. If guards
    cannot pass, keep publication blocked and escalate the incident. Verify HEAD,
-   public HTTP, both SEO guards, API, JS, services, queue and SMTP.
-5. For a monitor-only regression restore verified previous code with the mail
-   error-log isolation preserved. Restart only the monitor. Keep the current
-   event database and delivery history to avoid resending accepted mail.
+   public HTTP, both SEO guards, API, JS, services and local SQLite capture.
+5. For a monitor-only regression restore verified local-only code and restart
+   only the collector. Keep the current database, event history and log offsets.

@@ -2,7 +2,6 @@
 Description=Swaapin independent monitor and live intake checks
 Wants=swaapin-monitor-probe.service
 After=network-online.target swaapin-monitor-probe.service
-OnFailure=swaapin-monitor-notify.service
 
 [Service]
 Type=oneshot
