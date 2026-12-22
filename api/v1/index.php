@@ -533,6 +533,10 @@ if ($path === 'listings' && $method === 'POST') {
         DB::query('DELETE FROM listings WHERE id = ? AND user_id = ?', [$listingId, $user['id']]);
         api_error('upload_failed', 422, 'آپلود تصاویر ناموفق بود.');
     }
+    require_once __DIR__ . '/../../includes/behavior.php';
+    behavior_record_business_event('listing_create', (int)$user['id'], 'listing', (int)$listingId, [
+        'category_id' => (int)$categoryId,
+    ]);
     try {
         if (function_exists('iso_process_new_listing_matches')) {
             iso_process_new_listing_matches((int)$listingId);
@@ -772,6 +776,11 @@ if ($path === 'store/listings' && $method === 'POST') {
         DB::query('DELETE FROM listings WHERE id = ? AND user_id = ?', [$listingId, (int)$store['id']]);
         api_error('upload_failed', 422, 'آپلود تصاویر ناموفق بود.');
     }
+
+    require_once __DIR__ . '/../../includes/behavior.php';
+    behavior_record_business_event('listing_create', (int)$store['id'], 'listing', (int)$listingId, [
+        'category_id' => (int)$categoryId,
+    ]);
 
     try {
         if (function_exists('iso_process_new_listing_matches')) {

@@ -74,13 +74,18 @@ function user_chat_start(int $listingId, int $meId, int $otherId): ?int {
         return (int)$conv['id'];
     }
 
-    return (int) DB::insert('user_conversations', [
+    $conversationId = (int) DB::insert('user_conversations', [
         'listing_id'      => $listingId ?: null,
         'user_a_id'       => $a,
         'user_b_id'       => $b,
         'last_message_at' => null,
         'created_at'      => date('Y-m-d H:i:s'),
     ]);
+    require_once __DIR__ . '/behavior.php';
+    behavior_record_business_event('chat_start', $meId, 'conversation', $conversationId, [
+        'meta' => ['listing_id' => $listingId],
+    ]);
+    return $conversationId;
 }
 
 /** Returns a conversation only if $userId is one of its members. */

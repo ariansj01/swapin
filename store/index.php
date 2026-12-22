@@ -164,6 +164,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['store_add_product']))
                 DB::query('DELETE FROM listings WHERE id = ? AND user_id = ?', [$listingId, $uid]);
                 $error = 'آپلود تصاویر ناموفق بود. لطفاً دوباره تلاش کنید.';
             } else {
+                require_once __DIR__ . '/../includes/behavior.php';
+                behavior_record_business_event('listing_create', $uid, 'listing', (int)$listingId, [
+                    'category_id' => (int)$category_id,
+                ]);
                 ai_match_clear_cache($uid);
                 $success = $panelCopy['item_singular'] . ' شما با موفقیت ثبت شد.';
                 echo '<script>window.location.href = window.location.href;</script>';

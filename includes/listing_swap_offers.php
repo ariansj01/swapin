@@ -268,6 +268,12 @@ function listing_swap_offer_create(int $userId, int $targetListingId, string $me
         'body'         => $message,
     ]);
 
+    require_once __DIR__ . '/behavior.php';
+    behavior_record_business_event('offer_create', $userId, 'offer', $offerId, [
+        'category_id' => (int)$target['category_id'],
+        'meta' => ['listing_id' => $targetListingId, 'source_listing_id' => $sourceListingId],
+    ]);
+
     return [
         'ok'           => true,
         'message_user' => 'پیشنهاد معاوضه ارسال شد.',

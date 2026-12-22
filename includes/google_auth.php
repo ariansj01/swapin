@@ -219,6 +219,9 @@ function google_find_or_create_user(array $claims): array {
 
         DB::pdo()->commit();
 
+        require_once __DIR__ . '/behavior.php';
+        behavior_record_business_event('signup', (int)$userId, 'user', (int)$userId);
+
         return [
             'user_id' => $userId,
             'is_new' => true,

@@ -9,6 +9,7 @@ define('UPLOAD_DIR',$root.'/uploads');
 define('MAX_IMAGES',8);
 define('APP_URL','https://fixture.invalid');
 copy(__DIR__.'/../listings/create.php',$root.'/listings/create.php');
+copy(__DIR__.'/../includes/behavior.php',$root.'/includes/behavior.php');
 foreach (['layout','iso','ai_moderation'] as $name) touch("$root/includes/$name.php");
 copy(__DIR__.'/../includes/geo.php',$root.'/includes/geo.php');
 $config = file_get_contents(__DIR__.'/../includes/config.php');
