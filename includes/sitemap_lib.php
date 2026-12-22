@@ -9,9 +9,17 @@ if (!defined('SWAAPIN_SITEMAP_ADS_CHUNK')) {
     define('SWAAPIN_SITEMAP_ADS_CHUNK', 50000);
 }
 
+function swaapin_sitemap_preview(): bool
+{
+    return PHP_SAPI === 'cli' && defined('SWAAPIN_PREVIEW') && SWAAPIN_PREVIEW === true;
+}
+
 /** بارگذاری وابستگی‌ها. config.php بقیهٔ includes لازم را می‌آورد؛ seo.php جدا بارگذاری می‌شود. */
 function swaapin_sitemap_boot(): void
 {
+    if (swaapin_sitemap_preview()) {
+        define('SKIP_SESSION', true);
+    }
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/seo.php';
 }
@@ -85,7 +93,7 @@ function swaapin_sitemap_indexed_paths(): array
 /** ثبت مسیرهای تازه‌واجدشرط به‌عنوان «ایندکس‌شده از تاریخ». */
 function swaapin_sitemap_mark(array $paths): void
 {
-    if ($paths !== [] && function_exists('seo_mark_pages_indexed')) {
+    if (!swaapin_sitemap_preview() && $paths !== [] && function_exists('seo_mark_pages_indexed')) {
         seo_mark_pages_indexed(array_values(array_unique($paths)));
     }
 }

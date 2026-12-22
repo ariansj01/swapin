@@ -24,6 +24,8 @@ jobs:
       - run: |
           node --check src/js/app.js
           php tests/sitemap-inventory.php
+          php tests/wp-local-errors.php
+          python3 tests/seo_inventory_test.py
           bash tests/seo-destinations.sh
           bash tests/deploy-gates.sh
           bash tests/monitor-intake.sh
@@ -74,8 +76,8 @@ jobs:
             git archive origin/main | tar -x -C "$candidate"
             APP_DIR="$candidate" bash "$candidate/tools/seo-static-deploy-gate.sh"
             bash "$candidate/tools/monitoring-deploy-gate.sh" pre
-            bash "$candidate/tools/seo-production-check.sh"
-            bash "$candidate/scripts/check-seo-analytics.sh"
+            "$candidate/tools/seo-production-check.sh" --candidate
+            "$candidate/scripts/check-seo-analytics.sh"
 
             echo "Checking monitoring in target release..."
             git cat-file -e origin/main:api/monitor_client_error.php
@@ -85,7 +87,7 @@ jobs:
             echo "MONITORING_PRE_DEPLOY_PASS"
 
             echo "[2/8] Syncing production with origin/main..."
-            systemctl is-active --quiet swaapin-monitor-health.timer
+            bash "$candidate/tools/check-local-monitor.sh"
             python3 "$candidate/tools/monitor-health.py"
             test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "${{ github.sha }}"
             backup=$(mktemp -d "$HOME/swaapin-backup.XXXXXXXX")
@@ -123,7 +125,12 @@ jobs:
               exit 1
             fi
 
-            sudo cp "$NGINX_SOURCE" "$NGINX_TARGET"
+            python3 tools/blog-release.py "$APP_DIR/blog/wp-content" "$backup"
+            nginx_changed=0
+            if ! cmp -s "$NGINX_SOURCE" "$NGINX_TARGET"; then
+              sudo cp "$NGINX_SOURCE" "$NGINX_TARGET"
+              nginx_changed=1
+            fi
 
             echo "[6/8] Validating Nginx..."
             sudo nginx -t
@@ -132,7 +139,7 @@ jobs:
             sudo systemctl reload php8.4-fpm
             echo "Running SEO static deployment gate..."
             bash "$APP_DIR/tools/seo-static-deploy-gate.sh"
-            sudo systemctl reload nginx
+            if (( nginx_changed )); then sudo systemctl reload nginx; fi
             echo "Running SEO post-deploy critical guard..."
             bash "$APP_DIR/tools/seo-critical-guard.sh"
 
@@ -152,6 +159,8 @@ jobs:
             echo "Running monitoring post-deploy gate..."
             bash "$APP_DIR/tools/monitoring-deploy-gate.sh"
 
+            bash tools/check-local-monitor.sh
+            cmp ops/wordpress/swaapin-local-errors.php blog/wp-content/mu-plugins/swaapin-local-errors.php
             echo "DEPLOY COMPLETED SUCCESSFULLY"
             echo "SEO PRODUCTION GUARD PASSED"
             echo "========================================"

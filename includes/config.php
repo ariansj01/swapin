@@ -2,7 +2,8 @@
 
 // Load environment variables
 require_once __DIR__ . '/load_env.php';
-load_env(__DIR__ . '/../.env');
+define('SWAAPIN_READ_ONLY_PREVIEW', PHP_SAPI === 'cli' && defined('SWAAPIN_PREVIEW') && SWAAPIN_PREVIEW === true);
+load_env(SWAAPIN_READ_ONLY_PREVIEW ? '/var/www/swapin/.env' : __DIR__ . '/../.env');
 
 // ─── Core Configuration ────────────────────────────────────────────────────
 define('APP_NAME',          'سواَپین');
@@ -207,7 +208,7 @@ $shouldMigrate = defined('STDIN')
     || (isset($_GET['migrate']) && $_GET['migrate'] === '1')
     || ($_isDevEnv && mt_rand(1, 20) === 1);
 unset($_isDevEnv);
-if ($shouldMigrate) {
+if ($shouldMigrate && !SWAAPIN_READ_ONLY_PREVIEW) {
     try {
     // Add trade_rating column to reviews table if it doesn't exist
     $reviewColumns = db_table_columns('reviews');
@@ -1601,7 +1602,7 @@ if ($shouldMigrate) {
 }
 
 // Run auto-expire only occasionally (e.g., 1% of requests or via CLI)
-if (defined('STDIN') || mt_rand(1, 100) === 1) {
+if (!SWAAPIN_READ_ONLY_PREVIEW && (defined('STDIN') || mt_rand(1, 100) === 1)) {
     auto_expire_listings();
 }
 
@@ -1703,6 +1704,9 @@ class DB {
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ]);
+            if (SWAAPIN_READ_ONLY_PREVIEW) {
+                self::$pdo->exec('SET SESSION TRANSACTION READ ONLY');
+            }
         }
         return self::$pdo;
     }

@@ -36,7 +36,17 @@ grep -Fq "report('RESOURCE_LOAD_FAILED'" src/js/app.js || fail "Resource reporti
 grep -Fq '/src/js/app.js' includes/layout.php || fail "Layout script missing"
 test -s "$probe" || fail "Independent health check missing"
 case "${1:-post}" in
-  pre) echo MONITORING_PRE_DEPLOY_PASS; exit 0 ;;
+  pre)
+    php tests/error-report-local.php || fail "Error reporting must remain local"
+    for old in tools/monitor-notify.py ops/systemd/swaapin-monitor-notify.service; do
+      [[ ! -e "$old" ]] || fail "Retired notifier in release"
+    done
+    if grep -Ei 'OnFailure=|send[-_]?mail|send-alert|smtp|swaapin-monitor-notify|mail[[:space:]]*\(' \
+        api/monitor_client_error.php tools/monitor-health.py ops/systemd/swaapin-monitor-*; then
+      fail "Outbound alert in local monitoring"
+    fi
+    echo MONITORING_PRE_DEPLOY_PASS
+    exit 0 ;;
   post) ;;
   *) fail "Unknown monitoring gate mode" ;;
 esac

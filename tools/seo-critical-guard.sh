@@ -30,7 +30,9 @@ echo "================================================"
 echo
 echo "[1] NGINX"
 
-NGINX_OUTPUT="$(nginx -t 2>&1)" || {
+nginx_cmd=(/usr/sbin/nginx -t)
+if (( EUID )); then nginx_cmd=(sudo -n "${nginx_cmd[@]}"); fi
+NGINX_OUTPUT="$("${nginx_cmd[@]}" 2>&1)" || {
     echo "$NGINX_OUTPUT"
     fail "nginx -t failed"
 }
@@ -61,7 +63,7 @@ OLD="$BASE/blog/2026/07/21/%D9%85%D8%B9%D8%A7%D9%88%D8%B6%D9%87-%DA%A9%D8%A7%D9%
 NEW="$BASE/blog/%D9%85%D8%B9%D8%A7%D9%88%D8%B6%D9%87-%DA%A9%D8%A7%D9%84%D8%A7-%D8%A8%D8%A7-%DA%A9%D8%A7%D9%84%D8%A7/"
 
 CODE="$(curl -sS -o /dev/null -w '%{http_code}' "$OLD")"
-LOC="$(curl -sSI "$OLD" | awk 'BEGIN{IGNORECASE=1} /^location:/{sub(/\r$/,"",$2); print $2; exit}')"
+LOC="$(curl -sSI "$OLD" | awk 'tolower($1)=="location:"{sub(/\r$/,"",$2); print $2; exit}')"
 
 NORMALIZED_LOC="$(python3 - "$LOC" <<'PYURL'
 import sys
@@ -100,7 +102,7 @@ do
     NEW_CAT="${pair##*|}"
 
     C="$(curl -sS -o /dev/null -w '%{http_code}' "$OLD_CAT")"
-    L="$(curl -sSI "$OLD_CAT" | awk 'BEGIN{IGNORECASE=1} /^location:/{sub(/\r$/,"",$2); print $2; exit}')"
+    L="$(curl -sSI "$OLD_CAT" | awk 'tolower($1)=="location:"{sub(/\r$/,"",$2); print $2; exit}')"
 
     if [ "$C" = "301" ] && [ "$L" = "$NEW_CAT" ]; then
         pass "$OLD_CAT -> $NEW_CAT"
@@ -126,7 +128,7 @@ trap 'rm -f "$SITEMAP"' EXIT
 
 for sm in sitemap-locations.xml sitemap-categories.xml sitemap-brands.xml \
           sitemap-swap.xml sitemap-ads.xml sitemap-shops.xml sitemap-pages.xml; do
-    curl -fsSL "$BASE/$sm" >> "$SITEMAP" || true
+    curl -fsS "$BASE/$sm" >> "$SITEMAP" || fail "Unavailable $sm"
 done
 
 if grep -qE '<loc>https://swaapin\.ir/trades/?</loc>' "$SITEMAP"; then
@@ -147,10 +149,7 @@ while IFS= read -r url; do
         fail "Sitemap URL not 200: $code $url"
     fi
 done < <(
-    for sm in sitemap-locations.xml sitemap-categories.xml sitemap-brands.xml \
-              sitemap-swap.xml sitemap-ads.xml sitemap-shops.xml sitemap-pages.xml; do
-        curl -fsSL "$BASE/$sm" || true
-    done \
+    cat "$SITEMAP" \
       | sed -n 's:.*<loc>\(.*\)</loc>.*:\1:p' \
       | sed 's/&amp;/\&/g' \
       | sort -u
@@ -171,13 +170,25 @@ if command -v wp >/dev/null 2>&1 && [ -d "$BLOG" ]; then
     for plugin in \
         auto-slug-redirect \
         lock-production-permalink \
-        noindex-paginated-archives \
+        swaapin-blog-canonical-fix \
+        swaapin-local-errors \
         swaapin-title-fix
     do
         echo "$MU" | grep -qx "$plugin" \
             && pass "MU plugin active: $plugin" \
             || fail "MU plugin missing: $plugin"
     done
+else
+    fail "WordPress CLI or blog unavailable"
+fi
+
+archive="$BASE/blog/page/2/"
+robots=$(curl -fsS "$archive" | grep -iE '<meta[^>]+name=.robots.' | head -1)
+if [[ $(curl -sS -o /dev/null -w '%{http_code}' "$archive") == 200 && $(canonical_of "$archive") == "$archive" ]] &&
+    grep -Eiq '(^|[^a-z])index, *follow' <<<"$robots" && ! grep -qi noindex <<<"$robots"; then
+    pass "Blog archive is indexable and self-canonical"
+else
+    fail "Unexpected blog archive indexing policy"
 fi
 
 echo

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp"/{tools,includes,listings,ops/nginx,scripts,api,src/js}
-cp --parents sitemap-*.php includes/{layout,seo}.php listings/all.php ops/nginx/swaapin.ir.conf \
+cp --parents sitemap-*.php includes/{layout,seo,support}.php tests/error-report-local.php ops/systemd/swaapin-monitor-* listings/all.php ops/nginx/swaapin.ir.conf \
   tools/*.sh tools/monitor-health.py scripts/check-seo-analytics.sh api/monitor_client_error.php src/js/app.js "$tmp"
 cd "$tmp"
 seo() { APP_DIR="$PWD" bash tools/seo-static-deploy-gate.sh; }
@@ -22,6 +22,8 @@ reject seo sitemap-index.php '/sitemap-pages.xml/d'
 reject seo sitemap-staging.php '2i// sitemap-pages.php'
 reject seo ops/nginx/swaapin.ir.conf '/rewrite .*sitemap-pages.php/d'
 reject seo sitemap-pages.php '/swaapin_sitemap_url/d'
+reject monitor includes/support.php 's/^    notify_admins_in_app($/    notify_admins(/'
+reject monitor tools/monitor-health.py '1iimport smtplib'
 reject monitor src/js/app.js '/SWAAPIN_ERROR_MONITOR_V3/d'
 reject monitor src/js/app.js '/monitor_client_error.php/d'
 reject monitor includes/layout.php '/src\/js\/app.js/d'

@@ -6,10 +6,12 @@
 require_once __DIR__ . '/includes/sitemap_lib.php';
 swaapin_sitemap_boot();
 
-try {
-    swaapin_ensure_location_tree();
-} catch (Throwable $e) {
-    swapin_debug_log('sitemap_locations_tree_skip', ['msg' => $e->getMessage()]);
+if (!swaapin_sitemap_preview()) {
+    try {
+        swaapin_ensure_location_tree();
+    } catch (Throwable $e) {
+        swapin_debug_log('sitemap_locations_tree_skip', ['msg' => $e->getMessage()]);
+    }
 }
 
 $base    = rtrim(APP_URL, '/');

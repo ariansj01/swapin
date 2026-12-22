@@ -3,8 +3,11 @@
 Keep deployment serialized. Record the Actions run, main SHA, server HEAD,
 web service state and the previous release archive before synchronization.
 Check both SEO guards and the private probe before moving the working tree.
-A failed guard blocks publication. If the running site already fails a guard,
-keep the PR open until the remediation can be validated under the release policy.
+Before synchronization, the SEO guard renders category and location XML with
+the release code and current inventory. For each removed URL it requires a live
+200 response, a self-canonical URL, noindex, a zero count and the empty state.
+The post-release guard reads the published XML directly. Both checks block
+on failure. A new customer listing during validation requires a fresh check.
 
 ## Monitoring
 
@@ -17,6 +20,10 @@ uses DynamicUser and a reviewed copy of tools/monitoring-deploy-gate.sh at
 Keep failure reporting in the system journal. Check the probe as deploy and
 verify the live health unit before enabling the timer. The local collector must
 only record events in SQLite. Retain historical data during upgrades.
+The local-only gate rejects pending deliveries, network-capable collectors,
+failure hooks and the retired sender. Keep ordinary site mail independent.
+The blog step checks the reviewed widget digest and backs up the old file
+before patching. Review changed plugin versions before release.
 Complete server outages need an external check.
 
 ## Recovery

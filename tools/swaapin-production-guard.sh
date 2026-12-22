@@ -46,11 +46,7 @@ echo "=============================="
 echo ""
 echo "[1] NGINX"
 
-if command -v nginx &> /dev/null; then
-    nginx -t
-else
-    echo "nginx: command not found — skipping nginx syntax check (optional)"
-fi
+if (( EUID )); then sudo -n /usr/sbin/nginx -t; else nginx -t; fi
 
 
 echo ""
@@ -61,7 +57,7 @@ find \
 "$ROOT/api" \
 "$ROOT/includes" \
 "$ROOT/listings" \
-"$ROOT/*.php" \
+"$ROOT"/*.php \
 -type f \
 -name "*.php" \
 -print0 2>/dev/null \

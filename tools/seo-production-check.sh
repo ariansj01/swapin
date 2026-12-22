@@ -3,6 +3,22 @@
 set -u
 
 BASE="https://swaapin.ir"
+preview=''
+if [[ "${1:-}" == --candidate ]]; then
+    preview=$(mktemp -d) || exit 1
+    trap 'rm -rf "$preview"' EXIT
+    python3 "$(dirname "$0")/seo-inventory-check.py" "$preview" || exit 1
+elif [[ $# != 0 ]]; then
+    exit 2
+fi
+
+inventory_xml() {
+    if [[ -n "$preview" ]]; then
+        cat "$preview/$1.xml"
+    else
+        curl --max-time 30 -fsS "$BASE/sitemap-$1.xml"
+    fi
+}
 FAILURES=0
 CHECKS=0
 
@@ -474,10 +490,13 @@ done
 
 info "Checking every URL emitted by Swaapin sitemaps..."
 
+cats_xml=$(inventory_xml categories) || exit 1
+locations_xml=$(inventory_xml locations) || exit 1
+[[ "$cats_xml" == *"<loc>"* && "$locations_xml" == *"<loc>"* ]] || exit 1
 mapfile -t sitemap_urls < <(
     {
-        curl -sS "$BASE/sitemap-locations.xml"
-        curl -sS "$BASE/sitemap-categories.xml"
+        printf '%s\n' "$locations_xml"
+        printf '%s\n' "$cats_xml"
         curl -sS "$BASE/sitemap-brands.xml"
         curl -sS "$BASE/sitemap-swap.xml"
         curl -sS "$BASE/sitemap-ads.xml"
@@ -566,7 +585,7 @@ fi
 # --------------------------------------------------
 # 8d. مقصدهای تأییدشده باید در sitemap-categories.xml حاضر باشند
 # --------------------------------------------------
-cats_xml=$(curl -sS "$BASE/sitemap-categories.xml")
+
 
 for dest in building-materials shoes jewellery bicycles; do
     target="$BASE/iran/$dest"
