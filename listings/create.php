@@ -414,11 +414,6 @@ if ($storeMode) {
 
     <!-- Step Content Card -->
     <div class="wizard-card">
-      <div class="wizard-draft-notice" id="wz-draft-notice" style="display:none">
-        <i class="bi bi-clock-history"></i>
-        <span>پیش‌نویس قبلی شما بازیابی شد. توجه: تصاویر ذخیره نمی‌شوند و باید دوباره انتخاب شوند.</span>
-        <button type="button" class="wizard-draft-notice__clear" id="wz-draft-clear">حذف پیش‌نویس</button>
-      </div>
       <form method="POST" id="wizard-form" enctype="multipart/form-data">
         <?= csrf_field() ?>
         <input type="hidden" name="attach_club" value="<?= (int)$attachClub ?>">
@@ -635,24 +630,23 @@ if ($storeMode) {
 
           <!-- مسیر معاوضه / فروش یا معاوضه -->
           <div id="wz-swap-block" style="display:none">
-            <h2 class="wizard-step-title">به دنبال چه چیزی هستید؟</h2>
-            <p class="wizard-step-subtitle">دسته کالایی که قصد دریافت آن را دارید انتخاب کنید.</p>
+            <h2 class="wizard-step-title">اطلاعات کالای مورد نیاز شما</h2>
 
-            <div class="wizard-form-group">
-              <label class="wizard-form-label" for="want-cat-pick-trigger">دسته‌بندی کالای موردنظر <span style="color:var(--danger)">*</span></label>
-              <?= render_wizard_category_picker((int)($vals['want_category_id'] ?? 0), true, 'want_category_id', 'want-cat-pick') ?>
-              <p class="form-hint" style="margin-top: 8px; font-size: 0.75rem; color: var(--text-muted);">
-                انتخاب دقیق دسته‌بندی به ما کمک می‌کند آگهی شما را به افراد مناسب‌تری نشان دهیم.
-              </p>
-              <?php if (isset($errors['want_category_id'])): ?>
-              <div class="invalid-feedback" style="display:block"><?= h($errors['want_category_id']) ?></div>
-              <?php endif; ?>
-            </div>
+            <p class="wizard-form-label" style="margin-bottom:10px">توضیحات و دسته‌بندی</p>
+            <div class="wizard-form-row">
+              <div class="wizard-form-group">
+                <label class="wizard-form-label" for="wz-want-desc">توضیحات</label>
+                <textarea name="want_description" id="wz-want-desc" class="wizard-form-textarea" rows="4"
+                          placeholder="مثلا فقط آیفون ۱۵ پرو تمیز با سلامت باتری بالای ۹۰ درصد…"><?= h($vals['want_description']) ?></textarea>
+              </div>
 
-            <div class="wizard-form-group">
-              <label class="wizard-form-label" for="wz-want-desc">توضیحات کالای درخواستی</label>
-              <textarea name="want_description" id="wz-want-desc" class="wizard-form-textarea" rows="4"
-                        placeholder="مثلا فقط آیفون ۱۵ پرو تمیز با سلامت باتری بالای ۹۰ درصد…"><?= h($vals['want_description']) ?></textarea>
+              <div class="wizard-form-group">
+                <label class="wizard-form-label">دسته‌بندی <span style="color:var(--danger)">*</span></label>
+                <?= render_wizard_category_picker((int)($vals['want_category_id'] ?? 0), true, 'want_category_id', 'want-cat-pick') ?>
+                <?php if (isset($errors['want_category_id'])): ?>
+                <div class="invalid-feedback" style="display:block"><?= h($errors['want_category_id']) ?></div>
+                <?php endif; ?>
+              </div>
             </div>
 
             <div class="price-estimate-card" id="wz-swap-ai-card"<?= $suggestedValue > 0 ? '' : ' hidden' ?>>
@@ -678,10 +672,6 @@ if ($storeMode) {
               <input type="text" id="wz-custom-price" class="wizard-form-input"
                      placeholder="مثلاً ۲۵٬۰۰۰٬۰۰۰ تومان — اگر خالی بگذارید قیمت پیشنهادی سیستم ثبت می‌شود"
                      value="<?= $vals['custom_value'] > 0 ? h(number_format($vals['custom_value'])) : '' ?>">
-              <p class="price-estimate-note" style="margin-top: var(--wizard-gap)">
-                <i class="bi bi-info-circle" style="color:var(--primary)"></i>
-                این قیمت صرفاً برای محاسبه ارزش معاوضه و اختلاف قیمت شما با طرف مقابل است؛ «قیمت خرید نقدی» نیست.
-              </p>
             </div>
           </div>
         </div>
@@ -879,8 +869,6 @@ body.cat-modal-open { overflow: hidden; }
 <script>
 const STORE_MODE = <?= $storeMode ? 'true' : 'false' ?>;
 const IS_GUEST = <?= $isGuest ? 'true' : 'false' ?>;
-const DRAFT_KEY = <?= json_encode('swaapin_listing_draft_' . ($user ? 'u' . (int)$user['id'] : 'guest')) ?>;
-const DRAFT_KEY_GUEST = 'swaapin_listing_draft_guest';
 const SWAAPIN_SUBCATS = <?= json_encode($subcatMap ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 const SWAAPIN_CAT_SCHEMA = <?= json_encode(category_detail_schema(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 const BRAND_CATEGORIES = new Set(<?= json_encode($brandCategories) ?>);
@@ -1173,8 +1161,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSubcategorySelect();
   initPriceInputs();
   initWizardSubmit();
-  restoreWizardDraft();
-  initWizardDraftAutosave();
+  restorePendingListing();
   applyDealType();
 });
 
@@ -1619,7 +1606,7 @@ function initAiImproveButtons() {
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       if (IS_GUEST) {
-        showWizardError('برای بهبود متن با هوش مصنوعی وارد شوید. می‌توانید ثبت دستی را ادامه دهید.');
+        showToast('برای استفاده از دستیار هوش مصنوعی باید وارد حساب کاربری شوید.', 'info');
         return;
       }
       const field = btn.getAttribute('data-ai-improve');
@@ -1752,34 +1739,25 @@ function readWizardDraft() {
   return data;
 }
 
-function saveWizardDraft() {
+// ── تداوم داده پس از ورود ─────────────────────────────────────────────────
+// بخش پیش‌نویس (ذخیره پایدار) غیرفعال است. فقط برای اینکه کاربر مهمان پس از
+// ورود، اطلاعات و مرحله‌ی فعلی را از دست ندهد، داده به‌صورت موقت در sessionStorage
+// نگه داشته و بلافاصله پس از بازگشت بازیابی می‌شود.
+const PENDING_KEY = 'swaapin_listing_pending';
+
+function savePendingListing() {
   const data = readWizardDraft();
   if (!data) return;
   try {
+    data._step = currentStep;
     data._ts = Date.now();
-    localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+    sessionStorage.setItem(PENDING_KEY, JSON.stringify(data));
   } catch (e) {}
 }
 
-function clearWizardDraft() {
-  try {
-    localStorage.removeItem(DRAFT_KEY);
-    if (DRAFT_KEY !== DRAFT_KEY_GUEST) localStorage.removeItem(DRAFT_KEY_GUEST);
-  } catch (e) {}
-  const notice = document.getElementById('wz-draft-notice');
-  if (notice) notice.style.display = 'none';
-}
-
-function readStoredDraft() {
+function readPendingListing() {
   let raw = null;
-  try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) {}
-  // کاربر مهمان که پس از ورود به همین صفحه بازگشته: پیش‌نویس مهمان را به حساب کاربر منتقل کن
-  if (!raw && DRAFT_KEY !== DRAFT_KEY_GUEST) {
-    try {
-      raw = localStorage.getItem(DRAFT_KEY_GUEST);
-      if (raw) localStorage.removeItem(DRAFT_KEY_GUEST);
-    } catch (e) {}
-  }
+  try { raw = sessionStorage.getItem(PENDING_KEY); } catch (e) {}
   if (!raw) return null;
   try {
     const data = JSON.parse(raw);
@@ -1787,9 +1765,14 @@ function readStoredDraft() {
   } catch (e) { return null; }
 }
 
-function restoreWizardDraft() {
-  const data = readStoredDraft();
+function clearPendingListing() {
+  try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+}
+
+function restorePendingListing() {
+  const data = readPendingListing();
   if (!data) return;
+  clearPendingListing();
 
   const form = document.getElementById('wizard-form');
   if (!form) return;
@@ -1837,29 +1820,11 @@ function restoreWizardDraft() {
     if (el) el.dispatchEvent(new Event('input', { bubbles: true }));
   });
 
-  updateButtons();
   applyDealType();
 
-  const notice = document.getElementById('wz-draft-notice');
-  if (notice) notice.style.display = '';
-}
-
-function initWizardDraftAutosave() {
-  const form = document.getElementById('wizard-form');
-  if (!form) return;
-
-  let timer = null;
-  const schedule = () => {
-    clearTimeout(timer);
-    timer = setTimeout(saveWizardDraft, 800);
-  };
-  form.addEventListener('input', schedule, true);
-  form.addEventListener('change', schedule, true);
-
-  document.getElementById('wz-draft-clear')?.addEventListener('click', () => {
-    clearWizardDraft();
-    if (typeof showToast === 'function') showToast('پیش‌نویس حذف شد.', 'success');
-  });
+  // بازگشت به همان مرحله‌ای که کاربر مهمان در آن بود
+  const step = parseInt(data._step || '1', 10);
+  if (step > 1) goToStep(step);
 }
 
 function initWizardSubmit() {
@@ -1883,7 +1848,7 @@ function initWizardSubmit() {
     // مهمان: پیش از انتشار باید وارد حساب کاربری شود؛ داده‌های فرم حفظ می‌شود
     if (IS_GUEST) {
       e.preventDefault();
-      saveWizardDraft();
+      savePendingListing();
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px"></span> انتقال به صفحه ورود…';
@@ -1916,21 +1881,11 @@ function showWizardError(msg) {
   alert(msg);
 }
 
-function validateCurrentStepWithMessage() {
-  const stepMessages = {
-    1: 'هدف آگهی را انتخاب کنید.',
-    2: 'عنوان و توضیحات، تصاویر، دسته‌بندی، زیردسته، شهر و موقعیت جغرافیایی را کامل کنید.',
-    3: 'برند و مدل (در صورت وجود) و جزئیات لازم کالا را کامل کنید.',
-    4: 'اطلاعات معامله (قیمت یا کالای موردنظر) را کامل کنید.',
-    5: 'قبل از انتشار آگهی، اطلاعات را بررسی کنید.'
-  };
-
-  if (!validateCurrentStep()) {
-    showWizardError(stepMessages[currentStep] || 'لطفاً اطلاعات را کامل کنید.');
-    return false;
-  }
-
-  return true;
+function clearWizardFieldErrors() {
+  const root = document.getElementById('step-' + currentStep);
+  if (!root) return;
+  root.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+  root.querySelectorAll('.wizard-field-error').forEach(el => el.remove());
 }
 
 function validateCurrentStep(step = currentStep) {
@@ -1951,11 +1906,9 @@ function validateCurrentStep(step = currentStep) {
       return [...title].length >= 5 && [...title].length <= 200 && [...desc].length >= 20 &&
         hasImage && Number(catId) > 0 && Number(subId) > 0 && !!city && Number(lat) >= 24 && Number(lat) <= 40.5 &&
         Number(lng) >= 44 && Number(lng) <= 64 && !!neighborhood && [...neighborhood].length <= 120;
-
     }
 
     case 3: {
-      // برند/مدل در همین مرحله نمایش داده می‌شوند؛ پس اعتبارسنجی هم اینجاست.
       if (typeof window.swaapinCatalogValid === 'function' && !window.swaapinCatalogValid()) return false;
       const schema = currentDetailsSchema();
       for (const f of schema) {
@@ -1981,16 +1934,134 @@ function validateCurrentStep(step = currentStep) {
       return true;
     }
 
-    case 5:
-      return true;
-
     default:
       return true;
   }
 }
 
+function markGroupError(groupEl, msg, alsoInvalidEl) {
+  const host = groupEl || alsoInvalidEl;
+  if (!host) return;
+  if (groupEl) groupEl.classList.add('is-invalid');
+  if (alsoInvalidEl && alsoInvalidEl !== groupEl) alsoInvalidEl.classList.add('is-invalid');
+  if (host.querySelector && host.querySelector('.wizard-field-error')) return;
+  const err = document.createElement('div');
+  err.className = 'invalid-feedback wizard-field-error';
+  err.style.cssText = 'display:block;margin-top:6px';
+  err.textContent = msg;
+  host.appendChild(err);
+}
+
+// هر فیلد مشکل‌دار را با پیام دقیق مشخص می‌کند تا کاربر بفهمد چه چیزی را باید اصلاح کند.
+function collectStepErrors() {
+  const errs = [];
+  const add = (el, msg, groupEl) => {
+    const group = groupEl || (el && el.closest ? el.closest('.wizard-form-group') : null);
+    errs.push({ el, group, msg });
+  };
+
+  switch (currentStep) {
+    case 1: {
+      if (!STORE_MODE && !getDealType()) {
+        const sw = document.querySelector('#step-1 .listing-mode-switch');
+        add(sw, 'هدف آگهی را انتخاب کنید.', sw);
+      }
+      break;
+    }
+
+    case 2: {
+      const title = document.getElementById('wz-title');
+      const titleLen = title ? [...title.value.trim()].length : 0;
+      if (!title || titleLen < 5) add(title, 'عنوان باید حداقل ۵ کاراکتر باشد.');
+      else if (titleLen > 200) add(title, 'عنوان نباید بیشتر از ۲۰۰ کاراکتر باشد.');
+      const desc = document.getElementById('wz-desc');
+      if (!desc || desc.value.trim().length < 20) add(desc, 'توضیحات باید حداقل ۲۰ کاراکتر باشد.');
+      if (uploadedFiles.filter(Boolean).length === 0) {
+        const zone = document.getElementById('wz-upload-zone');
+        add(zone, 'حداقل یک تصویر انتخاب کنید.', zone && zone.closest('.wizard-form-group'));
+      }
+      const catId = document.getElementById('cat-pick-hidden')?.value || '';
+      const catTrigger = document.getElementById('cat-pick-trigger');
+      if (!catId) add(catTrigger, 'دسته‌بندی را انتخاب کنید.', catTrigger && catTrigger.closest('.wizard-form-group'));
+      const subSel = document.getElementById('wz-subcategory');
+      if (catId && subSel && !subSel.value) add(subSel, 'زیردسته را انتخاب کنید.');
+      const city = document.getElementById('wz-city');
+      if (!city || !city.value.trim()) add(city, 'شهر را انتخاب کنید.');
+      const lat = (document.getElementById('wz-latitude')?.value || '').trim();
+      const lng = (document.getElementById('wz-longitude')?.value || '').trim();
+      if (!lat || !lng) {
+        const picker = document.querySelector('#step-2 .listing-location-picker');
+        add(picker, 'موقعیت دقیق را روی نقشه مشخص کنید.', picker);
+      } else if (Number(lat) < 24 || Number(lat) > 40.5 || Number(lng) < 44 || Number(lng) > 64) {
+        const picker = document.querySelector('#step-2 .listing-location-picker');
+        add(picker, 'موقعیت انتخاب‌شده خارج از محدوده مجاز است.', picker);
+      }
+      const nb = (document.getElementById('wz-neighborhood-hidden')?.value
+        || document.getElementById('wz-neighborhood')?.value
+        || document.getElementById('wz-neighborhood-text')?.value || '').trim();
+      const nbGroup = document.querySelector('#step-2 .listing-location-picker__neighborhood');
+      if (!nb) {
+        add(document.getElementById('wz-neighborhood'), 'محله را انتخاب کنید.', nbGroup);
+      } else if ([...nb].length > 120) {
+        add(document.getElementById('wz-neighborhood'), 'نام محله نباید بیشتر از ۱۲۰ کاراکتر باشد.', nbGroup);
+      }
+      break;
+    }
+
+    case 3: {
+      if (typeof window.swaapinCatalogValid === 'function' && !window.swaapinCatalogValid()) {
+        const cp = document.getElementById('catalog-picker');
+        add(document.getElementById('catalog-brand'), 'برند و مدل را کامل کنید.', cp);
+      }
+      currentDetailsSchema().forEach((f) => {
+        if (!f.required) return;
+        const el = document.getElementById('cf_' + f.key);
+        if (!el || !String(el.value || '').trim()) add(el, 'این فیلد الزامی است.');
+      });
+      break;
+    }
+
+    case 4: {
+      const mode = STORE_MODE ? 'both' : getDealType();
+      const needSell = (mode === 'sell' || mode === 'both');
+      const needSwap = (mode === 'swap' || mode === 'both');
+      if (needSell) {
+        const sp = document.getElementById('wz-sell-price');
+        if (!sp || !(parseFloat(sp.value || '0') > 0)) {
+          add(sp, 'قیمت فروش را وارد کنید.');
+        } else if (!sp.validity.valid) {
+          add(sp, 'قیمت فروش وارد‌شده معتبر نیست.');
+        }
+      }
+      if (needSwap) {
+        const wt = document.getElementById('want-cat-pick-trigger');
+        const wantCatId = document.getElementById('want-cat-pick-hidden')?.value || '';
+        if (!wantCatId) add(wt, 'دسته‌بندی کالای موردنظر را انتخاب کنید.', wt && wt.closest('.wizard-form-group'));
+      }
+      break;
+    }
+  }
+
+  return errs;
+}
+
+function validateCurrentStepWithMessage() {
+  clearWizardFieldErrors();
+  const errs = collectStepErrors();
+  if (!errs.length) return true;
+
+  errs.forEach((e) => markGroupError(e.group, e.msg, e.el));
+
+  const first = document.querySelector('#step-' + currentStep + ' .is-invalid');
+  if (first && first.scrollIntoView) {
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return false;
+}
+
 function goToStep(step) {
   if (step < 1 || step > totalSteps) return;
+  clearWizardFieldErrors();
   const prevStep = currentStep;
 
   if (step === 2) {
@@ -2072,9 +2143,6 @@ function updateButtons() {
     nextBtn.style.display = 'inline-block';
     submitBtn.style.display = 'none';
   }
-
-  // Disable next if current invalid
-  nextBtn.disabled = !validateCurrentStep();
 }
 
 function populateReview() {
