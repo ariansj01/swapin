@@ -551,18 +551,18 @@ if ($storeMode) {
           <!-- برند / مدل / تیپ از فهرست (سند معماری سئو — بخش ۱ و ۲) -->
           <div class="wizard-form-group" id="catalog-picker" style="display:none">
             <label class="wizard-form-label" for="catalog-brand">برند *</label>
-            <select name="catalog_brand" id="catalog-brand" class="wizard-form-select">
-              <option value="">انتخاب برند…</option>
-            </select>
+            <input type="text" name="catalog_brand" id="catalog-brand" class="wizard-form-input"
+                   list="catalog-brand-list" autocomplete="off" placeholder="انتخاب کنید یا برند را تایپ کنید…">
+            <datalist id="catalog-brand-list"></datalist>
             <label class="wizard-form-label" for="catalog-model" style="margin-top:10px">مدل *</label>
-            <select name="catalog_model" id="catalog-model" class="wizard-form-select" disabled>
-              <option value="">انتخاب مدل…</option>
-            </select>
+            <input type="text" name="catalog_model" id="catalog-model" class="wizard-form-input"
+                   list="catalog-model-list" autocomplete="off" placeholder="انتخاب کنید یا مدل را تایپ کنید…">
+            <datalist id="catalog-model-list"></datalist>
             <div id="catalog-trim-wrap" style="display:none">
               <label class="wizard-form-label" for="catalog-trim" style="margin-top:10px">تیپ</label>
-              <select name="catalog_trim" id="catalog-trim" class="wizard-form-select" disabled>
-                <option value="">انتخاب تیپ…</option>
-              </select>
+              <input type="text" name="catalog_trim" id="catalog-trim" class="wizard-form-input"
+                     list="catalog-trim-list" autocomplete="off" placeholder="انتخاب کنید یا تیپ را تایپ کنید…">
+              <datalist id="catalog-trim-list"></datalist>
             </div>
           </div>
           <div id="wz-cat-fields" class="wz-cat-fields"></div>
@@ -1433,41 +1433,47 @@ function initInfoFields() {
 function initCatalogPicker() {
   const catHidden = document.getElementById('cat-pick-hidden');
   const wrap = document.getElementById('catalog-picker');
-  const brandSel = document.getElementById('catalog-brand');
-  const modelSel = document.getElementById('catalog-model');
+  const brandInput = document.getElementById('catalog-brand');
+  const modelInput = document.getElementById('catalog-model');
   const trimWrap = document.getElementById('catalog-trim-wrap');
-  const trimSel = document.getElementById('catalog-trim');
-  if (!catHidden || !wrap || !brandSel || !modelSel) return;
+  const trimInput = document.getElementById('catalog-trim');
+  if (!catHidden || !wrap || !brandInput || !modelInput) return;
 
   const baseUrl = (document.querySelector('meta[name="app-url"]')?.content || '').replace(/\/$/, '') + '/api/catalog.php';
 
-  function fillSelect(sel, items, placeholder) {
-    sel.innerHTML = '';
-    const first = document.createElement('option');
-    first.value = '';
-    first.textContent = placeholder;
-    sel.appendChild(first);
+  // نقشهٔ «نام → شناسه» برای واکشی مدل‌های همان برند و تیپ‌های همان مدل.
+  // مقدارِ فیلدها «نام» است تا کاربر بتواند به‌جای انتخاب، مقدار دلخواه تایپ کند.
+  const brandIds = {};
+  const modelIds = {};
+
+  function fillDatalist(input, items) {
+    const list = document.getElementById(input.getAttribute('list'));
+    if (!list) return;
+    list.innerHTML = '';
     items.forEach((it) => {
       const opt = document.createElement('option');
-      opt.value = String(it.id);
-      opt.textContent = String(it.name);
-      sel.appendChild(opt);
+      opt.value = String(it.name);
+      list.appendChild(opt);
     });
   }
 
-  function hideTrim() {
-    if (!trimSel || !trimWrap) return;
-    trimSel.value = '';
-    trimSel.disabled = true;
-    trimSel.innerHTML = '<option value="">انتخاب تیپ…</option>';
-    trimWrap.style.display = 'none';
+  // تیپ فقط زمانی نمایش داده می‌شود که برای مدل مقدار وارد شده باشد (انتخاب یا تایپ).
+  function updateTrim() {
+    if (!trimInput || !trimWrap) return;
+    const hasModel = (modelInput.value || '').trim() !== '';
+    trimWrap.style.display = hasModel ? '' : 'none';
+    trimInput.disabled = !hasModel;
+    if (!hasModel) {
+      trimInput.value = '';
+      fillDatalist(trimInput, []);
+    }
   }
 
   function resetModels() {
-    modelSel.value = '';
-    modelSel.disabled = true;
-    modelSel.innerHTML = '<option value="">انتخاب مدل…</option>';
-    hideTrim();
+    modelInput.value = '';
+    fillDatalist(modelInput, []);
+    fillDatalist(trimInput, []);
+    updateTrim();
   }
 
   async function fetchCatalog(query) {
@@ -1486,7 +1492,7 @@ function initCatalogPicker() {
       updateButtons();
       return;
     }
-    brandSel.value = '';
+    brandInput.value = '';
     resetModels();
     loadedCatId = 0;
     if (!catId) {
@@ -1502,7 +1508,9 @@ function initCatalogPicker() {
         updateButtons();
         return;
       }
-      fillSelect(brandSel, brands, 'انتخاب برند…');
+      Object.keys(brandIds).forEach((k) => delete brandIds[k]);
+      brands.forEach((b) => { brandIds[String(b.name)] = String(b.id); });
+      fillDatalist(brandInput, brands);
       wrap.style.display = '';
       loadedCatId = catId;
     } catch (e) {
@@ -1513,17 +1521,22 @@ function initCatalogPicker() {
 
   async function loadModels() {
     const catId = parseInt(catHidden.value || '0', 10);
-    const brandId = parseInt(brandSel.value || '0', 10);
-    resetModels();
+    const brandId = brandIds[(brandInput.value || '').trim()] || 0;
+    modelInput.value = '';
+    fillDatalist(modelInput, []);
+    fillDatalist(trimInput, []);
+    updateTrim();
     if (!catId || !brandId) {
+      // برندِ تایپ‌شده در فهرست نبود؛ مدل را دستی وارد می‌کند.
       updateButtons();
       return;
     }
     try {
       const data = await fetchCatalog('?cat=' + encodeURIComponent(catId) + '&brand=' + encodeURIComponent(brandId));
       const models = data.models || [];
-      fillSelect(modelSel, models, models.length ? 'انتخاب مدل…' : 'مدلی ثبت نشده');
-      modelSel.disabled = models.length === 0;
+      Object.keys(modelIds).forEach((k) => delete modelIds[k]);
+      models.forEach((m) => { modelIds[String(m.name)] = String(m.id); });
+      fillDatalist(modelInput, models);
     } catch (e) {
     }
     updateButtons();
@@ -1531,21 +1544,17 @@ function initCatalogPicker() {
 
   async function loadTrims() {
     const catId = parseInt(catHidden.value || '0', 10);
-    const brandId = parseInt(brandSel.value || '0', 10);
-    const modelId = parseInt(modelSel.value || '0', 10);
-    hideTrim();
-    if (!catId || !brandId || !modelId || !trimSel || !trimWrap) {
+    const brandId = brandIds[(brandInput.value || '').trim()] || 0;
+    const modelId = modelIds[(modelInput.value || '').trim()] || 0;
+    fillDatalist(trimInput, []);
+    updateTrim();
+    if (!catId || !brandId || !modelId) {
       updateButtons();
       return;
     }
     try {
       const data = await fetchCatalog('?cat=' + encodeURIComponent(catId) + '&brand=' + encodeURIComponent(brandId) + '&model=' + encodeURIComponent(modelId));
-      const trims = data.trims || [];
-      if (trims.length) {
-        fillSelect(trimSel, trims, 'انتخاب تیپ…');
-        trimSel.disabled = false;
-        trimWrap.style.display = '';
-      }
+      fillDatalist(trimInput, data.trims || []);
     } catch (e) {
     }
     updateButtons();
@@ -1553,15 +1562,16 @@ function initCatalogPicker() {
 
   window.swaapinCatalogValid = () => {
     if (wrap.style.display === 'none') return true;
-    return !!brandSel.value && !!modelSel.value;
+    // برند و مدل الزامی‌اند؛ کاربر می‌تواند از فهرست انتخاب یا خودش تایپ کند.
+    return (brandInput.value || '').trim() !== '' && (modelInput.value || '').trim() !== '';
   };
 
   // هنگام ورود به مرحله ۳ (محل نمایش انتخاب‌گر) فهرست برندها را تضمین می‌کنیم.
   window.swaapinCatalogEnsure = () => loadBrands(false);
 
   catHidden.addEventListener('change', () => loadBrands(true));
-  brandSel.addEventListener('change', loadModels);
-  modelSel.addEventListener('change', loadTrims);
+  brandInput.addEventListener('change', loadModels);
+  modelInput.addEventListener('change', loadTrims);
 
   // فرم پس از خطا دوباره رندر شده و دسته از قبل انتخاب است
   if (parseInt(catHidden.value || '0', 10) > 0) {
