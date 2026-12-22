@@ -7,6 +7,46 @@ function getCsrfToken() {
   return document.querySelector('meta[name="csrf-token"]')?.content || '';
 }
 
+/**
+ * جای‌گذاری توکن تازه در متا و همهٔ ورودی‌های مخفی فرم‌ها.
+ */
+function applyCsrfToken(token) {
+  if (!token) return;
+  const meta = document.querySelector('meta[name="csrf-token"]');
+  if (meta) meta.setAttribute('content', token);
+  document.querySelectorAll('input[name="_csrf"]').forEach((el) => {
+    el.value = token;
+  });
+}
+
+/**
+ * توکن CSRF را برای «سشن جاری» از سرور می‌گیرد و در صفحه جای‌گذاری می‌کند.
+ * صفحه ممکن است از کش سرو شده باشد یا سشن بین بارگذاری و درخواست عوض شده
+ * باشد؛ در این حالت توکن متا کهنه است و همهٔ درخواست‌های AJAX با
+ * csrf_invalid شکست می‌خورند. این تابع آن ناسازگاری را پیش از ارسال رفع می‌کند.
+ */
+let csrfRefreshPromise = null;
+function swaapinRefreshCsrf() {
+  if (csrfRefreshPromise) return csrfRefreshPromise;
+  const base = (typeof getAppUrl === 'function') ? getAppUrl() : '';
+  if (!base) return Promise.resolve('');
+  csrfRefreshPromise = fetch(base + '/api/csrf.php', {
+    method: 'GET',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers: { 'Accept': 'application/json' },
+  })
+    .then((r) => r.json())
+    .then((d) => {
+      const token = (d && d.ok && d.token) ? String(d.token) : '';
+      applyCsrfToken(token);
+      return token;
+    })
+    .catch(() => '')
+    .finally(() => { csrfRefreshPromise = null; });
+  return csrfRefreshPromise;
+}
+
 function withCsrfHeaders(headers = {}) {
   const token = getCsrfToken();
   if (token) {
@@ -222,16 +262,39 @@ async function swaapinProviderChatOnce(provider, messages, temperature, maxToken
   return { content: content, provider: provider.id };
 }
 
+/**
+ * خطای گذرا (شبکه/تایم‌اوت یا ۵xx/۴۲۹) یک‌بار قابل تلاش دوباره است؛
+ * خطای غیرگذرا (مثل ۴۰۰/۴۰۱) بلافاصله به پراوایدر بعدی می‌رود.
+ */
+function swaapinIsRetriableAiError(err) {
+  const msg = String((err && err.message) || err || '');
+  const httpMatch = msg.match(/_http_(\d+)$/);
+  if (httpMatch) {
+    const code = parseInt(httpMatch[1], 10);
+    return code === 429 || code >= 500;
+  }
+  // خطای شبکه/تایم‌اوت fetch هیچ کد HTTP ندارد
+  return true;
+}
+
 async function swaapinBrowserCompleteChat(prepare, appUrl) {
   const providers = Array.isArray(prepare.providers) ? prepare.providers : [];
   const messages = prepare.messages || [];
   const temperature = Number(prepare.temperature) || 0.35;
   const maxTokens = Number(prepare.max_tokens) || 1200;
+  const maxAttempts = 3; // ۱ تلاش اول + ۲ تلاش دوباره برای خطاهای گذرا
   for (let i = 0; i < providers.length; i++) {
-    try {
-      return await swaapinProviderChatOnce(providers[i], messages, temperature, maxTokens, appUrl);
-    } catch (_e) {
-      /* next provider — request is from the visitor IP */
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      try {
+        return await swaapinProviderChatOnce(providers[i], messages, temperature, maxTokens, appUrl);
+      } catch (e) {
+        const isLastAttempt = attempt === maxAttempts - 1;
+        if (isLastAttempt || !swaapinIsRetriableAiError(e)) {
+          break; // پراوایدر بعدی — درخواست از IP بازدیدکننده است
+        }
+        // عقب‌نشینی نمایی کوتاه تا سرویس گرم شود
+        await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
+      }
     }
   }
   return null;
@@ -411,6 +474,7 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
     }
   }
 
+  await swaapinRefreshCsrf();
   appendCsrf(formData);
   const res = await fetch(appUrl + '/api/ai_valuate.php', {
     method: 'POST',
@@ -462,6 +526,7 @@ async function swaapinAiChatFromBrowser(appUrl, message, history) {
   const fd = new FormData();
   fd.append('message', message);
   fd.append('history', JSON.stringify(history || []));
+  await swaapinRefreshCsrf();
   appendCsrf(fd);
   const res = await fetch(appUrl + '/api/ai_chat.php', {
     method: 'POST',
@@ -510,6 +575,7 @@ async function swaapinAiChatFromBrowser(appUrl, message, history) {
  * Returns the improved text string.
  */
 async function swaapinAiImproveTextFromBrowser(appUrl, formData) {
+  await swaapinRefreshCsrf();
   appendCsrf(formData);
   const res = await fetch(appUrl + '/api/ai_improve_text.php', {
     method: 'POST',
@@ -559,6 +625,7 @@ async function swaapinAiImproveTextFromBrowser(appUrl, formData) {
  * Returns a map of { fieldKey: value } extracted from the listing title/description.
  */
 async function swaapinAiFillDetailsFromBrowser(appUrl, formData) {
+  await swaapinRefreshCsrf();
   appendCsrf(formData);
   const res = await fetch(appUrl + '/api/ai_fill_details.php', {
     method: 'POST',
@@ -2601,6 +2668,9 @@ initScrollReset();
 document.addEventListener('DOMContentLoaded', () => {
   // Global forced navigation handler (data-navigate) — register ASAP (before everything else via capture), but also here
   initNavigateHandlers();
+
+  // توکن CSRF را برای سشن جاری تازه کن (محافظت در برابر صفحهٔ کش‌شده/سشن عوض‌شده).
+  swaapinRefreshCsrf();
 
   // Prevent back buttons from accidentally triggering other clicks
   document.querySelectorAll('.dash-back-btn, .trade-room__back, .promote-back-link, .btn').forEach(btn => {
