@@ -246,6 +246,12 @@ function store_swap_offer_create(int $userId, int $storeListingId, int $userList
 
         $pdo->commit();
 
+        require_once __DIR__ . '/behavior.php';
+        behavior_record_business_event('offer_create', $userId, 'offer', (int)$offerId, [
+            'category_id' => (int)$storeListing['category_id'],
+            'meta' => ['listing_id' => $storeListingId, 'source_listing_id' => $userListingId],
+        ]);
+
         return ['offer_id' => $offerId];
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) {

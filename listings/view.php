@@ -273,6 +273,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     'message'          => $message ?: null,
                     'status'           => 'pending',
                 ]);
+                require_once __DIR__ . '/../includes/behavior.php';
+                behavior_record_business_event('offer_create', (int)$user['id'], 'offer', (int)$newOfferId, [
+                    'category_id' => (int)$listing['category_id'],
+                    'meta' => ['listing_id' => (int)$id],
+                ]);
                 // Notify listing owner via message
                 $threadId = 'offer_' . uniqid();
                 $offerBody = $message ?: 'برای آگهی «' . $listing['title'] . '» پیشنهاد دادم.';

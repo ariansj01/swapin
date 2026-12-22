@@ -305,6 +305,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             DB::query('DELETE FROM listings WHERE id = ? AND user_id = ?', [$listingId, $user['id']]);
             $errors['images'] = 'آپلود تصاویر ناموفق بود. لطفاً دوباره تلاش کنید. اگر مشکل ادامه داشت، با پشتیبانی تماس بگیرید.';
         } else {
+            require_once __DIR__ . '/../includes/behavior.php';
+            behavior_record_business_event('listing_create', (int)$user['id'], 'listing', (int)$listingId, [
+                'category_id' => (int)$vals['category_id'],
+            ]);
             // Clear cache
             ai_match_clear_cache((int)$user['id']);
 

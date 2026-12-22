@@ -186,6 +186,19 @@ if (!defined('SKIP_SESSION') && session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// First-touch campaign labels are retained for this session only. Never store
+// the full landing URL or arbitrary query parameters in analytics events.
+if (session_status() === PHP_SESSION_ACTIVE) {
+    foreach (['utm_source' => 'acquisition_source', 'utm_medium' => 'acquisition_medium', 'utm_campaign' => 'acquisition_campaign'] as $queryKey => $sessionKey) {
+        if (!isset($_SESSION[$sessionKey]) && isset($_GET[$queryKey]) && is_string($_GET[$queryKey])) {
+            $value = strtolower(trim($_GET[$queryKey]));
+            if (preg_match('/^[a-z0-9._-]{1,64}$/', $value)) {
+                $_SESSION[$sessionKey] = $value;
+            }
+        }
+    }
+}
+
 // ─── Error handling ────────────────────────────────────────────────────────
 error_reporting(E_ALL);
 ini_set('log_errors', '1');
@@ -2157,6 +2170,10 @@ function login_user(int $uid): void {
     session_regenerate_id(true);
     $_SESSION['user_id'] = $uid;
     DB::query('UPDATE users SET last_seen = NOW() WHERE id = ?', [$uid]);
+    require_once __DIR__ . '/behavior.php';
+    behavior_record_business_event('login', $uid, 'user', $uid, [
+        'dedupe_key' => hash('sha256', 'login|' . $uid . '|' . session_id()),
+    ]);
 }
 
 function logout_user(): void {
@@ -2202,6 +2219,8 @@ function register_phone_user(string $phoneIntl): int {
             } catch (Throwable) {
             }
         }
+        require_once __DIR__ . '/behavior.php';
+        behavior_record_business_event('signup', $newId, 'user', $newId);
         return $newId;
     } catch (Throwable $e) {
         // درخواست هم‌زمان با همین شماره — ردیف موجود را برگردان
