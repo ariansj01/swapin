@@ -1,0 +1,2196 @@
+{
+    "electronics": {
+        "category_id": 1,
+        "category_slug": "electronics",
+        "brands": [
+            {
+                "id": null,
+                "name": "اپل",
+                "slug": "apple",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "MacBook Air M1", "slug": "macbook-air-m1", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MacBook Air M2", "slug": "macbook-air-m2", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MacBook Air M3", "slug": "macbook-air-m3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MacBook Pro 13", "slug": "macbook-pro-13", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MacBook Pro 14", "slug": "macbook-pro-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MacBook Pro 16", "slug": "macbook-pro-16", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "iPad 9", "slug": "ipad-9", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "iPad 10", "slug": "ipad-10", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "iPad Air 5", "slug": "ipad-air-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "iPad Pro 11", "slug": "ipad-pro-11", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "iPad Pro 12.9", "slug": "ipad-pro-12-9", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Apple Watch SE", "slug": "apple-watch-se", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Apple Watch Series 9", "slug": "apple-watch-series-9", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "AirPods Pro 2", "slug": "airpods-pro-2", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "AirPods 3", "slug": "airpods-3", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "ایسوس",
+                "slug": "asus",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Vivobook 15", "slug": "vivobook-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Vivobook 16", "slug": "vivobook-16", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Zenbook 14 OLED", "slug": "zenbook-14-oled", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Zenbook Duo 14", "slug": "zenbook-duo-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "ROG Strix G16", "slug": "rog-strix-g16", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "ROG Zephyrus G14", "slug": "rog-zephyrus-g14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "TUF Gaming F15", "slug": "tuf-gaming-f15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "TUF Gaming A15", "slug": "tuf-gaming-a15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "ProArt Studiobook 16", "slug": "proart-studiobook-16", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "لنوو",
+                "slug": "lenovo",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "IdeaPad 3", "slug": "ideapad-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "IdeaPad Slim 5", "slug": "ideapad-slim-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "IdeaPad Gaming 3", "slug": "ideapad-gaming-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "ThinkPad X1 Carbon", "slug": "thinkpad-x1-carbon", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "ThinkBook 14", "slug": "thinkbook-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Legion 5", "slug": "legion-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "LOQ 15", "slug": "loq-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Yoga Slim 7", "slug": "yoga-slim-7", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Tab M10", "slug": "tab-m10", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Tab P11", "slug": "tab-p11", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "اچ‌پی",
+                "slug": "hp",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Pavilion 15", "slug": "pavilion-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "ProBook 450 G8", "slug": "probook-450-g8", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EliteBook 840", "slug": "elitebook-840", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Victus 15", "slug": "victus-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Omen 16", "slug": "omen-16", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Envy x360", "slug": "envy-x360", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "LaserJet M404", "slug": "laserjet-m404", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Deskjet 2320", "slug": "deskjet-2320", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "دل",
+                "slug": "dell",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Inspiron 15 3520", "slug": "inspiron-15-3520", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Vostro 3520", "slug": "vostro-3520", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Latitude 5420", "slug": "latitude-5420", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "XPS 13", "slug": "xps-13", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "XPS 15", "slug": "xps-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "G15 Gaming", "slug": "g15-gaming", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Alienware m15", "slug": "alienware-m15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "OptiPlex 3080", "slug": "optiplex-3080", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "ام‌اس‌آی",
+                "slug": "msi",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Modern 14", "slug": "modern-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Katana GF66", "slug": "katana-gf66", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Sword 15", "slug": "sword-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Pulse GL66", "slug": "pulse-gl66", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Stealth 15M", "slug": "stealth-15m", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Raider GE76", "slug": "raider-ge76", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Prestige 14", "slug": "prestige-14", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "ایسر",
+                "slug": "acer",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Aspire 3", "slug": "aspire-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Aspire 5", "slug": "aspire-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Aspire 7", "slug": "aspire-7", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Nitro 5", "slug": "nitro-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Predator Helios 300", "slug": "predator-helios-300", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Swift 3", "slug": "swift-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Swift Go 14", "slug": "swift-go-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Extensa 15", "slug": "extensa-15", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "مایکروسافت",
+                "slug": "microsoft",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Surface Laptop 5", "slug": "surface-laptop-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Surface Laptop Go 3", "slug": "surface-laptop-go-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Surface Pro 9", "slug": "surface-pro-9", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Surface Pro 8", "slug": "surface-pro-8", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Surface Go 3", "slug": "surface-go-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Surface Book 3", "slug": "surface-book-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Xbox Series S", "slug": "xbox-series-s", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Xbox Series X", "slug": "xbox-series-x", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Xbox One", "slug": "xbox-one", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "سامسونگ",
+                "slug": "samsung",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Galaxy Book2", "slug": "galaxy-book2", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Galaxy Book3", "slug": "galaxy-book3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Galaxy Tab S9", "slug": "galaxy-tab-s9", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Galaxy Tab S6 Lite", "slug": "galaxy-tab-s6-lite", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Galaxy Tab A8", "slug": "galaxy-tab-a8", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Galaxy Tab A9", "slug": "galaxy-tab-a9", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Galaxy Watch 6", "slug": "galaxy-watch-6", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Galaxy Buds 2 Pro", "slug": "galaxy-buds-2-pro", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Odyssey G5", "slug": "odyssey-g5", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "هوآوی",
+                "slug": "huawei",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "MateBook D14", "slug": "matebook-d14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MateBook D15", "slug": "matebook-d15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MateBook 14", "slug": "matebook-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MateBook X Pro", "slug": "matebook-x-pro", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MatePad 11", "slug": "matepad-11", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "MatePad SE", "slug": "matepad-se", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Watch GT 4", "slug": "watch-gt-4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "FreeBuds Pro 3", "slug": "freebuds-pro-3", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "شیائومی",
+                "slug": "xiaomi",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "RedmiBook 15", "slug": "redmibook-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Mi Notebook Pro 14", "slug": "mi-notebook-pro-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Xiaomi Pad 6", "slug": "xiaomi-pad-6", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Xiaomi Pad 5", "slug": "xiaomi-pad-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Redmi Pad SE", "slug": "redmi-pad-se", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Redmi Watch 3", "slug": "redmi-watch-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Xiaomi Band 8", "slug": "xiaomi-band-8", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Xiaomi Buds 4", "slug": "xiaomi-buds-4", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "گیگابایت",
+                "slug": "gigabyte",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Aero 15", "slug": "aero-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Aorus 15", "slug": "aorus-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Aorus 17", "slug": "aorus-17", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "G5 Gaming", "slug": "g5-gaming", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "G7 Gaming", "slug": "g7-gaming", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "ریزر",
+                "slug": "razer",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Blade 14", "slug": "blade-14", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Blade 15", "slug": "blade-15", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Blade 16", "slug": "blade-16", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Blade 17", "slug": "blade-17", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "سونی",
+                "slug": "sony",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "WH-1000XM4", "slug": "wh-1000xm4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "WH-1000XM5", "slug": "wh-1000xm5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "WF-1000XM5", "slug": "wf-1000xm5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "PlayStation 5", "slug": "playstation-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "PlayStation 4", "slug": "playstation-4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Alpha A7 III", "slug": "alpha-a7-iii", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Alpha A7 IV", "slug": "alpha-a7-iv", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Alpha 6400", "slug": "alpha-6400", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "ZV-E10", "slug": "zv-e10", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "جی‌بی‌ال",
+                "slug": "jbl",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Flip 6", "slug": "flip-6", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Charge 5", "slug": "charge-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Go 3", "slug": "go-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Go 4", "slug": "go-4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Tune 510BT", "slug": "tune-510bt", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Tune 760NC", "slug": "tune-760nc", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "PartyBox 310", "slug": "partybox-310", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "بوز",
+                "slug": "bose",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "QuietComfort 45", "slug": "quietcomfort-45", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "QuietComfort Ultra", "slug": "quietcomfort-ultra", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "SoundLink Flex", "slug": "soundlink-flex", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "SoundLink Mini II", "slug": "soundlink-mini-ii", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Sport Earbuds", "slug": "sport-earbuds", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "انکر",
+                "slug": "anker",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Soundcore Life Q30", "slug": "soundcore-life-q30", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Soundcore Liberty 4", "slug": "soundcore-liberty-4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Soundcore Motion+", "slug": "soundcore-motion-plus", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "PowerCore 10000", "slug": "powercore-10000", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "PowerCore 20000", "slug": "powercore-20000", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "سنهایزر",
+                "slug": "sennheiser",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "HD 350BT", "slug": "hd-350bt", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "HD 450BT", "slug": "hd-450bt", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Momentum 4", "slug": "momentum-4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "CX Plus", "slug": "cx-plus", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "IE 300", "slug": "ie-300", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "بیتس",
+                "slug": "beats",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Studio3", "slug": "studio3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Solo3", "slug": "solo3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Powerbeats Pro", "slug": "powerbeats-pro", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Beats Fit Pro", "slug": "beats-fit-pro", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "مارشال",
+                "slug": "marshall",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Emberton", "slug": "emberton", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Willen", "slug": "willen", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Major IV", "slug": "major-iv", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Stanmore II", "slug": "stanmore-ii", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Kilburn II", "slug": "kilburn-ii", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Acton II", "slug": "acton-ii", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "جبرا",
+                "slug": "jabra",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Elite 3", "slug": "elite-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Elite 4", "slug": "elite-4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Elite 5", "slug": "elite-5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Elite 85h", "slug": "elite-85h", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Elite 75t", "slug": "elite-75t", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "کنون",
+                "slug": "canon",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "EOS 2000D", "slug": "eos-2000d", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EOS 250D", "slug": "eos-250d", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EOS 90D", "slug": "eos-90d", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EOS R50", "slug": "eos-r50", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EOS R6", "slug": "eos-r6", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EOS M50", "slug": "eos-m50", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "PowerShot SX740", "slug": "powershot-sx740", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Pixma G3411", "slug": "pixma-g3411", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "نیکون",
+                "slug": "nikon",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "D3500", "slug": "d3500", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "D5600", "slug": "d5600", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "D7500", "slug": "d7500", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Z50", "slug": "z50", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Z6 II", "slug": "z6-ii", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Z fc", "slug": "z-fc", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Coolpix B500", "slug": "coolpix-b500", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "فوجی‌فیلم",
+                "slug": "fujifilm",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "X-T30 II", "slug": "x-t30-ii", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "X-T4", "slug": "x-t4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "X-T5", "slug": "x-t5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "X-S10", "slug": "x-s10", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "X100V", "slug": "x100v", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Instax Mini 11", "slug": "instax-mini-11", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Instax Mini 12", "slug": "instax-mini-12", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "پاناسونیک",
+                "slug": "panasonic",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Lumix G7", "slug": "lumix-g7", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Lumix G85", "slug": "lumix-g85", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Lumix S5", "slug": "lumix-s5", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Lumix FZ80", "slug": "lumix-fz80", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "گوپرو",
+                "slug": "gopro",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Hero 9", "slug": "hero-9", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Hero 10", "slug": "hero-10", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Hero 11", "slug": "hero-11", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Hero 12", "slug": "hero-12", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Max", "slug": "max", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "دی‌جی‌آی",
+                "slug": "dji",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Mini 3", "slug": "mini-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Mini 4 Pro", "slug": "mini-4-pro", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Air 3", "slug": "air-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Mavic 3", "slug": "mavic-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Osmo Action 4", "slug": "osmo-action-4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Osmo Pocket 3", "slug": "osmo-pocket-3", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "RS 3", "slug": "rs-3", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "نینتندو",
+                "slug": "nintendo",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Switch OLED", "slug": "switch-oled", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Switch Lite", "slug": "switch-lite", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Switch V2", "slug": "switch-v2", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "اپسون",
+                "slug": "epson",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "EcoTank L3110", "slug": "ecotank-l3110", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EcoTank L3250", "slug": "ecotank-l3250", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "EcoTank L805", "slug": "ecotank-l805", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "WorkForce", "slug": "workforce", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "تی‌پی-لینک",
+                "slug": "tp-link",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "Archer C6", "slug": "archer-c6", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Archer AX23", "slug": "archer-ax23", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Archer AX55", "slug": "archer-ax55", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "TL-WR840N", "slug": "tl-wr840n", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "Deco M4", "slug": "deco-m4", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "RE200", "slug": "re200", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": null,
+                "name": "دی-لینک",
+                "slug": "d-link",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "DIR-615", "slug": "dir-615", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "DIR-825", "slug": "dir-825", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "DIR-841", "slug": "dir-841", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "DIR-853", "slug": "dir-853", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "R15", "slug": "r15", "is_active": 1, "trims": [] }
+                ]
+            },
+            {
+                "id": 239,
+                "name": "QCY",
+                "slug": "qcy",
+                "is_active": 1,
+                "models": [
+                    { "id": null, "name": "T13", "slug": "t13", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "T17", "slug": "t17", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "T20", "slug": "t20", "is_active": 1, "trims": [] },
+                    { "id": null, "name": "HT05", "slug": "ht05", "is_active": 1, "trims": [] }
+                ]
+            }
+        ]
+    },
+    "mobile-phones": {
+        "category_id": 51,
+        "category_slug": "mobile-phones",
+        "brands": [
+            {
+                "id": 205,
+                "name": "آنر",
+                "slug": "honor",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 208,
+                        "name": "۹۰",
+                        "slug": "90",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 209,
+                        "name": "Magic 5",
+                        "slug": "magic-5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 206,
+                        "name": "X8",
+                        "slug": "x8",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 207,
+                        "name": "X9",
+                        "slug": "x9",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 174,
+                "name": "اپل",
+                "slug": "apple",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 175,
+                        "name": "آیفون 11",
+                        "slug": "iphone-11",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 176,
+                        "name": "آیفون 12",
+                        "slug": "iphone-12",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 177,
+                        "name": "آیفون 13",
+                        "slug": "iphone-13",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 178,
+                        "name": "آیفون 14",
+                        "slug": "iphone-14",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 179,
+                        "name": "آیفون 15",
+                        "slug": "iphone-15",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 180,
+                        "name": "آیفون 16",
+                        "slug": "iphone-16",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 183,
+                        "name": "آیفون SE",
+                        "slug": "iphone-se",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 181,
+                        "name": "آیفون X",
+                        "slug": "iphone-x",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 182,
+                        "name": "آیفون XR",
+                        "slug": "iphone-xr",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 236,
+                "name": "اینفینیکس",
+                "slug": "infinix",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 237,
+                        "name": "نوت ۳۰",
+                        "slug": "note-30",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 238,
+                        "name": "هات ۳۰",
+                        "slug": "hot-30",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 233,
+                "name": "تکنو",
+                "slug": "tecno",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 234,
+                        "name": "Camon 20",
+                        "slug": "camon-20",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 235,
+                        "name": "Spark 10",
+                        "slug": "spark-10",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 215,
+                "name": "ریلمی",
+                "slug": "realme",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 216,
+                        "name": "11 Pro",
+                        "slug": "realme-11-pro",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 217,
+                        "name": "C55",
+                        "slug": "c55",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 218,
+                        "name": "GT Neo 3",
+                        "slug": "gt-neo-3",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 184,
+                "name": "سامسونگ",
+                "slug": "samsung",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 185,
+                        "name": "گلکسی A05",
+                        "slug": "galaxy-a05",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 186,
+                        "name": "گلکسی A15",
+                        "slug": "galaxy-a15",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 187,
+                        "name": "گلکسی A25",
+                        "slug": "galaxy-a25",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 188,
+                        "name": "گلکسی A35",
+                        "slug": "galaxy-a35",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 189,
+                        "name": "گلکسی A55",
+                        "slug": "galaxy-a55",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 190,
+                        "name": "گلکسی S21",
+                        "slug": "galaxy-s21",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 191,
+                        "name": "گلکسی S22",
+                        "slug": "galaxy-s22",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 192,
+                        "name": "گلکسی S23",
+                        "slug": "galaxy-s23",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 193,
+                        "name": "گلکسی S24",
+                        "slug": "galaxy-s24",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 230,
+                "name": "سونی",
+                "slug": "sony",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 231,
+                        "name": "Xperia 1",
+                        "slug": "xperia-1",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 232,
+                        "name": "Xperia 5",
+                        "slug": "xperia-5",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 194,
+                "name": "شیائومی",
+                "slug": "xiaomi",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 198,
+                        "name": "پوکو F5",
+                        "slug": "poco-f5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 197,
+                        "name": "ردمی ۱۳",
+                        "slug": "redmi-13",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 195,
+                        "name": "ردمی نوت ۱۲",
+                        "slug": "redmi-note-12",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 196,
+                        "name": "ردمی نوت ۱۳",
+                        "slug": "redmi-note-13",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 199,
+                        "name": "می ۱۳",
+                        "slug": "mi-13",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 227,
+                "name": "گوگل",
+                "slug": "google",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 228,
+                        "name": "پیکسل ۷",
+                        "slug": "pixel-7",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 229,
+                        "name": "پیکسل ۸",
+                        "slug": "pixel-8",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 219,
+                "name": "موتورولا",
+                "slug": "motorola",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 220,
+                        "name": "Edge 40",
+                        "slug": "edge-40",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 222,
+                        "name": "G54",
+                        "slug": "g54",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 221,
+                        "name": "G84",
+                        "slug": "g84",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 223,
+                "name": "نوکیا",
+                "slug": "nokia",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 224,
+                        "name": "5.4",
+                        "slug": "nokia-5-4",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 226,
+                        "name": "C32",
+                        "slug": "c32",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 225,
+                        "name": "G21",
+                        "slug": "g21",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 200,
+                "name": "هواوی",
+                "slug": "huawei",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 201,
+                        "name": "P30",
+                        "slug": "p30",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 202,
+                        "name": "P40",
+                        "slug": "p40",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 204,
+                        "name": "میت ۴۰",
+                        "slug": "mate-40",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 203,
+                        "name": "نوا ۹",
+                        "slug": "nova-9",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 210,
+                "name": "وان‌پلاس",
+                "slug": "oneplus",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 212,
+                        "name": "10 Pro",
+                        "slug": "10-pro",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 213,
+                        "name": "11",
+                        "slug": "oneplus-11",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 211,
+                        "name": "9",
+                        "slug": "oneplus-9",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 214,
+                        "name": "Nord 3",
+                        "slug": "nord-3",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            }
+        ]
+    },
+    "car": {
+        "category_id": 35223,
+        "category_slug": "car",
+        "brands": [
+            {
+                "id": 133,
+                "name": "آئودی",
+                "slug": "audi",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 134,
+                        "name": "A4",
+                        "slug": "a4",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 135,
+                        "name": "A6",
+                        "slug": "a6",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 136,
+                        "name": "Q5",
+                        "slug": "q5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 137,
+                        "name": "Q7",
+                        "slug": "q7",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 59,
+                "name": "ام‌وی‌ام",
+                "slug": "mvm",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 63,
+                        "name": "110",
+                        "slug": "110",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 64,
+                        "name": "230",
+                        "slug": "230",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 60,
+                        "name": "315",
+                        "slug": "315",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 61,
+                        "name": "530",
+                        "slug": "530",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 62,
+                        "name": "550",
+                        "slug": "550",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 155,
+                "name": "اوپل",
+                "slug": "opel",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 156,
+                        "name": "آسترا",
+                        "slug": "astra",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 157,
+                        "name": "اینسیگنیا",
+                        "slug": "insignia",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 1,
+                "name": "ایران خودرو",
+                "slug": "ikco",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 10,
+                        "name": "ارس",
+                        "slug": "aras",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 8,
+                        "name": "تارا",
+                        "slug": "tara",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 5,
+                        "name": "دنا",
+                        "slug": "dena",
+                        "is_active": 1,
+                        "trims": [
+                            {
+                                "id": 6,
+                                "name": "پلاس",
+                                "slug": "plus",
+                                "is_active": 1
+                            },
+                            {
+                                "id": 7,
+                                "name": "توربو",
+                                "slug": "turbo",
+                                "is_active": 1
+                            }
+                        ]
+                    },
+                    {
+                        "id": 9,
+                        "name": "رانا",
+                        "slug": "rana",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 2,
+                        "name": "سمند",
+                        "slug": "samand",
+                        "is_active": 1,
+                        "trims": [
+                            {
+                                "id": 4,
+                                "name": "دوگانه‌سوز",
+                                "slug": "dual-fuel",
+                                "is_active": 1
+                            },
+                            {
+                                "id": 3,
+                                "name": "سال",
+                                "slug": "sal",
+                                "is_active": 1
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": 82,
+                "name": "برلیانس",
+                "slug": "brilliance",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 83,
+                        "name": "H230",
+                        "slug": "h230",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 84,
+                        "name": "H320",
+                        "slug": "h320",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 85,
+                        "name": "H330",
+                        "slug": "h330",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 86,
+                        "name": "H530",
+                        "slug": "h530",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 117,
+                "name": "بی‌ام‌و",
+                "slug": "bmw",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 120,
+                        "name": "X3",
+                        "slug": "x3",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 121,
+                        "name": "X5",
+                        "slug": "x5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 118,
+                        "name": "سری ۳",
+                        "slug": "series-3",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 119,
+                        "name": "سری ۵",
+                        "slug": "series-5",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 21,
+                "name": "پژو",
+                "slug": "peugeot",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 29,
+                        "name": "2008",
+                        "slug": "2008",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 22,
+                        "name": "206",
+                        "slug": "206",
+                        "is_active": 1,
+                        "trims": [
+                            {
+                                "id": 23,
+                                "name": "تیپ ۲",
+                                "slug": "tip-2",
+                                "is_active": 1
+                            },
+                            {
+                                "id": 24,
+                                "name": "تیپ ۵",
+                                "slug": "tip-5",
+                                "is_active": 1
+                            }
+                        ]
+                    },
+                    {
+                        "id": 25,
+                        "name": "207",
+                        "slug": "207",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 28,
+                        "name": "301",
+                        "slug": "301",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 26,
+                        "name": "405",
+                        "slug": "405",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 27,
+                        "name": "پارس",
+                        "slug": "pars",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 166,
+                "name": "پورشه",
+                "slug": "porsche",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 167,
+                        "name": "پانامرا",
+                        "slug": "panamera",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 168,
+                        "name": "کاین",
+                        "slug": "cayenne",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 169,
+                        "name": "ماکان",
+                        "slug": "macan",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 170,
+                "name": "تسلا",
+                "slug": "tesla",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 171,
+                        "name": "مدل ۳",
+                        "slug": "model-3",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 172,
+                        "name": "مدل S",
+                        "slug": "model-s",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 173,
+                        "name": "مدل Y",
+                        "slug": "model-y",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 30,
+                "name": "تویوتا",
+                "slug": "toyota",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 34,
+                        "name": "راو۴",
+                        "slug": "rav4",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 31,
+                        "name": "کرولا",
+                        "slug": "corolla",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 32,
+                        "name": "کمری",
+                        "slug": "camry",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 35,
+                        "name": "لندکروزر",
+                        "slug": "land-cruiser",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 36,
+                        "name": "هایلوکس",
+                        "slug": "hilux",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 33,
+                        "name": "یاریس",
+                        "slug": "yaris",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 71,
+                "name": "جک",
+                "slug": "jac",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 72,
+                        "name": "J4",
+                        "slug": "j4",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 73,
+                        "name": "J5",
+                        "slug": "j5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 76,
+                        "name": "J7",
+                        "slug": "j7",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 74,
+                        "name": "S3",
+                        "slug": "s3",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 75,
+                        "name": "S5",
+                        "slug": "s5",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 65,
+                "name": "چری",
+                "slug": "chery",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 69,
+                        "name": "آریزو ۵",
+                        "slug": "arrizo-5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 70,
+                        "name": "آریزو ۶",
+                        "slug": "arrizo-6",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 66,
+                        "name": "تیگو ۵",
+                        "slug": "tiggo-5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 67,
+                        "name": "تیگو ۷",
+                        "slug": "tiggo-7",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 68,
+                        "name": "تیگو ۸",
+                        "slug": "tiggo-8",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 87,
+                "name": "دانگ‌فنگ",
+                "slug": "dongfeng",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 90,
+                        "name": "A30",
+                        "slug": "a30",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 88,
+                        "name": "H30",
+                        "slug": "h30",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 89,
+                        "name": "S30",
+                        "slug": "s30",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 52,
+                "name": "رنو",
+                "slug": "renault",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 55,
+                        "name": "ال۹۰",
+                        "slug": "l90",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 53,
+                        "name": "تالیسمان",
+                        "slug": "talisman",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 57,
+                        "name": "داستر",
+                        "slug": "duster",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 56,
+                        "name": "ساندرو",
+                        "slug": "sandero",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 54,
+                        "name": "کپچر",
+                        "slug": "captur",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 58,
+                        "name": "مگان",
+                        "slug": "megane",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 11,
+                "name": "سایپا",
+                "slug": "saipa",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 20,
+                        "name": "آریو",
+                        "slug": "ario",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 12,
+                        "name": "پراید",
+                        "slug": "pride",
+                        "is_active": 1,
+                        "trims": [
+                            {
+                                "id": 13,
+                                "name": "111",
+                                "slug": "111",
+                                "is_active": 1
+                            },
+                            {
+                                "id": 14,
+                                "name": "131",
+                                "slug": "131",
+                                "is_active": 1
+                            },
+                            {
+                                "id": 15,
+                                "name": "151",
+                                "slug": "151",
+                                "is_active": 1
+                            }
+                        ]
+                    },
+                    {
+                        "id": 16,
+                        "name": "تیبا",
+                        "slug": "tiba",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 17,
+                        "name": "ساینا",
+                        "slug": "saina",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 19,
+                        "name": "شاهین",
+                        "slug": "shahin",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 18,
+                        "name": "کوییک",
+                        "slug": "quick",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 151,
+                "name": "سوزوکی",
+                "slug": "suzuki",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 154,
+                        "name": "سوئیفت",
+                        "slug": "swift",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 153,
+                        "name": "گراند ویتارا",
+                        "slug": "grand-vitara",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 152,
+                        "name": "ویتارا",
+                        "slug": "vitara",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 158,
+                "name": "سیتروئن",
+                "slug": "citroen",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 159,
+                        "name": "C3",
+                        "slug": "c3",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 160,
+                        "name": "C4",
+                        "slug": "c4",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 161,
+                        "name": "C5",
+                        "slug": "c5",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 147,
+                "name": "شورولت",
+                "slug": "chevrolet",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 150,
+                        "name": "آویو",
+                        "slug": "aveo",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 149,
+                        "name": "کاپتیوا",
+                        "slug": "captiva",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 148,
+                        "name": "کروز",
+                        "slug": "cruze",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 142,
+                "name": "فولکس‌واگن",
+                "slug": "volkswagen",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 144,
+                        "name": "پاسات",
+                        "slug": "passat",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 145,
+                        "name": "تیگوان",
+                        "slug": "tiguan",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 146,
+                        "name": "جتا",
+                        "slug": "jetta",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 143,
+                        "name": "گلف",
+                        "slug": "golf",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 91,
+                "name": "کرمان موتور",
+                "slug": "kmc",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 94,
+                        "name": "J7",
+                        "slug": "kmc-j7",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 93,
+                        "name": "K7",
+                        "slug": "k7",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 92,
+                        "name": "تیارا",
+                        "slug": "tiara",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 45,
+                "name": "کیا",
+                "slug": "kia",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 50,
+                        "name": "اپتیما",
+                        "slug": "optima",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 47,
+                        "name": "اسپورتیج",
+                        "slug": "sportage",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 51,
+                        "name": "پیکانتو",
+                        "slug": "picanto",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 49,
+                        "name": "ریو",
+                        "slug": "rio",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 46,
+                        "name": "سراتو",
+                        "slug": "cerato",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 48,
+                        "name": "سورنتو",
+                        "slug": "sorento",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 128,
+                "name": "لکسوس",
+                "slug": "lexus",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 131,
+                        "name": "ES",
+                        "slug": "es",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 132,
+                        "name": "LX",
+                        "slug": "lx",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 129,
+                        "name": "NX",
+                        "slug": "nx",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 130,
+                        "name": "RX",
+                        "slug": "rx",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 162,
+                "name": "لندرور",
+                "slug": "land-rover",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 165,
+                        "name": "ایووک",
+                        "slug": "evoque",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 164,
+                        "name": "دیسکاوری",
+                        "slug": "discovery",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 163,
+                        "name": "رنجرور",
+                        "slug": "range-rover",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 77,
+                "name": "لیفان",
+                "slug": "lifan",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 79,
+                        "name": "620",
+                        "slug": "620",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 80,
+                        "name": "820",
+                        "slug": "820",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 81,
+                        "name": "X50",
+                        "slug": "x50",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 78,
+                        "name": "X60",
+                        "slug": "x60",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 122,
+                "name": "مرسدس بنز",
+                "slug": "mercedes-benz",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 123,
+                        "name": "C200",
+                        "slug": "c200",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 124,
+                        "name": "E250",
+                        "slug": "e250",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 126,
+                        "name": "GLA",
+                        "slug": "gla",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 127,
+                        "name": "GLC",
+                        "slug": "glc",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 125,
+                        "name": "S500",
+                        "slug": "s500",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 109,
+                "name": "مزدا",
+                "slug": "mazda",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 112,
+                        "name": "CX-5",
+                        "slug": "cx-5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 110,
+                        "name": "مزدا ۳",
+                        "slug": "mazda-3",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 111,
+                        "name": "مزدا ۶",
+                        "slug": "mazda-6",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 105,
+                "name": "میتسوبیشی",
+                "slug": "mitsubishi",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 107,
+                        "name": "ASX",
+                        "slug": "asx",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 108,
+                        "name": "اوتلندر",
+                        "slug": "outlander",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 106,
+                        "name": "لنسر",
+                        "slug": "lancer",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 99,
+                "name": "نیسان",
+                "slug": "nissan",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 102,
+                        "name": "ایکس‌تریل",
+                        "slug": "xtrail",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 104,
+                        "name": "تینا",
+                        "slug": "teana",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 101,
+                        "name": "جوک",
+                        "slug": "juke",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 100,
+                        "name": "قشقایی",
+                        "slug": "qashqai",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 103,
+                        "name": "ماکسیما",
+                        "slug": "maxima",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 95,
+                "name": "هایما",
+                "slug": "haima",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 98,
+                        "name": "8S",
+                        "slug": "haima-8s",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 96,
+                        "name": "S5",
+                        "slug": "haima-s5",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 97,
+                        "name": "S7",
+                        "slug": "haima-s7",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 113,
+                "name": "هوندا",
+                "slug": "honda",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 116,
+                        "name": "CR-V",
+                        "slug": "cr-v",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 115,
+                        "name": "اکورد",
+                        "slug": "accord",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 114,
+                        "name": "سیویک",
+                        "slug": "civic",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 37,
+                "name": "هیوندای",
+                "slug": "hyundai",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 43,
+                        "name": "i20",
+                        "slug": "i20",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 44,
+                        "name": "i30",
+                        "slug": "i30",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 41,
+                        "name": "اکسنت",
+                        "slug": "accent",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 40,
+                        "name": "النترا",
+                        "slug": "elantra",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 38,
+                        "name": "توسان",
+                        "slug": "tucson",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 39,
+                        "name": "سانتافه",
+                        "slug": "santa-fe",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 42,
+                        "name": "سوناتا",
+                        "slug": "sonata",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            },
+            {
+                "id": 138,
+                "name": "ولوو",
+                "slug": "volvo",
+                "is_active": 1,
+                "models": [
+                    {
+                        "id": 141,
+                        "name": "S60",
+                        "slug": "s60",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 139,
+                        "name": "XC60",
+                        "slug": "xc60",
+                        "is_active": 1,
+                        "trims": []
+                    },
+                    {
+                        "id": 140,
+                        "name": "XC90",
+                        "slug": "xc90",
+                        "is_active": 1,
+                        "trims": []
+                    }
+                ]
+            }
+        ]
+    }
+}
