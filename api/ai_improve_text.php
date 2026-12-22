@@ -52,20 +52,16 @@ if (!in_array($condition, ['new', 'like_new', 'good', 'fair', 'poor'], true)) {
     $condition = 'good';
 }
 
-$providers = ai_client_providers();
-if (empty($providers)) {
+if (!gemini_is_configured()) {
     http_response_code(503);
     echo json_encode(['ok' => false, 'error' => 'ai_not_configured']);
     exit;
 }
 
-// Server IP is often blocked (403) by AI providers; build the messages here
-// and complete the request from the visitor browser (same as ai_chat/ai_valuate).
-echo json_encode([
+echo json_encode(ai_delivery([
     'ok'          => true,
     'type'        => 'client_prepare',
     'messages'    => ai_improve_text_build_messages($field, $text, $contextTitle, $categoryLabel, $condition),
     'temperature' => 0.55,
     'max_tokens'  => $field === 'title' ? 200 : 900,
-    'providers'   => $providers,
-], JSON_UNESCAPED_UNICODE);
+]), JSON_UNESCAPED_UNICODE);

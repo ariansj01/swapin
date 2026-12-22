@@ -23,6 +23,9 @@ jobs:
           persist-credentials: false
       - run: |
           node --check src/js/app.js
+          node --check src/js/listing-location.js
+          node --check src/js/pwa/platform-detector.js
+          bash tests/product.sh
           php tests/sitemap-inventory.php
           php tests/wp-local-errors.php
           python3 tests/seo_inventory_test.py
@@ -86,6 +89,12 @@ jobs:
             git show origin/main:api/monitor_client_error.php | grep -F 'SWAAPIN_CLIENT_ERROR' >/dev/null
             echo "MONITORING_PRE_DEPLOY_PASS"
 
+            expiry=/etc/cron.d/swaapin-listing-expiry
+            systemctl is-active --quiet cron
+            if [[ -e "$expiry" ]]; then
+              cmp "$expiry" "$APP_DIR/ops/cron/swaapin-listing-expiry"
+            fi
+            php -l "$candidate/tools/expire-listings.php"
             echo "[2/8] Syncing production with origin/main..."
             bash "$candidate/tools/check-local-monitor.sh"
             python3 "$candidate/tools/monitor-health.py"
@@ -94,6 +103,7 @@ jobs:
             git rev-parse HEAD > "$backup/revision"
             git archive HEAD | gzip > "$backup/release.tar.gz"
             cp "$NGINX_TARGET" "$backup/nginx.conf"
+            if [[ -e "$expiry" ]]; then cp -p "$expiry" "$backup/expiry.cron"; else touch "$backup/expiry.absent"; fi
             git merge --ff-only --no-overwrite-ignore "${{ github.sha }}"
             test "$(git rev-parse HEAD)" = "${{ github.sha }}"
 
@@ -125,6 +135,11 @@ jobs:
               exit 1
             fi
 
+            sudo -u www-data /usr/bin/php tools/expire-listings.php --check
+            if ! cmp -s ops/cron/swaapin-listing-expiry "$expiry"; then
+              sudo install -o root -g root -m 0644 ops/cron/swaapin-listing-expiry "$expiry"
+            fi
+            cmp ops/cron/swaapin-listing-expiry "$expiry"
             python3 tools/blog-release.py "$APP_DIR/blog/wp-content" "$backup"
             nginx_changed=0
             if ! cmp -s "$NGINX_SOURCE" "$NGINX_TARGET"; then

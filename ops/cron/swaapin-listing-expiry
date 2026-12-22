@@ -1,0 +1,2 @@
+MAILTO=""
+*/15 * * * * www-data /usr/bin/php /var/www/swapin/tools/expire-listings.php --scheduled 2>&1 | /usr/bin/logger -t swaapin-listing-expiry

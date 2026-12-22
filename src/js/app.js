@@ -82,222 +82,9 @@ function swaapinExtractJsonFromText(text) {
   return null;
 }
 
-function swaapinAiContentFromCompletion(body) {
-  const msg = body && body.choices && body.choices[0] && body.choices[0].message;
-  const text = msg && msg.content != null ? msg.content : '';
-  return String(text).trim();
-}
-
-function swaapinGeminiBodyFromMessages(messages, temperature, maxTokens, useSearch, tools) {
-  let systemText = '';
-  const contents = [];
-  (messages || []).forEach(m => {
-    const text = m && m.content != null ? String(m.content) : '';
-    if (!text) return;
-    if (m.role === 'system') {
-      systemText += (systemText ? '\n\n' : '') + text;
-      return;
-    }
-    contents.push({
-      role: m.role === 'assistant' ? 'model' : 'user',
-      parts: [{ text: text }],
-    });
-  });
-  const body = {
-    contents: contents,
-    generationConfig: {
-      temperature: temperature,
-      maxOutputTokens: maxTokens,
-    },
-  };
-  if (systemText) {
-    body.systemInstruction = { parts: [{ text: systemText }] };
-  }
-  const toolDefs = [];
-  if (useSearch) {
-    toolDefs.push({ google_search: {} });
-  }
-  if (Array.isArray(tools) && tools.length) {
-    toolDefs.push({ functionDeclarations: tools });
-  }
-  if (toolDefs.length) {
-    body.tools = toolDefs;
-  }
-  // همه‌ی مسیرهای client_prepare انتظار JSON دارند؛ برای مدل‌های سبک Gemini
-  // که دستور JSON در پرامپت را نادیده می‌گیرند، خروجی JSON را در سطح API اجبار می‌کنیم.
-  // در حالت جستجو یا فراخوانی ابزار این گزینه مجاز نیست.
-  if (!useSearch && toolDefs.length === 0) {
-    body.generationConfig.responseMimeType = 'application/json';
-  }
-  return body;
-}
-
-/**
- * اجرای ابزار «کوئری دیتابیس بازار» برای function calling.
- * فقط ورودی ساختاریافته می‌فرستد؛ هیچ SQL خامی به سرور نمی‌رود.
- */
-async function swaapinQueryMarketData(appUrl, args) {
-  try {
-    const a = args || {};
-    const fd = new FormData();
-    fd.append('category_group', String(a.category_group || ''));
-    fd.append('query', String(a.query || ''));
-    fd.append('city', String(a.city || ''));
-    fd.append('min_price', String(Number(a.min_price) || 0));
-    fd.append('max_price', String(Number(a.max_price) || 0));
-    fd.append('max_age_days', String(Number(a.max_age_days) || 120));
-    fd.append('limit', String(Number(a.limit) || 15));
-    if (typeof appendCsrf === 'function') appendCsrf(fd);
-    const res = await fetch(appUrl + '/api/ai_market_query.php', {
-      method: 'POST',
-      body: fd,
-      credentials: 'same-origin',
-      headers: (typeof withCsrfHeaders === 'function') ? withCsrfHeaders() : {},
-    });
-    const data = await res.json().catch(() => null);
-    if (!data || data.ok !== true) {
-      return { ok: false, error: (data && data.error) || 'query_failed' };
-    }
-    return data;
-  } catch (_e) {
-    return { ok: false, error: 'query_request_failed' };
-  }
-}
-
-async function swaapinProviderGeminiOnce(provider, messages, temperature, maxTokens, appUrl) {
-  const headers = Object.assign({
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-  }, provider.headers || {});
-
-  const providerId = provider.id || 'gemini';
-  const tools = Array.isArray(provider.tools) ? provider.tools : [];
-  const body = swaapinGeminiBodyFromMessages(
-    messages,
-    temperature,
-    maxTokens,
-    provider.google_search !== false,
-    tools
-  );
-  const canRunTools = tools.length > 0 && typeof appUrl === 'string' && appUrl !== '';
-
-  let lastText = '';
-  for (let round = 0; round < 5; round++) {
-    const res = await fetch(provider.url, {
-      method: 'POST',
-      headers: headers,
-      body: JSON.stringify(body),
-    });
-    let respBody = null;
-    try { respBody = await res.json(); } catch { respBody = null; }
-    if (!res.ok) {
-      throw new Error(providerId + '_http_' + res.status);
-    }
-
-    const candidate = respBody && respBody.candidates && respBody.candidates[0];
-    const parts = candidate && candidate.content && candidate.content.parts;
-    if (!Array.isArray(parts)) throw new Error('empty_completion');
-
-    const text = parts.map(p => (p && p.text) ? String(p.text) : '').join('').trim();
-    if (text) lastText = text;
-
-    const fnCalls = parts.filter(p => p && p.functionCall);
-    if (fnCalls.length === 0) {
-      if (!lastText) throw new Error('empty_completion');
-      return { content: lastText, provider: providerId };
-    }
-    if (!canRunTools) {
-      if (lastText) return { content: lastText, provider: providerId };
-      throw new Error('tool_loop_unavailable');
-    }
-
-    // بازگرداندن نوبت مدل (همان‌طور که آمده) + پاسخ ابزارها
-    body.contents.push(candidate.content);
-    const respParts = [];
-    for (const fc of fnCalls) {
-      const name = (fc.functionCall && fc.functionCall.name) || '';
-      const callArgs = (fc.functionCall && fc.functionCall.args) || {};
-      let result;
-      try {
-        result = (name === 'query_market_data')
-          ? await swaapinQueryMarketData(appUrl, callArgs)
-          : { ok: false, error: 'unknown_tool' };
-      } catch (_e) {
-        result = { ok: false, error: 'tool_execution_failed' };
-      }
-      respParts.push({ functionResponse: { name: name, response: result } });
-    }
-    body.contents.push({ role: 'user', parts: respParts });
-  }
-
-  if (lastText) return { content: lastText, provider: providerId };
-  throw new Error('tool_loop_exhausted');
-}
-
-async function swaapinProviderChatOnce(provider, messages, temperature, maxTokens, appUrl) {
-  if ((provider.api || provider.id) === 'gemini') {
-    return swaapinProviderGeminiOnce(provider, provider.messages || messages, temperature, maxTokens, appUrl);
-  }
-  const headers = Object.assign({
-    'Content-Type': 'application/json',
-    'Accept': 'application/json',
-  }, provider.headers || {});
-  const res = await fetch(provider.url, {
-    method: 'POST',
-    headers: headers,
-    body: JSON.stringify({
-      model: provider.model,
-      messages: messages,
-      temperature: temperature,
-      max_tokens: maxTokens,
-    }),
-  });
-  let body = null;
-  try { body = await res.json(); } catch { body = null; }
-  if (!res.ok) {
-    throw new Error((provider.id || 'ai') + '_http_' + res.status);
-  }
-  const content = swaapinAiContentFromCompletion(body);
-  if (!content) throw new Error('empty_completion');
-  return { content: content, provider: provider.id };
-}
-
-/**
- * خطای گذرا (شبکه/تایم‌اوت یا ۵xx/۴۲۹) یک‌بار قابل تلاش دوباره است؛
- * خطای غیرگذرا (مثل ۴۰۰/۴۰۱) بلافاصله به پراوایدر بعدی می‌رود.
- */
-function swaapinIsRetriableAiError(err) {
-  const msg = String((err && err.message) || err || '');
-  const httpMatch = msg.match(/_http_(\d+)$/);
-  if (httpMatch) {
-    const code = parseInt(httpMatch[1], 10);
-    return code === 429 || code >= 500;
-  }
-  // خطای شبکه/تایم‌اوت fetch هیچ کد HTTP ندارد
-  return true;
-}
-
-async function swaapinBrowserCompleteChat(prepare, appUrl) {
-  const providers = Array.isArray(prepare.providers) ? prepare.providers : [];
-  const messages = prepare.messages || [];
-  const temperature = Number(prepare.temperature) || 0.35;
-  const maxTokens = Number(prepare.max_tokens) || 1200;
-  const maxAttempts = 3; // ۱ تلاش اول + ۲ تلاش دوباره برای خطاهای گذرا
-  for (let i = 0; i < providers.length; i++) {
-    for (let attempt = 0; attempt < maxAttempts; attempt++) {
-      try {
-        return await swaapinProviderChatOnce(providers[i], messages, temperature, maxTokens, appUrl);
-      } catch (e) {
-        const isLastAttempt = attempt === maxAttempts - 1;
-        if (isLastAttempt || !swaapinIsRetriableAiError(e)) {
-          break; // پراوایدر بعدی — درخواست از IP بازدیدکننده است
-        }
-        // عقب‌نشینی نمایی کوتاه تا سرویس گرم شود
-        await new Promise(resolve => setTimeout(resolve, 700 * (attempt + 1)));
-      }
-    }
-  }
-  return null;
+async function swaapinBrowserCompleteChat(prepare) {
+  const result = prepare?.completion;
+  return typeof result?.content === 'string' && result.content.trim() ? result : null;
 }
 
 function swaapinChatDisplayMessage(content, fallbackMessage) {
@@ -436,14 +223,14 @@ function swaapinLogEstimate(appUrl, formData, result) {
 }
 
 /**
- * Prepare on server (mode:pricing messages), complete from browser IP.
+ * Use the same-origin pricing response.
  * Falls back to prepare.fallback when providers are unreachable.
  *
  * Hybrid: برای زیردسته‌های پشتیبانی‌شده، ابتدا موتور تخمین جدید (Pipeline) امتحان می‌شود
  * (swaapinEstimatePublicFromText). اگر موتور جدید نتوانست (زیردسته پشتیبانی نمی‌شود)،
  * مسیر قبلی AI ادامه می‌یابد. هیچ قیمت ساختگی تولید نمی‌شود.
  */
-async function swaapinAiValuateFromBrowser(appUrl, formData) {
+async function swaapinAiValuateFromBrowser(appUrl, formData, guest = false) {
   if (typeof swaapinEstimatePublicFromText === 'function') {
     let eng = null;
     try {
@@ -476,7 +263,7 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
 
   await swaapinRefreshCsrf();
   appendCsrf(formData);
-  const res = await fetch(appUrl + '/api/ai_valuate.php', {
+  const res = await fetch(appUrl + (guest ? '/api/ai_estimate_public.php' : '/api/ai_valuate.php'), {
     method: 'POST',
     body: formData,
     credentials: 'same-origin',
@@ -492,11 +279,11 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
     throw new Error('برای تخمین قیمت باید وارد حساب کاربری شوید.');
   }
   if (!res.ok || !prepare || prepare.ok !== true) {
-    throw new Error((prepare && (prepare.message || prepare.error)) || 'خطا در آماده‌سازی ارزش‌گذاری.');
+    throw new Error(prepare?.message || 'خطا در آماده‌سازی ارزش‌گذاری.');
   }
 
   const serverFallback = prepare.fallback && typeof prepare.fallback === 'object'
-    ? Object.assign({ ok: true, fallback: true, ai_source: 'fallback' }, prepare.fallback)
+    ? Object.assign({ ok: true, fallback: true, ai_source: 'fallback', value: prepare.fallback.mid || 0 }, prepare.fallback)
     : null;
 
   if (prepare.type === 'client_prepare') {
@@ -506,7 +293,7 @@ async function swaapinAiValuateFromBrowser(appUrl, formData) {
       const normalised = swaapinNormalisePricingFromAi(parsed);
       if (normalised) {
         normalised.ai_source = done.provider || normalised.ai_source;
-        swaapinLogEstimate(appUrl, formData, normalised);
+        if (!guest) swaapinLogEstimate(appUrl, formData, normalised);
         return normalised;
       }
     }
@@ -545,7 +332,7 @@ async function swaapinAiChatFromBrowser(appUrl, message, history) {
     throw err;
   }
   if (!res.ok || !prepare || prepare.ok !== true) {
-    throw new Error((prepare && (prepare.message || prepare.error)) || 'خطا');
+    throw new Error(prepare?.message || 'خطا');
   }
   const done = await swaapinBrowserCompleteChat(prepare);
   if (!done) {
@@ -571,7 +358,7 @@ async function swaapinAiChatFromBrowser(appUrl, message, history) {
 }
 
 /**
- * Prepare a listing text rewrite on the server, complete from the visitor IP.
+ * Read the server-generated listing rewrite.
  * Returns the improved text string.
  */
 async function swaapinAiImproveTextFromBrowser(appUrl, formData) {
@@ -593,7 +380,7 @@ async function swaapinAiImproveTextFromBrowser(appUrl, formData) {
     throw new Error('برای استفاده از دستیار هوشمند باید وارد حساب کاربری شوید.');
   }
   if (!res.ok || !prepare || prepare.ok !== true) {
-    throw new Error((prepare && (prepare.message || prepare.error)) || 'خطا در آماده‌سازی دستیار هوشمند.');
+    throw new Error(prepare?.message || 'خطا در آماده‌سازی دستیار هوشمند.');
   }
   if (prepare.type !== 'client_prepare') {
     throw new Error('پاسخ دستیار هوشمند نامعتبر بود.');
@@ -621,7 +408,7 @@ async function swaapinAiImproveTextFromBrowser(appUrl, formData) {
 }
 
 /**
- * Prepare a listing detail extraction on the server, complete from the visitor IP.
+ * Read the server-generated listing details.
  * Returns a map of { fieldKey: value } extracted from the listing title/description.
  */
 async function swaapinAiFillDetailsFromBrowser(appUrl, formData) {
@@ -643,7 +430,7 @@ async function swaapinAiFillDetailsFromBrowser(appUrl, formData) {
     throw new Error('برای استفاده از دستیار هوشمند باید وارد حساب کاربری شوید.');
   }
   if (!res.ok || !prepare || prepare.ok !== true) {
-    throw new Error((prepare && (prepare.message || prepare.error)) || 'خطا در آماده‌سازی دستیار هوشمند.');
+    throw new Error(prepare?.message || 'خطا در آماده‌سازی دستیار هوشمند.');
   }
   if (prepare.type !== 'client_prepare') {
     return {};
@@ -1459,17 +1246,36 @@ function initMobileNav() {
   const overlay   = document.getElementById('mobile-nav-overlay');
   if (!hamburger || !drawer || !overlay) return;
 
+  hamburger.setAttribute('aria-controls', drawer.id);
+  hamburger.setAttribute('aria-expanded', 'false');
+  drawer.inert = true;
+  let previousOverflow = '';
   const open  = () => {
+    if (!drawer.inert) return;
+    previousOverflow = document.body.style.overflow;
+    drawer.inert = false;
+    hamburger.setAttribute('aria-expanded', 'true');
     drawer.classList.add('is-open');
+    closeBtn?.focus({preventScroll:true});
     overlay.classList.add('is-open');
     document.body.style.overflow = 'hidden';
   };
   const close = () => {
+    if (drawer.inert) return;
     drawer.classList.remove('is-open');
     overlay.classList.remove('is-open');
-    document.body.style.overflow = '';
+    document.body.style.overflow = previousOverflow;
+    hamburger.setAttribute('aria-expanded', 'false');
+    drawer.inert = true;
+    hamburger.focus({preventScroll:true});
   };
 
+  document.addEventListener('keydown', e => {
+    if (!drawer.inert && e.key === 'Escape') close();
+  });
+  window.matchMedia('(min-width: 992px)').addEventListener('change', e => {
+    if (e.matches) close();
+  });
   hamburger.addEventListener('click', open);
   if (closeBtn) closeBtn.addEventListener('click', close);
   overlay.addEventListener('click', close);

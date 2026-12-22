@@ -55,15 +55,13 @@ $estMid = (int)($fallback['value'] ?? $fallback['estimated_value'] ?? 0);
 $note   = trim((string)($fallback['note'] ?? ''));
 
 $geminiMessages = ai_pricing_build_gemini_messages($listing);
-$providers      = ai_pricing_client_providers($geminiMessages);
 
-echo json_encode([
+echo json_encode(ai_delivery([
     'ok'          => true,
     'type'        => 'client_prepare',
-    'messages'    => ai_pricing_build_messages($listing),
+    'messages'    => $geminiMessages,
     'temperature' => 0.10,
     'max_tokens'  => 2048,
-    'providers'   => $providers,
     'fallback'    => [
         'min'  => $estMin,
         'max'  => $estMax,
@@ -75,4 +73,4 @@ echo json_encode([
         'category_id'   => $categoryId,
         'demand_level'  => $demandLevel,
     ],
-], JSON_UNESCAPED_UNICODE);
+], true), JSON_UNESCAPED_UNICODE);

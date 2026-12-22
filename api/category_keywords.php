@@ -1,7 +1,7 @@
 <?php
 // api/category_keywords.php
 // جستجوی هوشمند دسته‌بندی: بازگرداندن کلیدواژه‌های کش‌شده، تولید سروری،
-// یا آماده‌سازی درخواست برای تکمیل از مرورگر (client_prepare) و سپس ذخیره در کش.
+// یا تکمیل درخواست روی سرور (client_prepare) و سپس ذخیره در کش.
 
 ini_set('display_errors', '0');
 ini_set('display_startup_errors', '0');
@@ -77,18 +77,15 @@ if ($serverKeywords) {
     ]);
 }
 
-// تکمیل از مرورگر (عبور از محدودیت IP سرور)
-$providers = ai_client_providers();
-if ($providers && !empty($titles)) {
-    aick_api_json([
+if (gemini_is_configured() && !empty($titles)) {
+    aick_api_json(ai_delivery([
         'ok'                => true,
         'type'              => 'client_prepare',
         'messages'          => aick_build_messages($categoryName, $titles),
         'temperature'       => 0.4,
         'max_tokens'        => 400,
-        'providers'         => $providers,
         'fallback_keywords' => $fallback,
-    ]);
+    ]));
 }
 
 // در نهایت: کلیدواژه‌های پشتیبان (بدون هوش مصنوعی)

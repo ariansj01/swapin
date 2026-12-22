@@ -132,6 +132,11 @@ foreach ($catTreeByPar[0] ?? [] as $topRow) {
     }
 }
 
+// Required fields must be known before the asynchronous suggestions arrive.
+$brandCategories = swaapin_catalog_table_exists() ? array_map('intval', array_column(DB::fetchAll(
+    "SELECT DISTINCT category_id FROM catalog_nodes WHERE level='brand' AND parent_id=0 AND is_active=1"
+), 'category_id')) : [];
+
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify_or_fail();
@@ -182,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!wizard_validate_subcategory_id($vals['subcategory_id'], (int)$vals['category_id'])) {
         $errors['subcategory_id'] = 'زیردسته انتخاب‌شده نامعتبر است';
     }
-    if (!$vals['want_category_id'] && in_array($vals['listing_mode'], ['swap', 'both'], true)) {
+    if (in_array($vals['listing_mode'], ['swap', 'both'], true) && !wizard_validate_root_category_id($vals['want_category_id'])) {
         $errors['want_category_id'] = 'لطفاً دسته‌بندی درخواستی را انتخاب کنید';
     }
     if (mb_strlen($vals['description']) < 20) $errors['description'] = 'توضیحات باید حداقل ۲۰ کاراکتر باشد';
@@ -196,6 +201,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['sell_price'] = 'قیمت فروش برای فروشگاه‌ها الزامی است.';
     if (!$storeMode && in_array($vals['listing_mode'], ['sell', 'both'], true) && $vals['sell_price'] <= 0)
         $errors['sell_price'] = 'برای آگهی فروش، وارد کردن قیمت فروش الزامی است.';
+
+    if (in_array((int)$vals['category_id'], $brandCategories, true)
+        && (trim((string)($_POST['catalog_brand'] ?? '')) === '' || trim((string)($_POST['catalog_model'] ?? '')) === '')) {
+        $errors['catalog'] = 'برند و مدل را وارد کنید.';
+    }
+    if (empty($errors['subcategory_id'])) {
+        foreach (category_detail_fields(swaapin_category_slug_by_id((int)$vals['subcategory_id'])) as $field) {
+            if (empty($field['required'])) continue;
+            $value = trim((string)($_POST['cf_' . $field['key']] ?? ''));
+            if ($value === '' || (($field['column'] ?? '') === 'condition' && !isset($field['options'][$value]))) {
+                $errors['details'] = 'مشخصات الزامی کالا را کامل کنید.';
+            }
+        }
+    }
 
     $location = listing_location_from_request($vals);
     foreach (validate_listing_location($location) as $field => $msg) {
@@ -389,7 +408,7 @@ if ($storeMode) {
     </div>
     <?php elseif (!empty($errors)): ?>
     <div class="wizard-alert wizard-alert--error">
-      <i class="bi bi-exclamation-circle"></i> لطفاً خطاهای مشخص‌شده را برطرف کنید.
+      <i class="bi bi-exclamation-circle"></i> <?= h((string)reset($errors)) ?>
     </div>
     <?php endif; ?>
 
@@ -766,7 +785,7 @@ if ($storeMode) {
             </button>
           </div>
           <div class="wizard-footer-right">
-            <button type="button" id="wizard-next-btn" class="wizard-btn wizard-btn-primary">
+            <button type="button" id="wizard-next-btn" disabled class="wizard-btn wizard-btn-primary">
               <i class="bi bi-chevron-left" aria-hidden="true"></i> ادامه
             </button>
             <button type="submit" id="wizard-submit-btn" class="wizard-btn wizard-btn-primary" style="display:none">
@@ -864,6 +883,7 @@ const DRAFT_KEY = <?= json_encode('swaapin_listing_draft_' . ($user ? 'u' . (int
 const DRAFT_KEY_GUEST = 'swaapin_listing_draft_guest';
 const SWAAPIN_SUBCATS = <?= json_encode($subcatMap ?? [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
 const SWAAPIN_CAT_SCHEMA = <?= json_encode(category_detail_schema(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+const BRAND_CATEGORIES = new Set(<?= json_encode($brandCategories) ?>);
 const SWAAPIN_SUBCAT_PRESELECT = <?= (int)($vals['subcategory_id'] ?? 0) ?>;
 const SWAAPIN_CONDITION_LABELS = <?= json_encode(swaapin_condition_options(), JSON_UNESCAPED_UNICODE) ?>;
 let currentStep = 1;
@@ -1375,7 +1395,7 @@ function runWizardAiPricing() {
   if (sellSuggestedInput) sellSuggestedInput.value = 'در حال استعلام قیمت بازار…';
   if (swapSuggestedInput) swapSuggestedInput.value = 'در حال استعلام قیمت بازار…';
 
-  swaapinAiValuateFromBrowser(appUrl, fd).then(data => {
+  swaapinAiValuateFromBrowser(appUrl, fd, IS_GUEST).then(data => {
     // داده‌ی قیمتی کافی نبود ⇒ کارت پیشنهاد قیمت کاملاً پنهان می‌شود و کاربر خودش قیمت می‌دهد.
     if (data && data.insufficient) {
       if (sellSuggestedInput) sellSuggestedInput.value = '';
@@ -1471,6 +1491,7 @@ function initCatalogPicker() {
 
   function resetModels() {
     modelInput.value = '';
+    Object.keys(modelIds).forEach(k => delete modelIds[k]);
     fillDatalist(modelInput, []);
     fillDatalist(trimInput, []);
     updateTrim();
@@ -1483,46 +1504,36 @@ function initCatalogPicker() {
   }
 
   let loadedCatId = 0;
-
-  async function loadBrands(force) {
-    const catId = parseInt(catHidden.value || '0', 10);
-    // اگر فهرست همین دسته قبلاً بارگذاری شده، دوباره درخواست نمی‌زنیم
-    // تا انتخاب کاربر هنگام رفت‌وبرگشت بین مراحل از دست نرود.
-    if (!force && catId > 0 && loadedCatId === catId) {
-      updateButtons();
-      return;
-    }
+  let revision = 0;
+  async function loadBrands() {
+    const catId = Number(catHidden.value);
+    if (loadedCatId === catId) return;
+    loadedCatId = catId;
+    const request = ++revision;
     brandInput.value = '';
     resetModels();
-    loadedCatId = 0;
-    if (!catId) {
-      wrap.style.display = 'none';
-      updateButtons();
-      return;
-    }
-    try {
-      const data = await fetchCatalog('?cat=' + encodeURIComponent(catId));
-      const brands = data.brands || [];
-      if (!brands.length) {
-        wrap.style.display = 'none';
-        updateButtons();
-        return;
-      }
-      Object.keys(brandIds).forEach((k) => delete brandIds[k]);
-      brands.forEach((b) => { brandIds[String(b.name)] = String(b.id); });
-      fillDatalist(brandInput, brands);
-      wrap.style.display = '';
-      loadedCatId = catId;
-    } catch (e) {
-      wrap.style.display = 'none';
-    }
+    fillDatalist(brandInput, []);
+    Object.keys(brandIds).forEach(k => delete brandIds[k]);
+    wrap.style.display = BRAND_CATEGORIES.has(catId) ? '' : 'none';
     updateButtons();
+    if (!BRAND_CATEGORIES.has(catId)) return;
+    try {
+      const data = await fetchCatalog('?cat=' + catId);
+      if (request !== revision) return;
+      const brands = data.brands || [];
+      brands.forEach(b => { brandIds[String(b.name)] = String(b.id); });
+      fillDatalist(brandInput, brands);
+    } catch {
+      // Manual brand and model entry remains available offline.
+    }
   }
 
   async function loadModels() {
+    const request = revision;
     const catId = parseInt(catHidden.value || '0', 10);
     const brandId = brandIds[(brandInput.value || '').trim()] || 0;
     modelInput.value = '';
+    Object.keys(modelIds).forEach(k => delete modelIds[k]);
     fillDatalist(modelInput, []);
     fillDatalist(trimInput, []);
     updateTrim();
@@ -1533,6 +1544,7 @@ function initCatalogPicker() {
     }
     try {
       const data = await fetchCatalog('?cat=' + encodeURIComponent(catId) + '&brand=' + encodeURIComponent(brandId));
+      if (request !== revision || brandIds[brandInput.value.trim()] !== brandId) return;
       const models = data.models || [];
       Object.keys(modelIds).forEach((k) => delete modelIds[k]);
       models.forEach((m) => { modelIds[String(m.name)] = String(m.id); });
@@ -1554,6 +1566,7 @@ function initCatalogPicker() {
     }
     try {
       const data = await fetchCatalog('?cat=' + encodeURIComponent(catId) + '&brand=' + encodeURIComponent(brandId) + '&model=' + encodeURIComponent(modelId));
+      if (modelIds[modelInput.value.trim()] !== modelId || brandIds[brandInput.value.trim()] !== brandId) return;
       fillDatalist(trimInput, data.trims || []);
     } catch (e) {
     }
@@ -1567,15 +1580,21 @@ function initCatalogPicker() {
   };
 
   // هنگام ورود به مرحله ۳ (محل نمایش انتخاب‌گر) فهرست برندها را تضمین می‌کنیم.
-  window.swaapinCatalogEnsure = () => loadBrands(false);
+  window.swaapinCatalogEnsure = () => loadBrands();
 
-  catHidden.addEventListener('change', () => loadBrands(true));
+  catHidden.addEventListener('change', () => loadBrands());
+  brandInput.addEventListener('input', () => { resetModels(); updateButtons(); });
+  modelInput.addEventListener('input', () => {
+    if (trimInput) trimInput.value = '';
+    updateTrim();
+    updateButtons();
+  });
   brandInput.addEventListener('change', loadModels);
   modelInput.addEventListener('change', loadTrims);
 
   // فرم پس از خطا دوباره رندر شده و دسته از قبل انتخاب است
   if (parseInt(catHidden.value || '0', 10) > 0) {
-    loadBrands(true);
+    loadBrands();
   }
 }
 
@@ -1599,6 +1618,10 @@ function initAiImproveButtons() {
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (IS_GUEST) {
+        showWizardError('برای بهبود متن با هوش مصنوعی وارد شوید. می‌توانید ثبت دستی را ادامه دهید.');
+        return;
+      }
       const field = btn.getAttribute('data-ai-improve');
       const isTitle = field === 'title';
       const target = document.getElementById(isTitle ? 'wz-title' : 'wz-desc');
@@ -1632,14 +1655,16 @@ function initAiImproveButtons() {
       btn.classList.add('is-loading');
 
       swaapinAiImproveTextFromBrowser(appUrl, fd).then((improved) => {
+        if (target.value.trim() !== value) return;
         if (!improved) throw new Error('دستیار نتوانست متن را بازنویسی کند.');
         target.value = improved;
+        target.dispatchEvent(new Event('input', {bubbles:true}));
         const counter = document.getElementById(isTitle ? 'wz-title-count' : 'wz-desc-count');
         if (counter) counter.textContent = target.value.length;
         updateButtons();
         showToast('متن با هوش مصنوعی بازنویسی شد. می‌توانید آن را ویرایش کنید.', 'success');
       }).catch((err) => {
-        showToast((err && err.message) ? err.message : 'بهبود متن ناموفق بود. دوباره تلاش کنید.', 'error');
+        showToast(/[آ-ی]/.test(err?.message || '') ? err.message : 'ارتباط با دستیار برقرار نشد. می‌توانید دستی ادامه دهید.', 'error');
       }).finally(() => {
         btn.disabled = false;
         btn.classList.remove('is-loading');
@@ -1673,12 +1698,15 @@ function initUpload() {
 
   function addFiles(newFiles) {
     for (const f of newFiles) {
-      if (uploadedFiles.length >= <?= MAX_IMAGES ?>) break;
-      if (!f.type.match('image.*')) continue;
+      if (uploadedFiles.filter(Boolean).length >= <?= MAX_IMAGES ?>) break;
+      if (!['image/jpeg','image/webp','image/png'].includes(f.type) || !f.size || f.size > 5 * 1024 * 1024) {
+        showWizardError('تصویر باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.');
+        continue;
+      }
       uploadedFiles.push(f);
       const reader = new FileReader();
       const idx = uploadedFiles.length - 1;
-      reader.onload = e => renderPreview(e.target.result, idx);
+      reader.onload = e => { if (uploadedFiles[idx] === f) renderPreview(e.target.result, idx); };
       reader.readAsDataURL(f);
     }
     syncUploadedFilesInput();
@@ -1789,6 +1817,11 @@ function restoreWizardDraft() {
   });
 
   // جزئیات اختصاصی زیردسته
+  for (const name of ['catalog_brand','catalog_model','catalog_trim']) {
+    const input = form.elements.namedItem(name);
+    if (input && data[name]) input.value = data[name];
+  }
+  document.querySelector('.listing-location-picker')?.dispatchEvent(new Event('restore-location'));
   const subSel = document.getElementById('wz-subcategory');
   const rootId = String(data['category_id'] || '').replace(/["\\]/g, '');
   if (subSel && rootId) {
@@ -1835,6 +1868,18 @@ function initWizardSubmit() {
   if (!form) return;
 
   form.addEventListener('submit', function(e) {
+    if (currentStep !== totalSteps || submitBtn?.disabled) {
+      e.preventDefault();
+      return;
+    }
+    for (let step = 1; step < totalSteps; step++) {
+      if (!validateCurrentStep(step)) {
+        e.preventDefault();
+        goToStep(step);
+        validateCurrentStepWithMessage();
+        return;
+      }
+    }
     // مهمان: پیش از انتشار باید وارد حساب کاربری شود؛ داده‌های فرم حفظ می‌شود
     if (IS_GUEST) {
       e.preventDefault();
@@ -1888,8 +1933,8 @@ function validateCurrentStepWithMessage() {
   return true;
 }
 
-function validateCurrentStep() {
-  switch (currentStep) {
+function validateCurrentStep(step = currentStep) {
+  switch (step) {
     case 1:
       return STORE_MODE || !!getDealType();
 
@@ -1902,10 +1947,11 @@ function validateCurrentStep() {
       const city = document.getElementById('wz-city').value.trim();
       const lat = document.getElementById('wz-latitude').value.trim();
       const lng = document.getElementById('wz-longitude').value.trim();
-      const neighborhood = document.getElementById('wz-neighborhood-hidden')?.value.trim()
-        || document.getElementById('wz-neighborhood')?.value.trim()
-        || document.getElementById('wz-neighborhood-text')?.value.trim();
-      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!subId && !!city && !!lat && !!lng && !!neighborhood;
+      const neighborhood = document.getElementById('wz-neighborhood-hidden')?.value.trim();
+      return [...title].length >= 5 && [...title].length <= 200 && [...desc].length >= 20 &&
+        hasImage && Number(catId) > 0 && Number(subId) > 0 && !!city && Number(lat) >= 24 && Number(lat) <= 40.5 &&
+        Number(lng) >= 44 && Number(lng) <= 64 && !!neighborhood && [...neighborhood].length <= 120;
+
     }
 
     case 3: {
@@ -1926,11 +1972,11 @@ function validateCurrentStep() {
       const needSwap = (mode === 'swap' || mode === 'both');
       if (needSell) {
         const sp = parseFloat(document.getElementById('wz-sell-price')?.value || '0');
-        if (!(sp > 0)) return false;
+        if (!(sp > 0) || !document.getElementById('wz-sell-price').validity.valid) return false;
       }
       if (needSwap) {
         const wantCatId = document.getElementById('want-cat-pick-hidden')?.value || '';
-        if (!wantCatId) return false;
+        if (!(Number(wantCatId) > 0)) return false;
       }
       return true;
     }
@@ -2133,7 +2179,8 @@ function populateReview() {
   // تصاویر
   const imgGrid = document.getElementById('wz-review-images');
   imgGrid.innerHTML = '';
-  uploadedFiles.filter(Boolean).forEach((_, idx) => {
+  uploadedFiles.forEach((file, idx) => {
+    if (!file) return;
     const preview = document.getElementById('wz-preview-' + idx);
     if (preview) {
       const img = preview.querySelector('img');
