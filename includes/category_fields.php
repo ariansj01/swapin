@@ -197,7 +197,7 @@ if (!function_exists('category_detail_schema')) {
                 $cond(),
             ],
             'audio-video' => [
-                $s('av_type', 'نوع وسیله', ['headphone' => 'هدفون / هدست', 'speaker' => 'اسپیکر', 'soundbar' => 'ساندبار', 'tv' => 'تلویزیون', 'projector' => 'پروژکتور', 'other' => 'سایر']),
+                $s('av_type', 'نوع وسیله', ['headphone' => 'هدفون / هدست', 'speaker' => 'اسپیکر', 'soundbar' => 'ساندبار', 'tv' => 'تلویزیون', 'projector' => 'پروژکتور', 'receiver' => 'آمپلی‌فایر / تقویت‌کننده', 'microphone' => 'میکروفون', 'other' => 'سایر']),
                 $t('brand', 'برند', 'مثلاً سونی'),
                 $cond(),
             ],
@@ -209,7 +209,7 @@ if (!function_exists('category_detail_schema')) {
 
             // ─────────────────────────────────────── لوازم خانه و آشپزخانه
             'furniture' => [
-                $s('furniture_type', 'نوع', ['sofa' => 'مبل', 'table' => 'میز', 'chair' => 'صندلی', 'closet' => 'کمد', 'bed' => 'تخت', 'decor' => 'دکوری', 'other' => 'سایر']),
+                $s('furniture_type', 'نوع', ['sofa' => 'مبل', 'table' => 'میز', 'chair' => 'صندلی', 'closet' => 'کمد', 'bed' => 'تخت', 'decor' => 'دکوری', 'shelf' => 'قفسه / شلف', 'tv_stand' => 'میز تلویزیون', 'other' => 'سایر']),
                 $t('material', 'جنس', 'مثلاً چوب'),
                 $cond(),
             ],
@@ -220,7 +220,7 @@ if (!function_exists('category_detail_schema')) {
                 $cond(),
             ],
             'home-appliances' => [
-                $s('appliance_type', 'نوع وسیله', ['fridge' => 'یخچال', 'washer' => 'ماشین لباسشویی', 'dishwasher' => 'ظرفشویی', 'cooler' => 'کولر', 'microwave' => 'مایکروویو', 'vacuum' => 'جاروبرقی', 'other' => 'سایر']),
+                $s('appliance_type', 'نوع وسیله', ['fridge' => 'یخچال', 'washer' => 'ماشین لباسشویی', 'dishwasher' => 'ظرفشویی', 'cooler' => 'کولر', 'microwave' => 'مایکروویو', 'vacuum' => 'جاروبرقی', 'oven' => 'فر', 'hood' => 'هود', 'fryer' => 'سرخ‌کن', 'other' => 'سایر']),
                 $t('brand', 'برند', 'مثلاً سامسونگ'),
                 $cond(),
             ],
@@ -244,7 +244,7 @@ if (!function_exists('category_detail_schema')) {
                 $cond(),
             ],
             'watches' => [
-                $s('watch_type', 'نوع ساعت', ['classic' => 'مچی', 'smart' => 'هوشمند']),
+                $s('watch_type', 'نوع ساعت', ['classic' => 'مچی', 'smart' => 'هوشمند', 'sport' => 'ورزشی', 'digital' => 'دیجیتال']),
                 $t('brand', 'برند', 'مثلاً سیکو'),
                 $t('band', 'جنس بند', 'مثلاً چرم'),
                 $cond(),
@@ -272,7 +272,7 @@ if (!function_exists('category_detail_schema')) {
                 $cond(),
             ],
             'accessories' => [
-                $s('acc_type', 'نوع اکسسوری', ['bag' => 'کیف', 'glasses' => 'عینک', 'belt' => 'کمربند', 'hat' => 'کلاه', 'other' => 'سایر']),
+                $s('acc_type', 'نوع اکسسوری', ['bag' => 'کیف', 'glasses' => 'عینک', 'belt' => 'کمربند', 'hat' => 'کلاه', 'wallet' => 'کیف پول', 'scarf' => 'شال و روسری', 'other' => 'سایر']),
                 $t('color', 'رنگ', 'مثلاً قهوه‌ای'),
                 $cond(),
             ],
@@ -284,7 +284,7 @@ if (!function_exists('category_detail_schema')) {
                 $cond(),
             ],
             'books' => [
-                $s('book_type', 'نوع', ['book' => 'کتاب', 'magazine' => 'مجله', 'comic' => 'کمیک']),
+                $s('book_type', 'نوع', ['book' => 'کتاب', 'magazine' => 'مجله', 'comic' => 'کمیک', 'audiobook' => 'کتاب صوتی', 'ebook' => 'کتاب الکترونیکی']),
                 $t('subject', 'موضوع / نویسنده', 'مثلاً رمان کلاسیک'),
                 $cond(),
             ],
@@ -300,7 +300,7 @@ if (!function_exists('category_detail_schema')) {
                 $cond(),
             ],
             'musical-instruments' => [
-                $s('instrument_type', 'نوع ساز', ['guitar' => 'گیتار', 'piano' => 'پیانو', 'keyboard' => 'کیبورد', 'violin' => 'ویولن', 'drum' => 'درام', 'other' => 'سایر']),
+                $s('instrument_type', 'نوع ساز', ['guitar' => 'گیتار', 'piano' => 'پیانو', 'keyboard' => 'کیبورد', 'violin' => 'ویولن', 'drum' => 'درام', 'tar' => 'تار', 'setar' => 'سه‌تار', 'santoor' => 'سنتور', 'ney' => 'نی', 'other' => 'سایر']),
                 $t('brand', 'برند', 'مثلاً یاماها'),
                 $cond(),
             ],
@@ -403,10 +403,13 @@ if (!function_exists('category_detail_attrs_from_input')) {
 
             if (($field['type'] ?? 'text') === 'select') {
                 $options = $field['options'] ?? [];
-                if (!isset($options[$val])) {
-                    continue;
+                if (isset($options[$val])) {
+                    $out['attrs'][$key] = (string)$options[$val];
+                } else {
+                    // فیلدهای انتخابی «قابل جست‌وجو و نوشتن» هستند؛ اگر کاربر مورد
+                    // دلخواهش را در لیست پیدا نکرد و خودش نوشت، همان مقدار ذخیره می‌شود.
+                    $out['attrs'][$key] = clean($val);
                 }
-                $out['attrs'][$key] = (string)$options[$val];
                 continue;
             }
 

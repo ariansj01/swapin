@@ -944,7 +944,25 @@ function renderCategoryDetails() {
     group.appendChild(label);
 
     let input;
-    if (f.type === 'select') {
+    const isCondition = (f.column === 'condition' || f.key === 'condition');
+    if (f.type === 'select' && !isCondition) {
+      // فیلد انتخابی قابل جست‌وجو و نوشتن: کاربر می‌تواند گزینه را جست‌وجو کند
+      // یا اگر مورد دلخواهش در لیست نبود، خودش آن را تایپ کند (datalist).
+      input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'wizard-form-input';
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('list', name + '-list');
+      input.placeholder = f.placeholder || 'جست‌وجو یا تایپ کنید…';
+      const list = document.createElement('datalist');
+      list.id = name + '-list';
+      Object.keys(f.options || {}).forEach((v) => {
+        const o = document.createElement('option');
+        o.value = f.options[v];
+        list.appendChild(o);
+      });
+      group.appendChild(list);
+    } else if (f.type === 'select') {
       input = document.createElement('select');
       input.className = 'wizard-form-select';
       const ph = document.createElement('option');
@@ -966,7 +984,13 @@ function renderCategoryDetails() {
     input.id = name;
     input.name = name;
     if (f.required) input.required = true;
-    const saved = catDetailState[name];
+    let saved = catDetailState[name];
+    // مقادیر قدیمیِ ذخیره‌شده ممکن است کلیدِ گزینه باشند؛ برای فیلدهای
+    // جست‌وجوپذیر به برچسبِ نمایشی تبدیل می‌شوند.
+    if (saved !== undefined && saved !== null && saved !== '' && f.type === 'select' && !isCondition
+        && f.options && f.options[saved] !== undefined) {
+      saved = f.options[saved];
+    }
     if (saved !== undefined && saved !== null && saved !== '') input.value = saved;
 
     const onChange = () => { catDetailState[name] = input.value; updateButtons(); };
@@ -1001,15 +1025,20 @@ function applyAiDetailValue(field, rawValue) {
 
   if ((field.type || 'text') === 'select') {
     const options = field.options || {};
-    if (options[value] === undefined) {
-      // ممکن است مدل برچسب فارسی برگردانده باشد، آن را به کلید گزینه نگاشت می‌کنیم.
-      const norm = (s) => normaliseDigits(s).replace(/[\s\u200c\u200f]+/g, '').trim();
-      const target = norm(value);
-      let matched = '';
-      Object.keys(options).forEach((k) => { if (norm(options[k]) === target) matched = k; });
-      if (!matched) return false;
-      value = matched;
+    const isCondition = (field.column === 'condition' || field.key === 'condition');
+    const norm = (s) => normaliseDigits(s).replace(/[\s\u200c\u200f]+/g, '').trim();
+    const target = norm(value);
+    let matchedKey = '';
+    Object.keys(options).forEach((k) => {
+      if (k === value || norm(options[k]) === target) matchedKey = k;
+    });
+    if (matchedKey !== '') {
+      // فیلدهای جست‌وجوپذیر مقدار نمایشی (برچسب) را نگه می‌دارند؛ condition کلید را.
+      value = isCondition ? matchedKey : String(options[matchedKey]);
+    } else if (isCondition) {
+      return false;
     }
+    // برای فیلدهای جست‌وجوپذیر، مقدار آزادِ نوشته‌شده حفظ می‌شود.
   } else if (field.type === 'number') {
     value = normaliseDigits(value).replace(/[^\d.]/g, '');
     if (value === '' || value === '.') return false;
