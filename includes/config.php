@@ -2067,6 +2067,12 @@ function swaapin_set_listing_status(int $listingId, string $status): void {
     } catch (Throwable $e) {
         swapin_debug_log('set-listing-status', ['id' => $listingId, 'status' => $status, 'msg' => $e->getMessage()]);
     }
+
+    // تغییر وضعیت آگهی محتوای عمومی را تغییر می‌دهد؛ کش صفحه پاک می‌شود تا
+    // آگهیِ تازه‌منتشرشده فوراً دیده شود (وگرنه تا انقضای TTL پنهان می‌ماند).
+    if (function_exists('page_cache_flush')) {
+        page_cache_flush();
+    }
 }
 
 function db_filter_row(string $table, array $data): array {

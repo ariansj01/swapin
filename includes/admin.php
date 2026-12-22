@@ -187,6 +187,12 @@ function admin_approve_listing(int $listingId, string $note = ''): void {
             }
         }
     }
+
+    // انتشار آگهی محتوای عمومی را تغییر می‌دهد؛ کش صفحه پاک می‌شود تا آگهی فوراً
+    // در خانه/دسته/صفحهٔ خودش دیده شود (وگرنه تا انقضای TTL پنهان می‌ماند).
+    if (function_exists('page_cache_flush')) {
+        page_cache_flush();
+    }
 }
 
 function admin_reject_listing(int $listingId, string $note): void {
@@ -195,6 +201,9 @@ function admin_reject_listing(int $listingId, string $note): void {
         'review_note'   => $note,
         'updated_at'    => date('Y-m-d H:i:s'),
     ], 'id = ?', [$listingId]);
+    if (function_exists('page_cache_flush')) {
+        page_cache_flush();
+    }
 }
 
 function admin_delete_listing(int $listingId): void {
@@ -206,6 +215,9 @@ function admin_delete_listing(int $listingId): void {
         $set['deleted_at'] = date('Y-m-d H:i:s');
     }
     DB::update('listings', $set, 'id = ?', [$listingId]);
+    if (function_exists('page_cache_flush')) {
+        page_cache_flush();
+    }
 }
 
 function admin_resolve_inspection(int $requestId, string $result, string $report = ''): bool {
