@@ -31,7 +31,7 @@ function error_report_status_labels(): array {
     ];
 }
 
-function notify_admins(string $title, string $body, string $link = ''): void {
+function notify_admins_in_app(string $title, string $body, string $link = ''): void {
     $admins = DB::fetchAll('SELECT id FROM users WHERE role = "admin" AND is_active = 1');
     foreach ($admins as $a) {
         DB::insert('notifications', [
@@ -43,6 +43,10 @@ function notify_admins(string $title, string $body, string $link = ''): void {
             'is_read' => 0,
         ]);
     }
+}
+
+function notify_admins(string $title, string $body, string $link = ''): void {
+    notify_admins_in_app($title, $body, $link);
     if (function_exists('send_mail_to_admins') && mail_is_enabled()) {
         send_mail_to_admins($title, nl2br(h($body)), $link);
     }
@@ -153,7 +157,7 @@ function submit_error_report(?int $userId, string $message, string $steps, strin
         'status'     => 'new',
     ]);
 
-    notify_admins(
+    notify_admins_in_app(
         'گزارش خطای جدید #' . $reportId,
         mb_strimwidth($message, 0, 300),
         APP_URL . '/admin/tickets?tab=errors&id=' . $reportId

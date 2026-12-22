@@ -1,12 +1,10 @@
 <?php
-// FIRST DEBUG LOG: Did we even get here?
 if (!defined('SWAPIN_REQUEST_ID')) {
     define('SWAPIN_REQUEST_ID', bin2hex(random_bytes(6)));
 }
-error_log('[swapin-dashboard] BOOTSTRAP STARTED - Request ID: ' . SWAPIN_REQUEST_ID . ' - URI: ' . ($_SERVER['REQUEST_URI'] ?? 'unknown'));
 
 require_once __DIR__ . '/includes/config.php';
-error_log('[swapin-dashboard] config.php loaded successfully');
+swapin_debug_log('dashboard-config-loaded', ['request_id' => SWAPIN_REQUEST_ID]);
 
 require_once __DIR__ . '/includes/layout.php';
 require_once __DIR__ . '/includes/dashboard_layout.php';
@@ -14,9 +12,9 @@ require_once __DIR__ . '/includes/iso.php';
 require_once __DIR__ . '/includes/asset_valuation.php';
 require_once __DIR__ . '/includes/recommend.php';
 require_once __DIR__ . '/includes/nudge.php';
-error_log('[swapin-dashboard] layout.php loaded successfully');
+swapin_debug_log('dashboard-layout-loaded', ['request_id' => SWAPIN_REQUEST_ID]);
 
-swapin_debug_log('dashboard-started', ['step' => 'init', 'uri' => $_SERVER['REQUEST_URI'] ?? '']);
+swapin_debug_log('dashboard-started', ['step' => 'init', 'request_id' => SWAPIN_REQUEST_ID]);
 
 $user = require_auth();
 swapin_debug_log('dashboard-auth-ok', ['step' => 'auth', 'user_id' => $user['id'] ?? null]);

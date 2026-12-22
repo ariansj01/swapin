@@ -3,6 +3,22 @@
 set -u
 
 BASE="https://swaapin.ir"
+preview=''
+if [[ "${1:-}" == --candidate ]]; then
+    preview=$(mktemp -d) || exit 1
+    trap 'rm -rf "$preview"' EXIT
+    python3 "$(dirname "$0")/seo-inventory-check.py" "$preview" || exit 1
+elif [[ $# != 0 ]]; then
+    exit 2
+fi
+
+inventory_xml() {
+    if [[ -n "$preview" ]]; then
+        cat "$preview/$1.xml"
+    else
+        curl --max-time 30 -fsS "$BASE/sitemap-$1.xml"
+    fi
+}
 FAILURES=0
 CHECKS=0
 
@@ -403,6 +419,7 @@ check_legacy_redirect \
 # 5c. مقصدهای تأییدشدهٔ نقشهٔ ۳۰۱ — مستقل از آستانهٔ ۶ ایندکس‌پذیرند
 # معیار: پاسخ ۲۰۰، کنونیکال به خودش، و بدون noindex ناشی از آستانه.
 # --------------------------------------------------
+declare -A empty_destinations=()
 check_indexable_self_canonical() {
     local url="$1"
 
@@ -420,14 +437,23 @@ check_indexable_self_canonical() {
         return
     fi
 
-    robots=$(robots_meta_of "$url")
-
-    if echo "$robots" | grep -qi 'noindex'; then
-        fail "$url is a 301-map approved destination but declares noindex: $robots"
-        return
+    local html robots
+    html=$(curl --max-time 25 -fsS "$url") || { fail "Destination unavailable: $url"; return; }
+    robots=$(grep -ioE '<meta[^>]+name=["'"'"']robots["'"'"'][^>]*>' <<<"$html") || { fail "Missing robots: $url"; return; }
+    # Require both the results badge and the server-rendered empty state.
+    if grep -Fq 'class="empty-state"' <<<"$html"; then
+        if ! grep -Eq 'class="badge badge-primary">(۰|0) آگهی</span>' <<<"$html" ||
+           ! grep -qi 'noindex' <<<"$robots"; then
+            fail "Unconfirmed empty inventory or missing noindex: $url"
+            return
+        fi
+        empty_destinations["$url"]=1
+        pass "Empty destination is self-canonical, 200 and noindex: $url"
+    elif grep -qi 'noindex' <<<"$robots" || ! grep -Eq 'class="badge badge-primary">(۱|۲|۳|۴|۵|۶|۷|۸|۹|[1-9])' <<<"$html"; then
+        fail "Destination lacks positive inventory or is noindex: $url"
+    else
+        pass "$url is 200, self-canonical and indexable (approved destination)"
     fi
-
-    pass "$url is 200, self-canonical and indexable (approved destination)"
 }
 
 check_indexable_self_canonical "$BASE/iran/building-materials"
@@ -464,10 +490,13 @@ done
 
 info "Checking every URL emitted by Swaapin sitemaps..."
 
+cats_xml=$(inventory_xml categories) || exit 1
+locations_xml=$(inventory_xml locations) || exit 1
+[[ "$cats_xml" == *"<loc>"* && "$locations_xml" == *"<loc>"* ]] || exit 1
 mapfile -t sitemap_urls < <(
     {
-        curl -sS "$BASE/sitemap-locations.xml"
-        curl -sS "$BASE/sitemap-categories.xml"
+        printf '%s\n' "$locations_xml"
+        printf '%s\n' "$cats_xml"
         curl -sS "$BASE/sitemap-brands.xml"
         curl -sS "$BASE/sitemap-swap.xml"
         curl -sS "$BASE/sitemap-ads.xml"
@@ -556,10 +585,17 @@ fi
 # --------------------------------------------------
 # 8d. مقصدهای تأییدشده باید در sitemap-categories.xml حاضر باشند
 # --------------------------------------------------
-cats_xml=$(curl -sS "$BASE/sitemap-categories.xml")
+
 
 for dest in building-materials shoes jewellery bicycles; do
-    if echo "$cats_xml" | grep -Fq "$BASE/iran/$dest"; then
+    target="$BASE/iran/$dest"
+    if [[ -n "${empty_destinations[$target]:-}" ]]; then
+        if grep -Fq "<loc>$target</loc>" <<<"$cats_xml"; then
+            fail "Empty destination present in sitemap: $target"
+        else
+            pass "Empty destination excluded: $target"
+        fi
+    elif grep -Fq "<loc>$target</loc>" <<<"$cats_xml"; then
         pass "approved destination present in sitemap-categories.xml: /iran/$dest"
     else
         fail "approved destination missing from sitemap-categories.xml: /iran/$dest"

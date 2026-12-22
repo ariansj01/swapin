@@ -5,8 +5,35 @@ on:
     branches:
       - main
 
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: swaapin-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          node --check src/js/app.js
+          php tests/sitemap-inventory.php
+          php tests/wp-local-errors.php
+          python3 tests/seo_inventory_test.py
+          bash tests/seo-destinations.sh
+          bash tests/deploy-gates.sh
+          bash tests/monitor-intake.sh
+          python3 tests/monitor_health_test.py
+
   deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
@@ -17,6 +44,8 @@ jobs:
           username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.PORT }}
+          # Two full SEO passes each check status, robots and canonical targets.
+          command_timeout: 45m
           script: |
             set -Eeuo pipefail
 
@@ -35,7 +64,20 @@ jobs:
             id
 
             echo "[1/8] Fetching main..."
+            exec 9>"$(git rev-parse --git-dir)/swaapin-deploy.lock"
+            flock -n 9 || exit 1
             git fetch origin
+            test "$(git rev-parse origin/main)" = "${{ github.sha }}"
+            git diff --quiet HEAD --
+            git diff --cached --quiet HEAD --
+            git merge-base --is-ancestor HEAD origin/main
+            candidate=$(mktemp -d)
+            trap 'rm -rf "$candidate"' EXIT
+            git archive origin/main | tar -x -C "$candidate"
+            APP_DIR="$candidate" bash "$candidate/tools/seo-static-deploy-gate.sh"
+            bash "$candidate/tools/monitoring-deploy-gate.sh" pre
+            "$candidate/tools/seo-production-check.sh" --candidate
+            "$candidate/scripts/check-seo-analytics.sh"
 
             echo "Checking monitoring in target release..."
             git cat-file -e origin/main:api/monitor_client_error.php
@@ -45,7 +87,15 @@ jobs:
             echo "MONITORING_PRE_DEPLOY_PASS"
 
             echo "[2/8] Syncing production with origin/main..."
-            git reset --hard origin/main
+            bash "$candidate/tools/check-local-monitor.sh"
+            python3 "$candidate/tools/monitor-health.py"
+            test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "${{ github.sha }}"
+            backup=$(mktemp -d "$HOME/swaapin-backup.XXXXXXXX")
+            git rev-parse HEAD > "$backup/revision"
+            git archive HEAD | gzip > "$backup/release.tar.gz"
+            cp "$NGINX_TARGET" "$backup/nginx.conf"
+            git merge --ff-only --no-overwrite-ignore "${{ github.sha }}"
+            test "$(git rev-parse HEAD)" = "${{ github.sha }}"
 
             echo "[3/8] Installing dependencies..."
             if [ -f composer.json ]; then
@@ -75,7 +125,12 @@ jobs:
               exit 1
             fi
 
-            sudo cp "$NGINX_SOURCE" "$NGINX_TARGET"
+            python3 tools/blog-release.py "$APP_DIR/blog/wp-content" "$backup"
+            nginx_changed=0
+            if ! cmp -s "$NGINX_SOURCE" "$NGINX_TARGET"; then
+              sudo cp "$NGINX_SOURCE" "$NGINX_TARGET"
+              nginx_changed=1
+            fi
 
             echo "[6/8] Validating Nginx..."
             sudo nginx -t
@@ -84,7 +139,7 @@ jobs:
             sudo systemctl reload php8.4-fpm
             echo "Running SEO static deployment gate..."
             bash "$APP_DIR/tools/seo-static-deploy-gate.sh"
-            sudo systemctl reload nginx
+            if (( nginx_changed )); then sudo systemctl reload nginx; fi
             echo "Running SEO post-deploy critical guard..."
             bash "$APP_DIR/tools/seo-critical-guard.sh"
 
@@ -96,12 +151,16 @@ jobs:
             fi
 
             "$APP_DIR/tools/swaapin-production-guard.sh"
+            bash tools/seo-production-check.sh
+            bash scripts/check-seo-analytics.sh
 
             echo
             echo "========================================"
             echo "Running monitoring post-deploy gate..."
             bash "$APP_DIR/tools/monitoring-deploy-gate.sh"
 
+            bash tools/check-local-monitor.sh
+            cmp ops/wordpress/swaapin-local-errors.php blog/wp-content/mu-plugins/swaapin-local-errors.php
             echo "DEPLOY COMPLETED SUCCESSFULLY"
             echo "SEO PRODUCTION GUARD PASSED"
             echo "========================================"

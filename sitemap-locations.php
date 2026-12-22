@@ -6,10 +6,12 @@
 require_once __DIR__ . '/includes/sitemap_lib.php';
 swaapin_sitemap_boot();
 
-try {
-    swaapin_ensure_location_tree();
-} catch (Throwable $e) {
-    swapin_debug_log('sitemap_locations_tree_skip', ['msg' => $e->getMessage()]);
+if (!swaapin_sitemap_preview()) {
+    try {
+        swaapin_ensure_location_tree();
+    } catch (Throwable $e) {
+        swapin_debug_log('sitemap_locations_tree_skip', ['msg' => $e->getMessage()]);
+    }
 }
 
 $base    = rtrim(APP_URL, '/');
@@ -32,7 +34,7 @@ foreach ($locs as $loc) {
     }
     $path  = '/' . $slug;
     $count = swaapin_location_active_listing_count($loc);
-    if ($count < $minIndex && !isset($indexed[$path])) {
+    if (!swaapin_sitemap_has_inventory($count, $minIndex, isset($indexed[$path]), false)) {
         continue;
     }
     swaapin_sitemap_url(

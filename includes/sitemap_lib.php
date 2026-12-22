@@ -9,9 +9,17 @@ if (!defined('SWAAPIN_SITEMAP_ADS_CHUNK')) {
     define('SWAAPIN_SITEMAP_ADS_CHUNK', 50000);
 }
 
+function swaapin_sitemap_preview(): bool
+{
+    return PHP_SAPI === 'cli' && defined('SWAAPIN_PREVIEW') && SWAAPIN_PREVIEW === true;
+}
+
 /** بارگذاری وابستگی‌ها. config.php بقیهٔ includes لازم را می‌آورد؛ seo.php جدا بارگذاری می‌شود. */
 function swaapin_sitemap_boot(): void
 {
+    if (swaapin_sitemap_preview()) {
+        define('SKIP_SESSION', true);
+    }
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/seo.php';
 }
@@ -85,7 +93,7 @@ function swaapin_sitemap_indexed_paths(): array
 /** ثبت مسیرهای تازه‌واجدشرط به‌عنوان «ایندکس‌شده از تاریخ». */
 function swaapin_sitemap_mark(array $paths): void
 {
-    if ($paths !== [] && function_exists('seo_mark_pages_indexed')) {
+    if (!swaapin_sitemap_preview() && $paths !== [] && function_exists('seo_mark_pages_indexed')) {
         seo_mark_pages_indexed(array_values(array_unique($paths)));
     }
 }
@@ -223,7 +231,7 @@ function swaapin_sitemap_brand_paths(): array
 }
 
 /**
- * شمارش آگهی‌های فعال به تفکیک (شهر × دسته) با یک کوئری مشترک.
+ * شمارش آگهی‌های فعال به تفکیک (شهر × دسته) و محله با همان دسته مؤثر صفحه آگهی‌ها.
  * خروجی: ['city' => [cityName => [catId => n]]]
  */
 function swaapin_sitemap_city_category_counts(): array
@@ -232,17 +240,26 @@ function swaapin_sitemap_city_category_counts(): array
     if ($cache !== null) {
         return $cache;
     }
-    $out = ['city' => []];
+    $out = ['city' => [], 'neighborhood' => []];
     try {
         $key = swaapin_real_listing_dedup_key_sql('l');
         $pub = swaapin_real_listing_sql('l');
+        $leaf = swaapin_listing_leaf_id_sql('l');
+        $source = "FROM listings l JOIN categories c ON c.id = l.category_id WHERE {$pub}";
         $rows = DB::fetchAll(
-            "SELECT l.city AS c, l.category_id AS cat, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE "
-            . $pub
-            . ' AND l.city <> "" AND l.category_id IS NOT NULL GROUP BY l.city, l.category_id'
+            "SELECT l.city AS c, {$leaf} AS cat, COUNT(DISTINCT {$key}) AS n
+             {$source} GROUP BY l.city, {$leaf}"
         );
         foreach ($rows as $r) {
             $out['city'][(string) $r['c']][(int) $r['cat']] = (int) $r['n'];
+        }
+        $rows = DB::fetchAll(
+            "SELECT l.city AS c, l.neighborhood AS nb, {$leaf} AS cat, COUNT(DISTINCT {$key}) AS n
+             {$source} AND l.neighborhood <> ''
+             GROUP BY l.city, l.neighborhood, {$leaf}"
+        );
+        foreach ($rows as $r) {
+            $out['neighborhood'][$r['nb']][$r['c']][(int) $r['cat']] = (int) $r['n'];
         }
     } catch (Throwable $e) {
         if (function_exists('swapin_debug_log')) {
@@ -266,24 +283,18 @@ function swaapin_sitemap_location_cities(array $loc, array $allCities): array
 }
 
 /** جمع تعداد آگهی برای مجموعه‌ای از شهرها و مجموعه‌ای از دسته‌ها. */
-function swaapin_sitemap_sum_counts(array $cityCat, array $cities, array $catIds): int
+function swaapin_sitemap_sum_counts(array $cityCat, array $cities, array $catIds, string $neighborhood = ''): int
 {
-    if ($cities === [] || $catIds === []) {
-        return 0;
+    if ($neighborhood !== '') {
+        $cityCat = ['city' => $cityCat['neighborhood'][$neighborhood] ?? []];
     }
-    $catSet = array_flip($catIds);
-    $sum    = 0;
-    foreach ($cities as $city) {
-        if (empty($cityCat[$city])) {
-            continue;
-        }
-        foreach ($cityCat[$city] as $catId => $n) {
-            if (isset($catSet[$catId])) {
-                $sum += (int) $n;
-            }
-        }
-    }
-    return $sum;
+    return array_sum(swaapin_sitemap_province_city_counts($cityCat, $cities, $catIds));
+}
+
+function swaapin_sitemap_has_inventory(int $count, int $min, bool $indexed, bool $destination): bool
+{
+    // Match seo_list_page_indexable: previous indexing never exempts zero inventory.
+    return $count > 0 && ($count >= $min || $indexed || $destination);
 }
 
 /**

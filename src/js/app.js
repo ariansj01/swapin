@@ -2825,15 +2825,40 @@ document.addEventListener('click', (e) => {
   var endpoint = '/api/monitor_client_error.php';
   var sent = 0;
   var sentAt = {};
-  function report(code) {
-    if (sent >= 25 || !navigator.onLine) return;
-    var path = location.pathname;
-    var key = code + '|' + path;
+  // Only public application files can cross the reporting boundary.
+  var files = new Set(('/api/ai_chat.php /api/ai_estimate_log.php /api/ai_estimate_public.php /api/ai_fill_details.php /api/ai_improve_text.php ' +
+    '/api/ai_market_query.php /api/ai_match.php /api/ai_search.php /api/ai_valuate.php /api/catalog.php ' +
+    '/api/category_keywords.php /api/contact.php /api/discount.php /api/estimate_pipeline.php /api/estimate_public.php ' +
+    '/api/listing_location.php /api/listing_nearby.php /api/listing_swap_feedback.php /api/listing_swap_offers.php /api/listing_swap_suggestions.php ' +
+    '/api/live_chat.php /api/monitor_client_error.php /api/nearby_cities.php /api/need_discovery.php /api/negotiator_analyze.php ' +
+    '/api/notifications.php /api/review.php /api/save_listing.php /api/saved_searches.php /api/tour_seen.php ' +
+    '/api/track.php /api/user_assets_value.php /api/user_chat.php /src/css/admin.css /src/css/clubs-club.css ' +
+    '/src/css/clubs-create.css /src/css/clubs-page.css /src/css/dashboard.css /src/css/exchange-flow.css /src/css/fonts.css ' +
+    '/src/css/listing-card.css /src/css/listing-location.css /src/css/listing-nearby.css /src/css/listing-view-desktop-new.css /src/css/listing-view-desktop.css ' +
+    '/src/css/listing-view-mobile.css /src/css/listing-wizard.css /src/css/main.css /src/css/orders.css /src/css/secure-trade.css ' +
+    '/src/css/shops.css /src/css/store-offers.css /src/css/store.css /src/css/tour.css /src/css/user-chat.css ' +
+    '/src/js/ai-pricing.js /src/js/app.js /src/js/behavior.js /src/js/discount.js /src/js/emailjs-contact.js ' +
+    '/src/js/estimate-public.js /src/js/listing-location.js /src/js/listing-nearby.js /src/js/listing-view-mobile.js /src/js/panel.js ' +
+    '/src/js/promote.js /src/js/push-alerts.js /src/js/pwa/platform-detector.js /src/js/pwa/pwa-android.js /src/js/pwa/pwa-core.js ' +
+    '/src/js/pwa/pwa-ios.js /src/js/tour.js ').trim().split(' '));
+  function report(code, url, kind, status) {
+    if (sent >= 25 || navigator.onLine === false) return;
+    var match = location.pathname.match(/^\/(iran|listings\/create|listings\/view|auth\/login|search\/ai|ai-assistant|trades|dashboard|app|valuation|shops)(?:\/|$)/);
+    var path = match ? '/' + match[1] : location.pathname === '/' ? '/' : '/unknown';
+    var file = 'unknown';
+    if (url) {
+      try {
+        var u = new URL(url, location.href);
+        if (u.origin !== location.origin) file = 'external';
+        else if (files.has(u.pathname)) file = u.pathname;
+      } catch (ignore) {}
+    }
+    var key = [code, path, file, kind].join('|');
     var now = Date.now();
     if (sentAt[key] && now - sentAt[key] < 10000) return;
     sentAt[key] = now;
     sent++;
-    var payload = JSON.stringify({ code: code, route: path });
+    var payload = JSON.stringify({ code: code, route: path, file: file, kind: kind, status: status });
     try {
       if (navigator.sendBeacon) {
         var blob = new Blob([payload], { type: 'text/plain;charset=UTF-8' });
@@ -2849,28 +2874,35 @@ document.addEventListener('click', (e) => {
     try {
       if (e.target && e.target !== window) {
         var el = e.target;
-        if (el.tagName === 'SCRIPT' || el.tagName === 'LINK') report('RESOURCE_LOAD_FAILED');
+        if (el.tagName === 'SCRIPT' || el.tagName === 'LINK') {
+          var url = el.src || el.href;
+          var kind = el.tagName === 'SCRIPT' || el.as === 'script' ? 'js'
+            : el.rel === 'stylesheet' || el.as === 'style' ? 'css' : 'other';
+          var entries = performance.getEntriesByName(url);
+          var entry = entries[entries.length - 1];
+          report('RESOURCE_LOAD_FAILED', url, kind, entry && entry.responseStatus);
+        }
       } else {
-        report('JS_RUNTIME_ERROR');
+        report('JS_RUNTIME_ERROR', e.filename, 'js');
       }
     } catch (ignore) {}
   }, true);
-  window.addEventListener('unhandledrejection', function () { report('JS_PROMISE_REJECTION'); });
+  window.addEventListener('unhandledrejection', function () { report('JS_PROMISE_REJECTION', null, 'js'); });
   if (typeof window.fetch === 'function') {
     var originalFetch = window.fetch;
     window.fetch = function () {
       var args = arguments;
       var target;
       try {
-        target = args[0] && (typeof args[0] === 'string' ? args[0] : args[0].url);
+        target = args[0] && (args[0].url || args[0]);
         target = new URL(target, location.href);
       } catch (ignore) { target = null; }
       var watch = target && target.origin === location.origin && target.pathname.indexOf('/api/') === 0 && target.pathname !== endpoint;
       return originalFetch.apply(this, args).then(function (response) {
-        if (watch && response.status >= 400) report('API_HTTP_' + response.status);
+        if (watch && response.status >= 400) report('API_HTTP_' + response.status, target, 'api', response.status);
         return response;
       }, function (error) {
-        if (watch) report('API_NETWORK_ERROR');
+        if (watch) report('API_NETWORK_ERROR', target, 'api');
         throw error;
       });
     };
@@ -2881,6 +2913,7 @@ document.addEventListener('click', (e) => {
     XMLHttpRequest.prototype.open = function (method, url) {
       try {
         var target = new URL(url, location.href);
+        this.__swaapinMonitorTarget = target;
         this.__swaapinMonitorWatch = target.origin === location.origin && target.pathname.indexOf('/api/') === 0 && target.pathname !== endpoint;
       } catch (ignore) { this.__swaapinMonitorWatch = false; }
       return originalOpen.apply(this, arguments);
@@ -2888,9 +2921,9 @@ document.addEventListener('click', (e) => {
     XMLHttpRequest.prototype.send = function () {
       if (this.__swaapinMonitorWatch) {
         this.addEventListener('loadend', function () {
-          if (this.status >= 400) report('XHR_HTTP_' + this.status);
-          else if (this.status === 0) report('API_NETWORK_ERROR');
-        });
+          if (this.status >= 400) report('XHR_HTTP_' + this.status, this.__swaapinMonitorTarget, 'api', this.status);
+          else if (this.status === 0) report('API_NETWORK_ERROR', this.__swaapinMonitorTarget, 'api');
+        }, { once: true });
       }
       return originalSend.apply(this, arguments);
     };
