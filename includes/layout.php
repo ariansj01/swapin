@@ -703,26 +703,26 @@ HTML;
 
 /**
  * هشدار احتمالیِ استفاده از فیلترشکن/VPN.
- * تشخیص: کشور کلودفلر غیر از ایران، یا منطقهٔ زمانی مرورگر غیر از تهران.
- * برای کاربران داخلی هیچ پیامی نمایش داده نمی‌شود؛ هر نشست حداکثر یک‌بار.
+ * تشخیص بر پایهٔ کشور خروجی کاربر انجام می‌شود (نه فقط منطقهٔ زمانی) تا کاربری که
+ * داخل ایران است و فیلترشکن روشن کرده هم شناسایی شود:
+ *   ۱) هدر CF-IPCountry کلودفلر (سمت سرور) — وقتی سایت پشت کلودفلر باشد.
+ *   ۲) نتیجهٔ همین نشست (sessionStorage) — جلوگیری از استعلام تکراری در هر صفحه.
+ *   ۳) استعلام سمت مرورگر از سرویس موقعیت جغرافیایی — پوشش محیط‌های بدون کلودفلر.
+ *   ۴) منطقهٔ زمانی مرورگر — آخرین گزینه.
+ * برای کاربرانی که در ایران و بدون فیلترشکن هستند هیچ پیامی نمایش داده نمی‌شود.
  */
 function render_vpn_notice(): void {
-    $cfCountry  = strtoupper(trim((string)($_SERVER['HTTP_CF_IPCOUNTRY'] ?? '')));
-    $byCountry  = ($cfCountry !== '' && !in_array($cfCountry, ['IR', 'XX', 'T1'], true)) ? 'true' : 'false';
+    $cfCountry = preg_replace('/[^A-Z]/', '', strtoupper((string)($_SERVER['HTTP_CF_IPCOUNTRY'] ?? '')));
+    $serverCountry = (strlen((string)$cfCountry) === 2 && !in_array($cfCountry, ['XX', 'T1'], true)) ? $cfCountry : '';
     echo <<<HTML
 <script>
 (function () {
-  var byCountry = {$byCountry};
-  function likelyVpn() {
-    if (byCountry) return true;
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      if (tz) return tz !== 'Asia/Tehran';
-    } catch (e) {}
-    return false;
+  var serverCountry = "{$serverCountry}";
+
+  function isNonIran(code) {
+    return !!code && code !== 'IR' && code !== 'XX' && code !== 'T1';
   }
-  try { if (sessionStorage.getItem('swaapin_vpn_notice_seen') === '1') return; } catch (e) {}
-  if (!likelyVpn()) return;
+
   function show() {
     if (document.getElementById('vpn-notice')) return;
     var el = document.createElement('div');
@@ -736,9 +736,61 @@ function render_vpn_notice(): void {
     var b = el.querySelector('button');
     if (b) b.addEventListener('click', function () { el.remove(); });
   }
-  try { sessionStorage.setItem('swaapin_vpn_notice_seen', '1'); } catch (e) {}
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
-  else show();
+
+  function decide(code) {
+    code = (code || '').toUpperCase();
+    if (code.length === 2) { try { sessionStorage.setItem('swaapin_vpn_country', code); } catch (e) {} }
+    if (isNonIran(code)) show();
+  }
+
+  // ۱) اگر سرور (کلودفلر) کشور را مشخص کرده باشد، همان مبنا است.
+  if (serverCountry) { if (isNonIran(serverCountry)) show(); return; }
+
+  // ۲) نتیجهٔ همین نشست.
+  var cached = '';
+  try { cached = sessionStorage.getItem('swaapin_vpn_country') || ''; } catch (e) {}
+  if (cached) { if (isNonIran(cached)) show(); return; }
+
+  function timezoneFallback() {
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    if (tz && tz !== 'Asia/Tehran') show();
+  }
+
+  // ۳) استعلام سمت مرورگر روی اتصال خودِ کاربر (کاربر داخل ایران با فیلترشکن هم شناسایی می‌شود).
+  var sources = [
+    { url: 'https://ipapi.co/country/', text: function (t) { return (t || '').trim().toUpperCase().slice(0, 2); } },
+    { url: 'https://ipwho.is/', json: 'country_code' }
+  ];
+
+  function trySource(i) {
+    if (i >= sources.length) { timezoneFallback(); return; }
+    var s = sources[i];
+    var done = false;
+    function finish(code) {
+      if (done) { return; }
+      done = true;
+      code = (code || '').toUpperCase();
+      if (/^[A-Z]{2}$/.test(code)) { decide(code); } else { trySource(i + 1); }
+    }
+    try {
+      fetch(s.url, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (t) {
+          if (s.text) { finish(s.text(t)); return; }
+          var code = '';
+          try { code = JSON.parse(t)[s.json] || ''; } catch (e) {}
+          finish(code);
+        })
+        .catch(function () { finish(''); });
+    } catch (e) { finish(''); }
+    setTimeout(function () { finish(''); }, 4000);
+  }
+
+  function run() { trySource(0); }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
 })();
 </script>
 HTML;
