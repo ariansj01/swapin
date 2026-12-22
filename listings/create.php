@@ -513,24 +513,6 @@ if ($storeMode) {
             <?php endif; ?>
           </div>
 
-          <!-- برند / مدل / تیپ از فهرست (سند معماری سئو — بخش ۱ و ۲) -->
-          <div class="wizard-form-group" id="catalog-picker" style="display:none">
-            <label class="wizard-form-label" for="catalog-brand">برند *</label>
-            <select name="catalog_brand" id="catalog-brand" class="wizard-form-select">
-              <option value="">انتخاب برند…</option>
-            </select>
-            <label class="wizard-form-label" for="catalog-model" style="margin-top:10px">مدل *</label>
-            <select name="catalog_model" id="catalog-model" class="wizard-form-select" disabled>
-              <option value="">انتخاب مدل…</option>
-            </select>
-            <div id="catalog-trim-wrap" style="display:none">
-              <label class="wizard-form-label" for="catalog-trim" style="margin-top:10px">تیپ</label>
-              <select name="catalog_trim" id="catalog-trim" class="wizard-form-select" disabled>
-                <option value="">انتخاب تیپ…</option>
-              </select>
-            </div>
-          </div>
-
           <div class="wizard-form-group">
             <label class="wizard-form-label" for="wz-city">شهر *</label>
             <select name="city" id="wz-city" class="wizard-form-select <?= isset($errors['city']) ? 'is-invalid' : '' ?>">
@@ -566,6 +548,23 @@ if ($storeMode) {
             <span class="wz-cat-autofill__spinner" aria-hidden="true"></span>
             <span id="wz-cat-autofill-text">دستیار هوشمند در حال خواندن عنوان و توضیحات و پر کردن جزئیات…</span>
           </div>
+          <!-- برند / مدل / تیپ از فهرست (سند معماری سئو — بخش ۱ و ۲) -->
+          <div class="wizard-form-group" id="catalog-picker" style="display:none">
+            <label class="wizard-form-label" for="catalog-brand">برند *</label>
+            <select name="catalog_brand" id="catalog-brand" class="wizard-form-select">
+              <option value="">انتخاب برند…</option>
+            </select>
+            <label class="wizard-form-label" for="catalog-model" style="margin-top:10px">مدل *</label>
+            <select name="catalog_model" id="catalog-model" class="wizard-form-select" disabled>
+              <option value="">انتخاب مدل…</option>
+            </select>
+            <div id="catalog-trim-wrap" style="display:none">
+              <label class="wizard-form-label" for="catalog-trim" style="margin-top:10px">تیپ</label>
+              <select name="catalog_trim" id="catalog-trim" class="wizard-form-select" disabled>
+                <option value="">انتخاب تیپ…</option>
+              </select>
+            </div>
+          </div>
           <div id="wz-cat-fields" class="wz-cat-fields"></div>
           <p id="wz-cat-fields-empty" class="form-hint" style="display:none;font-size:.8125rem;color:var(--text-muted)">
             برای این زیردسته فیلد ویژه‌ای ثبت نشده است؛ می‌توانید ادامه دهید.
@@ -580,7 +579,7 @@ if ($storeMode) {
             <h2 class="wizard-step-title">قیمت فروش</h2>
             <p class="wizard-step-subtitle">قیمت نقدی کالای خود را مشخص کنید.</p>
 
-            <div class="price-estimate-card">
+            <div class="price-estimate-card" id="wz-sell-ai-card"<?= $suggestedValue > 0 ? '' : ' hidden' ?>>
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--wizard-gap)">
                 <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(8,27,69,.08);color:var(--primary);font-weight:800;font-size:.8125rem">۱</span>
                 <h3 style="font-size:1rem;font-weight:800;margin:0;color:var(--primary)">تخمین قیمت با دستیار هوشمند</h3>
@@ -592,6 +591,11 @@ if ($storeMode) {
                 <button type="button" id="wz-use-suggested" class="wizard-btn wizard-btn-secondary" style="white-space:nowrap">استفاده</button>
               </div>
             </div>
+
+            <p class="price-estimate-note" id="wz-sell-ai-note" style="margin:var(--wizard-gap) 0 0"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
+              <i class="bi bi-robot"></i>
+              داده‌ی قیمتی کافی برای این کالا در بازار نداریم؛ لطفاً قیمت خودتان را وارد کنید. هوش مصنوعی سواپین پس از ثبت آگهی، قیمت شما را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.
+            </p>
 
             <div class="wizard-form-group" style="margin-top:var(--wizard-gap)">
               <label class="wizard-form-label" for="wz-sell-price">
@@ -632,7 +636,7 @@ if ($storeMode) {
                         placeholder="مثلا فقط آیفون ۱۵ پرو تمیز با سلامت باتری بالای ۹۰ درصد…"><?= h($vals['want_description']) ?></textarea>
             </div>
 
-            <div class="price-estimate-card">
+            <div class="price-estimate-card" id="wz-swap-ai-card"<?= $suggestedValue > 0 ? '' : ' hidden' ?>>
               <div style="display:flex;align-items:center;gap:10px;margin-bottom:var(--wizard-gap)">
                 <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(8,27,69,.08);color:var(--primary);font-weight:800;font-size:.8125rem">۱</span>
                 <h3 style="font-size:1rem;font-weight:800;margin:0;color:var(--primary)">قیمت معاوضه (تخمین ارزش کالا)</h3>
@@ -642,6 +646,11 @@ if ($storeMode) {
               <input type="text" id="wz-swap-suggested-price" class="wizard-form-input"
                      value="<?= $suggestedValue > 0 ? h(number_format($suggestedValue)) : '' ?>" readonly>
             </div>
+
+            <p class="price-estimate-note" id="wz-swap-ai-note" style="margin:var(--wizard-gap) 0 0"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
+              <i class="bi bi-robot"></i>
+              داده‌ی قیمتی کافی برای این کالا در بازار نداریم؛ می‌توانید قیمت دلخواه خود را وارد کنید. هوش مصنوعی سواپین پس از ثبت آگهی، قیمت را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.
+            </p>
 
             <div class="wizard-form-group" style="margin-top:var(--wizard-gap)">
               <label class="wizard-form-label" for="wz-custom-price">
@@ -742,6 +751,11 @@ if ($storeMode) {
               <p class="review-value" id="wz-review-swap-price"></p>
             </div>
           </div>
+
+          <p class="price-estimate-note" style="margin-top:var(--wizard-gap)">
+            <i class="bi bi-robot"></i>
+            هوش مصنوعی سواپین قیمت شما را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.
+          </p>
         </div>
 
         <!-- Wizard Footer -->
@@ -930,7 +944,25 @@ function renderCategoryDetails() {
     group.appendChild(label);
 
     let input;
-    if (f.type === 'select') {
+    const isCondition = (f.column === 'condition' || f.key === 'condition');
+    if (f.type === 'select' && !isCondition) {
+      // فیلد انتخابی قابل جست‌وجو و نوشتن: کاربر می‌تواند گزینه را جست‌وجو کند
+      // یا اگر مورد دلخواهش در لیست نبود، خودش آن را تایپ کند (datalist).
+      input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'wizard-form-input';
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('list', name + '-list');
+      input.placeholder = f.placeholder || 'جست‌وجو یا تایپ کنید…';
+      const list = document.createElement('datalist');
+      list.id = name + '-list';
+      Object.keys(f.options || {}).forEach((v) => {
+        const o = document.createElement('option');
+        o.value = f.options[v];
+        list.appendChild(o);
+      });
+      group.appendChild(list);
+    } else if (f.type === 'select') {
       input = document.createElement('select');
       input.className = 'wizard-form-select';
       const ph = document.createElement('option');
@@ -952,7 +984,13 @@ function renderCategoryDetails() {
     input.id = name;
     input.name = name;
     if (f.required) input.required = true;
-    const saved = catDetailState[name];
+    let saved = catDetailState[name];
+    // مقادیر قدیمیِ ذخیره‌شده ممکن است کلیدِ گزینه باشند؛ برای فیلدهای
+    // جست‌وجوپذیر به برچسبِ نمایشی تبدیل می‌شوند.
+    if (saved !== undefined && saved !== null && saved !== '' && f.type === 'select' && !isCondition
+        && f.options && f.options[saved] !== undefined) {
+      saved = f.options[saved];
+    }
     if (saved !== undefined && saved !== null && saved !== '') input.value = saved;
 
     const onChange = () => { catDetailState[name] = input.value; updateButtons(); };
@@ -987,15 +1025,20 @@ function applyAiDetailValue(field, rawValue) {
 
   if ((field.type || 'text') === 'select') {
     const options = field.options || {};
-    if (options[value] === undefined) {
-      // ممکن است مدل برچسب فارسی برگردانده باشد، آن را به کلید گزینه نگاشت می‌کنیم.
-      const norm = (s) => normaliseDigits(s).replace(/[\s\u200c\u200f]+/g, '').trim();
-      const target = norm(value);
-      let matched = '';
-      Object.keys(options).forEach((k) => { if (norm(options[k]) === target) matched = k; });
-      if (!matched) return false;
-      value = matched;
+    const isCondition = (field.column === 'condition' || field.key === 'condition');
+    const norm = (s) => normaliseDigits(s).replace(/[\s\u200c\u200f]+/g, '').trim();
+    const target = norm(value);
+    let matchedKey = '';
+    Object.keys(options).forEach((k) => {
+      if (k === value || norm(options[k]) === target) matchedKey = k;
+    });
+    if (matchedKey !== '') {
+      // فیلدهای جست‌وجوپذیر مقدار نمایشی (برچسب) را نگه می‌دارند؛ condition کلید را.
+      value = isCondition ? matchedKey : String(options[matchedKey]);
+    } else if (isCondition) {
+      return false;
     }
+    // برای فیلدهای جست‌وجوپذیر، مقدار آزادِ نوشته‌شده حفظ می‌شود.
   } else if (field.type === 'number') {
     value = normaliseDigits(value).replace(/[^\d.]/g, '');
     if (value === '' || value === '.') return false;
@@ -1287,6 +1330,18 @@ function runWizardAiPricing() {
   if (!titleEl || !descEl || !catEl || !suggestedHiddenInput) return;
   if (typeof swaapinAiValuateFromBrowser !== 'function') return;
 
+  const sellAiCard = document.getElementById('wz-sell-ai-card');
+  const swapAiCard = document.getElementById('wz-swap-ai-card');
+  const sellAiNote = document.getElementById('wz-sell-ai-note');
+  const swapAiNote = document.getElementById('wz-swap-ai-note');
+  // وقتی داده‌ی قیمتی وجود دارد کارت پیشنهاد نمایش داده می‌شود؛ وگرنه کاملاً پنهان می‌شود.
+  const showAiCards = (show) => {
+    if (sellAiCard) sellAiCard.hidden = !show;
+    if (swapAiCard) swapAiCard.hidden = !show;
+    if (sellAiNote) sellAiNote.hidden = show;
+    if (swapAiNote) swapAiNote.hidden = show;
+  };
+
   const title = titleEl.value.trim();
   const desc = descEl.value.trim();
   const catId = catEl.value;
@@ -1321,19 +1376,18 @@ function runWizardAiPricing() {
   if (swapSuggestedInput) swapSuggestedInput.value = 'در حال استعلام قیمت بازار…';
 
   swaapinAiValuateFromBrowser(appUrl, fd).then(data => {
-    // داده‌ی کافی نبود ⇒ پیام صادقانه و بدون قیمت ساختگی.
+    // داده‌ی قیمتی کافی نبود ⇒ کارت پیشنهاد قیمت کاملاً پنهان می‌شود و کاربر خودش قیمت می‌دهد.
     if (data && data.insufficient) {
       if (sellSuggestedInput) sellSuggestedInput.value = '';
       if (swapSuggestedInput) swapSuggestedInput.value = '';
-      if (typeof showToast === 'function') {
-        showToast(data.note || 'داده‌ی کافی برای تخمین این کالا در بازار سواپین موجود نیست.', 'warning');
-      }
+      showAiCards(false);
       return;
     }
     const value = Math.round(Number(data && data.value) || 0);
     if (value <= 0) {
       if (sellSuggestedInput) sellSuggestedInput.value = '';
       if (swapSuggestedInput) swapSuggestedInput.value = '';
+      showAiCards(false);
       return;
     }
     aiPricingKey = key;
@@ -1344,6 +1398,7 @@ function runWizardAiPricing() {
     if (!customHiddenInput || !String(customHiddenInput.value || '').replace(/[^\d]/g, '')) {
       selectedHiddenInput.value = String(value);
     }
+    showAiCards(true);
     // پیش‌پر کردن قیمت فروش در صورت خالی بودن
     const sellInput = document.getElementById('wz-sell-price');
     if (sellInput && !String(sellInput.value || '').trim()) {
@@ -1355,6 +1410,7 @@ function runWizardAiPricing() {
     const fallback = raw && Number(raw) > 0 ? Number(raw).toLocaleString('en-US') : '';
     if (sellSuggestedInput) sellSuggestedInput.value = fallback;
     if (swapSuggestedInput) swapSuggestedInput.value = fallback;
+    showAiCards(!!fallback);
   }).finally(() => {
     aiPricingBusy = false;
   });
@@ -1420,10 +1476,19 @@ function initCatalogPicker() {
     return res.json();
   }
 
-  async function loadBrands() {
+  let loadedCatId = 0;
+
+  async function loadBrands(force) {
     const catId = parseInt(catHidden.value || '0', 10);
+    // اگر فهرست همین دسته قبلاً بارگذاری شده، دوباره درخواست نمی‌زنیم
+    // تا انتخاب کاربر هنگام رفت‌وبرگشت بین مراحل از دست نرود.
+    if (!force && catId > 0 && loadedCatId === catId) {
+      updateButtons();
+      return;
+    }
     brandSel.value = '';
     resetModels();
+    loadedCatId = 0;
     if (!catId) {
       wrap.style.display = 'none';
       updateButtons();
@@ -1439,6 +1504,7 @@ function initCatalogPicker() {
       }
       fillSelect(brandSel, brands, 'انتخاب برند…');
       wrap.style.display = '';
+      loadedCatId = catId;
     } catch (e) {
       wrap.style.display = 'none';
     }
@@ -1490,13 +1556,16 @@ function initCatalogPicker() {
     return !!brandSel.value && !!modelSel.value;
   };
 
-  catHidden.addEventListener('change', loadBrands);
+  // هنگام ورود به مرحله ۳ (محل نمایش انتخاب‌گر) فهرست برندها را تضمین می‌کنیم.
+  window.swaapinCatalogEnsure = () => loadBrands(false);
+
+  catHidden.addEventListener('change', () => loadBrands(true));
   brandSel.addEventListener('change', loadModels);
   modelSel.addEventListener('change', loadTrims);
 
   // فرم پس از خطا دوباره رندر شده و دسته از قبل انتخاب است
   if (parseInt(catHidden.value || '0', 10) > 0) {
-    loadBrands();
+    loadBrands(true);
   }
 }
 
@@ -1796,7 +1865,7 @@ function validateCurrentStepWithMessage() {
   const stepMessages = {
     1: 'هدف آگهی را انتخاب کنید.',
     2: 'عنوان و توضیحات، تصاویر، دسته‌بندی، زیردسته، شهر و موقعیت جغرافیایی را کامل کنید.',
-    3: 'جزئیات لازم کالا را کامل کنید.',
+    3: 'برند و مدل (در صورت وجود) و جزئیات لازم کالا را کامل کنید.',
     4: 'اطلاعات معامله (قیمت یا کالای موردنظر) را کامل کنید.',
     5: 'قبل از انتشار آگهی، اطلاعات را بررسی کنید.'
   };
@@ -1826,11 +1895,12 @@ function validateCurrentStep() {
       const neighborhood = document.getElementById('wz-neighborhood-hidden')?.value.trim()
         || document.getElementById('wz-neighborhood')?.value.trim()
         || document.getElementById('wz-neighborhood-text')?.value.trim();
-      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!subId && !!city && !!lat && !!lng && !!neighborhood
-        && (typeof window.swaapinCatalogValid !== 'function' || window.swaapinCatalogValid());
+      return title.length >= 5 && desc.length >= 20 && hasImage && !!catId && !!subId && !!city && !!lat && !!lng && !!neighborhood;
     }
 
     case 3: {
+      // برند/مدل در همین مرحله نمایش داده می‌شوند؛ پس اعتبارسنجی هم اینجاست.
+      if (typeof window.swaapinCatalogValid === 'function' && !window.swaapinCatalogValid()) return false;
       const schema = currentDetailsSchema();
       for (const f of schema) {
         if (!f.required) continue;
@@ -1886,6 +1956,7 @@ function goToStep(step) {
   updateButtons();
   
   if (step === 3) {
+    if (typeof window.swaapinCatalogEnsure === 'function') window.swaapinCatalogEnsure();
     renderCategoryDetails();
     maybeAutoFillDetails(prevStep);
   }

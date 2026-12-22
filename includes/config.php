@@ -2020,10 +2020,17 @@ function auto_expire_listings(): int {
         );
         // ثبت زمان تغییر وضعیت برای شروع پنجرهٔ ۳۰روزهٔ سئوی آگهی غیرفعال (سند — Q17).
         $changedAt = db_has_column('listings', 'status_changed_at') ? ', status_changed_at = NOW()' : '';
+        // مبنای انقضا «تاریخ انتشار» است نه «تاریخ ثبت»؛ در غیر این صورت
+        // آگهیِ قدیمی‌تر از ۶۰ روز بلافاصله پس از تأیید مجدد توسط ادمین دوباره
+        // منقضی می‌شد و روی سایت نمایش داده نمی‌شد. (updated_at مناسب نیست چون
+        // با هر بازدید تغییر می‌کند.)
+        $refExpr = db_has_column('listings', 'published_at')
+            ? 'COALESCE(published_at, created_at)'
+            : 'created_at';
         $stmt = DB::query(
             "UPDATE listings
              SET status = 'expired', updated_at = NOW(){$changedAt}
-             WHERE status = 'active' AND created_at < DATE_SUB(NOW(), INTERVAL 60 DAY)"
+             WHERE status = 'active' AND {$refExpr} < DATE_SUB(NOW(), INTERVAL 60 DAY)"
         );
         return $stmt->rowCount();
     } catch (Throwable $e) {
@@ -2041,14 +2048,17 @@ function swaapin_set_listing_status(int $listingId, string $status): void {
         return;
     }
     try {
+        // «فعال‌سازی مجدد» = انتشار دوباره؛ تاریخ انتشار بازنشانی می‌شود تا پنجرهٔ
+        // ۶۰روزهٔ انقضای خودکار از نو شمرده شود (وگرنه آگهیِ قدیمی بلافاصله منقضی می‌شد).
+        $pubSet = ($status === 'active' && db_has_column('listings', 'published_at')) ? ', published_at = NOW()' : '';
         if (db_has_column('listings', 'status_changed_at')) {
             if ($status === 'active') {
-                DB::query('UPDATE listings SET status = ?, status_changed_at = NULL, updated_at = NOW() WHERE id = ?', [$status, $listingId]);
+                DB::query("UPDATE listings SET status = ?, status_changed_at = NULL, updated_at = NOW(){$pubSet} WHERE id = ?", [$status, $listingId]);
             } else {
                 DB::query('UPDATE listings SET status = ?, status_changed_at = NOW(), updated_at = NOW() WHERE id = ?', [$status, $listingId]);
             }
         } else {
-            DB::query('UPDATE listings SET status = ?, updated_at = NOW() WHERE id = ?', [$status, $listingId]);
+            DB::query("UPDATE listings SET status = ?, updated_at = NOW(){$pubSet} WHERE id = ?", [$status, $listingId]);
         }
     } catch (Throwable $e) {
         swapin_debug_log('set-listing-status', ['id' => $listingId, 'status' => $status, 'msg' => $e->getMessage()]);
@@ -2861,7 +2871,7 @@ if (!defined('GEMINI_API_KEY')) {
     define('GEMINI_API_KEY', '');
 }
 if (!defined('GEMINI_MODEL')) {
-    define('GEMINI_MODEL', 'gemini-3.1-flash-lite');
+    define('GEMINI_MODEL', 'gemini-flash-lite-latest');
 }
 if (!defined('AI_CHAT_USER_LIMIT')) {
     define('AI_CHAT_USER_LIMIT', 30);

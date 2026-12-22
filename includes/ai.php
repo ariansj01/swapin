@@ -25,7 +25,7 @@ function gemini_is_configured(): bool {
 }
 
 function gemini_model_name(): string {
-    return defined('GEMINI_MODEL') && GEMINI_MODEL !== '' ? GEMINI_MODEL : 'gemini-3.1-flash-lite';
+    return defined('GEMINI_MODEL') && GEMINI_MODEL !== '' ? GEMINI_MODEL : 'gemini-flash-lite-latest';
 }
 
 /**
