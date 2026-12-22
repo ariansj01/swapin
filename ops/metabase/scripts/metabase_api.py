@@ -6,8 +6,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-BASE = "http://127.0.0.1:3000"
-SECRETS = Path("/opt/swaapin-metabase/secrets")
+BASE = os.environ.get("SWAAPIN_METABASE_API_BASE", "http://127.0.0.1:3000")
+SECRETS = Path(os.environ.get("SWAAPIN_METABASE_SECRETS", "/opt/swaapin-metabase/secrets"))
 ADMIN_EMAIL = "darazedr@gmail.com"
 
 
