@@ -144,6 +144,14 @@ function demo_run(string $title, array $input, array $runOpts, callable $fmt): v
     }
     echo ' confidence          = ' . ($r['confidence_score'] ?? 'null') . ' / ' . ($r['confidence_level'] ?? '-') . PHP_EOL;
     echo ' sample_count        = ' . ($r['sample_count'] ?? 0) . PHP_EOL;
+    $pr = (array) ($r['explanation']['pricing'] ?? []);
+    if (($pr['min_price'] ?? null) !== null) {
+        echo ' sample_prices       = min=' . $fmt($pr['min_price'])
+            . ' | median=' . $fmt($pr['median_price'] ?? null)
+            . ' | max=' . $fmt($pr['max_price'] ?? null)
+            . ' | q1=' . $fmt($pr['q1'] ?? null)
+            . ' | q3=' . $fmt($pr['q3'] ?? null) . PHP_EOL;
+    }
     echo ' data_source_summary = internal=' . ($dss['internal'] ?? 0)
         . ' | external=' . ($dss['external'] ?? 0)
         . ' | external_used=' . var_export((bool) ($dss['external_used'] ?? false), true) . PHP_EOL;
