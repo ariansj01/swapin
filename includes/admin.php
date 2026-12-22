@@ -168,7 +168,11 @@ function admin_approve_listing(int $listingId, string $note = ''): void {
     }
     DB::update('listings', $set, 'id = ?', [$listingId]);
 
-    listing_ensure_published_at($listingId);
+    // تأیید (یا تأیید مجدد) = انتشار؛ تاریخ انتشار بازنشانی می‌شود تا هم آگهی
+    // در بالای لیست‌ها بیاید و هم پنجرهٔ ۶۰روزهٔ انقضای خودکار از نو شمرده شود.
+    if (db_has_column('listings', 'published_at')) {
+        DB::query('UPDATE listings SET published_at = NOW() WHERE id = ?', [$listingId]);
+    }
 
     if (function_exists('process_saved_search_alerts_for_listing')) {
         process_saved_search_alerts_for_listing($listingId);

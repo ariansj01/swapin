@@ -701,6 +701,49 @@ function render_mobile_bottom_nav(?array $user = null): void {
 HTML;
 }
 
+/**
+ * هشدار احتمالیِ استفاده از فیلترشکن/VPN.
+ * تشخیص: کشور کلودفلر غیر از ایران، یا منطقهٔ زمانی مرورگر غیر از تهران.
+ * برای کاربران داخلی هیچ پیامی نمایش داده نمی‌شود؛ هر نشست حداکثر یک‌بار.
+ */
+function render_vpn_notice(): void {
+    $cfCountry  = strtoupper(trim((string)($_SERVER['HTTP_CF_IPCOUNTRY'] ?? '')));
+    $byCountry  = ($cfCountry !== '' && !in_array($cfCountry, ['IR', 'XX', 'T1'], true)) ? 'true' : 'false';
+    echo <<<HTML
+<script>
+(function () {
+  var byCountry = {$byCountry};
+  function likelyVpn() {
+    if (byCountry) return true;
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      if (tz) return tz !== 'Asia/Tehran';
+    } catch (e) {}
+    return false;
+  }
+  try { if (sessionStorage.getItem('swaapin_vpn_notice_seen') === '1') return; } catch (e) {}
+  if (!likelyVpn()) return;
+  function show() {
+    if (document.getElementById('vpn-notice')) return;
+    var el = document.createElement('div');
+    el.id = 'vpn-notice';
+    el.setAttribute('role', 'alert');
+    el.style.cssText = 'position:relative;z-index:60;display:flex;align-items:center;gap:10px;justify-content:center;padding:10px 44px 10px 16px;background:#fff4e5;color:#7a4b00;border-bottom:1px solid #ffcf8f;font-size:.9rem;line-height:1.8;direction:rtl;';
+    el.innerHTML = '<i class="bi bi-shield-exclamation" style="font-size:1.05rem;flex-shrink:0"></i>'
+      + '<span>به‌نظر می‌رسد از فیلترشکن (VPN) استفاده می‌کنید. برای بهبود ارائه خدمات و نمایش دقیق موقعیت و آگهی‌های نزدیک، لطفاً فیلترشکن خود را خاموش کنید.</span>'
+      + '<button type="button" aria-label="بستن" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#7a4b00;font-size:1.25rem;line-height:1;cursor:pointer">&times;</button>';
+    document.body.insertBefore(el, document.body.firstChild);
+    var b = el.querySelector('button');
+    if (b) b.addEventListener('click', function () { el.remove(); });
+  }
+  try { sessionStorage.setItem('swaapin_vpn_notice_seen', '1'); } catch (e) {}
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
+  else show();
+})();
+</script>
+HTML;
+}
+
 function render_footer(): void {
     $url      = APP_URL;
     $appName  = APP_NAME;
@@ -826,6 +869,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 </script>
 HTML;
+    render_vpn_notice();
     behavior_render_client();
     echo "</body>\n</html>\n";
 }
@@ -908,6 +952,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 HTML;
+    render_vpn_notice();
     behavior_render_client();
     echo "</body>\n</html>\n";
 }
