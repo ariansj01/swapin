@@ -30,6 +30,23 @@
 
   var queue = [];
   var timer = null;
+  var searchQuery = '';
+  var isSearchPage = !!(document.body && document.body.classList.contains('page-listings'));
+  if (isSearchPage) {
+    try { searchQuery = (new URLSearchParams(window.location.search).get('q') || '').trim(); } catch (e) { searchQuery = ''; }
+  }
+  var searchRequestId = null;
+  if (searchQuery && window.crypto && window.crypto.getRandomValues) {
+    try {
+      var bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      searchRequestId = Array.prototype.map.call(bytes, function (n) { return n.toString(16).padStart(2, '0'); }).join('');
+    } catch (e) { searchRequestId = null; }
+  }
+  function isPrimarySearchResult(card) {
+    return !!(card && card.closest && card.closest('.all-listings-grid')
+      && !card.closest('.fallback-listings'));
+  }
 
   function flush() {
     if (!queue.length) return;
@@ -80,7 +97,7 @@
   // ─── رخداد صفحه: از context سرور، در غیر این صورت از پارامترهای URL ───
   function pageEvent() {
     var payload = {};
-    var type = ctx.default_event || '';
+    var type = searchQuery ? 'search' : (ctx.default_event || '');
 
     if (ctx.listing_id) {
       type = type || 'view_listing';
@@ -91,12 +108,7 @@
     if (ctx.brand_id) payload.brand_id = ctx.brand_id;
     if (ctx.model_id) payload.model_id = ctx.model_id;
 
-    if (!type) {
-      var q = '';
-      try { q = new URLSearchParams(window.location.search).get('q') || ''; } catch (e) { q = ''; }
-      if (q) {
-        type = 'search';
-        payload.keywords = q;
+    if (type === 'search') {
         var meta = {};
         var qs;
         try { qs = new URLSearchParams(window.location.search); } catch (e) { qs = null; }
@@ -104,10 +116,10 @@
           if (qs.get('city')) meta.city = qs.get('city');
           if (qs.get('cat')) meta.cat = qs.get('cat');
         }
+        if (searchRequestId) meta.search_request_id = searchRequestId;
         if (Object.keys(meta).length) payload.meta = meta;
-      } else {
-        type = 'view_page';
-      }
+    } else if (!type) {
+      type = 'view_page';
     }
     track(type, payload);
   }
@@ -127,10 +139,9 @@
         track('click_listing', payload);
         // Only a click on a listing card within a search-result page belongs
         // to the search journey. The search text is never sent with this event.
-        if (document.body && document.body.classList.contains('page-listings')) {
-          var query = '';
-          try { query = new URLSearchParams(window.location.search).get('q') || ''; } catch (e) { query = ''; }
-          if (query.trim()) track('search_result_click', payload);
+        if (searchQuery && isPrimarySearchResult(card)) {
+          if (searchRequestId) payload.meta = { search_request_id: searchRequestId };
+          track('search_result_click', payload);
         }
         return;
       }
@@ -142,6 +153,31 @@
     }
   }, true);
 
+  // A search result is counted only after at least half the actual card enters
+  // the viewport. Server rendering alone is not a user-visible impression.
+  function observeSearchResults() {
+    if (!searchQuery || !window.IntersectionObserver || !document.querySelectorAll) return;
+    var seen = {};
+    var observer = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+        var card = entry.target;
+        var id = parseInt(card.getAttribute('data-listing-id') || '0', 10);
+        if (id <= 0 || seen[id] || !isPrimarySearchResult(card)) return;
+        seen[id] = true;
+        var categoryId = parseInt(card.getAttribute('data-category-id') || '0', 10);
+        var event = { object_type: 'listing', object_id: id };
+        if (categoryId > 0) event.category_id = categoryId;
+        if (searchRequestId) event.meta = { search_request_id: searchRequestId };
+        track('search_result_impression', event);
+        observer.unobserve(card);
+      });
+    }, { threshold: [0.5] });
+    Array.prototype.forEach.call(document.querySelectorAll('.listing-card[data-listing-id]'), function (card) {
+      if (isPrimarySearchResult(card)) observer.observe(card);
+    });
+  }
+
   // ─── ارسال باقی‌مانده هنگام ترک صفحه ───
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flush();
@@ -150,7 +186,9 @@
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', pageEvent);
+    document.addEventListener('DOMContentLoaded', observeSearchResults);
   } else {
     pageEvent();
+    observeSearchResults();
   }
 })();

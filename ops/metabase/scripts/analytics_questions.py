@@ -8,6 +8,29 @@ pre-2023 history without loading IANA timezone data first.
 TEHRAN_DATE = 'DATE(DATE_ADD({column}, INTERVAL 210 MINUTE))'
 
 OVERRIDES = {
+    'Search instrumentation gaps': {
+        'name': 'Observed search impression to click',
+        'sql': """SELECT COUNT(*) observed_viewport_impressions,
+          COALESCE(SUM(EXISTS(
+            SELECT 1 FROM user_events c
+            WHERE c.event_type='search_result_click' AND c.object_type='listing'
+              AND c.object_id=i.object_id AND c.session_key=i.session_key AND c.id>i.id
+              AND JSON_UNQUOTE(JSON_EXTRACT(c.meta_json,'$.search_request_id'))=
+                  JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.search_request_id'))
+          )),0) clicks_after_impression,
+          ROUND(100*SUM(EXISTS(
+            SELECT 1 FROM user_events c
+            WHERE c.event_type='search_result_click' AND c.object_type='listing'
+              AND c.object_id=i.object_id AND c.session_key=i.session_key AND c.id>i.id
+              AND JSON_UNQUOTE(JSON_EXTRACT(c.meta_json,'$.search_request_id'))=
+                  JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.search_request_id'))
+          ))/NULLIF(COUNT(*),0),1) observed_impression_to_click_pct
+          FROM user_events i
+          WHERE i.event_type='search_result_impression' AND i.object_type='listing'
+            AND i.object_id IS NOT NULL AND i.session_key IS NOT NULL
+            AND JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.search_request_id')) REGEXP '^[a-f0-9]{32}$'""",
+        'description': 'Forward-only viewport observations, paired to a later click on the same listing, search request and session. A missing observation yields NULL CTR. Search terms are withheld; this is not search-to-offer conversion.',
+    },
     'Recommendation impressions by Tehran day': {
         'name': 'Recommendation render rows by Tehran day',
     },
@@ -279,14 +302,14 @@ EXTRA_DASHBOARDS = [
             AND JSON_UNQUOTE(JSON_EXTRACT(i.meta_json,'$.exposure_id')) REGEXP '^[a-f0-9]{32}$') s""",
           description='Future-only, identified listing-suggestion exposures. Client-reported impression and click share an opaque token with a server-validated offer on the same listing pair. No historical or ISO match attribution; zero rows means no observed eligible exposures.'),
     ]),
-    ('Swaapin — Search & Demand', 'Actual search events, not saved-search subscriptions. Raw search terms are withheld pending privacy review.', [
+    ('Swaapin — Search & Demand', 'Actual search events and future-only viewport result observations. Raw search terms are withheld; impression-to-click uses an opaque search request and session identity.', [
         q('Search events by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) searches,COUNT(DISTINCT user_id) identified_searchers FROM user_events WHERE event_type='search' GROUP BY tehran_day ORDER BY tehran_day", 'line'),
         q('Search events by category', "SELECT COALESCE(c.name,'Unmapped') category,COUNT(*) searches FROM user_events e LEFT JOIN categories c ON c.id=e.category_id WHERE e.event_type='search' GROUP BY c.id,c.name ORDER BY searches DESC", 'bar'),
         q('Search instrumentation gaps', "SELECT COUNT(*) total_search_events,SUM(event_type='search_result_click') result_click_events,SUM(event_type='search' AND object_id IS NULL) searches_without_result_identity FROM user_events WHERE event_type IN ('search','search_result_click')", description='Zero-result and search-to-offer require result IDs and attribution not yet available.'),
     ]),
-    ('Swaapin — Acquisition & Retention', 'First-touch campaign events are future-only; prior acquisition attribution cannot be reconstructed.', [
+    ('Swaapin — Acquisition & Retention', 'First observed session touch uses valid UTM or a coarse external referrer channel. Missing referrer is Unattributed, not proven Direct. Prior acquisition cannot be reconstructed.', [
         q('Identified event activity rolling windows', "SELECT COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 1 DAY THEN user_id END) dau_rolling_24h,COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 7 DAY THEN user_id END) wau_rolling_7d,COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 30 DAY THEN user_id END) mau_rolling_30d FROM user_events WHERE user_id IS NOT NULL", description='Event-active identified users, rolling windows; incomplete before 22 November 2026 and not a calendar-day metric.'),
-        q('Recorded acquisition source', "SELECT COALESCE(acquisition_source,'Unattributed') source,COUNT(DISTINCT CASE WHEN event_type='signup' THEN user_id END) signups,COUNT(DISTINCT CASE WHEN event_type='listing_create' THEN user_id END) listing_creators FROM user_events WHERE event_type IN ('signup','listing_create') GROUP BY acquisition_source ORDER BY signups DESC", description='Future-only session first-touch labels; no historical source backfill.'),
+        q('Recorded acquisition source', "SELECT COALESCE(acquisition_source,'Unattributed') source,COUNT(DISTINCT CASE WHEN event_type='signup' THEN user_id END) signups,COUNT(DISTINCT CASE WHEN event_type='listing_create' THEN user_id END) listing_creators FROM user_events WHERE event_type IN ('signup','listing_create') GROUP BY acquisition_source ORDER BY signups DESC", description='Observed first session touch from valid UTM or coarse external referrer. Missing referrer is unattributed, not proven Direct. Future-only; no historical source backfill.'),
         q('Signup cohort availability', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_signup_day,COUNT(DISTINCT user_id) signups FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY tehran_signup_day ORDER BY tehran_signup_day", 'line', 'Only instrumented signup events, not a historical backfill.'),
         q('Matured signup cohort retention', """SELECT COUNT(*) signup_users,
           SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 2 DAY) eligible_d1,

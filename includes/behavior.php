@@ -24,7 +24,7 @@ if (!function_exists('behavior_event_types')) {
             'chat_start', 'match_impression', 'match_view', 'match_click',
             'offer_view', 'offer_create', 'offer_accept', 'offer_reject',
             'agreement_reached', 'transaction_start', 'transaction_complete',
-            'transaction_cancel', 'search_result_click',
+            'transaction_cancel', 'search_result_impression', 'search_result_click',
             'valuation_requested', 'valuation_completed', 'valuation_accepted',
         ];
     }
@@ -34,7 +34,8 @@ if (!function_exists('behavior_client_event_types')) {
     /** Browser beacons are observational only; lifecycle events require a server action. */
     function behavior_client_event_types(): array {
         return ['view_page', 'view_listing', 'view_category', 'click_listing',
-            'search_result_click', 'search', 'filter_apply', 'save_listing', 'unsave_listing'];
+            'search_result_impression', 'search_result_click', 'search',
+            'filter_apply', 'save_listing', 'unsave_listing'];
     }
 }
 
@@ -173,10 +174,10 @@ if (!function_exists('behavior_normalize_event')) {
 
         $metaJson = null;
         $meta = $ev['meta'] ?? null;
+        $safeMeta = [];
         if (is_array($meta) && $meta) {
             // Only analytical IDs and fixed labels belong in the event stream.
             // In particular, do not persist URLs, messages, credentials, or PII.
-            $safeMeta = [];
             foreach (['listing_id', 'source_listing_id', 'offer_id'] as $key) {
                 if (isset($meta[$key]) && is_numeric($meta[$key])) {
                     $safeMeta[$key] = max(0, (int)$meta[$key]);
@@ -194,6 +195,10 @@ if (!function_exists('behavior_normalize_event')) {
             if (isset($meta['valuation_request_id']) && is_string($meta['valuation_request_id'])
                 && preg_match('/^[a-f0-9]{32}$/', $meta['valuation_request_id'])) {
                 $safeMeta['valuation_request_id'] = $meta['valuation_request_id'];
+            }
+            if (isset($meta['search_request_id']) && is_string($meta['search_request_id'])
+                && preg_match('/^[a-f0-9]{32}$/', $meta['search_request_id'])) {
+                $safeMeta['search_request_id'] = $meta['search_request_id'];
             }
             if ($safeMeta) {
                 $encoded = json_encode($safeMeta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
@@ -233,7 +238,17 @@ if (!function_exists('behavior_normalize_event')) {
         if (!preg_match('/^[a-f0-9]{64}$/', $dedupe)) {
             $dedupe = null;
         }
+        // A browser can retry a beacon or click the same result twice. The
+        // server derives observational idempotency from one opaque search page
+        // ID and the visible listing; no raw query is needed.
         $sid = session_status() === PHP_SESSION_ACTIVE ? session_id() : '';
+        $searchRequestId = $safeMeta['search_request_id'] ?? null;
+        if ($searchRequestId !== null && in_array($type, ['search', 'search_result_impression', 'search_result_click'], true)) {
+            $listingId = (int)($ev['object_id'] ?? 0);
+            if ($type === 'search' || $listingId > 0) {
+                $dedupe = hash('sha256', 'v1|' . $sid . '|' . $type . '|' . $searchRequestId . '|' . $listingId);
+            }
+        }
 
         return [
             'user_id'     => $userId,
@@ -295,7 +310,7 @@ if (!function_exists('behavior_log_events')) {
         }
 
         try {
-            DB::query('INSERT INTO `user_events` (' . $colSql . ') VALUES ' . implode(', ', $groups)
+            $statement = DB::query('INSERT INTO `user_events` (' . $colSql . ') VALUES ' . implode(', ', $groups)
                 . ' ON DUPLICATE KEY UPDATE id = id', $params);
         } catch (Throwable $e) {
             if (function_exists('swapin_debug_log')) {
@@ -307,7 +322,9 @@ if (!function_exists('behavior_log_events')) {
             }
             return 0;
         }
-        return count($rows);
+        // The API's tracked count represents persisted rows, not accepted
+        // beacons. A no-op duplicate must not look like a new observation.
+        return min(count($rows), max(0, (int)$statement->rowCount()));
     }
 }
 

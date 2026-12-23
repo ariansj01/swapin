@@ -6,8 +6,11 @@ function db_has_table(string $table): bool { return $table === 'user_events'; }
 
 final class DB {
     public static array $inserts = [];
-    public static function query(string $sql, array $params = []): void {
+    public static function query(string $sql, array $params = []): object {
         self::$inserts[] = [$sql, $params];
+        return new class {
+            public function rowCount(): int { return 1; }
+        };
     }
 }
 
@@ -45,6 +48,14 @@ check(behavior_normalize_event(['event_type' => 'unknown_event'], 5, '') === nul
 check(behavior_normalize_event(['event_type' => 'offer_create'], 5, '') === null, 'browser cannot forge business event');
 $searchClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'keywords' => 'private-phone'], 5, '');
 check($searchClick !== null && $searchClick['object_id'] === 42 && $searchClick['keywords'] === null, 'search click observation excludes raw query');
+$searchId = str_repeat('b', 32);
+$search = behavior_normalize_event(['event_type' => 'search', 'meta' => ['search_request_id' => $searchId, 'query' => 'private-phone']], 5, '');
+$impression = behavior_normalize_event(['event_type' => 'search_result_impression', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId]], 5, '');
+$attributedClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId]], 5, '');
+$repeatedClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId]], 5, '');
+check($search !== null && $impression !== null && $attributedClick !== null, 'search journey observational events accepted');
+check($search['meta_json'] === '{"search_request_id":"' . $searchId . '"}' && $search['keywords'] === null, 'opaque search identity excludes query text');
+check($impression['dedupe_key'] !== $attributedClick['dedupe_key'] && $attributedClick['dedupe_key'] === $repeatedClick['dedupe_key'], 'server derives per-request impression and click dedupe');
 $clientRow = behavior_normalize_event(['event_type' => 'view_page', 'value' => 999, 'object_type' => 'private-phone'], 5, '');
 check($clientRow['event_value'] === null && $clientRow['object_type'] === null, 'browser cannot assert value or private object type');
 check($row['acquisition_source'] === 'campaign_a', 'browser cannot forge acquisition source');

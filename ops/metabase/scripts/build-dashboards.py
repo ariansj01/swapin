@@ -410,7 +410,9 @@ for dashboard_name, description, cards in dashboards:
             'name': 'Swaapin — AI Moderation & ISO Matches',
             'description': 'Listing AI moderation and the distinct ISO matching subsystem. This is not AI price valuation.',
         })
-    elif dashboard_name == 'Swaapin — AI Matching & Recommendations':
+    elif dashboard_name in ('Swaapin — AI Matching & Recommendations',
+                            'Swaapin — Search & Demand',
+                            'Swaapin — Acquisition & Retention'):
         api.put(f'/api/dashboard/{dashboard_id}', {
             'name': dashboard_name,
             'description': description,
