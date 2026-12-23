@@ -13,9 +13,9 @@ $iso = iso_get_request($id, $uid);
 
 if (!$iso) {
     http_response_code(404);
-    render_head('ISO یافت نشد', '', ['robots' => 'noindex, nofollow']);
+    render_head('نیاز یافت نشد', '', ['robots' => 'noindex, nofollow']);
     render_navbar($user);
-    echo '<main id="main-content" class="section"><div class="container"><div class="empty-state"><i class="bi bi-exclamation-circle"></i><h1>ISO یافت نشد</h1><p>این درخواست ISO وجود ندارد یا متعلق به شما نیست.</p><a href="' . APP_URL . '/iso" class="btn btn-primary">بازگشت به ISOها</a></div></div></main>';
+    echo '<main id="main-content" class="section"><div class="container"><div class="empty-state"><i class="bi bi-exclamation-circle"></i><h1>نیاز یافت نشد</h1><p>این نیاز وجود ندارد یا متعلق به شما نیست.</p><a href="' . APP_URL . '/iso" class="btn btn-primary">بازگشت به لیست نیازها</a></div></div></main>';
     render_footer();
     exit;
 }
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render_head('ویرایش ISO', 'ویرایش نیاز ISO در ' . APP_NAME, [
+render_head('ویرایش نیاز', 'ویرایش نیاز شما در ' . APP_NAME, [
     'robots' => 'noindex, nofollow',
 ]);
 render_panel_styles();
@@ -89,7 +89,7 @@ listing_location_enqueue_assets();
 
 <?php render_user_panel_open($user, 'iso'); ?>
 <div class="dash-panel">
-  <?php render_panel_page_header('ویرایش ISO', 'تغییرات را ذخیره کنید تا تطابق‌ها به‌روز شوند', APP_URL . '/iso/view?id=' . (int)$id, 'بازگشت به تطابق‌ها'); ?>
+  <?php render_panel_page_header('ویرایش نیاز', 'تغییرات را ذخیره کنید تا پیشنهادهای معاوضه به‌روز شوند', APP_URL . '/iso/view?id=' . (int)$id, 'بازگشت به پیشنهادها'); ?>
 
   <div class="card" style="max-width:760px;margin:0 auto 32px">
     <div class="card-header"><h3 style="margin:0;font-size:1rem"><i class="bi bi-pencil" style="color:var(--primary)"></i> ویرایش «<?= h(mb_strimwidth($iso['title'], 0, 50, '…')) ?>»</h3></div>
@@ -98,7 +98,7 @@ listing_location_enqueue_assets();
         <?= csrf_input() ?>
 
         <div class="form-group">
-          <label class="form-label">وضعیت ISO</label>
+          <label class="form-label">وضعیت نیاز</label>
           <select name="status" class="form-control">
             <option value="active" <?= $vals['status'] === 'active' ? 'selected' : '' ?>>فعال — در حال جستجو</option>
             <option value="paused" <?= $vals['status'] === 'paused' ? 'selected' : '' ?>>متوقف — موقتاً غیرفعال</option>
@@ -107,7 +107,7 @@ listing_location_enqueue_assets();
         </div>
 
         <div class="form-group">
-          <label class="form-label">کالایی که دارید (ISO به این آگهی وصل است)</label>
+          <label class="form-label">کالایی که دارید (نیاز به این آگهی وصل است)</label>
           <select name="listing_id" class="form-control" required>
           <?php foreach ($myActiveListings as $l): ?>
             <option value="<?= (int)$l['id'] ?>" <?= $vals['listing_id'] === (int)$l['id'] ? 'selected' : '' ?>>
@@ -154,7 +154,7 @@ listing_location_enqueue_assets();
 
         <div style="display:flex;gap:var(--sp-3);justify-content:space-between;margin-top:var(--sp-5);flex-wrap:wrap">
           <a href="<?= APP_URL ?>/iso/view?id=<?= (int)$id ?>" class="btn btn-outline">انصراف</a>
-          <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> ذخیره تغییرات و به‌روزرسانی تطابق‌ها</button>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> ذخیره تغییرات و به‌روزرسانی پیشنهادها</button>
         </div>
       </form>
     </div>

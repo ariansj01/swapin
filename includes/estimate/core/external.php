@@ -106,6 +106,8 @@ if (!function_exists('estimate_external_cache_key')) {
             'adapter'          => $adapter,
             'source'           => $source,
             'category'         => (string) ($ctx['category'] ?? ''),
+            // category_slug: اسلاگ دسته‌ی همان منبع (برای تفکیک کش بین منابع با نگاشت متفاوت).
+            'category_slug'    => (string) ($ctx['category_slug'] ?? ($ctx['barchin_category'] ?? '')),
             'barchin_category' => (string) ($ctx['barchin_category'] ?? ''),
             'cities'           => array_values((array) ($ctx['cities'] ?? [])),
             'search_query'     => (string) ($ctx['search_query'] ?? ''),
@@ -341,13 +343,16 @@ if (!function_exists('estimate_external_item_decision')) {
 
 if (!function_exists('estimate_external_map_city')) {
     /**
-     * نگاشت نام شهر سواپین → اسلاگ شهر دیوار. فقط نگاشت‌های شناخته‌شده؛
-     * ناشناس → default_city از config (بدون حدس اسلاگ آزاد).
+     * نگاشت نام شهر سواپین → اسلاگ شهر منبع. فقط نگاشت‌های شناخته‌شده؛
+     * ناشناس → default_city (بدون حدس اسلاگ آزاد). نگاشت/پیش‌فرض قابل‌override.
+     *
+     * @param array<string,mixed>|null $cityMap     نگاشت اختصاصی منبع (null → از config)
+     * @param string|null              $defaultCity پیش‌فرض اختصاصی منبع (null → از config)
      */
-    function estimate_external_map_city(string $city): string
+    function estimate_external_map_city(string $city, ?array $cityMap = null, ?string $defaultCity = null): string
     {
         $city = trim($city);
-        $map = estimate_external_cfg('city_map', []);
+        $map = $cityMap ?? estimate_external_cfg('city_map', []);
         if ($city !== '' && is_array($map)) {
             $key = estimate_text_normalize($city);
             foreach ($map as $k => $v) {
@@ -356,7 +361,57 @@ if (!function_exists('estimate_external_map_city')) {
                 }
             }
         }
-        return (string) estimate_external_cfg('default_city', '');
+        return $defaultCity ?? (string) estimate_external_cfg('default_city', '');
+    }
+}
+
+if (!function_exists('estimate_external_sources')) {
+    /**
+     * فهرست مرتب منابع خارجی (ترتیب = اولویت فراخوانی؛ استراتژی پله‌ای).
+     * هر آیتم: adapter, actor, source و (اختیاری) category_map/city_map/default_city.
+     * در نبود external.sources، از کلیدهای منفرد سطح‌بالا یک منبع تکی ساخته می‌شود
+     * (سازگاری عقب‌رو با پیکربندی تک‌منبعه‌ی قبلی).
+     *
+     * @return list<array<string,mixed>>
+     */
+    function estimate_external_sources(): array
+    {
+        $raw = estimate_external_cfg('sources', null);
+        $out = [];
+        if (is_array($raw)) {
+            foreach ($raw as $key => $def) {
+                if (!is_array($def)) {
+                    continue;
+                }
+                $adapter = trim((string) ($def['adapter'] ?? ''));
+                if ($adapter === '') {
+                    continue;
+                }
+                $item = [
+                    'adapter' => $adapter,
+                    'actor'   => trim((string) ($def['actor'] ?? '')),
+                    'source'  => trim((string) ($def['source'] ?? (is_string($key) ? $key : $adapter))),
+                ];
+                if (isset($def['category_map']) && is_array($def['category_map'])) {
+                    $item['category_map'] = $def['category_map'];
+                }
+                if (isset($def['city_map']) && is_array($def['city_map'])) {
+                    $item['city_map'] = $def['city_map'];
+                }
+                if (isset($def['default_city']) && (string) $def['default_city'] !== '') {
+                    $item['default_city'] = (string) $def['default_city'];
+                }
+                $out[] = $item;
+            }
+        }
+        if ($out === []) {
+            $out[] = [
+                'adapter' => (string) estimate_external_cfg('adapter', 'barchin'),
+                'actor'   => trim((string) estimate_external_cfg('adapter_actor', '')),
+                'source'  => (string) estimate_external_cfg('source', 'divar'),
+            ];
+        }
+        return $out;
     }
 }
 
@@ -370,13 +425,30 @@ if (!function_exists('estimate_external_build_ctx')) {
     {
         $q = isset($retrieverOutput['query']) && is_array($retrieverOutput['query']) ? $retrieverOutput['query'] : [];
 
-        $catMap = estimate_external_cfg('category_map', []);
+        // نگاشت دسته: اول override منبع (opts['category_map']) وگرنه نگاشت سطح‌بالا.
+        $catMap = (isset($opts['category_map']) && is_array($opts['category_map']))
+            ? $opts['category_map']
+            : estimate_external_cfg('category_map', []);
         $cm = (is_array($catMap) && isset($catMap[$category]) && is_array($catMap[$category])) ? $catMap[$category] : [];
-        $barchinCat  = (string) ($cm['barchin_category'] ?? '');
-        $subcategory = (string) ($cm['subcategory'] ?? ($q['subcategory'] ?? ''));
+
+        // زیردسته همیشه از کوئریِ واقعی می‌آید (نه از نگاشت)؛ نگاشت دسته فقط اسلاگ منبع را می‌دهد.
+        $subcategory = (string) ($q['subcategory'] ?? '');
+
+        // اسلاگ دسته‌ی منبع: اول نگاشت سطح زیردسته، وگرنه پیش‌فرض سطح دسته.
+        // «خالی» مجاز است (خالی = همه‌ی دسته‌ها).
+        $subMap = (isset($cm['subcategories']) && is_array($cm['subcategories'])) ? $cm['subcategories'] : [];
+        if ($subcategory !== '' && isset($subMap[$subcategory])) {
+            $catSlug = (string) $subMap[$subcategory];
+        } else {
+            $catSlug = (string) ($cm['barchin_category'] ?? '');
+        }
 
         $cityRaw = (string) ($opts['city'] ?? ($q['city'] ?? ''));
-        $city = estimate_external_map_city($cityRaw);
+        $city = estimate_external_map_city(
+            $cityRaw,
+            isset($opts['city_map']) && is_array($opts['city_map']) ? $opts['city_map'] : null,
+            isset($opts['default_city']) ? (string) $opts['default_city'] : null
+        );
 
         $parts = [];
         foreach (['brand', 'model'] as $f) {
@@ -392,7 +464,11 @@ if (!function_exists('estimate_external_build_ctx')) {
         return [
             'category'         => $category,
             'subcategory'      => $subcategory,
-            'barchin_category' => $barchinCat,
+            // category_slug: نام عمومی اسلاگ دسته (برای آداپترهای غیربرچین مثل شیپور).
+            'category_slug'    => $catSlug,
+            // سازگاری: نگاشت برچین/دیوار همان مقدار category_slug است.
+            'barchin_category' => $catSlug,
+            'source'           => (string) ($opts['source'] ?? ''),
             'city'             => $city,
             'cities'           => $city !== '' ? [$city] : [],
             'search_query'     => trim(implode(' ', $parts)),
@@ -478,7 +554,11 @@ if (!function_exists('estimate_external_quality_filter')) {
      */
     function estimate_external_quality_filter(array $items, array $ctx, int $nowTs): array
     {
-        $source      = (string) estimate_external_cfg('source', 'divar');
+        // منبع از ctx همان فراخوانی می‌آید (چندمنبعه)؛ در نبودش از config.
+        $source = trim((string) ($ctx['source'] ?? ''));
+        if ($source === '') {
+            $source = (string) estimate_external_cfg('source', 'divar');
+        }
         $subcategory = (string) ($ctx['subcategory'] ?? '');
         $query       = isset($ctx['query']) && is_array($ctx['query']) ? $ctx['query'] : [];
 
@@ -555,6 +635,12 @@ if (!function_exists('estimate_external_run')) {
     /**
      * اجرای کامل External Fetch روی خروجی Retriever (spec بخش ۳، ۵، ۸).
      *
+     * چندمنبعه‌ی «پله‌ای»: منابع به ترتیب اولویت (core.external.sources) فراخوانی می‌شوند؛
+     * پس از هر منبع، نتیجه با نمونه‌های تجمیعی ادغام و کفایت دوباره ارزیابی می‌شود و
+     * به‌محض رسیدن به «sufficient» زنجیره متوقف می‌شود (استراتژی: اول دیوار، در صورت
+     * ناکافی‌بودن، شیپور). اگر همه‌ی منابع شکست بخورند، وضعیت محافظه‌کارانه و بدون
+     * قیمت ساختگی باقی می‌ماند.
+     *
      * @param array<string,mixed> $retrieverOutput خروجی estimate_retriever_search*
      * @param array<string,mixed> $opts
      *   - enabled    : ?bool   override core.external.enabled
@@ -563,6 +649,7 @@ if (!function_exists('estimate_external_run')) {
      *   - now_ts     : int
      *   - fetcher    : callable(array $request, array $fetchOpts): array  Mock/تزریق
      *   - transport  : callable امضای barchin_http (برای Mock درون آداپتر)
+     *   - sources    : list<array<string,mixed>> override فهرست منابع (تست)
      *   - cache_dir  : string  override پوشه‌ی کش (تست)
      *   - no_cache   : bool    غیرفعال‌سازی موقت کش (تست)
      *   - no_ratelimit: bool
@@ -573,12 +660,23 @@ if (!function_exists('estimate_external_run')) {
         $started = microtime(true);
         $nowTs   = isset($opts['now_ts']) ? (int) $opts['now_ts'] : time();
 
-        $adapterSlug = (string) estimate_external_cfg('adapter', 'barchin');
-        $source      = (string) estimate_external_cfg('source', 'divar');
-        $enabled     = array_key_exists('enabled', $opts)
+        $enabled = array_key_exists('enabled', $opts)
             ? (bool) $opts['enabled']
             : (bool) estimate_external_cfg('enabled', false);
-        $onError     = (string) estimate_external_cfg('on_error', 'insufficient');
+        $onError = (string) estimate_external_cfg('on_error', 'insufficient');
+
+        // فهرست منابع این فراخوانی: اول override تست، وگرنه منابع config (ترتیب = اولویت).
+        $sources = [];
+        if (isset($opts['sources']) && is_array($opts['sources']) && $opts['sources'] !== []) {
+            foreach ($opts['sources'] as $def) {
+                if (is_array($def) && trim((string) ($def['adapter'] ?? '')) !== '') {
+                    $sources[] = $def;
+                }
+            }
+        }
+        if ($sources === []) {
+            $sources = estimate_external_sources();
+        }
 
         $internal = isset($retrieverOutput['results']) && is_array($retrieverOutput['results'])
             ? array_values($retrieverOutput['results']) : [];
@@ -594,7 +692,7 @@ if (!function_exists('estimate_external_run')) {
             'cache_hit'           => false,
             'external'            => [
                 'ok' => false, 'error' => '', 'fetched' => 0, 'accepted' => 0,
-                'rejected' => [], 'results' => [], 'source' => $source, 'retrieved_at' => null,
+                'rejected' => [], 'results' => [], 'source' => '', 'retrieved_at' => null,
             ],
             'merged' => [
                 'results'        => $internal,
@@ -602,8 +700,10 @@ if (!function_exists('estimate_external_run')) {
                 'avg_similarity' => (float) ($retrieverOutput['summary']['avg_similarity'] ?? 0.0),
                 'avg_dqs'        => (float) ($retrieverOutput['summary']['avg_dqs'] ?? 0.0),
             ],
+            'sources' => [],
             'log' => [
-                'adapter'  => $adapterSlug,
+                'adapter'  => '',
+                'adapters' => [],
                 'category' => $initial['category'],
                 'steps'    => [],
             ],
@@ -624,149 +724,220 @@ if (!function_exists('estimate_external_run')) {
             return $out;
         }
 
-        // ۳) آداپتر موجود؟
-        if (!estimate_adapter_has($adapterSlug)) {
-            $out['external']['error'] = 'adapter_missing:' . $adapterSlug;
-            $out['log']['steps'][] = 'adapter_missing';
-            $out['status'] = estimate_external_worse_status($out['status'], $onError);
-            $out['log']['elapsed_ms'] = round((microtime(true) - $started) * 1000, 2);
-            return $out;
-        }
+        $accumulated = $internal;
+        $firstError  = '';
+        $anyApplied  = false;
 
-        $adapter = estimate_adapter_load($adapterSlug);
-        $ctx     = estimate_external_build_ctx($retrieverOutput, (string) $initial['category'], $opts);
-
-        // ۴) کش.
-        $ttl = (int) estimate_external_cfg('cache_ttl_seconds', 3600);
-        $cacheKey = estimate_external_cache_key($ctx, $adapterSlug, $source);
-        $cached = empty($opts['no_cache']) ? estimate_external_cache_read($cacheKey, $ttl, $opts) : null;
-
-        $items = [];
-        $meta  = [];
-        if ($cached !== null) {
-            $items = (array) $cached['items'];
-            $out['cache_hit'] = true;
-            $out['external']['retrieved_at'] = (int) ($cached['cached_at'] ?? 0);
-            $out['log']['steps'][] = 'cache_hit';
-            // در حالت cache-hit هم داده‌ی خارجی «استفاده‌شده» است و باید true گزارش شود.
-            $out['external_used'] = $items !== [];
-        } else {
-            // ۵) محدودیت نرخ.
-            if (empty($opts['no_ratelimit'])) {
-                $rl = estimate_external_ratelimit_check($nowTs, $opts);
-                if (!$rl['allowed']) {
-                    $out['external']['error'] = $rl['reason'];
-                    $out['log']['steps'][] = 'rate_limited:' . $rl['reason'];
-                    $out['status'] = estimate_external_worse_status($out['status'], $onError);
-                    $out['log']['elapsed_ms'] = round((microtime(true) - $started) * 1000, 2);
-                    return $out;
-                }
+        foreach ($sources as $src) {
+            $adapterSlug = trim((string) ($src['adapter'] ?? ''));
+            if ($adapterSlug === '') {
+                continue;
             }
+            $sourceName = trim((string) ($src['source'] ?? ''));
+            if ($sourceName === '') {
+                $sourceName = $adapterSlug;
+            }
+            $actor = trim((string) ($src['actor'] ?? ''));
 
-            $request = ($adapter['build_request'])($ctx);
-
-            $fetchOpts = [
-                'actor'     => (string) estimate_external_cfg('adapter_actor', ''),
-                'source'    => $source,
-                'timeout'   => (int) estimate_external_cfg('timeout_seconds', 90),
-                'max_wait'  => (int) estimate_external_cfg('max_wait_seconds', 240),
+            $srcLog = [
+                'adapter' => $adapterSlug, 'source' => $sourceName, 'actor' => $actor,
+                'status' => '', 'error' => '', 'fetched' => 0, 'accepted' => 0,
+                'cache_hit' => false, 'results' => 0,
             ];
-            if ($fetchOpts['actor'] === '') {
-                unset($fetchOpts['actor']); // اسلاگ پیش‌فرض آداپتر استفاده شود
+            if (!in_array($adapterSlug, $out['log']['adapters'], true)) {
+                $out['log']['adapters'][] = $adapterSlug;
             }
-            if (isset($opts['transport']) && is_callable($opts['transport'])) {
-                $fetchOpts['transport'] = $opts['transport'];
-            }
-
-            $fetcher = (isset($opts['fetcher']) && is_callable($opts['fetcher']))
-                ? $opts['fetcher']
-                : $adapter['fetch'];
-
-            $out['external_used']     = true;
-            $out['external_requests']  = 1;
-
-            if (empty($opts['no_ratelimit'])) {
-                estimate_external_ratelimit_record($nowTs, $opts);
+            if ($out['log']['adapter'] === '') {
+                $out['log']['adapter'] = $adapterSlug;
             }
 
-            try {
-                $resp = $fetcher($request, $fetchOpts);
-            } catch (Throwable $e) {
-                $resp = ['ok' => false, 'error' => $e->getMessage(), 'items' => []];
-            }
-            if (!is_array($resp)) {
-                $resp = ['ok' => false, 'error' => 'bad_response', 'items' => []];
-            }
-
-            if (empty($resp['ok'])) {
-                $out['external']['error'] = (string) ($resp['error'] ?? 'fetch_failed');
-                $out['log']['steps'][] = 'fetch_failed:' . $out['external']['error'];
+            // آداپتر موجود؟ اگر نبود، منبع بعدی امتحان می‌شود.
+            if (!estimate_adapter_has($adapterSlug)) {
+                $srcLog['status'] = 'adapter_missing';
+                $srcLog['error']  = 'adapter_missing:' . $adapterSlug;
+                $out['sources'][] = $srcLog;
+                $out['log']['steps'][] = 'adapter_missing:' . $adapterSlug;
+                if ($firstError === '') {
+                    $firstError = $srcLog['error'];
+                }
                 $out['status'] = estimate_external_worse_status($out['status'], $onError);
-                $out['log']['elapsed_ms'] = round((microtime(true) - $started) * 1000, 2);
-                return $out;
+                continue;
             }
 
-            // اعتبارسنجی شکل مشترک.
-            foreach ((array) ($resp['items'] ?? []) as $it) {
-                if (!is_array($it)) {
-                    continue;
+            $adapter = estimate_adapter_load($adapterSlug);
+
+            // زمینه‌ی اختصاصی منبع (نگاشت دسته/شهر مخصوص همین منبع).
+            $ctxOpts = $opts;
+            $ctxOpts['source'] = $sourceName;
+            if (isset($src['category_map']) && is_array($src['category_map'])) {
+                $ctxOpts['category_map'] = $src['category_map'];
+            }
+            if (isset($src['city_map']) && is_array($src['city_map'])) {
+                $ctxOpts['city_map'] = $src['city_map'];
+            }
+            if (isset($src['default_city']) && (string) $src['default_city'] !== '') {
+                $ctxOpts['default_city'] = (string) $src['default_city'];
+            }
+            $ctx = estimate_external_build_ctx($retrieverOutput, (string) $initial['category'], $ctxOpts);
+
+            // کش (کلید مستقل برای هر منبع).
+            $ttl      = (int) estimate_external_cfg('cache_ttl_seconds', 3600);
+            $cacheKey = estimate_external_cache_key($ctx, $adapterSlug, $sourceName);
+            $cached   = empty($opts['no_cache']) ? estimate_external_cache_read($cacheKey, $ttl, $opts) : null;
+
+            $items = [];
+            if ($cached !== null) {
+                $items = (array) $cached['items'];
+                $out['cache_hit'] = true;
+                $srcLog['cache_hit'] = true;
+                $out['external']['retrieved_at'] = (int) ($cached['cached_at'] ?? 0);
+                $out['log']['steps'][] = 'cache_hit:' . $sourceName;
+                // در حالت cache-hit هم داده‌ی خارجی «استفاده‌شده» است.
+                if ($items !== []) {
+                    $out['external_used'] = true;
                 }
-                $n = estimate_adapter_normalize_item($it);
-                if ($n !== null) {
-                    $items[] = $n;
+            } else {
+                // محدودیت نرخ (پنجره‌ی مشترک بین همه‌ی منابع؛ در صورت عبور، ادامه بی‌فایده است).
+                if (empty($opts['no_ratelimit'])) {
+                    $rl = estimate_external_ratelimit_check($nowTs, $opts);
+                    if (!$rl['allowed']) {
+                        $srcLog['status'] = 'rate_limited';
+                        $srcLog['error']  = $rl['reason'];
+                        $out['sources'][] = $srcLog;
+                        $out['log']['steps'][] = 'rate_limited:' . $sourceName . ':' . $rl['reason'];
+                        if ($firstError === '') {
+                            $firstError = $rl['reason'];
+                        }
+                        $out['status'] = estimate_external_worse_status($out['status'], $onError);
+                        break;
+                    }
+                }
+
+                $request = ($adapter['build_request'])($ctx);
+
+                $fetchOpts = [
+                    'source'   => $sourceName,
+                    'timeout'  => (int) estimate_external_cfg('timeout_seconds', 90),
+                    'max_wait' => (int) estimate_external_cfg('max_wait_seconds', 240),
+                ];
+                if ($actor !== '') {
+                    $fetchOpts['actor'] = $actor;
+                }
+                if (isset($opts['transport']) && is_callable($opts['transport'])) {
+                    $fetchOpts['transport'] = $opts['transport'];
+                }
+
+                $fetcher = (isset($opts['fetcher']) && is_callable($opts['fetcher']))
+                    ? $opts['fetcher']
+                    : $adapter['fetch'];
+
+                $out['external_used']     = true;
+                $out['external_requests']++;
+
+                if (empty($opts['no_ratelimit'])) {
+                    estimate_external_ratelimit_record($nowTs, $opts);
+                }
+
+                try {
+                    $resp = $fetcher($request, $fetchOpts);
+                } catch (Throwable $e) {
+                    $resp = ['ok' => false, 'error' => $e->getMessage(), 'items' => []];
+                }
+                if (!is_array($resp)) {
+                    $resp = ['ok' => false, 'error' => 'bad_response', 'items' => []];
+                }
+
+                if (empty($resp['ok'])) {
+                    $srcLog['status'] = 'fetch_failed';
+                    $srcLog['error']  = (string) ($resp['error'] ?? 'fetch_failed');
+                    $out['sources'][] = $srcLog;
+                    $out['log']['steps'][] = 'fetch_failed:' . $sourceName . ':' . $srcLog['error'];
+                    if ($firstError === '') {
+                        $firstError = $srcLog['error'];
+                    }
+                    $out['status'] = estimate_external_worse_status($out['status'], $onError);
+                    continue; // منبع بعدی امتحان می‌شود
+                }
+
+                // اعتبارسنجی شکل مشترک.
+                foreach ((array) ($resp['items'] ?? []) as $it) {
+                    if (!is_array($it)) {
+                        continue;
+                    }
+                    $n = estimate_adapter_normalize_item($it);
+                    if ($n !== null) {
+                        $items[] = $n;
+                    }
+                }
+                $items = array_slice($items, 0, max(1, (int) estimate_external_cfg('max_items', 20)));
+
+                $meta = [
+                    'adapter'    => $adapterSlug,
+                    'source'     => $sourceName,
+                    'request'    => $request,
+                    'run_status' => (string) ($resp['run_status'] ?? ''),
+                ];
+                if (empty($opts['no_cache']) && $items !== []) {
+                    estimate_external_cache_write($cacheKey, $items, $meta, $opts);
                 }
             }
-            $items = array_slice($items, 0, max(1, (int) estimate_external_cfg('max_items', 20)));
 
-            $meta = [
-                'adapter' => $adapterSlug,
-                'source'  => $source,
-                'request' => $request,
-                'run_status' => (string) ($resp['run_status'] ?? ''),
+            $out['external']['retrieved_at'] = $out['external']['retrieved_at'] ?? $nowTs;
+
+            // کنترل کیفیت + نرمال‌سازی + امتیازدهی با «منبع همین منبع».
+            $qf = estimate_external_quality_filter($items, $ctx, $nowTs);
+            $srcLog['status']   = 'ok';
+            $srcLog['fetched']  = $qf['fetched'];
+            $srcLog['accepted'] = $qf['accepted'];
+            $srcLog['results']  = count($qf['results']);
+            $out['sources'][]   = $srcLog;
+
+            $out['external']['ok']       = true;
+            $out['external']['fetched'] += $qf['fetched'];
+            $out['external']['accepted'] += $qf['accepted'];
+            $out['external']['rejected'] = array_merge($out['external']['rejected'], $qf['rejected']);
+            $out['external']['results']  = array_merge($out['external']['results'], $qf['results']);
+            $out['external']['source']   = $sourceName;
+            $anyApplied = true;
+
+            // ادغام با نمونه‌های تجمیعی + ارزیابی مجدد کفایت.
+            $accumulated = array_merge($accumulated, $qf['results']);
+            $mergedOut = $retrieverOutput;
+            $mergedOut['results'] = $accumulated;
+            unset($mergedOut['insufficient_reason']); // ممکن است اکنون نمونه داشته باشیم
+
+            $final = estimate_sufficiency_evaluate(
+                $mergedOut,
+                $opts + ['now_ts' => $nowTs, 'category' => $initial['category']]
+            );
+
+            $simSum = 0.0;
+            $dqsSum = 0.0;
+            foreach ($accumulated as $r) {
+                $simSum += (float) ($r['similarity_score'] ?? 0.0);
+                $dqsSum += (float) ($r['dqs'] ?? 0.0);
+            }
+            $cnt = count($accumulated);
+            $out['merged'] = [
+                'results'        => $accumulated,
+                'count'          => $cnt,
+                'avg_similarity' => $cnt > 0 ? round($simSum / $cnt, 2) : 0.0,
+                'avg_dqs'        => $cnt > 0 ? round($dqsSum / $cnt, 3) : 0.0,
             ];
-            if (empty($opts['no_cache']) && $items !== []) {
-                estimate_external_cache_write($cacheKey, $items, $meta, $opts);
+            $out['final_sufficiency'] = $final;
+            $out['status'] = $final['status'];
+            $out['log']['steps'][] = 'external_applied:' . $sourceName;
+
+            // کافی شد → زنجیره را متوقف کن (منابع بعدی فراخوانی نمی‌شوند).
+            if ($out['status'] === 'sufficient') {
+                $out['log']['steps'][] = 'sufficient_after:' . $sourceName;
+                break;
             }
         }
 
-        $out['external']['retrieved_at'] = $out['external']['retrieved_at'] ?? $nowTs;
-
-        // ۶) کنترل کیفیت + نرمال‌سازی + امتیازدهی.
-        $qf = estimate_external_quality_filter($items, $ctx, $nowTs);
-        $out['external']['fetched']  = $qf['fetched'];
-        $out['external']['accepted'] = $qf['accepted'];
-        $out['external']['rejected'] = $qf['rejected'];
-        $out['external']['ok']       = true;
-        $out['external']['results']  = $qf['results'];
-
-        // ۷) ادغام با نتایج داخلی + ارزیابی مجدد کفایت.
-        $merged = array_merge($internal, $qf['results']);
-        $mergedOut = $retrieverOutput;
-        $mergedOut['results'] = $merged;
-        unset($mergedOut['insufficient_reason']); // چون ممکن است اکنون نمونه داشته باشیم
-
-        $final = estimate_sufficiency_evaluate($mergedOut, $opts + ['now_ts' => $nowTs]);
-
-        $simSum = 0.0;
-        $dqsSum = 0.0;
-        foreach ($merged as $r) {
-            $simSum += (float) ($r['similarity_score'] ?? 0.0);
-            $dqsSum += (float) ($r['dqs'] ?? 0.0);
-        }
-        $cnt = count($merged);
-        $out['merged'] = [
-            'results'        => $merged,
-            'count'          => $cnt,
-            'avg_similarity' => $cnt > 0 ? round($simSum / $cnt, 2) : 0.0,
-            'avg_dqs'        => $cnt > 0 ? round($dqsSum / $cnt, 3) : 0.0,
-        ];
-        $out['final_sufficiency'] = $final;
-        $out['status'] = $final['status'];
-        $out['log']['steps'][] = 'external_applied';
-
-        // اگر داده‌ی خارجی آمد ولی باز هم کافی نبود → وضعیت محافظه‌کارانه.
-        if ($out['status'] === 'sufficient' && $initial['status'] === 'insufficient' && $qf['accepted'] === 0) {
-            $out['status'] = 'insufficient';
+        // خطا فقط وقتی گزارش می‌شود که هیچ منبعی داده‌ی معتبر نداد.
+        if (!$anyApplied && $firstError !== '') {
+            $out['external']['error'] = $firstError;
         }
 
         $out['log']['elapsed_ms'] = round((microtime(true) - $started) * 1000, 2);

@@ -251,6 +251,9 @@ if (!function_exists('swaapin_estimate_config')) {
                     'attributes_map' => [
                         'برند' => ['field' => 'brand', 'cast' => 'string'],
                         'مدل'  => ['field' => 'model', 'cast' => 'string'],
+                        // کلید ترکیبی دیوار «برند و مدل» (قالب «نام‌برند نام‌مدل»). طبق قرارداد
+                        // پروژه (catalog.php) توکن اول = برند و بقیه = مدل؛ در نرمال‌سازی تقسیم می‌شود.
+                        'برند و مدل' => ['field' => 'brand_model', 'cast' => 'string'],
                         'شهر'  => ['field' => 'city',  'cast' => 'string'],
                         'وضعیت' => ['field' => 'condition', 'cast' => 'string'],
                     ],
@@ -533,7 +536,9 @@ if (!function_exists('swaapin_estimate_config')) {
                     'source'  => 'divar',   // نام منبع در داده‌ی نرمال‌شده/امتیاز کیفیت منبع
 
                     // کنترل درخواست (spec بخش ۵).
-                    'max_requests_per_call' => 1,    // حداکثر تعداد اجرای اکتور در هر فراخوانی
+                    // در حالت چندمنبعه، سقف کل اجرای اکتور = تعداد منابعی است که تا رسیدن به
+                    // کفایت فراخوانی می‌شوند (اول دیوار، سپس در صورت نیاز شیپور).
+                    'max_requests_per_call' => 2,    // حداکثر تعداد اجرای اکتور در هر فراخوانی
                     'max_items'             => 20,   // حداکثر آگهی دریافتی از هر اجرا
                     'timeout_seconds'       => 90,   // Timeout درخواست
                     'max_wait_seconds'      => 240,  // سقف کل انتظار نتیجه‌ی اجرا
@@ -547,12 +552,56 @@ if (!function_exists('swaapin_estimate_config')) {
                     // رفتار هنگام خطا/Timeout/داده‌ی ناکافی — هرگز قیمت ساختگی نمی‌سازد.
                     'on_error' => 'insufficient', // insufficient | low_confidence
 
-                    // نگاشت دسته‌ی سواپین → اسلاگ برچین/دیوار + زیردسته‌ی هدف برای نرمال‌سازی.
-                    // اسلاگ‌های واقعی از شِمای اکتور divar-scraper: mobile-phones | cars | real-estate.
+                    // منابع خارجی به «ترتیب اولویت» (استراتژی پله‌ای): اول دیوار؛ اگر داده‌ی
+                    // مکمل هنوز کافی نبود، منبع بعدی (شیپور) فراخوانی می‌شود. پس از هر منبع،
+                    // کفایت دوباره ارزیابی می‌شود و در صورت «sufficient» زنجیره متوقف می‌شود.
+                    // هر منبع می‌تواند category_map اختصاصی داشته باشد؛ در نبودش از category_map
+                    // سطح‌بالا استفاده می‌شود. «نام منبع واقعی» هرگز به کاربر افشا نمی‌شود.
+                    'sources' => [
+                        // ۱) دیوار (اداپتر مشترک barchin؛ از category_map سطح‌بالا استفاده می‌کند).
+                        'divar' => [
+                            'adapter' => 'barchin',
+                            'actor'   => 'divar-scraper',
+                            'source'  => 'divar',
+                        ],
+                        // ۲) شیپور (اداپتر اختصاصی؛ اسلاگ دسته‌ها فرق دارد و allCities/… ندارد).
+                        'sheypoor' => [
+                            'adapter'      => 'sheypoor',
+                            'actor'        => 'sheypoor-scraper',
+                            'source'       => 'sheypoor',
+                            'category_map' => [
+                                'digital' => [
+                                    'barchin_category' => '',
+                                    // موبایل و تبلت در شیپور یک دسته‌اند (mobile-tablet).
+                                    'subcategories' => [
+                                        'mobile' => 'mobile-tablet',
+                                        'tablet' => 'mobile-tablet',
+                                    ],
+                                ],
+                                'vehicle'     => ['barchin_category' => 'vehicles'],
+                                'real_estate' => ['barchin_category' => 'real-estate'],
+                                'generic'     => ['barchin_category' => ''],
+                            ],
+                        ],
+                    ],
+
+                    // نگاشت دسته/زیردسته‌ی سواپین → اسلاگ دسته‌ی دیوار در اکتور divar-scraper.
+                    // نکته (از شِمای اکتور): فیلد «category» آزاد است و «خالی یعنی همه‌ی دسته‌ها»؛
+                    // پس برای زیردسته‌هایی که اسلاگ مشخص ندارند، خالی می‌مانَد و جست‌وجو با «query»
+                    // متنی انجام می‌شود. زیردسته‌ی نرمال‌سازی همیشه همان زیردسته‌ی واقعی کوئری است.
                     'category_map' => [
-                        'digital'     => ['barchin_category' => 'mobile-phones', 'subcategory' => 'mobile'],
-                        'vehicle'     => ['barchin_category' => 'cars',          'subcategory' => 'car'],
-                        'real_estate' => ['barchin_category' => 'real-estate',   'subcategory' => 'apartment'],
+                        'digital' => [
+                            // پیش‌فرض دیجیتال: جست‌وجوی آزاد در همه‌ی دسته‌ها (با query برند/مدل).
+                            'barchin_category' => '',
+                            // موبایل و تبلت در دیوار یک دسته‌اند (mobile-phones).
+                            'subcategories' => [
+                                'mobile' => 'mobile-phones',
+                                'tablet' => 'mobile-phones',
+                            ],
+                        ],
+                        'vehicle'     => ['barchin_category' => 'cars'],
+                        'real_estate' => ['barchin_category' => 'real-estate'],
+                        'generic'     => ['barchin_category' => ''],
                     ],
                     // نگاشت نام شهر سواپین → اسلاگ شهر دیوار (فقط نگاشت‌های شناخته‌شده).
                     'city_map' => [

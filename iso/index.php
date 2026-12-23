@@ -54,7 +54,7 @@ $myActiveListings = DB::fetchAll(
     [$uid]
 );
 
-render_head('دنبال چی می‌گردی؟', 'مدیریت نیازها و ISOهای خود در ' . APP_NAME, [
+render_head('دنبال چی می‌گردی؟', 'مدیریت نیازهای شما در ' . APP_NAME, [
     'robots' => 'noindex, nofollow',
 ]);
 render_panel_styles();
@@ -63,7 +63,7 @@ render_navbar($user);
 
 <?php if ($msg === 'created_ok'): ?>
 <div class="alert alert-success" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-check-circle"></i> ISO جدید شما با موفقیت ثبت شد و در حال پیدا کردن تطابق است.</div>
+  <div class="container"><i class="bi bi-check-circle"></i> نیاز جدید شما با موفقیت ثبت شد و در حال پیدا کردن پیشنهادهای معاوضه است.</div>
 </div>
 <?php elseif ($msg === 'updated_ok'): ?>
 <div class="alert alert-success" style="border-radius:0;border-left:0;border-right:0">
@@ -71,23 +71,23 @@ render_navbar($user);
 </div>
 <?php elseif ($msg === 'matches_updated'): ?>
 <div class="alert alert-success" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-stars"></i> تطابق‌های جدید با موفقیت تولید شد.</div>
+  <div class="container"><i class="bi bi-stars"></i> پیشنهادهای جدید با موفقیت پیدا شد.</div>
 </div>
 <?php elseif ($msg === 'pause_ok'): ?>
 <div class="alert alert-info" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-pause-circle"></i> ISO موقتاً غیرفعال شد.</div>
+  <div class="container"><i class="bi bi-pause-circle"></i> نیاز موقتاً غیرفعال شد.</div>
 </div>
 <?php elseif ($msg === 'activate_ok'): ?>
 <div class="alert alert-success" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-play-circle"></i> ISO دوباره فعال شد.</div>
+  <div class="container"><i class="bi bi-play-circle"></i> نیاز دوباره فعال شد.</div>
 </div>
 <?php elseif ($msg === 'complete_ok'): ?>
 <div class="alert alert-success" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-check2-all"></i> ISO به‌عنوان تکمیل‌شده علامت‌گذاری شد.</div>
+  <div class="container"><i class="bi bi-check2-all"></i> نیاز به‌عنوان تکمیل‌شده علامت‌گذاری شد.</div>
 </div>
 <?php elseif ($msg === 'delete_ok'): ?>
 <div class="alert alert-warning" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-trash"></i> ISO حذف شد.</div>
+  <div class="container"><i class="bi bi-trash"></i> نیاز حذف شد.</div>
 </div>
 <?php endif; ?>
 
@@ -106,7 +106,7 @@ render_navbar($user);
       <i class="bi bi-box-seam" style="font-size:3rem;color:var(--text-muted);opacity:.3"></i>
       <h3 style="margin:var(--sp-4) 0 var(--sp-2)">هنوز آگهی فعال ندارید</h3>
       <p style="color:var(--text-muted);max-width:480px;margin:0 auto var(--sp-5)">
-        برای ثبت نیاز (ISO) ابتدا باید یک آگهی فعال داشته باشید. ISO به آگهی شما متصل می‌شود و مشخص می‌کند شما چه چیزی را در ازای آن کالا می‌پذیرید.
+        برای ثبت نیاز، اول باید یک آگهی فعال داشته باشید. نیازتان به آن آگهی وصل می‌شود و مشخص می‌کنید در ازای آن کالا چه چیزی می‌خواهید.
       </p>
       <a href="<?= APP_URL ?>/listings/create" class="btn btn-primary">ثبت اولین آگهی</a>
     </div>
@@ -116,15 +116,15 @@ render_navbar($user);
   <!-- Active ISOs -->
   <div class="dash-panel-card mb-6">
     <div class="dash-panel-card__head">
-      <h3><i class="bi bi-lightning-charge" style="color:var(--accent)"></i> ISOهای فعال</h3>
+      <h3><i class="bi bi-lightning-charge" style="color:var(--accent)"></i> نیازهای فعال</h3>
       <span class="badge badge-primary"><?= fmt_num(count($activeList)) ?></span>
     </div>
     <?php if (empty($activeList)): ?>
     <div class="card-body">
       <div class="empty-state" style="padding:var(--sp-8) var(--sp-4)">
         <i class="bi bi-search" style="font-size:2.5rem"></i>
-        <h3 style="font-size:1.125rem">هنوز ISO فعالی ثبت نکرده‌اید</h3>
-        <p style="font-size:.875rem">ثبت کنید به دنبال چه چیزی هستید تا سیستم براشون تطابق پیدا کنه!</p>
+        <h3 style="font-size:1.125rem">هنوز نیازی ثبت نکرده‌اید</h3>
+        <p style="font-size:.875rem">بگویید دنبال چه چیزی هستید تا برایتان پیشنهاد معاوضه پیدا کنیم!</p>
         <a href="<?= APP_URL ?>/iso/create" class="btn btn-primary btn-sm">ثبت نیاز جدید</a>
       </div>
     </div>
@@ -161,11 +161,11 @@ render_navbar($user);
             <?php endif; ?>
             <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center">
               <a href="<?= APP_URL ?>/iso/view?id=<?= (int)$iso['id'] ?>" class="btn btn-primary btn-sm">
-                <i class="bi bi-stars"></i> مشاهده تطابق‌ها
+                <i class="bi bi-stars"></i> مشاهده پیشنهادهای معاوضه
                 <?php if ($matchCount > 0): ?><span class="badge badge-warning" style="margin-inline-start:6px"><?= fmt_num($matchCount) ?></span><?php endif; ?>
               </a>
               <a href="<?= APP_URL ?>/iso/edit?id=<?= (int)$iso['id'] ?>" class="btn btn-outline btn-sm"><i class="bi bi-pencil"></i> ویرایش</a>
-              <form method="post" style="display:inline" onsubmit="return confirm('مطمئنید می‌خواهید این ISO را متوقف کنید؟')">
+              <form method="post" style="display:inline" onsubmit="return confirm('مطمئنید می‌خواهید این نیاز را متوقف کنید؟')">
                 <?= csrf_input() ?>
                 <input type="hidden" name="action" value="pause">
                 <input type="hidden" name="iso_id" value="<?= (int)$iso['id'] ?>">
@@ -196,7 +196,7 @@ render_navbar($user);
   <?php if (!empty($pausedList)): ?>
   <div class="dash-panel-card mb-6">
     <div class="dash-panel-card__head">
-      <h3><i class="bi bi-pause-circle" style="color:var(--warning)"></i> ISOهای متوقف‌شده</h3>
+      <h3><i class="bi bi-pause-circle" style="color:var(--warning)"></i> نیازهای متوقف‌شده</h3>
       <span class="badge badge-warning"><?= fmt_num(count($pausedList)) ?></span>
     </div>
     <div style="display:grid;gap:var(--sp-3);padding:14px 18px">
@@ -228,7 +228,7 @@ render_navbar($user);
   <?php if (!empty($completedList)): ?>
   <div class="dash-panel-card mb-6">
     <div class="dash-panel-card__head">
-      <h3><i class="bi bi-check2-all" style="color:var(--success)"></i> ISOهای تکمیل‌شده</h3>
+      <h3><i class="bi bi-check2-all" style="color:var(--success)"></i> نیازهای تکمیل‌شده</h3>
       <span class="badge badge-success"><?= fmt_num(count($completedList)) ?></span>
     </div>
     <div style="display:grid;gap:var(--sp-3);padding:14px 18px">

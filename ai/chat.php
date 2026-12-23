@@ -42,6 +42,20 @@ render_navbar($user);
         'fair'     => 'متوسط',
         'poor'     => 'خورده',
     ];
+
+    // درخت دسته‌بندی برای انتخاب دو مرحله‌ای (دسته اصلی ← زیردسته) — مثل ویزارد ثبت آگهی
+    $valCatRoots    = [];
+    $valCatChildren = [];
+    foreach ($categories as $cat) {
+        $cid   = (int)$cat['id'];
+        $label = category_label((string)($cat['slug'] ?? ''), (string)$cat['name']);
+        if ((int)($cat['parent_id'] ?? 0) === 0) {
+            $valCatRoots[] = ['id' => $cid, 'label' => $label];
+        } else {
+            $valCatChildren[(int)$cat['parent_id']][] = ['id' => $cid, 'label' => $label];
+        }
+    }
+
     $greetName = $user ? explode(' ', (string)$user['name'])[0] : '';
     ?>
     <div class="ai-chat-layout" id="ai-chat-app">
@@ -115,24 +129,32 @@ render_navbar($user);
 
                 <div class="ai-valuation-form__row">
                   <div class="wizard-form-group">
-                    <label class="wizard-form-label" for="val-category">دسته‌بندی *</label>
-                    <select id="val-category" name="category_id" class="wizard-form-select">
-                      <option value="">انتخاب دسته‌بندی…</option>
-                      <?php foreach ($categories as $cat): ?>
-                        <?php $label = $cat['parent_name'] ? $cat['parent_name'] . ' › ' . $cat['name'] : $cat['name']; ?>
-                        <option value="<?= (int)$cat['id'] ?>"><?= h($label) ?></option>
+                    <label class="wizard-form-label" for="val-cat-main">دسته اصلی *</label>
+                    <select id="val-cat-main" class="wizard-form-select">
+                      <option value="">انتخاب دسته اصلی…</option>
+                      <?php foreach ($valCatRoots as $root): ?>
+                        <option value="<?= (int)$root['id'] ?>"><?= h($root['label']) ?></option>
                       <?php endforeach; ?>
                     </select>
                   </div>
 
                   <div class="wizard-form-group">
-                    <label class="wizard-form-label" for="val-condition">وضعیت کالا *</label>
-                    <select id="val-condition" name="condition" class="wizard-form-select">
-                      <?php foreach ($conditionOptions as $val => $lbl): ?>
-                        <option value="<?= h($val) ?>" <?= $val === 'good' ? 'selected' : '' ?>><?= h($lbl) ?></option>
-                      <?php endforeach; ?>
+                    <label class="wizard-form-label" for="val-cat-sub">زیردسته *</label>
+                    <select id="val-cat-sub" class="wizard-form-select" disabled>
+                      <option value="">ابتدا دسته اصلی را انتخاب کنید</option>
                     </select>
                   </div>
+                </div>
+
+                <input type="hidden" id="val-category" name="category_id" value="">
+
+                <div class="wizard-form-group">
+                  <label class="wizard-form-label" for="val-condition">وضعیت کالا *</label>
+                  <select id="val-condition" name="condition" class="wizard-form-select">
+                    <?php foreach ($conditionOptions as $val => $lbl): ?>
+                      <option value="<?= h($val) ?>" <?= $val === 'good' ? 'selected' : '' ?>><?= h($lbl) ?></option>
+                    <?php endforeach; ?>
+                  </select>
                 </div>
 
                 <div id="ai-valuation-error" class="ai-valuation-form__error"></div>
@@ -207,5 +229,52 @@ render_navbar($user);
 
   </div>
 </section>
+
+<script>
+  window.SWAAPIN_VAL_CAT_CHILDREN = <?= json_encode((object)$valCatChildren, JSON_UNESCAPED_UNICODE) ?>;
+</script>
+<script>
+(function () {
+  var mainEl = document.getElementById('val-cat-main');
+  var subEl  = document.getElementById('val-cat-sub');
+  var hidEl  = document.getElementById('val-category');
+  if (!mainEl || !subEl || !hidEl) return;
+
+  var tree = window.SWAAPIN_VAL_CAT_CHILDREN || {};
+
+  function makeOpt(value, text) {
+    var o = document.createElement('option');
+    o.value = value;
+    o.textContent = text;
+    return o;
+  }
+
+  function fillSub(rootId) {
+    subEl.innerHTML = '';
+    if (!rootId) {
+      subEl.disabled = true;
+      subEl.appendChild(makeOpt('', 'ابتدا دسته اصلی را انتخاب کنید'));
+      hidEl.value = '';
+      return;
+    }
+    var kids = tree[rootId] || [];
+    if (!kids.length) {
+      // دسته اصلی بدون زیردسته — خودِ دسته به‌عنوان انتخاب نهایی ثبت می‌شود
+      subEl.disabled = true;
+      subEl.appendChild(makeOpt('', '— بدون زیردسته —'));
+      hidEl.value = String(rootId);
+      return;
+    }
+    subEl.disabled = false;
+    subEl.appendChild(makeOpt('', 'انتخاب زیردسته…'));
+    kids.forEach(function (k) { subEl.appendChild(makeOpt(String(k.id), k.label)); });
+    hidEl.value = '';
+  }
+
+  mainEl.addEventListener('change', function () { fillSub(mainEl.value); });
+  subEl.addEventListener('change', function () { hidEl.value = subEl.value || ''; });
+  fillSub('');
+})();
+</script>
 
 <?php render_footer(); ?>

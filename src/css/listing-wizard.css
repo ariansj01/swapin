@@ -575,6 +575,50 @@
   line-height: 1.7;
 }
 
+/* Info box: نمایش پیام «داده کافی نیست» به شکل کارت راهنما */
+.wz-info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: var(--wizard-gap, 16px);
+  padding: 14px 16px;
+  background: #fff8e6;
+  border: 1px solid #ffe0a3;
+  border-radius: 12px;
+}
+
+.wz-info-box__icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: #ffe9b8;
+  color: #b8770a;
+  font-size: 1rem;
+}
+
+.wz-info-box__body {
+  min-width: 0;
+}
+
+.wz-info-box__title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #8a5a00;
+}
+
+.wz-info-box__text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.8;
+  color: #7a6420;
+}
+
 /* Review Section */
 .review-header {
   display: flex;

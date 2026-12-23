@@ -37,7 +37,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'فقط آگهی‌های فعال را می‌توان معامله‌شده علامت زد.';
         }
     } elseif ($action === 'reactivate') {
-        if (in_array($owned['status'], ['traded', 'expired'])) {
+        if ($owned['status'] === 'expired') {
+            // «انتشار مجدد» آگهی منقضی: بهجای انتشار فوری، ابتدا در صف بازبینی
+            // ادمین قرار میگیرد و پس از تأیید مجدد منتشر میشود.
+            swaapin_set_listing_status($listingId, 'active');
+            if (db_has_column('listings', 'review_status')) {
+                DB::query('UPDATE listings SET review_status = "pending", review_note = NULL, updated_at = NOW() WHERE id = ?', [$listingId]);
+            }
+            if (function_exists('page_cache_flush')) {
+                page_cache_flush();
+            }
+            $success = '"' . $owned['title'] . '" برای بازبینی ارسال شد؛ پس از تأیید ادمین منتشر میشود.';
+        } elseif ($owned['status'] === 'traded') {
             swaapin_set_listing_status($listingId, 'active');
             $success = '"' . $owned['title'] . '" دوباره فعال شد.';
         } else {
@@ -246,7 +257,14 @@ render_user_panel_open($user, 'my');
             <?php if ($l['total_offers'] > 0): ?>
             <a href="<?= APP_URL ?>/listings/offers?id=<?= $l['id'] ?>" class="btn btn-<?= $hasPending ? 'accent' : 'ghost' ?> btn-sm"><i class="bi bi-inbox"></i></a>
             <?php endif; ?>
-            <?php elseif (in_array($l['status'], ['traded', 'expired'])): ?>
+            <?php elseif ($l['status'] === 'expired'): ?>
+            <form method="POST" style="display:inline" onsubmit="return confirm('آگهی برای بازبینی و انتشار مجدد ارسال شود؟ پس از تأیید ادمین منتشر می‌شود.')">
+              <?= csrf_field() ?>
+              <input type="hidden" name="action" value="reactivate">
+              <input type="hidden" name="listing_id" value="<?= $l['id'] ?>">
+              <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-arrow-repeat"></i> انتشار مجدد</button>
+            </form>
+            <?php elseif ($l['status'] === 'traded'): ?>
             <form method="POST" style="display:inline" onsubmit="return confirm('دوباره فعال شود؟')">
               <?= csrf_field() ?>
               <input type="hidden" name="action" value="reactivate">

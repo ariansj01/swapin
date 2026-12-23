@@ -1110,10 +1110,10 @@ render_navbar($user);
             </form>
             <?php endif; ?>
             <a href="<?= APP_URL ?>/listings/offers?id=<?= $id ?>" class="lv-btn lv-btn--primary"><i class="bi bi-inbox"></i> مشاهده پیشنهادها</a>
-            <a href="<?= APP_URL ?>/iso/create?listing_id=<?= $id ?>" class="lv-btn lv-btn--outline"><i class="bi bi-search-heart"></i> تعریف نیاز (ISO) برای این آگهی</a>
+            <a href="<?= APP_URL ?>/iso/create?listing_id=<?= $id ?>" class="lv-btn lv-btn--outline"><i class="bi bi-search-heart"></i> بگو در ازای این آگهی چه می‌خواهی</a>
             <?php if (!empty($myIsoForListing)): ?>
             <a href="<?= APP_URL ?>/iso/view?id=<?= (int)$myIsoForListing[0]['id'] ?>" class="lv-btn lv-btn--outline" style="border-color:var(--accent);color:var(--accent)">
-              <i class="bi bi-stars"></i> مشاهده تطابق ISOها
+              <i class="bi bi-stars"></i> مشاهده پیشنهادهای معاوضه
               <span class="badge badge-accent" style="margin-inline-start:6px"><?= fmt_num(count($myIsoForListing)) ?></span>
             </a>
             <?php endif; ?>
@@ -1231,7 +1231,7 @@ render_navbar($user);
             <?php if ($isoFromOwned): ?>
             <div class="alert alert-success mb-4" style="margin-top:0">
               <i class="bi bi-search-heart"></i>
-              شما از طریق تطابق ISO به این صفحه آمده‌اید. کالای مبدا شما به‌صورت خودکار در فرم پیشنهاد انتخاب شده است.
+              شما از طریق یکی از نیازهایتان به این صفحه آمده‌اید. کالای مبدا شما به‌صورت خودکار در فرم پیشنهاد انتخاب شده است.
             </div>
             <?php endif; ?>
           <?php endif; ?>
@@ -1333,7 +1333,7 @@ render_navbar($user);
             <span class="badge badge-accent" style="margin-inline-start:8px;font-size:.7rem"><?= fmt_num(count($isoReverseMatches)) ?> مورد</span>
           </h3>
           <div style="color:var(--text-muted);font-size:.85rem;margin:8px 0 16px;padding-inline:4px">
-            این کاربران کالایی مشابه با این آگهی را در لیست نیازهایشان (ISO) ثبت کرده‌اند. می‌توانید با مراجعه به آگهی آن‌ها، پیشنهاد معاوضه بدهید.
+            این کاربران کالایی مشابه با این آگهی را در لیست نیازهایشان ثبت کرده‌اند. می‌توانید با مراجعه به آگهی آن‌ها، پیشنهاد معاوضه بدهید.
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--sp-4)">
           <?php foreach ($isoReverseMatches as $rm):

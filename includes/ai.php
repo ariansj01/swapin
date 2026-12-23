@@ -492,6 +492,24 @@ function ai_parse_json_response(?array $parsed): ?array {
     return $parsed;
 }
 
+/** @return list<array<string,mixed>> */
+function ai_client_providers(): array {
+    if (!gemini_is_configured()) {
+        return [];
+    }
+    $model = gemini_model_name();
+    return [[
+        'id'            => 'gemini',
+        'api'           => 'gemini',
+        'url'           => gemini_api_base_url() . '/v1beta/models/' . $model . ':generateContent',
+        'model'         => $model,
+        'google_search' => false,
+        'headers'       => [
+            'x-goog-api-key' => GEMINI_API_KEY,
+        ],
+    ]];
+}
+
 /**
  * اعلان ابزار «کوئری دیتابیس بازار» برای function calling هوش مصنوعی.
  * AI می‌تواند هنگام تخمین، داده‌ی مرجع تازه را مستقیماً از market_comps بخواند.
@@ -535,7 +553,38 @@ function ai_pricing_market_tool(): array {
     ];
 }
 
-require_once __DIR__ . '/ai_delivery.php';
+/**
+ * Pricing providers: Gemini با تلاش اول Google Search grounding و در صورت
+ * شکست (مثلاً اتمام سهمیه/۴۲۹) تلاش دوم بدون grounding بر پایه‌ی داده‌ی داخلی.
+ *
+ * @param list<array{role:string,content:string}> $geminiMessages
+ * @return list<array<string,mixed>>
+ */
+function ai_pricing_client_providers(array $geminiMessages = []): array {
+    if (!gemini_is_configured()) {
+        return [];
+    }
+    $model = gemini_model_name();
+    $base  = [
+        'id'            => 'gemini',
+        'api'           => 'gemini',
+        'url'           => gemini_api_base_url() . '/v1beta/models/' . $model . ':generateContent',
+        'model'         => $model,
+        'messages'      => $geminiMessages,
+        'headers'       => [
+            'x-goog-api-key' => GEMINI_API_KEY,
+        ],
+    ];
+    $tools = [ai_pricing_market_tool()];
+    return [
+        // ۱) جست‌وجوی وب + ابزار کوئری دیتابیس بازار
+        ['id' => 'gemini-tools-search', 'google_search' => true,  'tools' => $tools] + $base,
+        // ۲) فقط ابزار کوئری دیتابیس (اگر ترکیب جست‌وجو+ابزار پشتیبانی نشد)
+        ['id' => 'gemini-tools',        'google_search' => false, 'tools' => $tools] + $base,
+        // ۳) پشتیبان بدون ابزار (رفتار پیشین)
+        ['id' => 'gemini',              'google_search' => false] + $base,
+    ];
+}
 
 /** @return list<array{role:string,content:string}> */
 function ai_chat_build_messages(string $userMessage, array $history = [], ?array $user = null): array {

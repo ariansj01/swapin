@@ -358,47 +358,46 @@
   padding-bottom: 0;
 }
 
+/* سکشن پیشنهادهای معاوضه — مینیمال و فشرده */
 .lv-swap-cta {
-  margin-top: var(--sp-5, 1.25rem);
-  padding: var(--sp-5, 1.25rem);
-  background: linear-gradient(135deg, rgba(0, 174, 239, 0.08), rgba(0, 174, 239, 0.02));
-  border: 2px solid rgba(0, 174, 239, 0.25);
-  border-radius: var(--radius-lg, 12px);
+  margin-top: var(--sp-3, 0.75rem);
+  padding: var(--sp-3, 0.75rem);
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: var(--radius-md, 10px);
 }
 
 .lv-swap-cta__head {
-  margin-bottom: var(--sp-4, 1rem);
+  margin-bottom: var(--sp-2, 0.5rem);
 }
 
 .lv-swap-cta__title {
-  margin: 0 0 var(--sp-2, 0.5rem);
-  font-size: 1.125rem;
-  font-weight: 800;
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
   color: var(--dash-navy, #0f172a);
-  line-height: 1.45;
+  line-height: 1.4;
 }
 
 .lv-swap-cta__title i {
   color: var(--primary, #00aeef);
-  margin-inline-end: 6px;
+  margin-inline-end: 5px;
+  font-size: 0.9375rem;
 }
 
 .lv-swap-cta__subtitle {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--text-secondary, #475569);
-  line-height: 1.6;
+  display: none;
 }
 
 .lv-swap-cta__source {
-  margin: 0 0 var(--sp-3, 0.75rem);
-  font-size: 0.8125rem;
+  margin: 0 0 var(--sp-2, 0.5rem);
+  font-size: 0.6875rem;
   color: var(--text-muted, #64748b);
 }
 
 .lv-swap-cta__grid {
   display: grid;
-  gap: var(--sp-3, 0.75rem);
+  gap: var(--sp-2, 0.5rem);
 }
 
 .lv-swap-cta__loading,
@@ -444,8 +443,8 @@
 }
 
 .lv-swap-card__thumb {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-sm, 8px);
   object-fit: cover;
   flex-shrink: 0;
@@ -965,7 +964,7 @@ body.lv-nearby-sheet-open {
   }
 
   .lv-swap-cta__title {
-    font-size: 1.25rem;
+    font-size: 1rem;
   }
 
   .lv-swap-cta__grid {

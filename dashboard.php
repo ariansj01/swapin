@@ -176,8 +176,11 @@ render_navbar($user);
 <div class="alert alert-warning" style="border-radius:0;border-left:0;border-right:0" id="expired-listings-alert">
   <div class="container d-flex align-center gap-3" style="flex-wrap:wrap">
     <i class="bi bi-clock-history"></i>
-    <span><?= fmt_num($expiredListingsCount) ?> آگهی شما به‌دلیل سپری شدن ۶۰ روز منقضی شده است. برای بازگردانی آنها به تب «منقضی» بروید.</span>
-    <button type="button" class="btn btn-ghost btn-sm" style="margin-inline-start:auto" onclick="this.closest('.alert')?.remove()">
+    <span><?= fmt_num($expiredListingsCount) ?> آگهی شما به‌دلیل سپری شدن ۶۰ روز منقضی شده است. برای بازگردانی آنها وارد تب «منقضی» شوید و دکمه «انتشار مجدد» را بزنید (پس از تأیید ادمین منتشر می‌شود).</span>
+    <a href="<?= APP_URL ?>/listings/my?tab=expired" class="btn btn-accent btn-sm" style="margin-inline-start:auto">
+      <i class="bi bi-arrow-repeat"></i> مشاهده آگهی‌های منقضی
+    </a>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="this.closest('.alert')?.remove()">
       <i class="bi bi-x-lg"></i> بستن
     </button>
   </div>
@@ -206,7 +209,7 @@ render_navbar($user);
 
 <?php render_user_panel_open($user, 'dashboard'); ?>
   <div class="dash-panel">
-    <?php render_panel_page_header('سلام، ' . explode(' ', $user['name'])[0] . '!', 'خلاصه حساب شما و میان‌برهای سریع', APP_URL . '/', 'بازگشت به خانه'); ?>
+    <?php render_panel_page_header('سلام، ' . explode(' ', $user['name'])[0], 'خلاصه حساب شما و میان‌برهای سریع', APP_URL . '/', 'بازگشت به خانه'); ?>
     <div class="dash-page-head__actions" style="justify-content:flex-end;margin-bottom:24px;display:flex;gap:.5rem;flex-wrap:wrap">
       <button type="button" class="btn btn-outline btn-sm" id="tour-restart">
         <i class="bi bi-question-circle"></i> راهنمای سایت

@@ -151,6 +151,8 @@ if (!function_exists('estimate_adapter_barchin_fetch')) {
      *   - timeout   : int      Timeout هر درخواست
      *   - max_wait  : int      سقف کل انتظار نتیجه
      *   - transport : callable اختیاری (تست/Mock) با امضای barchin_http
+     *   - map_item  : callable اختیاری (array $item, string $source): ?array
+     *                 (برای آداپترهایی مثل شیپور که نگاشت اختصاصی دارند؛ پیش‌فرض: نگاشت برچین)
      * @return array{ok:bool,error:string,items:list<array<string,mixed>>,run_status:string}
      */
     function estimate_adapter_barchin_fetch(array $request, array $opts = []): array
@@ -160,6 +162,9 @@ if (!function_exists('estimate_adapter_barchin_fetch')) {
         $timeout = (int) ($opts['timeout'] ?? 90);
         $maxWait = (int) ($opts['max_wait'] ?? 240);
         $transport = $opts['transport'] ?? null;
+        $mapper = (isset($opts['map_item']) && is_callable($opts['map_item']))
+            ? $opts['map_item']
+            : 'estimate_adapter_barchin_map_item';
 
         try {
             if (is_callable($transport)) {
@@ -183,7 +188,7 @@ if (!function_exists('estimate_adapter_barchin_fetch')) {
             if (!is_array($it)) {
                 continue;
             }
-            $m = estimate_adapter_barchin_map_item($it, $source);
+            $m = $mapper($it, $source);
             if ($m !== null) {
                 $items[] = $m;
             }

@@ -74,6 +74,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     if (isset($_GET['prefill_cat'])) {
         $vals['category_id'] = (int)$_GET['prefill_cat'];
     }
+    if (isset($_GET['prefill_sub'])) {
+        $vals['subcategory_id'] = (int)$_GET['prefill_sub'];
+    }
     if (isset($_GET['prefill_cond'])) {
         $allowedCond = ['new', 'like_new', 'good', 'fair', 'poor'];
         $prefillCond = clean($_GET['prefill_cond']);
@@ -186,9 +189,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['subcategory_id'] = 'لطفاً زیردسته را انتخاب کنید';
     } elseif (!wizard_validate_subcategory_id($vals['subcategory_id'], (int)$vals['category_id'])) {
         $errors['subcategory_id'] = 'زیردسته انتخاب‌شده نامعتبر است';
-    }
-    if (in_array($vals['listing_mode'], ['swap', 'both'], true) && !wizard_validate_root_category_id($vals['want_category_id'])) {
-        $errors['want_category_id'] = 'لطفاً دسته‌بندی درخواستی را انتخاب کنید';
     }
     if (mb_strlen($vals['description']) < 20) $errors['description'] = 'توضیحات باید حداقل ۲۰ کاراکتر باشد';
     if (!$storeMode && !in_array($vals['listing_mode'], ['swap', 'sell', 'both'], true)) {
@@ -610,17 +610,22 @@ if ($storeMode) {
               </div>
             </div>
 
-            <p class="price-estimate-note" id="wz-sell-ai-note" style="margin:var(--wizard-gap) 0 0"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
-              <i class="bi bi-robot"></i>
-              داده‌ی قیمتی کافی برای این کالا در بازار نداریم؛ لطفاً قیمت خودتان را وارد کنید. هوش مصنوعی سواپین پس از ثبت آگهی، قیمت شما را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.
-            </p>
+            <div class="wz-info-box" id="wz-sell-ai-note"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
+              <span class="wz-info-box__icon"><i class="bi bi-info-circle"></i></span>
+              <div class="wz-info-box__body">
+                <strong class="wz-info-box__title">قیمت بازار در دسترس نیست</strong>
+                <p class="wz-info-box__text">برای این کالا داده‌ی قیمتی کافی در بازار نداریم؛ لطفاً قیمت خودتان را وارد کنید. پس از ثبت آگهی، هوش مصنوعی سواپین قیمت شما را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.</p>
+              </div>
+            </div>
 
             <div class="wizard-form-group" style="margin-top:var(--wizard-gap)">
               <label class="wizard-form-label" for="wz-sell-price">
                 قیمت فروش نقدی (تومان) <span style="color:var(--danger)">*</span>
               </label>
-              <input type="number" id="wz-sell-price" name="sell_price" class="wizard-form-input"
-                     placeholder="مثلاً ۳۲٬۰۰۰٬۰۰۰ — این مبلغ به‌صورت نقدی قابل خرید خواهد بود" min="0" step="1000"
+              <input type="text" id="wz-sell-price" class="wizard-form-input" inputmode="numeric" autocomplete="off"
+                     placeholder="مثلاً ۳۲٬۰۰۰٬۰۰۰ — این مبلغ به‌صورت نقدی قابل خرید خواهد بود"
+                     value="<?= $vals['sell_price'] > 0 ? h(number_format($vals['sell_price'])) : '' ?>">
+              <input type="hidden" id="wz-sell-price-value" name="sell_price"
                      value="<?= $vals['sell_price'] > 0 ? h((string)$vals['sell_price']) : '' ?>">
               <p class="price-estimate-note" style="margin-top: var(--wizard-gap)">
                 <i class="bi bi-bag-check"></i>
@@ -636,21 +641,11 @@ if ($storeMode) {
           <div id="wz-swap-block" style="display:none">
             <h2 class="wizard-step-title">اطلاعات کالای مورد نیاز شما</h2>
 
-            <p class="wizard-form-label" style="margin-bottom:10px">توضیحات و دسته‌بندی</p>
-            <div class="wizard-form-row">
-              <div class="wizard-form-group">
-                <label class="wizard-form-label" for="wz-want-desc">توضیحات</label>
-                <textarea name="want_description" id="wz-want-desc" class="wizard-form-textarea" rows="4"
-                          placeholder="مثلا فقط آیفون ۱۵ پرو تمیز با سلامت باتری بالای ۹۰ درصد…"><?= h($vals['want_description']) ?></textarea>
-              </div>
-
-              <div class="wizard-form-group">
-                <label class="wizard-form-label">دسته‌بندی <span style="color:var(--danger)">*</span></label>
-                <?= render_wizard_category_picker((int)($vals['want_category_id'] ?? 0), true, 'want_category_id', 'want-cat-pick') ?>
-                <?php if (isset($errors['want_category_id'])): ?>
-                <div class="invalid-feedback" style="display:block"><?= h($errors['want_category_id']) ?></div>
-                <?php endif; ?>
-              </div>
+            <p class="wizard-form-label" style="margin-bottom:10px">توضیحات کالای مورد معامله</p>
+            <div class="wizard-form-group">
+              <label class="wizard-form-label" for="wz-want-desc">توضیحات</label>
+              <textarea name="want_description" id="wz-want-desc" class="wizard-form-textarea" rows="4"
+                        placeholder="مثلا فقط آیفون ۱۵ پرو تمیز با سلامت باتری بالای ۹۰ درصد…"><?= h($vals['want_description']) ?></textarea>
             </div>
 
             <div class="price-estimate-card" id="wz-swap-ai-card"<?= $suggestedValue > 0 ? '' : ' hidden' ?>>
@@ -664,10 +659,13 @@ if ($storeMode) {
                      value="<?= $suggestedValue > 0 ? h(number_format($suggestedValue)) : '' ?>" readonly>
             </div>
 
-            <p class="price-estimate-note" id="wz-swap-ai-note" style="margin:var(--wizard-gap) 0 0"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
-              <i class="bi bi-robot"></i>
-              داده‌ی قیمتی کافی برای این کالا در بازار نداریم؛ می‌توانید قیمت دلخواه خود را وارد کنید. هوش مصنوعی سواپین پس از ثبت آگهی، قیمت را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.
-            </p>
+            <div class="wz-info-box" id="wz-swap-ai-note"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
+              <span class="wz-info-box__icon"><i class="bi bi-info-circle"></i></span>
+              <div class="wz-info-box__body">
+                <strong class="wz-info-box__title">قیمت بازار در دسترس نیست</strong>
+                <p class="wz-info-box__text">برای این کالا داده‌ی قیمتی کافی در بازار نداریم؛ می‌توانید قیمت دلخواه خود را وارد کنید. پس از ثبت آگهی، هوش مصنوعی سواپین قیمت را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.</p>
+              </div>
+            </div>
 
             <div class="wizard-form-group" style="margin-top:var(--wizard-gap)">
               <label class="wizard-form-label" for="wz-custom-price">
@@ -747,11 +745,6 @@ if ($storeMode) {
             <div class="review-section" id="wz-review-sell-section">
               <p class="review-label"><i class="bi bi-cash-coin"></i> قیمت فروش</p>
               <p class="review-value" id="wz-review-sell-price"></p>
-            </div>
-
-            <div class="review-section" id="wz-review-wantcat-section">
-              <p class="review-label"><i class="bi bi-arrow-left-right"></i> دسته‌بندی کالای موردنظر</p>
-              <p class="review-value" id="wz-review-want-cat"></p>
             </div>
 
             <div class="review-section review-section--full" id="wz-review-wantdesc-section">
@@ -973,6 +966,10 @@ function renderCategoryDetails() {
         o.value = f.options[v];
         list.appendChild(o);
       });
+      // گزینه «سایر» در انتهای فهرست برای مواردی که در لیست نیستند.
+      const otherOpt = document.createElement('option');
+      otherOpt.value = 'سایر';
+      list.appendChild(otherOpt);
       group.appendChild(list);
     } else if (f.type === 'select') {
       input = document.createElement('select');
@@ -987,6 +984,10 @@ function renderCategoryDetails() {
         o.textContent = f.options[v];
         input.appendChild(o);
       });
+      const otherOpt = document.createElement('option');
+      otherOpt.value = 'سایر';
+      otherOpt.textContent = 'سایر';
+      input.appendChild(otherOpt);
     } else {
       input = document.createElement('input');
       input.type = (f.type === 'number') ? 'number' : 'text';
@@ -1296,7 +1297,17 @@ function initPriceInputs() {
   const selectedHiddenInput = document.getElementById('wz-estimated-value');
   const suggestedHiddenInput = document.getElementById('wz-suggested-value');
   const sellInput = document.getElementById('wz-sell-price');
+  const sellHiddenInput = document.getElementById('wz-sell-price-value');
   const useSuggestedBtn = document.getElementById('wz-use-suggested');
+
+  // قیمت فروش: نمایش با جداکننده سه‌رقمی و ذخیرهٔ مقدار خام در فیلد مخفی.
+  const formatSellPrice = () => {
+    if (!sellInput) return;
+    const raw = sellInput.value.replace(/[^\d]/g, '');
+    sellInput.value = raw ? Number(raw).toLocaleString('en-US') : '';
+    if (sellHiddenInput) sellHiddenInput.value = raw;
+    updateButtons();
+  };
 
   if (customInput && customHiddenInput && selectedHiddenInput && suggestedHiddenInput) {
     const syncPriceValue = () => {
@@ -1311,14 +1322,16 @@ function initPriceInputs() {
   }
 
   if (sellInput) {
-    sellInput.addEventListener('input', updateButtons);
+    sellInput.addEventListener('input', formatSellPrice);
   }
 
   if (useSuggestedBtn && suggestedHiddenInput) {
     useSuggestedBtn.addEventListener('click', () => {
       const value = suggestedHiddenInput.value;
       if (value && sellInput) {
-        sellInput.value = value;
+        const raw = String(value).replace(/[^\d]/g, '');
+        sellInput.value = raw ? Number(raw).toLocaleString('en-US') : '';
+        if (sellHiddenInput) sellHiddenInput.value = raw;
         updateButtons();
       }
     });
@@ -1386,7 +1399,7 @@ function runWizardAiPricing() {
   if (sellSuggestedInput) sellSuggestedInput.value = 'در حال استعلام قیمت بازار…';
   if (swapSuggestedInput) swapSuggestedInput.value = 'در حال استعلام قیمت بازار…';
 
-  swaapinAiValuateFromBrowser(appUrl, fd, IS_GUEST).then(data => {
+  swaapinAiValuateFromBrowser(appUrl, fd).then(data => {
     // داده‌ی قیمتی کافی نبود ⇒ کارت پیشنهاد قیمت کاملاً پنهان می‌شود و کاربر خودش قیمت می‌دهد.
     if (data && data.insufficient) {
       if (sellSuggestedInput) sellSuggestedInput.value = '';
@@ -1412,8 +1425,10 @@ function runWizardAiPricing() {
     showAiCards(true);
     // پیش‌پر کردن قیمت فروش در صورت خالی بودن
     const sellInput = document.getElementById('wz-sell-price');
+    const sellHiddenInput = document.getElementById('wz-sell-price-value');
     if (sellInput && !String(sellInput.value || '').trim()) {
-      sellInput.value = String(value);
+      sellInput.value = Number(value).toLocaleString('en-US');
+      if (sellHiddenInput) sellHiddenInput.value = String(value);
       updateButtons();
     }
   }).catch(() => {
@@ -1482,7 +1497,6 @@ function initCatalogPicker() {
 
   function resetModels() {
     modelInput.value = '';
-    Object.keys(modelIds).forEach(k => delete modelIds[k]);
     fillDatalist(modelInput, []);
     fillDatalist(trimInput, []);
     updateTrim();
@@ -1495,27 +1509,39 @@ function initCatalogPicker() {
   }
 
   let loadedCatId = 0;
-  let revision = 0;
-  async function loadBrands() {
-    const catId = Number(catHidden.value);
-    if (loadedCatId === catId) return;
-    loadedCatId = catId;
-    const request = ++revision;
+
+  async function loadBrands(force) {
+    const catId = parseInt(catHidden.value || '0', 10);
+    // اگر فهرست همین دسته قبلاً بارگذاری شده، دوباره درخواست نمی‌زنیم
+    // تا انتخاب کاربر هنگام رفت‌وبرگشت بین مراحل از دست نرود.
+    if (!force && catId > 0 && loadedCatId === catId) {
+      updateButtons();
+      return;
+    }
     brandInput.value = '';
     resetModels();
-    fillDatalist(brandInput, []);
-    Object.keys(brandIds).forEach(k => delete brandIds[k]);
-    wrap.style.display = BRAND_CATEGORIES.has(catId) ? '' : 'none';
-    updateButtons();
-    if (!BRAND_CATEGORIES.has(catId)) return;
+    loadedCatId = 0;
+    if (!catId) {
+      wrap.style.display = 'none';
+      updateButtons();
+      return;
+    }
     try {
       const data = await fetchCatalog('?cat=' + catId);
       if (request !== revision) return;
       const brands = data.brands || [];
-      brands.forEach(b => { brandIds[String(b.name)] = String(b.id); });
+      if (!brands.length) {
+        wrap.style.display = 'none';
+        updateButtons();
+        return;
+      }
+      Object.keys(brandIds).forEach((k) => delete brandIds[k]);
+      brands.forEach((b) => { brandIds[String(b.name)] = String(b.id); });
       fillDatalist(brandInput, brands);
-    } catch {
-      // Manual brand and model entry remains available offline.
+      wrap.style.display = '';
+      loadedCatId = catId;
+    } catch (e) {
+      wrap.style.display = 'none';
     }
   }
 
@@ -1524,7 +1550,6 @@ function initCatalogPicker() {
     const catId = parseInt(catHidden.value || '0', 10);
     const brandId = brandIds[(brandInput.value || '').trim()] || 0;
     modelInput.value = '';
-    Object.keys(modelIds).forEach(k => delete modelIds[k]);
     fillDatalist(modelInput, []);
     fillDatalist(trimInput, []);
     updateTrim();
@@ -1557,7 +1582,6 @@ function initCatalogPicker() {
     }
     try {
       const data = await fetchCatalog('?cat=' + encodeURIComponent(catId) + '&brand=' + encodeURIComponent(brandId) + '&model=' + encodeURIComponent(modelId));
-      if (modelIds[modelInput.value.trim()] !== modelId || brandIds[brandInput.value.trim()] !== brandId) return;
       fillDatalist(trimInput, data.trims || []);
     } catch (e) {
     }
@@ -1571,21 +1595,15 @@ function initCatalogPicker() {
   };
 
   // هنگام ورود به مرحله ۳ (محل نمایش انتخاب‌گر) فهرست برندها را تضمین می‌کنیم.
-  window.swaapinCatalogEnsure = () => loadBrands();
+  window.swaapinCatalogEnsure = () => loadBrands(false);
 
-  catHidden.addEventListener('change', () => loadBrands());
-  brandInput.addEventListener('input', () => { resetModels(); updateButtons(); });
-  modelInput.addEventListener('input', () => {
-    if (trimInput) trimInput.value = '';
-    updateTrim();
-    updateButtons();
-  });
+  catHidden.addEventListener('change', () => loadBrands(true));
   brandInput.addEventListener('change', loadModels);
   modelInput.addEventListener('change', loadTrims);
 
   // فرم پس از خطا دوباره رندر شده و دسته از قبل انتخاب است
   if (parseInt(catHidden.value || '0', 10) > 0) {
-    loadBrands();
+    loadBrands(true);
   }
 }
 
@@ -1804,14 +1822,8 @@ function restorePendingListing() {
   });
 
   // جزئیات اختصاصی زیردسته
-  for (const name of ['catalog_brand','catalog_model','catalog_trim']) {
-    const input = form.elements.namedItem(name);
-    if (input && data[name]) input.value = data[name];
-  }
-  document.querySelector('.listing-location-picker')?.dispatchEvent(new Event('restore-location'));
-  const subSel = document.getElementById('wz-subcategory');
   const rootId = String(data['category_id'] || '').replace(/["\\]/g, '');
-  if (subSel && rootId) {
+  if (rootId) {
     catDetailState = {};
     Object.keys(data).forEach((k) => {
       if (k.indexOf('cf_') === 0 && data[k] !== undefined) catDetailState[k] = data[k];
@@ -1892,35 +1904,79 @@ function clearWizardFieldErrors() {
   root.querySelectorAll('.wizard-field-error').forEach(el => el.remove());
 }
 
-function validateCurrentStep(step = currentStep) {
-  switch (step) {
-    case 1:
-      return STORE_MODE || !!getDealType();
+function markGroupError(groupEl, msg, alsoInvalidEl) {
+  const host = groupEl || alsoInvalidEl;
+  if (!host) return;
+  if (groupEl) groupEl.classList.add('is-invalid');
+  if (alsoInvalidEl && alsoInvalidEl !== groupEl) alsoInvalidEl.classList.add('is-invalid');
+  if (host.querySelector && host.querySelector('.wizard-field-error')) return;
+  const err = document.createElement('div');
+  err.className = 'invalid-feedback wizard-field-error';
+  err.style.cssText = 'display:block;margin-top:6px';
+  err.textContent = msg;
+  host.appendChild(err);
+}
+
+// هر فیلد مشکل‌دار را با پیام دقیق مشخص می‌کند تا کاربر بفهمد چه چیزی را باید اصلاح کند.
+function collectStepErrors() {
+  const errs = [];
+  const add = (el, msg, groupEl) => {
+    const group = groupEl || (el && el.closest ? el.closest('.wizard-form-group') : null);
+    errs.push({ el, group, msg });
+  };
+
+  switch (currentStep) {
+    case 1: {
+      if (!STORE_MODE && !getDealType()) {
+        const sw = document.querySelector('#step-1 .listing-mode-switch');
+        add(sw, 'هدف آگهی را انتخاب کنید.', sw);
+      }
+      break;
+    }
 
     case 2: {
-      const title = document.getElementById('wz-title').value.trim();
-      const desc = document.getElementById('wz-desc').value.trim();
-      const hasImage = uploadedFiles.filter(Boolean).length > 0;
+      const title = document.getElementById('wz-title');
+      if (!title || title.value.trim().length < 5) add(title, 'عنوان باید حداقل ۵ کاراکتر باشد.');
+      const desc = document.getElementById('wz-desc');
+      if (!desc || desc.value.trim().length < 20) add(desc, 'توضیحات باید حداقل ۲۰ کاراکتر باشد.');
+      if (uploadedFiles.filter(Boolean).length === 0) {
+        const zone = document.getElementById('wz-upload-zone');
+        add(zone, 'حداقل یک تصویر انتخاب کنید.', zone && zone.closest('.wizard-form-group'));
+      }
       const catId = document.getElementById('cat-pick-hidden')?.value || '';
-      const subId = document.getElementById('wz-subcategory')?.value || '';
-      const city = document.getElementById('wz-city').value.trim();
-      const lat = document.getElementById('wz-latitude').value.trim();
-      const lng = document.getElementById('wz-longitude').value.trim();
-      const neighborhood = document.getElementById('wz-neighborhood-hidden')?.value.trim();
-      return [...title].length >= 5 && [...title].length <= 200 && [...desc].length >= 20 &&
-        hasImage && Number(catId) > 0 && Number(subId) > 0 && !!city && Number(lat) >= 24 && Number(lat) <= 40.5 &&
-        Number(lng) >= 44 && Number(lng) <= 64 && !!neighborhood && [...neighborhood].length <= 120;
+      const catTrigger = document.getElementById('cat-pick-trigger');
+      if (!catId) add(catTrigger, 'دسته‌بندی را انتخاب کنید.', catTrigger && catTrigger.closest('.wizard-form-group'));
+      const subSel = document.getElementById('wz-subcategory');
+      if (catId && subSel && !subSel.value) add(subSel, 'زیردسته را انتخاب کنید.');
+      const city = document.getElementById('wz-city');
+      if (!city || !city.value.trim()) add(city, 'شهر را انتخاب کنید.');
+      const lat = (document.getElementById('wz-latitude')?.value || '').trim();
+      const lng = (document.getElementById('wz-longitude')?.value || '').trim();
+      if (!lat || !lng) {
+        const picker = document.querySelector('#step-2 .listing-location-picker');
+        add(picker, 'موقعیت دقیق را روی نقشه مشخص کنید.', picker);
+      }
+      const nb = (document.getElementById('wz-neighborhood-hidden')?.value
+        || document.getElementById('wz-neighborhood')?.value
+        || document.getElementById('wz-neighborhood-text')?.value || '').trim();
+      if (!nb) {
+        const nbGroup = document.querySelector('#step-2 .listing-location-picker__neighborhood');
+        add(document.getElementById('wz-neighborhood'), 'محله را انتخاب کنید.', nbGroup);
+      }
+      break;
     }
 
     case 3: {
-      if (typeof window.swaapinCatalogValid === 'function' && !window.swaapinCatalogValid()) return false;
-      const schema = currentDetailsSchema();
-      for (const f of schema) {
-        if (!f.required) continue;
-        const el = document.getElementById('cf_' + f.key);
-        if (!el || !String(el.value || '').trim()) return false;
+      if (typeof window.swaapinCatalogValid === 'function' && !window.swaapinCatalogValid()) {
+        const cp = document.getElementById('catalog-picker');
+        add(document.getElementById('catalog-brand'), 'برند و مدل را کامل کنید.', cp);
       }
-      return true;
+      currentDetailsSchema().forEach((f) => {
+        if (!f.required) return;
+        const el = document.getElementById('cf_' + f.key);
+        if (!el || !String(el.value || '').trim()) add(el, 'این فیلد الزامی است.');
+      });
+      break;
     }
 
     case 4: {
@@ -1928,19 +1984,29 @@ function validateCurrentStep(step = currentStep) {
       const needSell = (mode === 'sell' || mode === 'both');
       const needSwap = (mode === 'swap' || mode === 'both');
       if (needSell) {
-        const sp = parseFloat(document.getElementById('wz-sell-price')?.value || '0');
-        if (!(sp > 0) || !document.getElementById('wz-sell-price').validity.valid) return false;
+        const sp = document.getElementById('wz-sell-price');
+        const spRaw = String(document.getElementById('wz-sell-price-value')?.value || '').replace(/[^\d]/g, '');
+        if (!sp || !(parseInt(spRaw || '0', 10) > 0)) add(sp, 'قیمت فروش را وارد کنید.');
       }
-      if (needSwap) {
-        const wantCatId = document.getElementById('want-cat-pick-hidden')?.value || '';
-        if (!(Number(wantCatId) > 0)) return false;
-      }
-      return true;
+      break;
     }
-
-    default:
-      return true;
   }
+
+  return errs;
+}
+
+function validateCurrentStepWithMessage() {
+  clearWizardFieldErrors();
+  const errs = collectStepErrors();
+  if (!errs.length) return true;
+
+  errs.forEach((e) => markGroupError(e.group, e.msg, e.el));
+
+  const first = document.querySelector('#step-' + currentStep + ' .is-invalid');
+  if (first && first.scrollIntoView) {
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  return false;
 }
 
 function markGroupError(groupEl, msg, alsoInvalidEl) {
@@ -2215,25 +2281,16 @@ function populateReview() {
   const sellSection = document.getElementById('wz-review-sell-section');
   sellSection.style.display = needSell ? '' : 'none';
   if (needSell) {
-    const sellVal = document.getElementById('wz-sell-price')?.value || '0';
+    const sellVal = String(document.getElementById('wz-sell-price-value')?.value || '0').replace(/[^\d]/g, '');
     document.getElementById('wz-review-sell-price').textContent =
       new Intl.NumberFormat('fa-IR').format(parseInt(sellVal || '0', 10)) + ' تومان';
   }
 
   // کالای موردنظر
-  const wantCatLabel = document.getElementById('want-cat-pick-label');
-  const wantCatHidden = document.getElementById('want-cat-pick-hidden');
-  const wantCatSection = document.getElementById('wz-review-wantcat-section');
   const wantDescSection = document.getElementById('wz-review-wantdesc-section');
   const wantDesc = document.getElementById('wz-want-desc')?.value || '';
-  wantCatSection.style.display = needSwap ? '' : 'none';
   wantDescSection.style.display = needSwap ? '' : 'none';
   if (needSwap) {
-    document.getElementById('wz-review-want-cat').textContent =
-      (wantCatHidden?.value && wantCatLabel?.textContent
-        && !wantCatLabel.textContent.includes('انتخاب دسته‌بندی'))
-        ? wantCatLabel.textContent
-        : 'انتخاب نشده';
     const wantDescEl = document.getElementById('wz-review-want-desc');
     if (wantDescEl) wantDescEl.textContent = wantDesc || 'نوشته نشده';
   }
