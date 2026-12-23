@@ -619,7 +619,16 @@ if (!function_exists('estimate_external_quality_filter')) {
         if ($rows !== []) {
             $level = (string) ($query['canonical_model_key'] ?? '') !== '' ? 2 : 4;
             $processed = estimate_retriever_process_level($query, $rows, $level);
-            $results = estimate_external_kept_to_results($processed['kept'], $level);
+            // دروازه‌ی شباهت: در مسیر دیتابیس، خودِ SQL هر سطح ردیف‌ها را با کلید کانونیک
+            // فیلتر می‌کند؛ اما ردیف‌های خارجی فیلترنشده‌اند و سطح ۲ دروازه ندارد. پس اینجا
+            // همان دروازه‌ی سطح ۴ (min_similarity_broad) اعمال می‌شود تا آگهی برند/مدل
+            // نامرتبط به آمار قیمت راه نیابد.
+            $minBroad = (float) estimate_retriever_cfg('min_similarity_broad', 30.0);
+            $kept = array_filter(
+                $processed['kept'],
+                static fn (array $it): bool => (float) ($it['similarity']['score'] ?? 0.0) >= $minBroad
+            );
+            $results = estimate_external_kept_to_results(array_values($kept), $level);
         }
 
         return [
