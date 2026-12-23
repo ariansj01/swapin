@@ -100,6 +100,11 @@ $opts     = getopt('', ['apply', 'keep', 'help']);
 $apply    = isset($opts['apply']);
 $keep     = isset($opts['keep']);
 
+if ($apply && DB_HOST !== '127.0.0.1;port=3307') {
+    fwrite(STDERR, "Write mode is restricted to the isolated loopback QA database.\n");
+    exit(2);
+}
+
 if (isset($opts['help'])) {
     e2e_out('Usage: php tools/behavior-e2e-audit.php [--apply] [--keep]');
     exit(0);
@@ -373,11 +378,11 @@ e2e_try('فاز ۱: ردیابی', function () use ($uid, $anon, $sampleLid, $sa
     e2e_check('عدم انتساب تاریخچه مهمان با کوکی مشترک', $linked === 0 && $stillAnon === count($anonEvents),
         "به‌روزشده: {$linked} | باقی‌مانده ناشناس: {$stillAnon}");
 
-    // رخدادهای کاربر لاگین‌شده (شامل ذخیره و کلیک)
+    // رخدادهای مشاهده‌ای کاربر لاگین‌شده؛ ذخیره فقط پس از عمل واقعی سمت سرور ثبت می‌شود.
     $userEvents = [
         ['event_type' => 'click_listing', 'object_type' => 'listing', 'object_id' => $sampleLid, 'category_id' => $sampleCid],
         ['event_type' => 'view_listing', 'object_type' => 'listing', 'object_id' => $sampleLid, 'category_id' => $sampleCid, 'brand_id' => $sampleBid, 'model_id' => $sampleMid],
-        ['event_type' => 'save_listing', 'object_type' => 'listing', 'object_id' => $sampleLid, 'category_id' => $sampleCid, 'brand_id' => $sampleBid],
+        ['event_type' => 'view_listing', 'object_type' => 'listing', 'object_id' => $sampleLid, 'category_id' => $sampleCid],
         ['event_type' => 'view_listing', 'object_type' => 'listing', 'object_id' => $sampleLid, 'category_id' => $sampleCid],
     ];
     $nUser = behavior_log_events($userEvents, $uid, $anon);
@@ -500,7 +505,11 @@ e2e_head('۶) یادگیری مستمر (learning)');
 
 e2e_try('فاز ۶: یادگیری', function () use ($uid, $anon, $recs) {
     // ثبت نمایش توصیه‌ها و سپس کلیک روی یکی از آن‌ها
-    $logged = recommend_log_impressions($uid, $recs, 'e2e-audit');
+    if (session_status() !== PHP_SESSION_ACTIVE) session_start();
+    $previousUser = $_SESSION['user_id'] ?? null;
+    $_SESSION['user_id'] = $uid;
+    $logIds = [];
+    $logged = recommend_log_impressions($uid, $recs, 'e2e-audit', $logIds);
     e2e_check('ثبت نمایش توصیه‌ها (recommendation_log)', $logged > 0, "{$logged} ردیف");
 
     if ($recs) {
@@ -512,6 +521,20 @@ e2e_try('فاز ۶: یادگیری', function () use ($uid, $anon, $recs) {
             'category_id' => (int)($recs[0]['category_id'] ?? 0),
         ]], $uid, $anon);
 
+        learning_mark_recommendation_clicks(14);
+        $unrelatedClick = DB::fetch(
+            'SELECT clicked FROM recommendation_log WHERE id = ?',
+            [$logIds[$clickedListing] ?? 0]
+        );
+        e2e_check('کلیک عمومی نباید کلیک توصیه باشد', (int)($unrelatedClick['clicked'] ?? 0) === 0);
+
+        $tracked = behavior_log_events([[
+            'event_type' => 'recommendation_click',
+            'object_type' => 'listing',
+            'object_id' => $clickedListing,
+            'meta' => ['recommendation_log_id' => $logIds[$clickedListing]],
+        ]], $uid, $anon);
+        e2e_check('ثبت کلیک واقعی توصیه', $tracked === 1);
         $marked = learning_mark_recommendation_clicks(14);
         e2e_check('علامت‌گذاری کلیک روی توصیه', $marked >= 1, "به‌روزشده: {$marked}");
 
@@ -526,6 +549,8 @@ e2e_try('فاز ۶: یادگیری', function () use ($uid, $anon, $recs) {
         e2e_check('بازگشت سیگنال یادگیری به علایق',
             (bool)($sig['category'] || $sig['brand'] || $sig['model']),
             'دسته=' . count($sig['category']) . ' برند=' . count($sig['brand']) . ' مدل=' . count($sig['model']));
+        if ($previousUser === null) unset($_SESSION['user_id']);
+        else $_SESSION['user_id'] = $previousUser;
     }
 
     // کهنه‌سازی نیاز قدیمی

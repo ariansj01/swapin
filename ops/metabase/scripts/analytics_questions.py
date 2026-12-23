@@ -280,6 +280,31 @@ EXTRA_DASHBOARDS = [
     ('Swaapin — AI Matching & Recommendations', 'ISO matches and server-rendered recommendations are distinct systems. A rendered recommendation is not a verified viewport impression; clicked is a later listing engagement correlation, not an attributed direct click.', [
         q('Recommendations by surface', "SELECT surface,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows,ROUND(100*SUM(clicked=1)/NULLIF(COUNT(*),0),1) later_engagement_share_pct FROM recommendation_log GROUP BY surface ORDER BY logged_render_rows DESC", description='Server-rendered rows, not verified viewport impressions. The clicked flag is set by later user/listing engagement correlation, including actions outside this recommendation surface.'),
         q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line', description='Server-rendered rows by Tehran day, not verified viewport impressions. Later engagement is a temporal user/listing correlation, not a direct recommendation click.'),
+        q('Observed recommendation impression to click', """WITH impressions AS (
+            SELECT CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) AS UNSIGNED) recommendation_log_id,
+              user_id,object_id listing_id,MIN(created_at) first_seen
+            FROM user_events
+            WHERE event_type='recommendation_impression' AND object_type='listing' AND user_id IS NOT NULL
+              AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) REGEXP '^[1-9][0-9]*$'
+            GROUP BY recommendation_log_id,user_id,listing_id
+          ), clicks AS (
+            SELECT CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) AS UNSIGNED) recommendation_log_id,
+              user_id,object_id listing_id,MIN(created_at) first_click
+            FROM user_events
+            WHERE event_type='recommendation_click' AND object_type='listing' AND user_id IS NOT NULL
+              AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) REGEXP '^[1-9][0-9]*$'
+            GROUP BY recommendation_log_id,user_id,listing_id
+          )
+          SELECT rl.surface,COUNT(*) logged_render_rows,
+            SUM(i.recommendation_log_id IS NOT NULL) observed_viewport_rows,
+            SUM(i.recommendation_log_id IS NOT NULL AND c.first_click>=i.first_seen) attributed_click_rows,
+            ROUND(100*SUM(i.recommendation_log_id IS NOT NULL AND c.first_click>=i.first_seen)
+              /NULLIF(SUM(i.recommendation_log_id IS NOT NULL),0),1) observed_impression_to_click_pct
+          FROM recommendation_log rl
+          LEFT JOIN impressions i ON i.recommendation_log_id=rl.id AND i.user_id=rl.user_id AND i.listing_id=rl.listing_id
+          LEFT JOIN clicks c ON c.recommendation_log_id=rl.id AND c.user_id=rl.user_id AND c.listing_id=rl.listing_id
+          GROUP BY rl.surface ORDER BY logged_render_rows DESC""",
+          description='Forward-only: real 50% viewport impression, then navigation click on the same server-issued recommendation row and user. NULL CTR when no eligible impressions. Historical clicked flags are excluded.'),
         q('ISO match score and status', "SELECT status,COUNT(*) matches,ROUND(AVG(score),2) avg_score,ROUND(AVG(distance_km),2) avg_distance_km FROM iso_matches GROUP BY status", description='No observed shown/clicked/offer-created identity on ISO matches.'),
         q('Attributed suggestion exposure to offer', """SELECT COUNT(*) identified_impressions,
           SUM(click_id IS NOT NULL) clicked_impressions,
