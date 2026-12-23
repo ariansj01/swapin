@@ -1034,50 +1034,91 @@ function kyc_status_label(string $status): string {
 // ─── Platform fee & trade completion ─────────────────────────────────────
 
 function complete_trade(int $tradeId): array {
-    $trade = DB::fetch('SELECT * FROM trades WHERE id = ?', [$tradeId]);
-    if (!$trade) return ['error' => 'معامله یافت نشد'];
-
-    DB::query('UPDATE trades SET status = "completed", completed_at = NOW() WHERE id = ?', [$tradeId]);
-
-    $fee = 0.0;
-    if ($trade['escrow_status'] === 'held') {
-        $listingA = DB::fetch('SELECT id, category_id, estimated_value FROM listings WHERE id = ?', [$trade['listing_a_id']]);
-        $listingB = $trade['listing_b_id'] ? DB::fetch('SELECT id, category_id, estimated_value FROM listings WHERE id = ?', [$trade['listing_b_id']]) : null;
-        $userA = DB::fetch('SELECT provider_type, credit_balance FROM users WHERE id = ?', [(int)$trade['user_a_id']]);
-        $userB = DB::fetch('SELECT provider_type, credit_balance FROM users WHERE id = ?', [(int)$trade['user_b_id']]);
-
-        $valueA = (float)($listingA['estimated_value'] ?? 0);
-        $valueB = (float)($listingB['estimated_value'] ?? 0);
-
-        $rateA = get_commission_rate_for((int)($listingA['category_id'] ?? 0), (string)($userA['provider_type'] ?? null));
-        $rateB = $listingB ? get_commission_rate_for((int)($listingB['category_id'] ?? 0), (string)($userB['provider_type'] ?? null)) : (float)PLATFORM_FEE_RATE;
-
-        $feeA = $valueA > 0 ? max(1, (int)round($valueA * $rateA)) : 0;
-        $feeB = $valueB > 0 ? max(1, (int)round($valueB * $rateB)) : 0;
-
-        if ($feeA > 0 && (float)($userA['credit_balance'] ?? 0) < $feeA) {
-            return ['error' => 'موجودی شما برای پرداخت کارمزد پلتفرم کافی نیست. نیاز به ' . fmt_credit($feeA - (float)($userA['credit_balance'] ?? 0)) . ' دارید.', 'required_amount' => $feeA - (float)($userA['credit_balance'] ?? 0), 'user_id' => (int)$trade['user_a_id']];
+    $pdo = DB::pdo();
+    if ($pdo->inTransaction()) {
+        return ['error' => 'تکمیل معامله در وضعیت فعلی ممکن نیست.'];
+    }
+    $pdo->beginTransaction();
+    try {
+        // Lock the trade before checking its state so concurrent confirmations
+        // cannot release escrow or grant completion rewards twice.
+        $trade = DB::fetch('SELECT * FROM trades WHERE id = ? FOR UPDATE', [$tradeId]);
+        if (!$trade) {
+            $pdo->rollBack();
+            return ['error' => 'معامله یافت نشد'];
         }
-        if ($feeB > 0 && (float)($userB['credit_balance'] ?? 0) < $feeB) {
-            return ['error' => 'موجودی طرف مقابل برای پرداخت کارمزد پلتفرم کافی نیست. نیاز به ' . fmt_credit($feeB - (float)($userB['credit_balance'] ?? 0)) . ' دارید.', 'required_amount' => $feeB - (float)($userB['credit_balance'] ?? 0), 'user_id' => (int)$trade['user_b_id']];
+        if ($trade['status'] !== 'user_b_confirmed') {
+            $pdo->rollBack();
+            return ['error' => 'این معامله در وضعیت قابل تکمیل نیست.'];
         }
 
-        $fee = escrow_release_with_fee($tradeId);
+        $fee = 0.0;
+        if ($trade['escrow_status'] === 'held') {
+            $listingA = DB::fetch('SELECT id, category_id, estimated_value FROM listings WHERE id = ?', [$trade['listing_a_id']]);
+            $listingB = $trade['listing_b_id'] ? DB::fetch('SELECT id, category_id, estimated_value FROM listings WHERE id = ?', [$trade['listing_b_id']]) : null;
+            $lockedUsers = DB::fetchAll('SELECT id, provider_type, credit_balance FROM users WHERE id IN (?, ?) ORDER BY id FOR UPDATE', [(int)$trade['user_a_id'], (int)$trade['user_b_id']]);
+            $usersById = array_column($lockedUsers, null, 'id');
+            $userA = $usersById[(int)$trade['user_a_id']] ?? null;
+            $userB = $usersById[(int)$trade['user_b_id']] ?? null;
+            if (!$userA || !$userB) {
+                throw new RuntimeException('trade participant missing');
+            }
+
+            $valueA = (float)($listingA['estimated_value'] ?? 0);
+            $valueB = (float)($listingB['estimated_value'] ?? 0);
+
+            $rateA = get_commission_rate_for((int)($listingA['category_id'] ?? 0), (string)($userA['provider_type'] ?? null));
+            $rateB = $listingB ? get_commission_rate_for((int)($listingB['category_id'] ?? 0), (string)($userB['provider_type'] ?? null)) : (float)PLATFORM_FEE_RATE;
+
+            $feeA = $valueA > 0 ? max(1, (int)round($valueA * $rateA)) : 0;
+            $feeB = $valueB > 0 ? max(1, (int)round($valueB * $rateB)) : 0;
+
+            if ($feeA > 0 && (float)($userA['credit_balance'] ?? 0) < $feeA) {
+                $pdo->rollBack();
+                return ['error' => 'موجودی شما برای پرداخت کارمزد پلتفرم کافی نیست. نیاز به ' . fmt_credit($feeA - (float)($userA['credit_balance'] ?? 0)) . ' دارید.', 'required_amount' => $feeA - (float)($userA['credit_balance'] ?? 0), 'user_id' => (int)$trade['user_a_id']];
+            }
+            if ($feeB > 0 && (float)($userB['credit_balance'] ?? 0) < $feeB) {
+                $pdo->rollBack();
+                return ['error' => 'موجودی طرف مقابل برای پرداخت کارمزد پلتفرم کافی نیست. نیاز به ' . fmt_credit($feeB - (float)($userB['credit_balance'] ?? 0)) . ' دارید.', 'required_amount' => $feeB - (float)($userB['credit_balance'] ?? 0), 'user_id' => (int)$trade['user_b_id']];
+            }
+
+            $fee = escrow_release_with_fee($tradeId);
+        }
+
+        credit_transact((int)$trade['user_a_id'], 'trade_credit', 10, 'پاداش تکمیل معامله #' . $tradeId, [
+            'ref_type'   => 'trade',
+            'ref_id'     => $tradeId,
+            'trade_id'   => $tradeId,
+            'listing_id' => wallet_listing_for_trade_user($trade, (int)$trade['user_a_id']),
+        ]);
+        credit_transact((int)$trade['user_b_id'], 'trade_credit', 10, 'پاداش تکمیل معامله #' . $tradeId, [
+            'ref_type'   => 'trade',
+            'ref_id'     => $tradeId,
+            'trade_id'   => $tradeId,
+            'listing_id' => wallet_listing_for_trade_user($trade, (int)$trade['user_b_id']),
+        ]);
+
+        $updated = DB::query('UPDATE trades SET status = "completed", completed_at = NOW() WHERE id = ? AND status = "user_b_confirmed"', [$tradeId]);
+        if ($updated->rowCount() !== 1) {
+            throw new RuntimeException('trade completion state changed');
+        }
+        $pdo->commit();
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        if (function_exists('swapin_debug_log')) {
+            try {
+                swapin_debug_log('trade-completion-failed', ['trade_id' => $tradeId, 'type' => get_class($e)]);
+            } catch (Throwable) {
+                // Logging must not hide the transaction result.
+            }
+        }
+        return ['error' => 'تکمیل معامله انجام نشد. دوباره تلاش کنید.'];
     }
 
-    credit_transact((int)$trade['user_a_id'], 'trade_credit', 10, 'پاداش تکمیل معامله #' . $tradeId, [
-        'ref_type'   => 'trade',
-        'ref_id'     => $tradeId,
-        'trade_id'   => $tradeId,
-        'listing_id' => wallet_listing_for_trade_user($trade, (int)$trade['user_a_id']),
-    ]);
-    credit_transact((int)$trade['user_b_id'], 'trade_credit', 10, 'پاداش تکمیل معامله #' . $tradeId, [
-        'ref_type'   => 'trade',
-        'ref_id'     => $tradeId,
-        'trade_id'   => $tradeId,
-        'listing_id' => wallet_listing_for_trade_user($trade, (int)$trade['user_b_id']),
-    ]);
-
+    behavior_record_business_event('transaction_complete', (int)$trade['user_a_id'], 'trade', $tradeId);
+    behavior_record_business_event('transaction_complete', (int)$trade['user_b_id'], 'trade', $tradeId);
     return ['success' => true, 'fee' => $fee];
 }
 

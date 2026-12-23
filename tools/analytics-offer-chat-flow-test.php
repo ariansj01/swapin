@@ -104,6 +104,69 @@ try {
 
     $forged = behavior_log_events([['event_type' => 'transaction_complete', 'object_type' => 'trade', 'object_id' => 77]], $sender, bin2hex(random_bytes(16)));
     $check('browser event path cannot forge completion', $forged === 0);
+
+    // All following rows live only in the disposable schema-only QA database.
+    // The trade must stay confirmable when a participant cannot pay the fee.
+    DB::query('UPDATE trades SET status="user_b_confirmed", escrow_status="held", escrow_amount=0 WHERE id=?', [$tradeId]);
+    DB::query('UPDATE users SET credit_balance=0 WHERE id IN (?, ?)', [$recipient, $sender]);
+    $insufficient = complete_trade($tradeId);
+    $afterInsufficient = DB::fetch('SELECT status,completed_at,escrow_status FROM trades WHERE id=?', [$tradeId]);
+    $beforeRewards = DB::fetch("SELECT COUNT(*) n FROM wallet_transactions WHERE trade_id=? AND type='trade_credit'", [$tradeId]);
+    $beforeCompletedEvents = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE event_type='transaction_complete' AND object_id=?", [$tradeId]);
+    $check('insufficient fee leaves trade, wallet and events unchanged',
+        isset($insufficient['error']) && ($afterInsufficient['status'] ?? '') === 'user_b_confirmed'
+        && empty($afterInsufficient['completed_at']) && ($afterInsufficient['escrow_status'] ?? '') === 'held'
+        && (int)($beforeRewards['n'] ?? 0) === 0 && (int)($beforeCompletedEvents['n'] ?? 0) === 0);
+
+    DB::query('UPDATE users SET credit_balance=10000 WHERE id IN (?, ?)', [$recipient, $sender]);
+    $completed = complete_trade($tradeId);
+    $afterCompleted = DB::fetch('SELECT status,completed_at,escrow_status FROM trades WHERE id=?', [$tradeId]);
+    $fees = DB::fetch("SELECT COUNT(*) n FROM wallet_transactions WHERE trade_id=? AND type='fee'", [$tradeId]);
+    $rewards = DB::fetch("SELECT COUNT(*) n,COUNT(DISTINCT user_id) people FROM wallet_transactions WHERE trade_id=? AND type='trade_credit' AND amount=10", [$tradeId]);
+    $completedEvents = DB::fetch("SELECT COUNT(*) n,COUNT(DISTINCT user_id) people FROM user_events WHERE event_type='transaction_complete' AND object_type='trade' AND object_id=?", [$tradeId]);
+    $check('successful completion commits fees, rewards and two participant events',
+        !empty($completed['success']) && ($afterCompleted['status'] ?? '') === 'completed'
+        && !empty($afterCompleted['completed_at']) && ($afterCompleted['escrow_status'] ?? '') === 'released'
+        && (int)($fees['n'] ?? 0) === 2
+        && (int)($rewards['n'] ?? 0) === 2 && (int)($rewards['people'] ?? 0) === 2
+        && (int)($completedEvents['n'] ?? 0) === 2 && (int)($completedEvents['people'] ?? 0) === 2);
+
+    $repeatCompletion = complete_trade($tradeId);
+    $feesAgain = DB::fetch("SELECT COUNT(*) n FROM wallet_transactions WHERE trade_id=? AND type='fee'", [$tradeId]);
+    $rewardsAgain = DB::fetch("SELECT COUNT(*) n FROM wallet_transactions WHERE trade_id=? AND type='trade_credit' AND amount=10", [$tradeId]);
+    $eventsAgain = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE event_type='transaction_complete' AND object_id=?", [$tradeId]);
+    $check('repeated completion cannot double-charge or double-reward',
+        isset($repeatCompletion['error']) && (int)($feesAgain['n'] ?? 0) === 2
+        && (int)($rewardsAgain['n'] ?? 0) === 2 && (int)($eventsAgain['n'] ?? 0) === 2);
+
+    // Fail an escrow ledger insert after the first wallet fee debit. The
+    // entire completion must roll back, including user balance and status.
+    $failureSource = $makeListing($sender);
+    $failureTarget = $makeListing($recipient);
+    listing_swap_feedback_register_displayed($sender, $failureSource, [['listing_id' => $failureTarget]], 'rules');
+    $failureOffer = listing_swap_offer_create($sender, $failureTarget, 'Synthetic rollback QA offer');
+    $failureOfferId = (int)($failureOffer['offer']['id'] ?? 0);
+    $failureAccepted = accept_trade_offer($failureOfferId, $recipient, 'Synthetic rollback QA acceptance');
+    $failureTradeId = (int)($failureAccepted['trade_id'] ?? 0);
+    create_trade_contract($failureTradeId);
+    sign_trade_contract($failureTradeId, $recipient);
+    sign_trade_contract($failureTradeId, $sender);
+    DB::query('UPDATE trades SET status="user_b_confirmed", escrow_status="held", escrow_amount=0 WHERE id=?', [$failureTradeId]);
+    DB::query('UPDATE users SET credit_balance=10000 WHERE id IN (?, ?)', [$recipient, $sender]);
+    DB::query("CREATE TRIGGER qa_reject_fee BEFORE INSERT ON escrow_transactions FOR EACH ROW BEGIN IF NEW.type = 'fee_deduct' THEN SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'isolated rollback test'; END IF; END");
+    $failedCompletion = complete_trade($failureTradeId);
+    $failedTrade = DB::fetch('SELECT status,completed_at,escrow_status FROM trades WHERE id=?', [$failureTradeId]);
+    $failedBalances = DB::fetch('SELECT COUNT(*) n FROM users WHERE id IN (?, ?) AND credit_balance=10000', [$recipient, $sender]);
+    $failedLedger = DB::fetch('SELECT COUNT(*) n FROM wallet_transactions WHERE trade_id=?', [$failureTradeId]);
+    $failedEvents = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE event_type='transaction_complete' AND object_id=?", [$failureTradeId]);
+    $check('mid-escrow failure rolls back trade, wallet, balance and analytics',
+        $failureTradeId > 0 && isset($failedCompletion['error'])
+        && ($failedTrade['status'] ?? '') === 'user_b_confirmed' && empty($failedTrade['completed_at'])
+        && ($failedTrade['escrow_status'] ?? '') === 'held' && (int)($failedBalances['n'] ?? 0) === 2
+        && (int)($failedLedger['n'] ?? 0) === 0 && (int)($failedEvents['n'] ?? 0) === 0);
+    DB::query('DROP TRIGGER qa_reject_fee');
+    $recovered = complete_trade($failureTradeId);
+    $check('trade remains retryable after rolled-back ledger failure', !empty($recovered['success']));
 } catch (Throwable $e) {
     $failed = true;
     fwrite(STDERR, get_class($e) . ': ' . $e->getMessage() . "\n");
