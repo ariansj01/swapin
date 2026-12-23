@@ -3013,6 +3013,7 @@ if (!defined('LISTING_SWAP_OFFER_MESSAGE_MAX')) {
     define('LISTING_SWAP_OFFER_MESSAGE_MAX', 500);
 }
 require_once __DIR__ . '/ai.php';
+require_once __DIR__ . '/ai_delivery.php';
 require_once __DIR__ . '/listing_freshness.php';
 require_once __DIR__ . '/listing_nearby.php';
 require_once __DIR__ . '/locations.php';
