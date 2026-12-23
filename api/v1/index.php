@@ -421,6 +421,7 @@ if (preg_match('#^listings/(\d+)$#', $path, $m) && $method === 'GET') {
 }
 
 if (preg_match('#^listings/(\d+)/save$#', $path, $m) && $method === 'POST') {
+    require_once __DIR__ . '/../../includes/behavior.php';
     $user = api_require_user();
     $listingId = (int)$m[1];
     $listing = DB::fetch(
@@ -435,10 +436,16 @@ if (preg_match('#^listings/(\d+)/save$#', $path, $m) && $method === 'POST') {
         [(int)$user['id'], $listingId]
     );
     if ($existing) {
-        DB::query('DELETE FROM saved_listings WHERE user_id = ? AND listing_id = ?', [(int)$user['id'], $listingId]);
+        $changed = DB::query('DELETE FROM saved_listings WHERE user_id = ? AND listing_id = ?', [(int)$user['id'], $listingId])->rowCount() > 0;
+        if ($changed) {
+            behavior_record_business_event('unsave_listing', (int)$user['id'], 'listing', $listingId);
+        }
         api_ok(['saved' => false]);
     }
-    DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?, ?)', [(int)$user['id'], $listingId]);
+    $changed = DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?, ?)', [(int)$user['id'], $listingId])->rowCount() > 0;
+    if ($changed) {
+        behavior_record_business_event('save_listing', (int)$user['id'], 'listing', $listingId);
+    }
     api_ok(['saved' => true]);
 }
 

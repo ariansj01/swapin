@@ -1,12 +1,13 @@
 # Swaapin event contracts
 
-Source of truth inspected: `includes/behavior.php` at Production revision `295ecd0`. The code allows browser beacons only for page/listing/category views, listing click, search result impression/click, search, filter, save and unsave. Business events require the trusted server path. A listed event name is not proof that its producer ran or that Production has observations.
+Source of truth: `includes/behavior.php`. The code allows browser beacons only for page/listing/category views, listing click, search result impression/click, search and filter. Save and unsave are server-side transitions. A listed event name is not proof that its producer ran or that Production has observations.
 
 | Family | Current contract | Evidence and limit |
 |---|---|---|
 | Search | `search`, `search_result_impression`, `search_result_click`; shared 32-hex request ID; session/type/listing dedupe | Search query text discarded by normalizer. Impression needs 50% viewport exposure; click requires listing navigation. Browser observations can be manipulated and must not become business outcomes. |
 | Registration and identity | `signup`, `login` | Server event types exist; previous isolated signup/login tests passed. Current live event count in prior read-only snapshot: login 3. Signup count was not confirmed in that snapshot. |
 | Supply | `listing_create`, `listing_edit` | Server event types exist. Producer coverage across website/API/store needs row-specific acceptance. |
+| Saved listings | `save_listing`, `unsave_listing` | The website form, legacy API and v1 API emit only after a real insert/delete. Browser beacons cannot assert these transitions. Historical saves are not backfilled. |
 | Match and recommendation | `match_impression`, `match_view`, `match_click` | Match tests passed previously; actual impression-to-click-to-offer Production observations and valid attribution remain unproven. Recommendation is a distinct concept and must not be conflated with matching. |
 | Offer and trade | `offer_view`, `offer_create`, `offer_accept`, `offer_reject`, `agreement_reached`, `transaction_start`, `transaction_complete`, `transaction_cancel` | Trusted types only. Trade completion records both participant events only after the trade, fee ledger, escrow and rewards commit. An isolated MariaDB 11.8.6 schema-only test passed insufficient-funds, success, repeat-action and injected mid-escrow failure/retry cases. Production customer trades are never used as test fixtures. An implemented producer is not evidence that real completion observations exist. |
 | AI pricing | `valuation_requested`, `valuation_completed`, `valuation_accepted` | Event names are present; provider result provenance, chosen price and real Production observations require separate validation. |

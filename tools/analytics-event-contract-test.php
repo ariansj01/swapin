@@ -46,6 +46,9 @@ $row = behavior_normalize_event([
 check($row !== null, 'known event accepted');
 check(behavior_normalize_event(['event_type' => 'unknown_event'], 5, '') === null, 'unknown event rejected');
 check(behavior_normalize_event(['event_type' => 'offer_create'], 5, '') === null, 'browser cannot forge business event');
+check(behavior_normalize_event(['event_type' => 'save_listing', 'object_type' => 'listing', 'object_id' => 42], 5, '') === null
+    && behavior_normalize_event(['event_type' => 'unsave_listing', 'object_type' => 'listing', 'object_id' => 42], 5, '') === null,
+    'browser cannot forge saved-listing transitions');
 $searchClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'keywords' => 'private-phone'], 5, '');
 check($searchClick !== null && $searchClick['object_id'] === 42 && $searchClick['keywords'] === null, 'search click observation excludes raw query');
 $searchId = str_repeat('b', 32);

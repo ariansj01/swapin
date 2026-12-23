@@ -2,6 +2,7 @@
 ini_set('display_errors', '0');
 ini_set('display_startup_errors', '0');
 require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/behavior.php';
 
 header('Content-Type: application/json; charset=utf-8');
 
@@ -48,10 +49,16 @@ $existing = DB::fetch(
 );
 
 if ($existing) {
-    DB::query('DELETE FROM saved_listings WHERE user_id = ? AND listing_id = ?', [$uid, $listingId]);
+    $changed = DB::query('DELETE FROM saved_listings WHERE user_id = ? AND listing_id = ?', [$uid, $listingId])->rowCount() > 0;
+    if ($changed) {
+        behavior_record_business_event('unsave_listing', $uid, 'listing', $listingId);
+    }
     echo json_encode(['ok' => true, 'saved' => false]);
     exit;
 }
 
-DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?, ?)', [$uid, $listingId]);
+$changed = DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?, ?)', [$uid, $listingId])->rowCount() > 0;
+if ($changed) {
+    behavior_record_business_event('save_listing', $uid, 'listing', $listingId);
+}
 echo json_encode(['ok' => true, 'saved' => true]);

@@ -352,10 +352,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         }
     } elseif ($_POST['action'] === 'save_listing') {
         if ($isSaved) {
-            DB::query('DELETE FROM saved_listings WHERE user_id = ? AND listing_id = ?', [$user['id'], $id]);
+            $changed = DB::query('DELETE FROM saved_listings WHERE user_id = ? AND listing_id = ?', [$user['id'], $id])->rowCount() > 0;
+            if ($changed) {
+                behavior_record_business_event('unsave_listing', (int)$user['id'], 'listing', $id);
+            }
             $isSaved = false;
         } else {
-            DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?,?)', [$user['id'], $id]);
+            $changed = DB::query('INSERT IGNORE INTO saved_listings (user_id, listing_id) VALUES (?,?)', [$user['id'], $id])->rowCount() > 0;
+            if ($changed) {
+                behavior_record_business_event('save_listing', (int)$user['id'], 'listing', $id);
+            }
             $isSaved = true;
         }
     } elseif ($_POST['action'] === 'report_listing') {
