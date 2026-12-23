@@ -2271,6 +2271,8 @@ function register_phone_user(string $phoneIntl): int {
             'verification_level' => 1,
             'credit_balance'     => 0,
         ]));
+        require_once __DIR__ . '/behavior.php';
+        behavior_record_business_event('signup', $newId, 'user', $newId);
         if (function_exists('notify_admin_event')) {
             try {
                 notify_admin_event('new_user', ['phone' => $phoneIntl]);
