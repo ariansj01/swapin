@@ -44,7 +44,7 @@ try {
 
     $result = google_find_or_create_user($claims);
     $userId = (int) $result['user_id'];
-    login_user($userId);
+    login_user($userId, ($_POST['link_current_session'] ?? '') === '1');
 
     $currentUser = DB::fetch('SELECT name, city FROM users WHERE id = ? LIMIT 1', [$userId]);
     $profileIncomplete = $currentUser ? !user_profile_is_complete($currentUser) : true;

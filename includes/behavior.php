@@ -26,6 +26,7 @@ if (!function_exists('behavior_event_types')) {
             'agreement_reached', 'transaction_start', 'transaction_complete',
             'transaction_cancel', 'search_result_impression', 'search_result_click',
             'valuation_requested', 'valuation_completed', 'valuation_accepted',
+            'identity_link_consent',
         ];
     }
 }
@@ -191,6 +192,15 @@ if (!function_exists('behavior_normalize_event')) {
                 && preg_match('/^[a-f0-9]{32}$/', $meta['search_request_id'])) {
                 $safeMeta['search_request_id'] = $meta['search_request_id'];
             }
+            // A login POST can prove consent for the pre-authentication PHP
+            // session. Never accept this link from a browser event payload.
+            if ($trusted && $type === 'identity_link_consent'
+                && isset($meta['preauth_session_key']) && is_string($meta['preauth_session_key'])
+                && preg_match('/^[a-f0-9]{64}$/D', $meta['preauth_session_key'])
+                && ($meta['consent_version'] ?? null) === 'same_session_v1') {
+                $safeMeta['preauth_session_key'] = $meta['preauth_session_key'];
+                $safeMeta['consent_version'] = 'same_session_v1';
+            }
             // Ranking is an observational, page-local position supplied by
             // the browser; it is never trusted as a business outcome.
             if (in_array($type, ['search_result_impression', 'search_result_click'], true)
@@ -248,6 +258,7 @@ if (!function_exists('behavior_normalize_event')) {
         // server derives observational idempotency from one opaque search page
         // ID and the visible listing; no raw query is needed.
         $sid = session_status() === PHP_SESSION_ACTIVE ? session_id() : '';
+        $identifiedSession = $userId !== null && (int)($_SESSION['user_id'] ?? 0) === $userId;
         $searchRequestId = $safeMeta['search_request_id'] ?? null;
         if ($searchRequestId !== null && in_array($type, ['search', 'search_result_impression', 'search_result_click'], true)) {
             $listingId = (int)($ev['object_id'] ?? 0);
@@ -258,7 +269,9 @@ if (!function_exists('behavior_normalize_event')) {
 
         return [
             'user_id'     => $userId,
-            'anon_id'     => $anonId !== '' ? $anonId : null,
+            // A year-long device cookie must not join an authenticated event
+            // to another person's anonymous history on a shared device.
+            'anon_id'     => $userId === null && $anonId !== '' ? $anonId : null,
             'event_type'  => $type,
             'object_type' => $objectType !== null && function_exists('clean') ? mb_substr((string)clean($objectType), 0, 20) : $objectType,
             'object_id'   => !empty($ev['object_id']) ? (int)$ev['object_id'] : null,
@@ -269,10 +282,13 @@ if (!function_exists('behavior_normalize_event')) {
             'event_value' => ($trusted && $value !== null && $value !== '' && is_numeric($value)) ? (float)$value : null,
             'meta_json'   => $metaJson,
             'event_version' => 1,
-            'session_key' => $sid !== '' ? hash('sha256', $sid) : null,
-            'acquisition_source' => $source !== '' ? $source : null,
-            'acquisition_medium' => $medium !== '' ? $medium : null,
-            'acquisition_campaign' => $campaign !== '' ? $campaign : null,
+            // Signup can be emitted before authentication. Its user ID must
+            // not expose a join to the guest session without consent.
+            'session_key' => $sid !== '' && ($userId === null || $identifiedSession)
+                ? hash('sha256', $sid) : null,
+            'acquisition_source' => $source !== '' && ($userId === null || $identifiedSession) ? $source : null,
+            'acquisition_medium' => $medium !== '' && ($userId === null || $identifiedSession) ? $medium : null,
+            'acquisition_campaign' => $campaign !== '' && ($userId === null || $identifiedSession) ? $campaign : null,
             'device_category' => $device,
             'dedupe_key' => $dedupe,
             'created_at'  => gmdate('Y-m-d H:i:s'),
