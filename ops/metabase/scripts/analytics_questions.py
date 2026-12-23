@@ -7,6 +7,53 @@ pre-2023 history without loading IANA timezone data first.
 
 TEHRAN_DATE = 'DATE(DATE_ADD({column}, INTERVAL 210 MINUTE))'
 
+# An identified product action, excluding passive page, impression and login events.
+# This contract is forward-only because user_events was introduced after launch.
+MEANINGFUL_ACTIVITY_EVENTS = (
+    'search', 'search_result_click', 'view_listing', 'click_listing',
+    'save_listing', 'unsave_listing', 'listing_create', 'listing_edit',
+    'offer_view', 'offer_create', 'offer_accept', 'offer_reject',
+    'match_click', 'recommendation_click', 'chat_start',
+    'agreement_reached', 'transaction_start', 'transaction_complete',
+)
+MEANINGFUL_ACTIVITY_SQL = ','.join("'" + name + "'" for name in MEANINGFUL_ACTIVITY_EVENTS)
+TEHRAN_TODAY_START_UTC = 'DATE_SUB(DATE(DATE_ADD(UTC_TIMESTAMP(), INTERVAL 210 MINUTE)), INTERVAL 210 MINUTE)'
+
+
+def _retention_columns(day):
+    today = 'DATE(DATE_ADD(UTC_TIMESTAMP(), INTERVAL 210 MINUTE))'
+    eligible = f's.signup_tehran_day <= {today} - INTERVAL {day + 1} DAY'
+    returned = (f"EXISTS (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id "
+                f"AND e.event_type IN ({MEANINGFUL_ACTIVITY_SQL}) "
+                f"AND e.created_at >= DATE_SUB(s.signup_tehran_day + INTERVAL {day} DAY, INTERVAL 210 MINUTE) "
+                f"AND e.created_at < DATE_SUB(s.signup_tehran_day + INTERVAL {day + 1} DAY, INTERVAL 210 MINUTE))")
+    return (f'COALESCE(SUM({eligible}),0) eligible_d{day}, '
+            f'ROUND(100*SUM(({eligible}) AND {returned})/NULLIF(SUM({eligible}),0),1) '
+            f'd{day}_tehran_calendar_retention_pct')
+
+
+COHORT_RETENTION_SQL = (
+    'SELECT COUNT(*) signup_users, ' + ', '.join(_retention_columns(day) for day in (1, 7, 30)) +
+    ' FROM (SELECT user_id, DATE(DATE_ADD(MIN(created_at), INTERVAL 210 MINUTE)) signup_tehran_day '
+    "FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY user_id) s"
+)
+
+GROWTH_CARD = {
+    'name': 'Registered user growth versus prior rolling windows',
+    'sql': """SELECT current_7d,previous_7d,
+      ROUND(100*(current_7d-previous_7d)/NULLIF(previous_7d,0),1) growth_7d_vs_previous_7d_pct,
+      current_30d,previous_30d,
+      ROUND(100*(current_30d-previous_30d)/NULLIF(previous_30d,0),1) growth_30d_vs_previous_30d_pct
+      FROM (SELECT
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 7 DAY),0) current_7d,
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 14 DAY AND created_at<UTC_TIMESTAMP()-INTERVAL 7 DAY),0) previous_7d,
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 30 DAY),0) current_30d,
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 60 DAY AND created_at<UTC_TIMESTAMP()-INTERVAL 30 DAY),0) previous_30d
+        FROM users) periods""",
+    'display': 'table',
+    'description': 'Distinct registered user rows by UTC creation timestamp in consecutive rolling 7-day and 30-day windows. Zero previous-period users yields NULL growth, never a fabricated percentage. These are not Tehran calendar weeks or months.',
+}
+
 OVERRIDES = {
     'Search instrumentation gaps': {
         'name': 'Observed search impression to click',
@@ -33,6 +80,9 @@ OVERRIDES = {
     },
     'Recommendation impressions by Tehran day': {
         'name': 'Recommendation render rows by Tehran day',
+    },
+    'Identified event activity rolling windows': {
+        'name': 'Meaningful identified activity by Tehran day',
     },
     'Executive KPIs': {
         'name': 'Executive KPIs with explicit denominators',
@@ -259,6 +309,7 @@ OVERRIDES = {
     },
     'Category performance': {'description':'Listing-side category counts, views, offers and completed trades. Offer-to-completed ratio uses all offers; it is not person-level conversion.'},
     'Completed trades by listing city': {'name':'Completed trades by listing A city','description':'Attributes only listing A city; barter can involve two cities. Free-text cities are not canonical location IDs.'},
+    'Recommendation impressions by Tehran day': {'name':'Recommendation renders by Tehran day'},
 }
 
 def q(name, sql, display='table', description=''):
@@ -277,9 +328,34 @@ EXTRA_DASHBOARDS = [
           description='Future-only authenticated request-to-client-report linkage by opaque session token. No model verification, user acceptance, or authoritative price claim.'),
         q('AI pricing data availability', "SELECT 'UNAVAILABLE' status,'No persisted authoritative AI price, user price, model version, or price range' reason,CAST(NULL AS DECIMAL(20,2)) ai_price_toman", description='Explicit unavailable state; zero would falsely imply no valuations occurred.'),
     ]),
-    ('Swaapin — AI Matching & Recommendations', 'ISO matches and server-rendered recommendations are distinct systems. A rendered recommendation is not a verified viewport impression; clicked is a later listing engagement correlation, not an attributed direct click.', [
-        q('Recommendations by surface', "SELECT surface,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows,ROUND(100*SUM(clicked=1)/NULLIF(COUNT(*),0),1) later_engagement_share_pct FROM recommendation_log GROUP BY surface ORDER BY logged_render_rows DESC", description='Server-rendered rows, not verified viewport impressions. The clicked flag is set by later user/listing engagement correlation, including actions outside this recommendation surface.'),
-        q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line', description='Server-rendered rows by Tehran day, not verified viewport impressions. Later engagement is a temporal user/listing correlation, not a direct recommendation click.'),
+    ('Swaapin — AI Matching & Recommendations', 'ISO matches and recommendations are separate systems. Historical clicked flags include unattributed listing engagement; reliable viewport impression and click observations begin only after instrumentation release.', [
+        q('Recommendations by surface', "SELECT surface,COUNT(*) logged_render_rows FROM recommendation_log GROUP BY surface ORDER BY logged_render_rows DESC", description='Server-rendered rows only, not verified viewport impressions. Historical clicked flags are excluded because they included generic listing engagement.'),
+        q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) logged_render_rows FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line', description='Server-rendered rows by Tehran day, not verified viewport impressions. Historical clicked flags are excluded.'),
+        q('Observed recommendation impression to click', """WITH impressions AS (
+            SELECT CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) AS UNSIGNED) recommendation_log_id,
+              user_id,object_id listing_id,MIN(created_at) first_seen
+            FROM user_events
+            WHERE event_type='recommendation_impression' AND object_type='listing' AND user_id IS NOT NULL
+              AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) REGEXP '^[1-9][0-9]*$'
+            GROUP BY recommendation_log_id,user_id,listing_id
+          ), clicks AS (
+            SELECT CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) AS UNSIGNED) recommendation_log_id,
+              user_id,object_id listing_id,MIN(created_at) first_click
+            FROM user_events
+            WHERE event_type='recommendation_click' AND object_type='listing' AND user_id IS NOT NULL
+              AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) REGEXP '^[1-9][0-9]*$'
+            GROUP BY recommendation_log_id,user_id,listing_id
+          )
+          SELECT rl.surface,COUNT(*) logged_render_rows,
+            SUM(i.recommendation_log_id IS NOT NULL) observed_viewport_rows,
+            SUM(i.recommendation_log_id IS NOT NULL AND c.first_click>=i.first_seen) attributed_click_rows,
+            ROUND(100*SUM(i.recommendation_log_id IS NOT NULL AND c.first_click>=i.first_seen)
+              /NULLIF(SUM(i.recommendation_log_id IS NOT NULL),0),1) observed_impression_to_click_pct
+          FROM recommendation_log rl
+          LEFT JOIN impressions i ON i.recommendation_log_id=rl.id AND i.user_id=rl.user_id AND i.listing_id=rl.listing_id
+          LEFT JOIN clicks c ON c.recommendation_log_id=rl.id AND c.user_id=rl.user_id AND c.listing_id=rl.listing_id
+          GROUP BY rl.surface ORDER BY logged_render_rows DESC""",
+          description='Forward-only: real 50% viewport impression, then navigation click on the same server-issued recommendation row and user. NULL CTR when no eligible impressions. Historical clicked flags are excluded.'),
         q('ISO match score and status', "SELECT status,COUNT(*) matches,ROUND(AVG(score),2) avg_score,ROUND(AVG(distance_km),2) avg_distance_km FROM iso_matches GROUP BY status", description='No observed shown/clicked/offer-created identity on ISO matches.'),
         q('Attributed suggestion exposure to offer', """SELECT COUNT(*) identified_impressions,
           SUM(click_id IS NOT NULL) clicked_impressions,
@@ -317,23 +393,11 @@ EXTRA_DASHBOARDS = [
         q('Search instrumentation gaps', "SELECT COUNT(*) total_search_events,SUM(event_type='search_result_click') result_click_events,SUM(event_type='search' AND object_id IS NULL) searches_without_result_identity FROM user_events WHERE event_type IN ('search','search_result_click')", description='Zero-result and search-to-offer require result IDs and attribution not yet available.'),
     ]),
     ('Swaapin — Acquisition & Retention', 'First observed session touch uses valid UTM or a coarse external referrer channel. Missing referrer is Unattributed, not proven Direct. Prior acquisition cannot be reconstructed.', [
-        q('Identified event activity rolling windows', "SELECT COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 1 DAY THEN user_id END) dau_rolling_24h,COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 7 DAY THEN user_id END) wau_rolling_7d,COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 30 DAY THEN user_id END) mau_rolling_30d FROM user_events WHERE user_id IS NOT NULL", description='Event-active identified users, rolling windows; incomplete before 22 November 2026 and not a calendar-day metric.'),
+        q('Identified event activity rolling windows', f"SELECT COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC} THEN user_id END) dau_meaningful_tehran_today,COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC}-INTERVAL 6 DAY THEN user_id END) wau_meaningful_tehran_7_calendar_days,COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY THEN user_id END) mau_meaningful_tehran_30_calendar_days FROM user_events WHERE user_id IS NOT NULL AND event_type IN ({MEANINGFUL_ACTIVITY_SQL})", description='Identified users with a product action (search, listing interaction, offer, chat or trade). Passive page views, impressions and login are excluded. DAU is current partial Tehran day; WAU/MAU include today and preceding 6/29 Tehran calendar days. Coverage begins with event instrumentation.'),
         q('Recorded acquisition source', "SELECT COALESCE(acquisition_source,'Unattributed') source,COUNT(DISTINCT CASE WHEN event_type='signup' THEN user_id END) signups,COUNT(DISTINCT CASE WHEN event_type='listing_create' THEN user_id END) listing_creators FROM user_events WHERE event_type IN ('signup','listing_create') GROUP BY acquisition_source ORDER BY signups DESC", description='Observed first session touch from valid UTM or coarse external referrer. Missing referrer is unattributed, not proven Direct. Future-only; no historical source backfill.'),
         q('Signup cohort availability', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_signup_day,COUNT(DISTINCT user_id) signups FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY tehran_signup_day ORDER BY tehran_signup_day", 'line', 'Only instrumented signup events, not a historical backfill.'),
-        q('Matured signup cohort retention', """SELECT COUNT(*) signup_users,
-          SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 2 DAY) eligible_d1,
-          SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 8 DAY) eligible_d7,
-          SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 31 DAY) eligible_d30,
-          ROUND(100*SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 2 DAY AND EXISTS
-            (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id AND e.id<>s.signup_event_id AND e.created_at>=s.first_signup_at+INTERVAL 1 DAY AND e.created_at<s.first_signup_at+INTERVAL 2 DAY)) /
-            NULLIF(SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 2 DAY),0),1) d1_exact_day_retention_pct,
-          ROUND(100*SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 8 DAY AND EXISTS
-            (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id AND e.created_at>=s.first_signup_at+INTERVAL 7 DAY AND e.created_at<s.first_signup_at+INTERVAL 8 DAY)) /
-            NULLIF(SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 8 DAY),0),1) d7_exact_day_retention_pct,
-          ROUND(100*SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 31 DAY AND EXISTS
-            (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id AND e.created_at>=s.first_signup_at+INTERVAL 30 DAY AND e.created_at<s.first_signup_at+INTERVAL 31 DAY)) /
-            NULLIF(SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 31 DAY),0),1) d30_exact_day_retention_pct
-          FROM (SELECT user_id,MIN(created_at) first_signup_at,MIN(id) signup_event_id FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY user_id) s""", description='Only signup event cohorts after instrumentation, with matured denominators. Exact 24-hour day windows after signup; not calendar-day retention and no historical backfill.'),
+        q('Matured signup cohort retention', COHORT_RETENTION_SQL,
+          description='Observed signup cohorts by Tehran calendar day. D1/D7/D30 require the full target calendar day to have elapsed; only meaningful identified product actions count as returns. No historical signup backfill. NULL rate when no mature cohort exists.'),
     ]),
     ('Swaapin — Complete Product Funnel', 'Event coverage first; stage conversion stays unavailable until match and offer exposure and identity links are complete.', [
         q('Product funnel event coverage', OVERRIDES['Full product funnel — instrumentation required']['sql'], description=OVERRIDES['Full product funnel — instrumentation required']['description']),

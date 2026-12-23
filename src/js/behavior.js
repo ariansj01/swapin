@@ -161,6 +161,13 @@
         var payload = { object_type: 'listing', object_id: id };
         if (catId > 0) payload.category_id = catId;
         track('click_listing', payload);
+        var recommendationLogId = parseInt(card.getAttribute('data-recommendation-log-id') || '0', 10);
+        if (recommendationLogId > 0) {
+          track('recommendation_click', {
+            object_type: 'listing', object_id: id,
+            meta: { recommendation_log_id: recommendationLogId }
+          });
+        }
         // Only a click on a listing card within a search-result page belongs
         // to the search journey. The search text is never sent with this event.
         if (searchQuery && isPrimarySearchResult(card)) {
@@ -208,6 +215,31 @@
     });
   }
 
+  // Rendering a recommendation is not a viewport impression. Observe the
+  // actual card, and let the server verify its session-scoped log identifier.
+  function observeRecommendations() {
+    if (!window.IntersectionObserver || !document.querySelectorAll) return;
+    var seen = {};
+    var observer = new window.IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting || entry.intersectionRatio < 0.5) return;
+        var card = entry.target;
+        var id = parseInt(card.getAttribute('data-listing-id') || '0', 10);
+        var logId = parseInt(card.getAttribute('data-recommendation-log-id') || '0', 10);
+        if (id <= 0 || logId <= 0 || seen[logId]) return;
+        seen[logId] = true;
+        track('recommendation_impression', {
+          object_type: 'listing', object_id: id,
+          meta: { recommendation_log_id: logId }
+        });
+        observer.unobserve(card);
+      });
+    }, { threshold: [0.5] });
+    Array.prototype.forEach.call(document.querySelectorAll('.listing-card[data-recommendation-log-id]'), function (card) {
+      observer.observe(card);
+    });
+  }
+
   // ─── ارسال باقی‌مانده هنگام ترک صفحه ───
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') flush();
@@ -217,8 +249,10 @@
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', pageEvent);
     document.addEventListener('DOMContentLoaded', observeSearchResults);
+    document.addEventListener('DOMContentLoaded', observeRecommendations);
   } else {
     pageEvent();
     observeSearchResults();
+    observeRecommendations();
   }
 })();

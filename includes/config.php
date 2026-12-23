@@ -2271,6 +2271,8 @@ function register_phone_user(string $phoneIntl): int {
             'verification_level' => 1,
             'credit_balance'     => 0,
         ]));
+        require_once __DIR__ . '/behavior.php';
+        behavior_record_business_event('signup', $newId, 'user', $newId);
         if (function_exists('notify_admin_event')) {
             try {
                 notify_admin_event('new_user', ['phone' => $phoneIntl]);
@@ -3011,6 +3013,7 @@ if (!defined('LISTING_SWAP_OFFER_MESSAGE_MAX')) {
     define('LISTING_SWAP_OFFER_MESSAGE_MAX', 500);
 }
 require_once __DIR__ . '/ai.php';
+require_once __DIR__ . '/ai_delivery.php';
 require_once __DIR__ . '/listing_freshness.php';
 require_once __DIR__ . '/listing_nearby.php';
 require_once __DIR__ . '/locations.php';

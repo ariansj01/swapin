@@ -25,13 +25,15 @@ jobs:
           node --check src/js/app.js
           node --check src/js/behavior.js
           node tools/analytics-search-click-test.js
-          python3 -m py_compile ops/metabase/scripts/analytics_questions.py ops/metabase/scripts/build-dashboards.py ops/metabase/scripts/analytics-data-quality.py
+          node tools/analytics-recommendation-click-test.js
+          python3 -m py_compile ops/metabase/scripts/analytics_questions.py ops/metabase/scripts/build-dashboards.py ops/metabase/scripts/analytics-data-quality.py ops/metabase/scripts/test-growth-sql.py
           bash -n tools/analytics-listing-edit-flow-test.sh
           bash -n tools/analytics-search-flow-test.sh
           bash -n tools/analytics-save-flow-test.sh
           node --check src/js/listing-location.js
           node --check src/js/pwa/platform-detector.js
           php tools/analytics-event-contract-test.php
+          php tools/analytics-recommendation-contract-test.php
           php tools/analytics-acquisition-contract-test.php
           for file in api/save_listing.php api/v1/index.php auth/login.php auth/google-login.php includes/acquisition.php includes/behavior.php includes/config.php includes/google_auth.php includes/listing_swap_offers.php includes/store_swap_offers.php includes/user_chat.php includes/v2.php listings/create.php listings/edit.php listings/view.php listings/offers.php trades.php store/index.php tools/analytics-auth-flow-test.php tools/analytics-offer-chat-flow-test.php tools/analytics-offer-rejection-flow-test.php tools/analytics-listing-edit-qa-fixture.php tools/analytics-save-flow-fixture.php tools/analytics-qa-router.php; do php -l "$file"; done
           bash tests/product.sh

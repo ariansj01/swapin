@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from metabase_api import MetabaseAPI
-from analytics_questions import OVERRIDES, EXTRA_DASHBOARDS
+from analytics_questions import OVERRIDES, EXTRA_DASHBOARDS, GROWTH_CARD
 
 api = MetabaseAPI()
 state_path = Path(os.environ.get('SWAAPIN_METABASE_STATE', '/opt/swaapin-metabase/dashboard-state.json'))
@@ -217,7 +217,7 @@ dashboards = [
           UNION ALL SELECT 'Agreement','agreement_accept','NOT_INSTRUMENTED',NULL
           UNION ALL SELECT 'Successful Swap','transaction_complete','NOT_INSTRUMENTED',NULL""", description='Design placeholder only. No user_events table or historical event backfill exists. Counts, conversion and durations are intentionally NULL.'),
     ]),
-    ('Swaapin — Users & Growth', 'Approximate activity based on last_seen. No event-based DAU/WAU/MAU or retention is claimed.', [
+    ('Swaapin — Users & Growth', 'Registration totals and growth use users.created_at. Last-seen activity is an approximation; meaningful event-based activity and matured Tehran signup-cohort retention are separate reports with forward-only coverage.', [
         card('Users, activity and onboarding', """SELECT COUNT(*) AS total_users,
           SUM(created_at>=NOW()-INTERVAL 1 DAY) AS new_24h,
           SUM(created_at>=NOW()-INTERVAL 7 DAY) AS new_7d,
@@ -387,6 +387,8 @@ dashboards = [
 ]
 dashboards.extend(EXTRA_DASHBOARDS)
 for dashboard_name, _, cards in dashboards:
+    if dashboard_name == 'Swaapin — Users & Growth':
+        cards.append(GROWTH_CARD)
     if dashboard_name in SEGMENT_CARDS:
         cards.append(SEGMENT_CARDS[dashboard_name])
     if dashboard_name == 'Swaapin — Categories & Geography':
@@ -412,6 +414,7 @@ for dashboard_name, description, cards in dashboards:
         })
     elif dashboard_name in ('Swaapin — AI Matching & Recommendations',
                             'Swaapin — Search & Demand',
+                            'Swaapin — Users & Growth',
                             'Swaapin — Acquisition & Retention'):
         api.put(f'/api/dashboard/{dashboard_id}', {
             'name': dashboard_name,
