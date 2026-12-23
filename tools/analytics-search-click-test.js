@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(require('node:path').join(__dirname, '../src/js/behavior.js'), 'utf8');
 
-function run({ search, pageClass, visible = true, fallback = false, interactive = '' }) {
+function run({ search, pageClass, visible = true, fallback = false, interactive = '', position = 1 }) {
   const listeners = {};
   const sent = [];
   let observer = null;
@@ -21,12 +21,15 @@ function run({ search, pageClass, visible = true, fallback = false, interactive 
         : name === 'data-navigate' ? 'https://swaapin.ir/listings/42' : '';
     },
   };
+  const precedingCards = Array.from({ length: position - 1 }, () => ({
+    closest(selector) { return selector === '.all-listings-grid' ? {} : null; },
+  }));
   const document = {
     readyState: 'complete',
     body: { classList: { contains: name => name === pageClass } },
     getElementById: () => ({ textContent: '{"app_url":"https://swaapin.ir"}' }),
     querySelector: () => null,
-    querySelectorAll: selector => selector === '.listing-card[data-listing-id]' ? [card] : [],
+    querySelectorAll: selector => selector === '.listing-card[data-listing-id]' ? [...precedingCards, card] : [],
     addEventListener: (name, callback) => { listeners[name] = callback; },
   };
   const window = {
@@ -71,7 +74,14 @@ assert.equal('keywords' in searched[3], false);
 assert.match(searched[0].meta.search_request_id, /^[a-f0-9]{32}$/);
 assert.equal(searched[0].meta.search_request_id, searched[1].meta.search_request_id);
 assert.equal(searched[1].meta.search_request_id, searched[3].meta.search_request_id);
+assert.equal(searched[1].meta.result_position, 1);
+assert.equal(searched[3].meta.result_position, 1);
 console.log('PASS search, viewport impression and click share an opaque request ID without query text');
+
+const ranked = run({ search: '?q=item', pageClass: 'page-listings', position: 3 });
+assert.equal(ranked.find(e => e.event_type === 'search_result_impression').meta.result_position, 3);
+assert.equal(ranked.find(e => e.event_type === 'search_result_click').meta.result_position, 3);
+console.log('PASS impression and click preserve the rendered page-local rank');
 
 const notVisible = run({ search: '?q=private+query', pageClass: 'page-listings', visible: false });
 assert.equal(notVisible.some(e => e.event_type === 'search_result_impression'), false);

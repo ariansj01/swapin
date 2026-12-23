@@ -47,6 +47,19 @@
     return !!(card && card.closest && card.closest('.all-listings-grid')
       && !card.closest('.fallback-listings'));
   }
+  // Position is the ordinal among primary results on this rendered page.
+  // Fallback recommendations are never part of the search ranking.
+  function searchResultPosition(card) {
+    if (!isPrimarySearchResult(card)) return null;
+    var cards = document.querySelectorAll('.listing-card[data-listing-id]');
+    var position = 0;
+    for (var i = 0; i < cards.length; i++) {
+      if (!isPrimarySearchResult(cards[i])) continue;
+      position++;
+      if (cards[i] === card) return position;
+    }
+    return null;
+  }
   function isListingNavigationClick(el, card) {
     var destination = card.getAttribute('data-navigate') || '';
     if (!destination) return false;
@@ -150,7 +163,10 @@
         // Only a click on a listing card within a search-result page belongs
         // to the search journey. The search text is never sent with this event.
         if (searchQuery && isPrimarySearchResult(card)) {
-          if (searchRequestId) payload.meta = { search_request_id: searchRequestId };
+          payload.meta = {};
+          if (searchRequestId) payload.meta.search_request_id = searchRequestId;
+          var clickPosition = searchResultPosition(card);
+          if (clickPosition !== null) payload.meta.result_position = clickPosition;
           track('search_result_click', payload);
         }
         return;
@@ -178,7 +194,10 @@
         var categoryId = parseInt(card.getAttribute('data-category-id') || '0', 10);
         var event = { object_type: 'listing', object_id: id };
         if (categoryId > 0) event.category_id = categoryId;
-        if (searchRequestId) event.meta = { search_request_id: searchRequestId };
+        event.meta = {};
+        if (searchRequestId) event.meta.search_request_id = searchRequestId;
+        var impressionPosition = searchResultPosition(card);
+        if (impressionPosition !== null) event.meta.result_position = impressionPosition;
         track('search_result_impression', event);
         observer.unobserve(card);
       });
