@@ -31,7 +31,7 @@ Options -MultiViews -Indexes
   # هر آدرس با اسلش انتهایی با ۳۰۱ به نسخهٔ بدون اسلش می‌رود (پارامترها حفظ
   # می‌شوند). استثناها: صفحهٔ خانه، /blog و مسیرهای قدیمی که خودشان در همان
   # یک مرحله به مقصد کانونیکال ۳۰۱ می‌شوند (تا زنجیرهٔ ریدایرکت ساخته نشود).
-  RewriteCond %{REQUEST_URI} !^/(?:blog|meta|services|pwa|download|exchange|listings|shops|category|real-estate|vehicles|electronics|home-kitchen|personal-items|leisure-hobbies|tools-equipment|jobs|clothing|l)(?:/|$)
+  RewriteCond %{REQUEST_URI} !^/(?:blog|meta|services|pwa|download|exchange|listings|shops|category|real-estate|vehicles|electronics|home-kitchen|personal-items|leisure-hobbies|tools-equipment|jobs|clothing|iso|chat|store-offers|l)(?:/|$)
   RewriteRule ^(.+?)/+$ /$1 [R=301,L,QSA]
 
   # Landing pages
@@ -138,6 +138,14 @@ Options -MultiViews -Indexes
   RewriteRule ^orders/?$ orders/index.php [L,NC,QSA]
   RewriteRule ^orders/checkout/?$ orders/checkout.php [L,NC,QSA]
   RewriteRule ^orders/view/?$ orders/view.php [L,NC,QSA]
+
+  # نیازهای من برای معامله (ISO) — مسیرهای پنل
+  # بدون این قوانین، پوشهٔ واقعی iso/ با قانون حذف اسلش انتهایی و mod_dir
+  # وارد حلقهٔ ریدایرکت (ERR_TOO_MANY_REDIRECTS) می‌شود.
+  RewriteRule ^iso/?$ iso/index.php [L,NC,QSA]
+  RewriteRule ^iso/create/?$ iso/create.php [L,NC,QSA]
+  RewriteRule ^iso/view/?$ iso/view.php [L,NC,QSA]
+  RewriteRule ^iso/edit/?$ iso/edit.php [L,NC,QSA]
 
   # User ↔ user chat pages
   RewriteRule ^chat/?$ chat/index.php [L,NC,QSA]
