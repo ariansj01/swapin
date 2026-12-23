@@ -47,6 +47,13 @@
     return !!(card && card.closest && card.closest('.all-listings-grid')
       && !card.closest('.fallback-listings'));
   }
+  function isListingNavigationClick(el, card) {
+    var destination = card.getAttribute('data-navigate') || '';
+    if (!destination) return false;
+    var interactive = el.closest('a, button, input, select, textarea, label, [data-save-toggle], [data-bs-toggle]');
+    if (!interactive) return true;
+    return interactive.tagName === 'A' && interactive.getAttribute('href') === destination;
+  }
 
   function flush() {
     if (!queue.length) return;
@@ -133,6 +140,9 @@
     if (card) {
       var id = parseInt(card.getAttribute('data-listing-id') || '0', 10);
       if (id > 0) {
+        // Favorite buttons and other nested controls do not navigate to the
+        // listing, so they cannot count as a listing or search-result click.
+        if (!isListingNavigationClick(el, card)) return;
         var catId = parseInt(card.getAttribute('data-category-id') || '0', 10);
         var payload = { object_type: 'listing', object_id: id };
         if (catId > 0) payload.category_id = catId;
