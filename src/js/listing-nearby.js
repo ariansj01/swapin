@@ -64,6 +64,7 @@ class ListingSwapSuggestionsSection {
       this.ensureOfferModal();
       this.swapEl?.addEventListener('click', (e) => this.onOfferClick(e));
     }
+    this.swapEl?.addEventListener('click', (e) => this.onCardClick(e));
     this.load();
   }
 
@@ -128,9 +129,10 @@ class ListingSwapSuggestionsSection {
   }
 
   suggestionHtml(item) {
+    const url = item.url || '#';
     const thumbUrl = item.thumb ? `${this.appUrl}/uploads/${item.thumb}` : '';
     const thumb = thumbUrl
-      ? `<img src="${this.escapeAttr(thumbUrl)}" alt="" class="lv-swap-card__thumb">`
+      ? `<img src="${this.escapeAttr(thumbUrl)}" alt="" class="lv-swap-card__thumb" loading="lazy" decoding="async">`
       : '<div class="lv-swap-card__thumb lv-swap-card__thumb--empty"><i class="bi bi-image"></i></div>';
 
     const matchLabel = item.match_score_fmt || `${Math.round(item.match_score || 0)}٪ مناسب برای معاوضه`;
@@ -142,12 +144,14 @@ class ListingSwapSuggestionsSection {
       ? `<ul class="lv-swap-card__reasons">${reasons.map((reason) => `<li><i class="bi bi-check2"></i> ${this.escape(reason)}</li>`).join('')}</ul>`
       : '';
 
-    return `<article class="lv-swap-card">
-      ${thumb}
+    return `<article class="lv-swap-card" data-swap-card-url="${this.escapeAttr(url)}">
+      <div class="lv-swap-card__media">
+        ${thumb}
+        <span class="lv-swap-card__score">${this.escape(matchLabel)}</span>
+      </div>
       <div class="lv-swap-card__body">
-        <div class="lv-swap-card__score">${this.escape(matchLabel)}</div>
         <h3 class="lv-swap-card__title">
-          <a href="${this.escapeAttr(item.url || '#')}">${this.escape(item.title || '')}</a>
+          <a href="${this.escapeAttr(url)}">${this.escape(item.title || '')}</a>
           ${item.mutual ? '<span class="lv-swap-card__badge">معاوضه دوطرفه</span>' : ''}
         </h3>
         <div class="lv-swap-card__distance"><i class="bi bi-geo-alt"></i> فاصله: <strong>${this.escape(item.distance_fmt || '')}</strong></div>
@@ -160,9 +164,16 @@ class ListingSwapSuggestionsSection {
         </div>
         ${this.canFeedback ? this.feedbackHtml(item) : ''}
         ${this.offerActionHtml(item)}
-        <a href="${this.escapeAttr(item.url || '#')}" class="lv-swap-card__link">مشاهده آگهی <i class="bi bi-chevron-left"></i></a>
       </div>
     </article>`;
+  }
+
+  onCardClick(e) {
+    if (e.target.closest('button, a, input, textarea, select, [data-swap-feedback-wrap], [data-swap-offer-status]')) return;
+    const card = e.target.closest('[data-swap-card-url]');
+    if (!card) return;
+    const url = card.dataset.swapCardUrl;
+    if (url && url !== '#') window.location.href = url;
   }
 
   offerActionHtml(item) {
@@ -174,9 +185,7 @@ class ListingSwapSuggestionsSection {
       return `<div class="lv-swap-offer-status is-pending" data-swap-offer-status data-target-id="${targetId}"><i class="bi bi-clock-history"></i> ${this.escape(label)}</div>`;
     }
 
-    if (!item.can_send_offer) return '';
-
-    return `<button type="button" class="lv-swap-offer-btn" data-swap-offer data-target-id="${targetId}" data-target-title="${this.escapeAttr(item.title || '')}">پیشنهاد معاوضه</button>`;
+    return '';
   }
 
   ensureOfferModal() {

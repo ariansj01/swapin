@@ -40,14 +40,16 @@ if (function_exists('listing_nearby_load_source')
         $swapItemThumb = !empty($swapItem['thumb']) ? UPLOAD_URL . $swapItem['thumb'] : '';
         $swapItemReasons = (!empty($swapItem['reasons']) && is_array($swapItem['reasons'])) ? $swapItem['reasons'] : [];
       ?>
-      <article class="lv-swap-card">
-        <?php if ($swapItemThumb !== ''): ?>
-        <img src="<?= h($swapItemThumb) ?>" alt="" class="lv-swap-card__thumb" loading="lazy" decoding="async">
-        <?php else: ?>
-        <div class="lv-swap-card__thumb lv-swap-card__thumb--empty"><i class="bi bi-image"></i></div>
-        <?php endif; ?>
+      <article class="lv-swap-card" data-swap-card-url="<?= h($swapItemUrl) ?>">
+        <div class="lv-swap-card__media">
+          <?php if ($swapItemThumb !== ''): ?>
+          <img src="<?= h($swapItemThumb) ?>" alt="" class="lv-swap-card__thumb" loading="lazy" decoding="async">
+          <?php else: ?>
+          <div class="lv-swap-card__thumb lv-swap-card__thumb--empty"><i class="bi bi-image"></i></div>
+          <?php endif; ?>
+          <span class="lv-swap-card__score"><?= h((string) ($swapItem['match_score_fmt'] ?? '')) ?></span>
+        </div>
         <div class="lv-swap-card__body">
-          <div class="lv-swap-card__score"><?= h((string) ($swapItem['match_score_fmt'] ?? '')) ?></div>
           <h3 class="lv-swap-card__title">
             <a href="<?= h($swapItemUrl) ?>"><?= h((string) ($swapItem['title'] ?? '')) ?></a>
             <?php if (!empty($swapItem['mutual'])): ?><span class="lv-swap-card__badge">معاوضه دوطرفه</span><?php endif; ?>
@@ -66,7 +68,6 @@ if (function_exists('listing_nearby_load_source')
             <?php if (!empty($swapItem['value_fmt'])): ?><span><?= h((string) $swapItem['value_fmt']) ?></span><?php endif; ?>
             <?php if (!empty($swapItem['freshness_label']) && $swapItem['freshness_label'] !== 'قدیمی'): ?><span class="lv-freshness-label"><?= h((string) $swapItem['freshness_label']) ?></span><?php endif; ?>
           </div>
-          <a href="<?= h($swapItemUrl) ?>" class="lv-swap-card__link">مشاهده آگهی <i class="bi bi-chevron-left"></i></a>
         </div>
       </article>
       <?php endforeach; ?>
