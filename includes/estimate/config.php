@@ -466,6 +466,12 @@ if (!function_exists('swaapin_estimate_config')) {
                             'location'    => ['city'],
                         ],
                         'mandatory_features' => ['brand'],
+                        // آیتم‌های متفرقه (مثل مبلمان) غالباً برند/مدل مشخصی ندارند؛ پس کلید
+                        // کانونیک این دسته «وضعیت» است تا اعتبارسنجی بدون اجبار برند/مدل عبور کند
+                        // (هم‌سو با الگوی real_estate که city/area را کلید می‌گیرد). بازیابی این
+                        // دسته از سطح ۴ (بر پایه‌ی subcategory/item_type) انجام می‌شود.
+                        'canonical_key_fields' => ['condition'],
+                        'require_canonical_model' => false,
                     ],
                 ],
 
