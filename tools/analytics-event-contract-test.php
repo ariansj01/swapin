@@ -50,12 +50,14 @@ $searchClick = behavior_normalize_event(['event_type' => 'search_result_click', 
 check($searchClick !== null && $searchClick['object_id'] === 42 && $searchClick['keywords'] === null, 'search click observation excludes raw query');
 $searchId = str_repeat('b', 32);
 $search = behavior_normalize_event(['event_type' => 'search', 'meta' => ['search_request_id' => $searchId, 'query' => 'private-phone']], 5, '');
-$impression = behavior_normalize_event(['event_type' => 'search_result_impression', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId]], 5, '');
-$attributedClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId]], 5, '');
+$impression = behavior_normalize_event(['event_type' => 'search_result_impression', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId, 'result_position' => 1]], 5, '');
+$attributedClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId, 'result_position' => 1]], 5, '');
 $repeatedClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'meta' => ['search_request_id' => $searchId]], 5, '');
 check($search !== null && $impression !== null && $attributedClick !== null, 'search journey observational events accepted');
 check($search['meta_json'] === '{"search_request_id":"' . $searchId . '"}' && $search['keywords'] === null, 'opaque search identity excludes query text');
 check($impression['dedupe_key'] !== $attributedClick['dedupe_key'] && $attributedClick['dedupe_key'] === $repeatedClick['dedupe_key'], 'server derives per-request impression and click dedupe');
+check(str_contains((string)$impression['meta_json'], '"result_position":1'), 'page-local search position retained');
+check(!str_contains((string)behavior_normalize_event(['event_type' => 'search_result_click', 'meta' => ['result_position' => 101]], 5, '')['meta_json'], 'result_position'), 'out-of-range search position rejected');
 $clientRow = behavior_normalize_event(['event_type' => 'view_page', 'value' => 999, 'object_type' => 'private-phone'], 5, '');
 check($clientRow['event_value'] === null && $clientRow['object_type'] === null, 'browser cannot assert value or private object type');
 check($row['acquisition_source'] === 'campaign_a', 'browser cannot forge acquisition source');

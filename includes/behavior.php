@@ -200,6 +200,13 @@ if (!function_exists('behavior_normalize_event')) {
                 && preg_match('/^[a-f0-9]{32}$/', $meta['search_request_id'])) {
                 $safeMeta['search_request_id'] = $meta['search_request_id'];
             }
+            // Ranking is an observational, page-local position supplied by
+            // the browser; it is never trusted as a business outcome.
+            if (in_array($type, ['search_result_impression', 'search_result_click'], true)
+                && isset($meta['result_position']) && is_int($meta['result_position'])
+                && $meta['result_position'] >= 1 && $meta['result_position'] <= 100) {
+                $safeMeta['result_position'] = $meta['result_position'];
+            }
             if ($safeMeta) {
                 $encoded = json_encode($safeMeta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
                 if ($encoded !== false && mb_strlen($encoded) <= 2000) {
