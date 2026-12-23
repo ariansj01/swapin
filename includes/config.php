@@ -186,17 +186,16 @@ if (!defined('SKIP_SESSION') && session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// First-touch campaign labels are retained for this session only. Never store
-// the full landing URL or arbitrary query parameters in analytics events.
-if (session_status() === PHP_SESSION_ACTIVE) {
-    foreach (['utm_source' => 'acquisition_source', 'utm_medium' => 'acquisition_medium', 'utm_campaign' => 'acquisition_campaign'] as $queryKey => $sessionKey) {
-        if (!isset($_SESSION[$sessionKey]) && isset($_GET[$queryKey]) && is_string($_GET[$queryKey])) {
-            $value = strtolower(trim($_GET[$queryKey]));
-            if (preg_match('/^[a-z0-9._-]{1,64}$/', $value)) {
-                $_SESSION[$sessionKey] = $value;
-            }
-        }
-    }
+// First observed touch only. Referrer is reduced to a coarse channel; neither
+// the full URL nor its host enters the analytics stream. No referrer is unknown.
+if (session_status() === PHP_SESSION_ACTIVE && PHP_SAPI !== 'cli') {
+    require_once __DIR__ . '/acquisition.php';
+    swaapin_capture_acquisition(
+        $_SESSION,
+        $_GET,
+        (string)($_SERVER['HTTP_REFERER'] ?? ''),
+        (string)parse_url(APP_URL, PHP_URL_HOST)
+    );
 }
 
 // ─── Error handling ────────────────────────────────────────────────────────

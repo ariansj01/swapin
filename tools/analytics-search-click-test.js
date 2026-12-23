@@ -6,10 +6,16 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(require('node:path').join(__dirname, '../src/js/behavior.js'), 'utf8');
 
-function run({ search, pageClass }) {
+function run({ search, pageClass, visible = true, fallback = false }) {
   const listeners = {};
   const sent = [];
+  let observer = null;
   const card = {
+    closest(selector) {
+      if (selector === '.all-listings-grid') return {};
+      if (selector === '.fallback-listings') return fallback ? {} : null;
+      return null;
+    },
     getAttribute(name) {
       return name === 'data-listing-id' ? '42' : name === 'data-category-id' ? '7' : '';
     },
@@ -19,10 +25,16 @@ function run({ search, pageClass }) {
     body: { classList: { contains: name => name === pageClass } },
     getElementById: () => ({ textContent: '{"app_url":"https://swaapin.ir"}' }),
     querySelector: () => null,
+    querySelectorAll: selector => selector === '.listing-card[data-listing-id]' ? [card] : [],
     addEventListener: (name, callback) => { listeners[name] = callback; },
   };
   const window = {
     location: { search },
+    crypto: { getRandomValues: bytes => { bytes.forEach((_, i) => { bytes[i] = i + 1; }); return bytes; } },
+    IntersectionObserver: function (callback) {
+      observer = { trigger: callback, observe: () => {}, unobserve: () => {} };
+      return observer;
+    },
     setTimeout: () => 1,
     clearTimeout: () => {},
     addEventListener: (name, callback) => { listeners[name] = callback; },
@@ -32,22 +44,39 @@ function run({ search, pageClass }) {
     fetch: (_url, options) => { sent.push(JSON.parse(options.body)); return Promise.resolve(); },
     URLSearchParams,
   });
+  if (observer) {
+    const entry = { target: card, isIntersecting: visible, intersectionRatio: visible ? 0.6 : 0.2 };
+    observer.trigger([entry]);
+    observer.trigger([entry]);
+  }
   listeners.click({ target: { closest: selector => selector === '[data-listing-id]' ? card : null } });
   listeners.pagehide();
   return sent.flatMap(batch => batch.events);
 }
 
 const searched = run({ search: '?q=private+query', pageClass: 'page-listings' });
-assert.deepEqual(searched.map(e => e.event_type), ['search', 'click_listing', 'search_result_click']);
-assert.equal(searched[2].object_id, 42);
-assert.equal(searched[2].category_id, 7);
-assert.equal('keywords' in searched[2], false);
-console.log('PASS searched listing click has result attribution without query text');
+assert.deepEqual(searched.map(e => e.event_type), ['search', 'search_result_impression', 'click_listing', 'search_result_click']);
+assert.equal(searched[3].object_id, 42);
+assert.equal(searched[3].category_id, 7);
+assert.equal('keywords' in searched[3], false);
+assert.match(searched[0].meta.search_request_id, /^[a-f0-9]{32}$/);
+assert.equal(searched[0].meta.search_request_id, searched[1].meta.search_request_id);
+assert.equal(searched[1].meta.search_request_id, searched[3].meta.search_request_id);
+console.log('PASS search, viewport impression and click share an opaque request ID without query text');
+
+const notVisible = run({ search: '?q=private+query', pageClass: 'page-listings', visible: false });
+assert.equal(notVisible.some(e => e.event_type === 'search_result_impression'), false);
+console.log('PASS a result outside the viewport is not counted as an impression');
 
 const browsing = run({ search: '', pageClass: 'page-listings' });
 assert.equal(browsing.some(e => e.event_type === 'search_result_click'), false);
 console.log('PASS ordinary listing click is not a search result click');
 
+const fallbackCard = run({ search: '?q=item', pageClass: 'page-listings', fallback: true });
+assert.equal(fallbackCard.some(e => e.event_type === 'search_result_impression' || e.event_type === 'search_result_click'), false);
+console.log('PASS fallback listings are not attributed to the primary search results');
+
 const otherPage = run({ search: '?q=anything', pageClass: 'page-dashboard' });
 assert.equal(otherPage.some(e => e.event_type === 'search_result_click'), false);
-console.log('PASS unrelated page query does not create search result attribution');
+assert.equal(otherPage.some(e => e.event_type === 'search'), false);
+console.log('PASS unrelated page query does not create search events');
