@@ -115,20 +115,11 @@ if (!function_exists('behavior_anon_id')) {
 }
 
 if (!function_exists('behavior_link_anon')) {
-    /** اتصال رخدادهای ناشناس به کاربر پس از ورود. */
+    /** A long-lived anonymous cookie cannot establish ownership of old events. */
     function behavior_link_anon(string $anonId, int $userId): int {
-        if ($anonId === '' || $userId <= 0 || !behavior_ensure_tables()) {
-            return 0;
-        }
-        try {
-            $stmt = DB::query(
-                'UPDATE user_events SET user_id = ? WHERE anon_id = ? AND user_id IS NULL',
-                [$userId, $anonId]
-            );
-            return $stmt->rowCount();
-        } catch (Throwable) {
-            return 0;
-        }
+        // Keep the callable for older integrations, but never rewrite history
+        // without a consented, session-scoped identity contract.
+        return 0;
     }
 }
 

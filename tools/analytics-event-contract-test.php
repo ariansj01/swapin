@@ -71,5 +71,8 @@ check(!str_contains((string)$row['meta_json'], 'private-') && str_contains((stri
 check($row['keywords'] === null, 'free-text search data excluded from events');
 check(abs(strtotime($row['created_at'] . ' UTC') - $before) <= 2, 'event timestamp is UTC');
 
+check(behavior_link_anon(str_repeat('a', 32), 5) === 0 && DB::$inserts === [],
+    'long-lived anonymous cookie cannot rewrite historical user identity');
+
 behavior_record_business_event('signup', 5, 'user', 5);
 check(count(DB::$inserts) === 1 && str_contains(DB::$inserts[0][0], 'ON DUPLICATE KEY UPDATE'), 'business event uses unique-key dedupe insert');
