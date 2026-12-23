@@ -259,6 +259,7 @@ OVERRIDES = {
     },
     'Category performance': {'description':'Listing-side category counts, views, offers and completed trades. Offer-to-completed ratio uses all offers; it is not person-level conversion.'},
     'Completed trades by listing city': {'name':'Completed trades by listing A city','description':'Attributes only listing A city; barter can involve two cities. Free-text cities are not canonical location IDs.'},
+    'Recommendation impressions by Tehran day': {'name':'Recommendation renders by Tehran day'},
 }
 
 def q(name, sql, display='table', description=''):
@@ -277,9 +278,9 @@ EXTRA_DASHBOARDS = [
           description='Future-only authenticated request-to-client-report linkage by opaque session token. No model verification, user acceptance, or authoritative price claim.'),
         q('AI pricing data availability', "SELECT 'UNAVAILABLE' status,'No persisted authoritative AI price, user price, model version, or price range' reason,CAST(NULL AS DECIMAL(20,2)) ai_price_toman", description='Explicit unavailable state; zero would falsely imply no valuations occurred.'),
     ]),
-    ('Swaapin — AI Matching & Recommendations', 'ISO matches and server-rendered recommendations are distinct systems. A rendered recommendation is not a verified viewport impression; clicked is a later listing engagement correlation, not an attributed direct click.', [
-        q('Recommendations by surface', "SELECT surface,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows,ROUND(100*SUM(clicked=1)/NULLIF(COUNT(*),0),1) later_engagement_share_pct FROM recommendation_log GROUP BY surface ORDER BY logged_render_rows DESC", description='Server-rendered rows, not verified viewport impressions. The clicked flag is set by later user/listing engagement correlation, including actions outside this recommendation surface.'),
-        q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line', description='Server-rendered rows by Tehran day, not verified viewport impressions. Later engagement is a temporal user/listing correlation, not a direct recommendation click.'),
+    ('Swaapin — AI Matching & Recommendations', 'ISO matches and recommendations are separate systems. Historical clicked flags include unattributed listing engagement; reliable viewport impression and click observations begin only after instrumentation release.', [
+        q('Recommendations by surface', "SELECT surface,COUNT(*) logged_render_rows FROM recommendation_log GROUP BY surface ORDER BY logged_render_rows DESC", description='Server-rendered rows only, not verified viewport impressions. Historical clicked flags are excluded because they included generic listing engagement.'),
+        q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) logged_render_rows FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line', description='Server-rendered rows by Tehran day, not verified viewport impressions. Historical clicked flags are excluded.'),
         q('Observed recommendation impression to click', """WITH impressions AS (
             SELECT CAST(JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.recommendation_log_id')) AS UNSIGNED) recommendation_log_id,
               user_id,object_id listing_id,MIN(created_at) first_seen
