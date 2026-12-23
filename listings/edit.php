@@ -173,6 +173,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
+        require_once __DIR__ . '/../includes/behavior.php';
+        behavior_record_business_event('listing_edit', (int)$uid, 'listing', $id, [
+            'category_id' => (int)$vals['category_id'],
+        ]);
+
         header('Location: ' . listing_url($id, (string)($vals['title'] ?? '')) . '?edited=1');
         exit;
     }

@@ -1,0 +1,72 @@
+<?php
+/** Synthetic HTTP fixture for the isolated listing edit flow; never run on Production. */
+declare(strict_types=1);
+
+require_once __DIR__ . '/../includes/config.php';
+require_once __DIR__ . '/../includes/geo.php';
+require_once __DIR__ . '/../includes/i18n.php';
+
+$isolated = PHP_SAPI === 'cli' && DB_NAME === 'swapin_release_qa'
+    && DB_HOST === '127.0.0.1;port=3307'
+    && (string)DB::pdo()->query('SELECT DATABASE()')->fetchColumn() === 'swapin_release_qa'
+    && (string)DB::pdo()->query('SELECT @@hostname')->fetchColumn() !== 'srv4721455669';
+if (!$isolated) {
+    fwrite(STDERR, "Isolated QA database required.\n");
+    exit(2);
+}
+
+$statePath = '/tmp/swaapin-analytics-qa3/edit-fixture.tsv';
+if ($argc === 2 && $argv[1] === 'prepare') {
+    $city = 'تهران';
+    $neighborhoods = iran_city_neighborhood_names($city);
+    $neighborhood = $neighborhoods[0] ?? 'مرکز شهر';
+    swaapin_ensure_category_tree();
+    $cat = (int)(DB::fetch('SELECT id FROM categories WHERE is_active=1 AND parent_id IS NOT NULL ORDER BY id LIMIT 1')['id'] ?? 0);
+    if ($cat <= 0) {
+        throw new RuntimeException('No approved QA category');
+    }
+    $user = (int)DB::insert('users', db_filter_row('users', [
+        'name' => 'Isolated QA', 'email' => bin2hex(random_bytes(8)) . '@example.test',
+        'phone' => '+989' . str_pad((string)random_int(0, 999999999), 9, '0', STR_PAD_LEFT),
+        'password_hash' => password_hash(bin2hex(random_bytes(12)), PASSWORD_BCRYPT),
+        'role' => 'user', 'seller_type' => 'personal', 'city' => $city, 'is_active' => 1,
+    ]));
+    $listing = (int)DB::insert('listings', db_filter_row('listings', [
+        'user_id' => $user, 'category_id' => $cat,
+        'title' => 'Initial QA listing', 'description' => 'Synthetic item for isolated listing edit acceptance.',
+        'condition' => 'good', 'city' => $city, 'estimated_value' => 100000,
+        'want_in_return' => 'Another synthetic item', 'want_type' => 'item',
+        'status' => 'active', 'review_status' => 'approved',
+        'listing_mode' => 'swap', 'deal_type' => 'swap',
+        'latitude' => 35.6892, 'longitude' => 51.3890, 'neighborhood' => $neighborhood,
+    ]));
+    $_SESSION['user_id'] = $user;
+    $sid = session_id();
+    $csrf = csrf_token();
+    session_write_close();
+    file_put_contents($statePath, implode("\t", [$listing, $cat, $user, $sid, $csrf, $neighborhood]) . "\n");
+    chmod($statePath, 0600);
+    echo "PASS isolated fixture created\n";
+    exit;
+}
+
+if ($argc === 2 && $argv[1] === 'assert') {
+    $parts = explode("\t", trim((string)file_get_contents($statePath)));
+    $listing = (int)($parts[0] ?? 0);
+    $user = (int)($parts[2] ?? 0);
+    $item = DB::fetch('SELECT title,category_id FROM listings WHERE id=? AND user_id=?', [$listing, $user]);
+    $events = DB::fetch("SELECT COUNT(*) n,MAX(created_at) at_time FROM user_events
+                         WHERE event_type='listing_edit' AND user_id=? AND object_type='listing' AND object_id=?",
+                        [$user, $listing]);
+    $noPrivate = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE event_type='listing_edit' AND user_id=?
+                            AND (keywords IS NOT NULL OR event_value IS NOT NULL OR meta_json IS NOT NULL)", [$user]);
+    $ok = ($item['title'] ?? '') === 'Edited QA listing'
+        && (int)($events['n'] ?? 0) === 1
+        && (int)($noPrivate['n'] ?? 0) === 0
+        && abs(strtotime((string)($events['at_time'] ?? '') . ' UTC') - time()) < 120;
+    echo ($ok ? 'PASS' : 'FAIL') . " successful HTTP listing edit emits one UTC, PII-free event\n";
+    exit($ok ? 0 : 1);
+}
+
+fwrite(STDERR, "Use prepare or assert.\n");
+exit(2);
