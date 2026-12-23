@@ -40,7 +40,7 @@ services:
         max-file: "5"
 
   metabase:
-    image: metabase/metabase:v0.64.3
+    image: metabase/metabase:v0.64.13
     restart: unless-stopped
     init: true
     network_mode: host
@@ -60,6 +60,12 @@ services:
       MB_SITE_NAME: Swaapin Analytics
       MB_ENCRYPTION_SECRET_KEY: ${MB_ENCRYPTION_SECRET_KEY:?Set in root-only .env}
       MB_SESSION_SECRET_KEY: ${MB_SESSION_SECRET_KEY:?Set in root-only .env}
+      MAX_SESSION_AGE: "1440"
+      MB_SESSION_TIMEOUT: '{"amount":480,"unit":"minutes"}'
+      MB_SESSION_COOKIES: "true"
+      MB_DISABLE_SESSION_THROTTLE: "false"
+      MB_PASSWORD_COMPLEXITY: strong-enough
+      MB_PASSWORD_LENGTH: "15"
       MB_DISABLE_LEGACY_STARTUP_ENCRYPTION: "true"
       JAVA_OPTS: -Xms512m -Xmx2g
       JAVA_TIMEZONE: Asia/Tehran
