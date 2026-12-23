@@ -2,38 +2,40 @@
 
 ## Executive summary
 
-Metabase Production remains operational at `https://swaapin.ir/meta/base/` on application commit `295ecd08304d0407f9328b8e7b437f9c1c4026d7`. PR #13 / workflow #739 and PR #14 / workflow #741 deployed successfully. The Metabase builder retained 15 Swaapin dashboards and 95 saved questions with zero failures. All 95 saved questions executed through the Production API after both releases; three returned valid empty results. The direct SEO Guard after PR #13 passed 424 checks with zero failures, and the SEO Analytics check passed with zero failures. Workflow #741 passed the deploy SEO gates.
+Production application HEAD is `3e235aeac402c1ab49743aed0c08053739d288e1` with a clean tracked tree. [PR #24](https://github.com/ariansj01/swapin/pull/24) and [workflow 51409148565](https://github.com/ariansj01/swapin/actions/runs/51409148565) passed Verify and Deploy. The same release preserved the concurrent site-card change already on `main`. Metabase and PostgreSQL are healthy; the homepage and `/meta/base/` return HTTP 200. The versioned builder reports **15 Swaapin dashboards, 100 saved questions and zero failures**; all 100 saved card queries executed successfully through the real Production API. No new schema migration or MariaDB account, grant or credential change was made in this package.
 
-The deployed search and identity integrity package includes page-local search result position; authoritative server result counts after a successful query; a shared opaque request ID; duplicate-beacon suppression; a zero-result share with a valid forward-only denominator; and removal of blanket reassignment of old anonymous-cookie events to the current signed-in user. PR #14 changed the existing daily-search chart to a table, keeping counts and percentages in separately labeled columns; Chrome displayed the table on Production. No schema, password, grant, payment or customer record was changed by these packages. The browser showed a valid empty result for an impossible Source filter and a successful direct URL refresh. A 390 px viewport had no page-level horizontal overflow before PR #14; a repeated viewport measurement after PR #14 was inconclusive and is not claimed as a new mobile pass.
+The preceding growth package [PR #22](https://github.com/ariansj01/swapin/pull/22) introduced meaningful event-based activity, matured signup retention and registration growth; [PR #23](https://github.com/ariansj01/swapin/pull/23) recorded row-specific acceptance. This package added age-based registered user segmentation and unique-city mapped supply, user, offer and completed trade counts. It does not claim a city conversion funnel. The three new cards are 137, 138 and 139. Exact unique active city-name mapping leaves **6 listings and 56 users** unresolved instead of guessing location IDs. The 30 Tehran-calendar-day population split was 49 new and 189 pre-existing registered users; 37 and 4 respectively had identified meaningful activity. These are aggregate Production observations, not synthetic history.
 
 ## 311 requirements
 
-`REQUIREMENTS-311-FINAL.csv` retains all 311 unique IDs and baseline statuses. It explicitly marks the absence of row-specific revalidation and does not upgrade any row from successful SQL alone. Counts remain:
+`REQUIREMENTS-311-FINAL.csv` retains 311 unique IDs and row-specific evidence for changed classifications. Counts use the actual Git baseline at the start of this work:
 
-| Status | Baseline | Current supported count | Delta |
+| Status | Start | Current | Delta |
 |---|---:|---:|---:|
-| COMPLETE & VERIFIED (prior evidence retained) | 49 | 49 | 0 |
-| IMPLEMENTED_AWAITING_DATA | 13 | 13 | 0 |
-| PARTIAL | 130 | 131 | +1 |
-| BLOCKED | 15 | 15 | 0 |
-| NOT IMPLEMENTED | 103 | 102 | -1 |
+| COMPLETE & VERIFIED | 49 | 57 | +8 |
+| IMPLEMENTED_AWAITING_DATA | 13 | 14 | +1 |
+| PARTIAL | 132 | 131 | -1 |
+| BLOCKED | 14 | 14 | 0 |
+| NOT IMPLEMENTED | 102 | 94 | -8 |
 | NOT APPLICABLE | 1 | 1 | 0 |
 | **Total** | **311** | **311** | **0** |
 
-The 49 complete classifications come from earlier row-level evidence and were not individually rechecked in this work. R170 advanced from NOT IMPLEMENTED to PARTIAL because server-derived result counts now exist in forward-looking search events; historical saved-search result counts remain unavailable. R159 and R269 received new Production evidence but remain incomplete. The CSV is a traceability continuation, not a claim that the other 308 items received new Production tests.
+R012, R192, R193 and R194 were accepted with the preceding growth evidence. This release's row-specific Production acceptance completes R013, R019, R020 and R022. R228, R270 and R294–R297 move from missing to partial because geographically segmented counts now exist, while canonical physical location IDs and an ordered same-person city funnel do not. R021 and R195 gained coverage evidence but remain partial. Other rows retain their prior classifications; passing SQL alone did not promote them.
 
-## Code and QA
+## QA, backup and security
 
-- PR #13 comprised commits `212b29b`, `7c7507e` and `377c9f8` (rebased by GitHub); PR #14 corrected the mixed-unit chart. The final deployed HEAD before this evidence-only update is `295ecd0`.
-- Search position is restricted to primary result cards and is 1-based within the rendered page; fallback cards are excluded.
-- Browser event normalizer accepts only integer positions 1–100 for impression/click. Server-only result count is derived from the query; the browser cannot forge it. Free search text is discarded and browser-forged business events remain rejected.
-- Node interaction: 8 scenarios PASS. Isolated PHP contract: 19 assertions PASS. Schema-only HTTP positive/empty search, dedupe, privacy and cross-user isolation PASS. Updated SQL ran on QA and Production through SELECT-only access; the Production historical zero-result rate correctly returned NULL. No schema migration.
-- Fresh pre-release application and Metabase metadata backups were verified. A restore test of the metadata dump passed with 196 tables, 95 cards and 16 total dashboards (15 Swaapin dashboards). Production Metabase and PostgreSQL are healthy; the public route and homepage returned HTTP 200; ports 3000, 3306 and 5432 listened on loopback only.
+The read-only SQL fixture passed user-age/activity distinctness, unique city mapping, distinct offer/trade joins and Production source-total reconciliation. The mapped listing-segment dashboard endpoint returned 206 baseline rows, zero for an impossible city, 4 for category 1, 12 for active Tehran and zero for an impossible combined filter. Chrome opened dashboard 15 and 10 by direct URL/reload and displayed all three new cards. Browser viewport emulation did not change the attached tab size, so this release has **no new mobile acceptance**; retain the earlier scoped 390 px check. An extension-style asynchronous listener console error appeared without a card/API query failure.
 
-## Remaining work
+The isolated candidate SEO Guard passed 426 checks with zero failures and the analytics SEO check passed. The deployment workflow passed its full Production SEO, monitoring and site gates. `security-acceptance.sh` passed anonymous route/API checks. The read-only data-quality check had nine checks and zero failures: the 317 older free-text keyword values remain intact and no new free text was recorded after the privacy cutoff. The pre-change Metabase metadata dump restored to 202 tables, 97 cards and 16 total dashboards; the post-change dump restored to 202 tables, 100 cards and 16 total dashboards. A dashboard-state backup exists separately. These local backups do not replace off-host recovery.
 
-The full product funnel, mature retention, AI pricing, recognized revenue, GMV, CAC/LTV and several entity relationships remain incomplete or unavailable. The 317 older free-text keyword rows await an approved privacy disposition; current event code does not write new free text. No historical value is fabricated. See the accompanying event, identity, financial, AI, funnel, Metabase, privacy and blocker documents for the exact technical limits.
+Metabase Public Sharing is off, and the `metabase_ro` source remains read-only. General `All Users` source permission still reports `view-data: unrestricted` and `download: full`; Metabase OSS PII flags are descriptive, not column security. The earlier scoped non-admin API check denied native SQL and raw table queries while allowing aggregate dashboards. Non-admin browser/export access was **not re-tested** in this package, so broader analyst access must not be declared fully accepted.
 
-**METABASE TECHNICAL PRODUCTION STATUS: OPERATIONAL on `295ecd0`; 15 dashboards and 95/95 saved questions executed.**
+## Open decisions and limits
 
-**SWAAPIN BUSINESS ANALYTICS COMPLETENESS: PARTIAL; 49/311 retain prior complete evidence, 261 are incomplete or awaiting data, 1 is not applicable.**
+The complete ordered visitor-to-trade funnel lacks sufficient consented identity and real stage observations. AI Pricing lacks server-verified provider-result evidence. Recognized Revenue, GMV, CAC and LTV remain **UNAVAILABLE** pending approved accounting definitions and auditable sources; wallet top-ups and payment throughput are not revenue. Historical privacy disposition for the 317 legacy keyword rows requires an owner policy. No synthetic Production events, payments or financial mutations were made.
+
+**METABASE PLATFORM & SECURITY: OPERATIONAL, with broader non-admin access acceptance outstanding.**
+
+**METABASE DATA MODEL & REPORTING: 15 dashboards and 100/100 questions operational; canonical location coverage partial.**
+
+**SWAAPIN BUSINESS ANALYTICS COMPLETENESS: PARTIAL; 57/311 complete with evidence, 253 incomplete or awaiting data, 1 not applicable.**
