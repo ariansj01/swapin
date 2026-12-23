@@ -1,0 +1,7 @@
+# Metabase Production acceptance record
+
+Verified baseline from the previous Production release at `15f0d21`: Metabase OSS v0.64.3 and PostgreSQL healthy; 15 Swaapin dashboards, 95 saved SQL questions, 95/95 API query executions, 15/15 dashboard API opens, 54/54 dashboard filter endpoint checks. Twenty-seven filter comparisons had data and showed an effect; two lacked baseline data. Chrome opened all dashboards, a Search & Demand source filter produced a valid empty result, direct URL/reload worked, and a 390 px viewport had no page-level horizontal overflow. A wide table still scrolls inside its card. The prior release did not repeat non-admin UI checks; earlier API access tests were retained. The source `metabase_ro` remained SELECT-only and Public Sharing was off.
+
+These are **prior acceptance results**, not a new 95-query run for the staged `212b29b` change. That change touches event capture/normalization and no saved Metabase SQL, model, collection or permission. No dashboard card count was increased. User-facing pricing, GMV, mature retention and full funnel remain unavailable where evidence is missing.
+
+New release acceptance still required: PR and CI, current metadata backup/restore, post-deploy active commit, read-only Production event aggregation (no synthetic event), 95/95 saved query execution if Metabase metadata or source schema changes, dashboard filter endpoint tests if filter mappings change, and Chrome desktop/mobile checks when UI or Metabase configuration changes. A healthy `/meta/base/` response alone is insufficient.
