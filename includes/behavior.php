@@ -35,7 +35,7 @@ if (!function_exists('behavior_client_event_types')) {
     function behavior_client_event_types(): array {
         return ['view_page', 'view_listing', 'view_category', 'click_listing',
             'search_result_impression', 'search_result_click', 'search',
-            'filter_apply', 'save_listing', 'unsave_listing'];
+            'filter_apply'];
     }
 }
 
