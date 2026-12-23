@@ -33,7 +33,7 @@ Before every Metabase upgrade: run `scripts/backup.sh` and `scripts/restore-test
 
 ## Analytics definitions and limits
 
-`scripts/build-dashboards.py` defines 15 Swaapin dashboards and 95 aggregate or explicitly unavailable questions against actual Production tables. It executes every new or changed query through Metabase before saving. `dashboard-state.json` on the host records IDs for idempotent re-runs and is not a secret; it is not committed. The Production builder and all 95 saved questions passed on 2026-12-23 at application commit `d9c4203`.
+`scripts/build-dashboards.py` defines 15 Swaapin dashboards and 95 aggregate or explicitly unavailable questions against actual Production tables. It executes every new or changed query through Metabase before saving. `dashboard-state.json` on the host records IDs for idempotent re-runs and is not a secret; it is not committed. The Production builder and all 95 saved questions passed on 2026-12-23 at application commit `295ecd0`.
 
 The primary MariaDB session and system timezone are UTC. Metabase UI/report timezone is Asia/Tehran. Native SQL calendar-day expressions such as `CURDATE()` and `DATE(created_at)` currently use the database's UTC day. Treat daily cutoffs as UTC until timestamp storage semantics and business-day policy are confirmed, then change all calendar-day queries together. No historical event tracking is inferred.
 

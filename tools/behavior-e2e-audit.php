@@ -355,7 +355,7 @@ $anon = bin2hex(random_bytes(16));
 $tmpAnonIds[] = $anon;
 
 e2e_try('فاز ۱: ردیابی', function () use ($uid, $anon, $sampleLid, $sampleCid, $sampleBid, $sampleMid, $sampleCat) {
-    // رخدادهای ناشناس (قبل از ورود) — سپس اتصال به حساب
+    // رخدادهای ناشناس قبل از ورود، بدون بازنویسی مالکیت تاریخی
     $anonEvents = [
         ['event_type' => 'view_page'],
         ['event_type' => 'view_listing', 'object_type' => 'listing', 'object_id' => $sampleLid, 'category_id' => $sampleCid],
@@ -370,7 +370,8 @@ e2e_try('فاز ۱: ردیابی', function () use ($uid, $anon, $sampleLid, $sa
         'SELECT COUNT(*) AS c FROM user_events WHERE anon_id = ? AND user_id IS NULL',
         [$anon]
     )['c'] ?? 0);
-    e2e_check('اتصال مهمان به حساب پس از ورود', $stillAnon === 0, "به‌روزشده: {$linked} | باقی‌مانده ناشناس: {$stillAnon}");
+    e2e_check('عدم انتساب تاریخچه مهمان با کوکی مشترک', $linked === 0 && $stillAnon === count($anonEvents),
+        "به‌روزشده: {$linked} | باقی‌مانده ناشناس: {$stillAnon}");
 
     // رخدادهای کاربر لاگین‌شده (شامل ذخیره و کلیک)
     $userEvents = [
@@ -383,8 +384,8 @@ e2e_try('فاز ۱: ردیابی', function () use ($uid, $anon, $sampleLid, $sa
     e2e_check('ثبت رخداد کاربر لاگین‌شده', $nUser === count($userEvents), "ثبت‌شده: {$nUser}");
 
     $totalEvents = (int)(DB::fetch('SELECT COUNT(*) AS c FROM user_events WHERE user_id = ?', [$uid])['c'] ?? 0);
-    e2e_check('جمع رخدادهای کاربر آزمایشی', $totalEvents >= count($anonEvents) + count($userEvents),
-        "کل: {$totalEvents} (انتظار ≥" . (count($anonEvents) + count($userEvents)) . ')');
+    e2e_check('جمع رخدادهای کاربر آزمایشی', $totalEvents >= count($userEvents),
+        "کل: {$totalEvents} (انتظار ≥" . count($userEvents) . ')');
 
     // اعتبارسنجی: رخداد نامعتبر نباید ثبت شود
     $bad = behavior_log_events([['event_type' => 'not_a_real_event']], $uid, $anon);
