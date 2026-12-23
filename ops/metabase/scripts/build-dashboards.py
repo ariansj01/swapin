@@ -8,7 +8,10 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 from metabase_api import MetabaseAPI
-from analytics_questions import OVERRIDES, EXTRA_DASHBOARDS, GROWTH_CARD
+from analytics_questions import (
+    OVERRIDES, EXTRA_DASHBOARDS, GROWTH_CARD,
+    CANONICAL_CITY_ACTIVITY_SQL, CANONICAL_USER_CITY_SQL,
+)
 
 api = MetabaseAPI()
 state_path = Path(os.environ.get('SWAAPIN_METABASE_STATE', '/opt/swaapin-metabase/dashboard-state.json'))
@@ -366,6 +369,10 @@ dashboards = [
         card('Users by city', "SELECT COALESCE(NULLIF(city,''),'Unknown') AS city,COUNT(*) AS users FROM users GROUP BY city ORDER BY users DESC LIMIT 30", 'bar'),
         card('Listings by city', "SELECT COALESCE(NULLIF(city,''),'Unknown') AS city,COUNT(*) AS listings,SUM(views) AS views FROM listings GROUP BY city ORDER BY listings DESC LIMIT 30", 'bar'),
         card('Completed trades by listing city', "SELECT COALESCE(NULLIF(l.city,''),'Unknown') AS city,COUNT(DISTINCT t.id) AS completed_trades FROM trades t LEFT JOIN listings l ON l.id=t.listing_a_id WHERE t.status='completed' GROUP BY l.city ORDER BY completed_trades DESC LIMIT 30", 'bar'),
+        card('Canonical city supply and trade activity', CANONICAL_CITY_ACTIVITY_SQL,
+             description='Exact unique active city-name mapping. Offers belong to the target listing; completed trades use listing A only. Unmapped and missing cities remain separate. Counts are not an ordered conversion funnel.'),
+        card('Canonical user city coverage', CANONICAL_USER_CITY_SQL,
+             description='Registered users by exact unique active city-name mapping. Text values with no unique mapping remain unresolved; this is not a permanent user location ID.'),
         card('Listing category trend', 'SELECT DATE(DATE_ADD(l.created_at, INTERVAL 210 MINUTE)) AS tehran_day,COALESCE(c.name,\'Unmapped\') AS category,COUNT(*) AS listings FROM listings l LEFT JOIN categories c ON c.id=l.category_id GROUP BY tehran_day,c.id,c.name ORDER BY tehran_day', 'line'),
     ]),
     ('Swaapin — Trust / Safety / Operations', 'Operational status and resolution timing use actual table timestamps.', [
