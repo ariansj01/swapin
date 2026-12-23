@@ -7,6 +7,53 @@ pre-2023 history without loading IANA timezone data first.
 
 TEHRAN_DATE = 'DATE(DATE_ADD({column}, INTERVAL 210 MINUTE))'
 
+# An identified product action, excluding passive page, impression and login events.
+# This contract is forward-only because user_events was introduced after launch.
+MEANINGFUL_ACTIVITY_EVENTS = (
+    'search', 'search_result_click', 'view_listing', 'click_listing',
+    'save_listing', 'unsave_listing', 'listing_create', 'listing_edit',
+    'offer_view', 'offer_create', 'offer_accept', 'offer_reject',
+    'match_click', 'recommendation_click', 'chat_start',
+    'agreement_reached', 'transaction_start', 'transaction_complete',
+)
+MEANINGFUL_ACTIVITY_SQL = ','.join("'" + name + "'" for name in MEANINGFUL_ACTIVITY_EVENTS)
+TEHRAN_TODAY_START_UTC = 'DATE_SUB(DATE(DATE_ADD(UTC_TIMESTAMP(), INTERVAL 210 MINUTE)), INTERVAL 210 MINUTE)'
+
+
+def _retention_columns(day):
+    today = 'DATE(DATE_ADD(UTC_TIMESTAMP(), INTERVAL 210 MINUTE))'
+    eligible = f's.signup_tehran_day <= {today} - INTERVAL {day + 1} DAY'
+    returned = (f"EXISTS (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id "
+                f"AND e.event_type IN ({MEANINGFUL_ACTIVITY_SQL}) "
+                f"AND e.created_at >= DATE_SUB(s.signup_tehran_day + INTERVAL {day} DAY, INTERVAL 210 MINUTE) "
+                f"AND e.created_at < DATE_SUB(s.signup_tehran_day + INTERVAL {day + 1} DAY, INTERVAL 210 MINUTE))")
+    return (f'COALESCE(SUM({eligible}),0) eligible_d{day}, '
+            f'ROUND(100*SUM(({eligible}) AND {returned})/NULLIF(SUM({eligible}),0),1) '
+            f'd{day}_tehran_calendar_retention_pct')
+
+
+COHORT_RETENTION_SQL = (
+    'SELECT COUNT(*) signup_users, ' + ', '.join(_retention_columns(day) for day in (1, 7, 30)) +
+    ' FROM (SELECT user_id, DATE(DATE_ADD(MIN(created_at), INTERVAL 210 MINUTE)) signup_tehran_day '
+    "FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY user_id) s"
+)
+
+GROWTH_CARD = {
+    'name': 'Registered user growth versus prior rolling windows',
+    'sql': """SELECT current_7d,previous_7d,
+      ROUND(100*(current_7d-previous_7d)/NULLIF(previous_7d,0),1) growth_7d_vs_previous_7d_pct,
+      current_30d,previous_30d,
+      ROUND(100*(current_30d-previous_30d)/NULLIF(previous_30d,0),1) growth_30d_vs_previous_30d_pct
+      FROM (SELECT
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 7 DAY),0) current_7d,
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 14 DAY AND created_at<UTC_TIMESTAMP()-INTERVAL 7 DAY),0) previous_7d,
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 30 DAY),0) current_30d,
+        COALESCE(SUM(created_at>=UTC_TIMESTAMP()-INTERVAL 60 DAY AND created_at<UTC_TIMESTAMP()-INTERVAL 30 DAY),0) previous_30d
+        FROM users) periods""",
+    'display': 'table',
+    'description': 'Distinct registered user rows by UTC creation timestamp in consecutive rolling 7-day and 30-day windows. Zero previous-period users yields NULL growth, never a fabricated percentage. These are not Tehran calendar weeks or months.',
+}
+
 OVERRIDES = {
     'Search instrumentation gaps': {
         'name': 'Observed search impression to click',
@@ -33,6 +80,9 @@ OVERRIDES = {
     },
     'Recommendation impressions by Tehran day': {
         'name': 'Recommendation render rows by Tehran day',
+    },
+    'Identified event activity rolling windows': {
+        'name': 'Meaningful identified activity by Tehran day',
     },
     'Executive KPIs': {
         'name': 'Executive KPIs with explicit denominators',
@@ -343,23 +393,11 @@ EXTRA_DASHBOARDS = [
         q('Search instrumentation gaps', "SELECT COUNT(*) total_search_events,SUM(event_type='search_result_click') result_click_events,SUM(event_type='search' AND object_id IS NULL) searches_without_result_identity FROM user_events WHERE event_type IN ('search','search_result_click')", description='Zero-result and search-to-offer require result IDs and attribution not yet available.'),
     ]),
     ('Swaapin — Acquisition & Retention', 'First observed session touch uses valid UTM or a coarse external referrer channel. Missing referrer is Unattributed, not proven Direct. Prior acquisition cannot be reconstructed.', [
-        q('Identified event activity rolling windows', "SELECT COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 1 DAY THEN user_id END) dau_rolling_24h,COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 7 DAY THEN user_id END) wau_rolling_7d,COUNT(DISTINCT CASE WHEN created_at>=UTC_TIMESTAMP()-INTERVAL 30 DAY THEN user_id END) mau_rolling_30d FROM user_events WHERE user_id IS NOT NULL", description='Event-active identified users, rolling windows; incomplete before 22 November 2026 and not a calendar-day metric.'),
+        q('Identified event activity rolling windows', f"SELECT COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC} THEN user_id END) dau_meaningful_tehran_today,COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC}-INTERVAL 6 DAY THEN user_id END) wau_meaningful_tehran_7_calendar_days,COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY THEN user_id END) mau_meaningful_tehran_30_calendar_days FROM user_events WHERE user_id IS NOT NULL AND event_type IN ({MEANINGFUL_ACTIVITY_SQL})", description='Identified users with a product action (search, listing interaction, offer, chat or trade). Passive page views, impressions and login are excluded. DAU is current partial Tehran day; WAU/MAU include today and preceding 6/29 Tehran calendar days. Coverage begins with event instrumentation.'),
         q('Recorded acquisition source', "SELECT COALESCE(acquisition_source,'Unattributed') source,COUNT(DISTINCT CASE WHEN event_type='signup' THEN user_id END) signups,COUNT(DISTINCT CASE WHEN event_type='listing_create' THEN user_id END) listing_creators FROM user_events WHERE event_type IN ('signup','listing_create') GROUP BY acquisition_source ORDER BY signups DESC", description='Observed first session touch from valid UTM or coarse external referrer. Missing referrer is unattributed, not proven Direct. Future-only; no historical source backfill.'),
         q('Signup cohort availability', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_signup_day,COUNT(DISTINCT user_id) signups FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY tehran_signup_day ORDER BY tehran_signup_day", 'line', 'Only instrumented signup events, not a historical backfill.'),
-        q('Matured signup cohort retention', """SELECT COUNT(*) signup_users,
-          SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 2 DAY) eligible_d1,
-          SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 8 DAY) eligible_d7,
-          SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 31 DAY) eligible_d30,
-          ROUND(100*SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 2 DAY AND EXISTS
-            (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id AND e.id<>s.signup_event_id AND e.created_at>=s.first_signup_at+INTERVAL 1 DAY AND e.created_at<s.first_signup_at+INTERVAL 2 DAY)) /
-            NULLIF(SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 2 DAY),0),1) d1_exact_day_retention_pct,
-          ROUND(100*SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 8 DAY AND EXISTS
-            (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id AND e.created_at>=s.first_signup_at+INTERVAL 7 DAY AND e.created_at<s.first_signup_at+INTERVAL 8 DAY)) /
-            NULLIF(SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 8 DAY),0),1) d7_exact_day_retention_pct,
-          ROUND(100*SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 31 DAY AND EXISTS
-            (SELECT 1 FROM user_events e WHERE e.user_id=s.user_id AND e.created_at>=s.first_signup_at+INTERVAL 30 DAY AND e.created_at<s.first_signup_at+INTERVAL 31 DAY)) /
-            NULLIF(SUM(s.first_signup_at<=UTC_TIMESTAMP()-INTERVAL 31 DAY),0),1) d30_exact_day_retention_pct
-          FROM (SELECT user_id,MIN(created_at) first_signup_at,MIN(id) signup_event_id FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY user_id) s""", description='Only signup event cohorts after instrumentation, with matured denominators. Exact 24-hour day windows after signup; not calendar-day retention and no historical backfill.'),
+        q('Matured signup cohort retention', COHORT_RETENTION_SQL,
+          description='Observed signup cohorts by Tehran calendar day. D1/D7/D30 require the full target calendar day to have elapsed; only meaningful identified product actions count as returns. No historical signup backfill. NULL rate when no mature cohort exists.'),
     ]),
     ('Swaapin — Complete Product Funnel', 'Event coverage first; stage conversion stays unavailable until match and offer exposure and identity links are complete.', [
         q('Product funnel event coverage', OVERRIDES['Full product funnel — instrumentation required']['sql'], description=OVERRIDES['Full product funnel — instrumentation required']['description']),
