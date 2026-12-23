@@ -250,6 +250,9 @@ if (!function_exists('swaapin_estimate_config')) {
                     // نگاشت پیش‌فرض attributes خام → فیلد کانونیک.
                     'attributes_map' => [
                         'برند' => ['field' => 'brand', 'cast' => 'string'],
+                        // دیوار برند را در کلید «سازنده» با قالب «نام‌برند - Brand» می‌دهد
+                        // (مثل «سونی - Sony»)؛ همان فیلد کانونیک «برند» است.
+                        'سازنده' => ['field' => 'brand', 'cast' => 'string'],
                         'مدل'  => ['field' => 'model', 'cast' => 'string'],
                         // کلید ترکیبی دیوار «برند و مدل» (قالب «نام‌برند نام‌مدل»). طبق قرارداد
                         // پروژه (catalog.php) توکن اول = برند و بقیه = مدل؛ در نرمال‌سازی تقسیم می‌شود.
@@ -1207,7 +1210,26 @@ if (!function_exists('swaapin_estimate_config')) {
                 // ── سایر زیردسته‌های دیجیتال (فقط ساختار؛ بعداً پر می‌شوند) ──
                 'laptop'     => [],
                 'tablet'     => [],
-                'console'    => [],
+                // «کنسول» روی ماژول عمومی است؛ دیوار برند/مدل را دارد اما با کلیدهای
+                // «سازنده»/«مدل» و مقدار برند به‌شکل «سونی - Sony». این نگاشت، برند را به
+                // کلید کانونیک یکدست (sony/microsoft/nintendo) تبدیل می‌کند تا آگهی‌های
+                // کنسول (دارای مدل) پذیرفته و کلید کانونیک‌شان هم‌راستا شود.
+                'console'    => [
+                    'brand_canonical' => [
+                        'سونی'        => 'sony',
+                        'sony'        => 'sony',
+                        'playstation' => 'sony',
+                        'پلی استیشن'   => 'sony',
+                        'پلی‌استیشن'   => 'sony',
+                        'مایکروسافت'   => 'microsoft',
+                        'microsoft'   => 'microsoft',
+                        'ایکس باکس'    => 'microsoft',
+                        'ایکس‌باکس'    => 'microsoft',
+                        'xbox'        => 'microsoft',
+                        'نینتندو'      => 'nintendo',
+                        'nintendo'    => 'nintendo',
+                    ],
+                ],
                 'smartwatch' => [],
                 'camera'     => [],
                 'audio'      => [],
