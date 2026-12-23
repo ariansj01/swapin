@@ -15,6 +15,9 @@ storage/sessions/*
 storage/page_cache/*
 storage/logs/*
 storage/market_raw/*
+# کش زمان‌اجرای «داده‌ی خارجی» موتور تخمین (برچین/دیوار) + فایل rate-limit.
+# نوشتن در runtime باعث dirtyشدن working tree و شکست دیپلوی می‌شد؛ نباید ردیابی شود.
+storage/market_external_cache/
 storage/*.php
 storage/*.json
 !storage/.gitkeep
