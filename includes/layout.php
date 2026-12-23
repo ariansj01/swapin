@@ -507,10 +507,10 @@ HTML;
       <div class="navbar-nav navbar-bottom__secondary">
         <div class="dropdown">
           <button class="navbar-nav__link" id="how-swapin-dropdown-btn" style="border:none;background:none;cursor:pointer">
-            <i class="bi bi-question-circle"></i> سواپین چگونه کار می‌کند <i class="bi bi-chevron-down" style="font-size:.75rem"></i>
+            <i class="bi bi-question-circle"></i> سواَپین چگونه کار می‌کند <i class="bi bi-chevron-down" style="font-size:.75rem"></i>
           </button>
           <div class="dropdown-menu" id="how-swapin-dropdown">
-            <a href="{$url}/#home-steps" class="dropdown-item"><i class="bi bi-diagram-3"></i> مراحل معامله در سواپین</a>
+            <a href="{$url}/#home-steps" class="dropdown-item"><i class="bi bi-diagram-3"></i> مراحل معامله در سواَپین</a>
             <a href="{$url}/installment-swap" class="dropdown-item"><i class="bi bi-calendar-check"></i> مبادله قسطی</a>
           </div>
         </div>
@@ -547,8 +547,8 @@ HTML;
     }
     echo "<div class=\"mobile-drawer__divider\"></div>";
     // echo "<a href=\"{$url}/#home-steps\" class=\"mobile-drawer__link\"><i class=\"bi bi-diagram-3\"></i> سواَپین چگونه کار می‌کند؟</a>";
-    echo "<div class=\"mobile-drawer__group-title\"><i class=\"bi bi-question-circle\"></i> سواپین چگونه کار می‌کند</div>";
-    echo "<a href=\"{$url}/#home-steps\" class=\"mobile-drawer__link mobile-drawer__link--sub\"><i class=\"bi bi-diagram-3\"></i> مراحل معامله در سواپین</a>";
+    echo "<div class=\"mobile-drawer__group-title\"><i class=\"bi bi-question-circle\"></i> سواَپین چگونه کار می‌کند</div>";
+    echo "<a href=\"{$url}/#home-steps\" class=\"mobile-drawer__link mobile-drawer__link--sub\"><i class=\"bi bi-diagram-3\"></i> مراحل معامله در سواَپین</a>";
     echo "<a href=\"{$url}/installment-swap\" class=\"mobile-drawer__link mobile-drawer__link--sub\"><i class=\"bi bi-calendar-check\"></i> مبادله قسطی</a>";
     echo "<div class=\"mobile-drawer__divider\"></div>";
     foreach ($navItems as [$href, $label, $icon, $extraClass]) {
@@ -1043,9 +1043,9 @@ function render_support_widget(?array $user = null): void {
     $name   = $user ? h(trim((string)($user['name'] ?? ''))) : '';
 
     $supQuestions = [
-        'چطور در سواپین ثبت‌نام کنم؟',
+        'چطور در سواَپین ثبت‌نام کنم؟',
         'چطور کالایم را برای معاوضه ثبت کنم؟',
-        'معاوضه در سواپین چطور انجام می‌شود؟',
+        'معاوضه در سواَپین چطور انجام می‌شود؟',
     ];
     $qHtml = '';
     foreach ($supQuestions as $q) {

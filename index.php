@@ -20,11 +20,8 @@ $user = auth_user();
 $search    = clean($_GET['q']         ?? '');
 $catSlug   = clean($_GET['cat']       ?? '');
 $city      = clean($_GET['city']      ?? '');
-// پیش‌فرض صفحهٔ اصلی «تهران» است، اما وقتی جستجو انجام می‌شود و شهری انتخاب نشده،
-// جستجو در همهٔ شهرها انجام می‌شود تا نتایج محدود به تهران نشود.
-if ($city === '' && $search === '') {
-    $city = 'تهران';
-}
+// دیگر فیلتر پیش‌فرض شهر روی صفحهٔ اصلی اعمال نمی‌شود تا تازه‌ترین آگهیِ تأییدشدهٔ
+// همهٔ شهرها در ابتدای فهرست دیده شود؛ فقط با انتخاب صریح کاربر یا جستجو محدود می‌شود.
 $wantType = clean($_GET['want'] ?? '');
 $wantCatId = (int)($_GET['want_category_id'] ?? 0);
 $dealType = clean($_GET['deal_type'] ?? '');
@@ -86,11 +83,9 @@ $category = $catSlug ? DB::fetch('SELECT * FROM categories WHERE slug = ? AND is
 $catId    = $category['id'] ?? null;
 
 // ─── Count ───────────────────────────────────────────────────────────────────
-$homeExcludeStores = db_has_column('users', 'seller_type')
-    ? '(u.seller_type != "store" AND (u.store_name IS NULL OR u.store_name = ""))'
-    : '(u.store_name IS NULL OR u.store_name = "")';
-
-$whereClauses = [listing_public_sql('l'), 'l.listing_mode != "sell"', $homeExcludeStores];
+// فید اصلی صفحهٔ اصلی همهٔ آگهی‌های عمومی را نشان می‌دهد (شامل حالت «فقط فروش» و
+// آگهی فروشگاه‌ها) تا هر آگهیِ تازه‌تأییدشده بدون فیلتر در ابتدای لیست دیده شود.
+$whereClauses = [listing_public_sql('l')];
 $params       = [];
 
 if ($search) {
@@ -633,6 +628,7 @@ render_navbar($user);
           .home-stores-card {
             width: 100%;
             height: 100%;
+            margin-right: 20px;
           }
           .home-stores-card .shop-card {
             height: 100%;
@@ -671,8 +667,15 @@ render_navbar($user);
               padding: 0.28rem 0.5rem;
             }
           }
+        /* بخش فروشگاه‌ها در دسکتاپ کمی از صفحه بیرون بزند تا کارت‌ها جا شوند. */
+        @media (min-width: 1025px) {
+          .home-stores-section {
+            width: 111%;
+            margin-right: -6%;
+          }
+        }
         </style>
-        <section class="home-listings-section home-listings-section--yellow" aria-label="فروشگاه‌ها" style="margin-top:48px">
+        <section class="home-listings-section home-listings-section--yellow home-stores-section" aria-label="فروشگاه‌ها" style="margin-top:48px">
           <div class="home-section-heading home-section-heading--large" style="width: 90%;margin-right: 5%;">
             <h2>فروشگاه‌ها</h2>
             <a href="<?= APP_URL ?>/shops" class="home-section-heading__link">

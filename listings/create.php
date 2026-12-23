@@ -182,9 +182,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif (!wizard_validate_subcategory_id($vals['subcategory_id'], (int)$vals['category_id'])) {
         $errors['subcategory_id'] = 'زیردسته انتخاب‌شده نامعتبر است';
     }
-    if (!$vals['want_category_id'] && in_array($vals['listing_mode'], ['swap', 'both'], true)) {
-        $errors['want_category_id'] = 'لطفاً دسته‌بندی درخواستی را انتخاب کنید';
-    }
     if (mb_strlen($vals['description']) < 20) $errors['description'] = 'توضیحات باید حداقل ۲۰ کاراکتر باشد';
     if (!$storeMode && !in_array($vals['listing_mode'], ['swap', 'sell', 'both'], true)) {
         $errors['listing_mode'] = 'نوع معامله را انتخاب کنید';
@@ -587,17 +584,22 @@ if ($storeMode) {
               </div>
             </div>
 
-            <p class="price-estimate-note" id="wz-sell-ai-note" style="margin:var(--wizard-gap) 0 0"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
-              <i class="bi bi-robot"></i>
-              داده‌ی قیمتی کافی برای این کالا در بازار نداریم؛ لطفاً قیمت خودتان را وارد کنید. هوش مصنوعی سواپین پس از ثبت آگهی، قیمت شما را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.
-            </p>
+            <div class="wz-info-box" id="wz-sell-ai-note"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
+              <span class="wz-info-box__icon"><i class="bi bi-info-circle"></i></span>
+              <div class="wz-info-box__body">
+                <strong class="wz-info-box__title">قیمت بازار در دسترس نیست</strong>
+                <p class="wz-info-box__text">برای این کالا داده‌ی قیمتی کافی در بازار نداریم؛ لطفاً قیمت خودتان را وارد کنید. پس از ثبت آگهی، هوش مصنوعی سواپین قیمت شما را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.</p>
+              </div>
+            </div>
 
             <div class="wizard-form-group" style="margin-top:var(--wizard-gap)">
               <label class="wizard-form-label" for="wz-sell-price">
                 قیمت فروش نقدی (تومان) <span style="color:var(--danger)">*</span>
               </label>
-              <input type="number" id="wz-sell-price" name="sell_price" class="wizard-form-input"
-                     placeholder="مثلاً ۳۲٬۰۰۰٬۰۰۰ — این مبلغ به‌صورت نقدی قابل خرید خواهد بود" min="0" step="1000"
+              <input type="text" id="wz-sell-price" class="wizard-form-input" inputmode="numeric" autocomplete="off"
+                     placeholder="مثلاً ۳۲٬۰۰۰٬۰۰۰ — این مبلغ به‌صورت نقدی قابل خرید خواهد بود"
+                     value="<?= $vals['sell_price'] > 0 ? h(number_format($vals['sell_price'])) : '' ?>">
+              <input type="hidden" id="wz-sell-price-value" name="sell_price"
                      value="<?= $vals['sell_price'] > 0 ? h((string)$vals['sell_price']) : '' ?>">
               <p class="price-estimate-note" style="margin-top: var(--wizard-gap)">
                 <i class="bi bi-bag-check"></i>
@@ -613,21 +615,11 @@ if ($storeMode) {
           <div id="wz-swap-block" style="display:none">
             <h2 class="wizard-step-title">اطلاعات کالای مورد نیاز شما</h2>
 
-            <p class="wizard-form-label" style="margin-bottom:10px">توضیحات و دسته‌بندی</p>
-            <div class="wizard-form-row">
-              <div class="wizard-form-group">
-                <label class="wizard-form-label" for="wz-want-desc">توضیحات</label>
-                <textarea name="want_description" id="wz-want-desc" class="wizard-form-textarea" rows="4"
-                          placeholder="مثلا فقط آیفون ۱۵ پرو تمیز با سلامت باتری بالای ۹۰ درصد…"><?= h($vals['want_description']) ?></textarea>
-              </div>
-
-              <div class="wizard-form-group">
-                <label class="wizard-form-label">دسته‌بندی <span style="color:var(--danger)">*</span></label>
-                <?= render_wizard_category_picker((int)($vals['want_category_id'] ?? 0), true, 'want_category_id', 'want-cat-pick') ?>
-                <?php if (isset($errors['want_category_id'])): ?>
-                <div class="invalid-feedback" style="display:block"><?= h($errors['want_category_id']) ?></div>
-                <?php endif; ?>
-              </div>
+            <p class="wizard-form-label" style="margin-bottom:10px">توضیحات کالای مورد معامله</p>
+            <div class="wizard-form-group">
+              <label class="wizard-form-label" for="wz-want-desc">توضیحات</label>
+              <textarea name="want_description" id="wz-want-desc" class="wizard-form-textarea" rows="4"
+                        placeholder="مثلا فقط آیفون ۱۵ پرو تمیز با سلامت باتری بالای ۹۰ درصد…"><?= h($vals['want_description']) ?></textarea>
             </div>
 
             <div class="price-estimate-card" id="wz-swap-ai-card"<?= $suggestedValue > 0 ? '' : ' hidden' ?>>
@@ -641,10 +633,13 @@ if ($storeMode) {
                      value="<?= $suggestedValue > 0 ? h(number_format($suggestedValue)) : '' ?>" readonly>
             </div>
 
-            <p class="price-estimate-note" id="wz-swap-ai-note" style="margin:var(--wizard-gap) 0 0"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
-              <i class="bi bi-robot"></i>
-              داده‌ی قیمتی کافی برای این کالا در بازار نداریم؛ می‌توانید قیمت دلخواه خود را وارد کنید. هوش مصنوعی سواپین پس از ثبت آگهی، قیمت را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.
-            </p>
+            <div class="wz-info-box" id="wz-swap-ai-note"<?= $suggestedValue > 0 ? ' hidden' : '' ?>>
+              <span class="wz-info-box__icon"><i class="bi bi-info-circle"></i></span>
+              <div class="wz-info-box__body">
+                <strong class="wz-info-box__title">قیمت بازار در دسترس نیست</strong>
+                <p class="wz-info-box__text">برای این کالا داده‌ی قیمتی کافی در بازار نداریم؛ می‌توانید قیمت دلخواه خود را وارد کنید. پس از ثبت آگهی، هوش مصنوعی سواپین قیمت را نسبت به بازار رصد می‌کند و در صورت نیاز قیمت جایگزین پیشنهاد می‌دهد.</p>
+              </div>
+            </div>
 
             <div class="wizard-form-group" style="margin-top:var(--wizard-gap)">
               <label class="wizard-form-label" for="wz-custom-price">
@@ -724,11 +719,6 @@ if ($storeMode) {
             <div class="review-section" id="wz-review-sell-section">
               <p class="review-label"><i class="bi bi-cash-coin"></i> قیمت فروش</p>
               <p class="review-value" id="wz-review-sell-price"></p>
-            </div>
-
-            <div class="review-section" id="wz-review-wantcat-section">
-              <p class="review-label"><i class="bi bi-arrow-left-right"></i> دسته‌بندی کالای موردنظر</p>
-              <p class="review-value" id="wz-review-want-cat"></p>
             </div>
 
             <div class="review-section review-section--full" id="wz-review-wantdesc-section">
@@ -949,6 +939,10 @@ function renderCategoryDetails() {
         o.value = f.options[v];
         list.appendChild(o);
       });
+      // گزینه «سایر» در انتهای فهرست برای مواردی که در لیست نیستند.
+      const otherOpt = document.createElement('option');
+      otherOpt.value = 'سایر';
+      list.appendChild(otherOpt);
       group.appendChild(list);
     } else if (f.type === 'select') {
       input = document.createElement('select');
@@ -963,6 +957,10 @@ function renderCategoryDetails() {
         o.textContent = f.options[v];
         input.appendChild(o);
       });
+      const otherOpt = document.createElement('option');
+      otherOpt.value = 'سایر';
+      otherOpt.textContent = 'سایر';
+      input.appendChild(otherOpt);
     } else {
       input = document.createElement('input');
       input.type = (f.type === 'number') ? 'number' : 'text';
@@ -1272,7 +1270,17 @@ function initPriceInputs() {
   const selectedHiddenInput = document.getElementById('wz-estimated-value');
   const suggestedHiddenInput = document.getElementById('wz-suggested-value');
   const sellInput = document.getElementById('wz-sell-price');
+  const sellHiddenInput = document.getElementById('wz-sell-price-value');
   const useSuggestedBtn = document.getElementById('wz-use-suggested');
+
+  // قیمت فروش: نمایش با جداکننده سه‌رقمی و ذخیرهٔ مقدار خام در فیلد مخفی.
+  const formatSellPrice = () => {
+    if (!sellInput) return;
+    const raw = sellInput.value.replace(/[^\d]/g, '');
+    sellInput.value = raw ? Number(raw).toLocaleString('en-US') : '';
+    if (sellHiddenInput) sellHiddenInput.value = raw;
+    updateButtons();
+  };
 
   if (customInput && customHiddenInput && selectedHiddenInput && suggestedHiddenInput) {
     const syncPriceValue = () => {
@@ -1287,14 +1295,16 @@ function initPriceInputs() {
   }
 
   if (sellInput) {
-    sellInput.addEventListener('input', updateButtons);
+    sellInput.addEventListener('input', formatSellPrice);
   }
 
   if (useSuggestedBtn && suggestedHiddenInput) {
     useSuggestedBtn.addEventListener('click', () => {
       const value = suggestedHiddenInput.value;
       if (value && sellInput) {
-        sellInput.value = value;
+        const raw = String(value).replace(/[^\d]/g, '');
+        sellInput.value = raw ? Number(raw).toLocaleString('en-US') : '';
+        if (sellHiddenInput) sellHiddenInput.value = raw;
         updateButtons();
       }
     });
@@ -1388,8 +1398,10 @@ function runWizardAiPricing() {
     showAiCards(true);
     // پیش‌پر کردن قیمت فروش در صورت خالی بودن
     const sellInput = document.getElementById('wz-sell-price');
+    const sellHiddenInput = document.getElementById('wz-sell-price-value');
     if (sellInput && !String(sellInput.value || '').trim()) {
-      sellInput.value = String(value);
+      sellInput.value = Number(value).toLocaleString('en-US');
+      if (sellHiddenInput) sellHiddenInput.value = String(value);
       updateButtons();
     }
   }).catch(() => {
@@ -1927,12 +1939,8 @@ function collectStepErrors() {
       const needSwap = (mode === 'swap' || mode === 'both');
       if (needSell) {
         const sp = document.getElementById('wz-sell-price');
-        if (!sp || !(parseFloat(sp.value || '0') > 0)) add(sp, 'قیمت فروش را وارد کنید.');
-      }
-      if (needSwap) {
-        const wt = document.getElementById('want-cat-pick-trigger');
-        const wantCatId = document.getElementById('want-cat-pick-hidden')?.value || '';
-        if (!wantCatId) add(wt, 'دسته‌بندی کالای موردنظر را انتخاب کنید.', wt && wt.closest('.wizard-form-group'));
+        const spRaw = String(document.getElementById('wz-sell-price-value')?.value || '').replace(/[^\d]/g, '');
+        if (!sp || !(parseInt(spRaw || '0', 10) > 0)) add(sp, 'قیمت فروش را وارد کنید.');
       }
       break;
     }
@@ -2107,25 +2115,16 @@ function populateReview() {
   const sellSection = document.getElementById('wz-review-sell-section');
   sellSection.style.display = needSell ? '' : 'none';
   if (needSell) {
-    const sellVal = document.getElementById('wz-sell-price')?.value || '0';
+    const sellVal = String(document.getElementById('wz-sell-price-value')?.value || '0').replace(/[^\d]/g, '');
     document.getElementById('wz-review-sell-price').textContent =
       new Intl.NumberFormat('fa-IR').format(parseInt(sellVal || '0', 10)) + ' تومان';
   }
 
   // کالای موردنظر
-  const wantCatLabel = document.getElementById('want-cat-pick-label');
-  const wantCatHidden = document.getElementById('want-cat-pick-hidden');
-  const wantCatSection = document.getElementById('wz-review-wantcat-section');
   const wantDescSection = document.getElementById('wz-review-wantdesc-section');
   const wantDesc = document.getElementById('wz-want-desc')?.value || '';
-  wantCatSection.style.display = needSwap ? '' : 'none';
   wantDescSection.style.display = needSwap ? '' : 'none';
   if (needSwap) {
-    document.getElementById('wz-review-want-cat').textContent =
-      (wantCatHidden?.value && wantCatLabel?.textContent
-        && !wantCatLabel.textContent.includes('انتخاب دسته‌بندی'))
-        ? wantCatLabel.textContent
-        : 'انتخاب نشده';
     const wantDescEl = document.getElementById('wz-review-want-desc');
     if (wantDescEl) wantDescEl.textContent = wantDesc || 'نوشته نشده';
   }

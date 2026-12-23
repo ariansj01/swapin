@@ -17,7 +17,9 @@
  *     ۶) API خطا/Timeout می‌دهد.
  *     ۷) داده‌ی خارجی هم کافی نیست.
  *     ۸) هر سه دسته (Digital/Vehicle/RealEstate) جداگانه.
- *   ج) معماری: قرارداد Adapter + Cache + Rate Limit.
+ *     ۹) چندمنبعه‌ی پله‌ای: دیوار ناکافی ⇒ شیپور؛ توقف پس از کفایت.
+ *    ۱۰) توقف زودهنگام: دیوار کافی ⇒ شیپور فراخوانی نمی‌شود.
+ *   ج) معماری: قرارداد Adapter (دیوار + شیپور) + Cache + Rate Limit.
  *
  * اصول ایمنی:
  *   - هیچ نوشتنی روی DB (این ابزار به DB وصل نمی‌شود).
@@ -444,6 +446,58 @@ t_assert("املاک: درخواست خارجی ارسال شد", $outR['externa
 t_assert("املاک: بدون ماژول نرمال‌سازی، هیچ آیتمی پذیرفته نشد", $outR['external']['accepted'] === 0, 'acc=' . $outR['external']['accepted']);
 t_assert("املاک: وضعیت محافظه‌کارانه (بدون قیمت ساختگی)", $outR['status'] !== 'sufficient', 'status=' . $outR['status']);
 
+// ب-۹) چندمنبعه‌ی پله‌ای: اول دیوار ناکافی ⇒ سپس شیپور؛ توقف پس از رسیدن به کفایت
+t_case('9', 'چندمنبعه‌ی پله‌ای: دیوار ناکافی ⇒ شیپور (توقف پس از کفایت)');
+$seqSources = [
+    ['adapter' => 'barchin',  'actor' => 'divar-scraper',    'source' => 'divar'],
+    ['adapter' => 'sheypoor', 'actor' => 'sheypoor-scraper', 'source' => 'sheypoor'],
+];
+$seqSheypoorItems = [];
+for ($i = 0; $i < 7; $i++) {
+    $seqSheypoorItems[] = sx_ext_item(['ad_id' => 'sh-' . $i, 'title' => 'آیفون 13 پرو مکس 256 گیگ', 'price' => 98000000 + $i * 300000]);
+}
+$callsSeq    = 0;
+$sourcesSeen = [];
+$fetcherSeq  = static function (array $request, array $fetchOpts) use ($seqSheypoorItems, &$callsSeq, &$sourcesSeen): array {
+    $callsSeq++;
+    $src = (string) ($fetchOpts['source'] ?? '');
+    $sourcesSeen[] = $src;
+    if ($src === 'divar') {
+        // دیوار: یک نمونه ⇒ ناکافی؛ باید به منبع بعدی برود.
+        return [
+            'ok' => true, 'error' => '', 'run_status' => 'done',
+            'items' => [sx_ext_item(['ad_id' => 'dv-only', 'title' => 'آیفون 13 پرو مکس 256 گیگ', 'price' => 99000000])],
+        ];
+    }
+    return ['ok' => true, 'error' => '', 'items' => $seqSheypoorItems, 'run_status' => 'done'];
+};
+$outSeq = estimate_external_run(
+    sx_retriever_output($qDigital, [], ['insufficient_reason' => 'no_candidates']),
+    array_merge($baseOpts, ['sources' => $seqSources, 'fetcher' => $fetcherSeq])
+);
+t_assert("هر دو منبع به‌ترتیب فراخوانی شدند", $callsSeq === 2, 'calls=' . $callsSeq);
+t_assert("ترتیب منابع: دیوار سپس شیپور", $sourcesSeen === ['divar', 'sheypoor'], 'seen=' . implode(',', $sourcesSeen));
+t_assert("external_requests = ۲", $outSeq['external_requests'] === 2, 'req=' . $outSeq['external_requests']);
+t_assert("منبع دوم در خروجی ثبت شد", ($outSeq['sources'][1]['source'] ?? '') === 'sheypoor', 'srcs=' . implode(',', array_column($outSeq['sources'], 'source')));
+t_assert("پس از کفایت، زنجیره متوقف شد", $outSeq['status'] === 'sufficient', 'status=' . $outSeq['status']);
+
+// ب-۱۰) توقف زودهنگام: دیوار به‌تنهایی کافی ⇒ شیپور فراخوانی نمی‌شود
+t_case('10', 'توقف زودهنگام: دیوار کافی ⇒ شیپور فراخوانی نمی‌شود');
+$callsEarly    = 0;
+$sourcesEarly  = [];
+$fetcherEarly  = static function (array $request, array $fetchOpts) use ($validItems, &$callsEarly, &$sourcesEarly): array {
+    $callsEarly++;
+    $sourcesEarly[] = (string) ($fetchOpts['source'] ?? '');
+    return ['ok' => true, 'error' => '', 'items' => $validItems, 'run_status' => 'done'];
+};
+$outEarly = estimate_external_run(
+    sx_retriever_output($qDigital, [], ['insufficient_reason' => 'no_candidates']),
+    array_merge($baseOpts, ['sources' => $seqSources, 'fetcher' => $fetcherEarly])
+);
+t_assert("فقط دیوار فراخوانی شد", $callsEarly === 1, 'calls=' . $callsEarly);
+t_assert("شیپور فراخوانی نشد", $sourcesEarly === ['divar'], 'seen=' . implode(',', $sourcesEarly));
+t_assert("external_requests = ۱", $outEarly['external_requests'] === 1, 'req=' . $outEarly['external_requests']);
+
 // ═══════════════════════ بخش ج — معماری · Cache · Rate Limit ═══════════════════════
 
 echo PHP_EOL . $line . PHP_EOL;
@@ -458,6 +512,12 @@ $manifest = estimate_adapter_load('barchin');
 $errors = estimate_adapter_validate('barchin', $manifest);
 t_assert("manifest برچین با قرارداد می‌خواند", $errors === [], 'errors=' . implode(' | ', $errors));
 t_assert("map_item ∈ manifest", is_callable($manifest['map_item'] ?? null));
+
+// ج-۱-ب) آداپتر شیپور (منبع دوم) هم با قرارداد می‌خواند
+t_assert("آداپتر sheypoor ثبت شده", in_array('sheypoor', $supported, true), 'supported=' . implode(',', $supported));
+$shManifest = estimate_adapter_load('sheypoor');
+$shErrors = estimate_adapter_validate('sheypoor', $shManifest);
+t_assert("manifest شیپور با قرارداد می‌خواند", $shErrors === [], 'errors=' . implode(' | ', $shErrors));
 
 // ج-۲) Map آیتم خام دیوار → شکل مشترک
 t_case('C2', 'نگاشت آیتم خام دیوار (map_item)');
@@ -502,6 +562,19 @@ t_assert("درخواست محدود شد (rate_window_exceeded)", ($outRl['exter
 t_assert("Fetcher فراخوانی نشد", $callsRl === 0, 'calls=' . $callsRl);
 t_assert("وضعیت محافظه‌کارانه", $outRl['status'] !== 'sufficient', 'status=' . $outRl['status']);
 
+// ج-۵) نگاشت دسته‌ی اختصاصی هر منبع (دیوار: mobile-phones · شیپور: mobile-tablet)
+t_case('C5', 'نگاشت دسته‌ی اختصاصی منابع');
+$srcs = estimate_external_sources();
+t_assert("ترتیب منابع: divar سپس sheypoor", array_column($srcs, 'source') === ['divar', 'sheypoor'], 'srcs=' . implode(',', array_column($srcs, 'source')));
+$ctxDivar = estimate_external_build_ctx(sx_retriever_output($qDigital, []), 'digital', ['source' => 'divar']);
+t_assert("دیوار: category_slug = mobile-phones", ($ctxDivar['category_slug'] ?? '') === 'mobile-phones', 'slug=' . ($ctxDivar['category_slug'] ?? 'n/a'));
+$sheypoorDef = $srcs[1] ?? [];
+$ctxSh = estimate_external_build_ctx(sx_retriever_output($qDigital, []), 'digital', [
+    'source'       => 'sheypoor',
+    'category_map' => (array) ($sheypoorDef['category_map'] ?? []),
+]);
+t_assert("شیپور: category_slug = mobile-tablet", ($ctxSh['category_slug'] ?? '') === 'mobile-tablet', 'slug=' . ($ctxSh['category_slug'] ?? 'n/a'));
+
 // ─────────────────────────── خلاصه ─────────────────────────────────────────
 echo PHP_EOL . $dash . PHP_EOL;
 printf("خلاصه: %d موفق، %d ناموفق%s", $GLOBALS['__tests']['passed'], $GLOBALS['__tests']['failed'], PHP_EOL);
@@ -531,6 +604,10 @@ if ($jsonPath !== '') {
             's8_digital_accepted'                      => $outD['external']['accepted'],
             's8_vehicle_accepted'                      => $outV['external']['accepted'],
             's8_real_estate_accepted'                  => $outR['external']['accepted'],
+            's9_sequential_requests'                   => $outSeq['external_requests'],
+            's9_sequential_sources'                    => array_column($outSeq['sources'], 'source'),
+            's9_sequential_status'                     => $outSeq['status'],
+            's10_early_stop_requests'                  => $outEarly['external_requests'],
         ],
     ];
     $ok = @file_put_contents($jsonPath, json_encode($report, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));

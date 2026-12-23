@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render_head('ثبت نیاز جدید (ISO)', 'ثبت چیزی که دنبالش هستید در ' . APP_NAME, [
+render_head('ثبت نیاز جدید', 'ثبت چیزی که دنبالش هستید در ' . APP_NAME, [
     'robots' => 'noindex, nofollow',
 ]);
 render_panel_styles();
@@ -97,7 +97,7 @@ window.wizardGoTo = window.wizardGoTo || function (n) {
 
 <?php render_user_panel_open($user, 'iso'); ?>
 <div class="dash-panel">
-  <?php render_panel_page_header('ثبت نیاز جدید', 'معمولاً ۳ تا ۵ دقیقه طول می‌کشد', APP_URL . '/iso', 'بازگشت به لیست ISO'); ?>
+  <?php render_panel_page_header('ثبت نیاز جدید', 'معمولاً ۳ تا ۵ دقیقه طول می‌کشد', APP_URL . '/iso', 'بازگشت به لیست نیازها'); ?>
 
   <div class="card" style="max-width:760px;margin:0 auto 32px">
     <div class="card-header"><h3 style="margin:0;font-size:1rem"><i class="bi bi-search-heart" style="color:var(--accent)"></i> چی دنبالش می‌گردی؟</h3></div>
@@ -108,7 +108,7 @@ window.wizardGoTo = window.wizardGoTo || function (n) {
         <!-- Step 1: Listing -->
         <fieldset class="wizard-step" data-step="1">
           <legend><span>۱</span> انتخاب کالایی که داری</legend>
-          <div class="fs-sm" style="color:var(--text-muted);margin-bottom:var(--sp-4)">ISO شما به این آگهی وصل می‌شود: «من [کالای شما] را دارم و در ازای آن [نیاز شما] را می‌پذیریم.»</div>
+          <div class="fs-sm" style="color:var(--text-muted);margin-bottom:var(--sp-4)">این نیاز به آگهی انتخاب‌شده وصل می‌شود؛ یعنی می‌خواهید کالای انتخابی‌تان را با کالایی که همین‌جا تعیین می‌کنید معاوضه کنید.</div>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-3)">
           <?php foreach ($myActiveListings as $l): ?>
             <label class="radio-card<?= $vals['listing_id'] === (int)$l['id'] ? ' is-checked' : '' ?>">
@@ -145,7 +145,7 @@ window.wizardGoTo = window.wizardGoTo || function (n) {
             <label class="form-label">عنوان چیزی که دنبالش هستید *</label>
             <input type="text" name="title" class="form-control" value="<?= h($vals['title']) ?>" placeholder="مثلاً: دوچرخه کوهستان سایز ۲۶" required minlength="3" maxlength="191">
             <?php if (!empty($errors['title'])): ?><div class="form-error" style="color:var(--danger);font-size:.85rem;margin-top:6px"><i class="bi bi-exclamation-circle"></i> <?= h($errors['title']) ?></div><?php endif; ?>
-            <div class="form-hint" style="font-size:.78rem;color:var(--text-muted);margin-top:6px">هرچه عنوان دقیق‌تر باشد، تطابق‌های بهتری دریافت می‌کنید.</div>
+            <div class="form-hint" style="font-size:.78rem;color:var(--text-muted);margin-top:6px">هرچه عنوان دقیق‌تر باشد، پیشنهادهای بهتری دریافت می‌کنید.</div>
           </div>
           <div class="form-group">
             <label class="form-label">توضیحات بیشتر (اختیاری)</label>
@@ -187,7 +187,7 @@ window.wizardGoTo = window.wizardGoTo || function (n) {
 
           <div style="display:flex;justify-content:space-between;margin-top:var(--sp-4);gap:var(--sp-2);flex-wrap:wrap">
             <button type="button" class="btn btn-outline" onclick="wizardGoTo(2)"><i class="bi bi-arrow-right"></i> بازگشت</button>
-            <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> ثبت و پیدا کردن تطابق</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check2-circle"></i> ثبت و پیدا کردن پیشنهادها</button>
           </div>
         </fieldset>
       </form>

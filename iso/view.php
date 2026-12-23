@@ -72,7 +72,7 @@ $good      = array_filter($matches, fn($m) => (int)$m['score'] >= 60 && (int)$m[
 $possible  = array_filter($matches, fn($m) => (int)$m['score'] >= 40 && (int)$m['score'] < 60);
 $weak      = array_filter($matches, fn($m) => (int)$m['score'] < 40);
 
-render_head('تطابق‌های ISO: ' . $iso['title'], 'تطابق‌های پیدا شده برای نیاز شما در ' . APP_NAME, [
+render_head('پیشنهادهای معاوضه: ' . $iso['title'], 'پیشنهادهای پیدا شده برای نیاز شما در ' . APP_NAME, [
     'robots' => 'noindex, nofollow',
 ]);
 render_panel_styles();
@@ -81,26 +81,26 @@ render_navbar($user);
 
 <?php if ($msg === 'matches_updated'): ?>
 <div class="alert alert-success" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-stars"></i> تطابق‌ها به‌روز شد.</div>
+  <div class="container"><i class="bi bi-stars"></i> پیشنهادهای معاوضه به‌روز شد.</div>
 </div>
 <?php elseif ($msg === 'rejected'): ?>
 <div class="alert alert-info" style="border-radius:0;border-left:0;border-right:0">
-  <div class="container"><i class="bi bi-x-circle"></i> این تطابق رد شد و دیگر نمایش داده نمی‌شود.</div>
+  <div class="container"><i class="bi bi-x-circle"></i> این پیشنهاد رد شد و دیگر نمایش داده نمی‌شود.</div>
 </div>
 <?php endif; ?>
 
 <?php render_user_panel_open($user, 'iso'); ?>
 <div class="dash-panel">
-  <?php render_panel_page_header('تطابق‌های پیدا شده', 'بر اساس ISO: ' . $iso['title'], APP_URL . '/iso', 'بازگشت به لیست ISO'); ?>
+  <?php render_panel_page_header('پیشنهادهای معاوضه', 'برای نیاز: ' . $iso['title'], APP_URL . '/iso', 'بازگشت به لیست نیازها'); ?>
 
   <div class="dash-page-head__actions" style="justify-content:flex-end;margin-bottom:24px;display:flex;gap:.5rem;flex-wrap:wrap">
     <form method="post" style="display:inline">
       <?= csrf_input() ?>
       <input type="hidden" name="action" value="regenerate_matches">
       <input type="hidden" name="iso_id" value="<?= (int)$id ?>">
-      <button type="submit" class="btn btn-outline btn-sm"><i class="bi bi-arrow-clockwise"></i> بروزرسانی تطابق‌ها</button>
+      <button type="submit" class="btn btn-outline btn-sm"><i class="bi bi-arrow-clockwise"></i> به‌روزرسانی پیشنهادها</button>
     </form>
-    <a href="<?= APP_URL ?>/iso/edit?id=<?= (int)$id ?>" class="btn btn-outline btn-sm"><i class="bi bi-pencil"></i> ویرایش ISO</a>
+    <a href="<?= APP_URL ?>/iso/edit?id=<?= (int)$id ?>" class="btn btn-outline btn-sm"><i class="bi bi-pencil"></i> ویرایش نیاز</a>
   </div>
 
   <!-- ISO Summary -->
@@ -133,8 +133,8 @@ render_navbar($user);
         <div class="fs-sm" style="color:var(--text-muted)"><?= h($iso['description']) ?></div>
         <?php endif; ?>
         <div style="display:flex;gap:var(--sp-4);margin-top:var(--sp-3);flex-wrap:wrap">
-          <div><span style="font-weight:700;font-size:1.1rem;color:var(--primary)"><?= fmt_num(count($matches)) ?></span><span class="fs-sm" style="color:var(--text-muted);margin-inline-start:6px">تطابق پیدا شده</span></div>
-          <div><span style="font-weight:700;font-size:1.1rem;color:var(--accent)"><?= fmt_num(count($excellent) + count($good)) ?></span><span class="fs-sm" style="color:var(--text-muted);margin-inline-start:6px">تطابق خوب و عالی</span></div>
+          <div><span style="font-weight:700;font-size:1.1rem;color:var(--primary)"><?= fmt_num(count($matches)) ?></span><span class="fs-sm" style="color:var(--text-muted);margin-inline-start:6px">پیشنهاد پیدا شده</span></div>
+          <div><span style="font-weight:700;font-size:1.1rem;color:var(--accent)"><?= fmt_num(count($excellent) + count($good)) ?></span><span class="fs-sm" style="color:var(--text-muted);margin-inline-start:6px">پیشنهاد خوب و عالی</span></div>
         </div>
       </div>
     </div>
@@ -144,9 +144,9 @@ render_navbar($user);
   <div class="card mb-6">
     <div class="card-body" style="padding:var(--sp-8);text-align:center">
       <i class="bi bi-search" style="font-size:3rem;color:var(--text-muted);opacity:.3"></i>
-      <h3 style="margin:var(--sp-4) 0 var(--sp-2)">هنوز تطابقی پیدا نشده</h3>
+      <h3 style="margin:var(--sp-4) 0 var(--sp-2)">هنوز پیشنهادی پیدا نشده</h3>
       <p style="color:var(--text-muted);max-width:520px;margin:0 auto var(--sp-5)">
-        سیستم دائماً در حال جستجو است. می‌توانید عنوان ISO را دقیق‌تر کنید یا صبر کنید تا آگهی‌های جدید ثبت شوند.
+        سیستم دائماً در حال جستجو است. می‌توانید عنوان نیاز را دقیق‌تر کنید یا صبر کنید تا آگهی‌های جدید ثبت شوند.
       </p>
       <div style="display:flex;gap:var(--sp-2);justify-content:center;flex-wrap:wrap">
         <form method="post" style="display:inline">
@@ -155,20 +155,20 @@ render_navbar($user);
           <input type="hidden" name="iso_id" value="<?= (int)$id ?>">
           <button type="submit" class="btn btn-primary"><i class="bi bi-arrow-clockwise"></i> جستجوی مجدد</button>
         </form>
-        <a href="<?= APP_URL ?>/iso/edit?id=<?= (int)$id ?>" class="btn btn-outline">ویرایش ISO</a>
+        <a href="<?= APP_URL ?>/iso/edit?id=<?= (int)$id ?>" class="btn btn-outline">ویرایش نیاز</a>
       </div>
     </div>
   </div>
   <?php else: ?>
 
   <?php foreach ([
-      ['عالی', 'success', $excellent, '80 تا ۱۰۰٪ تطابق'],
-      ['خوب', 'primary', $good,      '6۰ تا ۷۹٪ تطابق'],
-      ['احتمالی', 'warning', $possible, '۴۰ تا ۵۹٪ تطابق'],
+      ['عالی', 'success', $excellent, '۸۰ تا ۱۰۰٪ شباهت'],
+      ['خوب', 'primary', $good,      '۶۰ تا ۷۹٪ شباهت'],
+      ['احتمالی', 'warning', $possible, '۴۰ تا ۵۹٪ شباهت'],
   ] as [$label, $color, $list, $subtitle]): if (empty($list)) continue; ?>
   <div class="dash-panel-card mb-6">
     <div class="dash-panel-card__head">
-      <h3><i class="bi bi-lightning-charge" style="color:var(--<?= $color ?>)"></i> تطابق‌های <?= $label ?></h3>
+      <h3><i class="bi bi-lightning-charge" style="color:var(--<?= $color ?>)"></i> پیشنهادهای <?= $label ?></h3>
       <span class="badge badge-<?= $color ?> fs-xs"><?= $subtitle ?></span>
     </div>
     <div style="padding:14px 18px">
@@ -219,7 +219,7 @@ render_navbar($user);
                   <i class="bi bi-hand-thumbs-up"></i> پیشنهاد معاوضه
                 </button>
               </form>
-              <form method="post" style="display:inline" onsubmit="return confirm('این تطابق رد شود؟')">
+              <form method="post" style="display:inline" onsubmit="return confirm('این پیشنهاد رد شود؟')">
                 <?= csrf_input() ?>
                 <input type="hidden" name="action" value="reject">
                 <input type="hidden" name="listing_id" value="<?= (int)$m['listing_id'] ?>">
@@ -237,7 +237,7 @@ render_navbar($user);
   <?php if (!empty($weak)): ?>
   <details class="dash-panel-card mb-6" style="padding:0">
     <summary class="dash-panel-card__head" style="cursor:pointer;user-select:none">
-      <h3 style="display:flex;align-items:center;gap:var(--sp-2)"><i class="bi bi-dash-circle" style="color:var(--text-muted)"></i> تطابق‌های ضعیف (کمتر از ۴۰٪)</h3>
+      <h3 style="display:flex;align-items:center;gap:var(--sp-2)"><i class="bi bi-dash-circle" style="color:var(--text-muted)"></i> پیشنهادهای ضعیف (کمتر از ۴۰٪)</h3>
       <span class="badge fs-xs"><?= fmt_num(count($weak)) ?> مورد</span>
     </summary>
     <div style="padding:14px 18px">

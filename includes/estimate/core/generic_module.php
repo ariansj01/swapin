@@ -311,6 +311,7 @@ if (!function_exists('estimate_generic_normalize')) {
 
         $brand = null;
         $model = null;
+        $brandModel = null;
         $city  = null;
         $condAttr = null;
         $features = [];
@@ -348,6 +349,8 @@ if (!function_exists('estimate_generic_normalize')) {
                 $brand = (string) $casted;
             } elseif ($field === 'model' && $model === null) {
                 $model = (string) $casted;
+            } elseif ($field === 'brand_model' && $brandModel === null) {
+                $brandModel = (string) $casted;
             } elseif ($field === 'city' && $city === null) {
                 $city = (string) $casted;
             } elseif ($field === 'condition' && $condAttr === null) {
@@ -359,6 +362,19 @@ if (!function_exists('estimate_generic_normalize')) {
         }
         if ($city === null && isset($row['city']) && $row['city'] !== '') {
             $city = (string) $row['city'];
+        }
+
+        // کلید ترکیبی «برند و مدل» (دیوار): طبق قرارداد پروژه (catalog.php) توکن اول = برند و
+        // بقیه = مدل. اگر برند/مدل جدا آمده باشند، همان‌ها اولویت دارند.
+        if ($brandModel !== null) {
+            $sp = preg_split('/\s+/u', trim($brandModel), 2);
+            $first = trim((string) ($sp[0] ?? ''));
+            if ($brand === null && $first !== '') {
+                $brand = $first;
+            }
+            if ($model === null && isset($sp[1]) && trim((string) $sp[1]) !== '') {
+                $model = trim((string) $sp[1]);
+            }
         }
 
         $brandMap = (array) estimate_generic_cfg($subcategory, 'brand_canonical', []);

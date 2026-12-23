@@ -389,8 +389,10 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
 
 /* CTA */
 .lc-cta {
-  /* padding-top: 4px; */
-  /* margin-top: auto; */
+  /* چسبیدن دکمه به پایین کارت تا کارت‌های بدون «مبادله با...» (فقط فروش)
+     هم‌تراز با بقیه کارت‌های همان ردیف بمانند. */
+  margin-top: auto;
+  padding-top: 4px;
 }
 .lc-btn {
   display: flex;

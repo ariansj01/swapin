@@ -1474,12 +1474,14 @@ render_user_panel_open($user, 'trades');
               <?php if ($mtMyDiff > 0 && !$mtMyDiffPaid): ?>
               <div class="trade-room__action">
                 <h4>اقدام شما</h4>
-                <p>شما باید مبلغ <strong><?= fmt_credit($mtMyDiff) ?></strong> را برای ادامه معامله پرداخت کنید.</p>
-                <form method="POST">
-                  <?= csrf_field() ?>
-                  <input type="hidden" name="action" value="mt_pay_diff">
-                  <button type="submit" class="btn btn-accent w-100">پرداخت اختلاف قیمت</button>
-                </form>
+                <div style="display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap">
+                  <p style="margin:0">شما باید مبلغ <strong><?= fmt_credit($mtMyDiff) ?></strong> را برای ادامه معامله پرداخت کنید.</p>
+                  <form method="POST" style="margin:0">
+                    <?= csrf_field() ?>
+                    <input type="hidden" name="action" value="mt_pay_diff">
+                    <button type="submit" class="btn btn-accent btn-sm">پرداخت اختلاف قیمت</button>
+                  </form>
+                </div>
               </div>
               <?php endif; ?>
             </div>
@@ -1777,12 +1779,14 @@ render_user_panel_open($user, 'trades');
             <?php if ($amountToPay > 0 && $iOwe && !$trade['diff_paid']): ?>
             <div class="trade-room__action">
               <h4>اقدام شما</h4>
-              <p>مبلغ قابل پرداخت: <strong><?= fmt_credit($amountToPay) ?></strong></p>
-              <form method="POST">
-                <?= csrf_field() ?>
-                <input type="hidden" name="action" value="pay_diff">
-                <button type="submit" class="btn btn-accent w-100">پرداخت اختلاف قیمت</button>
-              </form>
+              <div style="display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap">
+                <p style="margin:0">مبلغ قابل پرداخت: <strong><?= fmt_credit($amountToPay) ?></strong></p>
+                <form method="POST" style="margin:0">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="action" value="pay_diff">
+                  <button type="submit" class="btn btn-accent btn-sm">پرداخت اختلاف قیمت</button>
+                </form>
+              </div>
             </div>
             <?php endif; ?>
           </div>

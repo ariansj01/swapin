@@ -1003,15 +1003,45 @@ function initAutoDismissAlerts() {
 
 /* ── Smooth scroll to anchor ────────────────────────────────────────────── */
 function initSmoothAnchors() {
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
+  // استخراج لنگر برای لینک‌های نسبی (#id) و مطلق به همین صفحه (/{path}#id)
+  const resolveSamePageHash = (href) => {
+    const hashIndex = href.indexOf('#');
+    if (hashIndex === -1) return null;
+    const hash = href.slice(hashIndex);
+    if (hash.length < 2) return null;
+    const before = href.slice(0, hashIndex);
+    if (before === '') return hash;
+    try {
+      const u = new URL(before, location.href);
+      if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search) {
+        return hash;
+      }
+    } catch (err) { /* آدرس نامعتبر */ }
+    return null;
+  };
+
+  document.querySelectorAll('a[href*="#"]').forEach(link => {
+    const hash = resolveSamePageHash(link.getAttribute('href') || '');
+    if (!hash) return;
     link.addEventListener('click', e => {
-      const target = document.querySelector(link.getAttribute('href'));
+      const target = document.querySelector(hash);
       if (target) {
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', hash);
       }
     });
   });
+
+  // اگر صفحه با لنگر باز شود، به همان بخش اسکرول کن (پس از پایان چیدمان).
+  if (location.hash && location.hash.length > 1) {
+    const target = document.querySelector(location.hash);
+    if (target) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      });
+    }
+  }
 }
 
 /* ── Sticky navbar shadow on scroll ────────────────────────────────────── */
@@ -2652,6 +2682,9 @@ function initScrollReset() {
   };
 
   const restoreTop = () => {
+    // اگر آدرس لنگر دارد (#section)، موقعیت نباید به بالای صفحه برگردد؛
+    // باید به همان سکشن برود تا منوی «سواپین چگونه کار می‌کند» درست کار کند.
+    if (location.hash && location.hash.length > 1) return;
     window.requestAnimationFrame(() => {
       resetToTop();
       window.requestAnimationFrame(resetToTop);
