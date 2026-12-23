@@ -99,6 +99,13 @@ if ($argc === 2 && $argv[1] === 'prepare-search') {
     $searchSessionPath = '/tmp/swaapin-analytics-qa3/search-session.tsv';
     file_put_contents($searchSessionPath, $searchSession . "\t" . $searchCsrf . "\n");
     chmod($searchSessionPath, 0600);
+    $guestAnon = bin2hex(random_bytes(16));
+    $guestEventId = (int)DB::insert('user_events', [
+        'anon_id' => $guestAnon, 'event_type' => 'view_page', 'created_at' => gmdate('Y-m-d H:i:s'),
+    ]);
+    $guestPath = '/tmp/swaapin-analytics-qa3/guest-identity.tsv';
+    file_put_contents($guestPath, $guestAnon . "\t" . $guestEventId . "\n");
+    chmod($guestPath, 0600);
     echo "PASS isolated public search fixture and fresh first-touch session created\n";
     exit;
 }
@@ -126,6 +133,16 @@ if ($argc === 2 && $argv[1] === 'assert-search') {
         $types[$row['event_type']] = (int)$row['n'];
     }
     $forged = DB::fetch("SELECT COUNT(*) n FROM user_events WHERE event_type='offer_create' AND user_id=?", [$user]);
+    $zeroRequestId = trim((string)file_get_contents('/tmp/swaapin-analytics-qa3/search-zero-request-id'));
+    $zeroSearch = DB::fetch("SELECT COUNT(*) n FROM user_events
+        WHERE event_type='search' AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.search_request_id'))=?
+          AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.result_count'))='0'", [$zeroRequestId]);
+    $positiveSearch = DB::fetch("SELECT COUNT(*) n FROM user_events
+        WHERE event_type='search' AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.search_request_id'))=?
+          AND JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.result_count'))='1'", [$requestId]);
+    $guestParts = explode("\t", trim((string)file_get_contents('/tmp/swaapin-analytics-qa3/guest-identity.tsv')));
+    $guestEvent = DB::fetch('SELECT user_id FROM user_events WHERE id=? AND anon_id=?',
+        [(int)($guestParts[1] ?? 0), (string)($guestParts[0] ?? '')]);
     $ok = (int)($stats['events'] ?? 0) === 3
         && (int)($stats['unique_keys'] ?? 0) === 3
         && (int)($stats['private_values'] ?? 0) === 0
@@ -133,11 +150,14 @@ if ($argc === 2 && $argv[1] === 'assert-search') {
         && (int)($stats['wrong_session'] ?? 0) === 0
         && (int)($stats['organic_events'] ?? 0) === 3
         && (int)($forged['n'] ?? 0) === 0
+        && (int)($zeroSearch['n'] ?? 0) === 1
+        && (int)($positiveSearch['n'] ?? 0) === 1
+        && $guestEvent !== null && $guestEvent['user_id'] === null
         && ($types['search'] ?? 0) === 1
         && ($types['search_result_impression'] ?? 0) === 1
         && ($types['search_result_click'] ?? 0) === 1
         && abs(strtotime((string)($stats['latest_utc'] ?? '') . ' UTC') - time()) < 120;
-    echo ($ok ? 'PASS' : 'FAIL') . " isolated HTTP search attribution, dedupe and privacy\n";
+    echo ($ok ? 'PASS' : 'FAIL') . " isolated HTTP search attribution, dedupe, privacy and cross-user identity\n";
     exit($ok ? 0 : 1);
 }
 

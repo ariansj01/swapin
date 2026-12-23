@@ -338,6 +338,32 @@ $listings = DB::fetchAll(
 );
 listing_card_prefetch($listings);
 
+// Record the actual primary result count only after the search query succeeds.
+// The browser uses the same opaque request ID for viewport impressions/clicks;
+// a failed analytics write falls back to its observational search beacon.
+if ($search !== '' && !behavior_is_bot() && !behavior_optout()) {
+    try {
+        $searchRequestId = bin2hex(random_bytes(16));
+        $searchRecorded = false;
+        $searchRecorded = behavior_log_events([[
+            'event_type' => 'search',
+            'category_id' => (int)($category['id'] ?? 0),
+            'meta' => [
+                'search_request_id' => $searchRequestId,
+                'result_count' => $total,
+            ],
+        ]], $user ? (int)$user['id'] : null, behavior_anon_id(), true) > 0;
+        $GLOBALS['swaapin_behavior_context'] = [
+            'page_type' => 'listings',
+            'search_active' => true,
+            'search_request_id' => $searchRequestId,
+            'search_recorded' => $searchRecorded,
+        ];
+    } catch (Throwable $e) {
+        // Analytics must never interrupt a listing search.
+    }
+}
+
 // دادهٔ نمایشی نقشه (لایهٔ JS): فقط آگهی‌های دارای مختصات. لینک آگهی‌ها بالاتر به‌صورت
 // SSR در HTML آمده‌اند؛ این داده صرفاً برای رسم نشانگرها روی نقشه استفاده می‌شود.
 $mapListings = [];
