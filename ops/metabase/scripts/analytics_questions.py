@@ -54,6 +54,51 @@ GROWTH_CARD = {
     'description': 'Distinct registered user rows by UTC creation timestamp in consecutive rolling 7-day and 30-day windows. Zero previous-period users yields NULL growth, never a fabricated percentage. These are not Tehran calendar weeks or months.',
 }
 
+NEW_EXISTING_USERS_SQL = f"""SELECT
+  COUNT(DISTINCT CASE WHEN u.created_at >= {TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY THEN u.id END) new_registered_users_30_tehran_days,
+  COUNT(DISTINCT CASE WHEN u.created_at < {TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY THEN u.id END) preexisting_registered_users,
+  COUNT(DISTINCT CASE WHEN u.created_at >= {TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY AND e.id IS NOT NULL THEN u.id END) new_registered_meaningfully_active,
+  COUNT(DISTINCT CASE WHEN u.created_at < {TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY AND e.id IS NOT NULL THEN u.id END) preexisting_registered_meaningfully_active
+  FROM users u LEFT JOIN user_events e ON e.user_id=u.id
+    AND e.created_at >= {TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY
+    AND e.created_at < UTC_TIMESTAMP()
+    AND e.event_type IN ({MEANINGFUL_ACTIVITY_SQL})"""
+
+# Only exact, unique active city names can be mapped to a location ID. This is
+# a supply-side location report, not a population conversion funnel.
+CANONICAL_CITY_ACTIVITY_SQL = """WITH unique_city AS (
+  SELECT MIN(id) location_id,name FROM locations WHERE level='city' AND is_active=1
+  GROUP BY name HAVING COUNT(*)=1
+), listing_city AS (
+  SELECT l.id listing_id,l.user_id owner_id,loc.location_id,loc.name canonical_city,
+    CASE WHEN l.city IS NULL OR l.city='' THEN 'Missing recorded city'
+         WHEN loc.location_id IS NULL THEN 'Unmapped or ambiguous city'
+         ELSE 'Mapped unique city' END mapping_status
+  FROM listings l LEFT JOIN unique_city loc ON loc.name=l.city
+)
+SELECT b.mapping_status,b.location_id,b.canonical_city,
+  COUNT(DISTINCT b.listing_id) listings,
+  COUNT(DISTINCT b.owner_id) listing_owners,
+  COUNT(DISTINCT o.id) offers_on_target_listing,
+  COUNT(DISTINCT CASE WHEN t.status='completed' THEN t.id END) completed_trades_listing_a
+FROM listing_city b
+LEFT JOIN trade_offers o ON o.listing_id=b.listing_id
+LEFT JOIN trades t ON t.listing_a_id=b.listing_id
+GROUP BY b.mapping_status,b.location_id,b.canonical_city
+ORDER BY listings DESC"""
+
+CANONICAL_USER_CITY_SQL = """WITH unique_city AS (
+  SELECT MIN(id) location_id,name FROM locations WHERE level='city' AND is_active=1
+  GROUP BY name HAVING COUNT(*)=1
+)
+SELECT CASE WHEN u.city IS NULL OR u.city='' THEN 'Missing recorded city'
+            WHEN loc.location_id IS NULL THEN 'Unmapped or ambiguous city'
+            ELSE 'Mapped unique city' END mapping_status,
+  loc.location_id,loc.name canonical_city,COUNT(*) registered_users
+FROM users u LEFT JOIN unique_city loc ON loc.name=u.city
+GROUP BY mapping_status,loc.location_id,loc.name
+ORDER BY registered_users DESC"""
+
 OVERRIDES = {
     'Search instrumentation gaps': {
         'name': 'Observed search impression to click',
@@ -393,6 +438,8 @@ EXTRA_DASHBOARDS = [
         q('Search instrumentation gaps', "SELECT COUNT(*) total_search_events,SUM(event_type='search_result_click') result_click_events,SUM(event_type='search' AND object_id IS NULL) searches_without_result_identity FROM user_events WHERE event_type IN ('search','search_result_click')", description='Zero-result and search-to-offer require result IDs and attribution not yet available.'),
     ]),
     ('Swaapin — Acquisition & Retention', 'First observed session touch uses valid UTM or a coarse external referrer channel. Missing referrer is Unattributed, not proven Direct. Prior acquisition cannot be reconstructed.', [
+        q('New versus pre-existing registered users', NEW_EXISTING_USERS_SQL,
+          description='Registration age is split at the start of the 30th Tehran calendar day including today. Activity requires an identified meaningful product event in the same window. Registration totals are historical; activity coverage begins with instrumentation.'),
         q('Identified event activity rolling windows', f"SELECT COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC} THEN user_id END) dau_meaningful_tehran_today,COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC}-INTERVAL 6 DAY THEN user_id END) wau_meaningful_tehran_7_calendar_days,COUNT(DISTINCT CASE WHEN created_at>={TEHRAN_TODAY_START_UTC}-INTERVAL 29 DAY THEN user_id END) mau_meaningful_tehran_30_calendar_days FROM user_events WHERE user_id IS NOT NULL AND event_type IN ({MEANINGFUL_ACTIVITY_SQL})", description='Identified users with a product action (search, listing interaction, offer, chat or trade). Passive page views, impressions and login are excluded. DAU is current partial Tehran day; WAU/MAU include today and preceding 6/29 Tehran calendar days. Coverage begins with event instrumentation.'),
         q('Recorded acquisition source', "SELECT COALESCE(acquisition_source,'Unattributed') source,COUNT(DISTINCT CASE WHEN event_type='signup' THEN user_id END) signups,COUNT(DISTINCT CASE WHEN event_type='listing_create' THEN user_id END) listing_creators FROM user_events WHERE event_type IN ('signup','listing_create') GROUP BY acquisition_source ORDER BY signups DESC", description='Observed first session touch from valid UTM or coarse external referrer. Missing referrer is unattributed, not proven Direct. Future-only; no historical source backfill.'),
         q('Signup cohort availability', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_signup_day,COUNT(DISTINCT user_id) signups FROM user_events WHERE event_type='signup' AND user_id IS NOT NULL GROUP BY tehran_signup_day ORDER BY tehran_signup_day", 'line', 'Only instrumented signup events, not a historical backfill.'),

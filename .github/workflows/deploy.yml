@@ -26,7 +26,7 @@ jobs:
           node --check src/js/behavior.js
           node tools/analytics-search-click-test.js
           node tools/analytics-recommendation-click-test.js
-          python3 -m py_compile ops/metabase/scripts/analytics_questions.py ops/metabase/scripts/build-dashboards.py ops/metabase/scripts/analytics-data-quality.py ops/metabase/scripts/test-growth-sql.py
+          python3 -m py_compile ops/metabase/scripts/analytics_questions.py ops/metabase/scripts/build-dashboards.py ops/metabase/scripts/analytics-data-quality.py ops/metabase/scripts/test-growth-sql.py ops/metabase/scripts/test-geography-growth-sql.py
           bash -n tools/analytics-listing-edit-flow-test.sh
           bash -n tools/analytics-search-flow-test.sh
           bash -n tools/analytics-save-flow-test.sh
