@@ -9,7 +9,7 @@ const source = fs.readFileSync(require('node:path').join(__dirname, '../src/js/b
 function run({ search, pageClass, visible = true, fallback = false, interactive = '', position = 1, serverRecorded = false }) {
   const listeners = {};
   const sent = [];
-  let observer = null;
+  const observers = [];
   const card = {
     closest(selector) {
       if (selector === '.all-listings-grid') return {};
@@ -38,7 +38,8 @@ function run({ search, pageClass, visible = true, fallback = false, interactive 
     location: { search },
     crypto: { getRandomValues: bytes => { bytes.forEach((_, i) => { bytes[i] = i + 1; }); return bytes; } },
     IntersectionObserver: function (callback) {
-      observer = { trigger: callback, observe: () => {}, unobserve: () => {} };
+      const observer = { trigger: callback, observed: [], observe(target) { this.observed.push(target); }, unobserve: () => {} };
+      observers.push(observer);
       return observer;
     },
     setTimeout: () => 1,
@@ -50,7 +51,7 @@ function run({ search, pageClass, visible = true, fallback = false, interactive 
     fetch: (_url, options) => { sent.push(JSON.parse(options.body)); return Promise.resolve(); },
     URLSearchParams,
   });
-  if (observer) {
+  for (const observer of observers.filter(item => item.observed.includes(card))) {
     const entry = { target: card, isIntersecting: visible, intersectionRatio: visible ? 0.6 : 0.2 };
     observer.trigger([entry]);
     observer.trigger([entry]);

@@ -3,6 +3,7 @@ if (PHP_SAPI !== 'cli') exit;
 define('GEMINI_API_KEY', 'private-fixture');
 define('STORAGE_DIR', sys_get_temp_dir());
 require __DIR__.'/../includes/ai.php';
+require __DIR__.'/../includes/ai_delivery.php';
 $req = ['ok'=>true,'messages'=>[['role'=>'user','content'=>'fixture']], 'temperature'=>0.1,'max_tokens'=>70];
 foreach ([200,401,403,429,500,0,502,204,302] as $status) {
     $calls = 0;

@@ -293,41 +293,50 @@ if (!function_exists('recommend_for_user')) {
 
 if (!function_exists('recommend_log_impressions')) {
     /** ثبت نمایش توصیه‌ها (مبنای یادگیری فاز ۶). */
-    function recommend_log_impressions(int $userId, array $items, string $surface = 'dashboard'): int {
+    function recommend_log_impressions(int $userId, array $items, string $surface = 'dashboard', ?array &$logIds = null): int {
+        $logIds = [];
         $userId = (int)$userId;
         if ($userId <= 0 || !$items || !recommend_ensure_tables()) {
             return 0;
         }
         $surface = mb_substr(trim($surface) !== '' ? trim($surface) : 'dashboard', 0, 30);
-        $rows = [];
         $pos = 0;
+        $logged = 0;
         foreach (array_slice($items, 0, 24) as $it) {
             $lid = (int)($it['id'] ?? 0);
             if ($lid <= 0) continue;
-            $rows[] = [$userId, $lid, $surface, (float)($it['recommend_score'] ?? 0), $pos++];
-        }
-        if (!$rows) {
-            return 0;
-        }
-        $groups = [];
-        $params = [];
-        foreach ($rows as $r) {
-            $groups[] = '(?,?,?,?,?,NOW())';
-            foreach ($r as $v) $params[] = $v;
-        }
-        try {
-            DB::query(
-                'INSERT INTO recommendation_log (user_id, listing_id, surface, score, position, created_at)
-                 VALUES ' . implode(', ', $groups),
-                $params
-            );
-        } catch (Throwable $e) {
-            if (function_exists('swapin_debug_log')) {
-                swapin_debug_log('recommend-log-failed', ['error' => $e->getMessage()]);
+            try {
+                $id = DB::insert('recommendation_log', [
+                    'user_id' => $userId,
+                    'listing_id' => $lid,
+                    'surface' => $surface,
+                    'score' => (float)($it['recommend_score'] ?? 0),
+                    'position' => $pos++,
+                ]);
+                $logged++;
+                if ($id > 0 && session_status() === PHP_SESSION_ACTIVE
+                    && (int)($_SESSION['user_id'] ?? 0) === $userId) {
+                    $logIds[$lid] = $id;
+                    if (!isset($_SESSION['recommendation_exposures'])
+                        || !is_array($_SESSION['recommendation_exposures'])) {
+                        $_SESSION['recommendation_exposures'] = [];
+                    }
+                    $_SESSION['recommendation_exposures'][$id] = [
+                        'user_id' => $userId,
+                        'listing_id' => $lid,
+                        'at' => time(),
+                    ];
+                }
+            } catch (Throwable $e) {
+                if (function_exists('swapin_debug_log')) {
+                    swapin_debug_log('recommend-log-failed', ['msg' => 'insert_failed']);
+                }
             }
-            return 0;
         }
-        return count($rows);
+        if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['recommendation_exposures'])) {
+            $_SESSION['recommendation_exposures'] = array_slice($_SESSION['recommendation_exposures'], -48, null, true);
+        }
+        return $logged;
     }
 }
 
@@ -345,7 +354,8 @@ if (!function_exists('recommend_render_section')) {
         if (!$items) {
             return 0;
         }
-        recommend_log_impressions($userId, $items, $surface);
+        $logIds = [];
+        recommend_log_impressions($userId, $items, $surface, $logIds);
         listing_card_prefetch($items);
         ?>
         <div class="card mb-8">
@@ -360,7 +370,8 @@ if (!function_exists('recommend_render_section')) {
           </div>
           <div class="card-body">
             <div class="listings-grid">
-              <?php $cardLayout = 'vertical'; foreach ($items as $l): ?>
+              <?php $cardLayout = 'vertical'; foreach ($items as $l):
+                  $l['recommendation_log_id'] = $logIds[(int)$l['id']] ?? null; ?>
                 <?php include __DIR__ . '/listing_card.php'; ?>
               <?php endforeach; ?>
             </div>

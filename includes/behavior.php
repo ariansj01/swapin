@@ -25,6 +25,7 @@ if (!function_exists('behavior_event_types')) {
             'offer_view', 'offer_create', 'offer_accept', 'offer_reject',
             'agreement_reached', 'transaction_start', 'transaction_complete',
             'transaction_cancel', 'search_result_impression', 'search_result_click',
+            'recommendation_impression', 'recommendation_click',
             'valuation_requested', 'valuation_completed', 'valuation_accepted',
             'identity_link_consent',
         ];
@@ -36,7 +37,7 @@ if (!function_exists('behavior_client_event_types')) {
     function behavior_client_event_types(): array {
         return ['view_page', 'view_listing', 'view_category', 'click_listing',
             'search_result_impression', 'search_result_click', 'search',
-            'filter_apply'];
+            'recommendation_impression', 'recommendation_click', 'filter_apply'];
     }
 }
 
@@ -192,6 +193,11 @@ if (!function_exists('behavior_normalize_event')) {
                 && preg_match('/^[a-f0-9]{32}$/', $meta['search_request_id'])) {
                 $safeMeta['search_request_id'] = $meta['search_request_id'];
             }
+            if (in_array($type, ['recommendation_impression', 'recommendation_click'], true)
+                && isset($meta['recommendation_log_id'])
+                && filter_var($meta['recommendation_log_id'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) !== false) {
+                $safeMeta['recommendation_log_id'] = (int)$meta['recommendation_log_id'];
+            }
             // A login POST can prove consent for the pre-authentication PHP
             // session. Never accept this link from a browser event payload.
             if ($trusted && $type === 'identity_link_consent'
@@ -233,6 +239,19 @@ if (!function_exists('behavior_normalize_event')) {
         if ($objectType !== null && !in_array($objectType, ['listing', 'category', 'page', 'user', 'offer', 'trade', 'conversation', 'need_discovery', 'match', 'valuation'], true)) {
             $objectType = null;
         }
+        $recommendationId = $safeMeta['recommendation_log_id'] ?? null;
+        if (in_array($type, ['recommendation_impression', 'recommendation_click'], true)) {
+            $exposure = $recommendationId !== null && session_status() === PHP_SESSION_ACTIVE
+                ? ($_SESSION['recommendation_exposures'][$recommendationId] ?? null) : null;
+            if ($userId === null || (int)($_SESSION['user_id'] ?? 0) !== $userId
+                || $objectType !== 'listing' || (int)($ev['object_id'] ?? 0) <= 0
+                || !is_array($exposure) || (int)($exposure['user_id'] ?? 0) !== $userId
+                || (int)($exposure['listing_id'] ?? 0) !== (int)$ev['object_id']
+                || time() - (int)($exposure['at'] ?? 0) > 3600
+                || (int)($exposure['at'] ?? 0) > time()) {
+                return null;
+            }
+        }
         // Acquisition labels must come from the server session, never a beacon payload.
         $source = strtolower(trim((string)($_SESSION['acquisition_source'] ?? '')));
         if ($source !== '' && !preg_match('/^[a-z0-9._-]{1,64}$/', $source)) {
@@ -265,6 +284,9 @@ if (!function_exists('behavior_normalize_event')) {
             if ($type === 'search' || $listingId > 0) {
                 $dedupe = hash('sha256', 'v1|' . $sid . '|' . $type . '|' . $searchRequestId . '|' . $listingId);
             }
+        }
+        if ($recommendationId !== null && in_array($type, ['recommendation_impression', 'recommendation_click'], true)) {
+            $dedupe = hash('sha256', 'v1|' . $type . '|' . $userId . '|' . $recommendationId);
         }
 
         return [

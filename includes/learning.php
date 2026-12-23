@@ -29,7 +29,8 @@ if (!function_exists('learning_mark_recommendation_clicks')) {
                    ON e.user_id = rl.user_id
                   AND e.object_type = "listing"
                   AND e.object_id = rl.listing_id
-                  AND e.event_type IN ("click_listing","save_listing","start_chat","send_offer")
+                  AND e.event_type = "recommendation_click"
+                  AND CAST(JSON_UNQUOTE(JSON_EXTRACT(e.meta_json, "$.recommendation_log_id")) AS UNSIGNED) = rl.id
                   AND e.created_at >= rl.created_at
                  SET rl.clicked = 1
                  WHERE rl.clicked = 0 AND rl.created_at >= DATE_SUB(NOW(), INTERVAL ? DAY)',
