@@ -278,6 +278,16 @@ function swaapinIsRetriableAiError(err) {
 }
 
 async function swaapinBrowserCompleteChat(prepare, appUrl) {
+  // مسیر جدید: سرور خودش Gemini را صدا می‌زند و نتیجه را در completion برمی‌گرداند
+  // (providers دیگر ارسال نمی‌شود). اگر completion موجود بود، همان را استفاده کن.
+  if (prepare && prepare.completion
+      && typeof prepare.completion.content === 'string'
+      && prepare.completion.content.trim()) {
+    return {
+      content: prepare.completion.content,
+      provider: prepare.completion.provider || 'gemini',
+    };
+  }
   const providers = Array.isArray(prepare.providers) ? prepare.providers : [];
   const messages = prepare.messages || [];
   const temperature = Number(prepare.temperature) || 0.35;
