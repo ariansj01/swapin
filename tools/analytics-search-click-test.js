@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(require('node:path').join(__dirname, '../src/js/behavior.js'), 'utf8');
 
-function run({ search, pageClass, visible = true, fallback = false }) {
+function run({ search, pageClass, visible = true, fallback = false, interactive = '' }) {
   const listeners = {};
   const sent = [];
   let observer = null;
@@ -17,7 +17,8 @@ function run({ search, pageClass, visible = true, fallback = false }) {
       return null;
     },
     getAttribute(name) {
-      return name === 'data-listing-id' ? '42' : name === 'data-category-id' ? '7' : '';
+      return name === 'data-listing-id' ? '42' : name === 'data-category-id' ? '7'
+        : name === 'data-navigate' ? 'https://swaapin.ir/listings/42' : '';
     },
   };
   const document = {
@@ -49,7 +50,15 @@ function run({ search, pageClass, visible = true, fallback = false }) {
     observer.trigger([entry]);
     observer.trigger([entry]);
   }
-  listeners.click({ target: { closest: selector => selector === '[data-listing-id]' ? card : null } });
+  const nested = interactive === 'favorite'
+    ? { tagName: 'BUTTON', getAttribute: () => null }
+    : interactive === 'other-link'
+    ? { tagName: 'A', getAttribute: name => name === 'href' ? 'https://swaapin.ir/other' : null }
+    : interactive === 'listing-link'
+    ? { tagName: 'A', getAttribute: name => name === 'href' ? 'https://swaapin.ir/listings/42' : null }
+    : null;
+  listeners.click({ target: { closest: selector => selector === '[data-listing-id]' ? card
+    : selector.startsWith('a, button') ? nested : null } });
   listeners.pagehide();
   return sent.flatMap(batch => batch.events);
 }
@@ -75,6 +84,14 @@ console.log('PASS ordinary listing click is not a search result click');
 const fallbackCard = run({ search: '?q=item', pageClass: 'page-listings', fallback: true });
 assert.equal(fallbackCard.some(e => e.event_type === 'search_result_impression' || e.event_type === 'search_result_click'), false);
 console.log('PASS fallback listings are not attributed to the primary search results');
+
+for (const interactive of ['favorite', 'other-link']) {
+  const ignored = run({ search: '?q=item', pageClass: 'page-listings', interactive });
+  assert.equal(ignored.some(e => e.event_type === 'click_listing' || e.event_type === 'search_result_click'), false);
+}
+const listingLink = run({ search: '?q=item', pageClass: 'page-listings', interactive: 'listing-link' });
+assert.equal(listingLink.some(e => e.event_type === 'search_result_click'), true);
+console.log('PASS nested controls do not count as result navigation, listing links do');
 
 const otherPage = run({ search: '?q=anything', pageClass: 'page-dashboard' });
 assert.equal(otherPage.some(e => e.event_type === 'search_result_click'), false);
