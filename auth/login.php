@@ -227,10 +227,6 @@ render_navbar(null);
 
           <form method="POST" action="<?= APP_URL ?>/auth/google-login" id="googleLoginForm">
             <?= csrf_field() ?>
-            <label class="form-label" style="display:flex;align-items:flex-start;gap:8px;line-height:1.9;letter-spacing:0">
-              <input type="checkbox" name="link_current_session" value="1" style="margin-top:8px">
-              <span>با اتصال فعالیت ناشناس همین نشست به حسابم برای تحلیل مسیر استفاده موافقم. این گزینه اختیاری است.</span>
-            </label>
             <?php if ($redir): ?>
             <input type="hidden" name="redirect" value="<?= h($redir) ?>">
             <?php endif; ?>
@@ -255,10 +251,6 @@ render_navbar(null);
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="verify_otp">
             <input type="hidden" name="code" value="">
-            <label class="form-label" style="display:flex;align-items:flex-start;gap:8px;line-height:1.9;letter-spacing:0">
-              <input type="checkbox" name="link_current_session" value="1" style="margin-top:8px">
-              <span>با اتصال فعالیت ناشناس همین نشست به حسابم برای تحلیل مسیر استفاده موافقم. این گزینه اختیاری است.</span>
-            </label>
             <div class="form-group">
               <label class="form-label">کد تأیید</label>
               <div class="otp-group" data-target="code" data-mode="digits" id="loginOtpGroup">
