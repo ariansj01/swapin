@@ -432,15 +432,24 @@ for dashboard_name, description, cards in dashboards:
             old_stages = old_query.get('stages') or []
             old_sql = (old_stages[0].get('native') if old_stages else
                        (old_query.get('native') or {}).get('query'))
-            if (old_sql or '').strip() != dataset_query['native']['query'].strip() or existing.get('name') != item['name'] or existing.get('description') != item.get('description'):
+            display_changed = (key == 'Swaapin — Search & Demand / Search events by Tehran day'
+                               and existing.get('display') != item['display'])
+            if ((old_sql or '').strip() != dataset_query['native']['query'].strip()
+                    or existing.get('name') != item['name']
+                    or existing.get('description') != item.get('description')
+                    or display_changed):
                 result = api.post('/api/dataset', dataset_query)
                 if result.get('status') == 'failed' or result.get('error'):
                     failed.append(key + ': updated query failed')
                 else:
-                    api.put(f'/api/card/{card_id}', {
+                    update = {
                         'name': item['name'], 'dataset_query': dataset_query,
                         'description': item.get('description'),
-                    })
+                    }
+                    if display_changed:
+                        update['display'] = item['display']
+                        update['visualization_settings'] = {}
+                    api.put(f'/api/card/{card_id}', update)
         if not card_id:
             try:
                 result = api.post('/api/dataset', dataset_query)
