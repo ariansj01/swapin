@@ -14,6 +14,23 @@ Public URL: `https://swaapin.ir/meta/base/`. Nginx strips `/meta/base/` before f
 
 ## Operations
 
+Verified source relationships are maintained by `scripts/sync-verified-relations.py`.
+It checks every candidate against the live read-only source and refuses a mapping
+when a referenced row is missing, a source key has no observations, or existing
+Metabase metadata conflicts. The script is dry-run by default. After a fresh
+metadata backup and isolated rehearsal, apply with a root-only manifest:
+
+```sh
+python3 scripts/sync-verified-relations.py
+python3 scripts/sync-verified-relations.py --apply \
+  --manifest /opt/swaapin-metabase/backups/manual/relations-before-YYYYMMDD.json
+```
+
+Use `--rollback-manifest` with that exact manifest to undo only these field
+metadata changes; it refuses to overwrite a concurrent edit. This changes no
+MariaDB table, account, grant, or business record. Relationships without
+observed source keys, such as `wallet_transactions.payment_id`, are not mapped.
+
 ```sh
 cd /opt/swaapin-metabase
 docker compose ps
