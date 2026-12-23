@@ -15,7 +15,8 @@ from metabase_api import MetabaseAPI
 
 api = MetabaseAPI()
 state = json.loads(Path('/opt/swaapin-metabase/dashboard-state.json').read_text())
-if len(state['dashboards']) != 15 or len(state['cards']) != 95:
+if (len(state['dashboards']) != 15 or len(state['cards']) < 95
+        or len(set(state['cards'].values())) != len(state['cards'])):
     raise SystemExit('Refusing unexpected Swaapin dashboard/question inventory')
 collection_ids = {str(api.get(f'/api/dashboard/{dashboard_id}').get('collection_id'))
                   for dashboard_id in state['dashboards'].values()}
