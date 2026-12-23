@@ -35,8 +35,9 @@
   if (isSearchPage) {
     try { searchQuery = (new URLSearchParams(window.location.search).get('q') || '').trim(); } catch (e) { searchQuery = ''; }
   }
-  var searchRequestId = null;
-  if (searchQuery && window.crypto && window.crypto.getRandomValues) {
+  var searchRequestId = typeof ctx.search_request_id === 'string'
+    && /^[a-f0-9]{32}$/.test(ctx.search_request_id) ? ctx.search_request_id : null;
+  if (searchQuery && !searchRequestId && window.crypto && window.crypto.getRandomValues) {
     try {
       var bytes = new Uint8Array(16);
       window.crypto.getRandomValues(bytes);
@@ -141,7 +142,7 @@
     } else if (!type) {
       type = 'view_page';
     }
-    track(type, payload);
+    if (type !== 'search' || ctx.search_recorded !== true) track(type, payload);
   }
 
   // ─── ثبت کلیک روی کارت/لینک آگهی ───

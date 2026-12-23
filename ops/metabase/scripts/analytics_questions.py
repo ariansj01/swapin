@@ -303,7 +303,16 @@ EXTRA_DASHBOARDS = [
           description='Future-only, identified listing-suggestion exposures. Client-reported impression and click share an opaque token with a server-validated offer on the same listing pair. No historical or ISO match attribution; zero rows means no observed eligible exposures.'),
     ]),
     ('Swaapin — Search & Demand', 'Actual search events and future-only viewport result observations. Raw search terms are withheld; impression-to-click uses an opaque search request and session identity.', [
-        q('Search events by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) searches,COUNT(DISTINCT user_id) identified_searchers FROM user_events WHERE event_type='search' GROUP BY tehran_day ORDER BY tehran_day", 'line'),
+        q('Search events by Tehran day', """SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,
+          COUNT(*) searches,
+          COUNT(DISTINCT user_id) identified_searchers,
+          SUM(JSON_EXTRACT(meta_json,'$.result_count') IS NOT NULL) server_counted_searches,
+          SUM(JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.result_count'))='0') zero_result_searches,
+          ROUND(100*SUM(JSON_UNQUOTE(JSON_EXTRACT(meta_json,'$.result_count'))='0')
+            / NULLIF(SUM(JSON_EXTRACT(meta_json,'$.result_count') IS NOT NULL),0),1) observed_zero_result_pct
+          FROM user_events WHERE event_type='search'
+          GROUP BY tehran_day ORDER BY tehran_day""", 'line',
+          'Zero-result share uses only forward-looking server-counted searches. Historical browser searches lack a trustworthy result count and are excluded from this denominator.'),
         q('Search events by category', "SELECT COALESCE(c.name,'Unmapped') category,COUNT(*) searches FROM user_events e LEFT JOIN categories c ON c.id=e.category_id WHERE e.event_type='search' GROUP BY c.id,c.name ORDER BY searches DESC", 'bar'),
         q('Search instrumentation gaps', "SELECT COUNT(*) total_search_events,SUM(event_type='search_result_click') result_click_events,SUM(event_type='search' AND object_id IS NULL) searches_without_result_identity FROM user_events WHERE event_type IN ('search','search_result_click')", description='Zero-result and search-to-offer require result IDs and attribution not yet available.'),
     ]),

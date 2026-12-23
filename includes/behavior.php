@@ -207,6 +207,14 @@ if (!function_exists('behavior_normalize_event')) {
                 && $meta['result_position'] >= 1 && $meta['result_position'] <= 100) {
                 $safeMeta['result_position'] = $meta['result_position'];
             }
+            // Only the server can report the count returned by the real search
+            // query. Client beacons may link to this request but cannot assert
+            // that a search produced zero results.
+            if ($trusted && $type === 'search' && isset($meta['result_count'])
+                && is_int($meta['result_count']) && $meta['result_count'] >= 0
+                && $meta['result_count'] <= 100000000) {
+                $safeMeta['result_count'] = $meta['result_count'];
+            }
             if ($safeMeta) {
                 $encoded = json_encode($safeMeta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
                 if ($encoded !== false && mb_strlen($encoded) <= 2000) {

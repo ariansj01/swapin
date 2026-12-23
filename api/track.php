@@ -60,9 +60,9 @@ $user = auth_user();
 $uid  = $user ? (int)$user['id'] : null;
 $anon = behavior_anon_id();
 
-if ($uid && $anon !== '') {
-    behavior_link_anon($anon, $uid);
-}
+// Do not retroactively assign all events from a long-lived anonymous cookie
+// to whoever is currently signed in. Shared devices and account switching
+// make that attribution unsafe without a consented, session-scoped link.
 
 $tracked = behavior_log_events($events, $uid, $anon);
 echo json_encode(['ok' => true, 'tracked' => $tracked]);

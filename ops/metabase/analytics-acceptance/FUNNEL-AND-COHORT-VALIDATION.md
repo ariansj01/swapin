@@ -6,4 +6,4 @@ For every future funnel stage, use one entry cohort and fixed observation window
 
 Retention D1/D7/D30: signup cohort by Tehran reporting date, UTC event storage, meaningful authenticated activity in the target day, and only cohorts old enough to have completed that window. Page views alone are not assumed to be meaningful business activity. Instrumentation start limits historical coverage; no earlier events are guessed.
 
-At the prior Production snapshot, real search result impression/click observations were absent. The forward-looking rate remains NULL. The staged result-position metadata changes no conversion formula.
+At the prior Production snapshot, real search result impression/click observations were absent. The forward-looking rate remains NULL. The staged server-counted search and result-position metadata allow an honest forward-looking zero-result share and ranked viewport CTR once real observations exist; neither establishes search-to-offer conversion by itself.
