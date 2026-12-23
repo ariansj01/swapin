@@ -2165,11 +2165,38 @@ function require_complete_profile(array $user, ?string $redirectBack = null): vo
     exit;
 }
 
-function login_user(int $uid): void {
+function login_user(int $uid, bool $linkCurrentSession = false): void {
+    $wasAnonymous = empty($_SESSION['user_id']);
+    $preauthSessionKey = $linkCurrentSession && $wasAnonymous
+        && session_status() === PHP_SESSION_ACTIVE && session_id() !== ''
+        ? hash('sha256', session_id()) : null;
     session_regenerate_id(true);
     $_SESSION['user_id'] = $uid;
     DB::query('UPDATE users SET last_seen = NOW() WHERE id = ?', [$uid]);
     require_once __DIR__ . '/behavior.php';
+    $consentRecorded = false;
+    if ($preauthSessionKey !== null && !behavior_optout()) {
+        try {
+            $consentRecorded = behavior_log_events([[
+                'event_type' => 'identity_link_consent',
+                'object_type' => 'user',
+                'object_id' => $uid,
+                'meta' => [
+                    'preauth_session_key' => $preauthSessionKey,
+                    'consent_version' => 'same_session_v1',
+                ],
+                'dedupe_key' => hash('sha256', 'identity_link_consent|same_session_v1|' . $uid . '|' . $preauthSessionKey),
+            ]], $uid, '', true) === 1;
+        } catch (Throwable) {
+            // A telemetry failure must not block authentication or create a link.
+        }
+    }
+    if ($wasAnonymous && !$consentRecorded) {
+        // Guest acquisition is also an identity link. Without persisted proof,
+        // the authenticated session must start unattributed.
+        unset($_SESSION['acquisition_source'], $_SESSION['acquisition_medium'], $_SESSION['acquisition_campaign']);
+        $_SESSION['acquisition_first_touch_v1'] = 1;
+    }
     behavior_record_business_event('login', $uid, 'user', $uid, [
         'dedupe_key' => hash('sha256', 'login|' . $uid . '|' . session_id()),
     ]);
