@@ -1738,6 +1738,7 @@ function initAiChat() {
     const titleInput   = document.getElementById('val-title');
     const descInput    = document.getElementById('val-description');
     const catSelect    = document.getElementById('val-category');
+    const catMain      = document.getElementById('val-cat-main');
     const condSelect   = document.getElementById('val-condition');
     const submitBtn    = document.getElementById('val-submit-btn');
     const btnLabel     = document.getElementById('val-btn-label');
@@ -1917,7 +1918,12 @@ function initAiChat() {
           const params = new URLSearchParams();
           params.set('prefill_title', title);
           params.set('prefill_desc',  desc);
-          params.set('prefill_cat',   catId);
+          // ویزارد ثبت آگهی «دسته اصلی» را در category_id و زیردسته را جدا می‌خواهد
+          const rootCatId = (catMain && catMain.value) ? catMain.value : catId;
+          params.set('prefill_cat',   rootCatId);
+          if (catId && String(catId) !== String(rootCatId)) {
+            params.set('prefill_sub', String(catId));
+          }
           params.set('prefill_cond',  cond);
           if (data.value !== undefined && data.value !== null) {
             params.set('prefill_value', String(data.value));

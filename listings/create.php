@@ -74,6 +74,9 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     if (isset($_GET['prefill_cat'])) {
         $vals['category_id'] = (int)$_GET['prefill_cat'];
     }
+    if (isset($_GET['prefill_sub'])) {
+        $vals['subcategory_id'] = (int)$_GET['prefill_sub'];
+    }
     if (isset($_GET['prefill_cond'])) {
         $allowedCond = ['new', 'like_new', 'good', 'fair', 'poor'];
         $prefillCond = clean($_GET['prefill_cond']);
