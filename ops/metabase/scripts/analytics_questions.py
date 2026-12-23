@@ -8,6 +8,9 @@ pre-2023 history without loading IANA timezone data first.
 TEHRAN_DATE = 'DATE(DATE_ADD({column}, INTERVAL 210 MINUTE))'
 
 OVERRIDES = {
+    'Recommendation impressions by Tehran day': {
+        'name': 'Recommendation render rows by Tehran day',
+    },
     'Executive KPIs': {
         'name': 'Executive KPIs with explicit denominators',
         'sql': """SELECT
@@ -114,8 +117,10 @@ OVERRIDES = {
           SUM(views) total_view_counter,ROUND(AVG(views),1) avg_view_counter_per_listing,
           SUM(ai_reviewed=1) ai_moderated_listings,
           ROUND(100*SUM(ai_reviewed=1)/NULLIF(COUNT(*),0),1) ai_moderation_coverage_pct,
-          ROUND(AVG(ai_confidence),2) avg_moderation_confidence FROM listings""",
-        'description': 'Price averages exclude zero; neither estimated_value nor moderation confidence is a persisted AI price valuation. Views are counters, not unique visitors.',
+          ROUND(AVG(ai_confidence),2) avg_moderation_confidence,
+          (SELECT COUNT(*) FROM user_events WHERE event_type='listing_edit') recorded_listing_edits_since_instrumentation
+          FROM listings""",
+        'description': 'Price averages exclude zero; neither estimated_value nor moderation confidence is a persisted AI price valuation. Views are counters, not unique visitors. Listing edits are forward-only recorded events.',
     },
     'AI suggestions for listings': {'name':'AI moderation decisions for listings','description':'approve/reject/escalate is moderation, not AI price suggestion.'},
     'Listing creation trend': {'sql':'SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) listings FROM listings GROUP BY tehran_day ORDER BY tehran_day'},
@@ -249,9 +254,9 @@ EXTRA_DASHBOARDS = [
           description='Future-only authenticated request-to-client-report linkage by opaque session token. No model verification, user acceptance, or authoritative price claim.'),
         q('AI pricing data availability', "SELECT 'UNAVAILABLE' status,'No persisted authoritative AI price, user price, model version, or price range' reason,CAST(NULL AS DECIMAL(20,2)) ai_price_toman", description='Explicit unavailable state; zero would falsely imply no valuations occurred.'),
     ]),
-    ('Swaapin — AI Matching & Recommendations', 'ISO matches and recommendation impressions are distinct systems. New listing-suggestion exposures have exact token attribution; historical and ISO attribution remain unavailable.', [
-        q('Recommendations by surface', "SELECT surface,COUNT(*) impressions,SUM(clicked=1) clicks,ROUND(100*SUM(clicked=1)/NULLIF(COUNT(*),0),1) logged_click_share_pct FROM recommendation_log GROUP BY surface ORDER BY impressions DESC", description='Recommendation log, not ISO match exposure; clicked flag depends on user/listing event correlation.'),
-        q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) impressions,SUM(clicked=1) clicked FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line'),
+    ('Swaapin — AI Matching & Recommendations', 'ISO matches and server-rendered recommendations are distinct systems. A rendered recommendation is not a verified viewport impression; clicked is a later listing engagement correlation, not an attributed direct click.', [
+        q('Recommendations by surface', "SELECT surface,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows,ROUND(100*SUM(clicked=1)/NULLIF(COUNT(*),0),1) later_engagement_share_pct FROM recommendation_log GROUP BY surface ORDER BY logged_render_rows DESC", description='Server-rendered rows, not verified viewport impressions. The clicked flag is set by later user/listing engagement correlation, including actions outside this recommendation surface.'),
+        q('Recommendation impressions by Tehran day', "SELECT DATE(DATE_ADD(created_at, INTERVAL 210 MINUTE)) tehran_day,COUNT(*) logged_render_rows,SUM(clicked=1) later_engagement_rows FROM recommendation_log GROUP BY tehran_day ORDER BY tehran_day", 'line', description='Server-rendered rows by Tehran day, not verified viewport impressions. Later engagement is a temporal user/listing correlation, not a direct recommendation click.'),
         q('ISO match score and status', "SELECT status,COUNT(*) matches,ROUND(AVG(score),2) avg_score,ROUND(AVG(distance_km),2) avg_distance_km FROM iso_matches GROUP BY status", description='No observed shown/clicked/offer-created identity on ISO matches.'),
         q('Attributed suggestion exposure to offer', """SELECT COUNT(*) identified_impressions,
           SUM(click_id IS NOT NULL) clicked_impressions,

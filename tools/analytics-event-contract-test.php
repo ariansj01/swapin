@@ -43,6 +43,8 @@ $row = behavior_normalize_event([
 check($row !== null, 'known event accepted');
 check(behavior_normalize_event(['event_type' => 'unknown_event'], 5, '') === null, 'unknown event rejected');
 check(behavior_normalize_event(['event_type' => 'offer_create'], 5, '') === null, 'browser cannot forge business event');
+$searchClick = behavior_normalize_event(['event_type' => 'search_result_click', 'object_type' => 'listing', 'object_id' => 42, 'keywords' => 'private-phone'], 5, '');
+check($searchClick !== null && $searchClick['object_id'] === 42 && $searchClick['keywords'] === null, 'search click observation excludes raw query');
 $clientRow = behavior_normalize_event(['event_type' => 'view_page', 'value' => 999, 'object_type' => 'private-phone'], 5, '');
 check($clientRow['event_value'] === null && $clientRow['object_type'] === null, 'browser cannot assert value or private object type');
 check($row['acquisition_source'] === 'campaign_a', 'browser cannot forge acquisition source');

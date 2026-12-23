@@ -34,7 +34,7 @@ if (!function_exists('behavior_client_event_types')) {
     /** Browser beacons are observational only; lifecycle events require a server action. */
     function behavior_client_event_types(): array {
         return ['view_page', 'view_listing', 'view_category', 'click_listing',
-            'search', 'filter_apply', 'save_listing', 'unsave_listing'];
+            'search_result_click', 'search', 'filter_apply', 'save_listing', 'unsave_listing'];
     }
 }
 

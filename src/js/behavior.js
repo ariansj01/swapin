@@ -125,6 +125,13 @@
         var payload = { object_type: 'listing', object_id: id };
         if (catId > 0) payload.category_id = catId;
         track('click_listing', payload);
+        // Only a click on a listing card within a search-result page belongs
+        // to the search journey. The search text is never sent with this event.
+        if (document.body && document.body.classList.contains('page-listings')) {
+          var query = '';
+          try { query = new URLSearchParams(window.location.search).get('q') || ''; } catch (e) { query = ''; }
+          if (query.trim()) track('search_result_click', payload);
+        }
         return;
       }
     }
