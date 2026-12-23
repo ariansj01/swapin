@@ -379,7 +379,8 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
   font-size: .82rem;
   font-weight: 600;
   line-height: 1.8;
-  margin-top: 4px;
+  /* متادیتا به پایین کارت و بلافاصله بالای دکمه می‌چسبد */
+  margin-top: auto;
 }
 .lc-meta i {
   font-size: .82rem;
@@ -389,10 +390,8 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
 
 /* CTA */
 .lc-cta {
-  /* چسبیدن دکمه به پایین کارت تا کارت‌های بدون «مبادله با...» (فقط فروش)
-     هم‌تراز با بقیه کارت‌های همان ردیف بمانند. */
-  margin-top: auto;
   padding-top: 4px;
+  margin-top: 6px;
 }
 .lc-btn {
   display: flex;
