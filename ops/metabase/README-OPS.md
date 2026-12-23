@@ -4,7 +4,8 @@ Public URL: `https://swaapin.ir/meta/base/`. Nginx strips `/meta/base/` before f
 
 ## Architecture
 
-- Metabase OSS is pinned to `metabase/metabase:v0.64.3` and runs with host networking so it can reach MariaDB's unchanged `127.0.0.1:3306` bind. `MB_JETTY_HOST=127.0.0.1` prevents public access to port 3000.
+- Metabase OSS is pinned to `metabase/metabase:v0.64.13` (64 LTS security patch) and runs with host networking so it can reach MariaDB's unchanged `127.0.0.1:3306` bind. `MB_JETTY_HOST=127.0.0.1` prevents public access to port 3000.
+- Login sessions expire after 24 hours, after eight hours of inactivity, or when the browser closes. Built-in session throttling remains enabled. New and changed passwords require at least 15 characters. Existing passwords are not changed by this setting.
 - PostgreSQL 17.11 stores Metabase's application state on the persistent `metabase_pg_data` volume. Its port is bound only to `127.0.0.1:5432`.
 - Source database `swapin` is accessed by `metabase_ro`@`127.0.0.1`, with only `SELECT ON swapin.*`. Neither WordPress nor application/root credentials are used.
 - Metabase has a 3 GiB container limit and 2 GiB Java heap. PostgreSQL has a 768 MiB limit. Docker logs rotate at 10 MiB × 5 files per service.
