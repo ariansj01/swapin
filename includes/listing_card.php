@@ -182,6 +182,12 @@ $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
         <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
         <span class="lc-want-text" style="text-align: start;">مبادله با <?= h($wantText) ?></span>
       </div>
+      <?php else: ?>
+      <!-- فضای جایگزین نامرئی برای هم‌ترازی ردیف lc-meta با کارت‌های معاوضه -->
+      <div class="lc-want-box" aria-hidden="true" style="visibility: hidden;">
+        <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
+        <span class="lc-want-text" style="text-align: start;">مبادله با —</span>
+      </div>
       <?php endif; ?>
 
       <!-- Value / Price Row -->
@@ -267,6 +273,12 @@ $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
     <div class="lc-want-box">
       <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
       <span class="lc-want-text" style="text-align: start;">مبادله با <?= h($wantText) ?></span>
+    </div>
+    <?php else: ?>
+    <!-- فضای جایگزین نامرئی برای هم‌ترازی ردیف lc-meta با کارت‌های معاوضه -->
+    <div class="lc-want-box" aria-hidden="true" style="visibility: hidden;">
+      <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
+      <span class="lc-want-text" style="text-align: start;">مبادله با —</span>
     </div>
     <?php endif; ?>
 

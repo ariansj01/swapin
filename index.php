@@ -599,8 +599,8 @@ render_navbar($user);
                 <i class="bi bi-chevron-right"></i>
               </button>
               <div class="listings-scroll-row" id="newest-listings-row">
-                <?php foreach (array_slice($listings, 0, 40) as $l): ?>
-                <div class="listings-scroll-card">
+                <?php foreach (array_slice($listings, 0, 40) as $lcIdx => $l): ?>
+                <div class="listings-scroll-card<?= $lcIdx >= 10 ? ' listings-scroll-card--extra' : '' ?>">
                   <?php 
                     $cardLayout = 'premium-horizontal';
                     include __DIR__ . '/includes/listing_card.php'; 
@@ -614,6 +614,11 @@ render_navbar($user);
               </button>
             </div>
           </div>
+          <?php if (min(count($listings), 40) > 10): ?>
+          <div class="newest-listings-more-wrap">
+            <button type="button" class="btn btn-outline newest-listings-more" data-newest-more>نمایش بیشتر</button>
+          </div>
+          <?php endif; ?>
           <?php endif; ?>
         </section>
 
@@ -628,7 +633,7 @@ render_navbar($user);
           .home-stores-card {
             width: 100%;
             height: 100%;
-            margin-right: 20px;
+            margin-right: 40px;
           }
           .home-stores-card .shop-card {
             height: 100%;
@@ -676,7 +681,7 @@ render_navbar($user);
         }
         </style>
         <section class="home-listings-section home-listings-section--yellow home-stores-section" aria-label="فروشگاه‌ها" style="margin-top:48px">
-          <div class="home-section-heading home-section-heading--large" style="width: 90%;margin-right: 5%;">
+          <div class="home-section-heading home-section-heading-stores home-section-heading--large" style="width: 90%;margin-right: 5%;">
             <h2>فروشگاه‌ها</h2>
             <a href="<?= APP_URL ?>/shops" class="home-section-heading__link">
               <i class="bi bi-chevron-left" style="color:var(--text-muted)"></i>

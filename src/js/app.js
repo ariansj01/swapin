@@ -2398,6 +2398,25 @@ function initListingsSliderArrows() {
   });
 }
 
+/* دکمه «نمایش بیشتر» جدیدترین آگهی‌ها (فقط موبایل): هر کلیک ۱۰ کارت بعدی را نشان می‌دهد. */
+function initNewestListingsMore() {
+  const buttons = document.querySelectorAll('[data-newest-more]');
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const section = btn.closest('.home-listings-section--newest') || document;
+      const hidden = section.querySelectorAll('.listings-scroll-card--extra:not(.is-shown)');
+      Array.prototype.slice.call(hidden, 0, 10).forEach((card) => card.classList.add('is-shown'));
+
+      if (!section.querySelector('.listings-scroll-card--extra:not(.is-shown)')) {
+        const wrap = btn.closest('.newest-listings-more-wrap');
+        if (wrap) wrap.style.display = 'none';
+      }
+    });
+  });
+}
+
 function initFilterModal() {
   const openBtn = document.getElementById('open-filter-modal');
   const closeBtn = document.getElementById('close-filter-modal');
@@ -2776,6 +2795,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSupportWidget();
   initStepsReveal();
   initListingsSliderArrows();
+  initNewestListingsMore();
   initFilterModal();
   initListingsLocationFilter();
   initOtpInputs();

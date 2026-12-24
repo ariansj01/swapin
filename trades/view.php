@@ -1779,8 +1779,8 @@ render_user_panel_open($user, 'trades');
             <?php if ($amountToPay > 0 && $iOwe && !$trade['diff_paid']): ?>
             <div class="trade-room__action">
               <h4>اقدام شما</h4>
-              <div style="display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap">
-                <p style="margin:0">مبلغ قابل پرداخت: <strong><?= fmt_credit($amountToPay) ?></strong></p>
+              <div style="display:flex;align-items:center;gap:var(--sp-3)">
+                <p style="margin:6px">مبلغ قابل پرداخت: <strong><?= fmt_credit($amountToPay) ?></strong></p>
                 <form method="POST" style="margin:0">
                   <?= csrf_field() ?>
                   <input type="hidden" name="action" value="pay_diff">
