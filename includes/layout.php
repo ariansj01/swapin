@@ -730,7 +730,7 @@ function render_vpn_notice(): void {
     el.setAttribute('role', 'alert');
     el.style.cssText = 'position:relative;z-index:60;display:flex;align-items:center;gap:10px;justify-content:center;padding:10px 44px 10px 16px;background:#fff4e5;color:#7a4b00;border-bottom:1px solid #ffcf8f;font-size:.9rem;line-height:1.8;direction:rtl;';
     el.innerHTML = '<i class="bi bi-shield-exclamation" style="font-size:1.05rem;flex-shrink:0"></i>'
-      + '<span>به‌نظر می‌رسد از فیلترشکن (VPN) استفاده می‌کنید. برای بهبود ارائه خدمات و نمایش دقیق موقعیت و آگهی‌های نزدیک، لطفاً فیلترشکن خود را خاموش کنید.</span>'
+      + '<span>برای نمایش دقیق‌تر آگهی‌های نزدیک به شما، لطفاً فیلترشکن(VPN) خود را خاموش کنید.</span>'
       + '<button type="button" aria-label="بستن" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#7a4b00;font-size:1.25rem;line-height:1;cursor:pointer">&times;</button>';
     document.body.insertBefore(el, document.body.firstChild);
     var b = el.querySelector('button');
