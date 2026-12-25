@@ -1479,7 +1479,7 @@ render_user_panel_open($user, 'trades');
                   <form method="POST" style="margin:0">
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="mt_pay_diff">
-                    <button type="submit" class="btn btn-accent btn-sm">پرداخت اختلاف قیمت</button>
+                    <button type="submit" style="padding: 5px;" class="btn btn-accent btn-sm">پرداخت اختلاف قیمت</button>
                   </form>
                 </div>
               </div>

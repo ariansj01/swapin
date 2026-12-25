@@ -681,7 +681,7 @@ render_navbar($user);
         }
         </style>
         <section class="home-listings-section home-listings-section--yellow home-stores-section" aria-label="فروشگاه‌ها" style="margin-top:48px">
-          <div class="home-section-heading home-section-heading-stores home-section-heading--large" style="width: 90%;margin-right: 5%;">
+          <div class="home-section-heading home-section-heading-stores home-section-heading--large" style="width: 90%;">
             <h2>فروشگاه‌ها</h2>
             <a href="<?= APP_URL ?>/shops" class="home-section-heading__link">
               <i class="bi bi-chevron-left" style="color:var(--text-muted)"></i>
