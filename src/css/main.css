@@ -10502,4 +10502,18 @@ aside.home-sidebar,
     }
 }
 
+/* ── موبایل: عنوان کارت آگهی به خط بعد برود (بدون بریده‌شدن) ───────────── */
+@media (max-width: 1024px) {
+  .listing-card__title,
+  .listing-card--premium-horizontal .lc-title,
+  .listing-card--v2 .lc-title {
+    display: block !important;
+    -webkit-line-clamp: unset !important;
+    -webkit-box-orient: unset !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    white-space: normal !important;
+  }
+}
+
 
