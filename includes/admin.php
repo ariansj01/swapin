@@ -114,6 +114,13 @@ function admin_pending_counts(): array {
         }
     } catch (Throwable) {}
 
+    $trades = 0;
+    try {
+        if (db_has_table('trades')) {
+            $trades = (int)(DB::fetch('SELECT COUNT(*) AS c FROM trades WHERE status = "in_progress"')['c'] ?? 0);
+        }
+    } catch (Throwable) {}
+
     $storeRequests = 0;
     try {
         $storeRequests = store_request_pending_count();
@@ -137,6 +144,7 @@ function admin_pending_counts(): array {
         'listings'       => $listings,
         'kyc'            => $kyc,
         'inspections'    => $inspections,
+        'trades'         => $trades,
         'disputes'       => $disputes,
         'tickets'        => $tickets + $errors,
         'live_chat'      => $liveChat,

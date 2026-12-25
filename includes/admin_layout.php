@@ -76,6 +76,7 @@ function render_admin_shell(array $admin, string $active, string $content): void
         'clubs'          => ['/clubs.php', 'کلاب‌ها', 'bi-people', $counts['clubs'] ?? 0],
         'kyc'            => ['/kyc.php', 'احراز هویت', 'bi-person-badge', $counts['kyc']],
         'inspections'    => ['/inspections.php', 'بازرسی', 'bi-search', $counts['inspections']],
+        'trades'         => ['/trades.php', 'معاملات', 'bi-arrow-left-right', $counts['trades'] ?? 0],
         'disputes'       => ['/disputes.php', 'اختلافات', 'bi-exclamation-triangle', $counts['disputes']],
         'tickets'        => ['/tickets.php', 'پشتیبانی', 'bi-headset', $counts['tickets']],
         'live_chat'      => ['/live_chat.php', 'چت زنده', 'bi-chat-dots', $counts['live_chat']],

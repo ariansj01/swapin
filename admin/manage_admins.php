@@ -85,6 +85,7 @@ $sections = [
     'clubs'          => 'کلاب‌ها',
     'kyc'            => 'احراز هویت',
     'inspections'    => 'بازرسی',
+    'trades'         => 'معاملات',
     'disputes'       => 'اختلافات',
     'tickets'        => 'پشتیبانی',
     'live_chat'      => 'چت زنده',
