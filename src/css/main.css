@@ -2786,6 +2786,17 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   top: 96px;
 }
 
+/* هم‌ارتفاع‌کردن کادر جستجوی کالا با دکمه‌ی کنارش */
+.all-listings-filter-card form.d-flex .form-control {
+  height: 44px;
+  min-height: 44px !important;
+  padding-block: 0;
+}
+.all-listings-filter-card form.d-flex .btn {
+  height: 44px;
+  padding-block: 0;
+}
+
 .all-listings-sidebar__title {
   font-size: 1.125rem;
   font-weight: 700;
@@ -2816,6 +2827,9 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .cat-tree__link {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  direction: rtl;
+  text-align: right;
   gap: .5rem;
   padding: .65rem .85rem;
   border: 1px solid transparent;
@@ -2828,7 +2842,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   background: transparent;
   position: relative;
 }
-.cat-tree__link i:first-of-type {
+.cat-tree__link > i:first-of-type {
   color: var(--primary, #0a2540);
   width: 18px;
   text-align: center;
@@ -2848,6 +2862,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .cat-tree__link--l2 { padding-inline: 1.75rem; font-weight: 500; font-size: .86rem; }
 .cat-tree__link--l3 { padding-inline: 2.75rem; font-weight: 400; font-size: .83rem; color: var(--text-secondary); }
 .cat-tree__toggle {
+  order: 1;
   margin-inline-start: auto;
   opacity: .7;
   font-size: .8rem;
@@ -3796,8 +3811,12 @@ html body .categories-dropdown {
     box-shadow: 0 6px 18px rgba(255,201,40,.35);
   }
   .newest-home-section-heading--newest{
-    margin-right: -9% !important;
-    width: 120%;
+    margin-right: 0% !important;
+    width: 95%;
+  }
+    #main-content .home-main-content {
+    min-width: 126% !important;
+    margin-right: -12%;
   }
   .newest-listing-item{
     width: 135% !important;
@@ -4419,10 +4438,34 @@ html body .categories-dropdown {
     transform: translateX(100%);
     transition: transform 0.3s ease;
     overflow-y: auto;
-    padding: var(--sp-4);
+    /* فضای پایین به‌قدر نوار پایین موبایل تا دکمه‌ی «اعمال فیلتر» کامل دیده شود */
+    padding: var(--sp-3) var(--sp-4) calc(var(--sp-6) + 76px);
   }
   #filter-modal.open {
     transform: translateX(0);
+  }
+  /* جمع‌وجورکردن فضای خالی بالای فیلترها */
+  #filter-modal .filter-modal-header {
+    padding: 0 0 var(--sp-2);
+    margin-bottom: var(--sp-4) !important;
+  }
+  /* فاصله‌ی مناسب بین متن‌های بالای فیلتر */
+  #filter-modal .all-listings-filter-card > .mb-5 > label.fs-xs {
+    display: block;
+    margin-bottom: var(--sp-2);
+  }
+  #filter-modal .all-listings-filter-card > .mb-5 {
+    margin-bottom: var(--sp-5);
+  }
+  #filter-modal .all-listings-filter-card .related-searches {
+    margin-bottom: var(--sp-5);
+  }
+  /* فاصله‌ی مناسب بین عنوان/زیرعنوان جستجوی هوشمند تا روی هم نیفتند */
+  #filter-modal .ai-cat-search > p:first-of-type {
+    margin-bottom: var(--sp-3) !important;
+  }
+  #filter-modal .ai-cat-search > p:nth-of-type(2) {
+    margin-bottom: var(--sp-3) !important;
   }
   #filter-modal .all-listings-filter-card {
     box-shadow: none;
@@ -7746,6 +7789,7 @@ html body .categories-dropdown {
   .pwa-ios-a2hs.is-open .pwa-ios-a2hs__sheet {
     transform: translate(50%, 50%);
   }
+
 }
 
 .pwa-ios-a2hs__header {
