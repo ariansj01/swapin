@@ -510,7 +510,7 @@ HTML;
             <i class="bi bi-question-circle"></i> سواَپین چگونه کار می‌کند <i class="bi bi-chevron-down" style="font-size:.75rem"></i>
           </button>
           <div class="dropdown-menu" id="how-swapin-dropdown">
-            <a href="{$url}/#home-steps" class="dropdown-item"><i class="bi bi-diagram-3"></i> مراحل معامله در سواَپین</a>
+            <a href="{$url}/how-swapin-works" class="dropdown-item"><i class="bi bi-diagram-3"></i>سواَپین چگونه کار می‌کند</a>
             <a href="{$url}/installment-swap" class="dropdown-item"><i class="bi bi-calendar-check"></i> مبادله قسطی</a>
           </div>
         </div>

@@ -67,7 +67,7 @@ render_navbar($user);
   color: var(--text-primary);
   padding-bottom: var(--sp-12);
 }
-.howx-wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--sp-5); }
+.howx-wrap { max-width: 70%; margin: 0 auto; padding: 0 var(--sp-5); }
 
 /* ── Hero ─────────────────────────────────────────────────────────── */
 .howx-hero-wrap { background: linear-gradient(180deg, #F1F5FF 0%, #FFFFFF 78%); }
