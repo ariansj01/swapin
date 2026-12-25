@@ -405,7 +405,7 @@ foreach ($tradePairs as $i => [$a, $b]) {
         ]);
         $offerId = (int)$pdo->lastInsertId();
 
-        // ۲) معامله
+        // ۲) معامله — اگر «--completed» باشد همه‌ی فیلدهای مرحله‌ای پر می‌شوند
         $tradeData = [
             'offer_id'     => $offerId,
             'user_a_id'    => $uA,
@@ -414,16 +414,58 @@ foreach ($tradePairs as $i => [$a, $b]) {
             'listing_b_id' => $lidB,
             'credit_diff'  => $diff,
             'status'       => $completed ? 'completed' : 'in_progress',
-            'escrow_status' => 'none',
-            'fee_paid'     => 0,
+            'escrow_status' => $completed ? 'released' : 'none',
             'created_at'   => $createdAt,
         ];
-        if (has_col($pdo, 'trades', 'step')) {
-            $tradeData['step'] = $completed ? 3 : 1;
+        if (has_col($pdo, 'trades', 'escrow_amount')) {
+            $tradeData['escrow_amount'] = $completed ? abs($diff) : 0;
+        }
+        if (has_col($pdo, 'trades', 'fee_paid')) {
+            $tradeData['fee_paid'] = $completed ? 1 : 0;
         }
         if ($completed) {
-            $tradeData['completed_at']      = $createdAt;
+            $shipDate  = date('Y-m-d', strtotime($createdAt . ' +2 days'));
+            $shipTime  = '14:00:00';
+            $receiveAt = date('Y-m-d H:i:s', strtotime($createdAt . ' +6 days'));
+
+            // انتخاب روش ارسال/پرداخت (برای trade_shipping_fully_scheduled لازم است)
+            if (has_col($pdo, 'trades', 'shipping_method'))          $tradeData['shipping_method']          = 'courier';
+            if (has_col($pdo, 'trades', 'selected_shipping_method')) $tradeData['selected_shipping_method'] = 'courier';
+            if (has_col($pdo, 'trades', 'selected_payment_method'))  $tradeData['selected_payment_method']  = 'in_person';
+
+            // کارمزد هر دو طرف پرداخت‌شده
+            if (has_col($pdo, 'trades', 'user_a_fee_paid')) $tradeData['user_a_fee_paid'] = 1;
+            if (has_col($pdo, 'trades', 'user_b_fee_paid')) $tradeData['user_b_fee_paid'] = 1;
+
+            // مابه‌التفاوت پرداخت‌شده
+            if (has_col($pdo, 'trades', 'diff_paid')) $tradeData['diff_paid'] = 1;
+
+            // زمان‌بندی ارسال هر دو طرف
+            if (has_col($pdo, 'trades', 'user_a_shipping_date')) {
+                $tradeData['user_a_shipping_date'] = $shipDate;
+                $tradeData['user_a_shipping_time'] = $shipTime;
+            }
+            if (has_col($pdo, 'trades', 'user_b_shipping_date')) {
+                $tradeData['user_b_shipping_date'] = $shipDate;
+                $tradeData['user_b_shipping_time'] = $shipTime;
+            }
+
+            // تحویل و دریافت هر دو طرف
+            if (has_col($pdo, 'trades', 'user_a_delivered')) $tradeData['user_a_delivered'] = 1;
+            if (has_col($pdo, 'trades', 'user_b_delivered')) $tradeData['user_b_delivered'] = 1;
+            if (has_col($pdo, 'trades', 'user_a_received'))  $tradeData['user_a_received']  = 1;
+            if (has_col($pdo, 'trades', 'user_b_received'))  $tradeData['user_b_received']  = 1;
+
+            // کد رهگیری هر دو طرف
+            if (has_col($pdo, 'trades', 'tracking_code_a')) $tradeData['tracking_code_a'] = 'SW' . str_pad((string)($i + 1), 8, '0', STR_PAD_LEFT);
+            if (has_col($pdo, 'trades', 'tracking_code_b')) $tradeData['tracking_code_b'] = 'SW' . str_pad((string)($i + 101), 8, '0', STR_PAD_LEFT);
+
+            // امضای قرارداد و تکمیل معامله
             $tradeData['contract_signed_at'] = $createdAt;
+            $tradeData['completed_at']       = $receiveAt;
+        }
+        if (has_col($pdo, 'trades', 'step')) {
+            $tradeData['step'] = $completed ? 6 : 1;
         }
         $cols = implode(', ', array_map(fn($c) => "`$c`", array_keys($tradeData)));
         $ph   = implode(', ', array_fill(0, count($tradeData), '?'));
@@ -431,16 +473,26 @@ foreach ($tradePairs as $i => [$a, $b]) {
         $tradeId = (int)$pdo->lastInsertId();
 
         // ۳) قرارداد
-        $pdo->prepare(
-            'INSERT INTO trade_contracts (trade_id, user_a_id, user_b_id, listing_a_title, listing_b_title, diff_amount, bnpl_months, terms, user_a_signed, user_b_signed, created_at)
-             VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?)'
-        )->execute([
-            $tradeId, $uA, $uB,
-            (string)$listings[$a]['title'], (string)$listings[$b]['title'],
-            $diff,
-            "قرارداد دیجیتال معامله #{$tradeId}\nطرف اول: {$listings[$a]['title']}\nطرف دوم: {$listings[$b]['title']}",
-            $completed ? 1 : 0, $completed ? 1 : 0, $createdAt,
-        ]);
+        $contractData = [
+            'trade_id'        => $tradeId,
+            'user_a_id'       => $uA,
+            'user_b_id'       => $uB,
+            'listing_a_title' => (string)$listings[$a]['title'],
+            'listing_b_title' => (string)$listings[$b]['title'],
+            'diff_amount'     => $diff,
+            'bnpl_months'     => 0,
+            'terms'           => "قرارداد دیجیتال معامله #{$tradeId}\nطرف اول: {$listings[$a]['title']}\nطرف دوم: {$listings[$b]['title']}",
+            'user_a_signed'   => $completed ? 1 : 0,
+            'user_b_signed'   => $completed ? 1 : 0,
+            'created_at'      => $createdAt,
+        ];
+        if ($completed) {
+            if (has_col($pdo, 'trade_contracts', 'user_a_signed_at')) $contractData['user_a_signed_at'] = $createdAt;
+            if (has_col($pdo, 'trade_contracts', 'user_b_signed_at')) $contractData['user_b_signed_at'] = $createdAt;
+        }
+        $cols = implode(', ', array_map(fn($c) => "`$c`", array_keys($contractData)));
+        $ph   = implode(', ', array_fill(0, count($contractData), '?'));
+        $pdo->prepare("INSERT INTO trade_contracts ($cols) VALUES ($ph)")->execute(array_values($contractData));
 
         // ۴) آگهی‌های معامله‌شده
         $newStatus = $completed ? 'traded' : 'active';
