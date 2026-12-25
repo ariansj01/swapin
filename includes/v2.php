@@ -705,6 +705,21 @@ function trade_shipping_fully_scheduled(array $trade): bool {
     return $aReady && $bReady && $shippingSelected;
 }
 
+if (!function_exists('mask_tracking_code')) {
+    /** چند رقم آخر کد رهگیری را برای نمایش با ستاره مخفی می‌کند. */
+    function mask_tracking_code(string $code, int $maskCount = 4): string {
+        $code = trim($code);
+        $len  = mb_strlen($code);
+        if ($len === 0) {
+            return '';
+        }
+        if ($len <= $maskCount) {
+            return str_repeat('*', $len);
+        }
+        return mb_substr($code, 0, $len - $maskCount) . str_repeat('*', $maskCount);
+    }
+}
+
 function maybe_advance_trade_after_fees(int $tradeId): void {
     $trade = DB::fetch('SELECT * FROM trades WHERE id = ?', [$tradeId]);
     if (!$trade || !trade_fees_fully_paid($trade)) {

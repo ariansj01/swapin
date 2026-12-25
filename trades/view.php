@@ -1813,7 +1813,7 @@ render_user_panel_open($user, 'trades');
                   <span class="trade-room__pill trade-room__pill--success"><?= persian_date($myDate) ?> · <?= h(substr((string)$myTime, 0, 5)) ?></span>
                   <div class="fs-sm mt-2" style="color:var(--text-muted)">روش: <?= h(shipping_label($myMethod)) ?></div>
                   <?php if ($trackingMine !== ''): ?>
-                    <div class="fs-sm mt-1" style="color:var(--text-muted)">کد رهگیری: <?= h($trackingMine) ?></div>
+                    <div class="fs-sm mt-1" style="color:var(--text-muted)">کد رهگیری: <?= h($completedTrade ? mask_tracking_code($trackingMine) : $trackingMine) ?></div>
                   <?php endif; ?>
                 <?php else: ?>
                   <form method="POST" class="trade-room__stack">
@@ -1855,7 +1855,7 @@ render_user_panel_open($user, 'trades');
                   <span class="trade-room__pill trade-room__pill--success"><?= persian_date($theirDate) ?> · <?= h(substr((string)$theirTime, 0, 5)) ?></span>
                   <div class="fs-sm mt-2" style="color:var(--text-muted)">روش: <?= h(shipping_label($theirMethod)) ?></div>
                   <?php if ($trackingTheirs !== ''): ?>
-                    <div class="fs-sm mt-1" style="color:var(--text-muted)">کد رهگیری: <?= h($trackingTheirs) ?></div>
+                    <div class="fs-sm mt-1" style="color:var(--text-muted)">کد رهگیری: <?= h($completedTrade ? mask_tracking_code($trackingTheirs) : $trackingTheirs) ?></div>
                   <?php endif; ?>
                 <?php else: ?>
                   <div class="trade-room__notice">هنوز طرف مقابل اطلاعات ارسال خود را ثبت نکرده است.</div>

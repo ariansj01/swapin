@@ -456,9 +456,9 @@ foreach ($tradePairs as $i => [$a, $b]) {
             if (has_col($pdo, 'trades', 'user_a_received'))  $tradeData['user_a_received']  = 1;
             if (has_col($pdo, 'trades', 'user_b_received'))  $tradeData['user_b_received']  = 1;
 
-            // کد رهگیری هر دو طرف
-            if (has_col($pdo, 'trades', 'tracking_code_a')) $tradeData['tracking_code_a'] = 'SW' . str_pad((string)($i + 1), 8, '0', STR_PAD_LEFT);
-            if (has_col($pdo, 'trades', 'tracking_code_b')) $tradeData['tracking_code_b'] = 'SW' . str_pad((string)($i + 101), 8, '0', STR_PAD_LEFT);
+            // کد رهگیری ۲۴ رقمی هر دو طرف
+            if (has_col($pdo, 'trades', 'tracking_code_a')) $tradeData['tracking_code_a'] = seed_tracking_code($i + 1);
+            if (has_col($pdo, 'trades', 'tracking_code_b')) $tradeData['tracking_code_b'] = seed_tracking_code($i + 101);
 
             // امضای قرارداد و تکمیل معامله
             $tradeData['contract_signed_at'] = $createdAt;
@@ -662,6 +662,17 @@ function listing_date(int $seed): string
 function trade_date(int $i): string
 {
     return date('Y-m-d H:i:s', strtotime('2026-09-05 12:00:00') + $i * 6 * 86400 + 3600 * ($i % 6));
+}
+
+/** کد رهگیری پستی ۲۴ رقمی (پایدار بر اساس seed). */
+function seed_tracking_code(int $seed): string
+{
+    mt_srand($seed * 7919 + 13);
+    $code = '';
+    for ($k = 0; $k < 24; $k++) {
+        $code .= (string)mt_rand(0, 9);
+    }
+    return $code;
 }
 
 function save_map(string $file, array $map): void
