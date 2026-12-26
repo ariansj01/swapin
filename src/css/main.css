@@ -5043,6 +5043,9 @@ html body .categories-dropdown {
   .ai-chat-main-grid {
     grid-template-columns: 1fr;
   }
+  .home-ai__visual{
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -5104,6 +5107,9 @@ html body .categories-dropdown {
     padding: var(--sp-4);
   }
   .home-ai__feature:last-child { grid-column: auto; justify-content: center; }
+  .home-stores-card{
+    margin-right: 60px;
+  }
 }
 
 @media (max-width: 576px) {

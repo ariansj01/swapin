@@ -210,10 +210,36 @@ $listings = DB::fetchAll(
 listing_card_prefetch($listings);
 
 // ─── آگهی‌های ویژه ───────────────────────────────────────────────────────────
-// قاعدهٔ جنرال: «ویژه فقط داخل دستهٔ خودش». بنابراین دیگر یک بخش ویژهٔ سراسری روی
-// صفحهٔ اصلی که ویژهٔ همهٔ دسته‌ها را قاطی می‌کرد رندر نمی‌شود؛ آگهی ویژه فقط داخل
-// صفحهٔ همان دسته (با همان فیلتر/کوئری) و از طریق listing_promotion_order_sql()
-// بالاتر دیده می‌شود.
+// ردیف ویژهٔ صفحهٔ اصلی: فقط در صفحهٔ ۱ و بدون فیلتر متنی/دسته، آگهی‌های دارای
+// پروموشن فعال (VIP/ویژه/بامپ) را نشان می‌دهد. ترتیب با قاعدهٔ جنرال
+// listing_promotion_order_sql() تعیین می‌شود. آگهی فروشگاه‌ها اینجا کنار گذاشته
+// می‌شوند تا با بخش فروشگاه‌ها تکرار نشوند.
+$premiumListings = [];
+if (!$search && !$catSlug && $page === 1) {
+    $homeExcludeStores = db_has_column('users', 'seller_type')
+        ? '(u.seller_type != "store" AND (u.store_name IS NULL OR u.store_name = ""))'
+        : '(u.store_name IS NULL OR u.store_name = "")';
+    $premiumWhere = [
+        listing_public_sql('l'),
+        'l.listing_mode != "sell"',
+        $homeExcludeStores,
+        '(l.featured_until > NOW() OR l.bump_until > NOW() OR l.vip_until > NOW())',
+    ];
+    $premiumListings = DB::fetchAll(
+        "SELECT l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
+                c.name AS cat_name, c.slug AS cat_slug,
+                wc.name AS want_cat_name,
+                (SELECT filename FROM listing_images WHERE listing_id = l.id AND is_primary = 1 LIMIT 1) AS thumb
+         FROM listings l
+         JOIN users u ON u.id = l.user_id
+         JOIN categories c ON c.id = l.category_id
+         LEFT JOIN categories wc ON wc.id = l.want_category_id
+         WHERE " . implode(' AND ', $premiumWhere) . "
+         ORDER BY " . listing_promotion_order_sql('l') . ", l.created_at DESC, l.id DESC
+         LIMIT 20"
+    );
+    listing_card_prefetch($premiumListings);
+}
 
 $cities = iran_cities();
 
@@ -576,6 +602,39 @@ render_navbar($user);
 
       <!-- ===== Main Content (Only Sliders: Listings + Stores) ===== -->
       <div class="home-main-content">
+
+        <!-- Featured Listings Section (Active promotion plans) -->
+        <?php if (!empty($premiumListings)): ?>
+        <section class="home-listings-section home-listings-section--yellow" aria-label="آگهی‌های ویژه">
+          <div class="home-section-heading newest-home-section-heading home-section-heading--large mb-5">
+            <h2>آگهی‌های ویژه</h2>
+            <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
+              <i class="bi bi-chevron-left" style="color:var(--text-muted)"></i>
+            </a>
+          </div>
+          <div class="listings-rows-container">
+            <div class="listings-row-wrapper">
+              <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="featured-listings-row" aria-label="آگهی بعدی">
+                <i class="bi bi-chevron-right"></i>
+              </button>
+              <div class="listings-scroll-row" id="featured-listings-row">
+                <?php foreach (array_slice($premiumListings, 0, 40) as $l): ?>
+                <div class="listings-scroll-card">
+                  <?php
+                    $cardLayout = 'premium-horizontal';
+                    include __DIR__ . '/includes/listing_card.php';
+                    unset($cardLayout);
+                  ?>
+                </div>
+                <?php endforeach; ?>
+              </div>
+              <button type="button" class="listings-slider-arrow listings-slider-arrow--prev" data-target="featured-listings-row" aria-label="آگهی قبلی">
+                <i class="bi bi-chevron-left"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+        <?php endif; ?>
 
         <!-- New Listings Section -->
         <section id="listings" class="home-listings-section home-listings-section--newest" aria-label="فهرست آگهی‌ها">
