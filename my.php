@@ -108,7 +108,7 @@ $phone = (string)($user['phone'] ?? '');
   <div class="my-group">
     <?php
     $renderRow(APP_URL . '/fraud-prevention', 'مقابله با مزاحمت و کالا‌برداری', 'bi-shield-exclamation');
-    $renderRow(APP_URL . '/about', 'دربارهٔ سواپین', 'bi-info-circle');
+    $renderRow(APP_URL . '/about', 'دربارهٔ سواَپین', 'bi-info-circle');
     $renderRow(APP_URL . '/blog/', 'مرکز اخبار و شفافیت', 'bi-newspaper');
     $renderRow(APP_URL . '/app', 'دریافت برنامه', 'bi-download');
     ?>

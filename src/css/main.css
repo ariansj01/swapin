@@ -647,7 +647,6 @@ p { color: var(--text-secondary); line-height: 1.6; }
   justify-content: space-around;
   background: var(--primary);
   border-top: 1px solid var(--border);
-  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 -4px 20px rgba(7,26,51,.08);
 }
 
@@ -4178,8 +4177,30 @@ html body .categories-dropdown {
   .listing-card {
   width: 100% !important;
   }
+
   .all-page-listing-card{
-    width: 100% !important;
+    width: 117% !important;
+    margin-right: -12%;
+  }
+  .all-page-listing-card .lc-cta{
+    display: none;
+  }
+  .all-page-listing-card .lc-media-wrapper{
+    border-radius: 18px;
+  }
+  .listing-card--v2 .lc-fav-btn{
+    top: 1% !important;
+    bottom: 8px !important;
+    left: 100px !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 1rem !important;
+  }
+  .listing-card--v2 .lc-fav-btn .bi-heart{
+    margin-top: 19%;
+  }
+  .listing-card--premium-horizontal .lc-title{
+    font-size: 14px !important;
   }
   .sw-stories__title{
     margin-right: -10%;
@@ -8666,7 +8687,7 @@ body.is-offline::after {
     font-size: 0.68rem;
   }
   .home-listings-section--newest{
-    margin-top: 25%;
+    margin-top: 8%;
   }
 }
 
@@ -10567,7 +10588,6 @@ aside.home-sidebar,
         letter-spacing: -0.02em;
     }
 
-    .home-listings-section--yellow .home-section-heading h2::before,
     .home-listings-section--premium .home-section-heading h2::before {
         content: "";
         flex: 0 0 auto;
