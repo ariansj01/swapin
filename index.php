@@ -606,7 +606,7 @@ render_navbar($user);
         <!-- Featured Listings Section (Active promotion plans) -->
         <?php if (!empty($premiumListings)): ?>
         <section class="home-listings-section home-listings-section--yellow" aria-label="آگهی‌های ویژه">
-          <div class="home-section-heading newest-home-section-heading home-section-heading--large mb-5">
+          <div class="home-section-heading heading-home-listings-section-yellow newest-home-section-heading home-section-heading--large mb-5">
             <h2>آگهی‌های ویژه</h2>
             <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
               <i class="bi bi-chevron-left" style="color:var(--text-muted)"></i>
