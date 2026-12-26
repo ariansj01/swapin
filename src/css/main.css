@@ -1970,6 +1970,16 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   max-width: clamp(240px, 24vw, 290px);
   scroll-snap-align: start;
 }
+  #newest-listings-row {
+    grid-auto-columns: clamp(300px, 24vw, 290px);
+  }
+  #featured-listings-row{
+    margin: 0;
+  }
+  .heading-home-listings-section-yellow{
+    width: 100%;
+    margin: 0;
+  }
 
 /* Desktop: newest listings shown across 4 stacked rows (columns scroll horizontally) */
 @media (min-width: 769px) {
