@@ -1970,16 +1970,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   max-width: clamp(240px, 24vw, 290px);
   scroll-snap-align: start;
 }
-  #newest-listings-row {
-    grid-auto-columns: clamp(300px, 24vw, 290px);
-  }
-  #featured-listings-row{
-    margin: 0;
-  }
-  .heading-home-listings-section-yellow{
-    width: 100%;
-    margin: 0;
-  }
+
 
 /* Desktop: newest listings shown across 4 stacked rows (columns scroll horizontally) */
 @media (min-width: 769px) {
@@ -1987,18 +1978,18 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     display: grid;
     grid-auto-flow: column;
     grid-template-rows: repeat(6, minmax(0, 1fr));
-    grid-auto-columns: clamp(340px, 24vw, 290px);
+    grid-auto-columns: clamp(290px, 24vw, 290px);
     align-items: stretch;
   }
   #featured-listings-row{
-    margin-right: 13%;
+    margin-right: 0%;
   }
   .home-listings-section--yellow{
     margin-bottom: 7%;
   }
-  .heading-home-listings-section-yellow{
-    width: 80%;
-    margin-right: 10%;
+    .heading-home-listings-section-yellow{
+    width: 100%;
+    margin: 0;
   }
 
   #newest-listings-row > .listings-scroll-card {
