@@ -437,8 +437,8 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
 
 /* Buy button (sell-mode listings) */
 .lc-btn--buy {
-  background: #FF6600;
-  border-color: #FF6600;
+  background: #071A33;
+  border-color: #071A33;
   color: #ffffff;
 }
 .lc-btn--buy i { color: #ffffff; }

@@ -1902,11 +1902,11 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  max-width: 106%;
+  max-width: 100%;
   width: 106%;
   min-width: 0;
   overflow: hidden;
-  margin-right: -6%;
+  margin-right: 0%;
 }
 
 /* Utility classes for search box in all.php */
@@ -2952,7 +2952,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 
 .all-listings-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--sp-5);
 }
 
@@ -7057,6 +7057,10 @@ html body .categories-dropdown {
   .site-footer__copy {
     font-size: .7rem;
     line-height: 1.8;
+  }
+  .listings-row-wrapper {
+    max-width: 106%;
+    margin-right: -6%;
   }
 }
 
