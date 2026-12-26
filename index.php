@@ -184,7 +184,7 @@ $totalRow = DB::fetch(
     $params
 );
 $total = (int)($totalRow['c'] ?? 0);
-$displayLimit = 20;
+$displayLimit = 40;
 $pag   = paginate($total, $displayLimit, $page);
 
 $selectCols = "l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
@@ -673,16 +673,12 @@ render_navbar($user);
               </button>
             </div>
           </div>
-          <?php if (min(count($listings), 40) > 10): ?>
-          <div class="newest-listings-more-wrap">
-            <button type="button" class="btn btn-outline newest-listings-more" data-newest-more>نمایش بیشتر</button>
-          </div>
-          <?php endif; ?>
+          <div class="newest-listings-sentinel" data-newest-sentinel aria-hidden="true"></div>
           <?php endif; ?>
         </section>
 
-        <!-- Stores Section -->
-        <?php if (!empty($featuredStores)): ?>
+        <!-- Stores Section — موقتاً غیرفعال شد (برای فعال‌سازی false && را حذف کنید) -->
+        <?php if (false && !empty($featuredStores)): ?>
         <link rel="stylesheet" href="<?= APP_URL ?>/src/css/shops.css?v=<?= @filemtime(__DIR__ . '/src/css/shops.css') ?: time() ?>">
         <style>
           #home-stores-row {
