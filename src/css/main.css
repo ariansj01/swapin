@@ -1892,7 +1892,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .listings-rows-container {
   display: grid;
   gap: var(--sp-5);
-  width: 105%;
+  width: 100%;
   max-width: 125%;
   min-width: 0;
 }
@@ -6305,7 +6305,7 @@ html body .categories-dropdown {
   .home-steps .container,
   .home-steps .listings-rows-container {
     overflow: visible !important;
-    width: 100% !important;
+    width: 105% !important;
     max-width: 100% !important;
     min-width: 0 !important;
   }
