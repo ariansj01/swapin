@@ -4115,7 +4115,7 @@ html body .categories-dropdown {
     -ms-overflow-style: none;
   }
   .listings-scroll-row-shop{
-    max-width: 75% !important;
+    max-width: 90% !important;
   }
   .listings-scroll-row::-webkit-scrollbar {
     display: none;
@@ -4152,6 +4152,10 @@ html body .categories-dropdown {
 }
 
 @media (min-width: 769px) and (max-width: 991px) {
+  .all-listings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
   .category-strip {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -5108,6 +5112,9 @@ html body .categories-dropdown {
   }
   .home-ai__feature:last-child { grid-column: auto; justify-content: center; }
   .home-stores-card{
+    margin-right: 60px;
+  }
+  .home-stores-card {
     margin-right: 60px;
   }
 }
