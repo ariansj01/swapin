@@ -1529,7 +1529,8 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   gap: 12px;
   flex-wrap: wrap;
   margin: 5px 0;
-  margin-right: -5%;
+  margin-right: -1%;
+  width: 96%;
 }
 .home-section-heading-stores{
   margin-right: 0%;
@@ -1902,11 +1903,11 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   display: flex;
   align-items: center;
   gap: var(--sp-3);
-  max-width: 100%;
-  width: 106%;
+  max-width: 107%;
+  width: 110%;
   min-width: 0;
   overflow: hidden;
-  margin-right: 0%;
+  margin-right: -6%;
 }
 
 /* Utility classes for search box in all.php */
@@ -8660,7 +8661,7 @@ body.is-offline::after {
 aside.home-sidebar,
 .home-sidebar.card {
   position: sticky;
-  top: calc(var(--navbar-top-h, var(--navbar-h)) + 12px);
+  top: calc(var(--navbar-top-h, var(--navbar-h)) + 50px);
   align-self: start;
   width: 100%;
   max-height: calc(100vh - var(--navbar-top-h, var(--navbar-h)) - 24px);
@@ -8734,6 +8735,7 @@ aside.home-sidebar,
   display: flex;
   flex-direction: column;
   gap: 4px;
+  width: 120%;
 }
 .home-sidebar-cats__item {
   display: flex;
@@ -8841,6 +8843,7 @@ aside.home-sidebar,
   flex-wrap: wrap;
   gap: 8px;
   justify-content: flex-start;
+  width: 120%;
 }
 .time-chip {
   display: inline-flex;
