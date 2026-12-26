@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>نقشه معماری هوش مصنوعی سواپین</title>
+<style>
+  :root{
+    --blue:#0066FF;
+    --orange:#FF6600;
+    --navy:#071A33;
+    --yellow:#FFC928;
+    --purple:#7C3AED;
+    --teal:#0E9F6E;
+    --red:#E02424;
+    --bg:#f4f6fb;
+    --surface:#ffffff;
+    --border:#e3e9f2;
+    --muted:#64748b;
+    --text:#0f172a;
+    --sp:14px;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 100% -5%, rgba(0,102,255,.08), transparent 60%),
+      radial-gradient(1000px 500px at -10% 10%, rgba(255,102,0,.07), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Vazirmatn","Segoe UI",Tahoma,system-ui,sans-serif;
+    line-height:1.9;
+    font-size:15px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 80px}
+  header.page{
+    background:linear-gradient(135deg,#0a2540 0%,#0b3a72 55%,#0066FF 100%);
+    color:#fff;border-radius:22px;padding:28px 26px;position:relative;overflow:hidden;
+    box-shadow:0 24px 50px -28px rgba(10,37,64,.7);
+  }
+  header.page::after{
+    content:"";position:absolute;inset:auto -60px -80px auto;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,201,40,.45),transparent 62%);
+  }
+  header.page h1{margin:0 0 6px;font-size:1.6rem;letter-spacing:-.02em}
+  header.page p{margin:0;color:#cfe0ff;font-size:.95rem}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
+    backdrop-filter:blur(6px);font-size:.78rem;font-weight:600;
+  }
+  section{margin-top:30px}
+  h2.sec{
+    display:flex;align-items:center;gap:10px;font-size:1.2rem;margin:0 0 6px;
+    color:var(--navy);letter-spacing:-.01em;
+  }
+  h2.sec .n{
+    flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-size:.9rem;font-weight:800;
+  }
+  .sec-sub{color:var(--muted);font-size:.86rem;margin:0 0 16px 0;padding-right:40px}
+  .panel{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:20px;box-shadow:0 10px 26px -20px rgba(15,23,42,.35);
+  }
+
+  /* ---- generic node ---- */
+  .node{
+    border-radius:13px;border:1.5px solid var(--border);background:#fff;padding:10px 12px;
+    font-size:.83rem;font-weight:700;color:var(--navy);text-align:center;
+    box-shadow:0 6px 16px -12px rgba(15,23,42,.4);position:relative;
+  }
+  .node small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;margin-top:3px;line-height:1.6}
+  .node .code{font-family:ui-monospace,Consolas,monospace;direction:ltr;display:inline-block;font-size:.75rem;color:#0b3a72}
+  .node--client{border-color:rgba(0,102,255,.45);background:linear-gradient(180deg,#eef5ff,#fff)}
+  .node--api{border-color:rgba(255,102,0,.45);background:linear-gradient(180deg,#fff3ea,#fff)}
+  .node--core{border-color:rgba(10,37,64,.35);background:linear-gradient(180deg,#eef2f9,#fff)}
+  .node--ai{border-color:rgba(124,58,237,.45);background:linear-gradient(180deg,#f5f0ff,#fff)}
+  .node--data{border-color:rgba(14,159,110,.45);background:linear-gradient(180deg,#eafaf3,#fff)}
+  .node--ext{border-color:rgba(224,36,36,.4);background:linear-gradient(180deg,#fff0f0,#fff)}
+  .node--warn{border-color:rgba(255,201,40,.7);background:linear-gradient(180deg,#fff9e6,#fff)}
+  .node--ok{border-color:rgba(14,159,110,.5);background:linear-gradient(180deg,#eafaf3,#fff)}
+
+  .arrow-v{display:flex;flex-direction:column;align-items:center;color:var(--muted);margin:4px 0}
+  .arrow-v .line{width:2px;height:22px;background:linear-gradient(var(--border),var(--muted))}
+  .arrow-v .tip{font-size:.9rem;line-height:1}
+
+  /* numbered stepper */
+  .steps{display:flex;flex-direction:column;gap:0}
+  .step{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:stretch;position:relative}
+  .step .badge{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;
+    background:var(--navy);color:#fff;font-size:1rem;margin:0 auto;z-index:2;
+  }
+  .step .body{
+    border:1.5px solid var(--border);border-radius:13px;padding:11px 14px;background:#fff;
+    box-shadow:0 8px 20px -18px rgba(15,23,42,.5);
+  }
+  .step .body h4{margin:0 0 3px;font-size:.92rem;color:var(--navy)}
+  .step .body p{margin:0;font-size:.79rem;color:var(--muted)}
+  .step .body .fns{margin-top:6px;font-family:ui-monospace,Consolas,monospace;direction:ltr;font-size:.72rem;color:#0b3a72;word-break:break-all}
+  .step + .step{margin-top:16px}
+  .step:not(:last-child)::before{
+    content:"";position:absolute;right:21px;top:44px;bottom:-16px;width:2px;
+    background:repeating-linear-gradient(var(--muted) 0 4px,transparent 4px 8px);opacity:.5;
+  }
+  .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.68rem;font-weight:700;margin-inline-start:6px}
+  .tag.rule{background:#eef2f9;color:#334155}
+  .tag.ai{background:#f5f0ff;color:#6d28d9}
+  .tag.stat{background:#eafaf3;color:#0f766e}
+
+  /* layered diagram */
+  .layer{border-radius:14px;padding:14px 14px 12px;border:1.5px solid var(--border);position:relative}
+  .layer + .layer{margin-top:34px}
+  .layer::before{
+    content:attr(data-label);position:absolute;top:-12px;right:16px;background:var(--navy);color:#fff;
+    font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px;
+  }
+  .row{display:flex;flex-wrap:wrap;gap:10px}
+  .row > .node{flex:1 1 170px}
+  .layer .arrow-down{
+    position:absolute;bottom:-30px;right:50%;transform:translateX(50%);
+    color:var(--muted);font-size:1rem
+  }
+
+  /* flow columns (rule vs ai) */
+  .flow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:stretch}
+  .flow .col{flex:1 1 260px;display:flex;flex-direction:column;gap:0}
+  .conn{display:grid;place-items:center;color:var(--muted);font-size:1.1rem;padding:2px 0}
+
+  /* tree */
+  .tree{
+    font-family:ui-monospace,Consolas,"Courier New",monospace;direction:ltr;text-align:left;
+    font-size:.8rem;background:#0a1729;color:#d7e3ff;border-radius:14px;padding:18px 16px;overflow:auto;line-height:1.85;
+  }
+  .tree .d{color:#7fb0ff;font-weight:700}
+  .tree .a{color:#ffb37a}
+  .tree .c{color:#8fe3c0}
+  .tree .note{color:#8aa0c0}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:.82rem;overflow:hidden;border-radius:12px}
+  th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--border);vertical-align:top}
+  th{background:#f1f5fb;color:var(--navy);font-weight:800;font-size:.8rem}
+  tr:last-child td{border-bottom:none}
+  td code,.mono{font-family:ui-monospace,Consolas,monospace;direction:ltr;font-size:.75rem;color:#0b3a72}
+  .tbl-scroll{overflow:auto;border:1px solid var(--border);border-radius:12px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+
+  ul.clean{margin:0;padding:0;list-style:none}
+  ul.clean li{padding:8px 0;border-bottom:1px dashed var(--border);font-size:.85rem}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li b{color:var(--navy)}
+  .k{display:inline-block;font-family:ui-monospace,Consolas,monospace;background:#eef2f9;color:#0b3a72;border-radius:6px;padding:1px 7px;font-size:.75rem;direction:ltr}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:.78rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .legend i{width:15px;height:15px;border-radius:5px;display:inline-block}
+  .note-box{
+    margin-top:16px;border-right:4px solid var(--orange);background:#fff7f0;border-radius:12px;padding:12px 14px;font-size:.83rem;color:#7a3b12
+  }
+  .note-box b{color:#8a3d00}
+  footer{margin-top:40px;text-align:center;color:var(--muted);font-size:.78rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <h1>نقشه معماری هوش مصنوعی سواپین</h1>
+    <p>مپینگ ساختار کد و نمودار جریان عملکرد فعلی بخش هوش مصنوعی — بر پایه‌ی کد واقعی پروژه (PHP 8 / MariaDB / Gemini)</p>
+    <div class="badges">
+      <span class="chip">Provider: Google Gemini</span>
+      <span class="chip">Model: gemini-flash-lite-latest</span>
+      <span class="chip">No framework · Zero dependency</span>
+      <span class="chip">Synchronous (بدون Queue/Worker)</span>
+    </div>
+  </header>
+
+  <!-- ============ 0. LEGEND ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۰</span> راهنمای رنگ‌ها</h2>
+    <div class="panel">
+      <div class="legend">
+        <span><i style="background:#eef5ff;border:1.5px solid rgba(0,102,255,.45)"></i> لایه کاربر / Frontend</span>
+        <span><i style="background:#fff3ea;border:1.5px solid rgba(255,102,0,.45)"></i> لایه API</span>
+        <span><i style="background:#eef2f9;border:1.5px solid rgba(10,37,64,.35)"></i> هسته مشترک / موتورها</span>
+        <span><i style="background:#f5f0ff;border:1.5px solid rgba(124,58,237,.45)"></i> لایه AI (Gemini)</span>
+        <span><i style="background:#eafaf3;border:1.5px solid rgba(14,159,110,.45)"></i> لایه داده (DB)</span>
+        <span><i style="background:#fff0f0;border:1.5px solid rgba(224,36,36,.4)"></i> سرویس خارجی</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 1. LAYERED OVERVIEW ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۱</span> نمای کلی لایه‌ها</h2>
+    <p class="sec-sub">از رابط کاربر تا داده و سرویس خارجی — کل ساختار AI در ۶ لایه</p>
+    <div class="panel">
+
+      <div class="layer" data-label="لایه ۱ — رابط کاربر (Browser)">
+        <div class="row">
+          <div class="node node--client">دستیار چت <small class="code">ai/chat.php</small></div>
+          <div class="node node--client">ارزش‌گذاری <small class="code">valuation.php</small></div>
+          <div class="node node--client">جستجوی هوشمند <small class="code">search/ai.php</small></div>
+          <div class="node node--client">ثبت آگهی <small class="code">listings/create.php</small></div>
+          <div class="node node--client">داشبورد / صفحه اصلی <small class="code">dashboard.php · index.php</small></div>
+          <div class="node node--client">JS کلاینت <small class="code">ai-pricing.js · estimate-public.js</small></div>
+        </div>
+        <div class="arrow-down">▼</div>
+      </div>
+
+      <div class="layer" data-label="لایه ۲ — Endpoints (API)">
+        <div class="row">
+          <div class="node node--api">چت <small class="code">ai_chat.php</small></div>
+          <div class="node node--api">ارزش‌گذاری <small class="code">ai_valuate.php · ai_estimate_public.php</small></div>
+          <div class="node node--api">Pipeline <small class="code">estimate_pipeline.php · estimate_public.php</small></div>
+          <div class="node node--api">تکمیل/بهبود متن <small class="code">ai_fill_details.php · ai_improve_text.php</small></div>
+          <div class="node node--api">تطبیق و جستجو <small class="code">ai_match.php · ai_search.php</small></div>
+          <div class="node node--api">داده بازار <small class="code">ai_market_query.php</small></div>
+        </div>
+        <div class="arrow-down">▼</div>
+      </div>
+
+      <div class="layer" data-label="لایه ۳ — هسته مشترک AI">
+        <div class="row">
+          <div class="node node--core">روتر AI <small class="code">includes/ai.php</small></div>
+          <div class="node node--core">لایه تحویل به Gemini <small class="code">includes/ai_delivery.php</small></div>
+          <div class="node node--core">کلیدها/تنظیمات <small class="code">includes/ai_secrets.php</small></div>
+          <div class="node node--core">پرامپت‌ها <small class="code">ai_system_prompt.txt · ai_pricing_prompt.txt</small></div>
+        </div>
+        <div class="arrow-down">▼</div>
+      </div>
+
+      <div class="layer" data-label="لایه ۴ — موتورهای تخصصی">
+        <div class="row">
+          <div class="node node--core">موتور تخمین قیمت <small class="code">includes/estimate/</small></div>
+          <div class="node node--core">نظارت بر محتوا <small class="code">includes/ai_moderation.php</small></div>
+          <div class="node node--core">تطبیق معاوضه <small class="code">ai_match_*</small></div>
+          <div class="node node--core">جستجوی نیازمحور <small class="code">ai_*_by_need</small></div>
+        </div>
+        <div class="arrow-down">▼</div>
+      </div>
+
+      <div class="layer" data-label="لایه ۵ — داده (MariaDB)">
+        <div class="row">
+          <div class="node node--data">آگهی‌های نرمال <small class="code">listings_norm</small></div>
+          <div class="node node--data">داده بازار مرجع <small class="code">swaapin_market.market_comps</small></div>
+          <div class="node node--data">حافظه AI <small class="code">ai_memory · ai_estimate_log</small></div>
+          <div class="node node--data">بازبینی‌ها <small class="code">listing_ai_reviews · ai_moderation_settings</small></div>
+        </div>
+        <div class="arrow-down">▼</div>
+      </div>
+
+      <div class="layer" data-label="لایه ۶ — سرویس‌های خارجی">
+        <div class="row">
+          <div class="node node--ext">Google Gemini API <small class="code">generativelanguage.googleapis.com</small></div>
+          <div class="node node--ext">برچین / دیوار (scraper) <small class="code">includes/market/barchin.php</small></div>
+          <div class="node node--ext">پروکسی AI <small class="code">AI_PROXY_URL</small></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 2. ESTIMATE PIPELINE ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۲</span> جریان موتور تخمین قیمت (Pipeline — ۱۰ مرحله)</h2>
+    <p class="sec-sub">هماهنگ‌کننده: <span class="mono">includes/estimate/core/orchestrator.php → estimate_pipeline_run()</span> — هسته اصلاً آماری/قاعده‌محور است و AI فقط در مرحله‌ی نظارت دخالت می‌کند</p>
+    <div class="panel">
+      <div class="steps">
+
+        <div class="step">
+          <div class="badge">۱</div>
+          <div class="body">
+            <h4>اعتبارسنجی ورودی <span class="tag rule">Rule</span></h4>
+            <p>نرمال‌سازی ورودی و بررسی فیلدهای کلیدواژه‌ای (برند/مدل). بدون کوئری و بدون شبکه.</p>
+            <div class="fns">estimate_pipeline_validate_input()</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۲</div>
+          <div class="body">
+            <h4>Retriever — بازیابی نمونه‌های داخلی <span class="tag stat">Statistical</span></h4>
+            <p>جستجوی نمونه‌های مشابه در <span class="k">listings_norm</span> با امتیاز شباهت وزن‌دار (برند ۰.۲۵ / مدل ۰.۳۵ / حافظه ۰.۱۵ / وضعیت ۰.۱۰ / سایر ۰.۱۵) و ۴ سطح fallback پلکانی.</p>
+            <div class="fns">estimate_retriever_search() · estimate_retriever_similarity() · estimate_retriever_levels()</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۳</div>
+          <div class="body">
+            <h4>کفایت داده (Data Sufficiency) <span class="tag rule">Rule</span></h4>
+            <p>آیا تعداد/کیفیت نمونه‌ها کافی است؟ (min_samples بر اساس سطح)</p>
+            <div class="fns">estimate_sufficiency_evaluate()</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۴</div>
+          <div class="body">
+            <h4>دریافت داده خارجی — فقط اگر داخلی ناکافی باشد <span class="tag rule">Rule / Off by default</span></h4>
+            <p>فراخوانی آداپترهای بیرونی و ذخیره در کش <span class="k">storage/market_external_cache</span>. خطای این مرحله هرگز قیمت‌گذاری را متوقف نمی‌کند.</p>
+            <div class="fns">estimate_external_run() · adapters/barchin.php · adapters/sheypoor.php</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۵</div>
+          <div class="body">
+            <h4>ادغام کنترل‌شده‌ی نمونه‌ها <span class="tag rule">Rule</span></h4>
+            <p>ترکیب نتایج داخلی + خارجی و ساخت مجموعه‌ی نهایی.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۶</div>
+          <div class="body">
+            <h4>موتور قیمت — قیمت پایه <span class="tag stat">Statistical</span></h4>
+            <p>میانه‌ی وزن‌دار + حذف داده‌ی پرت با روش IQR (k=۱.۵) / MAD. اگر داده کافی نباشد: <span class="k">estimated_price = null</span> (بدون قیمت ساختگی).</p>
+            <div class="fns">estimate_price_engine_calculate()</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۷</div>
+          <div class="body">
+            <h4>موتور تعدیل — قیمت تعدیل‌شده <span class="tag stat">Profile-driven</span></h4>
+            <p>اعمال تعدیل بر اساس پروفایل دسته (دیجیتال/خودرو/املاک/عمومی). سقف مجموع تعدیل حدود ±۳۵٪ و جلوگیری از تعدیل مضاعف.</p>
+            <div class="fns">estimate_adjustment_engine_calculate() · profiles/{digital,vehicle,real_estate,generic}.php</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۸</div>
+          <div class="body">
+            <h4>AI Supervisor — نظارت کیفیت/تناقض <span class="tag rule">Rule Layer</span><span class="tag ai">AI Layer (اختیاری)</span></h4>
+            <p>لایه‌ی محلی (rule) همیشه اجرا می‌شود؛ لایه‌ی AI (Gemini) فقط در صورت رد شدن از آستانه‌ها و رعایت rate-limit. خروجی: passed / warning / rejected. خطای AI فقط هشدار می‌دهد.</p>
+            <div class="fns">estimate_supervisor_run() → estimate_supervisor_local_analysis() → estimate_supervisor_call_ai() · supervisor_profiles/</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۹</div>
+          <div class="body">
+            <h4>موتور اطمینان (Confidence) <span class="tag stat">Statistical</span></h4>
+            <p>امتیاز ۰–۱۰۰ = کیفیت نمونه ۳۵٪ + پایداری قیمت ۲۵٪ + کفایت داده ۲۵٪ + نظارت AI ۱۵٪. سطوح: high ≥۷۰، medium ≥۴۰.</p>
+            <div class="fns">estimate_confidence_run()</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="badge">۱۰</div>
+          <div class="body">
+            <h4>ساخت پاسخ نهایی و Explainability <span class="tag rule">Rule</span></h4>
+            <p>قیمت نهایی فقط برای دسته‌های مجاز تولید می‌شود (<span class="k">definite_categories</span>؛ پیش‌فرض: digital). خروجی شامل بازه‌ی قیمت، دلایل، هشدارها، محدودیت‌ها و لاگ مرحله‌به‌مرحله (<span class="k">pipeline.stages</span>).</p>
+            <div class="fns">estimate_pipeline_response() · estimate_pipeline_sources()</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="note-box">
+        <b>قاعده‌ی مهم:</b> خطای هر مرحله «مستقل و قابل‌تشخیص» است و در <span class="k">pipeline.stages</span> ثبت می‌شود. خطای AI یا External هرگز باعث شکست قیمت‌گذاری نمی‌شود و Supervisor=rejected فقط نتیجه را «علامت‌گذاری» و به بررسی انسانی ارجاع می‌دهد.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CHAT FLOW ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۳</span> جریان دستیار چت هوشمند</h2>
+    <p class="sec-sub">مسیر: صفحه چت → API → ساخت پیام → تحویل به Gemini (با Function Calling اختیاری)</p>
+    <div class="panel">
+      <div class="flow" style="flex-direction:column">
+        <div class="node node--client">کاربر پیام می‌فرستد <small>ai/chat.php</small></div>
+        <div class="conn">▼</div>
+        <div class="node node--api">POST <span class="code">api/ai_chat.php</span> <small>اعتبارسنجی CSRF + محدودیت نرخ (کاربر ۳۰/ساعت · مهمان ۴/ساعت)</small></div>
+        <div class="conn">▼</div>
+        <div class="node node--core">ساخت messages و انتخاب حالت <small>ai_chat_build_messages() → ai_system_prompt() (Chat / Pricing / Matching / Need-Search)</small></div>
+        <div class="conn">▼</div>
+        <div class="node node--core">لایه تحویل <small>ai_delivery(): تشخیص provider، timeout ۲۲s، ۵ دور retry، مدیریت خطا</small></div>
+        <div class="conn">▼</div>
+        <div class="node node--ai">Google Gemini <small>generateContent · model: gemini-flash-lite-latest</small></div>
+        <div class="conn">▼ <span style="font-size:.72rem">در حالت قیمت‌گذاری</span></div>
+        <div class="node node--warn">Function Calling: <span class="code">query_market_data</span> <small>مدل داده‌ی بازار را درخواست می‌کند → market_query_comps() → جدول market_comps → پاسخ دوباره به مدل</small></div>
+        <div class="conn">▼</div>
+        <div class="node node--ok">پاسخ نهایی JSON به کلاینت <small>در صورت خطا: ai_chat_fallback() و ai_error (پیام دوستانه)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. MODERATION ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۴</span> جریان نظارت بر محتوا (AI Moderation — سه لایه)</h2>
+    <p class="sec-sub">موتور: <span class="mono">includes/ai_moderation.php</span> · پرامپت: <span class="mono">includes/ai_moderation_prompt.txt</span> (قوانین R001–R015)</p>
+    <div class="panel">
+      <div class="flow" style="flex-direction:column">
+        <div class="node node--client">ثبت آگهی جدید <small>listings/create.php</small></div>
+        <div class="conn">▼</div>
+        <div class="node node--core">لایه ۱ — Rule Engine <small>ai_mod_rule_layer(): کلمات ممنوع · شماره تماس · لینک زیاد · تطابق دسته · قیمت غیرعادی</small></div>
+        <div class="conn">▼ <span style="font-size:.72rem">اگر قطعی نبود</span></div>
+        <div class="node node--ai">لایه ۲ — AI Layer <small>ai_mod_llm_layer(): Gemini + پرامپت نظارت (R001–R015) → Risk Score</small></div>
+        <div class="conn">▼</div>
+        <div class="node node--core">ادغام نتایج <small>ai_mod_merge_results() + آستانه‌ها</small></div>
+      </div>
+
+      <div class="flow" style="margin-top:16px">
+        <div class="node node--ok" style="flex:1">LOW → تأیید خودکار <small>auto_approve ≥ ۹۳</small></div>
+        <div class="node node--warn" style="flex:1">MEDIUM → ارجاع <small>بررسی انسانی</small></div>
+        <div class="node node--ext" style="flex:1">HIGH → رد <small>auto_reject ≥ ۹۶</small></div>
+      </div>
+
+      <div class="arrow-v" style="margin-top:14px"><div class="line"></div><div class="tip">▼</div></div>
+      <div class="node node--core">ثبت نتیجه و اعمال (یا حالت سایه) <small>ai_mod_apply_or_shadow() → جدول listing_ai_reviews · shadow_mode پیش‌فرض روشن</small></div>
+
+      <div class="note-box">
+        <b>یادداشت:</b> دسته‌های «هرگز تأیید خودکار»: املاک، خودرو، موتورسیکلت، خدمات، شغل، ماشین‌آلات سنگین. پنل مدیریت: <span class="k">admin/ai_moderation.php</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. MATCHING / SEARCH / OTHER ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۵</span> سایر قابلیت‌های AI</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h4 style="margin-top:0;color:var(--navy)">موتور تطبیق معاوضه (Matching)</h4>
+        <ul class="clean">
+          <li><b>Endpoint:</b> <span class="k">api/ai_match.php</span></li>
+          <li><b>جریان:</b> ai_match_listings() → فیلتر قاعده‌محور → امتیازدهی/دلیل AI → کش</li>
+          <li><b>کش:</b> ai_match_listings_cached() · محدودیت refresh ۶/ساعت</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4 style="margin-top:0;color:var(--navy)">جستجوی نیازمحور (AI Search)</h4>
+        <ul class="clean">
+          <li><b>Endpoint:</b> <span class="k">api/ai_search.php</span></li>
+          <li><b>جریان:</b> ai_parse_need_search() (تبدیل متن فارسی به فیلتر) → ai_search_listings_by_need()</li>
+          <li><b>صفحه:</b> <span class="k">search/ai.php</span></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4 style="margin-top:0;color:var(--navy)">تکمیل خودکار مشخصات (Fill Details)</h4>
+        <ul class="clean">
+          <li><b>Endpoint:</b> <span class="k">api/ai_fill_details.php</span></li>
+          <li><b>جریان:</b> ai_fill_details_build_messages() → استخراج ویژگی از عنوان/توضیحات</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4 style="margin-top:0;color:var(--navy)">بهبود متن (Improve Text)</h4>
+        <ul class="clean">
+          <li><b>Endpoint:</b> <span class="k">api/ai_improve_text.php</span></li>
+          <li><b>جریان:</b> ai_improve_text_build_messages() → بهبود عنوان/توضیحات آگهی</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. FILE TREE ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۶</span> درخت ساختار فایل‌های AI</h2>
+    <p class="sec-sub">فقط فایل‌های مرتبط با هوش مصنوعی</p>
+    <pre class="tree">
+<span class="d">swaapin/</span>
+├─ <span class="d">ai/</span>
+│   └─ <span class="a">chat.php</span>                     <span class="note"># صفحه دستیار چت + فرم ارزش‌گذاری</span>
+├─ <span class="a">ai-assistant.php</span>              <span class="note"># صفحه دستیار (قدیمی/جایگزین)</span>
+├─ <span class="a">valuation.php</span>                 <span class="note"># صفحه ارزش‌گذاری عمومی</span>
+├─ <span class="d">search/</span>
+│   └─ <span class="a">ai.php</span>                      <span class="note"># جستجوی هوشمند نیازمحور</span>
+├─ <span class="d">api/</span>
+│   ├─ <span class="a">ai_chat.php</span>                 <span class="note"># چت AI</span>
+│   ├─ <span class="a">ai_valuate.php</span>              <span class="note"># ارزش‌گذاری (کاربر لاگین)</span>
+│   ├─ <span class="a">ai_estimate_public.php</span>      <span class="note"># ارزش‌گذاری عمومی (مهمان)</span>
+│   ├─ <span class="a">ai_estimate_log.php</span>         <span class="note"># ثبت لاگ تخمین</span>
+│   ├─ <span class="a">ai_fill_details.php</span>         <span class="note"># تکمیل خودکار مشخصات</span>
+│   ├─ <span class="a">ai_improve_text.php</span>         <span class="note"># بهبود عنوان/متن</span>
+│   ├─ <span class="a">ai_match.php</span>                <span class="note"># تطبیق معاوضه</span>
+│   ├─ <span class="a">ai_search.php</span>               <span class="note"># جستجوی نیازمحور</span>
+│   ├─ <span class="a">ai_market_query.php</span>         <span class="note"># کوئری داده بازار (function calling)</span>
+│   ├─ <span class="a">estimate_pipeline.php</span>       <span class="note"># اجرای مستقیم Pipeline</span>
+│   └─ <span class="a">estimate_public.php</span>         <span class="note"># تخمین عمومی (Pipeline جدید)</span>
+├─ <span class="d">includes/</span>
+│   ├─ <span class="c">ai.php</span>                      <span class="note"># روتر اصلی AI + توابع کمکی</span>
+│   ├─ <span class="c">ai_delivery.php</span>             <span class="note"># لایه تحویل به Gemini + Function Calling</span>
+│   ├─ <span class="c">ai_secrets.php</span>              <span class="note"># کلیدها/محدودیت‌ها (از example کپی می‌شود)</span>
+│   ├─ <span class="c">ai_secrets.example.php</span>      <span class="note"># نمونه تنظیمات</span>
+│   ├─ <span class="c">ai_moderation.php</span>           <span class="note"># موتور نظارت سه‌لایه</span>
+│   ├─ <span class="c">ai_category_keywords.php</span>    <span class="note"># تولید کلیدواژه دسته با AI</span>
+│   ├─ <span class="c">ai_system_prompt.txt</span>        <span class="note"># پرامپت سیستمی (چندحالته)</span>
+│   ├─ <span class="c">ai_pricing_prompt.txt</span>       <span class="note"># پرامپت قیمت‌گذاری + query_market_data</span>
+│   ├─ <span class="c">ai_moderation_prompt.txt</span>    <span class="note"># قوانین نظارت R001–R015</span>
+│   ├─ <span class="d">estimate/</span>                    <span class="note"># موتور تخمین قیمت</span>
+│   │   ├─ <span class="c">config.php</span>              <span class="note"># همه آستانه‌ها/وزن‌ها (Single Source)</span>
+│   │   ├─ <span class="c">public.php</span>              <span class="note"># رابط عمومی</span>
+│   │   ├─ <span class="d">core/</span>                   <span class="note"># orchestrator, retriever, sufficiency, external,</span>
+│   │   │                             <span class="note"># pricing, adjustment, supervisor, confidence,</span>
+│   │   │                             <span class="note"># features, quality, text, canonical, dedup, trend, evaluation</span>
+│   │   ├─ <span class="d">profiles/</span>               <span class="note"># digital · vehicle · real_estate · generic</span>
+│   │   ├─ <span class="d">supervisor_profiles/</span>    <span class="note"># پروفایل نظارت هر دسته</span>
+│   │   ├─ <span class="d">modules/mobile/</span>         <span class="note"># ماژول اختصاصی موبایل (classifier/cleaner/normalizer/...)</span>
+│   │   └─ <span class="d">adapters/</span>               <span class="note"># barchin · sheypoor</span>
+│   └─ <span class="d">market/</span>
+│       ├─ <span class="c">db.php</span>                  <span class="note"># اتصال دیتابیس swaapin_market</span>
+│       ├─ <span class="c">retriever.php</span>           <span class="note"># بازیابی market_comps</span>
+│       ├─ <span class="c">barchin.php</span>             <span class="note"># کلاینت API برچین (divar scraper)</span>
+│       └─ <span class="c">ai_memory.php</span>           <span class="note"># حافظه بازار (log + summary)</span>
+├─ <span class="d">src/js/</span>
+│   ├─ <span class="a">ai-pricing.js</span>               <span class="note"># جریان قیمت‌گذاری AI + fallback محلی</span>
+│   └─ <span class="a">estimate-public.js</span>          <span class="note"># تخمین دو فازی در کلاینت</span>
+└─ <span class="d">docs/</span>
+    ├─ <span class="c">estimate-architecture-simple.md</span>
+    └─ <span class="c">ai-listing-moderation-spec.md</span>
+    </pre>
+  </section>
+
+  <!-- ============ 7. TABLES ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۷</span> جداول دیتابیس درگیر</h2>
+    <div class="panel tbl-scroll">
+      <table>
+        <thead>
+          <tr><th>جدول</th><th>دیتابیس</th><th>نقش</th><th>فایل مرتبط</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>listings_norm</code></td><td>اصلی (swaapin)</td><td>آگهی‌های نرمال‌شده — منبع اصلی Retriever</td><td class="mono">estimate/core/retriever.php</td></tr>
+          <tr><td><code>market_comps</code></td><td>swaapin_market</td><td>آگهی‌های مرجع بازار (دیوار/شیپور/ترب)</td><td class="mono">market/retriever.php</td></tr>
+          <tr><td><code>ai_estimate_log</code></td><td>swaapin_market</td><td>لاگ تخمین‌های واقعی کاربران</td><td class="mono">market/ai_memory.php</td></tr>
+          <tr><td><code>ai_memory</code></td><td>swaapin_market</td><td>خلاصه آموخته‌شده به تفکیک دامنه</td><td class="mono">market/ai_memory.php</td></tr>
+          <tr><td><code>listing_ai_reviews</code></td><td>اصلی</td><td>نتیجه‌ی بررسی AI نظارت برای هر آگهی</td><td class="mono">includes/config.php (ساخت)</td></tr>
+          <tr><td><code>ai_moderation_settings</code></td><td>اصلی</td><td>تنظیمات نظارت (آستانه‌ها، دسته‌های امن)</td><td class="mono">includes/config.php (ساخت)</td></tr>
+          <tr><td><code>category_ai_keywords</code></td><td>اصلی</td><td>کلیدواژه‌های تولیدشده با AI برای هر دسته</td><td class="mono">includes/ai_category_keywords.php</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 8. FALLBACK ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۸</span> لایه‌های Fallback (ضدخطا)</h2>
+    <div class="panel">
+      <ul class="clean">
+        <li><b>۱. Pipeline آماری داخلی</b> — اولویت اول (listings_norm) <span class="tag stat">Statistical</span></li>
+        <li><b>۲. داده خارجی (برچین/دیوار)</b> — فقط وقتی داخلی کافی نباشد <span class="tag rule">Off by default</span></li>
+        <li><b>۳. AI Pricing (Gemini + function calling)</b> — تفسیر LLM از داده بازار <span class="tag ai">AI</span></li>
+        <li><b>۴. Fallback قاعده‌محور سرور</b> — <span class="k">ai_price_listing_fallback()</span> در includes/ai.php <span class="tag rule">Rule</span></li>
+        <li><b>۵. Fallback محلی مرورگر</b> — <span class="k">buildValuationFallback()</span> در src/js/ai-pricing.js <span class="tag rule">Rule (hash-based)</span></li>
+        <li><b>چت:</b> <span class="k">ai_chat_fallback()</span> — پاسخ قاعده‌محور وقتی AI در دسترس نیست <span class="tag rule">Rule</span></li>
+        <li><b>Provider:</b> <span class="k">ai_provider_order()</span> — ترتیب provider بر اساس وضعیت Circuit Breaker (<span class="k">storage/ai_provider_status.json</span>). فعلاً فقط Gemini.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 9. CONFIG ============ -->
+  <section>
+    <h2 class="sec"><span class="n">۹</span> تنظیمات و محدودیت‌های کلیدی</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h4 style="margin-top:0;color:var(--navy)">AI عمومی</h4>
+        <ul class="clean">
+          <li><b>Provider:</b> Google Gemini (تنها provider فعال)</li>
+          <li><b>Model:</b> <span class="k">gemini-flash-lite-latest</span></li>
+          <li><b>API Base:</b> <span class="k">generativelanguage.googleapis.com</span> (قابل تغییر با پروکسی)</li>
+          <li><b>Rate limit چت:</b> کاربر ۳۰/ساعت · مهمان ۴/ساعت (بر اساس IP)</li>
+          <li><b>Rate limit ارزش‌گذاری:</b> ۳ بار / ۱۵ دقیقه</li>
+          <li><b>Match refresh:</b> ۶ بار / ساعت</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h4 style="margin-top:0;color:var(--navy)">Pipeline تخمین</h4>
+        <ul class="clean">
+          <li><b>Retriever:</b> ۴ سطح fallback · min_similarity_broad = ۳۰ · dedupe_title_sim = ۰.۹۰</li>
+          <li><b>Pricing:</b> min_samples [L1→۲, L2→۳, L3→۵, L4→۸] · outlier = IQR (k=۱.۵)</li>
+          <li><b>Supervisor:</b> max_adjust_divergence=۰.۳۰ · min_avg_similarity=۵۵ · max_price_dispersion_cv=۰.۶۰</li>
+          <li><b>Confidence:</b> high ≥۷۰ · medium ≥۴۰ (کیفیت ۳۵٪ / پایداری ۲۵٪ / کفایت ۲۵٪ / AI ۱۵٪)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    تولیدشده بر پایه‌ی بررسی مستقیم کد پروژه · سواپین — نقشه معماری AI
+  </footer>
+
+</div>
+</body>
+</html>

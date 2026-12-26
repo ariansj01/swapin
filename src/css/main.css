@@ -1999,6 +1999,34 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   }
 }
 
+/* دسکتاپ: اسلایدر کارت‌های آگهی بدون فلش و بدون اسلاید افقی — کارت‌ها زیر هم */
+@media (min-width: 992px) {
+  .home-listings-section .listings-slider-arrow {
+    display: none !important;
+  }
+  #newest-listings-row {
+    grid-auto-flow: row !important;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    grid-template-rows: none !important;
+    grid-auto-columns: auto !important;
+    margin-right: 0 !important;
+    scroll-snap-type: none !important;
+  }
+  #newest-listings-row > .listings-scroll-card {
+    width: 100% !important;
+    max-width: none !important;
+    scroll-snap-align: none !important;
+  }
+  #featured-listings-row {
+    flex-wrap: wrap !important;
+    margin-right: 0 !important;
+    scroll-snap-type: none !important;
+  }
+  #featured-listings-row > .listings-scroll-card {
+    scroll-snap-align: none !important;
+  }
+}
+
 /* موبایل: جدیدترین آگهی‌ها به‌صورت لیست عمودی (بدون اسلاید) — تا ۱۰ کارت + دکمه «نمایش بیشتر» */
 @media (max-width: 768px) {
   .home-listings-section--newest .listings-rows-container,
@@ -4172,6 +4200,34 @@ html body .categories-dropdown {
 @media (min-width: 769px) and (max-width: 991px) {
   .all-listings-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .all-listings-grid .all-page-listing-card {
+    width: 100% !important;
+  }
+  /* کارت‌های این گرید در تبلت شبیه کارت دسکتاپ: عمودی، تصویر بالا و تمام‌عرض */
+  .all-listings-grid .listing-card--v2 {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-content {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-media-wrapper {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    height: 200px !important;
+    min-height: 200px !important;
+    max-height: 200px !important;
+    transform: none !important;
+  }
+  .all-listings-grid .listing-card--v2 .listing-card__media-img,
+  .all-listings-grid .listing-card--v2 .listing-card__media-placeholder {
+    height: 200px !important;
+    min-height: 200px !important;
+    max-height: 200px !important;
   }
   .listings-rows-container {
     margin-right: -7%;
