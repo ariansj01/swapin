@@ -3,7 +3,7 @@
  * Imported by: sw-android.js, sw-ios.js, sw.js (fallback)
  * ========================================================= */
 
-self.SWAAPIN_SW_CORE_VERSION = '1.0.2';
+self.SWAAPIN_SW_CORE_VERSION = '1.0.3';
 self.SWAAPIN_CACHE_BASE = 'swaapin-cache';
 
 self.SwaapinSWCore = (function () {
@@ -28,24 +28,15 @@ self.SwaapinSWCore = (function () {
 
   function isAdminRoute(url) {
     const p = url.pathname;
-    return (
-      p.startsWith('/admin') ||
-      p.startsWith('/dashboard') ||
-      p.startsWith('/store') ||
-      p.startsWith('/listings/my') ||
-      p.startsWith('/listings/create') ||
-      p.startsWith('/listings/edit') ||
-      p.startsWith('/listings/map') ||
-      p.startsWith('/iso') ||
-      p.startsWith('/messages') ||
-      p.startsWith('/panel') ||
-      p.startsWith('/profile') ||
-      p.startsWith('/wallet') ||
-      p.startsWith('/checkout') ||
-      p.startsWith('/auth') ||
-      p.startsWith('/login') ||
-      p.startsWith('/register') ||
-      p.startsWith('/user')
+    const privatePrefixes = [
+      '/admin', '/dashboard', '/store', '/store-offers', '/listings/my',
+      '/listings/create', '/listings/edit', '/listings/map', '/iso',
+      '/messages', '/panel', '/profile', '/wallet', '/checkout', '/auth',
+      '/login', '/register', '/user', '/api', '/meta', '/trades',
+      '/orders', '/chat', '/support', '/notifications',
+    ];
+    return privatePrefixes.some((prefix) =>
+      p === prefix || p === `${prefix}.php` || p.startsWith(`${prefix}/`)
     );
   }
 
@@ -75,13 +66,26 @@ self.SwaapinSWCore = (function () {
     return fetch(req)
       .then((res) => {
         const copy = res.clone();
-        caches.open(cacheName).then((c) => c.put(req, copy)).catch(() => {});
+        if (res && res.status === 200) {
+          caches.open(cacheName).then((c) => c.put(req, copy)).catch(() => {});
+        }
         return res;
       })
       .catch(() => caches.match(req).then((r) => r || caches.match(OFFLINE_URL)));
   }
 
   function staticResponse(req, cacheName) {
+    // CSS and JavaScript keep their URL across releases in some templates.
+    // Revalidate them before using an offline copy, even when precached.
+    if (/\.(css|js|mjs)$/i.test(new URL(req.url).pathname)) {
+      return fetch(req, { cache: 'no-cache' }).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(cacheName).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(req));
+    }
     return caches.match(req).then((cached) =>
       cached ||
       fetch(req).then((res) => {

@@ -40,13 +40,40 @@ jobs:
           php tests/sitemap-inventory.php
           php tests/wp-local-errors.php
           python3 tests/seo_inventory_test.py
+          bash tools/pwa-asset-deploy-gate.sh pre
           bash tests/seo-destinations.sh
           bash tests/deploy-gates.sh
           bash tests/monitor-intake.sh
           python3 tests/monitor_health_test.py
 
+  visual:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0 Pillow==12.0.0
+          python -m playwright install --with-deps chromium
+      - name: Compare fixed UI screenshots with approved base
+        env:
+          VISUAL_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python tests/visual-regression.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-regression
+          path: tmp/visual-artifacts/
+          retention-days: 7
+
   deploy:
-    needs: verify
+    needs: [verify, visual]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
@@ -179,6 +206,7 @@ jobs:
             "$APP_DIR/tools/swaapin-production-guard.sh"
             bash tools/seo-production-check.sh
             bash scripts/check-seo-analytics.sh
+            bash tools/pwa-asset-deploy-gate.sh post
 
             echo
             echo "========================================"

@@ -22,8 +22,9 @@ reject(parse, xml.replace('swaapin.ir', 'example.com'), 'categories')
 reject(parse, xml.replace('/iran/item', '/iran'), 'categories')
 reject(parse, xml.replace(url, ''), 'categories')
 check = checks['validate_removal']
-check(url, empty)
-for page in (empty.replace("۰", "۱"), empty.replace("noindex", "index"),
-             empty.replace("empty-state", "active"), empty.replace(url, url+"/"), ""):
-    reject(check, url, page)
+check(url, empty, 0)
+reject(check, url, empty, 1)
+reject(check, url, empty, None)
+for page in (empty.replace("noindex", "index"), empty.replace(url, url+"/"), ""):
+    reject(check, url, page, 0)
 print("PASS sitemap removal checks")
