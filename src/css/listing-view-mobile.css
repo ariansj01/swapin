@@ -1,7 +1,7 @@
 /* ── Listing View — Mobile (native app feel) ───────────────────────────── */
 :root {
   --lv-navy: #081B45;
-  --lv-gold: #FFC107;
+  --lv-gold: var(--accent, #FFC928);
   --lv-white: #FFFFFF;
   --lv-radius: 16px;
   --lv-gap: 24px;

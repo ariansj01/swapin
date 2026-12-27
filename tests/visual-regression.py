@@ -1,5 +1,6 @@
 """Deterministic shared-UI screenshot comparison against the approved base commit."""
 import hashlib
+import base64
 import json
 import os
 import subprocess
@@ -13,11 +14,19 @@ OUT = Path(os.environ.get("VISUAL_OUTPUT", "tmp/visual-artifacts"))
 APPROVALS = json.loads(Path("tests/visual-approved-diffs.json").read_text(encoding="utf8"))
 WIDTHS = (320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920)
 STYLE_PATHS = ("src/css/main.css", "src/css/listing-wizard.css",
-               "src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css")
+               "src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css",
+               "src/css/fonts.css")
 CURRENT_STYLES = {path: Path(path).read_text(encoding="utf8") for path in STYLE_PATHS}
 BASE_STYLES = {path: subprocess.check_output(["git", "show", f"{BASE}:{path}"]).decode("utf8")
                for path in STYLE_PATHS}
 CSS_DIGEST = hashlib.sha256("".join(CURRENT_STYLES[path] for path in STYLE_PATHS).encode("utf8")).hexdigest()
+FONT_CSS = "".join(
+    "@font-face{font-family:IRANSansX;font-style:normal;font-display:block;"
+    f"font-weight:{weight};src:url(data:font/woff2;base64,"
+    + base64.b64encode(Path(f"src/fonts/iransans/fonts/woff2/IRANSansX-{name}.woff2").read_bytes()).decode("ascii")
+    + ") format('woff2')}"
+    for weight, name in ((400, "Regular"), (600, "Medium"), (700, "DemiBold"))
+)
 EXTRA_STYLES = {
     "wizard": ("src/css/listing-wizard.css",),
     "listing_detail": ("src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css"),
@@ -110,13 +119,38 @@ FIXTURES = {
         <a class='mobile-bottom-nav__item'>جست‌وجو</a><a class='mobile-bottom-nav__item'>پروفایل</a>
       </nav>
     """,
+    "home_sidebar": """
+      <main class='container section-sm'><aside class='home-sidebar'><div class='home-sidebar__inner'>
+        <h3 class='home-sidebar__title'>دسته‌بندی‌های محبوب</h3>
+        <nav class='home-sidebar-cats'>
+          <a class='home-sidebar-cats__item'><span class='home-sidebar-cats__icon'>
+            <span class='home-sidebar-cats__icon-img'>◆</span></span>
+            <span class='home-sidebar-cats__label'>املاک</span></a>
+          <a class='home-sidebar-cats__item is-active'><span class='home-sidebar-cats__icon'>
+            <span class='home-sidebar-cats__icon-img'>◆</span></span>
+            <span class='home-sidebar-cats__label'>لوازم خانه و آشپزخانه</span></a>
+        </nav></div></aside></main>
+    """,
+    "steps_compact": """
+      <main class='container section-sm'><section class='home-steps home-steps--compact' id='home-steps'>
+        <div class='steps-grid steps-grid--compact'>
+          <article class='step-card step-card--compact is-visible'><div class='step-card__content step-card__content--compact'>
+            <div class='step-card__icon-wrap'><div class='step-card__icon step-card__icon--compact'><i>◆</i></div></div>
+            <div class='step-card__text step-card__text--compact'><h3>ثبت آگهی</h3><p>عکس بگیرید و ثبت کنید.</p></div>
+          </div></article>
+          <article class='step-card step-card--compact is-visible'><div class='step-card__content step-card__content--compact'>
+            <div class='step-card__icon-wrap'><div class='step-card__icon step-card__icon--compact'><i>◆</i></div></div>
+            <div class='step-card__text step-card__text--compact'><h3>دریافت پیشنهاد</h3><p>پیشنهادهای معامله بگیرید.</p></div>
+          </div></article>
+        </div></section></main>
+    """,
 }
 
 
 def html(markup, css):
     # The fixture has no external data, animations, font download or network requests.
     return ("<!doctype html><html lang='fa' dir='rtl'><meta charset='utf-8'>"
-            "<style>" + css + "</style><style>*{animation:none!important;transition:none!important}"
+            "<style>" + FONT_CSS + css + "</style><style>*{animation:none!important;transition:none!important}"
             ".fixture-image{aspect-ratio:4/3;background:#dbe4ed;margin-bottom:12px}"
             "</style><body>" + markup + "</body></html>")
 
@@ -126,7 +160,7 @@ failures = []
 with sync_playwright() as pw:
     channel = os.environ.get("VISUAL_BROWSER_CHANNEL")
     for name, markup in FIXTURES.items():
-        style_paths = (STYLE_PATHS[0],) + EXTRA_STYLES.get(name, ())
+        style_paths = (STYLE_PATHS[0], STYLE_PATHS[-1]) + EXTRA_STYLES.get(name, ())
         base_css = "\n".join(BASE_STYLES[path] for path in style_paths)
         current_css = "\n".join(CURRENT_STYLES[path] for path in style_paths)
         # A fresh browser per fixture avoids retaining the large shared CSS
@@ -139,8 +173,10 @@ with sync_playwright() as pw:
             page = browser.new_page(viewport={"width": width, "height": 900}, device_scale_factor=1,
                                     service_workers="block", reduced_motion="reduce")
             page.set_content(html(markup, base_css))
+            page.evaluate("document.fonts.ready")
             page.screenshot(path=str(OUT / f"{key}-base.png"))
             page.set_content(html(markup, current_css))
+            page.evaluate("document.fonts.ready")
             page.screenshot(path=str(OUT / f"{key}-candidate.png"))
             geometry = page.evaluate("""() => ({width:document.documentElement.clientWidth,
               scroll:document.documentElement.scrollWidth,

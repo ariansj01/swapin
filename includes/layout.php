@@ -381,9 +381,11 @@ function render_navbar(?array $user = null): void {
         </div>
 
         <form class="navbar-searchbar-form" action="{$url}/" method="get">
-          <i class="bi bi-search navbar-searchbar-form__icon"></i>
+          <button type="submit" class="navbar-searchbar-form__submit" aria-label="جستجو">
+            <i class="bi bi-search" aria-hidden="true"></i>
+          </button>
           <input type="search" class="navbar-searchbar-form__input"
-                 name="q" placeholder="دنبال چه کالایی می‌گردی؟"
+                 name="q" aria-label="جستجوی کالا" placeholder="دنبال چه کالایی می‌گردی؟"
                  value="{$search}">
           {$cityHiddenInput}
         </form>
@@ -595,9 +597,10 @@ function render_search_modal() {
         <div style="position:relative">
           <i class="bi bi-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted)" aria-hidden="true"></i>
           <input type="search" class="form-control" style="padding-left:40px;height:48px;font-size:1rem"
-                 id="search-modal-input" name="q" placeholder="جستجوی کالا"
+                 id="search-modal-input" name="q" aria-label="جستجوی کالا" placeholder="جستجوی کالا"
                  value="{$searchValue}" autocomplete="off" autofocus>
         </div>
+        <button type="submit" class="btn btn-accent search-modal-submit"><i class="bi bi-search" aria-hidden="true"></i> جستجو</button>
       </form>
     </div>
   </div>
