@@ -48,7 +48,7 @@ with sync_playwright() as pw:
             return request.continue_()
 
         page.route('**/*', route)
-        page.goto('https://swaapin.ir/', wait_until='load', timeout=30000)
+        page.goto('https://swaapin.ir/', wait_until='domcontentloaded', timeout=30000)
         page.locator('#city-select-btn').wait_for()
         assert css_hits, 'Candidate CSS was not loaded'
         assert js_hits, 'Candidate JS was not loaded'
