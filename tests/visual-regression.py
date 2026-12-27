@@ -15,7 +15,7 @@ APPROVALS = json.loads(Path("tests/visual-approved-diffs.json").read_text(encodi
 WIDTHS = (320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920)
 STYLE_PATHS = ("src/css/main.css", "src/css/listing-wizard.css",
                "src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css",
-               "src/css/fonts.css")
+               "src/css/fonts.css", "src/css/listing-card.css")
 CURRENT_STYLES = {path: Path(path).read_text(encoding="utf8") for path in STYLE_PATHS}
 BASE_STYLES = {path: subprocess.check_output(["git", "show", f"{BASE}:{path}"]).decode("utf8")
                for path in STYLE_PATHS}
@@ -30,6 +30,7 @@ FONT_CSS = "".join(
 EXTRA_STYLES = {
     "wizard": ("src/css/listing-wizard.css",),
     "listing_detail": ("src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css"),
+    "listings": ("src/css/listing-card.css",),
 }
 
 FIXTURES = {
@@ -48,10 +49,14 @@ FIXTURES = {
         <section class='all-listings-results'><h1>آگهی‌های تازه</h1>
           <div class='all-listings-grid'>
             <article class='all-page-listing-card listing-card--v2'>
-              <div class='lc-media-wrapper fixture-image'></div>
+              <div class='lc-media-wrapper fixture-image'>
+                <span class='lc-badges-row'><span class='lc-badge'>معاوضه</span>
+                  <span class='lc-badge'>VIP</span><span class='lc-badge'>ویژه</span></span>
+              </div>
               <div class='lc-content'><h3 class='lc-title'>دوچرخه شهری سالم</h3>
                 <div class='lc-want-box'><span class='lc-want-text'>معاوضه با کالای مشابه</span></div>
-                <div class='lc-value-row'>قیمت: ۸۵,۰۰۰,۰۰۰ تومان</div>
+                <div class='lc-value-row'><span class='lc-value-label'>قیمت:</span>
+                  <span class='lc-value-amount'>۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان</span></div>
                 <div class='lc-meta'>تهران · ۴ روز پیش</div>
                 <a class='lc-cta btn btn-primary'>مشاهده آگهی</a></div>
             </article>
@@ -66,15 +71,31 @@ FIXTURES = {
       </main>
     """,
     "login": """
-      <main style='min-height:calc(100vh - 130px);display:flex;align-items:center;padding:32px 0'>
-      <div class='container-sm' style='width:80vh'>
-        <div class='card' style='max-width:440px;margin:0 auto;min-height:520px'>
-          <div class='card-body'><div class='text-center mb-8'><strong>سواپین</strong></div>
-            <h1 class='text-center'>ورود / ثبت‌نام</h1>
+      <main class='auth-login-page'><div class='container-sm auth-login-container'>
+        <div class='card auth-login-card'><div class='card-body auth-login-card__body'>
+          <div class='text-center auth-login-heading'><strong>سواپین</strong>
+            <h1>ورود / ثبت‌نام</h1><p class='auth-login-description'>شماره تلفن خود را وارد کنید</p></div>
+          <div class='auth-login-content'>
             <form><div class='form-group'><label class='form-label' for='login-phone'>شماره تلفن</label>
               <input id='login-phone' class='form-control login-input-tall' type='tel' value=''></div>
               <button class='btn btn-primary w-100 btn-lg' type='button'>ارسال کد</button></form>
-          </div></div></div></main>
+          </div></div></div></div></main>
+    """,
+    "login_otp": """
+      <main class='auth-login-page'><div class='container-sm auth-login-container'>
+        <div class='card auth-login-card'><div class='card-body auth-login-card__body'>
+          <div class='text-center auth-login-heading'><strong>سواپین</strong>
+            <h1>ورود / ثبت‌نام</h1><p class='auth-login-description'>کد تأیید را وارد کنید</p></div>
+          <div class='auth-login-content'><form><div class='form-group'>
+            <label class='form-label'>کد تأیید</label><div class='otp-group'>
+              <input class='otp-group__digit' aria-label='رقم ۱'>
+              <input class='otp-group__digit' aria-label='رقم ۲'>
+              <input class='otp-group__digit' aria-label='رقم ۳'>
+              <input class='otp-group__digit' aria-label='رقم ۴'>
+              <input class='otp-group__digit' aria-label='رقم ۵'>
+              <input class='otp-group__digit' aria-label='رقم ۶'>
+            </div></div><button class='btn btn-primary w-100 btn-lg' type='button'>تأیید و ادامه</button>
+          </form></div></div></div></div></main>
     """,
     "wizard": """
       <main class='wizard-page listing-create-page'><header class='wizard-header'>
@@ -114,9 +135,9 @@ FIXTURES = {
         <button class='btn btn-primary'>ثبت آگهی</button></div></header>
       <main class='container section-sm'><h1>مسیرهای اصلی</h1></main>
       <nav class='mobile-bottom-nav' aria-label='ناوبری موبایل'>
-        <a class='mobile-bottom-nav__item'>خانه</a><a class='mobile-bottom-nav__item'>معامله</a>
+        <a class='mobile-bottom-nav__item active'><i>⌂</i><span>خانه</span></a><a class='mobile-bottom-nav__item'><i>♧</i><span>معامله</span></a>
         <a class='mobile-bottom-nav__item mobile-bottom-nav__item--fab'><span class='mobile-bottom-nav__fab'>+</span></a>
-        <a class='mobile-bottom-nav__item'>جست‌وجو</a><a class='mobile-bottom-nav__item'>پروفایل</a>
+        <a class='mobile-bottom-nav__item'><i>✦</i><span>جست‌وجو</span></a><a class='mobile-bottom-nav__item'><i>♙</i><span>پروفایل</span></a>
       </nav>
     """,
     "home_sidebar": """
@@ -146,6 +167,36 @@ FIXTURES = {
     """,
 }
 
+BASE_FIXTURES = {
+    "login": """
+      <main style='min-height:calc(100vh - 130px);display:flex;align-items:center;padding:32px 0'>
+      <div class='container-sm' style='width:80vh'>
+        <div class='card' style='max-width:440px;margin:0 auto;min-height:520px'>
+          <div class='card-body'><div class='text-center mb-8'><strong>سواپین</strong></div>
+            <h1 class='text-center'>ورود / ثبت‌نام</h1>
+            <form><div class='form-group'><label class='form-label' for='login-phone'>شماره تلفن</label>
+              <input id='login-phone' class='form-control login-input-tall' type='tel' value=''></div>
+              <button class='btn btn-primary w-100 btn-lg' type='button'>ارسال کد</button></form>
+          </div></div></div></main>
+    """,
+    "login_otp": """
+      <main style='min-height:calc(100vh - 130px);display:flex;align-items:center;padding:32px 0'>
+      <div class='container-sm' style='width:80vh'>
+        <div class='card' style='max-width:440px;margin:0 auto;min-height:520px'>
+          <div class='card-body'><div class='text-center mb-8'><strong>سواپین</strong></div>
+            <h1 class='text-center'>ورود / ثبت‌نام</h1>
+            <form><div class='form-group'><label class='form-label'>کد تأیید</label>
+              <div class='otp-group'>""" +
+              "<input class='otp-group__digit' aria-label='رقم'>" * 6 +
+              """</div></div><button class='btn btn-primary w-100 btn-lg' type='button'>تأیید و ادامه</button>
+            </form>
+          </div></div></div></main>
+    """,
+}
+FIXTURE_DIGEST = hashlib.sha256(json.dumps(
+    {"current": FIXTURES, "base": BASE_FIXTURES}, ensure_ascii=False,
+    sort_keys=True).encode("utf8")).hexdigest()
+
 
 def html(markup, css):
     # The fixture has no external data, animations, font download or network requests.
@@ -160,7 +211,7 @@ failures = []
 with sync_playwright() as pw:
     channel = os.environ.get("VISUAL_BROWSER_CHANNEL")
     for name, markup in FIXTURES.items():
-        style_paths = (STYLE_PATHS[0], STYLE_PATHS[-1]) + EXTRA_STYLES.get(name, ())
+        style_paths = ("src/css/main.css", "src/css/fonts.css") + EXTRA_STYLES.get(name, ())
         base_css = "\n".join(BASE_STYLES[path] for path in style_paths)
         current_css = "\n".join(CURRENT_STYLES[path] for path in style_paths)
         # A fresh browser per fixture avoids retaining the large shared CSS
@@ -172,7 +223,7 @@ with sync_playwright() as pw:
             print(f"visual fixture: {key}", flush=True)
             page = browser.new_page(viewport={"width": width, "height": 900}, device_scale_factor=1,
                                     service_workers="block", reduced_motion="reduce")
-            page.set_content(html(markup, base_css))
+            page.set_content(html(BASE_FIXTURES.get(name, markup), base_css))
             page.evaluate("document.fonts.ready")
             page.screenshot(path=str(OUT / f"{key}-base.png"))
             page.set_content(html(markup, current_css))
@@ -206,7 +257,9 @@ with sync_playwright() as pw:
             diff.save(OUT / f"{key}-diff.png")
             changed_pixels = sum(1 for pixel in diff.getdata() if pixel != (0, 0, 0))
             if changed_pixels > 10:
-                if CSS_DIGEST != APPROVALS.get("css_sha256") or key not in APPROVALS.get("approved_fixtures", []):
+                if (CSS_DIGEST != APPROVALS.get("css_sha256") or
+                    FIXTURE_DIGEST != APPROVALS.get("fixture_sha256") or
+                    key not in APPROVALS.get("approved_fixtures", [])):
                     failures.append(f"{key}: {changed_pixels} changed pixels require reviewed screenshot approval")
             page.close()
         browser.close()

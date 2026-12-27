@@ -156,6 +156,8 @@
   }
 
   function setupIosFocusHack() {
+    // Login must remain in normal document flow so the keyboard can scroll to phone/OTP controls.
+    if (document.querySelector('.auth-login-page')) return;
     const inputs = document.querySelectorAll('input, textarea, select');
     inputs.forEach((el) => {
       el.addEventListener('focus', () => {

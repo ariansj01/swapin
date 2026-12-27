@@ -23,6 +23,7 @@ jobs:
           persist-credentials: false
       - run: |
           node --check src/js/app.js
+          node --check src/js/pwa/pwa-ios.js
           node --check src/js/behavior.js
           node tools/analytics-search-click-test.js
           node tools/analytics-recommendation-click-test.js
@@ -41,6 +42,7 @@ jobs:
           php tests/sitemap-inventory.php
           php tests/wp-local-errors.php
           python3 tests/seo_inventory_test.py
+          python3 tests/auth-log-privacy.py
           bash tools/pwa-asset-deploy-gate.sh pre
           bash tests/seo-destinations.sh
           bash tests/deploy-gates.sh
@@ -76,6 +78,12 @@ jobs:
         run: python tests/pwa-design-browser.py
       - name: Keep PWA banners clear of mobile navigation
         run: python tests/pwa-banners-browser.py
+      - name: Test floating controls and login on mobile and desktop
+        run: python tests/pwa-floating-login-browser.py
+      - name: Test listing prices and persistent bottom navigation
+        run: python tests/pwa-card-nav-browser.py
+      - name: Require explicit logout confirmation
+        run: python tests/pwa-logout-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

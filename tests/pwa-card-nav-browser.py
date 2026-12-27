@@ -1,0 +1,107 @@
+"""Read-only public-page regression with candidate CSS and isolated price fixtures."""
+import os
+from pathlib import Path
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+
+BASE = 'https://swaapin.ir'
+CSS = Path('src/css/main.css').read_text(encoding='utf-8')
+APP = Path('src/js/app.js').read_text(encoding='utf-8')
+OUT = Path('tmp/visual-artifacts')
+OUT.mkdir(parents=True, exist_ok=True)
+PRICES = ('۸٬۴۰۰٬۰۰۰ تومان', '۱۴۵٬۰۰۰٬۰۰۰ تومان',
+          '۱۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان', '۸٬۴۰۰٬۰۰۰٬۰۰۰ تومان',
+          '۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان')
+WIDTHS = (320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440)
+UA = ('Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 '
+      '(KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36')
+
+
+def metrics(page):
+    return page.evaluate('''() => {
+      const card = document.querySelector('.listing-card--v2:has(.lc-value-row)');
+      if (!card) throw new Error('Public listing card missing');
+      const r = s => card.querySelector(s).getBoundingClientRect();
+      const p=r('.lc-value-row'),m=r('.lc-media-wrapper'),i=r('.listing-card__media-img'),
+        a=r('.lc-value-amount'),c=card.getBoundingClientRect();
+      const nav=document.querySelector('.mobile-bottom-nav');
+      const badgeRows=[...document.querySelectorAll('.all-listings-grid .listing-card--v2 .lc-badges-row')];
+      const badgesInsideImage=badgeRows.every(row=>{
+        const badge=row.getBoundingClientRect();
+        const media=row.closest('.lc-media-wrapper').getBoundingClientRect();
+        return badge.left>=media.left-1 && badge.right<=media.right+1 && badge.top>=media.top-1;
+      });
+      const items=nav ? [...nav.querySelectorAll(':scope > a, :scope > div > button')]
+        .map(e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);
+          return {width:b.width,height:b.height,display:s.display,visibility:s.visibility,
+            opacity:s.opacity,color:s.color,text:e.innerText.trim()}}) : [];
+      return {viewport:innerWidth,card:{left:c.left,right:c.right,width:c.width},
+        price:{left:p.left,right:p.right,top:p.top,bottom:p.bottom,height:p.height},
+        amount:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
+        media:{top:m.top,bottom:m.bottom},image:{top:i.top,bottom:i.bottom},
+        overflow:document.documentElement.scrollWidth>innerWidth+1,
+        badgeCount:badgeRows.length,badgesInsideImage,items};
+    }''')
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(headless=True, **({'channel': os.environ['VISUAL_BROWSER_CHANNEL']} if os.environ.get('VISUAL_BROWSER_CHANNEL') else {}))
+    for width in WIDTHS:
+        mobile = width <= 768
+        context = browser.new_context(viewport={'width': width, 'height': 844},
+            user_agent=UA if mobile else None, is_mobile=mobile, has_touch=mobile,
+            locale='fa-IR', service_workers='block', reduced_motion='reduce')
+        page = context.new_page()
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error).splitlines()[0][:120]))
+
+        def route(r):
+            if r.request.method != 'GET': return r.abort()
+            path = urlparse(r.request.url).path
+            if path == '/src/css/main.css': return r.fulfill(body=CSS, content_type='text/css')
+            if path == '/src/js/app.js': return r.fulfill(body=APP, content_type='application/javascript')
+            return r.continue_()
+
+        page.route('**/*', route)
+        response = page.goto(BASE + '/iran', wait_until='domcontentloaded', timeout=45000)
+        assert response.status == 200, response.status
+        page.wait_for_selector('.listing-card--v2:has(.lc-value-row)')
+        card = page.locator('.listing-card--v2:has(.lc-value-row)').first
+        original_title = card.locator('.lc-title').inner_text()
+        for price in PRICES:
+            for title in ('کالا', 'عنوان آگهی طولانی با چند سطر برای بررسی قیمت و تصویر'):
+                card.locator('.lc-value-amount').evaluate('(e,v)=>e.textContent=v', price)
+                card.locator('.lc-title').evaluate('(e,v)=>e.textContent=v', title)
+                g = metrics(page)
+                assert not g['overflow'], (width, price, g)
+                if 992 <= width <= 1376:
+                    assert g['card']['width'] >= 220, (width,price,g)
+                    assert g['badgeCount'] and g['badgesInsideImage'], (width,price,g)
+                assert g['price']['left'] >= g['card']['left'] - 1 and g['price']['right'] <= g['card']['right'] + 1, (width,price,g)
+                assert g['amount']['left'] >= g['price']['left'] - 1 and g['amount']['right'] <= g['price']['right'] + 1, (width,price,g)
+                assert g['image']['bottom'] <= g['media']['bottom'] + 1, (width,price,g)
+                if width <= 1024:
+                    assert g['price']['top'] >= g['media']['bottom'] - 1, (width,price,g)
+        if width in (390, 1024):
+            card.locator('.lc-value-amount').evaluate('(e,v)=>e.textContent=v', PRICES[-1])
+            page.screenshot(path=str(OUT/f'listing-price-{width}.png'))
+        card.locator('.lc-title').evaluate('(e,v)=>e.textContent=v', original_title)
+        if width <= 768:
+            items = page.locator('.mobile-bottom-nav > a, .mobile-bottom-nav > div > button')
+            assert items.count() == 5
+            for index in range(5):
+                item = items.nth(index)
+                item.evaluate('(e)=>e.classList.add("active")')
+                g = metrics(page)
+                assert len(g['items']) == 5 and all(x['width'] >= 32 and x['height'] >= 40 and x['visibility'] == 'visible' and x['opacity'] == '1' for x in g['items']), (width,index,g)
+                item.evaluate('(e)=>e.classList.remove("active")')
+            if width <= 768:
+                items.nth(1).click()
+                assert items.nth(1).get_attribute('aria-expanded') == 'true'
+                assert len(metrics(page)['items']) == 5
+                items.nth(1).click()
+                assert items.nth(1).get_attribute('aria-expanded') == 'false'
+        assert not errors, (width, errors)
+        print(f'PASS card prices, image bounds and nav at {width}px', flush=True)
+        context.close()
+    browser.close()
