@@ -10683,4 +10683,20 @@ aside.home-sidebar,
   }
 }
 
+/* Keep the mobile listing track inside its container. These rules follow the
+   desktop layout and card styles so the mobile override wins the cascade. */
+@media (max-width: 991px) {
+  .all-listings-layout,
+  .all-listings-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .all-listings-results,
+  .all-listings-grid .all-page-listing-card {
+    min-width: 0;
+  }
+  .all-listings-grid .listing-card--v2 {
+    grid-template-columns: minmax(0, 1fr) min(135px, 45%) !important;
+  }
+}
+
 
