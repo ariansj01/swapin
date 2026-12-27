@@ -2126,6 +2126,132 @@ function initAiMatch() {
   select?.addEventListener('change', () => loadMatches(false));
 }
 
+/* ── Shared PWA floating layout ─────────────────────────────────────────── */
+function initPwaFloatingLayout() {
+  const root = document.documentElement;
+  const nav = document.querySelector('.mobile-bottom-nav');
+  const chat = document.getElementById('support-chat');
+  let observedPrompt = null;
+  let queued = false;
+  const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
+
+  function setVar(name, value) {
+    if (root.style.getPropertyValue(name) !== value) root.style.setProperty(name, value);
+  }
+
+  function update() {
+    const install = document.querySelector('.pwa-install-banner:not([hidden])');
+    const notify = document.querySelector('.pwa-notify-hint');
+    // Installation takes priority; the notification returns after the install prompt closes.
+    if (notify && install && !notify.hidden) {
+      notify.hidden = true;
+      notify.dataset.pwaSuppressed = '1';
+    } else if (notify && !install && notify.dataset.pwaSuppressed === '1') {
+      notify.hidden = false;
+      delete notify.dataset.pwaSuppressed;
+    }
+
+    const viewport = window.visualViewport;
+    const keyboardPixels = viewport ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
+    const keyboardOpen = keyboardPixels > 120;
+    const chatOpen = !!(chat && !chat.hidden);
+    const navHeight = !keyboardOpen && nav && getComputedStyle(nav).display !== 'none'
+      ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+    const prompt = keyboardOpen || chatOpen ? null : install || (notify && !notify.hidden ? notify : null);
+    if (resizeObserver && observedPrompt !== prompt) {
+      if (observedPrompt) resizeObserver.unobserve(observedPrompt);
+      if (prompt) resizeObserver.observe(prompt);
+      observedPrompt = prompt;
+    }
+    const promptHeight = prompt ? Math.ceil(prompt.getBoundingClientRect().height) : 0;
+    root.classList.toggle('pwa-keyboard-open', keyboardOpen);
+    root.classList.toggle('pwa-support-open', chatOpen);
+    root.classList.toggle('pwa-prompt-visible', promptHeight > 0);
+    setVar('--pwa-nav-height', `${navHeight}px`);
+    setVar('--pwa-keyboard-height', `${keyboardOpen ? Math.ceil(keyboardPixels) : 0}px`);
+    setVar('--pwa-visible-height', `${Math.ceil(viewport?.height || window.innerHeight)}px`);
+    const gap = parseFloat(getComputedStyle(root).getPropertyValue('--pwa-float-gap')) || 14;
+    setVar('--pwa-prompt-offset', `${promptHeight ? promptHeight + gap : 0}px`);
+  }
+
+  function schedule() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; update(); });
+  }
+
+  if (nav && resizeObserver) resizeObserver.observe(nav);
+  const observer = new MutationObserver((records) => {
+    if (records.some((record) => record.type === 'attributes' ||
+      Array.from(record.addedNodes).concat(Array.from(record.removedNodes))
+      .some((node) => node.nodeType === 1 && (node.matches?.('.pwa-install-banner, .pwa-notify-hint') ||
+        node.querySelector?.('.pwa-install-banner, .pwa-notify-hint'))))) schedule();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+  if (chat) observer.observe(chat, { attributes: true, attributeFilter: ['hidden'] });
+  window.addEventListener('resize', schedule);
+  window.visualViewport?.addEventListener('resize', schedule);
+  window.visualViewport?.addEventListener('scroll', schedule);
+  document.fonts?.ready.then(schedule);
+  schedule();
+}
+
+/* Ask once before any site or admin logout form can submit. The server keeps
+   its existing POST and CSRF validation; closing this dialog changes no session. */
+function initLogoutConfirmation() {
+  const forms = [...document.querySelectorAll('form[action]')].filter((form) => {
+    if (form.method.toUpperCase() !== 'POST') return false;
+    const target = new URL(form.action, location.href);
+    return target.origin === location.origin &&
+      (target.pathname === '/auth/logout' || target.pathname === '/admin/logout.php');
+  });
+  if (!forms.length) return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'logout-confirm';
+  dialog.setAttribute('aria-labelledby', 'logout-confirm-title');
+  dialog.setAttribute('aria-describedby', 'logout-confirm-description');
+  dialog.innerHTML = `
+    <h2 id="logout-confirm-title">خروج از حساب کاربری</h2>
+    <p id="logout-confirm-description">آیا مطمئن هستید که می‌خواهید از حساب کاربری خود خارج شوید؟</p>
+    <div class="logout-confirm__actions">
+      <button type="button" class="btn btn-outline logout-confirm__cancel">انصراف</button>
+      <button type="button" class="btn btn-danger logout-confirm__submit">خروج از حساب</button>
+    </div>`;
+  document.body.append(dialog);
+  const cancel = dialog.querySelector('.logout-confirm__cancel');
+  const confirm = dialog.querySelector('.logout-confirm__submit');
+  let pendingForm = null;
+  let trigger = null;
+  let submitting = false;
+
+  forms.forEach((form) => form.addEventListener('submit', (event) => {
+    if (submitting) { event.preventDefault(); return; }
+    event.preventDefault();
+    pendingForm = form;
+    trigger = event.submitter || document.activeElement;
+    if (!dialog.open) dialog.showModal();
+    cancel.focus();
+  }));
+  cancel.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    pendingForm = null;
+    trigger?.focus({ preventScroll: true });
+    trigger = null;
+  });
+  confirm.addEventListener('click', () => {
+    if (!pendingForm || submitting) return;
+    submitting = true;
+    confirm.disabled = true;
+    const form = pendingForm;
+    dialog.close();
+    HTMLFormElement.prototype.submit.call(form);
+  });
+}
+
 /* ── Support floating widget (Live Chat) ────────────────────────────────── */
 function initSupportWidget() {
   const widget  = document.getElementById('support-widget');
@@ -2854,6 +2980,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initQuickAmounts();
   initPasswordStrength();
   initConfirmForms();
+  initPwaFloatingLayout();
+  initLogoutConfirmation();
   initSupportWidget();
   initStepsReveal();
   initListingsSliderArrows();

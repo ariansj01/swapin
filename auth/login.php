@@ -56,11 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     );
                     
                     // در پروداکشن، کد OTP هرگز در لاگ ثبت نمی‌شود (جلوگیری از افشای کد)
-                    $otpLogContext = ['phone' => sms_mask_phone($phoneIntl)];
-                    if (!app_is_production()) {
-                        $otpLogContext['code'] = $code;
-                    }
-                    swapin_debug_log('otp-code-generated', $otpLogContext);
+                    swapin_debug_log('otp-code-generated', ['phone' => sms_mask_phone($phoneIntl)]);
                     
                     $smsSent = send_otp_sms($phoneIntl, $code);
                     $_SESSION['otp_phone_raw'] = $phoneRaw;
@@ -94,24 +90,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$phoneIntl) {
             header('Location: ?step=phone'); exit;
         }
-        
-        // Deep debug log - list ALL OTP codes for this phone to check DB state
-        $allRows = DB::fetchAll('SELECT * FROM otp_codes WHERE phone = ? ORDER BY created_at DESC', [$phoneIntl]);
-        swapin_debug_log('otp-verify-all-rows', [
-            'phone_from_session' => $phoneIntl,
-            'masked_phone' => sms_mask_phone($phoneIntl),
-            'all_rows_count' => count($allRows),
-            'all_rows' => array_map(function($r) {
-                return [
-                    'id' => $r['id'],
-                    'phone_db' => $r['phone'],
-                    'used' => $r['used'],
-                    'expires_at' => $r['expires_at'],
-                    'expired' => strtotime($r['expires_at']) <= time(),
-                    'created_at' => $r['created_at'],
-                ];
-            }, $allRows)
-        ]);
         
         $row = DB::fetch(
             'SELECT * FROM otp_codes WHERE phone = ? AND used = 0 AND expires_at > NOW() ORDER BY created_at DESC LIMIT 1',
@@ -158,7 +136,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'phone' => sms_mask_phone($phoneIntl),
                 'has_active_row' => (bool) $row,
                 'code_length' => strlen($code),
-                'code_entered' => $code,
             ]);
             $error = 'کد نامعتبر یا منقضی شده است. لطفاً دوباره تلاش کنید.';
         }
@@ -172,15 +149,15 @@ render_head('ورود / ثبت‌نام | سواَپین', 'ورود یا ثبت
 render_navbar(null);
 ?>
 
-<div style="min-height:calc(100vh - 130px);display:flex;align-items:center;padding:var(--sp-8) 0">
-  <div class="container-sm" style="width: 80vh;">
-    <div class="card" style="max-width:440px;margin:0 auto;min-height:520px;">
-        <div class="card-body" style="padding:var(--sp-8); display:flex; flex-direction:column; min-height:520px;">
+<main class="auth-login-page">
+  <div class="container-sm auth-login-container">
+    <div class="card auth-login-card">
+        <div class="card-body auth-login-card__body">
 
-          <div class="text-center mb-8">
-            <img src="<?= LOGO_URL ?>" alt="<?= APP_NAME ?>" class="brand-logo" style="height:56px;margin:0 auto var(--sp-4)">
+          <div class="text-center auth-login-heading">
+            <img src="<?= LOGO_URL ?>" alt="<?= APP_NAME ?>" class="brand-logo auth-login-logo">
             <h2>ورود / ثبت‌نام</h2>
-            <p style="color:var(--text-muted);margin-top:var(--sp-2)">
+            <p class="auth-login-description">
               <?php if ($step === 'phone'): ?>
               شماره تلفن خود را وارد کنید
               <?php else: ?>
@@ -190,7 +167,7 @@ render_navbar(null);
           </div>
 
           <?php if ($error): ?>
-          <div class="alert alert-danger mb-6">
+          <div class="alert alert-danger mb-6" role="alert">
             <i class="bi bi-exclamation-circle"></i> 
             <?php if (strpos($error, 'کد تأیید شما:') !== false): ?>
             <!-- Allow HTML for dev OTP display message -->
@@ -201,7 +178,7 @@ render_navbar(null);
           </div>
           <?php endif; ?>
 
-          <div style="flex-grow:1; display:flex; flex-direction:column; justify-content:flex-start;">
+          <div class="auth-login-content">
           <?php if ($step === 'phone'): ?>
           <!-- Phone Entry -->
           <form method="POST" id="phoneForm">
@@ -212,7 +189,6 @@ render_navbar(null);
               <input type="tel" id="login-phone" class="form-control login-input-tall" name="phone" placeholder="09123456789"
                      autocomplete="tel" inputmode="numeric" maxlength="11" pattern="09[0-9]{9}" required autofocus
                      value="<?= isset($_POST['phone']) ? h($_POST['phone']) : '' ?>"
-                     style="font-size: 1rem;"
                      >
             </div>
             <button type="submit" class="btn btn-primary w-100 btn-lg" id="sendBtn">ارسال کد</button>
@@ -233,7 +209,7 @@ render_navbar(null);
             <input type="hidden" name="credential" id="googleCredentialInput" value="">
           </form>
 
-          <button type="button" class="btn btn-lg w-100" id="googleSigninTrigger" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid var(--border);color:var(--text);">
+          <button type="button" class="btn btn-lg w-100 auth-login-google" id="googleSigninTrigger">
             <svg class="google-logo" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false" style="flex-shrink:0">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
               <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -252,8 +228,8 @@ render_navbar(null);
             <input type="hidden" name="action" value="verify_otp">
             <input type="hidden" name="code" value="">
             <div class="form-group">
-              <label class="form-label">کد تأیید</label>
-              <div class="otp-group" data-target="code" data-mode="digits" id="loginOtpGroup">
+              <label class="form-label" id="login-otp-label">کد تأیید</label>
+              <div class="otp-group" data-target="code" data-mode="digits" id="loginOtpGroup" role="group" aria-labelledby="login-otp-label">
                 <?php for ($i = 0; $i < 6; $i++): ?>
                   <input
                     type="text"
@@ -283,7 +259,7 @@ render_navbar(null);
       </div>
     </div>
   </div>
-</div>
+</main>
 
 <?php if ($googleClientId !== '' && $step === 'phone'): ?>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -328,6 +304,23 @@ render_navbar(null);
     const phoneInput = document.querySelector('input[name="phone"]');
     const otpGroup = document.getElementById('loginOtpGroup');
 
+    // Keep the focused control visible when a mobile keyboard reduces the visual viewport.
+    function syncLoginKeyboard() {
+        const viewport = window.visualViewport;
+        const active = document.activeElement;
+        const focusedField = active && active.closest('.auth-login-page') && active.matches('input:not([type="hidden"])');
+        const keyboardOpen = focusedField && viewport &&
+            window.innerHeight - viewport.height - viewport.offsetTop > 120;
+        document.body.classList.toggle('auth-login-keyboard-open', !!keyboardOpen);
+        if (keyboardOpen) {
+            requestAnimationFrame(() => active.scrollIntoView({block: 'center', inline: 'nearest'}));
+        }
+    }
+    document.addEventListener('focusin', syncLoginKeyboard);
+    document.addEventListener('focusout', () => setTimeout(syncLoginKeyboard, 80));
+    window.visualViewport?.addEventListener('resize', syncLoginKeyboard);
+    syncLoginKeyboard();
+
     if (phoneInput) {
         phoneInput.addEventListener('input', function () {
             this.value = normalizeDigits(this.value).replace(/\D+/g, '').slice(0, 11);
@@ -339,7 +332,8 @@ render_navbar(null);
         if (!errorBox) {
             errorBox = document.createElement('div');
             errorBox.className = 'alert alert-danger mb-6';
-            const target = document.querySelector('.text-center.mb-8');
+            errorBox.setAttribute('role', 'alert');
+            const target = document.querySelector('.auth-login-heading');
             if (target && target.parentNode) {
                 target.insertAdjacentElement('afterend', errorBox);
             }
