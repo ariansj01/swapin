@@ -1534,17 +1534,6 @@ function initMobileNav() {
   overlay.addEventListener('click', close);
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
 
-  const searchLink = document.getElementById('mobile-search-link');
-  if (searchLink) {
-    searchLink.addEventListener('click', e => {
-      e.preventDefault();
-      openModal('search-modal');
-      const searchModalInput = document.getElementById('search-modal-input');
-      if (searchModalInput) {
-        searchModalInput.focus();
-      }
-    });
-  }
 }
 
 /* ── Notification modal ─────────────────────────────────────────────────── */
@@ -1611,21 +1600,38 @@ function initNotifModal() {
 
 /* ── Search modal ─────────────────────────────────────────────────── */
 function initSearchModal() {
-  const searchModalTriggers = document.querySelectorAll('#search-modal-trigger');
+  const searchModalTriggers = document.querySelectorAll('#search-modal-trigger, #mobile-search-link');
+  const searchModal = document.getElementById('search-modal');
   const searchModalClose = document.getElementById('search-modal-close');
   const searchModalForm = document.getElementById('search-modal-form');
+  let returnFocus = null;
+
+  const dismiss = () => {
+    if (!searchModal?.classList.contains('show')) return;
+    closeModal('search-modal');
+    returnFocus?.focus({preventScroll: true});
+  };
   
   searchModalTriggers.forEach(trigger => {
     trigger.addEventListener('click', () => {
+      const inDrawer = !!trigger.closest('#mobile-drawer');
+      if (inDrawer) document.getElementById('nav-hamburger-close')?.click();
+      returnFocus = inDrawer ? document.getElementById('nav-hamburger') : trigger;
       openModal('search-modal');
       const searchModalInput = document.getElementById('search-modal-input');
-      if (searchModalInput) {
-        searchModalInput.focus();
-      }
+      setTimeout(() => {
+        if (searchModal?.classList.contains('show')) searchModalInput?.focus({preventScroll: true});
+      }, 50);
     });
   });
   
-  searchModalClose?.addEventListener('click', () => closeModal('search-modal'));
+  searchModalClose?.addEventListener('click', dismiss);
+  searchModal?.addEventListener('click', e => {
+    if (e.target === searchModal) dismiss();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') dismiss();
+  }, true);
   
   if (searchModalForm) {
     searchModalForm.addEventListener('submit', (e) => {

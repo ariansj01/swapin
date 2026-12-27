@@ -55,7 +55,12 @@ if (!function_exists('page_cache_request_key')) {
     function page_cache_request_key(string $type): string {
         $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
         $uri  = (string)($_SERVER['REQUEST_URI'] ?? '/');
-        return sha1(SWAPIN_PAGE_CACHE_VERSION . '|' . $type . '|' . $host . '|' . $uri);
+        // A release changes the key without deleting in-flight or unrelated files.
+        // Old entries expire through the normal page-cache garbage collector.
+        $release = @file_get_contents(page_cache_dir() . '/.release');
+        $release = is_string($release) ? trim($release) : '';
+        $version = preg_match('/\A[0-9a-f]{40}\z/D', $release) ? $release : SWAPIN_PAGE_CACHE_VERSION;
+        return sha1($version . '|' . $type . '|' . $host . '|' . $uri);
     }
 }
 

@@ -3,11 +3,14 @@
 Browser POSTs are blocked. The application never receives test form submissions.
 """
 import os
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 CSS = Path('src/css/main.css').read_text(encoding='utf-8')
 APP_JS = Path('src/js/app.js').read_text(encoding='utf-8')
+LAYOUT = Path('includes/layout.php').read_text(encoding='utf-8')
+SEARCH_LINK = re.search(r"echo '(<button[^']*id=\"mobile-search-link\"[^']*</button>)';", LAYOUT).group(1)
 
 
 def browser_options():
@@ -21,15 +24,24 @@ with sync_playwright() as pw:
         page = browser.new_page(viewport={'width': width, 'height': 850}, service_workers='block')
         errors = []
         css_hits = []
+        js_hits = []
         page.on('pageerror', lambda error: errors.append(str(error)))
 
         def route(request):
             if request.request.method != 'GET':
                 return request.abort()
+            if request.request.is_navigation_request() and request.request.url.rstrip('/') == 'https://swaapin.ir':
+                response = request.fetch()
+                html = response.text()
+                if 'id="mobile-search-link"' not in html:
+                    html = html.replace('<nav class="mobile-drawer__nav">',
+                                        '<nav class="mobile-drawer__nav">' + SEARCH_LINK, 1)
+                return request.fulfill(response=response, body=html)
             if '/src/css/main.css' in request.request.url:
                 css_hits.append(request.request.url)
                 return request.fulfill(body=CSS, content_type='text/css')
             if '/src/js/app.js' in request.request.url:
+                js_hits.append(request.request.url)
                 return request.fulfill(body=APP_JS, content_type='application/javascript')
             return request.continue_()
 
@@ -37,6 +49,7 @@ with sync_playwright() as pw:
         page.goto('https://swaapin.ir/', wait_until='domcontentloaded', timeout=30000)
         page.locator('#city-select-btn').wait_for()
         assert css_hits, 'Candidate CSS was not loaded'
+        assert js_hits, 'Candidate JS was not loaded'
 
         if width <= 768:
             menu = page.locator('#mobile-drawer')
@@ -48,6 +61,21 @@ with sync_playwright() as pw:
             page.locator('#nav-hamburger-close').click()
             assert menu.get_attribute('inert') is not None
             assert toggle.get_attribute('aria-expanded') == 'false'
+
+            toggle.click()
+            page.locator('#mobile-search-link').click()
+            assert menu.get_attribute('inert') is not None
+            search_modal = page.locator('#search-modal')
+            search_modal.wait_for(state='visible', timeout=5000)
+            page.wait_for_function("document.activeElement?.id === 'search-modal-input'", timeout=5000)
+            page.keyboard.press('Escape')
+            search_modal.wait_for(state='hidden', timeout=5000)
+            assert toggle.evaluate('(e) => document.activeElement === e')
+            toggle.click()
+            page.locator('#mobile-search-link').click()
+            page.locator('#search-modal-close').click()
+            search_modal.wait_for(state='hidden', timeout=5000)
+            assert toggle.evaluate('(e) => document.activeElement === e')
 
             ai_toggle = page.locator('#mobile-ai-dropdown-btn')
             ai_menu = page.locator('#mobile-ai-submenu')
