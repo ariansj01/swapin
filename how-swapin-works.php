@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/layout.php';
 
 $user = auth_user();
 
-$metaTitle = 'سواپین چگونه کار می‌کند؟ | راهنمای مبادله کالا و پیشنهاد معاوضه';
+$metaTitle = 'سواَپین چگونه کار می‌کند؟ | راهنمای مبادله کالا و پیشنهاد معاوضه';
 $metaDesc  = 'در این راهنما مرحله‌به‌مرحله می‌بینید سواپین چگونه کار می‌کند: ثبت آگهی، پیدا کردن کالای دلخواه، فرستادن پیشنهاد مبادله و ادامه دادن معامله در اتاق امن.';
 $canonical = APP_URL . '/how-swapin-works';
 
@@ -109,44 +109,9 @@ render_navbar($user);
 .howx-btn--onDark { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
 .howx-btn--onDark:hover { border-color: #fff; background: rgba(255,255,255,.08); color: #fff; }
 
-/* نمونه کارت مبادله */
-.howx-demo {
-  position: relative; overflow: hidden; border-radius: 28px;
-  background: radial-gradient(circle at 50% 10%, #1A2F5C 0%, #0E1B3A 62%);
-  padding: clamp(26px, 4vw, 42px) clamp(18px, 3vw, 36px);
-  box-shadow: 0 24px 60px -30px rgba(14,27,58,.6);
-}
-.howx-demo::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-radial-gradient(circle at 50% 40%, rgba(255,255,255,.045) 0 1px, transparent 1px 48px);
-}
-.howx-demo__tag { position: relative; display: flex; justify-content: center; margin-bottom: clamp(20px, 3vw, 34px); }
-.howx-demo__tag span {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
-  color: #E2E8F0; font-size: .78rem; font-weight: 600; border-radius: 999px; padding: 6px 14px;
-}
-.howx-demo__tag span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--howx-orange); }
-.howx-demo__row { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(10px, 2vw, 18px); }
-.howx-demo__card { border-radius: 18px; padding: 20px 22px; text-align: center; min-width: clamp(108px, 16vw, 150px); }
-.howx-demo__card--have { background: #FFF3D6; border: 2px solid #FCD98A; }
-.howx-demo__card--want { background: #DCE9FF; border: 2px solid #B9D2FF; }
-.howx-demo__card i { font-size: 1.7rem; display: block; margin-bottom: 8px; }
-.howx-demo__card--have i { color: #B45309; }
-.howx-demo__card--want i { color: #1D4ED8; }
-.howx-demo__card strong { display: block; font-size: .95rem; color: var(--howx-navy); }
-.howx-demo__card small { display: block; font-size: .72rem; color: #64748B; margin-top: 2px; }
-.howx-demo__swap {
-  flex-shrink: 0; width: 46px; height: 46px; border-radius: 14px;
-  background: var(--howx-orange); color: #fff;
-  display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
-  box-shadow: 0 8px 20px -6px rgba(255,102,0,.7);
-}
-.howx-demo__note {
-  position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
-  margin-top: clamp(20px, 3vw, 32px); color: #CBD5E1; font-size: .82rem;
-}
-.howx-demo__note i { color: #4ADE80; }
+/* تصویر «سواپین چگونه کار می‌کند» */
+.howx-howto { margin: 0; }
+.howx-howto img { display: block; width: 100%; height: auto; border-radius: 20px; }
 
 /* ── تیتر بخش‌ها ──────────────────────────────────────────────────── */
 .howx-section { padding: clamp(30px, 5vw, 60px) 0; }
@@ -253,7 +218,7 @@ render_navbar($user);
       <section class="howx-hero">
         <div>
           <span class="howx-hero__badge"><i class="bi bi-book"></i> راهنمای مبادله در سواپین</span>
-          <h1>سواپین چگونه کار می‌کند؟ <span>کمتر بخر، بیشتر مبادله کن باشه.</span></h1>
+          <h1>سواَپین چگونه کار می‌کند؟ <span>کمتر بخر، بیشتر مبادله کن باشه.</span></h1>
           <p class="howx-hero__lead">کالایی رو که دیگه به اون نیاز نداری رو آگهی کن، چیزی را که می‌خواهی پیدا کن و پیشنهاد مبادله بفرست.</p>
           <div class="howx-hero__actions">
             <a href="<?= APP_URL ?>/listings/create" class="howx-btn howx-btn--accent"><i class="bi bi-plus-lg"></i> ثبت آگهی</a>
@@ -261,22 +226,11 @@ render_navbar($user);
           </div>
         </div>
 
-        <div class="howx-demo" aria-hidden="true">
-          <div class="howx-demo__tag"><span>یک نمونه از ساده</span></div>
-          <div class="howx-demo__row">
-            <div class="howx-demo__card howx-demo__card--have">
-              <i class="bi bi-controller"></i>
-              <strong>کنسول بازی</strong>
-              <small>جوری که داری</small>
-            </div>
-            <div class="howx-demo__swap"><i class="bi bi-arrow-left-right"></i></div>
-            <div class="howx-demo__card howx-demo__card--want">
-              <i class="bi bi-laptop"></i>
-              <strong>لپ‌تاپ</strong>
-              <small>جوری که می‌خواهی</small>
-            </div>
-          </div>
-          <div class="howx-demo__note"><i class="bi bi-check-circle-fill"></i> اگر هر دو موافق نباشند، مبادله صرف‌نظر می‌شود.</div>
+        <div class="howx-howto">
+          <img
+            src="<?= APP_URL ?>/src/img/how-swapin-works.webp"
+            alt="مراحل مبادله در سواپین: ثبت کالا، ارزش‌گذاری، پیشنهاد هوشمند، توافق، اتاق امن و تحویل"
+            width="1620" height="1163" loading="lazy" decoding="async">
         </div>
       </section>
     </div>
