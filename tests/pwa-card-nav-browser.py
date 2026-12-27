@@ -133,5 +133,44 @@ with sync_playwright() as pw:
                 assert items.nth(1).get_attribute('aria-expanded') == 'false'
         assert not errors, (width, errors)
         print(f'PASS card prices, image bounds and nav at {width}px', flush=True)
+        if width <= 1024:
+            home = page.goto(BASE + '/', wait_until='domcontentloaded', timeout=45000)
+            assert home.status == 200, home.status
+            home_card = page.locator('.listings-scroll-card .listing-card--premium-horizontal').first
+            home_card.wait_for()
+            home_card.locator('.lc-badges-row').evaluate('''row => {
+              row.innerHTML = '<span class="lc-badge lc-badge--deal">معاوضه یا فروش</span>' +
+                '<span class="lc-badge lc-badge--promo">VIP</span>' +
+                '<span class="lc-badge lc-badge--promo">ویژه</span>';
+            }''')
+            home_badges = home_card.evaluate('''card => {
+              const media=card.querySelector('.lc-media-wrapper').getBoundingClientRect();
+              const row=card.querySelector('.lc-badges-row');
+              const badges=[...row.querySelectorAll('.lc-badge')];
+              const fav=card.querySelector('.lc-fav-btn')?.getBoundingClientRect();
+              const rects=badges.map(b=>b.getBoundingClientRect());
+              return {
+                count:badges.length,
+                inside:rects.every(r=>r.left>=media.left-1 && r.right<=media.right+1 &&
+                  r.top>=media.top-1 && r.bottom<=media.bottom+1),
+                readable:badges.every(b=>parseFloat(getComputedStyle(b).fontSize)>=12),
+                visible:badges.every(b=>getComputedStyle(b).visibility==='visible' &&
+                  getComputedStyle(b).display!=='none'),
+                favoriteClear:!fav || rects.every(r=>r.right<=fav.left || fav.right<=r.left ||
+                  r.bottom<=fav.top || fav.bottom<=r.top),
+                overflowHidden:getComputedStyle(row).overflowX!=='visible',
+                rowWidth:row.clientWidth,
+                rowScrollWidth:row.scrollWidth,
+              };
+            }''')
+            assert home_badges['count'] == 3 and home_badges['inside'] and home_badges['readable'] and home_badges['visible'] and home_badges['favoriteClear'] and not home_badges['overflowHidden'], (width, home_badges)
+            if width in (320, 390, 1024):
+                home_card.scroll_into_view_if_needed()
+                page.wait_for_function('''() => {
+                  const image=document.querySelector('.listings-scroll-card .listing-card--premium-horizontal .listing-card__media-img');
+                  return image && image.complete && image.naturalWidth > 0;
+                }''', timeout=10000)
+                home_card.screenshot(path=str(OUT/f'home-carousel-badges-{width}.png'))
+            print(f'PASS home carousel badge visibility at {width}px', flush=True)
         context.close()
     browser.close()
