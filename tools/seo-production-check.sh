@@ -659,7 +659,7 @@ do
     fi
 done
 
-if python3 tools/seo-bot-parity.py; then
+if python3 "$(dirname "$0")/seo-bot-parity.py"; then
     pass "Browser and Googlebot User-Agent SEO signals match"
 else
     fail "Browser and Googlebot User-Agent SEO signals differ"
