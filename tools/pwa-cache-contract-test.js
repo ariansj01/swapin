@@ -77,6 +77,7 @@ async function main() {
   assert.match(nginx, /location ~\* \^\/sw.*?Cache-Control "no-cache, no-store, must-revalidate"/s);
   assert.match(nginx, /location ~\* \\.\(\?:css\|js\|mjs\).*?max-age=0, must-revalidate/s);
   assert.match(fs.readFileSync('includes/admin_layout.php', 'utf8'), /main\.css\?v=\{\$mainCssV\}/);
+  assert.match(fs.readFileSync('src/js/pwa/pwa-core.js', 'utf8'), /updateViaCache:\s*'none'/);
   console.log('PASS PWA cache contract: fresh assets, offline fallback, private bypass, iOS update');
 }
 

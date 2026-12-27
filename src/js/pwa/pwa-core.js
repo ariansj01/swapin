@@ -35,7 +35,8 @@
   function registerServiceWorker() {
     if (!('serviceWorker' in navigator)) return Promise.resolve(null);
     const swUrl = getSwUrl();
-    const regOptions = { scope: '/' };
+    // Imported sw-core.js must participate in each update check as well.
+    const regOptions = { scope: '/', updateViaCache: 'none' };
     return navigator.serviceWorker.register(swUrl, regOptions)
       .then((reg) => {
         SwaapinPWA.emit('sw:registered', { registration: reg });

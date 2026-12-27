@@ -19,7 +19,7 @@ fi
 # This detects mixed HTML, worker and asset versions after a partial deploy.
 temp_dir=$(mktemp -d)
 trap 'rm -rf "$temp_dir"' EXIT
-for path in sw.js sw-android.js sw-ios.js sw-core.js src/css/main.css src/js/app.js; do
+for path in sw.js sw-android.js sw-ios.js sw-core.js src/css/main.css src/js/app.js src/js/pwa/pwa-core.js; do
     response="$temp_dir/response"
     headers="$temp_dir/headers"
     curl --fail --silent --show-error --max-time 25 -D "$headers" -o "$response" "https://swaapin.ir/$path"
