@@ -162,6 +162,7 @@ with sync_playwright() as pw:
                 readable:badges.every(b=>parseFloat(getComputedStyle(b).fontSize)>=12),
                 visible:badges.every(b=>getComputedStyle(b).visibility==='visible' &&
                   getComputedStyle(b).display!=='none'),
+                textFits:badges.every(b=>b.scrollWidth<=b.clientWidth+1),
                 favoriteClear:!fav || rects.every(r=>r.right<=fav.left || fav.right<=r.left ||
                   r.bottom<=fav.top || fav.bottom<=r.top),
                 overflowHidden:getComputedStyle(row).overflowX!=='visible',
@@ -169,20 +170,24 @@ with sync_playwright() as pw:
                 rowScrollWidth:row.scrollWidth,
               };
             }''')
-            assert home_badges['count'] == 3 and home_badges['inside'] and home_badges['readable'] and home_badges['visible'] and home_badges['favoriteClear'] and not home_badges['overflowHidden'], (width, home_badges)
+            assert home_badges['count'] == 3 and home_badges['inside'] and home_badges['readable'] and home_badges['visible'] and home_badges['textFits'] and home_badges['favoriteClear'] and not home_badges['overflowHidden'], (width, home_badges)
             if width in (768, 1024):
                 assert home_badges['imageWidth'] <= 102, (width, home_badges)
-            all_home_badges_inside = page.evaluate('''() => [...document.querySelectorAll(
-              '.listings-scroll-card .listing-card--premium-horizontal')].every(card => {
+            home_badge_violations = page.evaluate('''() => [...document.querySelectorAll(
+              '.listings-scroll-card .listing-card--premium-horizontal')].flatMap((card, index) => {
                 const media=card.querySelector('.lc-media-wrapper')?.getBoundingClientRect();
-                if (!media) return true;
-                return [...card.querySelectorAll('.lc-badge')].every(badge => {
+                if (!media) return [];
+                return [...card.querySelectorAll('.lc-badge')].flatMap(badge => {
                   const r=badge.getBoundingClientRect();
-                  return r.left>=media.left-1 && r.right<=media.right+1 &&
-                    r.top>=media.top-1 && r.bottom<=media.bottom+1;
+                  const inside=r.left>=media.left-1 && r.right<=media.right+1 &&
+                    r.top>=media.top-1 && r.bottom<=media.bottom+1 &&
+                    badge.scrollWidth<=badge.clientWidth+1;
+                  return inside ? [] : [{index, imageWidth:media.width,
+                    badgeWidth:r.width, clientWidth:badge.clientWidth,
+                    scrollWidth:badge.scrollWidth, whiteSpace:getComputedStyle(badge).whiteSpace}];
                 });
               })''')
-            assert all_home_badges_inside, width
+            assert not home_badge_violations, (width, home_badge_violations)
             if width in (320, 390, 1024):
                 home_card.scroll_into_view_if_needed()
                 # The badge geometry is the gate; remote lazy-loaded photos can fail
