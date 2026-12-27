@@ -11,6 +11,8 @@ CSS = Path('src/css/main.css').read_text(encoding='utf-8')
 APP_JS = Path('src/js/app.js').read_text(encoding='utf-8')
 LAYOUT = Path('includes/layout.php').read_text(encoding='utf-8')
 SEARCH_LINK = re.search(r"echo '(<button[^']*id=\"mobile-search-link\"[^']*</button>)';", LAYOUT).group(1)
+assert re.search(r'id="close-filter-modal"[^>]*aria-label="بستن فیلترها"',
+                 Path('listings/all.php').read_text(encoding='utf-8'))
 
 
 def browser_options():
@@ -46,10 +48,14 @@ with sync_playwright() as pw:
             return request.continue_()
 
         page.route('**/*', route)
-        page.goto('https://swaapin.ir/', wait_until='domcontentloaded', timeout=30000)
+        page.goto('https://swaapin.ir/', wait_until='load', timeout=30000)
         page.locator('#city-select-btn').wait_for()
         assert css_hits, 'Candidate CSS was not loaded'
         assert js_hits, 'Candidate JS was not loaded'
+        header_search = page.locator('.navbar-searchbar-form__submit').bounding_box()
+        assert header_search['height'] >= (44 if width <= 768 else 40), header_search
+        if width == 1440:
+            assert page.locator('.home-sidebar-apply-btn').bounding_box()['height'] >= 44
 
         if width <= 768:
             menu = page.locator('#mobile-drawer')
@@ -67,7 +73,20 @@ with sync_playwright() as pw:
             assert menu.get_attribute('inert') is not None
             search_modal = page.locator('#search-modal')
             search_modal.wait_for(state='visible', timeout=5000)
-            page.wait_for_function("document.activeElement?.id === 'search-modal-input'", timeout=5000)
+            close_target = page.locator('#search-modal-close').bounding_box()
+            assert close_target['width'] >= 44 and close_target['height'] >= 44, close_target
+            try:
+                page.wait_for_function("document.activeElement?.id === 'search-modal-input'", timeout=5000)
+            except Exception:
+                print('search focus diagnostics', width, page.evaluate('''() => ({
+                  active: document.activeElement?.id,
+                  modal: document.getElementById('search-modal')?.className,
+                  drawer: document.getElementById('mobile-drawer')?.className,
+                  bodyOverflow: document.body.style.overflow,
+                  inputVisible: getComputedStyle(document.getElementById('search-modal-input')).visibility,
+                  inputDisplay: getComputedStyle(document.getElementById('search-modal-input')).display
+                })'''))
+                raise
             page.keyboard.press('Escape')
             search_modal.wait_for(state='hidden', timeout=5000)
             assert toggle.evaluate('(e) => document.activeElement === e')
@@ -115,10 +134,14 @@ with sync_playwright() as pw:
         page.goto('https://swaapin.ir/iran', wait_until='domcontentloaded', timeout=30000)
         filter_open = page.locator('#open-filter-modal')
         if filter_open.is_visible():
+            assert filter_open.bounding_box()['height'] >= 44
             filter_open.click()
             filter_panel = page.locator('#filter-modal')
             assert filter_panel.evaluate('(e) => e.classList.contains("open")')
             assert page.evaluate('document.body.style.overflow') == 'hidden'
+            filter_close = page.locator('#close-filter-modal')
+            close_target = filter_close.bounding_box()
+            assert close_target['width'] >= 44 and close_target['height'] >= 44, close_target
             page.locator('#close-filter-modal').press('Escape')
             assert not filter_panel.evaluate('(e) => e.classList.contains("open")')
             assert page.evaluate('document.body.style.overflow') == ''
