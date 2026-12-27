@@ -1,6 +1,6 @@
 :root {
   --wizard-primary: #081B45;
-  --wizard-accent: #FFC107;
+  --wizard-accent: var(--accent, #FFC928);
   --wizard-accent-light: #FFF8E1;
   --wizard-border: #ECEFF5;
   --wizard-page-bg: #F7F8FC;
@@ -20,7 +20,7 @@
 .wizard-page {
   background: var(--wizard-page-bg);
   min-height: 100vh;
-  font-family: 'IRANSansX', sans-serif;
+  font-family: FilmlandSans, IRANSansX, Dana, Vazirmatn, Tahoma, sans-serif;
   color: var(--wizard-text);
   display: flex;
   flex-direction: column;
@@ -1020,15 +1020,15 @@
   width: 100%;
   min-height: 50px;
   border-radius: 15px;
-  background: #ffc928;
+  background: var(--accent, #FFC928);
   color: #071a33;
   font-size: 1rem;
   box-shadow: none;
 }
 
 .listing-create-page[data-current-step="1"] #wizard-next-btn:hover {
-  background: #f5bd17;
-  box-shadow: 0 5px 14px rgba(245, 189, 23, 0.2);
+  background: var(--accent-dark, #F5B700);
+  box-shadow: 0 5px 14px rgba(245, 183, 0, 0.2);
   transform: translateY(-1px);
 }
 
