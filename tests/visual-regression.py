@@ -7,7 +7,7 @@ import subprocess
 from pathlib import Path
 
 from PIL import Image, ImageChops
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 BASE = os.environ.get("VISUAL_BASE_SHA", "origin/main")
 OUT = Path(os.environ.get("VISUAL_OUTPUT", "tmp/visual-artifacts"))
@@ -206,6 +206,18 @@ def html(markup, css):
             "</style><body>" + markup + "</body></html>")
 
 
+def capture_fixture(page, path):
+    # Headless Chrome can intermittently fail Page.captureScreenshot on CI.
+    # Retry only that protocol error; never skip or approve a missing image.
+    try:
+        page.screenshot(path=str(path))
+    except PlaywrightError as exc:
+        if "Unable to capture screenshot" not in str(exc):
+            raise
+        page.wait_for_timeout(250)
+        page.screenshot(path=str(path))
+
+
 OUT.mkdir(parents=True, exist_ok=True)
 failures = []
 with sync_playwright() as pw:
@@ -225,10 +237,10 @@ with sync_playwright() as pw:
                                     service_workers="block", reduced_motion="reduce")
             page.set_content(html(BASE_FIXTURES.get(name, markup), base_css))
             page.evaluate("document.fonts.ready")
-            page.screenshot(path=str(OUT / f"{key}-base.png"))
+            capture_fixture(page, OUT / f"{key}-base.png")
             page.set_content(html(markup, current_css))
             page.evaluate("document.fonts.ready")
-            page.screenshot(path=str(OUT / f"{key}-candidate.png"))
+            capture_fixture(page, OUT / f"{key}-candidate.png")
             geometry = page.evaluate("""() => ({width:document.documentElement.clientWidth,
               scroll:document.documentElement.scrollWidth,
               controls:[...document.querySelectorAll('.btn, .wizard-btn, .lv-bottom-bar__btn, .lv-row-btn, .mobile-bottom-nav__item')]
