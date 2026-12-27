@@ -143,7 +143,7 @@ $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
     <?php if (!$isHorizontal && !$isPremiumHorizontal): ?>
     <?php $currentUser = $currentUser ?? auth_user(); ?>
     <?php if (!empty($currentUser['id'])): ?>
-    <button type="button"
+    <!-- <button type="button"
             class="lc-fav-btn<?= $isSaved ? ' is-saved' : '' ?>"
             style="display:inline-flex !important; visibility:visible !important; opacity:1 !important; pointer-events:auto !important;"
             data-save-toggle="<?= $isSaved ? 'true' : 'false' ?>"
@@ -152,7 +152,7 @@ $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
             aria-pressed="<?= $isSaved ? 'true' : 'false' ?>"
             onclick="event.stopPropagation()">
       <i class="bi bi-<?= $isSaved ? 'heart-fill' : 'heart' ?>"></i>
-    </button>
+    </button> -->
     <?php else: ?>
     <a href="<?= APP_URL ?>/auth/login?redirect=<?= urlencode($cardPath) ?>"
        class="lc-fav-btn"
