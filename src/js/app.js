@@ -2431,6 +2431,37 @@ function initNewestListingsInfiniteScroll() {
   observer.observe(sentinel);
 }
 
+/* دکمه «نمایش بیشتر» «جدیدترین آگهی‌ها» (فقط دسکتاپ): هر کلیک یک دسته (۱۰ کارت)
+   از کارت‌های مخفی را نمایان می‌کند. موبایل از اسکرول بی‌نهایت استفاده می‌کند. */
+function initNewestListingsShowMore() {
+  const section = document.querySelector('.home-listings-section--newest');
+  if (!section) return;
+
+  const row = section.querySelector('#newest-listings-row');
+  const btn = section.querySelector('[data-newest-more]');
+  const wrap = section.querySelector('.newest-listings-more');
+  if (!row || !btn || !wrap) return;
+
+  const isDesktop = () => window.matchMedia('(min-width: 992px)').matches;
+
+  function hiddenCards() {
+    return row.querySelectorAll('.listings-scroll-card--extra:not(.is-shown)');
+  }
+
+  function syncButton() {
+    wrap.classList.toggle('is-hidden', !(isDesktop() && hiddenCards().length > 0));
+  }
+
+  btn.addEventListener('click', () => {
+    const hidden = hiddenCards();
+    Array.prototype.slice.call(hidden, 0, 10).forEach((card) => card.classList.add('is-shown'));
+    syncButton();
+  });
+
+  window.addEventListener('resize', syncButton);
+  syncButton();
+}
+
 function initFilterModal() {
   const openBtn = document.getElementById('open-filter-modal');
   const closeBtn = document.getElementById('close-filter-modal');
@@ -2810,6 +2841,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initStepsReveal();
   initListingsSliderArrows();
   initNewestListingsInfiniteScroll();
+  initNewestListingsShowMore();
   initFilterModal();
   initListingsLocationFilter();
   initOtpInputs();

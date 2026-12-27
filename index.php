@@ -674,6 +674,9 @@ render_navbar($user);
             </div>
           </div>
           <div class="newest-listings-sentinel" data-newest-sentinel aria-hidden="true"></div>
+          <div class="newest-listings-more">
+            <button type="button" class="newest-listings-more__btn" data-newest-more>نمایش بیشتر</button>
+          </div>
           <?php endif; ?>
         </section>
 

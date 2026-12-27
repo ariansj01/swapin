@@ -2000,7 +2000,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 
 /* دسکتاپ: اسلایدر کارت‌های آگهی بدون فلش و بدون اسلاید افقی — کارت‌ها زیر هم */
 @media (min-width: 992px) {
-  .home-listings-section .listings-slider-arrow {
+  .home-listings-section--newest .listings-slider-arrow {
     display: none !important;
   }
   #newest-listings-row {
@@ -2016,14 +2016,14 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     max-width: none !important;
     scroll-snap-align: none !important;
   }
-  #featured-listings-row {
-    flex-wrap: wrap !important;
-    margin-right: 0 !important;
-    scroll-snap-type: none !important;
+  /* دسکتاپ: «آگهی‌های ویژه» به‌صورت اسلایدر افقی با فلش (اسکرول) باقی می‌ماند */
+  .home-listings-section--yellow .listings-slider-arrow {
+    display: inline-flex !important;
   }
-  #featured-listings-row > .listings-scroll-card {
-    scroll-snap-align: none !important;
-  }
+
+  /* دسکتاپ: کارت‌های بیشتر از ۱۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
+  #newest-listings-row > .listings-scroll-card--extra { display: none; }
+  #newest-listings-row > .listings-scroll-card--extra.is-shown { display: block; }
 }
 
 /* موبایل: جدیدترین آگهی‌ها به‌صورت لیست عمودی (بدون اسلاید) — تا ۱۰ کارت + دکمه «نمایش بیشتر» */
@@ -2067,6 +2067,37 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 .newest-listings-sentinel { display: none; }
 @media (max-width: 768px) {
   .newest-listings-sentinel { display: block; height: 1px; }
+}
+
+/* دکمه «نمایش بیشتر» جدیدترین آگهی‌ها: فقط دسکتاپ */
+.newest-listings-more { display: none; }
+.newest-listings-more.is-hidden { display: none !important; }
+@media (min-width: 992px) {
+  .newest-listings-more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--sp-5);
+  }
+  .newest-listings-more__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 34px;
+    border: none;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-family: inherit;
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform var(--duration) var(--ease), box-shadow var(--duration) var(--ease);
+  }
+  .newest-listings-more__btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px -14px rgba(7, 26, 51, .6);
+  }
+  .newest-listings-more__btn:active { transform: scale(.97); }
 }
 
 .listing-card {
