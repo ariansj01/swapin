@@ -57,10 +57,14 @@ OUT.mkdir(parents=True, exist_ok=True)
 failures = []
 with sync_playwright() as pw:
     channel = os.environ.get("VISUAL_BROWSER_CHANNEL")
-    browser = pw.chromium.launch(headless=True, **({"channel": channel} if channel else {}))
     for name, markup in FIXTURES.items():
+        # A fresh browser per fixture avoids retaining the large shared CSS
+        # across all 33 screenshots on a CI runner with limited memory.
+        browser = pw.chromium.launch(headless=True, args=["--disable-dev-shm-usage"],
+                                     **({"channel": channel} if channel else {}))
         for width in WIDTHS:
             key = f"{name}-{width}"
+            print(f"visual fixture: {key}", flush=True)
             page = browser.new_page(viewport={"width": width, "height": 900}, device_scale_factor=1,
                                     service_workers="block", reduced_motion="reduce")
             page.set_content(html(markup, BASE_CSS))
@@ -85,7 +89,7 @@ with sync_playwright() as pw:
                 if CSS_DIGEST != APPROVALS.get("css_sha256") or key not in APPROVALS.get("approved_fixtures", []):
                     failures.append(f"{key}: {changed_pixels} changed pixels require reviewed screenshot approval")
             page.close()
-    browser.close()
+        browser.close()
 
 if failures:
     raise SystemExit("\n".join(failures))
