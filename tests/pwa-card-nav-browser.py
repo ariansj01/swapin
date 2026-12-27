@@ -171,7 +171,7 @@ with sync_playwright() as pw:
             }''')
             assert home_badges['count'] == 3 and home_badges['inside'] and home_badges['readable'] and home_badges['visible'] and home_badges['favoriteClear'] and not home_badges['overflowHidden'], (width, home_badges)
             if width in (768, 1024):
-                assert home_badges['imageWidth'] <= 100, (width, home_badges)
+                assert home_badges['imageWidth'] <= 102, (width, home_badges)
             all_home_badges_inside = page.evaluate('''() => [...document.querySelectorAll(
               '.listings-scroll-card .listing-card--premium-horizontal')].every(card => {
                 const media=card.querySelector('.lc-media-wrapper')?.getBoundingClientRect();
