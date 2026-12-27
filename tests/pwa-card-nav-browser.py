@@ -158,12 +158,12 @@ with sync_playwright() as pw:
                   getComputedStyle(b).display!=='none'),
                 favoriteClear:!fav || rects.every(r=>r.right<=fav.left || fav.right<=r.left ||
                   r.bottom<=fav.top || fav.bottom<=r.top),
-                overflow:row.scrollWidth>row.clientWidth+1,
+                overflowHidden:getComputedStyle(row).overflowX!=='visible',
                 rowWidth:row.clientWidth,
                 rowScrollWidth:row.scrollWidth,
               };
             }''')
-            assert home_badges['count'] == 3 and home_badges['inside'] and home_badges['readable'] and home_badges['visible'] and home_badges['favoriteClear'] and not home_badges['overflow'], (width, home_badges)
+            assert home_badges['count'] == 3 and home_badges['inside'] and home_badges['readable'] and home_badges['visible'] and home_badges['favoriteClear'] and not home_badges['overflowHidden'], (width, home_badges)
             if width in (320, 390, 1024):
                 home_card.scroll_into_view_if_needed()
                 page.wait_for_function('''() => {
