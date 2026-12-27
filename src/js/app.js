@@ -2454,7 +2454,7 @@ function initNewestListingsShowMore() {
 
   btn.addEventListener('click', () => {
     const hidden = hiddenCards();
-    Array.prototype.slice.call(hidden, 0, 10).forEach((card) => card.classList.add('is-shown'));
+    Array.prototype.slice.call(hidden, 0, 20).forEach((card) => card.classList.add('is-shown'));
     syncButton();
   });
 

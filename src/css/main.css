@@ -2085,7 +2085,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     padding: 11px 34px;
     border: none;
     border-radius: 999px;
-    background: var(--navy);
+    background: #071A33;
     color: #fff;
     font-family: inherit;
     font-size: .9rem;
