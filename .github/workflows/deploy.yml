@@ -35,7 +35,7 @@ jobs:
           php tools/analytics-event-contract-test.php
           php tools/analytics-recommendation-contract-test.php
           php tools/analytics-acquisition-contract-test.php
-          for file in api/save_listing.php api/v1/index.php auth/login.php auth/google-login.php includes/acquisition.php includes/behavior.php includes/config.php includes/google_auth.php includes/layout.php includes/sidebar_home.php includes/stories.php includes/page_cache.php includes/listing_swap_offers.php includes/store_swap_offers.php includes/user_chat.php includes/v2.php index.php listings/create.php listings/edit.php listings/view.php listings/offers.php trades.php store/index.php tools/page-cache-deploy.php tools/analytics-auth-flow-test.php tools/analytics-offer-chat-flow-test.php tools/analytics-offer-rejection-flow-test.php tools/analytics-listing-edit-qa-fixture.php tools/analytics-save-flow-fixture.php tools/analytics-qa-router.php; do php -l "$file"; done
+          for file in api/save_listing.php api/v1/index.php auth/login.php auth/google-login.php includes/acquisition.php includes/behavior.php includes/config.php includes/google_auth.php includes/layout.php includes/sidebar_home.php includes/stories.php includes/page_cache.php includes/listing_swap_offers.php includes/store_swap_offers.php includes/user_chat.php includes/v2.php index.php listings/all.php listings/create.php listings/edit.php listings/view.php listings/offers.php trades.php store/index.php tools/page-cache-deploy.php tools/analytics-auth-flow-test.php tools/analytics-offer-chat-flow-test.php tools/analytics-offer-rejection-flow-test.php tools/analytics-listing-edit-qa-fixture.php tools/analytics-save-flow-fixture.php tools/analytics-qa-router.php; do php -l "$file"; done
           php tests/page-cache-release.php
           bash tests/product.sh
           php tests/sitemap-inventory.php
@@ -74,6 +74,8 @@ jobs:
         run: python tests/stories-browser.py
       - name: Test search, sidebar and step layout in isolated browser
         run: python tests/pwa-design-browser.py
+      - name: Keep PWA banners clear of mobile navigation
+        run: python tests/pwa-banners-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1619,9 +1619,15 @@ function initSearchModal() {
       returnFocus = inDrawer ? document.getElementById('nav-hamburger') : trigger;
       openModal('search-modal');
       const searchModalInput = document.getElementById('search-modal-input');
-      setTimeout(() => {
-        if (searchModal?.classList.contains('show')) searchModalInput?.focus({preventScroll: true});
-      }, 50);
+      const focusSearch = () => {
+        if (searchModal?.classList.contains('show') &&
+            (document.activeElement === returnFocus || document.activeElement === document.body)) {
+          searchModalInput?.focus({preventScroll: true});
+        }
+      };
+      setTimeout(focusSearch, 50);
+      // The drawer can finish its transition after the first focus attempt.
+      setTimeout(focusSearch, 300);
     });
   });
   

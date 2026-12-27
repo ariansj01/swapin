@@ -750,8 +750,8 @@ render_navbar($user);
       <!-- Close Button (Mobile Only) -->
       <div class="filter-modal-header d-flex justify-between align-center d-lg-none mb-4">
         <p style="margin:0;font-size:1.5rem;font-weight:700;color:var(--text-primary)">فیلترها</p>
-        <button type="button" id="close-filter-modal" class="btn btn-ghost">   
-          <i class="bi bi-x-lg"></i>
+        <button type="button" id="close-filter-modal" class="btn btn-ghost" aria-label="بستن فیلترها">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
         </button>
       </div>
       <div class="card all-listings-filter-card">

@@ -3490,6 +3490,13 @@ html body .categories-dropdown {
 .modal-close {
   background: none;
   border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
   font-size: 1.5rem;
   cursor: pointer;
   color: var(--text-muted);
@@ -3499,6 +3506,10 @@ html body .categories-dropdown {
 
 .modal-close:hover {
   color: var(--text-primary);
+}
+.modal-close:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .modal-body {
@@ -4370,6 +4381,21 @@ html body .categories-dropdown {
   padding: var(--sp-4);
 }
 
+#open-filter-modal,
+#close-filter-modal {
+  min-height: 44px;
+  font-size: .875rem;
+}
+#close-filter-modal {
+  min-width: 44px;
+  padding: 0;
+}
+#open-filter-modal:focus-visible,
+#close-filter-modal:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 2px;
+}
+
 #filter-modal {
   /* Desktop default (sidebar) */
   position: relative;
@@ -4477,14 +4503,15 @@ html body .categories-dropdown {
   .navbar-searchbar-form__submit {
     right: auto !important;
     left: 0 !important;
-    width: 40px;
-    height: 40px;
+    top: -2px !important;
+    width: 44px !important;
+    height: 44px !important;
   }
 
   .navbar-searchbar-form__input {
     background: transparent !important;
     border: none !important;
-    padding: 0 0 0 40px !important;
+    padding: 0 0 0 44px !important;
     height: 100% !important;
     font-size: 0.85rem !important;
     color: #fff !important;
@@ -7911,6 +7938,16 @@ html body .categories-dropdown {
   }
 }
 
+/* Keep install and notification prompts clear of the mobile PWA navigation. */
+@media (max-width: 991px) {
+  .pwa-install-banner,
+  .pwa-notify-hint {
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    max-height: min(40vh, 220px);
+    overflow-y: auto;
+  }
+}
+
 .pwa-notify-hint .pwa-install-banner__text {
   font-size: .82rem;
   line-height: 1.6;
@@ -9405,6 +9442,7 @@ aside.home-sidebar,
   padding: 0 4px;
 }
 .home-sidebar-apply-btn {
+  min-height: 44px;
   font-weight: 700 !important;
   border-radius: 14px !important;
   padding: 11px 16px !important;
