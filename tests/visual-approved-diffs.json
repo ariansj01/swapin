@@ -1,8 +1,8 @@
 {
-  "css_sha256": "93f578492432fe8e1162ea109f3d080879ae608ff0f64e1f6c3deee2d09dc594",
+  "css_sha256": "b140960c577a9378b7c0ecdb6b1306eba24def573f05af65d2a2747a7c78eefe",
   "approved_fixtures": [
     "listings-320", "listings-360", "listings-375", "listings-390",
-    "listings-414", "listings-430"
+    "listings-414", "listings-430", "listings-768"
   ],
-  "reason": "Restore mobile listing cards to the grid width; remove the 117% width and negative margin that clipped titles and CTAs."
+  "reason": "Constrain the mobile listing layout after desktop CSS rules override it; preserve card, image, title and CTA bounds at 320–768px."
 }

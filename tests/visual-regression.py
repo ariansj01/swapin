@@ -27,13 +27,20 @@ FIXTURES = {
         <a class='btn btn-primary btn-lg'>شروع ثبت آگهی</a></main>
     """,
     "listings": """
-      <main class='container section-sm'><h1>آگهی‌های تازه</h1>
-        <div class='all-listings-grid'>
-          <article class='all-page-listing-card'><div class='fixture-image'></div>
-            <h2>دوچرخه شهری سالم</h2><p>تهران · وضعیت سالم</p><a class='btn btn-primary'>مشاهده آگهی</a></article>
-          <article class='all-page-listing-card'><div class='fixture-image'></div>
-            <h2>میز چوبی</h2><p>اصفهان · وضعیت سالم</p><a class='btn btn-primary'>مشاهده آگهی</a></article>
-        </div></main>
+      <main class='section-sm'><div class='container all-listings-layout'>
+        <aside class='all-listings-sidebar'>فیلترهای آگهی</aside>
+        <section class='all-listings-results'><h1>آگهی‌های تازه</h1>
+          <div class='all-listings-grid'>
+            <article class='all-page-listing-card listing-card--v2'>
+              <div class='lc-media-wrapper fixture-image'></div>
+              <div class='lc-content'><h3 class='lc-title'>دوچرخه شهری سالم</h3>
+                <div class='lc-want-box'><span class='lc-want-text'>معاوضه با کالای مشابه</span></div>
+                <div class='lc-value-row'>قیمت: ۸۵,۰۰۰,۰۰۰ تومان</div>
+                <div class='lc-meta'>تهران · ۴ روز پیش</div>
+                <a class='lc-cta btn btn-primary'>مشاهده آگهی</a></div>
+            </article>
+          </div>
+        </section></div></main>
     """,
     "form": """
       <main class='container-sm section-sm'><h1>ثبت آگهی</h1>
@@ -73,13 +80,26 @@ with sync_playwright() as pw:
             page.screenshot(path=str(OUT / f"{key}-candidate.png"))
             geometry = page.evaluate("""() => ({width:document.documentElement.clientWidth,
               scroll:document.documentElement.scrollWidth,
-              controls:[...document.querySelectorAll('.btn')].map(e=>{
+              controls:[...document.querySelectorAll('.btn')]
+                .filter(e=>getComputedStyle(e).display!=='none').map(e=>{
                 const r=e.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width};})})""")
             if geometry["scroll"] > geometry["width"] + 1 or any(
                 c["width"] < 40 or c["left"] < -1 or c["right"] > width + 1
                 for c in geometry["controls"]
             ):
                 failures.append(f"{key}: overflow or clipped CTA")
+            if name == "listings":
+                bounds = page.evaluate("""() => {
+                  const parent=document.querySelector('.all-listings-layout').getBoundingClientRect();
+                  const card=document.querySelector('.all-page-listing-card').getBoundingClientRect();
+                  const parts=[...document.querySelectorAll('.all-page-listing-card .lc-title, .all-page-listing-card .lc-media-wrapper, .all-page-listing-card .lc-want-box, .all-page-listing-card .lc-value-row, .all-page-listing-card .lc-meta')]
+                    .map(e=>({class:e.className,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}));
+                  return {parent:[parent.left,parent.right],card:[card.left,card.right],parts};
+                }""")
+                if bounds["card"][0] < bounds["parent"][0] - 1 or bounds["card"][1] > bounds["parent"][1] + 1:
+                    failures.append(f"{key}: listing card extends beyond layout {bounds}")
+                if any(p["left"] < bounds["parent"][0] - 1 or p["right"] > bounds["parent"][1] + 1 for p in bounds["parts"]):
+                    failures.append(f"{key}: listing content extends beyond layout {bounds}")
             base = Image.open(OUT / f"{key}-base.png").convert("RGB")
             current = Image.open(OUT / f"{key}-candidate.png").convert("RGB")
             diff = ImageChops.difference(base, current)
