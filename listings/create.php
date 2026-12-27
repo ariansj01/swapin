@@ -1509,8 +1509,11 @@ function initCatalogPicker() {
   }
 
   let loadedCatId = 0;
+  let revision = 0;
+  let lastBrandValue = (brandInput.value || '').trim();
 
   async function loadBrands(force) {
+    const request = ++revision;
     const catId = parseInt(catHidden.value || '0', 10);
     // اگر فهرست همین دسته قبلاً بارگذاری شده، دوباره درخواست نمی‌زنیم
     // تا انتخاب کاربر هنگام رفت‌وبرگشت بین مراحل از دست نرود.
@@ -1519,6 +1522,7 @@ function initCatalogPicker() {
       return;
     }
     brandInput.value = '';
+    lastBrandValue = '';
     resetModels();
     loadedCatId = 0;
     if (!catId) {
@@ -1546,10 +1550,14 @@ function initCatalogPicker() {
   }
 
   async function loadModels() {
-    const request = revision;
+    const request = ++revision;
     const catId = parseInt(catHidden.value || '0', 10);
     const brandId = brandIds[(brandInput.value || '').trim()] || 0;
-    modelInput.value = '';
+    const brandValue = (brandInput.value || '').trim();
+    if (brandValue !== lastBrandValue) {
+      lastBrandValue = brandValue;
+      resetModels();
+    }
     fillDatalist(modelInput, []);
     fillDatalist(trimInput, []);
     updateTrim();
@@ -1571,6 +1579,7 @@ function initCatalogPicker() {
   }
 
   async function loadTrims() {
+    const request = ++revision;
     const catId = parseInt(catHidden.value || '0', 10);
     const brandId = brandIds[(brandInput.value || '').trim()] || 0;
     const modelId = modelIds[(modelInput.value || '').trim()] || 0;
@@ -1582,6 +1591,7 @@ function initCatalogPicker() {
     }
     try {
       const data = await fetchCatalog('?cat=' + encodeURIComponent(catId) + '&brand=' + encodeURIComponent(brandId) + '&model=' + encodeURIComponent(modelId));
+      if (request !== revision) return;
       fillDatalist(trimInput, data.trims || []);
     } catch (e) {
     }
@@ -1598,6 +1608,15 @@ function initCatalogPicker() {
   window.swaapinCatalogEnsure = () => loadBrands(false);
 
   catHidden.addEventListener('change', () => loadBrands(true));
+  brandInput.addEventListener('input', () => {
+    const brandValue = brandInput.value.trim();
+    if (brandValue !== lastBrandValue) {
+      lastBrandValue = brandValue;
+      resetModels();
+    }
+    updateButtons();
+  });
+  modelInput.addEventListener('input', updateButtons);
   brandInput.addEventListener('change', loadModels);
   modelInput.addEventListener('change', loadTrims);
 
@@ -1866,6 +1885,7 @@ function initWizardSubmit() {
       e.preventDefault();
       savePendingListing();
       if (submitBtn) {
+        submitBtn.dataset.submitting = '1';
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px"></span> انتقال به صفحه ورود…';
       }
@@ -1883,6 +1903,7 @@ function initWizardSubmit() {
     }
 
     if (submitBtn) {
+      submitBtn.dataset.submitting = '1';
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<span class="spinner" style="width:18px;height:18px;border-width:2px"></span> در حال انتشار…';
     }
@@ -2103,11 +2124,6 @@ function collectStepErrors() {
           add(sp, 'قیمت فروش وارد‌شده معتبر نیست.');
         }
       }
-      if (needSwap) {
-        const wt = document.getElementById('want-cat-pick-trigger');
-        const wantCatId = document.getElementById('want-cat-pick-hidden')?.value || '';
-        if (!wantCatId) add(wt, 'دسته‌بندی کالای موردنظر را انتخاب کنید.', wt && wt.closest('.wizard-form-group'));
-      }
       break;
     }
   }
@@ -2127,6 +2143,16 @@ function validateCurrentStepWithMessage() {
     first.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   return false;
+}
+
+function validateCurrentStep(step) {
+  const activeStep = currentStep;
+  currentStep = step;
+  try {
+    return collectStepErrors().length === 0;
+  } finally {
+    currentStep = activeStep;
+  }
 }
 
 function goToStep(step) {
@@ -2205,6 +2231,11 @@ function updateButtons() {
   const submitBtn = document.getElementById('wizard-submit-btn');
 
   backBtn.style.display = currentStep > 1 ? 'inline-block' : 'none';
+  nextBtn.disabled = !validateCurrentStep(currentStep);
+  if (submitBtn.dataset.submitting !== '1') {
+    submitBtn.disabled = currentStep !== totalSteps ||
+      ![1, 2, 3, 4].every(validateCurrentStep);
+  }
   
   if (currentStep === totalSteps) {
     nextBtn.style.display = 'none';

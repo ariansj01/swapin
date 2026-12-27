@@ -65,6 +65,10 @@ jobs:
         env:
           VISUAL_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python tests/visual-regression.py
+      - name: Test listing wizard with isolated browser data
+        run: python tests/wizard-browser.py
+      - name: Test public PWA menus and popups with candidate CSS
+        run: python tests/pwa-interactions.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
