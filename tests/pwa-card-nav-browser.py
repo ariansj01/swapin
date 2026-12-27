@@ -143,6 +143,11 @@ with sync_playwright() as pw:
                 '<span class="lc-badge lc-badge--promo">VIP</span>' +
                 '<span class="lc-badge lc-badge--promo">ویژه</span>';
             }''')
+            if width in (768, 1024):
+                home_card.locator('.lc-media-wrapper').evaluate('''media => {
+                  media.style.setProperty('width', '99px', 'important');
+                  media.style.setProperty('flex', '0 0 99px', 'important');
+                }''')
             home_badges = home_card.evaluate('''card => {
               const media=card.querySelector('.lc-media-wrapper').getBoundingClientRect();
               const row=card.querySelector('.lc-badges-row');
@@ -151,6 +156,7 @@ with sync_playwright() as pw:
               const rects=badges.map(b=>b.getBoundingClientRect());
               return {
                 count:badges.length,
+                imageWidth:media.width,
                 inside:rects.every(r=>r.left>=media.left-1 && r.right<=media.right+1 &&
                   r.top>=media.top-1 && r.bottom<=media.bottom+1),
                 readable:badges.every(b=>parseFloat(getComputedStyle(b).fontSize)>=12),
@@ -164,6 +170,19 @@ with sync_playwright() as pw:
               };
             }''')
             assert home_badges['count'] == 3 and home_badges['inside'] and home_badges['readable'] and home_badges['visible'] and home_badges['favoriteClear'] and not home_badges['overflowHidden'], (width, home_badges)
+            if width in (768, 1024):
+                assert home_badges['imageWidth'] <= 100, (width, home_badges)
+            all_home_badges_inside = page.evaluate('''() => [...document.querySelectorAll(
+              '.listings-scroll-card .listing-card--premium-horizontal')].every(card => {
+                const media=card.querySelector('.lc-media-wrapper')?.getBoundingClientRect();
+                if (!media) return true;
+                return [...card.querySelectorAll('.lc-badge')].every(badge => {
+                  const r=badge.getBoundingClientRect();
+                  return r.left>=media.left-1 && r.right<=media.right+1 &&
+                    r.top>=media.top-1 && r.bottom<=media.bottom+1;
+                });
+              })''')
+            assert all_home_badges_inside, width
             if width in (320, 390, 1024):
                 home_card.scroll_into_view_if_needed()
                 # The badge geometry is the gate; remote lazy-loaded photos can fail

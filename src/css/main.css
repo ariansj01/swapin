@@ -11081,6 +11081,12 @@ aside.home-sidebar,
     scroll-snap-type: none !important;
   }
   .listings-scroll-card .listing-card--premium-horizontal .lc-badge {
+    flex: 0 1 auto !important;
+    box-sizing: border-box;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
     font-size: .75rem !important;
     line-height: 1.2 !important;
     padding: 2px !important;
