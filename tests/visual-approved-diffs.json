@@ -1,5 +1,5 @@
 {
-  "css_sha256": "d888096a89894b7aed3479b9e304bebe572ccc81c9ac166bf439492b1d67725c",
+  "css_sha256": "c1773cadd95aef52ca7f7ce67f7d158f660171f5678470ac0577ab8f8d698bac",
   "fixture_sha256": "fdb2b65c933c51f179c13c640b093451cdcd39ae0319160f5a53722bd1ecd2ea",
   "approved_fixtures": [
     "listings-320",
@@ -80,5 +80,5 @@
     "navigation-430",
     "navigation-768"
   ],
-  "reason": "Reviewed the new listing-card candidate at 320, 390, 768, 1024 and 1280px: full-width mobile photos, wrapped badges without horizontal clipping, prices below images, and unchanged desktop layout. Badge surfaces use the existing semantic colors at opaque contrast of at least 4.5:1 over product photos. Prior approved login, OTP and navigation styles are unchanged by this scoped follow-up. Approval is bound to this exact CSS and fixture digest."
+  "reason": "Reviewed the new listing-card candidate at 320, 390, 768, 1024 and 1280px: full-width mobile photos, wrapped badges without horizontal clipping, prices below images, and unchanged desktop layout. Badge surfaces use the existing semantic colors at opaque contrast of at least 4.5:1 over product photos. For this scoped home-carousel badge follow-up, all 110 candidate PNG hashes from PR #33 CI were identical to the approved PR #32 CI artifact; the separate live-page fixture passed at nine widths from 320 to 1024px. Login, OTP and navigation screenshots are unchanged. Approval is bound to this exact CSS and fixture digest."
 }
