@@ -1,0 +1,8 @@
+{
+  "css_sha256": "93f578492432fe8e1162ea109f3d080879ae608ff0f64e1f6c3deee2d09dc594",
+  "approved_fixtures": [
+    "listings-320", "listings-360", "listings-375", "listings-390",
+    "listings-414", "listings-430"
+  ],
+  "reason": "Restore mobile listing cards to the grid width; remove the 117% width and negative margin that clipped titles and CTAs."
+}

@@ -4210,8 +4210,8 @@ html body .categories-dropdown {
   }
 
   .all-page-listing-card{
-    width: 117% !important;
-    margin-right: -12%;
+    width: 100% !important;
+    margin-right: 0;
   }
   .all-page-listing-card .lc-cta{
     display: none;
