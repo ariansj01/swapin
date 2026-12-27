@@ -11066,3 +11066,24 @@ aside.home-sidebar,
   .all-listings-grid .lc-badge--group { background: #0369a1 !important; }
 }
 
+/* Home carousel photos are narrower than the full listings cards. Keep every
+   deal and promotion badge on the photo without horizontal badge scrolling. */
+@media (max-width: 1024px) {
+  .listings-scroll-card .listing-card--premium-horizontal .lc-badges-row {
+    left: 3px !important;
+    right: 3px !important;
+    width: auto !important;
+    max-width: calc(100% - 6px) !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 3px !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+  }
+  .listings-scroll-card .listing-card--premium-horizontal .lc-badge {
+    font-size: .75rem !important;
+    line-height: 1.2 !important;
+    padding: 2px 3px !important;
+  }
+}
+
