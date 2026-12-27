@@ -5,6 +5,7 @@ Browser POSTs are blocked. The application never receives test form submissions.
 import os
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 CSS = Path('src/css/main.css').read_text(encoding='utf-8')
@@ -22,6 +23,7 @@ def browser_options():
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **browser_options())
+    public_pages = {}
     for width in (320, 390, 768, 1440):
         page = browser.new_page(viewport={'width': width, 'height': 850}, service_workers='block')
         errors = []
@@ -32,13 +34,18 @@ with sync_playwright() as pw:
         def route(request):
             if request.request.method != 'GET':
                 return request.abort()
-            if request.request.is_navigation_request() and request.request.url.rstrip('/') == 'https://swaapin.ir':
-                response = request.fetch()
-                html = response.text()
-                if 'id="mobile-search-link"' not in html:
+            parsed = urlparse(request.request.url)
+            if request.request.is_navigation_request() and parsed.netloc == 'swaapin.ir' and parsed.path in ('/', '/iran'):
+                path = parsed.path
+                if path not in public_pages:
+                    response = request.fetch(timeout=30000)
+                    assert response.status == 200, (path, response.status)
+                    public_pages[path] = response.text()
+                html = public_pages[path]
+                if path == '/' and 'id="mobile-search-link"' not in html:
                     html = html.replace('<nav class="mobile-drawer__nav">',
                                         '<nav class="mobile-drawer__nav">' + SEARCH_LINK, 1)
-                return request.fulfill(response=response, body=html)
+                return request.fulfill(status=200, body=html, content_type='text/html; charset=utf-8')
             if '/src/css/main.css' in request.request.url:
                 css_hits.append(request.request.url)
                 return request.fulfill(body=CSS, content_type='text/css')
