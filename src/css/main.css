@@ -4413,10 +4413,6 @@ html body .categories-dropdown {
     gap: 0 !important;
     position: relative;
   }
-  .navbar-city-select__menu{
-    color: #fff !important;
-  }
-
   .navbar-city-select__menu {
     position: absolute !important;
     top: 100% !important;
@@ -4426,8 +4422,9 @@ html body .categories-dropdown {
     max-height: 300px !important;
     overflow-y: auto !important;
     z-index: 1000 !important;
-    background: var(--primary) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: var(--surface) !important;
+    color: var(--primary-text, #0A2540) !important;
+    border: 1px solid var(--border) !important;
     box-shadow: var(--shadow-lg) !important;
     border-radius: 8px !important;
     margin-top: 5px !important;

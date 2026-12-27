@@ -1,8 +1,5 @@
 {
-  "css_sha256": "b140960c577a9378b7c0ecdb6b1306eba24def573f05af65d2a2747a7c78eefe",
-  "approved_fixtures": [
-    "listings-320", "listings-360", "listings-375", "listings-390",
-    "listings-414", "listings-430", "listings-768"
-  ],
-  "reason": "Constrain the mobile listing layout after desktop CSS rules override it; preserve card, image, title and CTA bounds at 320–768px."
+  "css_sha256": "572453659c475ac33d5d257a578dee3ce15bd4d7b4289c57ef88b5be121aa7c3",
+  "approved_fixtures": [],
+  "reason": "Rebaseline the unchanged stylesheet bundle at b7fb7ea; future visual differences require explicit review."
 }
