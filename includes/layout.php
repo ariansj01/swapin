@@ -540,6 +540,7 @@ HTML;
   </div>
   <nav class="mobile-drawer__nav">
 HTML;
+    echo '<button type="button" class="mobile-drawer__link" id="mobile-search-link" aria-controls="search-modal" style="width:100%;min-height:44px;border:0;background:transparent;text-align:inherit;font:inherit;cursor:pointer"><i class="bi bi-search" aria-hidden="true"></i> جستجو در آگهی‌ها</button>';
     echo "<a href=\"{$url}/ai/chat\" class=\"mobile-drawer__link\"><i class=\"bi bi-chat-dots-fill\"></i> چت با دستیار AI</a>";
     echo "<a href=\"{$url}/ai-assistant\" class=\"mobile-drawer__link\"><i class=\"bi bi-info-circle-fill\"></i> دستیار هوشمند چیست؟</a>";
     echo "<div class=\"mobile-drawer__divider\"></div>";
@@ -586,10 +587,10 @@ function render_search_modal() {
     $contentPageNavLinks = content_page_nav_links_html();
     $searchValue = isset($_GET['q']) ? h($_GET['q']) : '';
     echo <<<HTML
-<div class="modal-overlay" id="search-modal">
+<div class="modal-overlay" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
   <div class="modal-box search-modal-box">
     <div class="modal-header">
-      <p style="margin:0;font-size:1.0625rem;font-weight:700;color:var(--text-primary)"><i class="bi bi-search"></i> جستجوی آگهی‌ها</p>
+      <p id="search-modal-title" style="margin:0;font-size:1.0625rem;font-weight:700;color:var(--text-primary)"><i class="bi bi-search"></i> جستجوی آگهی‌ها</p>
       <button type="button" class="modal-close" id="search-modal-close" aria-label="بستن">&times;</button>
     </div>
     <div class="modal-body search-modal-body">
