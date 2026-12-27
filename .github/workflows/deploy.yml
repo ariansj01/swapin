@@ -40,6 +40,7 @@ jobs:
           php tests/sitemap-inventory.php
           php tests/wp-local-errors.php
           python3 tests/seo_inventory_test.py
+          bash tools/pwa-asset-deploy-gate.sh pre
           bash tests/seo-destinations.sh
           bash tests/deploy-gates.sh
           bash tests/monitor-intake.sh
@@ -179,6 +180,7 @@ jobs:
             "$APP_DIR/tools/swaapin-production-guard.sh"
             bash tools/seo-production-check.sh
             bash scripts/check-seo-analytics.sh
+            bash tools/pwa-asset-deploy-gate.sh post
 
             echo
             echo "========================================"

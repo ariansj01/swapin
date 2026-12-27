@@ -3,7 +3,7 @@ importScripts('/sw-core.js');
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'swaapin-cache-ios-v1';
+  const CACHE_NAME = 'swaapin-cache-ios-v2';
   const EXTRA_PRECACHE = [
     '/src/js/pwa/pwa-ios.js',
     '/src/img/fav_icon/site-ios.webmanifest',
@@ -29,27 +29,12 @@ importScripts('/sw-core.js');
       if (self.SwaapinSWCore.isAdminRoute(url)) return false;
 
       if (req.mode === 'navigate') {
-        event.respondWith(
-          caches.match(req).then((cached) => {
-            const networkFetch = fetch(req)
-              .then((res) => {
-                if (res && res.status === 200) {
-                  const copy = res.clone();
-                  caches.open(cacheName).then((c) => c.put(req, copy)).catch(() => {});
-                }
-                return res;
-              })
-              .catch(() => cached || caches.match(self.SwaapinSWCore.OFFLINE_URL));
-            return cached || networkFetch;
-          })
-        );
+        event.respondWith(self.SwaapinSWCore.navigateResponse(req, cacheName));
         return true;
       }
 
       if (/\.(css|js|woff2?|ttf|eot|png|jpg|jpeg|gif|svg|webp|ico)$/i.test(url.pathname)) {
-        event.respondWith(
-          caches.match(req).then((cached) => cached || self.SwaapinSWCore.staticResponse(req, cacheName))
-        );
+        event.respondWith(self.SwaapinSWCore.staticResponse(req, cacheName));
         return true;
       }
 
