@@ -2474,17 +2474,22 @@ function initFilterModal() {
     modal.classList.add('open');
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
+    closeBtn.focus();
   }
 
   function closeModal() {
     modal.classList.remove('open');
     overlay.classList.remove('open');
     document.body.style.overflow = '';
+    if (modal.contains(document.activeElement)) openBtn.focus();
   }
 
   openBtn.addEventListener('click', openModal);
   closeBtn.addEventListener('click', closeModal);
   overlay.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
 }
 
 function initListingsLocationFilter() {

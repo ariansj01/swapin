@@ -7,6 +7,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 CSS = Path('src/css/main.css').read_text(encoding='utf-8')
+APP_JS = Path('src/js/app.js').read_text(encoding='utf-8')
 
 
 def browser_options():
@@ -28,6 +29,8 @@ with sync_playwright() as pw:
             if '/src/css/main.css' in request.request.url:
                 css_hits.append(request.request.url)
                 return request.fulfill(body=CSS, content_type='text/css')
+            if '/src/js/app.js' in request.request.url:
+                return request.fulfill(body=APP_JS, content_type='application/javascript')
             return request.continue_()
 
         page.route('**/*', route)
@@ -45,6 +48,15 @@ with sync_playwright() as pw:
             page.locator('#nav-hamburger-close').click()
             assert menu.get_attribute('inert') is not None
             assert toggle.get_attribute('aria-expanded') == 'false'
+
+            ai_toggle = page.locator('#mobile-ai-dropdown-btn')
+            ai_menu = page.locator('#mobile-ai-submenu')
+            ai_toggle.click()
+            assert ai_toggle.get_attribute('aria-expanded') == 'true'
+            assert ai_menu.evaluate('(e) => e.classList.contains("open")')
+            ai_toggle.click()
+            assert ai_toggle.get_attribute('aria-expanded') == 'false'
+            assert not ai_menu.evaluate('(e) => e.classList.contains("open")')
 
         city_button = page.locator('#city-select-btn')
         city_button.click()
@@ -72,7 +84,19 @@ with sync_playwright() as pw:
         page.locator('body').press('Escape')
         assert not story.is_visible()
 
+        page.goto('https://swaapin.ir/iran', wait_until='domcontentloaded', timeout=30000)
+        filter_open = page.locator('#open-filter-modal')
+        if filter_open.is_visible():
+            filter_open.click()
+            filter_panel = page.locator('#filter-modal')
+            assert filter_panel.evaluate('(e) => e.classList.contains("open")')
+            assert page.evaluate('document.body.style.overflow') == 'hidden'
+            page.locator('#close-filter-modal').press('Escape')
+            assert not filter_panel.evaluate('(e) => e.classList.contains("open")')
+            assert page.evaluate('document.body.style.overflow') == ''
+            assert filter_open.evaluate('(e) => document.activeElement === e')
+
         assert not errors, (width, errors)
-        print(f'PASS PWA menu, city, story at {width}px')
+        print(f'PASS PWA menu, AI menu, city, story, filters at {width}px')
         page.close()
     browser.close()
