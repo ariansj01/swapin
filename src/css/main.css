@@ -10943,6 +10943,23 @@ aside.home-sidebar,
     flex-direction: column !important;
     width: 100%;
   }
+  .all-listings-grid .listing-card--v2 .lc-badges-row {
+    top: 10px !important;
+    right: 10px !important;
+    left: 10px !important;
+    width: auto !important;
+    max-width: calc(100% - 20px) !important;
+    flex-wrap: wrap !important;
+    gap: 5px !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-badge {
+    font-size: .75rem !important;
+    line-height: 1.25 !important;
+    padding: 4px 7px !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-badge i { font-size: .72rem !important; }
   .all-listings-grid .listing-card--v2 .lc-fav-btn {
     top: auto !important;
     bottom: 12px !important;
@@ -10966,4 +10983,86 @@ aside.home-sidebar,
   }
 }
 
+
+/* A narrow side-by-side photo leaves too little room for deal and promotion
+   badges. Give public result cards a full-width photo and keep every badge
+   readable on the photo without a hidden horizontal badge track. */
+@media (max-width: 768px) {
+  .all-listings-grid .listing-card--v2 {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-media-wrapper {
+    display: block !important;
+    width: 100% !important;
+    height: clamp(180px, 52vw, 230px) !important;
+    min-height: clamp(180px, 52vw, 230px) !important;
+    max-height: clamp(180px, 52vw, 230px) !important;
+    flex: none !important;
+    transform: none !important;
+  }
+  .all-listings-grid .listing-card--v2 .listing-card__media-img,
+  .all-listings-grid .listing-card--v2 .listing-card__media-placeholder {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: 100% !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-content {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px 14px;
+  }
+  .all-listings-grid .listing-card--v2 .lc-badges-row {
+    top: 10px !important;
+    right: 10px !important;
+    left: 10px !important;
+    max-width: calc(100% - 20px) !important;
+    width: auto !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    overflow: visible !important;
+    scroll-snap-type: none !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-badge {
+    font-size: .75rem !important;
+    line-height: 1.25 !important;
+    padding: 4px 7px !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-badge i {
+    font-size: .72rem !important;
+  }
+  .all-listings-grid .listing-card--v2 .lc-fav-btn {
+    top: auto !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    width: 40px !important;
+    height: 40px !important;
+  }
+}
+
+/* Solid badge surfaces keep the existing semantic colors legible over both
+   light and dark product photos. Only public result cards are affected. */
+@media (max-width: 1376px) {
+  .all-listings-grid .lc-badge--deal { background: #fff !important; }
+  .all-listings-grid .lc-badge--deal-swap,
+  .all-listings-grid .lc-badge--deal-both { background: #071a33 !important; }
+  .all-listings-grid .lc-badge--deal-sell { background: #c2410c !important; }
+  .all-listings-grid .lc-badge--promo { background: #fff5d1 !important; }
+  .all-listings-grid .lc-badge--promo.listing-promo-badge--vip {
+    background: #6d28d9 !important;
+  }
+  .all-listings-grid .lc-badge--promo.listing-promo-badge--featured {
+    background: #fbbf24 !important;
+  }
+  .all-listings-grid .lc-badge--promo.listing-promo-badge--bumped {
+    background: #047857 !important;
+  }
+  .all-listings-grid .lc-badge--group { background: #0369a1 !important; }
+}
 

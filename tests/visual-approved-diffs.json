@@ -1,5 +1,5 @@
 {
-  "css_sha256": "eac9d0d0a659c0a8775c85b2ac1f9c3de68b5f862d916b3b432d8f1cd1d8164e",
+  "css_sha256": "d888096a89894b7aed3479b9e304bebe572ccc81c9ac166bf439492b1d67725c",
   "fixture_sha256": "fdb2b65c933c51f179c13c640b093451cdcd39ae0319160f5a53722bd1ecd2ea",
   "approved_fixtures": [
     "listings-320",
@@ -80,5 +80,5 @@
     "navigation-430",
     "navigation-768"
   ],
-  "reason": "Reviewed fixed-fixture base/candidate/diff screenshots for the prior approved layouts plus mobile price containment, full-width tablet listing images and badges, login phone and OTP at narrow and desktop widths, and visible active bottom navigation. The approval is bound to this exact CSS digest."
+  "reason": "Reviewed the new listing-card candidate at 320, 390, 768, 1024 and 1280px: full-width mobile photos, wrapped badges without horizontal clipping, prices below images, and unchanged desktop layout. Badge surfaces use the existing semantic colors at opaque contrast of at least 4.5:1 over product photos. Prior approved login, OTP and navigation styles are unchanged by this scoped follow-up. Approval is bound to this exact CSS and fixture digest."
 }

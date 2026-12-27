@@ -12,7 +12,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 PRICES = ('۸٬۴۰۰٬۰۰۰ تومان', '۱۴۵٬۰۰۰٬۰۰۰ تومان',
           '۱۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان', '۸٬۴۰۰٬۰۰۰٬۰۰۰ تومان',
           '۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان')
-WIDTHS = (320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440)
+WIDTHS = (320, 360, 375, 390, 414, 430, 667, 768, 1024, 1280, 1440)
 UA = ('Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36')
 
@@ -29,7 +29,20 @@ def metrics(page):
       const badgesInsideImage=badgeRows.every(row=>{
         const badge=row.getBoundingClientRect();
         const media=row.closest('.lc-media-wrapper').getBoundingClientRect();
-        return badge.left>=media.left-1 && badge.right<=media.right+1 && badge.top>=media.top-1;
+        return badge.left>=media.left-1 && badge.right<=media.right+1 &&
+          badge.top>=media.top-1 && badge.bottom<=media.bottom+1 &&
+          row.scrollWidth<=row.clientWidth+1 && [...row.querySelectorAll('.lc-badge')].every(item=>{
+            const box=item.getBoundingClientRect();
+            return box.left>=badge.left-1 && box.right<=badge.right+1 &&
+              box.top>=badge.top-1 && box.bottom<=badge.bottom+1 &&
+              parseFloat(getComputedStyle(item).fontSize)>=12;
+          });
+      });
+      const badgeFavClear=badgeRows.every(row=>{
+        const fav=row.closest('.lc-media-wrapper').querySelector('.lc-fav-btn');
+        if (!fav) return true;
+        const a=row.getBoundingClientRect(),b=fav.getBoundingClientRect();
+        return a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top;
       });
       const items=nav ? [...nav.querySelectorAll(':scope > a, :scope > div > button')]
         .map(e=>{const b=e.getBoundingClientRect(),s=getComputedStyle(e);
@@ -40,7 +53,7 @@ def metrics(page):
         amount:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
         media:{top:m.top,bottom:m.bottom},image:{top:i.top,bottom:i.bottom},
         overflow:document.documentElement.scrollWidth>innerWidth+1,
-        badgeCount:badgeRows.length,badgesInsideImage,items};
+        badgeCount:badgeRows.length,badgesInsideImage,badgeFavClear,items};
     }''')
 
 
@@ -48,7 +61,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **({'channel': os.environ['VISUAL_BROWSER_CHANNEL']} if os.environ.get('VISUAL_BROWSER_CHANNEL') else {}))
     for width in WIDTHS:
         mobile = width <= 768
-        context = browser.new_context(viewport={'width': width, 'height': 844},
+        context = browser.new_context(viewport={'width': width, 'height': 375 if width == 667 else 844},
             user_agent=UA if mobile else None, is_mobile=mobile, has_touch=mobile,
             locale='fa-IR', service_workers='block', reduced_motion='reduce')
         page = context.new_page()
@@ -76,7 +89,8 @@ with sync_playwright() as pw:
                 assert not g['overflow'], (width, price, g)
                 if 992 <= width <= 1376:
                     assert g['card']['width'] >= 220, (width,price,g)
-                    assert g['badgeCount'] and g['badgesInsideImage'], (width,price,g)
+                if width <= 1376:
+                    assert g['badgeCount'] and g['badgesInsideImage'] and g['badgeFavClear'], (width,price,g)
                 assert g['price']['left'] >= g['card']['left'] - 1 and g['price']['right'] <= g['card']['right'] + 1, (width,price,g)
                 assert g['amount']['left'] >= g['price']['left'] - 1 and g['amount']['right'] <= g['price']['right'] + 1, (width,price,g)
                 assert g['image']['bottom'] <= g['media']['bottom'] + 1, (width,price,g)
@@ -85,6 +99,22 @@ with sync_playwright() as pw:
         if width in (390, 1024):
             card.locator('.lc-value-amount').evaluate('(e,v)=>e.textContent=v', PRICES[-1])
             page.screenshot(path=str(OUT/f'listing-price-{width}.png'))
+        if width in (320, 390):
+            badge_rich = page.locator('.all-listings-grid .listing-card--v2').filter(
+                has=page.locator('.lc-badges-row .lc-badge--promo')).first
+            badge_rich.scroll_into_view_if_needed()
+            badge_rich.screenshot(path=str(OUT/f'listing-badges-{width}.png'))
+        if width <= 768:
+            card.locator('.lc-badges-row').evaluate('''row => {
+              for (const label of ['ویژه', 'VIP', 'مبادله چندنفره', 'پیشنهاد ویژه']) {
+                const badge=document.createElement('span');
+                badge.className='lc-badge lc-badge--promo';
+                badge.textContent=label;
+                row.appendChild(badge);
+              }
+            }''')
+            fixture = metrics(page)
+            assert fixture['badgesInsideImage'] and fixture['badgeFavClear'], (width, fixture)
         card.locator('.lc-title').evaluate('(e,v)=>e.textContent=v', original_title)
         if width <= 768:
             items = page.locator('.mobile-bottom-nav > a, .mobile-bottom-nav > div > button')
