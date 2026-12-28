@@ -293,7 +293,7 @@ function aick_generate_server(string $categoryName, array $titles): ?array {
     if (!ai_is_configured() || !$titles) {
         return null;
     }
-    $result = ai_chat_completion(aick_build_messages($categoryName, $titles), 0.4);
+    $result = ai_chat_completion(aick_build_messages($categoryName, $titles), 0.4, false, 'کلیدواژه دسته‌بندی');
     if (empty($result['parsed']) || !is_array($result['parsed'])) {
         return null;
     }

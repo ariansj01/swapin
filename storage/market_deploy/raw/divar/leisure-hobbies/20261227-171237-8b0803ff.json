@@ -1,0 +1,513 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "leisure-hobbies",
+    "run_id": "8b0803ff-b4e4-41a1-b9ca-9c74200bcba9",
+    "fetched_at": "2026-12-27T17:12:37+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waxwyn_x",
+            "adId": "waxwyn_x",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 650000,
+            "title": "بلیط استخر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_eIv0NRQN6wDI_sMSdVtAg\/6fc5dc3b-f5e5-4180-b048-496a11c142d1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "شاهین",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:20:09Z",
+            "location": {
+                "lat": 35.763272749019,
+                "lng": 51.316599269327
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.753488Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxwyn_x",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "10عدد بلیط استخر آریا جنت آباد مرکزی هرعدد 650.000تومان اعتبار تا 1اسفند1405",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/-EQivlIz38yd8aOUqu5l3w\/6fc5dc3b-f5e5-4180-b048-496a11c142d1.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxwyZbB",
+            "adId": "waxwyZbB",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 9000000,
+            "title": "بلیط استخر زیتون شهرک غرب",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/75Z4h4xWdN3j5NvUgNjANQ\/234274ca-1e28-4f0b-b511-89bcf4d9a8b1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "درختی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:19:12Z",
+            "location": {
+                "lat": 35.769495191057,
+                "lng": 51.354717883586
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.756230Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxwyZbB",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "بلیط استخر زیتون\nشهرک غرب خیابان درختی\n\n14 جلسه 9 میلیون تومان",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۴۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/dksa9ic22SIIGTYFe-WYEg\/234274ca-1e28-4f0b-b511-89bcf4d9a8b1.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxoyl0M",
+            "adId": "waxoyl0M",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1600000,
+            "title": "بلیط استخر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VFvV6kRHL0mssUemBFAgAw\/dcf4eb83-42dc-41ab-a703-c4dc32a9a937.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "شهرک فرهنگیان",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:11:31Z",
+            "location": {
+                "lat": 35.713180608362215,
+                "lng": 51.275137678972555
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.758823Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxoyl0M",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "بلیط استخر زیتون شهرک غرب بلوار فرحزادی\nزیر قیمت خود بلیط اعتبار تا پایان سال\n۲ عدد دونه ایی ۸۰۰",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/keOk2pLvIG619pczLy0NFA\/dcf4eb83-42dc-41ab-a703-c4dc32a9a937.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxYCJiE",
+            "adId": "waxYCJiE",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 480000,
+            "title": "بلیط استخر امیرکبیر جردن",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rVNYBk6Tgu77XWm0T2pUAA\/51609f70-34d2-4e8d-b081-8125fa865916.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "امانیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T14:52:31Z",
+            "location": {
+                "lat": 35.787542724046,
+                "lng": 51.415914026801
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T14:52:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.760917Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxYCJiE",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "تعد 1000عدد بلیط موجود هست",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۲۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/WRfVTLpGefCp1sLdRDC5aw\/51609f70-34d2-4e8d-b081-8125fa865916.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxwxyW1",
+            "adId": "waxwxyW1",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5400000,
+            "title": "کارت استخر قیمت مناسب",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Rt33w1F1yqVDCIbK6W1iNg\/4f19de8b-fbf1-4e50-a97b-24c973c460de.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "میرداماد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T14:14:22Z",
+            "location": {
+                "lat": 35.75320409277351,
+                "lng": 51.44868205776351
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T14:14:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.762916Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxwxyW1",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "با سلام\nکارت ۱۸ جلسه‌ای استخر بدون محدودیت استفاده با تخفیف ۵۰ درصدی جلسه‌ای ۳۰۰ تومان.\nبلیط مجموعه هر‌ جلسه بدون تخفیف ۶۰۰ هزارتومان است.\nاستخر مفتح. استخر، سونا، جکوزی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۷:۴۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ecHE6xRN3umWwwBkneq_-Q\/4f19de8b-fbf1-4e50-a97b-24c973c460de.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waw0v3Ax",
+            "adId": "waw0v3Ax",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1100000,
+            "title": "بلیط اُپارک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rT4NlAOResXggZNppL79Yg\/161f01ff-6198-4fd0-9377-5ada5f05c917.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "فلاح",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T12:00:39Z",
+            "location": {
+                "lat": 35.657456816643,
+                "lng": 51.362595949293
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T12:00:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.764624Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waw0v3Ax",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "بلیط اوپارک مخصوص تمامی روزهای هفته حتی ایام تعطیل می‌باشد.\n\nتعداد بلیط ۴ عدد\n\nقیمت واقعی بلیط: ۱,۳۹۰,۰۰۰\n\nاما بلیط‌ها با تخفیف تقدیم می‌گردد.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۵:۳۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/4OLfgH1x5zLLfksIhQ_8yw\/161f01ff-6198-4fd0-9377-5ada5f05c917.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wawUeKZQ",
+            "adId": "wawUeKZQ",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 12000000,
+            "title": "کارت استخر بولینگ عبدو",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ldmGDB5m-kKZjgYNtfmSrw\/3693f3e1-6868-4274-9d43-6d5571a560cb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IPujFTOEulbhQcXkGP-w2Q\/e0b9deb8-188f-4acc-ac22-32bc4bb0d6d8.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "قیطریه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T10:15:15Z",
+            "location": {
+                "lat": 35.78499961828,
+                "lng": 51.436113313683
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T10:15:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.766335Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wawUeKZQ",
+            "attributes": [],
+            "imageCount": 2,
+            "description": "کارت استخر 18 جلسه سانس آزاد تاریخ انقضا تا آخر سال قیمت عالی\nقیمت آزاد این بلیط جلسه ای 900000 تومان میباشد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۳:۴۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/K79cXQ0OYdVLHRSSM7q6vg\/3693f3e1-6868-4274-9d43-6d5571a560cb.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wawUrxsM",
+            "adId": "wawUrxsM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7000000,
+            "title": "بلیط استخر شیرودی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Xa0s2TvHiDLb2h9zRuUUcg\/0287a0a3-9d64-47b3-8bf6-b6c6ecf306c6.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "امانیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T06:53:09Z",
+            "location": {
+                "lat": 35.776284139669,
+                "lng": 51.414371347453
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T06:53:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.768013Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wawUrxsM",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "20 جلسه بلیط استخر شیرودی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۰:۲۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/aLDmXoWQx7cOt4jehWM7mg\/0287a0a3-9d64-47b3-8bf6-b6c6ecf306c6.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wanYbyTa",
+            "adId": "wanYbyTa",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7500000,
+            "title": "بلیط استخر شهید کشوری",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qKe3_4c4TwzGLiXoiXb9vg\/9c102b26-eec6-4a23-96ab-12e56f33e128.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "گاندی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T04:30:27Z",
+            "location": {
+                "lat": 35.74075813257993,
+                "lng": 51.41943191125254
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T04:30:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.770038Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wanYbyTa",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "کارت استخر ده جلسه ای با اعتبار یکساله\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۰۸:۰۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/2vyJRZ9A2QGt5GKj-NuoAA\/9c102b26-eec6-4a23-96ab-12e56f33e128.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wawcYQsH",
+            "adId": "wawcYQsH",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 500000,
+            "title": "بلیط ویژه مجموعه ورزشی آریا شاهین شمالی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OwU9R0ZNQ-rV-mI1EOQluA\/39da8111-b5c9-44a0-9f10-b0471ae9ce08.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "جنت‌آباد مرکزی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T03:34:31Z",
+            "location": {
+                "lat": 35.759469613527,
+                "lng": 51.310730384279
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T03:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:24.771753Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wawcYQsH",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "بلیط ویژه مجموعه ورزشی آریا شاهین شمالی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۰۷:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/0SEPT-b5wzP-MRluMnRbjA\/39da8111-b5c9-44a0-9f10-b0471ae9ce08.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

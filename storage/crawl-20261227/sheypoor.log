@@ -1,0 +1,100 @@
+﻿اکتور: sheypoor-scraper   |   پایه: https://barchin.net/api
+حالت: اجرای واقعی (مصرف کردیت)
+────────────────────────────────────────────────────────────────
+
+▶ دسته: mobile-phones
+  ورودی: {"category":"mobile-tablet","maxItems":30,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=533  base_credits=8  page_budget=35  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 43)
+    - residential: 15 کردیت/صفحه (رزرو 533)
+  اجرا در حال انجام...
+  ✓ انجام شد → 30 ردیف | کردیت مصرف‌شده: 39 | فایل: storage/crawl-20261227/sheypoor/mobile-phones/20261227-170231-e0f81b48.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: cars
+  ورودی: {"category":"vehicles","maxItems":30,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=533  base_credits=8  page_budget=35  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 43)
+    - residential: 15 کردیت/صفحه (رزرو 533)
+  اجرا در حال انجام...
+  ✓ انجام شد → 30 ردیف | کردیت مصرف‌شده: 40 | فایل: storage/crawl-20261227/sheypoor/cars/20261227-170303-bebf2edc.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: real-estate
+  ورودی: {"category":"real-estate","maxItems":30,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=533  base_credits=8  page_budget=35  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 43)
+    - residential: 15 کردیت/صفحه (رزرو 533)
+  اجرا در حال انجام...
+  ✓ انجام شد → 30 ردیف | کردیت مصرف‌شده: 40 | فایل: storage/crawl-20261227/sheypoor/real-estate/20261227-170335-47add42b.json
+
+────────────────────────────────────────────────────────────────
+خلاصه‌ی اجرا:
+  - mobile-phones: 30 ردیف در 1 دور | کردیت 39
+  - cars: 30 ردیف در 1 دور | کردیت 40
+  - real-estate: 30 ردیف در 1 دور | کردیت 40
+اکتور: sheypoor-scraper   |   پایه: https://barchin.net/api
+حالت: اجرای واقعی (مصرف کردیت)
+────────────────────────────────────────────────────────────────
+
+▶ دسته: electronics
+  ورودی: {"category":"electronics","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=218  base_credits=8  page_budget=14  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 22)
+    - residential: 15 کردیت/صفحه (رزرو 218)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 21 | فایل: storage/crawl-20261227/sheypoor/electronics/20261227-170342-b60509c3.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: home-kitchen
+  ورودی: {"category":"home","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=218  base_credits=8  page_budget=14  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 22)
+    - residential: 15 کردیت/صفحه (رزرو 218)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 21 | فایل: storage/crawl-20261227/sheypoor/home-kitchen/20261227-170408-39f0ac7c.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: personal-items
+  ورودی: {"category":"personal-stuff","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=218  base_credits=8  page_budget=14  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 22)
+    - residential: 15 کردیت/صفحه (رزرو 218)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 20 | فایل: storage/crawl-20261227/sheypoor/personal-items/20261227-170435-553be0be.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: leisure-hobbies
+  ورودی: {"category":"sports-games-hobbies","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=218  base_credits=8  page_budget=14  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 22)
+    - residential: 15 کردیت/صفحه (رزرو 218)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 21 | فایل: storage/crawl-20261227/sheypoor/leisure-hobbies/20261227-170501-f6d3d5f1.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: tools-equipment
+  ورودی: {"category":"industrial-commercial","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=218  base_credits=8  page_budget=14  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 22)
+    - residential: 15 کردیت/صفحه (رزرو 218)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 21 | فایل: storage/crawl-20261227/sheypoor/tools-equipment/20261227-170527-edd4c361.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: jobs-services
+  ورودی: {"category":"services","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=218  base_credits=8  page_budget=14  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 22)
+    - residential: 15 کردیت/صفحه (رزرو 218)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 21 | فایل: storage/crawl-20261227/sheypoor/jobs-services/20261227-170554-4655c9ac.json
+
+────────────────────────────────────────────────────────────────
+خلاصه‌ی اجرا:
+  - electronics: 10 ردیف در 1 دور | کردیت 21
+  - home-kitchen: 10 ردیف در 1 دور | کردیت 21
+  - personal-items: 10 ردیف در 1 دور | کردیت 20
+  - leisure-hobbies: 10 ردیف در 1 دور | کردیت 21
+  - tools-equipment: 10 ردیف در 1 دور | کردیت 21
+  - jobs-services: 10 ردیف در 1 دور | کردیت 21

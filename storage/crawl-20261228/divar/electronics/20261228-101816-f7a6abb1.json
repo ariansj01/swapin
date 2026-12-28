@@ -1,0 +1,640 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "electronics",
+    "run_id": "f7a6abb1-5627-42fd-bc3a-e006b4ff592c",
+    "fetched_at": "2026-12-28T10:18:16+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waw0owvM",
+            "adId": "waw0owvM",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 35000000,
+            "title": "نوت 10 پرو سالم سالم",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/b1acad31-258e-4fa7-8451-8eb580a16853.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hQWGOSTZ-gbwD9FKRk5wjQ\/8c7b3281-822f-4247-a779-cc018b940f6a.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:17:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi redmi note 10 pro"
+                ],
+                "slug": null,
+                "nameFa": "xiaomi redmi note 10 pro"
+            },
+            "currency": "IRT",
+            "district": "کرج نو",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:54Z",
+            "location": {
+                "lat": 35.831156878164,
+                "lng": 50.943274618467
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T04:02:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.790946Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waw0owvM",
+            "attributes": {
+                "رنگ": "سایر",
+                "وضعیت": "کارکرده",
+                "مقدار رم": "۶ گیگابایت",
+                "برند و مدل": "شیائومی Redmi Note 10 Pro",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۱۰۰ درصد",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 2,
+            "description": "گوشی نوت 10 پرو شیائومی فوق العاده سالم گوشی دومم بوده کم استفاده شده، 128 رام 6،کارتن انتقال مالکیت در لحظه، بدون هیچ تعمیری، از اول دست خودم بوده فروش به علت پول لازمی، تخفیف جزئی پای معامله، گوشی برای فروش در نظراباد میباشد، در حد امکان تماس بگیرید، با تشگر\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۰۷:۳۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/H9I2kSnKykikgw0A5ek7QA\/8c7b3281-822f-4247-a779-cc018b940f6a.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wanM_M6d",
+            "adId": "wanM_M6d",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 90000000,
+            "title": "iPhone Xs max",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LDKaw_C_6N9XYMZ1m0H-tA\/1794d2d9-21ae-4a6a-ba12-be293b1f022c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/MFwO-5Gs4nm_U6ZHl0m6CQ\/93a34ae3-f0eb-4eba-929f-fa8be47a3358.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6e8fVcYtoWIiQ6LASVDR2w\/b71191e4-07e5-49fc-ba79-5a53ddf99913.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lZronkSjraYNqNv5CRcqNA\/d056cb5a-5514-44d4-bbd9-72859cd8db59.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/GYGOQwIx8LsJt-8Lym5DIA\/32451eb9-9a05-4658-8d42-1b7c7638b079.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vUc9hTyatTJw9KzQ3suBhg\/b60e55c6-7e93-497b-afd1-17e5e97e28b8.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:17:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone xs max"
+                ],
+                "slug": null,
+                "nameFa": "apple iphone xs max"
+            },
+            "currency": "IRT",
+            "district": "اصفهانی‌ها",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:50Z",
+            "location": {
+                "lat": 35.81668340608,
+                "lng": 50.997313088277
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-20T15:26:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.792563Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wanM_M6d",
+            "attributes": {
+                "رنگ": "طلایی",
+                "وضعیت": "در حد نو",
+                "فروش قسطی": "بله",
+                "برند و مدل": "اپل iPhone XS Max",
+                "اصالت برند": "اصل",
+                "سلامت باتری": "۷۳ درصد",
+                "حافظهٔ داخلی": "۶۴ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 6,
+            "description": "سلام عرض ادب و احترام\nیک دستگاه آیفون XS Maxرنگ گلد،با طراحی شیک و جذاب اپل ✨\nPart number:A\/A\nBattery:73\nصفحه نمایش بزرگ،ظاهر لوکس و طراحی کلاسیک،انتخابی جذاب برای طرفداران آیفون های سری XS Max\nزیر قیمت بازار با خیال راحت خرید کنید\nجهت استعلام قیمت و اطلاعات بیشتر تماس بگیرید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ آذر ۱۴۰۵، ۱۸:۵۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/xhve-rrSaEuHhWzW7f0TGw\/1794d2d9-21ae-4a6a-ba12-be293b1f022c.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wanYvJgN",
+            "adId": "wanYvJgN",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 90000000,
+            "title": "iPhone XS Max",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hh4P4J1P0UwBMFlcFrhPKQ\/02aad75a-e18c-431e-8086-ac5e6896caee.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:17:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone xs max"
+                ],
+                "slug": null,
+                "nameFa": "apple iphone xs max"
+            },
+            "currency": "IRT",
+            "district": "اصفهانی‌ها",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:22Z",
+            "location": {
+                "lat": 35.81668340608,
+                "lng": 50.997313088277
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-20T15:37:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.794073Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wanYvJgN",
+            "attributes": {
+                "رنگ": "طلایی",
+                "وضعیت": "در حد نو",
+                "فروش قسطی": "بله",
+                "برند و مدل": "اپل iPhone XS Max",
+                "اصالت برند": "اصل",
+                "سلامت باتری": "۷۶ درصد",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 1
+            },
+            "imageCount": 1,
+            "description": "سلام عرض ادب و احترام\nزیبایی کلاسیک اپل ،هنوز هم طرفدار های خودش داره!\nرنگ:Gold\nBattery:76\nGB:256\nPart number:LL\/A\nطراحی چشم نواز،نمایشگر بزرگ و خوش دست،با همون جذابیت همیشگی آیفون✨\nبرای اطلاع از قیمت و شرایط خرید تماس بگیرید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ آذر ۱۴۰۵، ۱۹:۰۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/8GfYkGJ7O_t1lwYTKEv_YA\/02aad75a-e18c-431e-8086-ac5e6896caee.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waygy3ks",
+            "adId": "waygy3ks",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 38000000,
+            "title": "asus ایسوز",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ol1CiFoeMKjNMIUqPTJZxg\/c4703437-b94e-4e8d-822e-3859001902a2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/C0hx3ISym4KpUo4-tJY1_g\/6072bc60-95b5-436b-8cea-cf7217cb6b67.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PABfBospA80CtczQ5oTuyA\/dcd929f1-26d8-4cfc-9c7a-b7b5cbb32294.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OXQVK1qn5ieHPjwkoPPSYg\/f6253ece-2fcb-4a04-aae0-d2cbd63a67d1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4N51t6t7PNcaAwMbcYYQkQ\/290331cc-9ffc-4726-99d0-0b49d086637e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bLLZcf_cTz9FHu_nQypsPw\/8e56cdf8-8187-4447-9971-a51aeb6c4f09.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KXiWV7_Kw1r-ho-FZpFKaQ\/5ea4ad35-079a-4c8a-93ae-82b2b1cb1439.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VHgUnNS_OtqYBgaconC9CA\/0326156c-1ed0-4a37-a9dc-b21f9c8dc974.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/sHQfC8ECHvmg0k9jhtjvOQ\/6afb759e-f02c-4a34-82f7-3a9f0b31ced5.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "رایانه همراه"
+                ],
+                "slug": null,
+                "nameFa": "رایانه همراه"
+            },
+            "currency": "IRT",
+            "district": "شریعتی جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:12Z",
+            "location": {
+                "lat": 31.305993091846894,
+                "lng": 48.67014223997965
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:17:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.795368Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waygy3ks",
+            "attributes": {
+                "رنگ": "سفید",
+                "برند": "Asus - ایسوس",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۸ گیگابایت",
+                "پردازنده": "Core i5",
+                "سیستم عامل": "Windows 10",
+                "حافظه داخلی": "یک ترابایت"
+            },
+            "imageCount": 9,
+            "description": "لبتاپ مدل ایسوز.سفید رنگ\nتمیز نگهداری شده.با وسایل\nرم ۸\nهارد ۱ ترابایت\nگرافیک مجزا جیفورس\ncpu core i5 5200U\nویندوز و افیس و بقیه برنامه ها روش نصب هست",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/6egESv4mICMzMYmuL7eGnQ\/c4703437-b94e-4e8d-822e-3859001902a2.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waFcYXQ3",
+            "adId": "waFcYXQ3",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 260000000,
+            "title": "iPhone 16 normal",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ayz1-YdezKkhTOoQF61TPw\/3a183d3e-0995-4854-aec4-cfc26d469b22.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2hu3rXJNx3XWy7SfS6z-EA\/0e999799-2d38-447a-8806-ee7568853ade.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/U2KBnIGqitX8fkedVz_07A\/daeeacb6-67e8-419f-a61f-e759af2557f4.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:17:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 16"
+                ],
+                "slug": null,
+                "nameFa": "apple iphone 16"
+            },
+            "currency": "IRT",
+            "district": "اصفهانی‌ها",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:11Z",
+            "location": {
+                "lat": 35.816549048451,
+                "lng": 50.99740346511
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-24T12:51:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.797180Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waFcYXQ3",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "مطرح نیست",
+                "فروش قسطی": "بله",
+                "برند و مدل": "اپل iPhone 16",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۸۹ درصد",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 3,
+            "description": "عرض ادب و احترام\nیک دستگاه\niPhone 16 normal black\nBattery 89%\nدستگاه بدون نقطه بدون خط میباشد\nزیر قیمت بازار\nبا خیال راحت از فروشگاه خرید کنید\nبا فاکتور رسمی و یک هفته مهلت تست\nبه علت نوسانات بازار بابت استعلام دقیق قیمت تماس بگیرید\nحجم پیام ها بالاس از شکیبایی شما متشکریم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ آذر ۱۴۰۵، ۱۶:۲۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/XOqKDi0xSmRXHKMn_XwJew\/3a183d3e-0995-4854-aec4-cfc26d469b22.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wajApjZH",
+            "adId": "wajApjZH",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 300000,
+            "title": "Ps4 Ps5 Crash Team Racing فروش و نصب بازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/cpcTVqlLR132hIMvPbBwnw\/bbd24ef0-c511-4941-b822-41b9975d80be.jpg.jpg"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:17:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "جهان‌شهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:11Z",
+            "location": {
+                "lat": 35.827583,
+                "lng": 50.978508
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-17T07:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.798189Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wajApjZH",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع کالا": "اکانت"
+            },
+            "imageCount": 1,
+            "description": "⭕️اکانت قانونی⭕️\nخریداری با گیفت کارت قانونی\n♨️♨️ آپدیت بازی وکنسول رایگان است\n✅اکانت های ایمیل اصلی Ps4 & Ps5\n✅ با 5 سال سابقه و پشتیبانی\n\nCrash Team Racing Nitro-Fueled\n=====================================\n\n✔️ظرفیت اول:\n✔️ظرفیت دوم:\n✔️ظرفیت سوم:\n\nRegion 1 [USA]\n\n=====================================\n\nگارانتی دائم، پشتیبانی 24 ساعته\nقابلیت فروش مجدد\nتحویل فوری",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ آذر ۱۴۰۵، ۱۱:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/s28BcVVWy2UreMG11NCDBg\/bbd24ef0-c511-4941-b822-41b9975d80be.jpg.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wajIJGLK",
+            "adId": "wajIJGLK",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 500000,
+            "title": "فروش و نصب بازی God War Ps5 Ps4",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/GyykQ9C7UsOaYTCBcWBdnA\/c1030309-d425-4191-b478-1ef1657278f5.jpg.jpg"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:17:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "جهان‌شهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:05Z",
+            "location": {
+                "lat": 35.827583,
+                "lng": 50.978508
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-17T07:41:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.799329Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wajIJGLK",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع کالا": "بازی"
+            },
+            "imageCount": 1,
+            "description": "✅نصب و فروش تضمینی اکانت و بازی گاد آف وار راگناروک\n\n===========================\nPS5\nظرفیت یک آفلاین\nظرفیت دو آنلاین و آفلاین\nظرفیت سه آنلاین\n\nPS4\nظرفیت یک آفلاین\nظرفیت دو آنلاین و آفلاین\nظرفیت سه آنلاین\n\nحدود سه سال بعد از پخش شدن خاکستر فِی، همسر کریتوس در قله‌ی بلندترین کوه ۹ قلمرو نورس، گاد آو وار رگناروک آغاز می‌شود. خدای جنگ سابق یونان و پسر او آترئوس درحالی‌که فیمبل‌وینتر از راه رسیده است، در میدگاردِ پوشیده از برف مشغول مخفی شدن، شکار و تمرین هستند.\nاین‌جا نقطه‌ی شروع تازه‌ترین فصل از داستان خدای جنگ است.\n\n============================\nنصب بازی با مقطوع ترین قیمت\n☑️دارای ۵ سال سابقه در زمینه فروش و نصب بازی\n☑️آرشیو تکمیل بازی های پلی ۵ و پلی ۴\nآپدیت کنسول و بازی رایگان است ، با خیال راحت به روز ترین بازی هارو بازی کنید و لذت ببرید!!\n✅تحویل فوری\n\nادرس مغازه : میدان سپاه ، نرسیده به بلوار جمهوری ، جنب بانک سامان ، تایتان گیم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ آذر ۱۴۰۵، ۱۱:۱۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hmL9Mp-uMIDZ__upo1oAig\/c1030309-d425-4191-b478-1ef1657278f5.jpg.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gawxqnML",
+            "adId": "gawxqnML",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 50000000,
+            "title": "گوشی مورد نظرتو\/قسطی بخر\/بدون پیش پرداخت\/",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_Hf4VNoF6dSciiLP9Uq0IQ\/292cec77-0e5e-4667-bbdb-b97370b5e6b0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/R7RnCFgOOw9tcWqo6jATLQ\/4d9b7c3b-f211-473e-9b10-0c47877c45f2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kdG_DCa4YeNb4F_eSRrwNA\/741e18dc-86c1-455c-94d5-c2d27331a5ce.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LzTB2JjN8owxsroSOjvUrw\/0b2af16b-1dfd-4a72-be23-b7139ab3b356.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/M8J_Zcf6N2nnyhte05O-GQ\/98c13aae-641a-4b4c-b1da-2aa41247ba75.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8OWn13tH05kO3bx5w4RuNQ\/3576879c-4539-40f2-a038-dbd9ce8e3d50.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/G1v0WT2GMS18fOoTOWu5-w\/f9eb0ea9-d2bc-466a-ab45-a7986af20853.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HAn6cl_w5JEuLHkatx1gSg\/dc8a1c0d-7aad-417b-be0c-11bedadb118f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LYQEKjK49bkbO0McfrdkjQ\/61a77d75-2ba6-4c12-8c7a-9a2a85cf526b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:17:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "others"
+                ],
+                "slug": null,
+                "nameFa": "others"
+            },
+            "currency": "IRT",
+            "district": "کوثر (ذاکری)",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:17:04Z",
+            "location": {
+                "lat": 38.092644690938,
+                "lng": 46.305978038556
+            },
+            "platform": "divar",
+            "postedAt": "2026-08-03T15:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.801300Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gawxqnML",
+            "attributes": {
+                "رنگ": "سایر",
+                "وضعیت": "نو",
+                "گارانتی": "دارد",
+                "مقدار رم": "۸ گیگابایت",
+                "فروش قسطی": "بله",
+                "برند و مدل": "سایر",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 9,
+            "description": "� فروشگاه معتبر\nهایپرکالای شهر\/شهرموبایل\/شهرلوازم خانگی\n| اقساط واقعی بدون پیش‌پرداخت\n«تعداد گوشی‌های اقساطی محدود است – اولویت با مشتریان حضوری»\nفروشگاه هایپر کالای شهر یک مجموعه کامل موبایل و لوازم خانگی صفر تا صد است(جهزیه)\n✅هرمدل از گوشی و لوازم خانگی رو که قسطی میخوای درشهرموبایل هست\n✅خرید آسان شد! هرچی میخوای روقسطی بخر! خرد خرد پرداخت کن!\n✅اقساطی بخر بدون ضامن،بدون پیش پرداخت،تا ۱ سال پراخت کن!\n✅لذت خرید،آسانی بازپرداخت،خرید اقساطی از شهرموبایل\n✅الان بخر و ببر تا ۱سال قسطی پرداختش کن\n✅فروش اقساطی برای عموم مردم با چک صیادی امکان پذیرهست\n✅تمامی گوشیها و لوازم خانگی با رنگبندی،وبا ۱۸ماه گارانتی شرکتی تقدیم مشتریان عزیزمیشود\n✅آنباکس تمامی مدلها درحضور مشتریان عزیز\n✅طرح تعویض گوشیهای کارکرده با اکبند\n✅پس جیبتو خالی نکن،هرچی دوس داری رو از شهرموبایل قسطی خرید کن\n✅فقط کافیه ماشینتو روشن کنی چک صیادیتو برداری وبه شهرموبایل یه سربزنی گوشی ولوازم خانگی مورد علاقتو قسطی خرید کنی\n✅آدرس ما:تبریز،سه راه شمس تبریزی،نرسیده به منبع آب،روبه روی طلا فروشان،شهرموبایل\nمنتظرحضور گرمتون هستیم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۲ مرداد ۱۴۰۵، ۱۸:۵۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/aOGC4L7hbRtvzSfABqy52Q\/292cec77-0e5e-4667-bbdb-b97370b5e6b0.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waqI0C5G",
+            "adId": "waqI0C5G",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 2000000,
+            "title": "Ghost of Yotei فروش و نصب بازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Lr4ZyaqcFvFmPJieVSqo9w\/339523fb-e575-411d-ae0b-54320483080c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dMfPFSDDdrzbpEUvkmU1Bg\/ef80db1b-8362-4519-894b-aae8dbb7586f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:16:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "عظیمیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:16:58Z",
+            "location": {
+                "lat": 35.837249746963,
+                "lng": 51.017207237986
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-22T09:26:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.802372Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waqI0C5G",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع کالا": "اکانت"
+            },
+            "imageCount": 2,
+            "description": "تایتان گیم | مرکز نصب بازی\n✅ ظرفیت ۱ مخصوص آفلاین\n✅ ظرفیت ۲ آنلاین + آفلاین\n✅ ظرفیت ۳ آنلاین اختصاصی\n\n✔️ اکانت‌های اصلی و امن\n✔️ ضمانت اصالت اکانت‌ها\n✔️ نصب سریع و حرفه‌ای\n✔️ آرشیو کامل بازی‌های جدید و بروز\n⭐ چندین سال سابقه در زمینه گیم\n⭐ کیفیت، قیمت مناسب و اعتماد مشتری اولویت ماست\n\nتایتان گیم\nنبش میدان سپاه، ابتدای بلوار جمهوری",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱ دی ۱۴۰۵، ۱۲:۵۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/O_rqDRTHSslll2Yx4O23fw\/339523fb-e575-411d-ae0b-54320483080c.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waWQXXhe",
+            "adId": "waWQXXhe",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 395000000,
+            "title": "iPhone 16 pro max",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wzIfrWe1eorkpK33-p2oKA\/1bc19257-7e75-47f4-b6ba-d96e114d6749.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/42hHZt8bwPaL9GSFl-NQPA\/2b4dbf66-d1d5-4aec-920f-b4a86c6a3197.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XMDBogDk9QEWvGecaZpDAg\/a146f25d-9d5e-459b-9672-58192318cf5f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4IvnFgbGO0soe0rDf0mttg\/62851515-25ae-4eed-b2b8-7d20d5200bdc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/aYzOdQthWNX7y5fHvSHE0g\/d610c82a-871f-496f-ba0d-311a223bd475.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UUExfiZO0hrJ0Zq_dq8WHg\/3b4db374-7da1-438d-89b9-b59d8a5c8ac0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:16:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 16 pro max"
+                ],
+                "slug": null,
+                "nameFa": "apple iphone 16 pro max"
+            },
+            "currency": "IRT",
+            "district": "اصفهانی‌ها",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:16:55Z",
+            "location": {
+                "lat": 35.81668340608,
+                "lng": 50.997313088277
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-07T09:07:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:18:03.804080Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waWQXXhe",
+            "attributes": {
+                "رنگ": "سایر",
+                "وضعیت": "در حد نو",
+                "فروش قسطی": "بله",
+                "برند و مدل": "اپل iPhone 16 Pro Max",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۹۴ درصد",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 6,
+            "description": "عرض ادب احترام\nیک دستگاه iPhone 16promax\nPart number:ZA\/A\n256GB\nBattery:94\nدستگاه بدون خط میباشد.\nزیر قیمت بازار با خیال راحت از فروشگاه خرید کنید.\nبا فاکتور رسمی و یک هفته مهلت تست!!!\nبه علت نواسانات بازار بابت استعلام دقیق قیمت تماس بگیرید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۶ آذر ۱۴۰۵، ۱۲:۳۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/XD8qH2ZYwJNRIUi9N9Oc7A\/1bc19257-7e75-47f4-b6ba-d96e114d6749.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

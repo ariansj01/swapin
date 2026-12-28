@@ -262,7 +262,7 @@ function negotiator_analyze_offer(int $offerId, int $userId): array {
     ];
 
     try {
-        $resp = ai_chat_completion($messagesPayload, 0.2);
+        $resp = ai_chat_completion($messagesPayload, 0.2, false, 'مذاکره');
     } catch (Throwable $e) {
         return [
             'ok'       => true,

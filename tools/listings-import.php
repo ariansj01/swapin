@@ -272,17 +272,20 @@ foreach ($ads as $ad) {
     }
 
     if (!isset($catCache[$slug])) {
-        $st = $pdo->prepare('SELECT id FROM categories WHERE slug = ? AND is_active = 1 LIMIT 1');
+        $st = $pdo->prepare('SELECT id, parent_id FROM categories WHERE slug = ? AND is_active = 1 LIMIT 1');
         $st->execute([$slug]);
-        $cid = $st->fetchColumn();
-        if (!$cid) {
-            $st = $pdo->prepare('SELECT id FROM categories WHERE slug = ? LIMIT 1');
+        $row = $st->fetch();
+        if (!$row) {
+            $st = $pdo->prepare('SELECT id, parent_id FROM categories WHERE slug = ? LIMIT 1');
             $st->execute([$slug]);
-            $cid = $st->fetchColumn();
+            $row = $st->fetch();
         }
-        $catCache[$slug] = $cid ? (int)$cid : 0;
+        $catCache[$slug] = $row
+            ? ['leaf' => (int)$row['id'], 'parent' => (int)($row['parent_id'] ?? 0)]
+            : ['leaf' => 0, 'parent' => 0];
     }
-    $categoryId = $catCache[$slug];
+    $categoryId = $catCache[$slug]['leaf'];
+    $parentId   = $catCache[$slug]['parent'];
 
     $owner = $ownerIds[$idx % max(1, count($ownerIds))] ?? 0;
     $idx++;
@@ -307,7 +310,7 @@ foreach ($ads as $ad) {
 
     try {
         $pdo->beginTransaction();
-        $listingId = insert_listing($pdo, $ad, $categoryId, $owner);
+        $listingId = insert_listing($pdo, $ad, $categoryId, $parentId, $owner);
 
         $copied = [];
         $primarySet = false;
@@ -383,19 +386,23 @@ function insert_user(PDO $pdo, array $u, string $password): int
     return (int)$pdo->lastInsertId();
 }
 
-function insert_listing(PDO $pdo, array $ad, int $categoryId, int $ownerId): int
+function insert_listing(PDO $pdo, array $ad, int $leafId, int $parentId, int $ownerId): int
 {
     $price   = isset($ad['price']) && $ad['price'] !== null ? (int)$ad['price'] : null;
     $est     = (float)($ad['estimated_value'] ?? ($price ?? 0));
     $group   = (string)($ad['group'] ?? '');
 
-    $wantText = $group === 'real-estate'
-        ? 'معاوضه با ملک مشابه یا فروش'
-        : 'معاوضه با کالای مشابه یا قیمت توافقی';
+    // متن «به دنبال چه چیزی» از خود آگهی (در صورت وجود) وگرنه متن پیش‌فرض.
+    $wantText = trim((string)($ad['want_in_return'] ?? ''));
+    if ($wantText === '') {
+        $wantText = $group === 'real-estate'
+            ? 'معاوضه با ملک مشابه یا فروش'
+            : 'معاوضه با کالای مشابه یا قیمت توافقی';
+    }
 
     $data = [
         'user_id'         => $ownerId,
-        'category_id'     => $categoryId,
+        'category_id'     => $parentId > 0 ? $parentId : $leafId,
         'title'           => mb_substr((string)$ad['title'], 0, 200),
         'description'     => (string)($ad['description'] ?? ''),
         'condition'       => in_array($ad['condition'] ?? 'good', ['new', 'like_new', 'good', 'fair', 'poor'], true) ? $ad['condition'] : 'good',
@@ -408,6 +415,11 @@ function insert_listing(PDO $pdo, array $ad, int $categoryId, int $ownerId): int
         'is_featured'     => 0,
         'views'           => random_int(3, 120),
     ];
+
+    // زیردستهٔ برگ (مثل «گوشی موبایل» یا «خودرو»): بدون آن، بخش «ویژگی‌ها» رندر نمی‌شود.
+    if ($parentId > 0 && has_col($pdo, 'listings', 'subcategory_id')) {
+        $data['subcategory_id'] = $leafId;
+    }
 
     if (($ad['posted_at'] ?? null) !== null && $ad['posted_at'] !== '') {
         $data['created_at'] = (string)$ad['posted_at'];

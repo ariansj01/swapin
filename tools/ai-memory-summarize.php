@@ -107,7 +107,7 @@ foreach ($scopes as $scope) {
     }
 
     $messages = ai_memory_build_messages($scope, $label, $mem, $logs);
-    $result   = ai_chat_completion($messages, 0.15, false);
+    $result   = ai_chat_completion($messages, 0.15, false, 'حافظه هوش مصنوعی');
     $parsed   = is_array($result['parsed'] ?? null) ? $result['parsed'] : null;
 
     if ($parsed === null) {

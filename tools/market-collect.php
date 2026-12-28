@@ -355,10 +355,27 @@ exit(0);
 function actor_category_slug(string $actor, string $group): string
 {
     $map = [
+        'divar-scraper' => [
+            'mobile-phones'   => 'mobile-phones',
+            'cars'            => 'cars',
+            'real-estate'     => 'real-estate',
+            'electronics'     => 'electronic-devices',
+            'home-kitchen'    => 'home-kitchen',
+            'personal-items'  => 'personal-goods',
+            'leisure-hobbies' => 'sport',
+            'tools-equipment' => 'tools-materials-equipment',
+            'jobs-services'   => 'services',
+        ],
         'sheypoor-scraper' => [
-            'mobile-phones' => 'mobile-tablet',
-            'cars'          => 'vehicles',
-            'real-estate'   => 'real-estate',
+            'mobile-phones'   => 'mobile-tablet',
+            'cars'            => 'vehicles',
+            'real-estate'     => 'real-estate',
+            'electronics'     => 'electronics',
+            'home-kitchen'    => 'home',
+            'personal-items'  => 'personal-stuff',
+            'leisure-hobbies' => 'sports-games-hobbies',
+            'tools-equipment' => 'industrial-commercial',
+            'jobs-services'   => 'services',
         ],
         // ایسام با «نام دسته‌ی سطح‌بالا» کار می‌کند، نه اسلاگ.
         'esam-scraper' => [

@@ -844,7 +844,7 @@ if (!function_exists('estimate_supervisor_call_ai')) {
 
         try {
             $temperature = (float) estimate_supervisor_cfg('ai.temperature', 0.0);
-            $res = ai_chat_completion($messages, $temperature, false);
+            $res = ai_chat_completion($messages, $temperature, false, 'بازبینی تخمین');
         } catch (Throwable $e) {
             return ['status' => 'error', 'parsed' => null, 'provider' => null, 'error' => $e->getMessage()];
         }

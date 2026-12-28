@@ -214,7 +214,7 @@ function ai_mod_llm_layer(array $listing, ?array $category, int $userId, ?int $a
         ['role' => 'user',   'content' => json_encode($payload, JSON_UNESCAPED_UNICODE)],
     ];
 
-    $result = ai_chat_completion($messages, 0.15);
+    $result = ai_chat_completion($messages, 0.15, false, 'بررسی محتوا');
     $parsed = $result['parsed'] ?? null;
 
     if (!$parsed || ($parsed['type'] ?? '') !== 'moderation') {

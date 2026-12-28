@@ -1,0 +1,573 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "jobs-services",
+    "run_id": "cc2a3799-966f-496e-be81-8dcddfb04462",
+    "fetched_at": "2026-12-28T10:23:46+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wayoyStZ",
+            "adId": "wayoyStZ",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "حفاری چاه کن آب به قیمت خوب از یک متر تا 100",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/34805945-4295-40ad-bb9f-ef7663685143.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_tF4EaZOd9aZ8AoD00Wq2Q\/1df1d1c0-fd58-4bac-9d14-ff8a78470c4b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/L7E_bEPhJpogiCgll0JjoA\/acd88fb5-2725-4433-86b8-5b9adb3bd2c3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zJf3sYunp64OhBBX-0__Xg\/e0839a10-32e9-4b06-baad-2d06ae365a31.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/At63z-duI4YFkIWrL4FaHg\/e2ec25e6-6596-4416-bbcb-f260e3d9dd81.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ylE-nJLtHZRQX8Tt_sk3HQ\/dc2da285-9736-49fb-a81e-3231b1d2970c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/prUBTxYttSHy3fm5yWihaQ\/60d08d38-33ab-447e-874c-c1291672a8c5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IfIpXIZxpODMN2BUyuw-Qw\/f68fbfc5-e134-4e77-ab0a-21169d750dda.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rRzBia0867raXOZdVbsUyw\/5659480d-2d4a-43aa-8ee1-5775cdf8e25b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iI-52VVsyVD-7eV3hwsNGQ\/daf73606-0ba7-4269-9cf0-c843d8d914b0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2cD2YcNvZwek2ESTfWB-Ww\/4dd32f29-b6e4-4271-9dce-2ac5c611f991.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/R_TgVHlsvDsfHd_-etXxgw\/1f82f310-1fb6-4952-878f-7851cd0f079a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8tWw_g4rQZnk4jRWOVp-Qg\/df8b6463-9340-428b-8529-f4b2ac0f9d67.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zuU5vx6t8l81sxS_qWTHCQ\/7bca0471-8cbc-4220-9882-3e6e6a2496ea.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/p2OBooWEkq_it0Hc4r3JtA\/1e6fc5af-534e-4dbd-aa79-793a6452e917.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پیشه و مهارت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پیشه و مهارت"
+            },
+            "currency": null,
+            "district": "ساسانی (قلمستان)",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:30Z",
+            "location": {
+                "lat": 35.798245674017,
+                "lng": 50.99043986051
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:23:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.122570Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayoyStZ",
+            "attributes": [],
+            "imageCount": 15,
+            "description": "چاه کن مغنی فردیس اهری پیک منظریه شهرک حرم شهرک صدو\n۱۰ شهرک ناز شهرک بنفشه مشکین دشت محمد شهر مهرشهر ملارد\nمارلیک سراسیاب خوشنام اندیشه چاه فاضلاب چاه ارت چاه برق\nجای صفحه ستون جای لوله گاز و آب و سراسر کرج در خدمت شما\nدوستان عزیز هستم بازدید رایگان کار خوب از ما رضایت از شما\nتخلیه چاه لوله کشی سرامیک مزایک کل کار صفر تا صد چاه انجام\nمیدیم\n\nلوله بازکنی، ترمیم و تخلیه چاه، حفر چاه، لوله کشی فاضلاب، سایر پیشه و مهارت\n\nهر روز شبانه‌روزی «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/yXqg2fx7MT7mKIR6ME30hA\/1df1d1c0-fd58-4bac-9d14-ff8a78470c4b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaQwxZQc",
+            "adId": "gaQwxZQc",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "نصاب درب ضدسرقت،درب داخلی صفرتاصد رگلاژ و تعمیرات",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pWxuNherkMgBBS62HWM6tg\/5a0651a6-f18d-4e4f-abf8-0af20a8a7e77.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/V6vK3_WmUSagj0c65cqKSw\/6a7f83bb-654c-4f56-82be-e0673ee54916.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CcGmski2usjRQ4HueAclgA\/f42ad281-4919-45ec-9638-3eddaf3f738f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S0OC9L92aAgSUJF3G58wRg\/1c1424be-ed59-4b83-8444-cf9cc69f1eae.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6FcTmlvkBZGu3BctKr4Nvg\/9b2ce97c-b530-4d3d-8126-3034762183f5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/fIY9OewriCjp2VmSlk9tiw\/11e47fab-7476-468c-bad2-d4b969b86eb8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4CFZZZH6hnYxCtEa12Yczg\/e651b485-fb05-4059-920a-3176e9ead9ff.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qVsynFfSWYTgVf16QUkzMA\/b15c1ddc-e673-4f13-a62f-1cc5397f8d38.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LpAafrkW87VOlplipYzLeA\/b5ac9886-5251-4fd5-907f-7b3467d49c8c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zMvOdYqP0yvjcoirdOQ_Tg\/b912eca7-79da-4f04-a56c-5e813baf981d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ikOK5So2hF_mpvGpIodZ3A\/59b0e445-8318-4fe7-850e-01bad759e422.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iXoB5jtEVI7Qh9HesP21Dw\/79ff4f2c-e58e-47a0-8638-c3e1330d8982.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/72gneDZFum47jO6b5YGeSQ\/36e5b050-4bc5-47ea-9c83-14b164ebb265.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FfPrxEQjfcR5koiJMn2Abg\/b41ccfbc-97b3-4c63-832a-61bd2ed4745b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VcEjeXbP6pMCWx3HKR5A2w\/59dfc27e-ea25-4fc7-b58b-accc4accb04d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/txLtMJ4u0WzayZsHqLnEvQ\/bcf854cb-c0f1-4deb-99b4-a9fad60e2505.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OQDZeXRQRRNoAbl2ab6kww\/9988756d-5daa-4848-8aa2-cc25df12373a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/t_dptOOvrBOiE8imIZG3IA\/4908b67c-beb3-4ca3-a819-cd5c475e645c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/690ywD7l5Kbul1Mbdh7XxQ\/0059994e-fb02-4216-909d-ca84e49142ba.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RjX0lrzZ0N5p8ZMsxxHjhQ\/70f1a245-9f34-4ea9-8d7e-ac653c070020.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:23:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پیشه و مهارت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پیشه و مهارت"
+            },
+            "currency": null,
+            "district": "صاحب الامر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:29Z",
+            "location": {
+                "lat": 38.08552722087218,
+                "lng": 46.29028309235365
+            },
+            "platform": "divar",
+            "postedAt": "2026-05-22T09:07:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.126053Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaQwxZQc",
+            "attributes": [],
+            "imageCount": 20,
+            "description": "با سلام\n✅️کیفیت و تضمینی کار و نازلترین قیمت ایمنی کار ماست\n✅️نصب انواع دربهای ضدسرقت صفر تا صد با تخریب درب قبلی\n✅️نصب انواع دربهای داخلی و ضد حریق صفر تا صد\n✅️تنظیم ریگلاژ انواع دربهای ضدسرقت و دربهای داخلی و غیره\n✅️تعویض و تعمیرات کل یراقهای درب ضدسرقت وداخلی مثل دستگیره،قفل،چشمی،رویه درب وغیره\n✅️تعمیر و تنظیم کابینت ،کمددیواری،و تعویض کل یراقهای کابینت و کمد دیواری به سلیقه مشتری\n✅️نصب تی وی وال با طرح و اندازه مختلف به دل خواه مشتری\n✅️جابه جا کردن سرویس خوابهای با اتصال پیچ الیت دار\n✅️اجرای پارکت و تعمیرات پذیرفته می‌شود با نازلترین قیمت\n✅️تعمیرات و تنظیم و تعویض یراقهای پنجره معمولی و یو‌ پی وی سی و درب و پنجره بالکن\n✅️برای راحتی مشتریان عزیز کل یراقهای درب، کابینت و پنجره موجود هست با انتخاب شما\n✅️در قسمت تخصص ها می‌توانید از خدمات و خدمت رسانی ما به مشتریان عزیز بیشتر آشنا شوید\n✳️ کل روز از ساعت ۸ صبح تا ۲۲ شب در خدمت شما عزیزان هستیم‍\n❗️قابل توجه دوستان عزیز ما با ۱۱ سال سابقه کار به بهترین حد ممکن و با سلیقه هرچه تمام کار رو به شما عزیزان تحویل خواهیم داد\n\nساخت و تعمیر درب چوبی، ساخت و تعمیر کابینت و کمد دیواری، نجاری لوازم چوبی، ساخت و تعمیرات مبلمان، ساخت و تعمیر سرویس خواب، تعمیر لوازم برقی خانگی و شخصی، نصب و تعمیر هود، نصب پارکت، قرنیز و کفپوش، ساخت و نصب و تعمیر در و پنجره و توری\n\nهر روز از ساعت ۸ تا ۲۲ «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱ خرداد ۱۴۰۵، ۱۲:۳۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/6n_ca3sMyRMxRcZGwePNSA\/5a0651a6-f18d-4e4f-abf8-0af20a8a7e77.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/Aal3iatk",
+            "adId": "Aal3iatk",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "با 15 تومن پیش پرداخت صاحب دندان مصنوعی شو",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/be9211a3-e639-40a3-b84c-0a8f68781067.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xkgq-nfU-ydoVLfhCPsIVA\/a51d2177-2ca7-482a-a035-29e71dda67a7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nffV4LNZ3UBXJfGR2aeaRw\/2e2e9750-aa7d-4057-accf-4339d3697655.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kCtn3S4nk14g97nCvxj1kA\/0698c85b-a4ab-4287-9058-913f6e3e71e0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/epoYScTleU6ag476KTpkVw\/905888ad-bc63-4f7b-ba01-bb9f5f2b69c6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lIlAMlwtlAi2kRyaOo3W3Q\/961ed042-7f8a-4918-883d-de44c7ba9e8f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-zsc0Z5x5O_vHDgNZWjpBQ\/6bbd3ab9-ace8-4fc5-87d6-5e99326e047b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:23:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات زیبایی و سلامت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات زیبایی و سلامت"
+            },
+            "currency": null,
+            "district": "۴۰ متری (انقلاب)",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:25Z",
+            "location": {
+                "lat": 38.104879426777,
+                "lng": 46.289765060329
+            },
+            "platform": "divar",
+            "postedAt": "2025-10-07T15:12:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.128721Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/Aal3iatk",
+            "attributes": [],
+            "imageCount": 7,
+            "description": "✅ لابراتوار ساخت دندان مصنوعی\nبا عرض سلام و احترام خدمت دندانپزشکان و همشهریان عزیز ❤️\nاماده عقد قرارداد با دندانپزشکان و لابراتوار های محترم\n✔️ ساخت دندان مصنوعی بدون لقی با بهترین روش های قالبگیری روز دنیا\n✔️ ویزیت و مشاوره اختصاصی\n✔️شرایط ویژه اقساطی با چک\nدندان مصنوعی ایرانی\nدندان مصنوعی با دندان خارجی\nانقلاب ،اسلامی، لابراتوار دندانسازی رضایی\n\nگرفتن لقی دندان تضمینی هر فک در یک روز\nترمیم شکستگی و افزودن دندان\nتعویض لثه و دندان\nلابراتوار دندانسازی رضایی در نظر دارد جهت رفاه حال شما همشهریان عزیز تمامی خدمات خود را با کمترین قیمت و بهترین کیفیت با شرایط اقساطی عرضه نماید\nبدون دخالت در امور دندانپزشکی\n✔️ بهترین هارا از ما بخواهید ❤️\n\nسلامت و زیبایی دندان\n\nهر روز از ساعت ۱۱ تا ۸ «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۵ مهر ۱۴۰۴، ۱۸:۴۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/nipgCI60oX9j-dHK1VYDew\/a51d2177-2ca7-482a-a035-29e71dda67a7.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaYbDAPE",
+            "adId": "gaYbDAPE",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "درب پنجره های دوجداره upvc والومنیوم ترمال بریک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/t7joxHR-3KEPDJMJGMk9qA\/56ea497a-3399-4117-8a7b-607134f2f209.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LtUwPRUoZAZ2L-i2P_Iy7w\/5cf66ba1-bc84-453e-90c8-e6d27317792d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/o0A5JlsNTXLf7npIgQ0tkw\/38f6b892-0293-48f6-9359-d6e6259179e5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0BQR1YGsOlXtz0wCMizlww\/57d2f118-778b-4eb6-8d72-ef36edf2c7a4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nthkcrFLiJHldF6RcNQUbg\/e15f98fc-aa17-45dc-9ad8-74a5a88b0089.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2hkhux-rhfyUJaBTAzkhFg\/4f2a7f1a-51c6-4895-aefa-8fe522c910da.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/U11uz-ziHQGthRdnBqVIrA\/1dde03a0-2460-461b-a21b-6673cf20b0a6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lcNOX7NzC5m-QqyHn_Kcdw\/48b9ce3a-fe86-4160-ab85-6b2be527d042.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HSOuUwJkM0TZs2b6j_iJLA\/70b0d399-7612-4391-b4a2-2ffff6d7c7e2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/v1_r8QZy4A3_E65AeVhRrw\/d593c1fa-6fec-4027-bcb1-b355ba6070b8.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/R2bmKYT09G-jH3yxbo2Snw\/cbf76cd2-1fcf-4589-98d0-4038b1930dc8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iilAHPraMttNkG90BoMwjg\/3c5ed8f8-fd66-454e-abfe-c4961307c614.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vjtKKySwE3abDuM68y_HeQ\/e5def530-9e55-4960-961d-0cfb8492957e.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:23:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پیشه و مهارت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پیشه و مهارت"
+            },
+            "currency": null,
+            "district": "آلوار علیا",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:25Z",
+            "location": {
+                "lat": 38.158307189204,
+                "lng": 46.191308649919
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-21T03:49:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.131394Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaYbDAPE",
+            "attributes": [],
+            "imageCount": 13,
+            "description": "گروه تولیدی قورولان درب سهند:با کادری مجرب ودستگاه های پیشرفته با بیش از 2دهه تجربه کاری در خدمت همشهریان عزیز میباشد.\nتولیدونصب انواع درب وپنجره های دو جداره یو پی وی سی والومنیوم ترمال بریک باکیفیت عالی وقیمت مناسب بااستفاده از بهترین پروفیلهای روز با ضمانت ۲۰ ساله\nبا استفاده از یراق آلات ترک، المان وایتالیا باضمانت ۱۰ساله وبا شرایط نقد واقساط با چک معتبر\nتعویض درب پنجره های قدیمی با درب پنجره های دوجداره یوپی وی سی بدون تخریب دیوار وریزش نمای ساختمان در کمتر از یک روز\nتولیدونصب انواع توری های پلیسه ای وثابت با کیفیت عالی وقیمت مناسب\nاجرای پروژه های ویلایی ؛ پوشش بالکن؛ کنار استخر و...با پنجره های دو جداره.\nجوشکاری فریم آهنی کنار پنجره\nمشاوره واندازه گیری وارائه پیش فاکتور رایگان همه روزه در اسرع وقت\nخرید مستقیم از کارخانه بدون واسطه وبدون دلال\nباتشکر.\n\nنصب و تعمیر چیلر و فن کویل\n\nهر روز از ساعت ۸ تا ۲۲ «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ مهر ۱۴۰۵، ۰۷:۱۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/aUdq1b_LRGJUNX3Y2PLnog\/56ea497a-3399-4117-8a7b-607134f2f209.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayoCVjI",
+            "adId": "wayoCVjI",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "تزریق فیلر و بوتاکس",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HEBD1aJ6AoxCez9tibHpbQ\/3260c8a5-8a67-4025-b841-48478a68c0a6.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات زیبایی و سلامت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات زیبایی و سلامت"
+            },
+            "currency": null,
+            "district": "مرزداران",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:25Z",
+            "location": {
+                "lat": 38.04091035548381,
+                "lng": 46.39503853976897
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:23:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.133321Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayoCVjI",
+            "attributes": {
+                "ارائه خدمات در محل مشتری": "بله"
+            },
+            "imageCount": 1,
+            "description": "با سلام\nبنده پزشک عمومی هستم که دوره تزریق فیلر و بوتاکس دیده ام و دارای مدرک نیز هستم.\nجهت تزریق فیلر و بوتاکس با قیمت مناسب در خدمت شما عزیزان هستم\n\nمزو، بوتاکس، چربی، فیلر\n\nهر روز شبانه‌روزی «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Hm_GzZcvyx7VaBHxK059eg\/3260c8a5-8a67-4025-b841-48478a68c0a6.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/AagrMTuq",
+            "adId": "AagrMTuq",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "لوله بازکنی*عابدی*چاه بازکن فاضلاب 50%تخفیف",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2Dq4oRv2L0lNt95yXYT74Q\/e6e5f4f2-99c5-4e89-a5bf-0519fce92e00.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:23:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پیشه و مهارت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پیشه و مهارت"
+            },
+            "currency": null,
+            "district": "شهرک دانشگاه",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:22Z",
+            "location": {
+                "lat": 31.294791831021,
+                "lng": 48.612147962893
+            },
+            "platform": "divar",
+            "postedAt": "2025-10-04T07:18:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.135812Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/AagrMTuq",
+            "attributes": {
+                "خدمات گارانتی": "دارد"
+            },
+            "imageCount": 1,
+            "description": "خدمات لوله وچاه فداکاری\n#️⃣#️⃣#️⃣#️⃣(٪( ((( ‌‌‌پاگیزه))))٪)#️⃣#️⃣#️⃣#️⃣#️⃣\n⚠️⚠️⚠️ارزانترازهمه جا⚠️⚠️⚠️\n✔✔کف قیمت باسیرویسکاران ماهر ✔✔\n⭐⭐⭐بامجوزاز اتحادیه ⭐⭐\nلوله بازکنی لوله بازکن فنرزن فنرزنی چاهبارکن\nشبانه روزی\n\n♓⭐⭐دارای کادری مجرب کاربلد ماهر ⭐♓\n♦️چاه بازکنی و فنرزنی سراسر اهواز ارزانترین هستیم♦️\n✅باکمترین هزینه عالی مناسب✅\n⭐⭐ ارزان ارزان قیمت منصفانه ⭐⭐\n\n✅کاملا ۱۰۰٪تضمینی ⭐⭐ بدونه کثیفی کاری ✅\nرفع بوی بد لوله ها با دستگاه مخصوص\n⭐⭐(( فاضلاب بازکنی استاد کار ))⭐⭐\n✅رفع گرفتگی تمامی لوله فاضلاب‌ها ازجمله ✅توالت ✅فرنگی ✅حمام✅ آشپزخانه ✅لباسشویی✅ کفشورها✅ پارکینگ و....\n\n♦️هدف ما رفع مشکل شما همشهریان عزیز میباشد ♦️\n\n(( ارزان ارزان ⭐⭐ بانازلترین قیمت ))\n( منتظرتماس شما عزیزان هستیم )\n\nلوله بازکنی، ترمیم و تخلیه چاه\n\nشبانه‌روزی «به‌جز روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۲ مهر ۱۴۰۴، ۱۰:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/qLiHKNgHu25irvI5hE69RA\/e6e5f4f2-99c5-4e89-a5bf-0519fce92e00.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayoCWMn",
+            "adId": "wayoCWMn",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "دربستی کرمانشاه همدان",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/J1deeFTAjqR1sU9zyqZiXQ\/0897cf03-d310-4bb7-8762-e294c4f99d07.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات حمل و نقل"
+                ],
+                "slug": null,
+                "nameFa": "خدمات حمل و نقل"
+            },
+            "currency": null,
+            "district": "کوی کارمندان شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:22Z",
+            "location": {
+                "lat": 35.83339994211744,
+                "lng": 50.963552394029385
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:23:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.137708Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayoCWMn",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "هر نفر ۵۰۰ هزار تومان\n\nبرون شهری، تاکسی و سواری\n\nنوع وسیله نقلیه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/gLkAH7zx2o9aCqcJSUwwWw\/0897cf03-d310-4bb7-8762-e294c4f99d07.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/AabL6IB8",
+            "adId": "AabL6IB8",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "اجاره‌میز‌وصندلی‌کرایه‌باند‌ظرو‌تشریفات‌مجالس‌سجاد",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PLLtPJ8rBaxXToo3Qjerbg\/ac789022-44d0-4425-9b58-a77746ee9708.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/WBPbAX5EA2wBMrrTz-oLxw\/9c00a249-5a40-487c-a5a3-b9a063290daa.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/k85SKNDQPSjbCZOR35DIGw\/7b9a9e10-f81a-4daa-b01a-e04a460da412.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Lk2CNXsWXA_mXVAIBlk8WA\/7cc1fc9a-aa4a-4235-ae8c-efca2f8f73f7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/oI6ciUotfLRFuN_6jM7U7Q\/38ff8650-5830-4f35-ab5e-09d0ceee88b2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/khD36CQ0KfoEDfDLzsWv2Q\/af5ad384-6ebe-4f39-886d-790b9bbd019b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VFWld55iO4KIhDRU_URYCQ\/18787cc5-025e-42b8-898a-ba007e7b6de0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:23:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پذیرایی، مراسم"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پذیرایی، مراسم"
+            },
+            "currency": null,
+            "district": "شهرک مسکونی پایگاه هوایی شهید فکوری",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:18Z",
+            "location": {
+                "lat": 38.128968898185,
+                "lng": 46.265038763296
+            },
+            "platform": "divar",
+            "postedAt": "2025-09-30T09:27:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.140212Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/AabL6IB8",
+            "attributes": [],
+            "imageCount": 7,
+            "description": "تشریفات مجالس صمد بنی فاطمه\nکرایه صندلی های تاشو در انواع مختلف\nکرایه صندلی ثابت\nکرایه صندلی های شیواری\nکرایه ظروف\nکرایه میز های استوانه ای در دو رنگ\nکرایه رقص نور\nکرایه باند در انواع مختلف\nکرایه‌میزهای‌غذا خوری۴نفره۶ نفره۸ نفره۱۰نفره\nکرایه فرش\nتم های تولد\nصمد وپسرش‌بهترین‌هارامشتری‌های‌عزیز میخواهد\nارسال به تمام نقاط شهر در سریع ترین ممکن حالت در ۲۴ ساعته\nبا تشکر از عوامل دیوار\n\nاجارهٔ ظروف و میز و صندلی مراسم، اجارهٔ سیستم صوتی و تصویری، نورپردازی مراسم، اجارهٔ سیستم نورپردازی، سفره آرایی و میوه آرایی مراسم، اجارهٔ تجهیزات دکوراسیون مراسم، سالن عقد و محضر ازدواج، هتل، باغ و تالار پذیرایی مراسم\n\nهر روز شبانه‌روزی «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ مهر ۱۴۰۴، ۱۲:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/arQmg74J3oGHSj0L_u5itw\/ac789022-44d0-4425-9b58-a77746ee9708.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waykicVU",
+            "adId": "waykicVU",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "تعمیر پمپ آب و لوله‌کشی آبگرمکن شبانه‌روزی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5IYlkes6UNt2RaiQpsJGgA\/90c8f658-56c7-48fe-939f-97209e001168.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AeDnXqWyJuRpKMdnr12q3w\/404315e1-1545-4ee7-83cb-af1083516f50.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پیشه و مهارت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پیشه و مهارت"
+            },
+            "currency": null,
+            "district": "کیانپارس",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:16Z",
+            "location": {
+                "lat": 31.3483980839362,
+                "lng": 48.69368964569449
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:23:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.142038Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykicVU",
+            "attributes": [],
+            "imageCount": 2,
+            "description": "با سلام تعمیرات پمپ اب دستگاه آب توصیه خونگی وآب گرمکن ولوله کشی\n\nنصب و تعمیر پمپ آب، نصب و تعمیر آبگرمکن، لوله کشی آب سرد و گرم\n\nشبانه‌روزی «به‌جز روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/RLYyUn1JAU0rVPERx8fASg\/90c8f658-56c7-48fe-939f-97209e001168.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayoyIV7",
+            "adId": "wayoyIV7",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "درب و پنجره upvc",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/571e2705-4ccb-4206-a397-51e1c7744fc5.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kDA67CZTmZ51Z6U0kPRgtw\/914b2dd1-ff7a-4fea-80da-2844c060b0cb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/itLnyCsPYkBknXCNXFH7eA\/5c4a43fd-bd4c-4763-988f-b2bef2cd4e1e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rRXxMe2qV7WPQ_4fWr_QJg\/7bb42102-9140-4c09-bc6e-04469326f71e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dV4gfGeomy92Gmedl2tyZw\/7bc65ece-9df6-46c8-a9dd-bb7f9d740a62.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DUhO4DfhRnkeBvb_zb5TxA\/7625bb22-69bd-45c0-90f2-756c6601077f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ax8rdXBnehmgmS5oxbNO2g\/83e3ca63-97d2-4c09-9ed3-72c38f18ec71.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/3YkzhC5ozK131o6wbiiy3A\/d89c2964-52b5-416d-bcb2-7bc422de94b1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/s2cMYVy4e2W5m8yOFN1YXg\/1296dee8-3396-4002-bb9d-dba6b96a0c09.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xfZCemAv1AUeAW5Rz-2r3A\/8489399b-cd3a-4c15-a4af-9d2e69409574.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پیشه و مهارت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پیشه و مهارت"
+            },
+            "currency": null,
+            "district": "آلوار علیا",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:23:04Z",
+            "location": {
+                "lat": 38.15336442374482,
+                "lng": 46.19908335711193
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:23:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-28T09:23:34.144257Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayoyIV7",
+            "attributes": [],
+            "imageCount": 10,
+            "description": "تولید انواع درب و پنجره های upvc و الومنیومی(ترمال)\n\nتولید انواع شیشه های دوجداره و3جداره (طرح دار)\n\nتعویض درب و پنجره قدیمی با درب و پنجره upvc بدون تخریب\n\nتولید تورهای کشویی و ثابت\n\nاجرای بالکن شیشه ای بازشو و جمع شونده\n\nاستفاده از یراق آلات ترک\n\nساخت و نصب و تعمیر در و پنجره و توری\n\nهر روز از ساعت ۹ تا ۲۳ «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Zu0co9xis7V6HeMAvz7vsA\/914b2dd1-ff7a-4fea-80da-2844c060b0cb.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

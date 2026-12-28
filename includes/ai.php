@@ -118,7 +118,7 @@ function ai_provider_chat_once(string $provider, array $messages, float $tempera
 /**
  * @return array{parsed:?array,provider:?string,debug:array}
  */
-function ai_chat_completion(array $messages, float $temperature = 0.25, bool $useSearch = false): array {
+function ai_chat_completion(array $messages, float $temperature = 0.25, bool $useSearch = false, string $feature = ''): array {
     $debug = [
         'providers_available' => ai_provider_order(),
         'proxy_configured'    => defined('AI_PROXY_URL') && AI_PROXY_URL !== '' ? true : false,
@@ -166,10 +166,12 @@ function ai_chat_completion(array $messages, float $temperature = 0.25, bool $us
                 continue;
             }
             if (!empty($result['transient_fail'])) {
-                ai_log_error("{$provider} transient fail - skipping in this round", [
+                // خطای گذرا (قطعی شبکه/۵xx) در دور بعد دوباره تلاش می‌شود؛
+                // فقط از تلاش‌های هم‌زمانِ همین دور کنار گذاشته می‌شود.
+                ai_log_error("{$provider} transient fail", [
                     'http_code' => (int)($result['http_code'] ?? 0),
+                    'attempt'   => $attempt + 1,
                 ]);
-                $skipProvider[$provider] = true;
                 $debug['attempts'][] = $attemptDebug;
                 continue;
             }
@@ -184,7 +186,7 @@ function ai_chat_completion(array $messages, float $temperature = 0.25, bool $us
     $debug['reason'] = 'all_providers_failed';
     if (function_exists('notify_admin_event')) {
         try {
-            notify_admin_event('ai_error', ['feature' => 'دستیار هوشمند']);
+            notify_admin_event('ai_error', ['feature' => $feature !== '' ? $feature : 'دستیار هوشمند']);
         } catch (Throwable) {
         }
     }
@@ -473,7 +475,14 @@ function ai_call(string $mode, array $payload, ?float $temperature = null): arra
         $temperature = $mode === 'pricing' || $mode === 'matching' ? 0.10 : 0.25;
     }
 
-    return ai_chat_completion($messages, $temperature, $mode === 'pricing');
+    $featureLabels = [
+        'pricing'          => 'تخمین قیمت',
+        'matching'         => 'تطبیق معاوضه',
+        'swap_suggestions' => 'پیشنهاد معاوضه',
+        'need_search'      => 'جستجوی نیاز',
+    ];
+
+    return ai_chat_completion($messages, $temperature, $mode === 'pricing', $featureLabels[$mode] ?? 'دستیار هوشمند');
 }
 
 function ai_parse_json_response(?array $parsed): ?array {
@@ -724,7 +733,7 @@ function ai_fill_details_build_messages(
 function ai_chat_respond(string $userMessage, array $history = [], ?array $user = null): array {
     $messages = ai_chat_build_messages($userMessage, $history, $user);
 
-    $result = ai_chat_completion($messages, 0.35);
+    $result = ai_chat_completion($messages, 0.35, false, 'دستیار هوشمند');
     $parsed = ai_parse_json_response($result['parsed']);
     $debug  = $result['debug'] ?? [];
 

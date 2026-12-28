@@ -1,0 +1,24 @@
+﻿اکتور: divar-scraper   |   پایه: https://barchin.net/api
+حالت: اجرای واقعی (مصرف کردیت)
+────────────────────────────────────────────────────────────────
+
+▶ دسته: mobile-phones
+  ورودی: {"category":"mobile-phones","maxItems":30,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=523  base_credits=13  page_budget=34  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 47)
+    - residential: 15 کردیت/صفحه (رزرو 523)
+  اجرا در حال انجام...
+php :   ✗ اجرا شکست خورد: divar_rate_limited
+At line:15 char:4184
++ ... 7\run.log"; php tools/market-collect.php --actor=divar-scraper --sour ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  ✗ اجرا شکست خورد: divar_rate_limited:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  ⏳ rate-limit — انتظار 90s قبل از تلاش مجدد...
+  ↻ تلاش مجدد 2 (انتظار 90s)...
+  ✗ اجرا شکست خورد: divar_rate_limited
+  ⏳ rate-limit — انتظار 180s قبل از تلاش مجدد...
+  ↻ تلاش مجدد 3 (انتظار 90s)...
+  ⏳ rate-limit — انتظار 270s قبل از تلاش مجدد...
+  ✗ اجرا شکست خورد: divar_rate_limited

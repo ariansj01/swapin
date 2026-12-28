@@ -1,0 +1,686 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "real-estate",
+    "run_id": "1d2f572b-4093-4fbf-bcfd-677de697707a",
+    "fetched_at": "2026-12-27T17:09:25+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/gZxN6tIx",
+            "adId": "gZxN6tIx",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3500000,
+            "title": "اجاره باغ ویلا سرپوشیده وروباز ابگرم(تماس بگیرین)",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/MskfNwZee8wFuKOcN6CLcA\/44258c1d-61b7-4df5-a8ff-5308376cc549.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/HjAP3scSu-ZjaBBfl4ZZTg\/52917b0f-895e-42e7-a779-201c697fc19d.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/kegeOvRau0iANb0gq_4Nyg\/9c4db6d1-73d8-472f-a9a3-dc2bca402320.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/g3iQ2u2SRZ7SJHe243KMbw\/f5d87446-0905-4efb-9fe3-f7806d242ccf.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/xnLCDKgEz8fU1uE6jjfJMA\/e71e5cfa-b003-4821-aeed-e5d27b256947.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/aab6Zq6DSaTGVVw2sBpiOw\/73bd3877-9e6d-42c9-a7e7-d37b546cf0f8.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/MoHBBUf7JpThhx6rfS9d-w\/57c82155-6d91-4e19-843d-897923d6711a.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/Zl_JP7wizw2mDBVptvesGA\/3a28d1c3-adc4-4344-8d93-0342d19ebabb.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/-yhgJbqTIecUq_8DySskvA\/c7447c06-42d5-4bcd-9e3d-e01c95ea621e.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/bI6S7JjOSU6bmg-257ppVA\/758f6099-5dc3-481f-9cfa-6a420d6315af.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/wzDMv7pHf5mr5fsN2BhKrA\/57C6C0D8-D12A-47A2-8451-C6AE453A66F0.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1tVQSOYlQjLgf2BevyV4fQ\/514b1b50-a551-4700-81e6-1db89577f2c8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/3lb0n5zJHqBNtw_5Fa3d2A\/b5225f87-8a2e-4b12-8d13-a7a11515bac3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mhH7lSECBUVfWZS5CnBiYQ\/9c0b38d5-251d-4ad5-a0a9-290f274e2563.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/GkpUoZa1d1yKWZX6SSRbhQ\/a3a5a931-65b7-4a6b-a320-e51089bd2b9b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/x4w2LE_Gi9oot79q48kPWg\/555fbfee-80d1-4c55-ac86-9006489742a1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iJbGsz-B7obxXjrYCUcmRA\/2c1c7ee8-7d00-4a18-927a-6f882cd1ccd0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/GIYYi21qrV6_70PuS83xOQ\/af965cc6-33a2-4626-ab78-53d6e3f8138f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/GSDiGIVzmERrcW7Ac3DRIA\/44b95325-b775-4960-86e5-04e1aeb33f22.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1aqk_oIRGZmm7KiF_nd43g\/121e0b4a-d2af-4f10-824d-8089b22c6224.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ کوتاه‌مدت",
+                    "اجارهٔ کوتاه‌مدت ویلا و باغ"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ کوتاه‌مدت ویلا و باغ"
+            },
+            "currency": "IRT",
+            "district": "چیتگر جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:07Z",
+            "location": {
+                "lat": 35.724426658176,
+                "lng": 51.186461448669
+            },
+            "platform": "divar",
+            "postedAt": "2024-06-18T15:30:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:12.512742Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gZxN6tIx",
+            "attributes": {
+                "اتاق": 2,
+                "استخر": "دارد",
+                "آلاچیق": "دارد",
+                "آخر هفته": "۸,۰۰۰,۰۰۰ تومان \/ شب",
+                "باربیکیو": "دارد",
+                "متراژ زمین": "۱۴۰ متر مربع",
+                "متراژ ویلا": 140,
+                "روزهای عادی": "۳,۵۰۰,۰۰۰ تومان \/ شب",
+                "ظرفیت اضافه": "۲۵ نفر",
+                "فضای سبز\/باغ": "دارد",
+                "ظرفیت استاندارد": "۶ نفر",
+                "هزینهٔ هر نفر اضافه": "۵۰۰,۰۰۰ تومان \/ شب",
+                "تصویر‌ها برای همین ملک است؟": "بله",
+                "روزهای خاص (تعطیلات و مناسبت‌ها)": "۱۰,۰۰۰,۰۰۰ تومان \/ شب"
+            },
+            "imageCount": 20,
+            "description": "بنام پروردگار\nاول بازدید بعد اجاره\nمواظب افراد سودجو باشید\n۳\/۵ت پایه پارت تایم ۲ نفر می‌باشد\nاجاره باغ ویلا پاشا دارای بیش از ۲۰۰۰ فایل متناسب با بوجه شما بهترین لوکیشن های ویلا : برای مشاهده ی فایل های بیشتر تماس گرفته شود برای اعتماد شما نسبت به کار ما برای رزرو آنلاین عکس حساب بانکی و مدارک شناسایی فرستاده میشودامکان بازدید همه روزه ۱۲ تا ۱۴ رزرو کامل ✅پارت تایم ✅ جهت مراسم دورهمی تولد امکانات کامل رفاهی و تفریحی در ویلاهای لوکس و لاکچری با امکانات بی نظیر و قیمتی مناسب برای انواع مراسم و دورهمی های شما محیطی لوکس و به یاد ماندنی تمامی ویلاها دارای نظارت بهداشتی و خدمات ضد عفونی میباشند متراژهای مختلف و امکاناتی عالی : انواع استخر ( سرپوشیده ، آب گرم ، تصفیه ، رو باز و...) جکوزی داخلی و خارجی با چشم انداز دیدنی مبله (مجهز به سیستم صوتی و پخش مناسب ) زمین بازی ( تنیس ، فوتبال ، بسکتبال ، والیبال و ...) امکانات تفریحی ( بیلیارد ، فوتبال دستی ، کنسول بازی ، پینگ پونگ و...) دوبلکس ، تریبلکس ، فلت ، سالن دار و... پارکینگ مناسب جهت خودرو با تشکر از دیوار",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ خرداد ۱۴۰۳، ۱۹:۰۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/mZzAlFjpRD5F7oZP5plGKQ\/44258c1d-61b7-4df5-a8ff-5308376cc549.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/QanbnjI1",
+            "adId": "QanbnjI1",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3200000,
+            "title": "اجاره آپارتمان مبله روزانه و هفتگی در رودکی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/oeCtz6Coi5y-8L_6azvtSA\/93d67460-ab8f-4f1c-8f75-af04ffdd6abb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CzfKXjavGIG5b3StUOeYNQ\/f6dd8032-b362-4075-89fd-46cd139d852a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/htGpE1EhQMBrj8dNV0QnZw\/af1afc60-04a9-4f5a-97a5-54774222b8ac.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ygF06zxYUhRsslgf6zgeCg\/c589cd15-d84c-49f0-be63-a2ebfc38f8e0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vDUNwHn_DCrd7PuSenzcCg\/11ffd16b-5bde-4699-a336-a1f68690c3b0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0oAhu-EE3XCKwws6oCVJrQ\/7a830cef-5713-4206-90e7-87ebb972315e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bGu9Iauwj8EQn-BB0PCy2w\/383fc9be-edfd-4816-9c2c-aacb7a82e342.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ کوتاه‌مدت",
+                    "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+            },
+            "currency": "IRT",
+            "district": "جمال‌زاده",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:05Z",
+            "location": {
+                "lat": 35.700652755202285,
+                "lng": 51.389138861393604
+            },
+            "platform": "divar",
+            "postedAt": "2026-04-21T13:07:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:12.516406Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/QanbnjI1",
+            "attributes": {
+                "اتاق": 1,
+                "متراژ": 80,
+                "آخر هفته": "۳,۵۰۰,۰۰۰ تومان \/ شب",
+                "مبله کامل": "هست",
+                "ظرفیت اضافه": "۱ نفر",
+                "ظرفیت استاندارد": "۴ نفر",
+                "هزینهٔ هر نفر اضافه": "۵۰,۰۰۰ تومان \/ شب",
+                "تعطیلات و مناسبت‌ها": "۳,۸۰۰,۰۰۰ تومان \/ شب",
+                "تصویر‌ها برای همین ملک است؟": "بله",
+                "روزهای عادی (شنبه تا سه‌شنبه)": "۳,۲۰۰,۰۰۰ تومان \/ شب"
+            },
+            "imageCount": 7,
+            "description": "بزرگترین مجموعه اجاره هتل و اقامتگاه در تمام مناطق تهران به صورت پارت تایم \/ روزانه \/ ماهانه \/ هفتگی و ماهانه\n\nدوخواب 80 متری در محدوده غرب تهران\nنوساز با تمام امکانات فول\nمناسب برای خانواده های محترم\nو زوج های جوان\n\n✔️واحدهای بسیار شیک و تمیز در بهترین منطقه غرب تهران\n\n✔️دارای پارکینگ\n\n✔️دارای نگهبان ۲۴ساعته و دوربین مدار بسته\n\n✔️نانوایی و سوپرمارکت (1 دقیقه)\n\n✔️نزدیک بانک و پمپ بنزین\n\n✔️نزدیک به بیمارستان های غرب و مرکز :\nتریتا \/ برکت \/ نیکان \/ آفتاب \/ امام خمینی \/ فیروزگر \/ دی \/ پارس \/ المهدی \/ رسول اکرم \/ آتیه \/ امام حسین \/شهدای تجریش \/ شهید رجایی \/ میلاد \/\nفارابی \/ شریعتی \/ لاله \/ عرفان و...\n\n✔️نزدیک به مترو (5 دقیقه)\n\nبرای رزرو و اطلاعات بیشتر تماس بگیرید\n\nدوره اجاره\n\nامکانات رفاهی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱ اردیبهشت ۱۴۰۵، ۱۶:۳۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hOk3-okg3vJBG5iKqiBlYw\/93d67460-ab8f-4f1c-8f75-af04ffdd6abb.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wavMrvH5",
+            "adId": "wavMrvH5",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 18800000000,
+            "title": "۶۵متر \/شمال دکتر هوشیار\/اسانسور دار",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S5IhyJeQ5C-GQhUmJMIhXA\/9475a40d-d6aa-472e-b3ea-e397e8978bbc.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "دکتر هوشیار",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:03Z",
+            "location": {
+                "lat": 35.69642064413231,
+                "lng": 51.34825850105121
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:09:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:12.520622Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wavMrvH5",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "وام": "دارد",
+                "اتاق": 1,
+                "ساخت": 1395,
+                "طبقه": "۱ از ۵",
+                "متراژ": 65,
+                "آسانسور": true,
+                "تعداد حمام": 1,
+                "جهت ساختمان": "شمالی",
+                "وضعیت سکونت": "مالک سکونت دارد",
+                "انباری ندارد": true,
+                "نمای ساختمان": "ترکیبی",
+                "نوع آشپزخانه": "اپن",
+                "بازسازی‌ شده": "هست",
+                "پارکینگ ندارد": true,
+                "تعداد واحد در طبقه": 2,
+                "تعداد سرویس بهداشتی": 2,
+                "تعداد کل طبقات ساختمان": 5,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "۶۵مار تک خواب\nاسانسور دار +بالکن سدتاسری\nارتفای سقف ۳متر\nامکان پارک داخل ساختمان\nواحد تمیز بدون خرج\nسرویس ها مخفی\nفول کمد و کابیت\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/6HLb3jpYMC-nsj5DVHA1DA\/9475a40d-d6aa-472e-b3ea-e397e8978bbc.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wav45omZ",
+            "adId": "wav45omZ",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 37000000000,
+            "title": "کوچه خورشیدی فر سایر توضیحات شنیدنیست",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/NlMQE6jBi388iDv_XdSixQ\/13a55abd-ed93-4289-83d6-7b8e2310f209.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/a5RvMDR-5UXC7SEttwDrmg\/230d0635-af58-440b-bc92-636d0fec90f5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ib9dVqL-elWsTFJyiKDBlw\/0edf2188-bce0-49ef-98e6-f6191a5e001b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kvbnNOHpyNkcWJgoKXzhvg\/bbcc7ef6-aad9-4c2b-8c9a-b4375ce9ed82.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wAXHfrHofEhgd0e4Xg5ujw\/9764bf50-1b73-44c9-a7c5-5509dda9a4e0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VBN01GNwA-4uX0Hsaw2gDg\/8f0b12f4-b677-4a2b-b9ae-ed40048d65d3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Q-Lued5_0vj6j8VGDWY7RA\/eb068dc6-d74d-40e9-9b76-69a2a0becc84.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pUlpzY8d8-YHyH-vPdKwvg\/8916d296-99a3-459c-a80a-0fd7abd34e65.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Q_CyPCVfwSvR3YAURxx2fQ\/c29e4fbd-0a14-4a88-8763-10a493fe884b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RsUSQ_KHDWUaoTlU-iFagQ\/ad916bc7-050e-4b43-bbd0-1df0f5f6f572.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hMy7Tatdj27T-IeIypSUXQ\/ea4b8196-9892-4c4f-b90f-623d3236f087.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0Q5EdaLk7iWWONA9eWrmTQ\/d063a88d-f8dc-4f07-a748-40be7ea717e6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/NG29ay5hQVHrNzLarDvAdA\/b3281f22-d335-4157-87d7-1a8415a8ae69.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:08:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "سرتخت",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:55Z",
+            "location": {
+                "lat": 35.588513924044,
+                "lng": 51.434025227465
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T11:02:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:12.523611Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wav45omZ",
+            "attributes": {
+                "اتاق": 3,
+                "ساخت": 1404,
+                "طبقه": 4,
+                "متراژ": 113,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 13,
+            "description": "دوستان تو تمامی اگهی هاقیدشده براخرید ملکتون وقت بزارید حضوری بیاییددفتر\nمهمه باکیاخانه دارشوید\nاملاک شاهکارمیدان شهرری نبش کوچه پاکدامن جنب مسجدالرضا\nتماس سرکارخانم بیابانی☎️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۱۴:۳۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/BKNUnrvLWwPBrgI0WqHY0w\/13a55abd-ed93-4289-83d6-7b8e2310f209.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgDBDU",
+            "adId": "waxgDBDU",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6800000000,
+            "title": "60 متر کم‌سن‌و‌سال\/سند تک برگ\/فایل به قیمت*",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bpGvehvQAkPwiz20vQIzPA\/680d1c5e-c33f-48c7-a4d8-bb181673b0b1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/tF8wkJvhLaL0bDgo2owoQg\/5c4c2f6b-f783-4279-87fb-a1e05f03cd39.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lSGtM2_r0BFVtitlcYw38Q\/8a25f571-420c-4ce2-8bd8-4d38c1170d27.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wWX-qG098BJuwVmNhZrXBQ\/cbae40fd-1f63-4609-ac14-db656aeb8c3c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TSfcHDwzSU9WCRABkNdOAw\/f8e8a3ed-83f2-4d3d-92cf-33bbf67f3c8b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/l2SQFOygO6D_92x337wC3w\/a9f96080-b9ad-4154-8a57-5fea29303dae.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ki__3O5RgQA9uPj3Vf2-jQ\/377277ba-de71-4189-8b2d-f0d9c8d52f13.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "شهر زیبا",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:52Z",
+            "location": {
+                "lat": 35.74963080688421,
+                "lng": 51.2893091558923
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:12.528028Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgDBDU",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "اتاق": 2,
+                "ساخت": 1400,
+                "طبقه": 2,
+                "متراژ": 60,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "نوع آشپزخانه": "اپن",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 7,
+            "description": "بنام خدا\n۶۰ متری سالن خوش نقشه رو به نما\nاتاق خواب بزرگ تخت خور\nآشپز خونه فوول نصبیات\nبالکن و انباری\nسند تک برگ\nجهت اطلاعات بیشتر لطفا تماس بگیرین.\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/GaZ07sxRXIfE6YaFPvQaQQ\/680d1c5e-c33f-48c7-a4d8-bb181673b0b1.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgzCm8",
+            "adId": "waxgzCm8",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "اجاره دکه",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZuetGmfjeqkSig2sm7AKWw\/19de36c1-95c7-4944-86f8-924e5bc26fa8.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": 10000,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ دفتر اداری و تجاری",
+                    "اجارهٔ مغازه و غرفه"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ مغازه و غرفه"
+            },
+            "currency": "IRT",
+            "district": "زنجان جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:50Z",
+            "location": {
+                "lat": 35.697191046995,
+                "lng": 51.359974030466
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "rent",
+            "scrapedAt": "2026-12-27T16:09:12.530362Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgzCm8",
+            "attributes": {
+                "اتاق": "بدون اتاق",
+                "ساخت": 1405,
+                "متراژ": 10,
+                "اجارهٔ ماهانه": "۱۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "اجاره دکه با دخل خوب نیاز مندم باهام تماس بگیرین",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ISHqeOPAw40yBoWoBMVnNw\/19de36c1-95c7-4944-86f8-924e5bc26fa8.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgjAfn",
+            "adId": "waxgjAfn",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 52500000000,
+            "title": "جنت آباد جنوبی \/ چهارباغ\/ ۱۰۹ متر\/ فول بازسازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DIgxJqwqFPYKT-22M3HwcQ\/308af724-5f03-4bae-87ac-8e0893b3e0de.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/tX5sqJtZKziEf9s1LIyVug\/9112e3b5-733e-4d19-b23a-517b888bdb8b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ill02Wydzw0fXuz1a6uIqw\/ffb75ffa-cfdb-4e33-9796-77db9363dc41.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0dBmsl525i8C7sNDxyn8ww\/09b7cc26-3dec-425b-92dd-2a9ffb29e91e.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "جنت‌آباد جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:46Z",
+            "location": {
+                "lat": 35.750728429890245,
+                "lng": 51.30839134247817
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:12.532975Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgjAfn",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1399,
+                "طبقه": 4,
+                "متراژ": 109,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "نمای ساختمان": "سنگ",
+                "نوع آشپزخانه": "اپن",
+                "بازسازی‌ شده": "هست",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 4,
+            "description": ">> Top location <<\n⚜️⚜️⚜️⚜️⚜️⚜️⚜️⚜️⚜️⚜️⚜️\n⚜️جنت آباد جنوبی_چهارباغ⚜️\n⚜️۱۰۹ متر⚜️\n⚜️۲ خواب ⚜️\n⚜️ طبقه چهارم ⚜️\n⚜️ ۱۰ واحدی ⚜️\n⚜️ نما تراورتن ۶ ساله ⚜️\n⚜️⚜️⚜️⚜️⚜️⚜️⚜️⚜️⚜️⚜️\n\nکارشناس تخصصی منطقه ۵\n\n⚜️ بیگ جانی ⚜️\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/DSpU_o7l7ioDlZ2jm-Ariw\/308af724-5f03-4bae-87ac-8e0893b3e0de.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgDA2T",
+            "adId": "waxgDA2T",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 24900000000,
+            "title": "75 متر \/ یه خواب \/ بازسازی شده \/ روبه بیرون \/ بیمه",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QcKnSkFOE7nRzQqQT3Nu9A\/7f3ad116-574c-4094-af4e-9276c8895202.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zigxBbxLej9jIAzJCL4ppQ\/98987e0d-222e-4001-b314-31d5d8e2da65.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/98NjCwmxuS4I4C9s3PfkVQ\/802648f4-ef70-4a4d-b6a2-e95d00049844.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7zyEYIBJYUR6FZrXSkM3EQ\/5a80ae28-d88d-4a13-891c-8934e8a0c6b8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xaMWV65cHLFV_Dh_8_QuRw\/41d89ab1-b512-493a-a8db-d1c54fe7306e.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "کوی بیمه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:45Z",
+            "location": {
+                "lat": 35.70822548757381,
+                "lng": 51.32059992790556
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:12.535239Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgDA2T",
+            "attributes": {
+                "اتاق": 1,
+                "ساخت": 1388,
+                "طبقه": 1,
+                "متراژ": 75,
+                "انباری": true,
+                "پارکینگ": true,
+                "تعداد حمام": 1,
+                "نوع آشپزخانه": "بسته",
+                "بازسازی‌ شده": "هست",
+                "آسانسور ندارد": true,
+                "تعداد سرویس بهداشتی": 2,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 5,
+            "description": "فروش فوری\n75 متر بازسازی شده بدون خرج\nسالنی خوش نقشه تنوع در چیدمان\nاتاق خوابی مستر روبه بیرون\nآشپز خانه پر کابینت مدرن\nتراس قابل چیدمان روبه حیاط\nقابلیت رهن تا 2\/000میلیارد\nلوکیشنی عالی با دسترسی به اتوبانها مراکز خرید خدمات شهری\nاسماعیلی مشاور تخصصی منطقه 5\nبرای کسب اطلاع بیشتر تماس بگیرید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/_TQP99C02jdL7fPTsVIj2g\/7f3ad116-574c-4094-af4e-9276c8895202.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxczuT-",
+            "adId": "waxczuT-",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "واحد تخلیه ...110متری فول",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9wsGbgRegHTXKKUkUAjFAw\/a6f3eece-1c66-4000-90b3-56fa3b3f7ca4.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": 2500000000,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ مسکونی",
+                    "اجارهٔ آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "شهرک شریعتی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:36Z",
+            "location": {
+                "lat": 35.63673276286741,
+                "lng": 51.37687167535869
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "rent",
+            "scrapedAt": "2026-12-27T16:09:12.537702Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxczuT-",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1395,
+                "طبقه": 7,
+                "متراژ": 110,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "انباری ندارد": true,
+                "نوع آشپزخانه": "بسته",
+                "اجارهٔ ماهانه": "۱۰۰,۰۰۰ تومان",
+                "تعداد واحد در طبقه": 2,
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "imageCount": 1,
+            "description": "سلام و عرض ادب\nواحد 110متری\nدو خواب\nفول امکانات\nدو واحدی\nلوکیشن عالی ...نزدیک مترو ...دسترسی به اتوبان و مترو عالی\nلطفا فقط تماس ...\nچت پاسخگو نیستم\nمشاور تخصصی منطقه خانم آقایی\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/oHYds-6BICB72CInyhkiCA\/a6f3eece-1c66-4000-90b3-56fa3b3f7ca4.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waW4mtjM",
+            "adId": "waW4mtjM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "۱۳۵ متر نوساز تکواحدی ۳خواب شمال مرزداران",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/15S41YIrTejtEyDnd_E8jQ\/200a8b7e-20dd-4670-9566-0767e4a49fed.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mGmrWfvUrfn5rV6BXOhBNw\/5ad1db3c-ef17-4238-af3b-8552bfdc1566.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": 8000000000,
+            "bumpedAt": "2026-12-27T16:08:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ مسکونی",
+                    "اجارهٔ آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "مرزداران",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:33Z",
+            "location": {
+                "lat": 35.73785083315,
+                "lng": 51.33913707644
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-07T09:40:00Z",
+            "priceType": "rent",
+            "scrapedAt": "2026-12-27T16:09:12.539710Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waW4mtjM",
+            "attributes": {
+                "اتاق": 3,
+                "ساخت": 1401,
+                "طبقه": "۳ از ۵",
+                "متراژ": 135,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "جهت ساختمان": "جنوبی",
+                "بازسازی‌ شده": "هست",
+                "اجارهٔ ماهانه": "رایگان",
+                "تعداد واحد در طبقه": 1,
+                "تعداد کل طبقات ساختمان": 5,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 2,
+            "description": "هوالرزاق\n\n۱۳۵ متر ۳ خواب خوش نقشه دو کله نورگیر\n\n۵ طبقه تکواحدی \/ مشاعات مرتب و عالی\n\nتاپ لوکیشن منطقه \/ بدون مالک\n\nعکس های واحد موجود می باشد\n\nاملاک رایگان\nمشاور شما\nبیگی\n\nمناسب برای",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۶ آذر ۱۴۰۵، ۱۳:۱۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/uYF73WyCdOjxqqucYVFfzA\/200a8b7e-20dd-4670-9566-0767e4a49fed.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

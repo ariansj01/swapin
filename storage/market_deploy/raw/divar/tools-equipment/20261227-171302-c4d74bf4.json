@@ -1,0 +1,581 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "tools-equipment",
+    "run_id": "c4d74bf4-a7da-4739-a6db-a2a8c67f8a88",
+    "fetched_at": "2026-12-27T17:13:02+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/gaDv2X97",
+            "adId": "gaDv2X97",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 60000000,
+            "title": "رادیاتورشور\/بخاری شور\/بلوک سیلندر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PbMLlAp5-_eXv1ho6Zpbaw\/2b4040d8-8367-4ab9-9688-9710577c2cfa.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AOd9DY0uzHWb8UJIXwDi4g\/8634d75a-0eb7-4f69-94b4-de843cdfe19b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/aCJa2NvKYadvrulBS3CztA\/ca419743-1c05-4b36-9f81-2b2b71248ebd.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:12:00Z",
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "ماشین‌آلات صنعتی"
+                ],
+                "slug": null,
+                "nameFa": "ماشین‌آلات صنعتی"
+            },
+            "currency": "IRT",
+            "district": "سنگلج (شاپور)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:12:46Z",
+            "location": {
+                "lat": 35.668828042239,
+                "lng": 51.413137358449
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-05T09:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.522980Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaDv2X97",
+            "attributes": {
+                "وضعیت": "نو"
+            },
+            "imageCount": 3,
+            "description": "رادیاتورشور\nبخاری شور\nبلوک سیلندر\nاقساط بدون بهره\nتمام اتوماتیک\nبرای اطلاعات بیشتر تماس بگیرید\nکارشناس فروش حسن پور\n\nشرایط پرداخت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ مهر ۱۴۰۵، ۱۲:۵۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Zn5VKl1IJSsChvA5hcQecA\/2b4040d8-8367-4ab9-9688-9710577c2cfa.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSscWdz",
+            "adId": "waSscWdz",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1850000,
+            "title": "شارژ و خرید و فروش ویژه کپسول های آتش نشانی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QUNy0qiD8opQ_D6qjiqR2Q\/a460197c-7eba-46dd-ae51-88cd83c76b70.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zfWB5rTcnEwSvHJW8Td5IQ\/36a5aff6-b9d5-4412-b9f1-a7470a419262.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TnxZ8D9SngbT-Cdzn5jF_Q\/f9cfb18e-2b71-4321-b990-453dba703844.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eoaOfFm4n3l9HqdxZEHoaA\/64333105-d712-40a6-b3ee-af13ff8be073.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:12:00Z",
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "ابزارآلات"
+                ],
+                "slug": null,
+                "nameFa": "ابزارآلات"
+            },
+            "currency": "IRT",
+            "district": "هفده شهریور",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:12:16Z",
+            "location": {
+                "lat": 35.662825121898,
+                "lng": 51.294299439903
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T14:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.524785Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSscWdz",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع ابزار": "شارژی"
+            },
+            "imageCount": 4,
+            "description": "شارژ کپسول های اتش نشانی با بهترین پودر موجود بازار\nدارای جواز از اتحادیه مربوطه،آماده ی عقد قرار داد با ارگانها\nآموزش و رعایت نکات ایمنی دارای اهمیت بالاتری هستن نسبت به خرید یا داشتن تجهییزات ایمنی و اطفا،پس از هرجایی که خرید میکنید،آموزش و دستورالعمل هارو هم از فروشنده دریافت کنید،ما در مجموعه فرشتگان نجات از کارشناسان آموزش با سابقه ی عملیاتی بهره میبریم و این آموزش هارو در اختیار شهروندان عزیز قرار میدیم\nبه مجموعه هایی که کپسول برای شارژ میدن کپسول امانی داده میشود.\nمشاوره برای خرید متناسب با کاربری شما\nکپسول ۶کیلویی پودر از ۱\/۸۵۰ تا۲۸۵۰\nکپسول ۱۲ کیلویی پودر۲\/۷۰۰تا۴۲۰۰\nکپسول استیل بایا ۱۰لیتری از ۹\/۰۰۰میلیون\n۱۲کیلویی co2 (13\/500)\nقرقره هوزریل از ۷۵۰ت\nقرقره هوزریل کامل با شلنگ ۲۰متری و سرنازل۳۵۰۰\nجعبه اتشنشانی از ۴۹۰۰\nجعبه کمک های اولیه از ۹۵۰ت تا ۳\/۵۰۰\nشارژ ۱کیلویی ۲۵۰ت\n“ ۲ کیلویی۳۰۰ت\n“۳ کیلویی ۴۰۰ت\n۴ کیلویی ۶۵۰ت\n۶ کیلویی ۸۵۰ت\n۱۲کیلویی ۱۲۰۰\nتخفیف ویژه برای ساختمان ها و مجتمع های مسکونی،مراکز آموزشی،ارگان ها\nکلیه کپسول ها با بیمه نامه ارائه میشوند\n\nکاربرد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۷:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/FKLhP5SzD40X-q7hl-95hQ\/a460197c-7eba-46dd-ae51-88cd83c76b70.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaSHVkrg",
+            "adId": "gaSHVkrg",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1000,
+            "title": "کابینت سپهر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ac3vC_sGLsLOJcSbJ8HMtA\/b7f0bdcb-9618-4410-9762-fc274f6e035d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/La2pRqfTjrwUohX1bKqXKQ\/6ef710c3-c689-44c0-a500-e978ade2de58.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rTapS-nxM25fIY0dAcudNA\/11f55a4c-8b55-4c61-9857-f4f4e9b16bb4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Uv5A72prcMigMTJdV6mcmw\/bf573448-eaf1-4c3a-a203-397d418b4159.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kWKNfi7NKge5uuz4JarMIw\/f62ab7bd-0577-4d9e-b597-10d2c6d0f68e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zLgWWYFoailPyem6FQ4XsA\/b5aba588-c4a5-448c-ba8d-088829cbde04.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mxs--oTOitSNAFVJZBSxJw\/797f33d1-0fb9-4db1-b989-486267f6cb51.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HlUM5y9sppErk0CuXilWqw\/a1fc800f-4d8d-4953-9a3e-ef2e7c70b079.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:12:00Z",
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "مصالح و تجهیزات ساختمان"
+                ],
+                "slug": null,
+                "nameFa": "مصالح و تجهیزات ساختمان"
+            },
+            "currency": "IRT",
+            "district": "هفت حوض",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:12:11Z",
+            "location": {
+                "lat": 35.7282708723,
+                "lng": 51.491303799078
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-16T16:33:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.526495Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaSHVkrg",
+            "attributes": {
+                "وضعیت": "نو",
+                "واحد فروش": "متر طول",
+                "نوع مصالح و تجهیزات": "سایر"
+            },
+            "imageCount": 8,
+            "description": "⭕️***ساخت و نصب کابینت آشپزخانه مدرن و نئوکلاسیک ✅️\n\n⭕️ ***طراحی و اجرای کابینت آشپزخانه و دکوراسیون داخلی با توجه به فضای منزل و بودجه شما ✅️\n\n⭕️***اجرای کمد دیواری و کلوزت و جاکفشی ✅️\n\n⭕️ ***اندازه گیری و برآورد هزینه پیش از انجام پروژه ✅️\n\n⭕️ ***ارائه نمونه کار و مشاوره پیش ازسفارش ✅️\n\n⭕️***برای دریافت قیمت دقیق، ابعاد تقریبی و عکس فضای موردنظر خود را ارسال کنید تا راهنمایی‌تان کنم ✅️\n\n⭕️***توجه: قیمت نهایی با توجه به ابعاد، جنس ورق، نوع یراق‌آلات و جزئیات اجرا مشخص می‌شود ✅️\n\n⭕️***روزهای تعطیل نیز تا ساعت ۲۳پاسخگوی شما عزیزان هستم ✅️\n\n⭕️***سرتاسر تهران و حومه ✅️\n\n⭕️***شهرک صنعتی خاوران سایت چوبفروشان خیابان چناران یکم پ۵۶۱۰ ✅️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۴ مهر ۱۴۰۵، ۲۰:۰۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/WiYugw3RiOurWjDkb5nN8g\/b7f0bdcb-9618-4410-9762-fc274f6e035d.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgzxcM",
+            "adId": "waxgzxcM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "فروش عمده وخرده ملزومات ساختمانی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/f8xr3lmt8om9P3BBTfndJA\/5a27bd77-c388-45be-9790-d3885143ec46.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eL91LgZxeyKibrC3KSIZKA\/1ec908c4-81a1-4763-a9ec-5229bc088b78.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0Tu4HogsylDGSS49E7vEDg\/54258f14-3fd7-48f4-b648-b6d2a3187dd1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kfZvm9_rOmiGOKQuXC79Yg\/18f9ff4a-119c-4218-a5e5-6ad8bf32cda4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/V6QWJ5-JLnniS6yM4fdGFg\/dc40aab1-a112-489f-878c-77a8a853a718.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/r3whpq4-cZno6_C8p4d5mg\/1e0fe9e6-2606-4649-81ed-12fee704a1ac.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "مصالح و تجهیزات ساختمان"
+                ],
+                "slug": null,
+                "nameFa": "مصالح و تجهیزات ساختمان"
+            },
+            "currency": "IRT",
+            "district": "شادآباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:11:59Z",
+            "location": {
+                "lat": 35.66198930951614,
+                "lng": 51.31531240523408
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.527826Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgzxcM",
+            "attributes": {
+                "وضعیت": "نو",
+                "واحد فروش": "عدد",
+                "نوع مصالح و تجهیزات": "سایر"
+            },
+            "imageCount": 6,
+            "description": "عرضه انواع پشم شیشه،مفتول ( سیاه وسفید)،طوری مرغی (۹کیلو و۵کیلو)،تلمبه باددستی،دسته طی ،میخ",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/LUSP8FQK34o46IndyzPkjQ\/5a27bd77-c388-45be-9790-d3885143ec46.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaEqrrBy",
+            "adId": "gaEqrrBy",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "فروش بالابر هیدرولیک قدرتمند و باکیفیت",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8kYHc9vQ3b9ApTfGgdMNxw\/58572960-cef5-49d7-a048-7f2a1e8a2403.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/acx18eO_pDrH-7udOLptMw\/edc9d1cb-3063-45d8-8696-cfe2643e6f3f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AKSw_rBvtl6aqJN46-KkWg\/c34a3578-8d26-45dc-945f-96bdc1936d63.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ez0uKnN0Ny_Q7xlhczsOCA\/642d924e-0598-46b1-a2cf-b6f5fd92fb05.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/T7CRxmfiYBZVCgNLfaC0EQ\/615e6d2f-18f9-4fdd-af2f-06a249169edd.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:11:00Z",
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "مصالح و تجهیزات ساختمان"
+                ],
+                "slug": null,
+                "nameFa": "مصالح و تجهیزات ساختمان"
+            },
+            "currency": "IRT",
+            "district": "تهرانپارس غربی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:11:45Z",
+            "location": {
+                "lat": 35.74245705769182,
+                "lng": 51.53409732178791
+            },
+            "platform": "divar",
+            "postedAt": "2026-08-18T20:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.529526Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaEqrrBy",
+            "attributes": {
+                "وضعیت": "نو",
+                "واحد فروش": "عدد",
+                "نوع مصالح و تجهیزات": "سایر"
+            },
+            "imageCount": 5,
+            "description": "� ویژگی‌های مهم:\n✅ سیستم هیدرولیک قدرتمند و روان\n✅ عملکرد سریع و مطمئن\n✅ مناسب برای جابه‌جایی و بلند کردن بار\n✅ استحکام و دوام بالا\n✅ طراحی کاربردی و مقاوم\n✅ مناسب استفاده در محیط‌های صنعتی، کارگاهی، انبارها و مشاغل مختلف\n✅ سهولت استفاده و کاربری آسان\n✅ کاهش نیاز به نیروی انسانی و افزایش سرعت انجام کار ⏱️\n✅ گزینه‌ای مناسب برای افزایش بهره‌وری و صرفه‌جویی در زمان و هزینه\n\nیکی از مهم‌ترین مزایای بالابر هیدرولیک، قدرت و عملکرد قابل اعتماد آن در بلند کردن بار است. سیستم هیدرولیک باعث می‌شود عملیات بالا و پایین بردن بار با کنترل مناسب و به‌صورت روان انجام شود.\n\n️ این بالابر می‌تواند برای کارگاه‌ها، انبارها، واحدهای صنعتی، تعمیرگاه‌ها، فروشگاه‌ها و سایر محیط‌هایی که نیاز به جابه‌جایی یا ارتفاع دادن بار دارند مورد استفاده قرار بگیرد.\n\n️ کیفیت ساخت مناسب + قدرت بالا + کاربری آسان = یک انتخاب اقتصادی و کاربردی ✅\n\n⭐ اگر به دنبال بالابری هستید که در کنار قدرت مناسب، استفاده راحت و عملکرد قابل اطمینانی داشته باشد، این محصول را از دست ندهید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۷ مرداد ۱۴۰۵، ۲۳:۳۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/yOG5sI7TXxx2watzg08G8w\/58572960-cef5-49d7-a048-7f2a1e8a2403.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgjoFB",
+            "adId": "waxgjoFB",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3800000,
+            "title": "گریس پمپ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nBjZhrhfHMsVn4SjCr866g\/8be4817a-8dbf-4aa9-8743-d9d2bc81f880.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jmZO0GJtpGzvfVuMGFwPQg\/644d5fbb-518a-42de-8f00-85767ab37762.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bb8humKqsPUw1bMTQV2-8A\/7bc9165e-3df6-4603-a6f4-7983c0636559.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "ابزارآلات"
+                ],
+                "slug": null,
+                "nameFa": "ابزارآلات"
+            },
+            "currency": "IRT",
+            "district": "توحید",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:11:35Z",
+            "location": {
+                "lat": 35.702279434865,
+                "lng": 51.36624225705
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.531028Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgjoFB",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع ابزار": "دستی"
+            },
+            "imageCount": 3,
+            "description": "گریس پمپ دستی برند گروز ساخت هند. اکبند\n\nکاربرد\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/SSTeVG5A87SN0Eo7y1cnzg\/8be4817a-8dbf-4aa9-8743-d9d2bc81f880.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgjHbp",
+            "adId": "waxgjHbp",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1200000,
+            "title": "چسب اسلب الیاف دار AT300",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/tnrMdxCBgPgGfjriT9-46Q\/7d89309e-61b8-45e5-9975-a6eaec921cbd.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "مصالح و تجهیزات ساختمان"
+                ],
+                "slug": null,
+                "nameFa": "مصالح و تجهیزات ساختمان"
+            },
+            "currency": "IRT",
+            "district": "نجات اللهی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:11:16Z",
+            "location": {
+                "lat": 35.712683329962516,
+                "lng": 51.41477826833716
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.532410Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgjHbp",
+            "attributes": {
+                "وضعیت": "نو",
+                "واحد فروش": "عدد",
+                "هزینهٔ ارسال": "رایگان",
+                "نوع مصالح و تجهیزات": "سایر"
+            },
+            "imageCount": 1,
+            "description": "تا کیسه چسب سرامیک پرسلان\nاصل و استاندارد همراه با تاریخ تولید\n۲۰ کیلویی، اقتصادی تر نسبت به چسب bk2f و با همان کیفیت\nچسبندگی مناسب روی سطوح سیمانی و معدنی\nاجرای آسان با ماله دندانه دار، مناسب نصب کاشی، سرامیک و پرسلان\nبدون هزینه حمل و به قیمت ۲۰ درصد پایین تر (چون اضافه اومده)",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hhE7rMXW6TQA2bO9efUtlA\/7d89309e-61b8-45e5-9975-a6eaec921cbd.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/was8beDW",
+            "adId": "was8beDW",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6500000,
+            "title": "پک کامل تجهیزات تاتو",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pNCF9HLnzEXMjQ3v7urt4Q\/1ea173f9-e8fe-4581-b39e-9f051eaae667.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4CYCd2AoYHbz0Ps9IMCkmA\/756b8419-2dff-4b84-9712-b62b17d9cb0c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XNDFrFuM-lqurEBxWJdpbA\/948b1b50-f283-45a1-af8d-cf5a37cda357.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2hga35WrR_PVwmxjTIlSJw\/7811d320-bfac-4491-8985-d7ab0a71080c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wW0IYCfknZ3K8Xad85rk5A\/27562ae4-1482-4d4d-8693-bda0671cf196.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vzHmzr9eHvX56-5sALhcrg\/0b8a9e6a-c35b-48b9-9573-6343ee7738f7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/JGpHBPImqT2PMx0g9_eoBQ\/c5b780b6-4ac0-44d3-9ac8-ecc6156c5542.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RVKFkgM_nhrHtOC4eQWh2g\/081173fc-2b2c-4e21-ad46-5f772705cd83.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0J3mJxosp63HX5wPFLacZg\/4ff16aba-9fd6-4c61-ae28-425200e20953.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:11:00Z",
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "تجهیزات کسب‌وکار",
+                    "آرایشگاه و سالن‌های زیبایی"
+                ],
+                "slug": null,
+                "nameFa": "آرایشگاه و سالن‌های زیبایی"
+            },
+            "currency": "IRT",
+            "district": "دروازه شمیران",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:11:14Z",
+            "location": {
+                "lat": 35.699500332223415,
+                "lng": 51.43917126641824
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-24T06:49:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.533957Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/was8beDW",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع کالا": "دستگاه تاتو"
+            },
+            "imageCount": 9,
+            "description": "سلام\nپک کامل\nشامل دستگاه تاتو کرونوس داخل عکس مشخصه جعبه و لوازم یدک داره\nترانس دیجیتال\nکیف داخل عکس مشخصه بزرگ و جادار\nتعدادی سوزن و رنگ مشکی و سفید و بقیه لوازم که در عکس اول مشاهده میکنید تاریخ ها گذشته ولی برای تمرین مناسبه\nدستگاه و ترانس و کیف کاملا سالم هستن چندماهی بیشتر استفاده نشدن\nبا تشکر.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ دی ۱۴۰۵، ۱۰:۱۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/kuZuCMTg0h8fMh7bIyq0Og\/1ea173f9-e8fe-4581-b39e-9f051eaae667.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgjkUb",
+            "adId": "waxgjkUb",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1000000,
+            "title": "دو عدد فواره",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/JTmCiXEAty7_QCEYzF5X_Q\/31f0c40a-0a27-4254-89bd-87e96bfb62b5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4VpKgcA8VMgIGCrmmFfijw\/183fed51-f9ad-4f6e-b0f9-3842bf19392a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/A7Xs9cVQzco3a0tV2yA5QA\/d5309d86-5bd7-48ac-8f6e-a90daad68618.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cAfhOKjM1QATyXaphs8f8A\/b2fa60a4-b5af-4c8c-b370-7e18af379af7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "مصالح و تجهیزات ساختمان"
+                ],
+                "slug": null,
+                "nameFa": "مصالح و تجهیزات ساختمان"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:11:07Z",
+            "location": {
+                "lat": 35.722493478984,
+                "lng": 51.344489709139
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.535175Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgjkUb",
+            "attributes": {
+                "وضعیت": "نو",
+                "واحد فروش": "عدد",
+                "مقدار موجود": 2,
+                "نوع مصالح و تجهیزات": "سایر"
+            },
+            "imageCount": 4,
+            "description": "دوتا نازل فواره\n\nطبقاتی ۱.۲ اینچ. قیمت ۲ میلیون\n\nنمکدانی ۱.۲ اینچ. قیمت ۱ میلیون",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/UBL6_VVyXqXgc2Fm-x4yhA\/31f0c40a-0a27-4254-89bd-87e96bfb62b5.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaNiEhEM",
+            "adId": "gaNiEhEM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1000000000,
+            "title": "خریدار‌‌ و فروشنده یخچال ایستاده پرده هوا مکعبی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/23WjE6AFabIHUwJJv5P-VQ\/bfcff0dd-bbdd-4373-b113-c84cf8bd16d8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1lBPe_Zn94g-VOjSuSL6qQ\/8586d58f-8630-43fb-a3b4-7bfafc8b71f8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ohq14GEjy8WSI6oVzTe5cw\/ab1c3421-7d1b-43f2-b06b-2edd809ac69e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/g74bl5zNfoao9m8vnrMCAg\/da5984c4-1c64-4cd2-90d0-58190627d339.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4wHnBgZrMxW8eR4PHrDtVg\/6445cee1-c037-4b59-b04d-cbdd1c617378.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_5ghEoHDdx2bURNin-fusA\/13e58684-2ba7-4f16-8be2-0aecaab8d275.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_QE1cSb-I7oDn6dSI93Jbg\/627556fa-1525-47c9-bfe8-f3f41ed66738.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qn5WPEO55VI11UmjrJqR3g\/c9bb375a-295f-4510-ac3c-6080b488d43c.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:11:00Z",
+            "category": {
+                "path": [
+                    "تجهیزات و صنعتی",
+                    "تجهیزات کسب‌وکار",
+                    "فروشگاه و مغازه"
+                ],
+                "slug": null,
+                "nameFa": "فروشگاه و مغازه"
+            },
+            "currency": "IRT",
+            "district": "آرژانتین",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:11:05Z",
+            "location": null,
+            "platform": "divar",
+            "postedAt": "2026-08-25T07:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:12:50.536445Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaNiEhEM",
+            "attributes": {
+                "وضعیت": "کارکرده",
+                "گارانتی": "دارد",
+                "نوع کالا": "یخچال\/فریزر ویترینی",
+                "امکان ارسال": "دارد",
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 8,
+            "description": "خریدار و فروشنده یخچال ایستاده ویترینی\nپرده هوا متری مکعبی نوشابه بستنی ‌\nخریدار تجهیزات کافه و کافی شاپ ‌\nخریدار لوازم سوپرمارکت و فروشگاهی ‌\nخریدار لوازم پروتئینی و قصابی ‌\nخریدار لوازم لبنیاتی و قنادی ‌\nخریدار لوازم رستوران و فست فود ‌\nبرندهای ایران صنعت الکترواستیل فریجیدا انجماد اوگور کینو ارس\n⭕️خرید در محل تهران کرج قم قزوین همدان و غیره\n⭕️پاسخگویی ۲۴ ساعته بدون تعطیلی\n❗️برای پاسخگویی سریع تماس بگیرید\n⭕️عکس ارسال کنید\nباتشکر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ شهریور ۱۴۰۵، ۱۱:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/VhLm7mwsP-FnXOMiqf6tTQ\/bfcff0dd-bbdd-4373-b113-c84cf8bd16d8.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

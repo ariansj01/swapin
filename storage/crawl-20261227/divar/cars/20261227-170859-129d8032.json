@@ -1,0 +1,665 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "cars",
+    "run_id": "129d8032-91b1-47ef-b358-32add1bdd8e3",
+    "fetched_at": "2026-12-27T17:08:59+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waVAIBc8",
+            "adId": "waVAIBc8",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 12600000000,
+            "title": "C200cgiتبریزمعاوضه با خودرو",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IDQG9srD_UzalCM95aP8AA\/c62e0b10-4460-4b6c-bd49-3332a37b3ea2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/3RTHtYDWOWIVEWBMRcJg_Q\/6e10a688-8acd-4249-af58-32378d3b53ec.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/f4m-JtRht2OZrmwvjeQ8tQ\/ab9639cd-ec6b-4996-824c-7e4ab8a2a263.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6ikeq7NI1djzVzj_GiWAgQ\/b073f846-f034-4f9d-8b7b-79882b07743e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AtPE7ODiFzi7twclSe3z0A\/3f61b91d-6fed-4288-a083-0131f893f180.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ONnlEnJ7kZp6Nc67Ir0GdA\/ea9ea5d5-8909-4599-b2b0-44daa40f78f7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/k0NYjl9NQVqPyvxXgHEdtg\/b43ec99c-0787-4811-87ee-380f9f82068e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4Y6ikxr2NaPcHrSoK2jcXQ\/404febfe-4ddc-4d58-a372-398e833fe248.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:08:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "بنز",
+                    "کلاس C",
+                    "C200 معمولی"
+                ],
+                "slug": null,
+                "nameFa": "C200 معمولی"
+            },
+            "currency": "IRT",
+            "district": "عباس‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:41Z",
+            "location": {
+                "lat": 35.726682161033764,
+                "lng": 51.43616148693735
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-06T15:33:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.289463Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waVAIBc8",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 155000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "بنز کلاس C C200 معمولی",
+                "مدل (سال تولید)": 2012,
+                "مهلت بیمهٔ شخص ثالث": "۱۱ ماه"
+            },
+            "imageCount": 8,
+            "description": "بنزc200cgiموتور بلو بیرنگ بی توضیح،فنی در حد۱۵۵۰۰۰کارکرد،دیجیتال عقب سقف پانا،کمربند قرمز،بیمه نو،لاستیک‌ نو،خودرو آذربایجان شرقی تبریز میباشد ، قابل معاوضه با خودرو",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۵ آذر ۱۴۰۵، ۱۹:۰۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/d1Cvx_Y4pOzmsGBpgzwIag\/c62e0b10-4460-4b6c-bd49-3332a37b3ea2.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxcjsQ7",
+            "adId": "waxcjsQ7",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1150000000,
+            "title": "تیبا2",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/WQDdEIju4FIYohaZVLdlpg\/51fb0eab-ed55-4a4f-86a0-222a9a3a7754.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FT-g7m2i4utl1nLdqCzJ9w\/a8e13142-2067-4f5b-a304-eac5bdec4599.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/V1-RG12wysyC6tZ_7-dhDw\/4b49d7f2-187b-43d6-93eb-9f4d1a2a4002.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AjL4E-J-ja-NGAKLvq0HiA\/5e367b77-7376-49ed-b54f-b79f9ab161d0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تیبا",
+                    "2 (هاچبک)",
+                    "EX"
+                ],
+                "slug": null,
+                "nameFa": "EX"
+            },
+            "currency": "IRT",
+            "district": "درختی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:33Z",
+            "location": {
+                "lat": 35.77327578339302,
+                "lng": 51.361338080529976
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.292001Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxcjsQ7",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "کارکرد": 218000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "تیبا 2 (هاچبک) EX",
+                "مدل (سال تولید)": "۱۳۹۶ - ۲۰۱۷",
+                "مهلت بیمهٔ شخص ثالث": "۱ ماه"
+            },
+            "imageCount": 4,
+            "description": "تیبا2\nدور رنگ\nموتوری و فنی سالم\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/j4bZdLVMhWO1vKHmPcnAWQ\/51fb0eab-ed55-4a4f-86a0-222a9a3a7754.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxcDwI2",
+            "adId": "waxcDwI2",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6700000000,
+            "title": "سوناتا وایف مدل ۲۰۱۴",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ez4o1RpQQ_fHDSvQrMz8dA\/f4cfa6d3-c162-40c6-8174-e3eab4d09fca.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/suAHsMWzNudqkq9hQza0DQ\/fff37f3f-8389-4a60-be6f-02899e8b6b54.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/28bxCbAlvV-ndWO-9sXrbA\/bb7ca788-0b93-4a86-83aa-51294c6fd532.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Vu3XQq7drJcI2uZlJ5WKeA\/d75b488b-d1b5-4559-9f09-8603acc22066.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ehjFSO-kHbGicYz5VMK2QQ\/de737b3f-2d84-47f1-baf8-74134cd87402.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "هیوندای",
+                    "سوناتا YF"
+                ],
+                "slug": null,
+                "nameFa": "سوناتا YF"
+            },
+            "currency": "IRT",
+            "district": "جوادیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:24Z",
+            "location": {
+                "lat": 35.655476215834,
+                "lng": 51.382682073905
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.294568Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxcDwI2",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 190000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "هیوندای سوناتا YF",
+                "مدل (سال تولید)": 2014,
+                "مهلت بیمهٔ شخص ثالث": "۷ ماه"
+            },
+            "imageCount": 5,
+            "description": "سلام\nماشین مرتب شاسی سالم\nبا شیفتر فرمون\nتو مارون\nچهار حلقه لاستیک نو\nبرای بازدید هر ساعتی بخواین میتونی بیاین\nماشین خونست\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/n15iZK-zKfPUHn5YkId99A\/f4cfa6d3-c162-40c6-8174-e3eab4d09fca.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wawMCIRo",
+            "adId": "wawMCIRo",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 9600000000,
+            "title": "کیا سورنتو ۲۰۱۳",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/B6uotc6_wOS27Vw3rL6vLQ\/d43fba77-5e3a-4487-a291-afac346aab7b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7VxZSwdX3_46EetAFQIlBQ\/a9bfc019-4f30-42fb-b76b-32732570d029.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_7LuULnjnFfSihFOT3gpFw\/e05ce98c-ca92-407f-af41-cedaad9e68c5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6S5lfgx6bz2czv3VuxxVag\/49db03e3-2917-48b3-81d8-b484c7c38be8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mrJhtTd2G2xvA93VQA3zWg\/5849d261-08fc-472d-a6f4-aa570e48ad6b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "کیا",
+                    "سورنتو",
+                    "نسل دوم"
+                ],
+                "slug": null,
+                "nameFa": "نسل دوم"
+            },
+            "currency": "IRT",
+            "district": "پرستار",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:15Z",
+            "location": {
+                "lat": 35.68957732366749,
+                "lng": 51.486206885847935
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.297290Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wawMCIRo",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 216644,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "کیا سورنتو نسل دوم",
+                "مدل (سال تولید)": 2013,
+                "مهلت بیمهٔ شخص ثالث": "۳ ماه"
+            },
+            "imageCount": 5,
+            "description": "فروش خودرو مساوی با تعویض پلاک، بازدید خودرو در شهر چالوس\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/2GtN4-11yi3j7jHvrvyZfQ\/d43fba77-5e3a-4487-a291-afac346aab7b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxcz42k",
+            "adId": "waxcz42k",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2750000000,
+            "title": "برلیانس ۳۳۰ اتومات تمیز",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/X_sRhm_svDqwKsbaJ9wc1Q\/fa44279f-b3bb-4fd6-a193-c0432a8d101b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/gOpN4T4gVWrMCgDuX3XcnA\/9dd14927-269b-4d80-9c29-aa0e88ece92e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/gd-BqVAOAxYeFgtb5-cOQQ\/f094127f-4cfe-46fb-9277-e855a6abbb29.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/y6MM-Uw9UzgM8gyVtRnl_w\/cf2e5a50-cb1c-4c97-bd9f-a1300b660b5f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0xNl-cLvKZndJOleZvff1A\/7ee7af1c-1231-4088-9db7-5e8039e07360.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Gt0O8A6iKUvVEJBB7fX4kg\/887abf15-c7e1-4497-87a9-fb873b7b24cf.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "برلیانس",
+                    "H330",
+                    "اتوماتیک 1500cc"
+                ],
+                "slug": null,
+                "nameFa": "اتوماتیک 1500cc"
+            },
+            "currency": "IRT",
+            "district": "شیخ هادی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:11Z",
+            "location": {
+                "lat": 35.689450487261,
+                "lng": 51.403863438595
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.299916Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxcz42k",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 140000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "برلیانس H330 اتوماتیک 1500cc",
+                "مدل (سال تولید)": "۱۳۹۶ - ۲۰۱۷",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 6,
+            "description": "باسلام\nبرلیانس ۳۳۰ اتومات\n\nیه درصندوق رنگ\nکم کار\nفنی و گیربکس سالم\nبدنه خوشگل بی خط و خش\nشاسی ها پلمپ\nداخل تمیز\n۶ماه بیمه\nبازدید تخفیف قم\nتخفیف پای معامله\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/xxEYRd3jSBWK040pOvWaPA\/fa44279f-b3bb-4fd6-a193-c0432a8d101b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxcDrRf",
+            "adId": "waxcDrRf",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2730000000,
+            "title": "ال۹۰ پلاس اتومات",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_Gdz-NhEfqHGY3yu1vdctA\/f0061aff-e4c7-4666-bd38-e55a55284ab5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0MI0wGD33guqrR75SZXNEQ\/e20ad5c3-88fa-4d0f-9cda-5827b95bd573.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/oWO-2ui12lEHSqk_SNgIug\/5a5b1b3c-54a3-46f7-a129-751698c1b647.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_5JJqFByrvoFg_o-gYuTLQ\/81a71aa4-1dca-42e9-9065-74c38bc1920e.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "رنو",
+                    "تندر 90 (L90 لوگان)",
+                    "اتوماتیک"
+                ],
+                "slug": null,
+                "nameFa": "اتوماتیک"
+            },
+            "currency": "IRT",
+            "district": "مدائن",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:03Z",
+            "location": {
+                "lat": 35.732753247457,
+                "lng": 51.50059043868
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.302511Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxcDrRf",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 80000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "رنو تندر 90 پلاس اتوماتیک",
+                "مدل (سال تولید)": "۱۳۹۸ - ۲۰۱۹",
+                "مهلت بیمهٔ شخص ثالث": "۸ ماه"
+            },
+            "imageCount": 4,
+            "description": "ماشین تحویلی ۹۸\n۸۰تا کارکرد زاپاس استفاده نشده\nفنی در حد تمام مصرفی ها تعویض شده\nدوتیکه جزئ رنگ در حد خط وخش بوده زیر درب و لب گلگیر خیلی جزئی\nبازدید کرج فردیس\nلطفا کاسب تماس نگیر معامله نمیکنم.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/PyxPG5lxxfxErUC1QqZwWw\/f0061aff-e4c7-4666-bd38-e55a55284ab5.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxcT0kI",
+            "adId": "waxcT0kI",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 10500000000,
+            "title": "تویوتا کرولا کراس ۲۰۲۶",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Js7KQ3V1XG4jv9TwzjA8Dw\/a05ee76a-21fe-495f-99fe-a40de2af1a2e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TCBD6f1-kZR3Cpr_R1NMFg\/01d59d4d-7958-48d8-a364-383ce15845a1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تویوتا",
+                    "کرولا",
+                    "کراس هیبرید 2 لیتری"
+                ],
+                "slug": null,
+                "nameFa": "کراس هیبرید 2 لیتری"
+            },
+            "currency": "IRT",
+            "district": "بلوار کشاورز",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:08:00Z",
+            "location": {
+                "lat": 35.70839708939769,
+                "lng": 51.396162107916936
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:08:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.304968Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxcT0kI",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 9000,
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "تویوتا کرولا کراس هیبرید 2 لیتری",
+                "مدل (سال تولید)": 2026
+            },
+            "imageCount": 2,
+            "description": "تویوتا کرولا کراس ۲۰۲۶\n۹ تا کار\nمشابه صفر\nسالم بدون هیچ گونه خط و خش و مشکل\nرادار بین خطوط\nکروز کنترل تطبیقی\nسان روف\nصندلی راننده برقی\nو….\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/p08kebvwHP3FY5owIdRISA\/a05ee76a-21fe-495f-99fe-a40de2af1a2e.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/warI-p3d",
+            "adId": "warI-p3d",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1535000000,
+            "title": "تیبا ۲ مدل ۴۰۱",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mMqotzIm7bX3rGF-k_C9Hg\/aec003df-f5e5-4d16-8bee-35b2493cea61.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/klpbb60IbkjVfGwbLliwYw\/e5e35025-1170-4abe-8209-98c8a56e7c41.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Nz0s1N_CWcvoxClA-xDHxQ\/dad0a1d6-354e-4ccd-be6b-d7b97c5791b1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9aI3NqzmcKAieRY-qC2RwA\/8a16aa08-46c1-4743-bf11-b4156786db2f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:07:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تیبا",
+                    "2 (هاچبک)",
+                    "EX"
+                ],
+                "slug": null,
+                "nameFa": "EX"
+            },
+            "currency": "IRT",
+            "district": "صالح‌آباد شرقی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:07:55Z",
+            "location": {
+                "lat": 35.60731520538478,
+                "lng": 51.39986023497288
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-23T15:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.307888Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/warI-p3d",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 74000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "تیبا 2 (هاچبک) EX",
+                "مدل (سال تولید)": "۱۴۰۱ - ۲۰۲۲",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۵ ماه"
+            },
+            "imageCount": 4,
+            "description": "بسیار تمیز و مرتب داخل کابین مشابه ...\nفنی سواری عالی..\nهر چهار شیشه برقی..\nاینه ها برقی...\nچهار لاستیک ۹۰ درصد...\nمصرفی ها تعویض شده...\nبیمه تا اخر برج ۱...\nضبط بلوتوثی.. کفپای ۳بعدی...\nقیمت بسیار مناسب،..\nخلاصه ماشین از همه لحاظ صحیح و سلامت...\nتخفیف کوچیک پای معامله..\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲ دی ۱۴۰۵، ۱۸:۳۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ga2WJr-4ZRwuuNT2RAzkmA\/aec003df-f5e5-4d16-8bee-35b2493cea61.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxcjyXb",
+            "adId": "waxcjyXb",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2130000000,
+            "title": "اطلس GL مدل 1404 (استثنایی)",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PWmBoDnvLKFpPBphTEgIcA\/bd499177-bed9-4cc7-8510-941a61307f2a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/oNCxKN5tuBZQDHDcVeCiQA\/9be3e42d-af78-43c4-8385-60f516572dda.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ShBqy5x6zA8TTncKe4kqYQ\/5780e9ef-b96b-4ecc-b163-80cbb555e6eb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0z2FuKHTfXAJTcOMdTWg5w\/52337ae3-d0db-4c1a-8725-7f35cd546e4b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S1WnH-j1m9SRiLyKKH2bRQ\/65e9455a-a076-4af5-9842-02faca55c25a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uPBYKHUWE9Z7-y1DNd2JyQ\/08e69bef-d83a-4b17-a6bd-62b3235207c4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7lBMPvwS8ZvrDEanVb7tmg\/1e579481-1833-4235-aed2-eab12403fea7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9R-CxhyqUBwZYRkySDCL1g\/afa06526-48d6-4b17-b2a9-8a12bc294c3a.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "سایپا",
+                    "اطلس GL"
+                ],
+                "slug": null,
+                "nameFa": "اطلس GL"
+            },
+            "currency": "IRT",
+            "district": "اوقاف",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:07:48Z",
+            "location": {
+                "lat": 35.74865063666768,
+                "lng": 51.52184693096234
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:07:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.310662Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxcjyXb",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 8500,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "سایپا اطلس GL",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "مهلت بیمهٔ شخص ثالث": "۹ ماه"
+            },
+            "imageCount": 8,
+            "description": "گارانتی فعال\nکارت طلایی\nبی رنگ و ضربه\nبیمه 9 ماه\nروکش چرم، شیشه دودی UV استاندارد، کفپوش\nباند بیضی مکسیدر\nغیر از آپشنهای فابریک ، آپشنهای زیر به صورت فابریک در نمایندگی نصب شده:\nکروز کنترل، پاور ویندوز، کلیدهای فرمان بک لایت دار، جک کاپوت، سینی زیر، دوربین ثبت وقایع،\n\nقیمت منصفانه است تخفیف ندارد\nمعاوضه فقط با تارا V1 پلاس صفر خشک دارم\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ghPOyjKbRWpoG2VfbtB_HQ\/bd499177-bed9-4cc7-8510-941a61307f2a.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxERwoj",
+            "adId": "waxERwoj",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4280000000,
+            "title": "جکS5مونتاژچین مدل۱۳۹۸توربو ۲۰۰۰ اتوماتیک بی رنگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0iBcfX7ggxaEtYz8oULcEA\/197c226a-e83f-4ef9-89b8-3d36c466b87e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uG44GbDWM672b5hPRWy9fw\/693132c7-2498-4e63-a99f-534f2350ed28.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PG7N2WoWP1drPBzAm36pyg\/fa60a66b-6c0b-496a-b9f4-32ada417bafc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/B0A2xx7Bn733N_gaPl90JQ\/5222aedb-e8fd-4ea1-aded-500a5eab32af.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/q6iP-mi9arjXK0EZJAzVxQ\/1d8d87c9-8d8c-495a-a504-8ee44df358b8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qEs9T6T88Jb6OtXl2vDDrw\/5f06e0c6-f2b0-47c5-bc2d-0d4cd22838f3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jgdjAcgW8dE6EDrbafVh4g\/3f031ae8-e97a-409c-9f3b-8978ca1f688b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/F_aWvdarcwfN1atH943XOQ\/f855f4f2-e798-41c6-a4c3-7786a06b689d.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:07:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "جک",
+                    "S5",
+                    "اتوماتیک"
+                ],
+                "slug": null,
+                "nameFa": "اتوماتیک"
+            },
+            "currency": "IRT",
+            "district": "تهرانسر مرکزی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:07:42Z",
+            "location": {
+                "lat": 35.699248178554,
+                "lng": 51.258771167007
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T13:25:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:08:47.313525Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxERwoj",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 105,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "جک S5 اتوماتیک",
+                "معاینه فنی": "۱۲ ماه",
+                "مدل (سال تولید)": "۱۳۹۸ - ۲۰۱۹",
+                "مهلت بیمهٔ شخص ثالث": "۷ ماه"
+            },
+            "imageCount": 8,
+            "description": "با سلام خودرو کامل بی رنگ و بدون توضیح میباشد به شرط کارشناسی میباشد و کلیه سرویس های خودرو انجام و اورحال شده میباشد فنی خودرو به شرط مکانیکی میباشد بیمه ۷ ماه دارد تخفیف بیمه از ابتدا میباشد یک سال معاینه فنی برتر دارد و لاستیک ها ۹۰ درصد میباشد و زاپاس ۱۰۰درصد تا حالا خداروشکر استفاده نشده و صندلی خودرو ۳ حالته میباشد و گرم کن صندلی دارد و شیب سرپایینی و لغزش برف وسنسورهای اطراف دارد و برای توضیح کامل تماس بگیرین مچکر از برنامه دیوار\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۶:۵۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/RWiMP-WthCbBd3d3798IQw\/197c226a-e83f-4ef9-89b8-3d36c466b87e.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

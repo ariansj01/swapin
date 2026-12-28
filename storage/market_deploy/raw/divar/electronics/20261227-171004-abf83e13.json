@@ -1,0 +1,579 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "electronics",
+    "run_id": "abf83e13-dc05-4535-a29f-ce2b01b00f6a",
+    "fetched_at": "2026-12-27T17:10:04+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wajEqnYk",
+            "adId": "wajEqnYk",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 165000000,
+            "title": "0912.715.98.66",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mNA239dIpSU1dk4a-M4zuQ\/5c90223f-58e0-41b4-b5d9-9b4d426c7164.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "سیم‌کارت"
+                ],
+                "slug": null,
+                "nameFa": "سیم‌کارت"
+            },
+            "currency": "IRT",
+            "district": "تهرانسر مرکزی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:38Z",
+            "location": {
+                "lat": 35.699367592124844,
+                "lng": 51.25471437046076
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-17T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.644003Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wajEqnYk",
+            "attributes": {
+                "نوع سیم‌کارت": "همراه اول"
+            },
+            "imageCount": 1,
+            "description": "دفتر پیشخوان دولت\nنمایندگی فعال در سراسر کشور\nبرای مشاهده کامل لیست خطوط داخل چت دیوار پیام دهید\nشرایط اقساط فراهم است\n\nآگهی‌گذار، این آگهی را در محدوده‌های زیر نیز به نمایش گذاشته است:\n۱. کرج",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ آذر ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/xHxf9iNGQ97c5A69yyKBaQ\/5c90223f-58e0-41b4-b5d9-9b4d426c7164.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgRR3n",
+            "adId": "waxgRR3n",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 170000000,
+            "title": "گوشی موبایل سامسونگ A57 حافظه ۲۵۶ آکبند",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/t8lrlhFODobmx5FSlqM7VA\/229f81e2-3ee6-4339-8509-738e651b34a6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/unPVQLuwjKGlEzq9NCEq7Q\/fed279fb-753d-4f69-b488-44b482f29aa5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HUysHXGnmWPOcRb4H6TJXg\/c242de70-2218-4d2d-9928-a3509e864685.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/NdSlHxrZeQOQ619igC-iDg\/a58ab393-af25-403c-bdf7-a5d22dd11903.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy a57"
+                ],
+                "slug": null,
+                "nameFa": "samsung galaxy a57"
+            },
+            "currency": "IRT",
+            "district": "ارم",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:37Z",
+            "location": {
+                "lat": 35.727889767605,
+                "lng": 51.289201625691
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T13:53:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.648701Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgRR3n",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "نو",
+                "گارانتی": "دارد",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "سامسونگ Galaxy A57",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 4,
+            "description": "سامسونگ A57 آکبند 5Gرنگ آبی با رم ۸ گیگ\nبا گارانتی ۱۸ ماه کیان همراه\nکاملا نو و پلمپ می‌باشد\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۷:۲۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ecVejemNp0-6K3aG5NK2-w\/229f81e2-3ee6-4339-8509-738e651b34a6.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaVH9J5f",
+            "adId": "gaVH9J5f",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 67000000,
+            "title": "فروش و خریدار انواع کامپیوتر و لبتاب",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/3wHuYnnR3a3E0LN839rYFQ\/7387fbd8-7aaa-4685-b6e2-540429f2fcd3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pVhXjyk_wzW0LjstWa2BKQ\/37fa3da1-60e9-4489-a5a9-2727369006c5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ajhMjFlf3J3Ac05MuhfO_g\/3e3cc78b-49c8-496a-9651-f84dee8e4946.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6ZMGWd01ZITl0j4hvyPgyw\/c1e7c729-cc87-443f-86df-e017d0b1a583.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Jup0eAayrxWi06H3iFDocw\/9b38835f-79c3-4435-ac72-bc6c6f28d81a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dZiaFU5gQLfoEZ08LCdNcw\/78106d04-f553-4389-8a3f-25fe79c9aa35.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/coVwXxq6o1Ra1pd_BW9JaA\/5f117da7-873d-40c6-8f85-4301acc3c56d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pUjrgqKO99voA_-eAYAbyg\/5ad5b901-1ce8-4972-9eda-77b2db9cd1c1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "رایانه رومیزی"
+                ],
+                "slug": null,
+                "nameFa": "رایانه رومیزی"
+            },
+            "currency": "IRT",
+            "district": "فلسطین (میدان انقلاب)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:30Z",
+            "location": {
+                "lat": 35.706041692247,
+                "lng": 51.405926568814
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-19T08:14:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.651591Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaVH9J5f",
+            "attributes": {
+                "برند": "اسمبل شده \/ شخصی",
+                "وضعیت": "کارکرده",
+                "نوع سیستم": "کیس کامل با مانیتور و لوازم جانبی",
+                "سیستم عامل": "Windows",
+                "نوع حافظه داخلی": "SSD"
+            },
+            "imageCount": 8,
+            "description": "خرید انواع کامپیوتر و پرینتر و لبتاب و آل این وان\nبا بهترین قیمت فوری در محل لطفاً عکس و اطلاعات سیستم خود را در چت دیوار بفرستید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۷ مهر ۱۴۰۵، ۱۱:۴۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/v7iwxi6xUm4NjHabz-bNWg\/7387fbd8-7aaa-4685-b6e2-540429f2fcd3.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wajA6eTN",
+            "adId": "wajA6eTN",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 230000000,
+            "title": "0912.551.41.34",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/t-iyl6Nyy4sVysfo_Q1AwQ\/d84c8cc7-1c3e-4cc9-b7cc-7e080663c568.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "سیم‌کارت"
+                ],
+                "slug": null,
+                "nameFa": "سیم‌کارت"
+            },
+            "currency": "IRT",
+            "district": "یوسف‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:29Z",
+            "location": {
+                "lat": 35.73724547982872,
+                "lng": 51.40558310169632
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-17T08:42:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.654213Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wajA6eTN",
+            "attributes": {
+                "نوع سیم‌کارت": "همراه اول"
+            },
+            "imageCount": 1,
+            "description": "دفتر پیشخوان دولت\n\nنمایندگی فعال در سراسر کشور\n\nبرای مشاهده کامل لیست خطوط داخل چت دیوار پیام دهید\nشرایط اقساط فراهم است\n\nآگهی‌گذار، این آگهی را در محدوده‌های زیر نیز به نمایش گذاشته است:\n۱. کرج",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ آذر ۱۴۰۵، ۱۲:۱۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/9HML2vCyPxeHmJWO4zfURQ\/d84c8cc7-1c3e-4cc9-b7cc-7e080663c568.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxcj3LJ",
+            "adId": "waxcj3LJ",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 10500000,
+            "title": "سینما خانگی سامسونگ بلوتوث فابریک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/32usG-IUqephrhINHZDLPg\/d0418332-efde-464a-be53-ce137792d97b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4UMlnP1dGlnJPdDrXb1sFA\/ee32dc90-529c-4891-b2ab-82e68b2e8e82.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1fEyoGgt4tzUKz9onqllmw\/bb1ecdcd-a87a-45e5-b93f-56fc997693a1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/aYx70RLKG7LmnhYDIbdG4Q\/f640301d-5821-42ee-a3d5-7d2de74804e3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SN4IfLRJr7PHiLmLqDbTuw\/a0e7f289-128d-4690-a7e1-9e5a5e74f744.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "صوتی و تصویری",
+                    "سیستم صوتی خانگی"
+                ],
+                "slug": null,
+                "nameFa": "سیستم صوتی خانگی"
+            },
+            "currency": "IRT",
+            "district": "مدائن",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:23Z",
+            "location": {
+                "lat": 35.73436473526,
+                "lng": 51.496405335845
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:09:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.657470Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxcj3LJ",
+            "attributes": {
+                "برند": "Samsung",
+                "وضعیت": "در حد نو",
+                "نوع کالا": "سینمای خانگی",
+                "ریموت کنترل": "بله",
+                "نوع ساب‌ووفر": "سیم‌دار"
+            },
+            "imageCount": 5,
+            "description": "کاملا سالم\nدی وی دی سالم\nبلوتوث فابریک\nبدون شکستگی\nتمامی باندها سالم هستند\n۷ تکه\n\nقابلیت‌های اتصال",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/cMmmAmQWu7mbXDzkBLQ7sg\/d0418332-efde-464a-be53-ce137792d97b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wadom70i",
+            "adId": "wadom70i",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 170000000,
+            "title": "0912.685.52.80",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UX86pBo2YkddEDcRETPl1A\/326ffa69-27ef-45e8-b2fe-af01253ebe48.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "سیم‌کارت"
+                ],
+                "slug": null,
+                "nameFa": "سیم‌کارت"
+            },
+            "currency": "IRT",
+            "district": "سید خندان (جلفا)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:17Z",
+            "location": {
+                "lat": 35.74720074249798,
+                "lng": 51.438142447934105
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-12T15:40:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.660287Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wadom70i",
+            "attributes": {
+                "نوع سیم‌کارت": "همراه اول"
+            },
+            "imageCount": 1,
+            "description": "دفتر پیشخوان دولت\nنمایندگی در سراسر کشور\nبرای مشاهده آگهی های بیشتر روی همه «آگهی ها » در پایین صفحه ضربه بزنید\nبرای دیدن لیست خطوط داخل چت دیوار پیام دهید\n\nآگهی‌گذار، این آگهی را در محدوده‌های زیر نیز به نمایش گذاشته است:\n۱. کرج",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۱ آذر ۱۴۰۵، ۱۹:۱۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/4tB3Q2cq3nn_oBPDiUGZyA\/326ffa69-27ef-45e8-b2fe-af01253ebe48.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgzG6N",
+            "adId": "waxgzG6N",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 10000,
+            "title": "تعمیرات لپ تاپ و دسته بازی در محل",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UuqXM9-ABbKfaK3l7vZmzg\/bb3126ab-c733-45a2-b8ea-50994fb51425.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "حکمت",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:16Z",
+            "location": {
+                "lat": 35.79536417982692,
+                "lng": 51.435251801761126
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:09:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.662377Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgzG6N",
+            "attributes": {
+                "مدل": "سایر",
+                "وضعیت": "نو",
+                "نوع کالا": "تجهیزات بازی"
+            },
+            "imageCount": 1,
+            "description": "تعمیرات\nدسته ps5 ps4 xbox\nانواع کنسول\nلپتاپ",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/2tHMVJZwdFva_QLHHlqQRw\/bb3126ab-c733-45a2-b8ea-50994fb51425.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/walQUibI",
+            "adId": "walQUibI",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 50000000,
+            "title": "کد۳",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8W1Jp4On-pcK-WdQZosqjw\/3ac1b1f0-bd01-4a52-8ec6-a0d5a89c0cb2.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "سیم‌کارت"
+                ],
+                "slug": null,
+                "nameFa": "سیم‌کارت"
+            },
+            "currency": "IRT",
+            "district": "فردوس",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:16Z",
+            "location": {
+                "lat": 35.721970126214,
+                "lng": 51.330120485097
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-18T14:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.664542Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/walQUibI",
+            "attributes": {
+                "وضعیت": "کارکرده",
+                "نوع شماره": "معمولی",
+                "نوع سیم‌کارت": "همراه اول",
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 1,
+            "description": "درود\n✅یک سال خاموش\n✅بدون زنگ خور\n⚜️⚜️اقساط⚜️⚜️\nبا پیش‌ پرداخت فقط‌ ۵۰ تومان",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۷ آذر ۱۴۰۵، ۱۸:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/wZ0bcr01TnYZuWYv4Geg9A\/3ac1b1f0-bd01-4a52-8ec6-a0d5a89c0cb2.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgDJHg",
+            "adId": "waxgDJHg",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 35000000,
+            "title": "باند خانگی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/E2kjTtSs-Ncch-ccGtu3mA\/3c9e705a-ea46-4830-aa6b-12e1c98b3eb4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xBlgp7zJAvVDjx7s36SdTg\/80f68f86-7aa2-4b5a-866b-67932963b725.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "صوتی و تصویری",
+                    "سیستم صوتی خانگی"
+                ],
+                "slug": null,
+                "nameFa": "سیستم صوتی خانگی"
+            },
+            "currency": "IRT",
+            "district": "یافت آباد جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:16Z",
+            "location": {
+                "lat": 35.646563012464476,
+                "lng": 51.302191762891404
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:09:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.666662Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgDJHg",
+            "attributes": {
+                "برند": "سایر",
+                "وضعیت": "کارکرده",
+                "نوع کالا": "اسپیکر خانگی"
+            },
+            "imageCount": 2,
+            "description": "باند خانگی سالم و به شرط با کیفیت صدای باور نکردی صحیح وسالم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/mR9saay1pS02cmc-qIfKdA\/3c9e705a-ea46-4830-aa6b-12e1c98b3eb4.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga5LaMwN",
+            "adId": "ga5LaMwN",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3000000,
+            "title": "نصب بازی PS4 و PS5 کپی خور ، تحویل ۳ ساعته",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1cUuoeOoEzgtu5oPgUD2_A\/7e82b529-ae64-40c6-993b-a2e469830c39.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0hfVzH2MPR6Y2gqdPsmo-Q\/c6b25da5-22b7-487e-a223-4f157090f958.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zYLzHZcs85rmGgXGhSKpkQ\/d7110974-44a9-4733-874a-3f6a15b27168.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eW0EQdxfOEw0qFiFnNAJ7w\/b3e66175-7cb7-4d30-b14d-4844395913b3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Vo7z11f4LNhwSGtvsdW7yQ\/71516b1a-e774-4963-80c3-c95177507719.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LtjtE3lEZujqSXZYYuMB-w\/047135f5-23dd-4cc5-8bf9-7c5c09795105.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/D7yFD9yw0GGg5N_vjAvHJg\/b1e5a655-f7a9-4732-bea6-f017735cc9ff.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wkc9ia3hc9za9W4oRXWHoQ\/080005ec-a5ec-4ff3-8b52-517347fdce9d.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "دیلمان",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:12Z",
+            "location": {
+                "lat": 35.606267664304,
+                "lng": 51.426702023418
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-15T12:14:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:09:47.669148Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga5LaMwN",
+            "attributes": {
+                "مدل": "Playstation 5",
+                "وضعیت": "نو",
+                "نوع کالا": "بازی"
+            },
+            "imageCount": 8,
+            "description": "نصب بازی های PS5 کپی خور\n\n✳️ تا ورژن 14.42\n✳️ ۵۰۰ عنوان بازی نسخه PS5 کپی خور\n\nبرای دیدن ورژن آپدیت به مسیر زیر بروید :\nSetting-->System-->System software-->Console Information\n\n✳️فول انتخاب PS5 کپی خور : ۳ میلیون تومان\n\n_______________________________________________\nنصب بازی های PS4 کپی خور\n\n✳️ تا ورژن 14.04\n✳️۱۰۰۰ عنوان بازی PS4 کپی خور\n\n✳️فول انتخاب PS4 کپی خور : ۱ میلیون و پانصد هزار تومان\n\n_______________________________________________\nآدرس : شهر ری - میدان نماز - خ کمیل - خ گلها - خ لاله ها - پلاک ۳۱ - درب پارکینگ",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۴ آبان ۱۴۰۵، ۱۵:۴۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Go7XkJFd8lHWQSC8d6WQlQ\/7e82b529-ae64-40c6-993b-a2e469830c39.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

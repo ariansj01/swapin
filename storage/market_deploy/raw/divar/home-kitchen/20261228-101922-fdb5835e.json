@@ -1,0 +1,615 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "home-kitchen",
+    "run_id": "fdb5835e-e14c-4f60-a49a-836050957de1",
+    "fetched_at": "2026-12-28T10:19:22+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waykid7F",
+            "adId": "waykid7F",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 150000,
+            "title": "شلتوک درجه ۱",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rCANHVp7Jl3Lx4uaiDTuog\/ad1572c7-c48f-43dc-b75a-a6f32b8623cf.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/3_S0H1DFd3_iyrUOly2wKw\/eace5bb5-e293-4dcd-9659-95a125661aa0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "خوردنی و آشامیدنی"
+                ],
+                "slug": null,
+                "nameFa": "خوردنی و آشامیدنی"
+            },
+            "currency": "IRT",
+            "district": "اهواز",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:55Z",
+            "location": {
+                "lat": 31.7193816,
+                "lng": 48.5226304
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.703584Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykid7F",
+            "attributes": {
+                "نوع کالا": "برنج",
+                "قیمت هر واحد": "۱۵۰,۰۰۰ تومان (مقطوع)",
+                "نوع بسته‌بندی": "فله"
+            },
+            "imageCount": 2,
+            "description": "شلتوک عنبربو درجه ۱شرطی\n\nبهترین نمونه شلتوک بذری\nوبرای برنج کوبی بهترین طعم و عطر و داره\nهرمقداری بخوای هست ۳من به بالا سفارش موجود",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/CxD7J667yLBW9K-ZwuGzXw\/ad1572c7-c48f-43dc-b75a-a6f32b8623cf.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waykCd_Q",
+            "adId": "waykCd_Q",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 120000000,
+            "title": "چرخ خیاطی صنعتی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/da3da7UqzUTEFik2brVRVQ\/5740c9eb-9824-4f66-b0fb-664644973d21.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1ElJn33CIhpG2hfzTNZ-gA\/ec617aad-fe46-4d57-8feb-5fef281f390d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KNor7zFQ46R3aj6e1KZG2g\/b011ba47-d5d9-4b31-85fc-918dd0057f67.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vyKLP1hhZQQmL7hixn-uHQ\/2cbe176e-b4b8-4e59-bc0f-ba7ebe0f17f2.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "خیاطی و بافتنی",
+                    "چرخ خیاطی و ریسندگی"
+                ],
+                "slug": null,
+                "nameFa": "چرخ خیاطی و ریسندگی"
+            },
+            "currency": "IRT",
+            "district": "عباسی",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:55Z",
+            "location": {
+                "lat": 38.0751807,
+                "lng": 46.3480943
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.706932Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykCd_Q",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "کارکرده",
+                "نوع کالا": "چرخ خیاطی صنعتی راسته‌دوز"
+            },
+            "imageCount": 4,
+            "description": "سلام یک کله چرخ خیاطی راسته صنعتی شونفان تازه سالم فقط روغن ریخته شده نو بانخ قطع کن ضخیم دوز به قیمت صدوبیست تومن\n\nقابلیت‌های کلیدی\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Y8qtTx0RdxVbTsw2ZyeD1A\/5740c9eb-9824-4f66-b0fb-664644973d21.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waD4VO2z",
+            "adId": "waD4VO2z",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 120000000,
+            "title": "مبل پانیزمدل کمجابااستحکام بالا",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/de222bf2-2cec-4905-a7bf-49579c160f57.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0EQPf-FXjYyQsZmLIBkGwA\/7f355dc5-928a-405f-acc1-b0cb83671e32.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kvtwP1zUZChCGlAnpoTT8A\/b9c985ab-6d19-48a2-bbfe-baecc5036d1d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZNN1GXxxFfN7Tm_RW6GJFw\/33d61766-8aa1-4fbc-9c06-357fbaf02948.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mdIQdREXLpV208w2pJBNMA\/cb751868-d15f-4c18-80cd-c3213a54a740.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0vfMQSa3Ipbojefmd85t7A\/e338c86d-f7c9-46f4-b9fb-ba4bf142d036.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pBSaBHtXI5a6aG0T3l-ggw\/b741c052-35e1-44fe-9a43-7c99f8025515.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/v2Fof8ZLd3KzefYd8iWXlQ\/61dd4e8f-5c95-4933-8054-70c8afda9138.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jlefqJmdYLH8QE6Omn1XUg\/145be1f6-3ab5-4edf-92b5-926b1f0ca369.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HVzuo6iSkg_6C167Ib2UAQ\/a1043b3f-4ead-4fb9-93e6-121f968fdbfb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-CpSHu0orTtCv4H10p0QPg\/963efcff-781b-40df-ab0b-88d1c62e7379.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/miDf2_I_t8-7uXCHl8UZCg\/dad8cc89-c0a3-445b-a240-f6e180450354.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0dJHJegSDiW6M90sdUUt9Q\/03b0138e-05ee-48d1-95de-1ff98f5029d4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Y-CrMUXuGW7N8T6VgFHP1Q\/4eba72c9-8c51-474e-9dfd-eba2fa008166.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:18:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "مبلمان خانگی و میز عسلی"
+                ],
+                "slug": null,
+                "nameFa": "مبلمان خانگی و میز عسلی"
+            },
+            "currency": "IRT",
+            "district": "گلستان",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:37Z",
+            "location": {
+                "lat": 31.291587953843,
+                "lng": 48.652829011021
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-22T21:27:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.711443Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waD4VO2z",
+            "attributes": {
+                "ضمانت": "دارد",
+                "وضعیت": "نو",
+                "نوع مبل": "راحتی",
+                "جنس بدنه": "چوب",
+                "جنس روکش": "پارچه",
+                "نوع کالا": "مبلمان",
+                "تعداد نشیمن": "۷ نفره"
+            },
+            "imageCount": 14,
+            "description": "چوب روسی\/نقد\/اقساط\nفوم سردشرکتی ۱۴سانت\nاسفنج ۳۵کیلویی\/جهت دیدن مدلهای بیشترکلمه کاتولوگ ارسال کنید\nپارچه نانوضدلک\/انتخاب رنگ ب سلیقه مشتری\nکیفیت کارصددرصدتضمینی دارای گارانتی کتبی ۲ساله میباشد\nطرف قراردادبابازنشستگان ومستمری بگیران بانک رفان",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲ آذر ۱۴۰۵، ۰۰:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/LTBi7rAOePtRbAyZPVZERg\/7f355dc5-928a-405f-acc1-b0cb83671e32.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waykCY_-",
+            "adId": "waykCY_-",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 45000000,
+            "title": "ماشین ظرف‌شویی الگانس ایتالیا",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/scd2UsyU_rm-377IXhWTkA\/ea7bc862-f653-491e-8599-9f65e6733b91.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S0cXyonxLg8osyaWbRpCPg\/0b5b4d04-1d6c-4b31-b488-81c9878d5e36.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/t32EqQDQRBT3knNA4KeIVw\/d2b72ad1-1ad6-4d29-b953-7e14c2ad043c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8-tkL5P4pYwCEhrEk5yT2g\/d9a70229-06c5-4cc4-ac02-6ea82db3865a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BSoEmFwBPjazQiA_MHqZsw\/5964a323-bb4c-4082-a1dc-0e34c658ed64.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "لوازم خانگی برقی",
+                    "ماشین ظرفشویی"
+                ],
+                "slug": null,
+                "nameFa": "ماشین ظرفشویی"
+            },
+            "currency": "IRT",
+            "district": "گوهردشت",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:37Z",
+            "location": {
+                "lat": 35.85130194848403,
+                "lng": 50.97952213131414
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.714309Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykCY_-",
+            "attributes": {
+                "رنگ": "سفید",
+                "نوع": "ایستاده",
+                "ظرفیت": "۱۴ نفره",
+                "وضعیت": "کارکرده",
+                "سازنده": "الگانس - Elegance",
+                "تعداد سبد شستشو": 2
+            },
+            "imageCount": 5,
+            "description": "ماشین ظرف‌شویی برند الگانس موتور و متعلقات تماما اورجینال و تولید ایتالیا\nبدنه سفید بوده با برچسب سیلور شده و قابل برگشت هست\n۱۴ نفره\nصحیح سالم مناسب باغ ویلا و….",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/bXyvzSqVi5C_13A1dQQ8Ew\/ea7bc862-f653-491e-8599-9f65e6733b91.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waykSYoL",
+            "adId": "waykSYoL",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 26500000,
+            "title": "تصفیه آب",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UxTs5g0hP3b6fyQoh-rwJg\/6ecbda49-68a0-4fdd-9629-9acc69725d6e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jBplTvdJaaZsQr7j3cCCxA\/47d6f751-aa54-4618-8045-0807a641e573.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SDME_EJ-9lyxyf64BrHNcA\/557b0b0f-376a-42b8-83ec-35c841e64df1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "لوازم خانگی برقی",
+                    "آب‌سردکن و تصفیه آب"
+                ],
+                "slug": null,
+                "nameFa": "آب‌سردکن و تصفیه آب"
+            },
+            "currency": "IRT",
+            "district": "حکم آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:33Z",
+            "location": {
+                "lat": 38.089225,
+                "lng": 46.2577408
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.716375Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykSYoL",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "در حد نو",
+                "نوع دستگاه": "دستگاه تصفیه آب خانگی",
+                "تعداد مراحل فیلتر": 6
+            },
+            "imageCount": 3,
+            "description": "تصفیه آب خانگی ۶ مرحله ای باشیر درحد نوع مارک استریم بدون ایراد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/61JgFfag0sLLlBkXmln-AA\/6ecbda49-68a0-4fdd-9629-9acc69725d6e.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wau8zXRP",
+            "adId": "wau8zXRP",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 95000000,
+            "title": "مشتری (کولر های )) کارکرده سوخته سالم نشتی دار",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/aCmDbmowLZCXm5633ztGPg\/0720391c-be0e-4225-b205-cff2809da90f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7gxRXaGH8d3aIx2DVqurRA\/dbe02a10-0a2c-4eb4-81b9-d183788b87fe.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:18:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "تهویه، سرمایش، گرمایش",
+                    "کولر گازی و فن‌کوئل"
+                ],
+                "slug": null,
+                "nameFa": "کولر گازی و فن‌کوئل"
+            },
+            "currency": "IRT",
+            "district": "گلستان",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:33Z",
+            "location": {
+                "lat": 31.294309655719058,
+                "lng": 48.6482164571857
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-25T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.718161Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wau8zXRP",
+            "attributes": {
+                "وضعیت": "نیاز به تعمیر",
+                "نوع کالا": "کولر گازی اسپلیت دیواری"
+            },
+            "imageCount": 2,
+            "description": "سرتاسر اهواز\nواریز درجا\nبنده تعمیر کار هستم با بالاترین قیمت میبرم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۴ دی ۱۴۰۵، ۱۳:۳۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/dz69VkojyqMG9fxYl-lYLg\/0720391c-be0e-4225-b205-cff2809da90f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaUDp_zS",
+            "adId": "gaUDp_zS",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 7000000,
+            "title": "میز تلویزیون کد ۲۱۹",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/aKGD_SXLfxF3LAJR1UU2_w\/29783bfd-2b76-4afa-9737-50c28d67102c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ge6vYVvzfV_zwYxJk8kx6A\/50f45d50-f0bd-4029-af42-957dd8ec1982.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/O5W80IhQemFgxPFD9PJOPg\/d0e55012-4396-44be-af57-9ee1fd44e7d1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/K17Us6xqmRiNLchW_WwhIQ\/73b9184e-c9c4-4f29-b0ec-5b3e96dd9eb5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FH0h6_7hvPv8tsyCcYkLHg\/a7ad6103-3bf9-4787-a1a1-2d7f311327c6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/j7afWyFafHPJBYhY3384Yw\/1f9177cb-35f5-4df1-9c8d-d48f9fb1d170.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xa6eaXn2m81xPMQl3x7Z-g\/a1897749-fe61-4510-bfe0-830da5ee90ed.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OsC1NLDrMoPBl9s8pr0lvA\/fc0d1c2f-40fb-4f9a-a731-b97b76f96f73.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XU2Z8RxeZBnAugo_Sm3WyQ\/b9d15e51-0a48-466a-b2b2-f4340dce3604.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/e_vY83cyaRc-jS89B2VowA\/7874e45a-3dab-4794-8f27-ff99314ca343.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IKHkqBE7ngGX_LJaU6-8Tg\/45bd17c7-b631-43b9-9db5-fe6ac583d251.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/aoCIkjqbZrLBaQDpwvP6DA\/ed3ec0de-5f0e-476b-9bef-ddda7bb846a1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2JNJ7OdGlCNFN6Ey_GC-oQ\/86f1267a-55eb-4d89-b0ea-d86550204e3f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5kD1PEI5rWCUWjqCPwhFhg\/fc24ae8a-4eab-4a5f-a7f4-b11007d0cfa2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AU_m0mvTQL6IQ1vVMDUfCw\/d3ad14ce-1e8f-4650-ae3a-c04f05566de2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qawL12lGA3fxf8LUjk27vQ\/60c1f55b-c76c-4e36-8932-9e28ce246f96.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/o6ElCGOAYOFpg2wdKrKUrQ\/3c10b51a-77b8-4f39-8ea5-72d309c50fd7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RFVmRoc9pB9gfhKLUMmSSg\/75526d35-8145-4363-ae7e-d44677c4d7d6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_vR28cCMFua5uigE2NoQ3Q\/c103fa46-f347-473e-9baa-be1d27f51810.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BBCVQULAdBruN0eWQTsvpA\/c3abfe84-d32c-4d95-880c-568011ffbd68.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:18:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "میز تلویزیون"
+                ],
+                "slug": null,
+                "nameFa": "میز تلویزیون"
+            },
+            "currency": "IRT",
+            "district": "پیشاهنگی",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:31Z",
+            "location": {
+                "lat": 35.861289121181,
+                "lng": 50.898679772931
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-18T09:27:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.720448Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaUDp_zS",
+            "attributes": {
+                "جنس": "MDF",
+                "رنگ": "سایر",
+                "وضعیت": "نو"
+            },
+            "imageCount": 20,
+            "description": "چوبکده متین ارائه دهنده انواع میز تی وی\nدر رنگبندی و اندازهایه مختلف\nاز تولید ب مصرف بدونه هیچ واسطه ای\nبا بهترین کیفیت و پایین ترین قیمت\nاماده همکاری با نمایشگاه داران محترم\nادرس پیشاهنگی بلوار شهید باکری ولیعصر ۱۱ پلاک ۴۶صنایع چوب متین\nشروع قیمت از ۷میلیون",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ مهر ۱۴۰۵، ۱۲:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/A9rkChLBBjzJMdRQYk0IYw\/29783bfd-2b76-4afa-9737-50c28d67102c.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wawQKdN1",
+            "adId": "wawQKdN1",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 28000000,
+            "title": "دو عدد لباسشویی تمام اتوماتیک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ke5xC20JDtGHOaZ9XG26Xg\/b0dae97f-174b-4f47-b836-b42ee0551360.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KkJAwPwzYPcYEECVbXRwTA\/551d3b62-2161-4aca-8378-2c9421d99220.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Kfy3B7d0GuGMcI_ROrDfFQ\/3c911e0e-f995-4f1a-bf4c-4905ddbd8d58.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/90mzLp4s50l6a3pktrNHcg\/b6f86a4f-ae62-4be9-9059-435ecb6c3cb0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eqncwzXgIlk_wXc72YQKdg\/0f945a20-1954-405e-968b-ba4dbe5aaa51.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ipmekIo6CNz8_s0_iNLsnw\/cb9e4e99-ee8b-4f0b-8289-b5f786161b8a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/EGK1HToE-ViKmShijW2ySA\/5e67545a-def4-4645-89ce-779073a6cdee.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:18:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "لوازم خانگی برقی",
+                    "ماشین لباسشویی و خشک‌کن لباس"
+                ],
+                "slug": null,
+                "nameFa": "ماشین لباسشویی و خشک‌کن لباس"
+            },
+            "currency": "IRT",
+            "district": "شهرک دانشگاه",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:30Z",
+            "location": {
+                "lat": 31.298931537775,
+                "lng": 48.610084044526
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T05:39:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.723045Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wawQKdN1",
+            "attributes": {
+                "رنگ": "سفید",
+                "ظرفیت": "۹ کیلوگرم",
+                "وضعیت": "کارکرده",
+                "سازنده": "آ ا گ - AEG",
+                "نوع مخزن": "درب از جلو",
+                "نوع دستگاه": "ماشین لباسشویی",
+                "مایل به معاوضه": "هستم",
+                "ردهٔ مصرف انرژی": "A"
+            },
+            "imageCount": 7,
+            "description": "اولی لباسشویی تمام اتوماتیک هفت کیلویی آاگ آلمانی اصل بدون یه ذره خط و خش ...خیلی تمیز.فقط دیگ نمیچرخه.آب گیری میکنه ولی دیگ نمیچرخه.\nدومی لباسشویی تمام اتوماتیک نه کیلویی گیربکسی مارک دوو کره ای اصل نیاز به برد داره.همه چی سالم فقط نیاز به برد داره.بدنه و موتور و بقیه وسایلش سالم هستند. بدون خط و خشی هستند.دیگ الماسی دارند و خشک کن صد درصد با انواع برنامه شستشو دارند.\n\nتخفیف فقط ب خریدار واقعی میدم\nقیمت لباسشویی آاگ ۴۰ تومن\nقیمت لباسشویی دوو ۳۰ تومن\nپیام ندید پاسخگو نیستم فقط تماس بگیرید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۰۹:۰۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/LcoXP-qPfBQcM9x9RsJyUA\/b0dae97f-174b-4f47-b836-b42ee0551360.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waykyWnW",
+            "adId": "waykyWnW",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 150000000,
+            "title": "میاندوز",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/62N0-cC2Sbr7j2-t1WnSXA\/012074d2-da42-4ac1-9300-04520648be72.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/EDOGPrGqXagjseObh21Nbg\/8ef1913f-fdf8-416b-9e5d-35c0c3576b7a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nUGYtenJTL67UeuS7Oj2Jw\/ba392767-d236-4711-8e1b-a70b8bd83031.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "خیاطی و بافتنی",
+                    "چرخ خیاطی و ریسندگی"
+                ],
+                "slug": null,
+                "nameFa": "چرخ خیاطی و ریسندگی"
+            },
+            "currency": "IRT",
+            "district": "منظریه",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:28Z",
+            "location": {
+                "lat": 38.05142022313294,
+                "lng": 46.26650435366921
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.725112Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykyWnW",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "در حد نو",
+                "نوع کالا": "چرخ میان‌دوز"
+            },
+            "imageCount": 3,
+            "description": "سلام چرخ میاندوز جک دینام سرخود کاملا سالم\nاصلا استفاده نشده در حد اک هست\nقیمت ۱۵۰",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/xPtJQ6zSywF5lHkbtRRzrQ\/012074d2-da42-4ac1-9300-04520648be72.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waykSWXX",
+            "adId": "waykSWXX",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "ضایعات نخ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9zRK-gcCdSLb4xKdLp50Og\/6f4fc9fd-fb2d-4879-8d4a-07964c711383.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ci6eRajamdxNPJykT0BWzQ\/703b7f32-82e6-4f81-a5cf-d27d27ac841c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SaG1uUveiKjDRlf2NS4z7A\/53c5d69e-0cd4-41f0-b02c-06b7decedf36.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "خیاطی و بافتنی",
+                    "لوازم خیاطی و بافتنی"
+                ],
+                "slug": null,
+                "nameFa": "لوازم خیاطی و بافتنی"
+            },
+            "currency": "IRT",
+            "district": "شهرک صنعتی چرمشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:18:26Z",
+            "location": {
+                "lat": 38.1088312,
+                "lng": 46.1361493
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:19:10.725965Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykSWXX",
+            "attributes": {
+                "وضعیت": "کارکرده",
+                "نوع کالا": "سایر"
+            },
+            "imageCount": 3,
+            "description": "ضایعات نخ پشم طبیعی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/sAZUnF8qccHKKEKueQWfyQ\/6f4fc9fd-fb2d-4879-8d4a-07964c711383.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

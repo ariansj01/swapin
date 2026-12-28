@@ -1,0 +1,517 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "leisure-hobbies",
+    "run_id": "ae1c2307-7f02-4a72-96c3-0105e4a806cb",
+    "fetched_at": "2026-12-28T10:21:35+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waxA3whc",
+            "adId": "waxA3whc",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 250000,
+            "title": "فروش بلیط استخر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eZhxuNtU5HNhcWB96Rhs2A\/4649f67c-3dac-414e-90e5-c61ff9f6ce08.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "پادادشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T20:10:50Z",
+            "location": {
+                "lat": 31.306164874911,
+                "lng": 48.695425495864
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T20:10:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.844410Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxA3whc",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "استخر فعال و مجهز به آب گرم جکوزی و سونا با خرید بلیط یک دوره ۱۰ جلسه ای یک جلسه رایگان هدیه بگیرید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۲۳:۴۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ypdMO8P0mN24ieMDMywYnA\/4649f67c-3dac-414e-90e5-c61ff9f6ce08.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxw0MeC",
+            "adId": "waxw0MeC",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 150000,
+            "title": "فروش بیلط استخر طلائیه",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/yULNgOVATxz-OrGg1rdpKA\/e65486cc-c593-49ca-bad3-6f8c5a655755.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "ارم",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T17:34:50Z",
+            "location": {
+                "lat": 38.108933032935,
+                "lng": 46.306161431054
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T17:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.846373Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxw0MeC",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "۱۳عدد بلیط استخر طلائیه..\nقیمت هر عدد بلیط ۱۵۰هزار تومان\nهمه بلیط ها یکجا فروخته میشود",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۲۱:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/pa5Y6120Zp5zu8v96QdKlw\/e65486cc-c593-49ca-bad3-6f8c5a655755.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxsSlmy",
+            "adId": "waxsSlmy",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 800000,
+            "title": "بلیط اوپارک و تله کابین توچال",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/oeDxrfJ6SdSh-LGJtMDrtA\/c4fa9315-9060-44fe-97ca-8713d95defe3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OH1MGfxW5CvrNOMDNKVkbg\/4d4a24ad-3864-4936-b3f0-1d6931c6f0ac.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "دولت‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:15:42Z",
+            "location": {
+                "lat": 35.80757519151045,
+                "lng": 50.9779277032506
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:15:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.848615Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxsSlmy",
+            "attributes": [],
+            "imageCount": 2,
+            "description": "باسلام بلیط اوپارک دونه ای ۸۰۰تعدادبالاتربردارید بازم تخفیف داره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۴۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hlFagnXYkfHiitFGvBLg0A\/c4fa9315-9060-44fe-97ca-8713d95defe3.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waws-eUH",
+            "adId": "waws-eUH",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 2500000,
+            "title": "کارت استخر پیام",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5TTartxG1DI3a32sRSjN1w\/a0de42a7-4fa2-40d4-b84f-f6a280a94222.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "کوی شبنم",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T10:42:11Z",
+            "location": {
+                "lat": 38.0416536074687,
+                "lng": 46.34620994254631
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T10:42:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.850835Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waws-eUH",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "کارت استخر ده جلسه ای پیام مخابرات\nقیمت مقطوع ۲،۵۰۰،۰۰۰ تومان\nتا ۱۸ بهمن",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۴:۱۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/JbErBKDmaEwp9JzO--ZLTg\/a0de42a7-4fa2-40d4-b84f-f6a280a94222.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wawQ9Rqj",
+            "adId": "wawQ9Rqj",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 1750000,
+            "title": "بلیط استخرپتروشیمی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iCnnK5Le5j-aCcRpo_eRfw\/43ef925a-bc5c-49a2-858e-126b37b70da1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "کوی نصر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T09:03:11Z",
+            "location": {
+                "lat": 38.054917752876,
+                "lng": 46.390779495688
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T09:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.852815Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wawQ9Rqj",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "۷جلسه مونده تااخر دی ماه هم اعتبارداره\nقیمت ازاد۴۸۰تومن هست من کمترحساب میکنم هم زمان آقایان وبانوان میتونن برن دواستخر جدا داره\nتااخراسفندهم اعتبارمیزنن",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۲:۳۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ocKIv40U65DfSX0e7MEnmg\/43ef925a-bc5c-49a2-858e-126b37b70da1.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wav4LMwG",
+            "adId": "wav4LMwG",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 180000,
+            "title": "بلیط استخر صدرا.پاراالمپیک.زمزم تمام رایکان",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PF1-efRuB_qTeS9OKFuZBQ\/a8034c32-1d0b-469c-b0f0-3a2148de118b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "شهرک اندیشه",
+            "itemType": "ad",
+            "listedAt": "2026-12-26T13:17:02Z",
+            "location": {
+                "lat": 38.0393585,
+                "lng": 46.2021405
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T13:17:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.854858Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wav4LMwG",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "۳ عدد بلیط صدرا .۴ عدد پارالمپیک و۲ عدد زمزم\n[[[[[هر ۸ عدد باهم ۱\/۵ مفت مفت ]]]]]\nبه علت نیاز مالی\nهر کدوم ۱۸۰ تومن میافته از پوفک نمکی ارزون تر\nاگر هم کسی انفرادی بخواد بازم براش هر بلیط رو ۲۰۰ حساب میکنم مفت مفت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۱۶:۴۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/sNosYbPXnQoxziwv8urU7A\/a8034c32-1d0b-469c-b0f0-3a2148de118b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wavs3PyV",
+            "adId": "wavs3PyV",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 3000000,
+            "title": "کارت استخر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nTCQxeI8nBYs5qPEg5OCTw\/b20d0222-8d53-4896-9271-703d5d551168.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "بازار",
+            "itemType": "ad",
+            "listedAt": "2026-12-26T08:31:01Z",
+            "location": {
+                "lat": 38.0743392,
+                "lng": 46.287194828094
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T08:31:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.856730Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wavs3PyV",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "کارت استخر 10 جلسه ای آبادگران",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۱۲:۰۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/91a958NKvMB99T2uEx9w1w\/b20d0222-8d53-4896-9271-703d5d551168.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wauM-s67",
+            "adId": "wauM-s67",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 1500000,
+            "title": "بلیط استخر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nofdU41DG2wEGbCc-Qucvw\/640f69f2-673a-4a86-8e21-5641aba4701e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1snM8KonU9t-ZEE9v6Qz0w\/db59af5e-2349-458a-bda6-0646e87eced9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5w7YuLdI96Ofx0wBKqh7qA\/9c46d06d-e89f-47b8-8c2d-9c69cc3c961c.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "قطران",
+            "itemType": "ad",
+            "listedAt": "2026-12-25T21:49:02Z",
+            "location": {
+                "lat": 38.07325295538937,
+                "lng": 46.27158195799558
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-25T21:49:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.858718Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wauM-s67",
+            "attributes": [],
+            "imageCount": 3,
+            "description": "با سلام\n-کارت استخر چیچک 7 عدد موجود هست و تا تاریخ ۱۴۰۶\/۳\/۳۱ وقت داره و هر کارت برای ۲۸ نفر جا داره\n-کارت استخر پیام مخابرات تا تاریخ ۱۴۰۵\/۱۰\/۲۰ وقت داره و ۵ نفر ظرفیت داره\nلطفا پیام دهید\nقیمت توافقی\nبه دلیل محدودیت دادن دیوار برای عکس های کامل به چت مراجعه فرمایید\nبا تشکر از عوامل دیوار",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۰۱:۱۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/HJrh3rj1qPAOHQW9ssTSoA\/640f69f2-673a-4a86-8e21-5641aba4701e.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waust_d2",
+            "adId": "waust_d2",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 1000000,
+            "title": "کارت استخر پارک آبی هلیا",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DbhnMgKgLxxuzrZiziiUBg\/001e204f-4970-4d9e-914e-bab0db7f7f98.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "نصف راه",
+            "itemType": "ad",
+            "listedAt": "2026-12-25T21:11:33Z",
+            "location": {
+                "lat": 38.07344669491858,
+                "lng": 46.254388620647035
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-25T21:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.860709Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waust_d2",
+            "attributes": {
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 1,
+            "description": "۳ عدد کارت استخر پارک ابی هلیا موجود دارم.\nقیمت اصلی سایت ۲۱۰۰ هست\nمن ۱ تومن میدم\nهمشو یجا بردارید تخفیف جزیی میدم\nلطفا چونه نزنید\nخریدار واقعی در چت دیوار پیام بده\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۰۰:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/B8tig6XQlvMzs1WttZ2RVA\/001e204f-4970-4d9e-914e-bab0db7f7f98.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wauQ72gr",
+            "adId": "wauQ72gr",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 500000,
+            "title": "کارت پارک ابی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/d0dE03ZJVyG4R5u5u7L7jA\/75eb9a91-a667-4c1d-8497-962095e15f4a.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "ولیعصر جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-25T18:24:35Z",
+            "location": {
+                "lat": 38.04815197667961,
+                "lng": 46.36794630940344
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-25T18:24:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:21:23.862234Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wauQ72gr",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "یک عدد کارت پارک ابی که ارزون تر از این قیمت نخواهید دید مشتری واقعی پیام بده لطفا",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۴ دی ۱۴۰۵، ۲۱:۵۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Ks4-1vk-xa56awC3iVMFYQ\/75eb9a91-a667-4c1d-8497-962095e15f4a.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

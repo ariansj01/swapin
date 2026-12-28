@@ -1,0 +1,634 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "personal-items",
+    "run_id": "496e4a10-b815-4fce-9f76-e89c3278c689",
+    "fetched_at": "2026-12-28T10:20:29+01:00",
+    "status": "succeeded",
+    "credits_charged": 26,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waykSTRM",
+            "adId": "waykSTRM",
+            "city": "شوشتر",
+            "rent": null,
+            "phone": null,
+            "price": 1000,
+            "title": "نمایندگی‌ فروش ماشین های شارژی(فروشگاه‌پورمند)",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/i6h4wEqDiLbk6ZTnjfj74A\/e05d55e8-1521-4a6e-86c7-769cc1a9b26b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kjd1KjHbyyjOnVlOdZ_KWg\/6f9a633c-d0d6-497a-bbda-4e21281e3312.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S_9Y9AfarL8rEY2EF7y0Cw\/8ed18697-6043-4b23-9612-69c5ecbcf135.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Uw2Yn-kRq2ihUSa-lrsLhw\/5837b792-0235-4b7e-89e0-aa2064614ebe.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xQSQnkMEdcQtwc5_YwCN2g\/340ba0af-45a5-4b87-a192-d7fc2c89e041.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qbJyLzQTinORROc-AjERDQ\/255de809-c49f-4ce2-98d4-c0501146fff3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UuLsryr5g6i3bVsy6-mfaw\/1179cdac-926f-4570-87c3-a15df38d17b7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8YWqfcOTGubtQIXiJnCUNA\/b32f5d0a-5df0-4e5e-90e5-f05d9036f603.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rhSe_iGi3T1YzcdYjiAfMQ\/a22d1f5c-8c97-4d83-8f09-9a19d8751deb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kI_oKLhJ5b8QznJaP5300A\/edda1bca-e462-45a0-8ca9-b4ff02f261ad.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Cor7ftwPhMSpKKCmtsTNLg\/21be24bc-d226-4f9e-8953-99ffe19d45e0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:19:41Z",
+            "location": {
+                "lat": 32.04544922104141,
+                "lng": 48.856679396255544
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.265955Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waykSTRM",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "باتری اضافه": "دارد",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 11,
+            "description": "فروش ویژه انواع موتور و ماشین شارژی اورجینال!\nبا بالاترین کیفیت و قیمت مناسب، بهترین انتخاب برای شماست.\n\n✅️ویژگی محصولات ما:\n* کیفیت عالی و قدرت بالا\n* صندلی راحت و باتری قوی\n* تنوع بی نظیر رنگ و مدل\n* مدل های اسپرت، ساحلی و آفرودی\n* تحمل وزن بالا\n\nهر روز ۹ صبح تا ۲۲ شب(حتی تعطیلات)\n\nاین فقط بخش کوچکی از تنوع ماست\n\nبرای دیدن مدل ها، تست حضوری و دریافت\nمشاوره رایگان، منتظر حضور گرن شما هستیم.\n\nآدرس : شوشتر، ابتدای خیابان عبدالله بانو فروشگاه پورمند\n\nآگهی‌گذار، این آگهی را در محدوده‌های زیر نیز به نمایش گذاشته است:\n۱. اهواز\n۲. دزفول",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۴۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/5pznooXc0eje1-igEuBzRQ\/e05d55e8-1521-4a6e-86c7-769cc1a9b26b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayUC0j5",
+            "adId": "wayUC0j5",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 3500000,
+            "title": "جت جنگنده شارژی کنترلی نو وآکبند",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/e8108362-0cfb-49f3-9355-9c74e94630ae.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/MZFOO75Fm_cjdUZ-Ht0N_A\/17a05c52-9539-408b-a18e-146c448771c7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nGWmK5Epe4P5k4FjYB2bHw\/b4f21899-4f9a-44fb-836a-cc02d00a8785.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cBonEY58dOmYd1FmS9eYXA\/9958fb51-7c2e-425c-98e7-7352fd7929f9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TaaBHr32guLOBa5KU3f7wA\/53dc4a26-7b5c-4dde-8ccd-fdafaefa7839.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HDSLhRql7vTR9_hYGEBBog\/9fc28da6-5142-4ee3-97a7-9f2e5b71c59c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Dt3Z3rshzZn9HeFxGhZekQ\/60c9906f-65c2-42e8-bf7f-d88b7d9fc45b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/YjUnRhZHooV9mkHpxuUeCA\/0896e880-d76f-495e-9f8a-9fad48f162d9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QFMRJnvyvf4uFk26lMaZ3A\/962234bb-568b-4001-8707-bd92baebca96.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qk-_fQ9LdMTJ-QX45LEUqg\/53163516-6482-4e45-8b1f-2dcffc607c0d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/j3liAWtsrTBUHdpR9IFmdg\/5d6f663b-762a-4f63-ba84-7b045750767c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/GkwdwiNXyPiFWDTtK0uX2w\/f75f214c-ef43-46c1-8929-d4ea5dd03418.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "تپلی باغ",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:07:20Z",
+            "location": {
+                "lat": 38.071609631489,
+                "lng": 46.318571844448
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:07:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.270024Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayUC0j5",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 12,
+            "description": "جت کنترلی عمود شارژی فومی نشکن\nپرواز با طعم هیجان\nکنترل از راه دور\nطراحی اسپرت وجنگده ای\nچراغ های جذاب وبدنه سبک\nقابلیت حرکات نمایشی وچرخش ۳۶۰ درجه\nهمراه با پره اضافه\nیه هدیه جذاب برای عاشقان پرواز واسباب بازی های خاص\nارسال به تمام نقاط شهر هزینه ارسال به عهده مشتری میباشد\nآدرس فروشگاه:\nچایکنار ،نرسیده به آبرسان ۵۰ متر بالاتر از اداره بیمه تامین اجتماعی شعبه یک،جنب املاک نگین شهر کوی فرشباف هست داخل اول کوی که شدین سمت چپ فروشگاه اسباب بازی هارمونی\nلوکیشین دقیق زیر توضیحات اگهی درج شده",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۳۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ivJaca_cdnK-mCqifS2aGQ\/17a05c52-9539-408b-a18e-146c448771c7.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayYCrfe",
+            "adId": "wayYCrfe",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 50000,
+            "title": "ماشین شارژی غول پیکر خیلی بزرگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bznkwitTG3tg54glMrzbBQ\/4ef307e4-51b2-45c1-af64-e4e1864abbfa.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nhIfyvs31e-sU-IyOXFFIg\/be73ce6b-7bc1-472d-af1f-e329f357791b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Or9okO01rjSIvmPrEcHH6Q\/cea9d6cd-3c1f-4cc6-9483-4603ec16a3d3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qxjPp2k0ODbo_rJZFbhzcg\/88a0c012-00c8-411b-b729-a7e337162977.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "بهار",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:07:03Z",
+            "location": {
+                "lat": 38.087762235521,
+                "lng": 46.258125230654
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:07:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.271672Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayYCrfe",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "در حد نو",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 4,
+            "description": "باطری نو آکبند شارژکن اورجینال آکبند فلش رم بلوتوثی آهنگهای شاد کودکانه رقص نور صندلی چرم مبله حمل چمدانی تحمل وزن ۱۵۰ کیلو راحت لاستیک‌ها اسفنجی توپر واقعی و سنگی نشکن\nچهار موتوره ی بزرگ\nمناسب تا ۱۵ سال\nکمک فنردار خیلی خیلی قوی زیر بندی تمام آهنی شاسی فلزی وارداتی\nدرحد صفره صفر بدون کوچکترین خط و خش و شکستگی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۳۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/yll2QCR4IY2k_I7GIWrlCA\/4ef307e4-51b2-45c1-af64-e4e1864abbfa.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayUSt8L",
+            "adId": "wayUSt8L",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 2500000,
+            "title": "موتور شارژی خراب",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nvXYc_p756U_VDXhirc7JA\/f2be53fd-25fc-4f40-b2e6-ea5f5fd0624f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/exkpmK3G5xoDKorAzIAmXw\/0a3e1bc8-5602-4975-8ad0-9870cbdf4eac.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FyE8uiMvmVhHvog1C-HzpQ\/93791ba9-e729-488d-b196-345be57bb5b3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/b5sWmKA1SqbLCtRMSkWbuw\/71732a81-d693-4709-af6a-851388a9181c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TCDmgy5hCaKyYdrly_qTCA\/2d8ec79d-50df-4305-8474-3f74dce2717a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/N58uIRm7Sg4_XH8Ibzchog\/a1a4f955-51c1-451a-85a2-8869719e147f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "پادادشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:02:58Z",
+            "location": {
+                "lat": 31.3019919,
+                "lng": 48.6873088
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:02:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.273231Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayUSt8L",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نیاز به تعمیر",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 6,
+            "description": "باسلام وخسته نباشید موتور شارژی خراب نیازمند تعمیر خیلی وقته تو انباربوده الان میخاییم بفروشم نمیدونم درست میشه نمیشه به شرط خراب می فروشم کلا خراب است باتری هم ندارد گفته باشم نیازبه تعمیر شرط خاک می فروشم قیمت دومیلیون وپانصد مقطوع باتشکر از مدیریت محترم دیوار",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۳۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hrorFLHD7YOVu_S6edT7EA\/f2be53fd-25fc-4f40-b2e6-ea5f5fd0624f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/Aa8d6w-9",
+            "adId": "Aa8d6w-9",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "ماشین شارژی بنز شاسی بلند RGB فول آپشن گارانتی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/8C_KBHz92laRs57SMI86Ow\/9bd5052a-4008-4b20-ad38-40274b8e519a.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/lfJtvWSNwLgtu94vNO9REA\/a959adf5-a5ab-425b-b8a6-da7c35cc30a2.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/oO2E9SiNKZsmfP-I7n_dRQ\/66165bf7-4179-44ba-81b4-021ffe6225d6.jpg.jpg"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:01:00Z",
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "فاز ۱ مهرشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:01:12Z",
+            "location": {
+                "lat": 35.814243511258,
+                "lng": 50.904644762126
+            },
+            "platform": "divar",
+            "postedAt": "2025-07-20T13:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.274993Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/Aa8d6w-9",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 3,
+            "description": "ماشین شارژی بنز پنج موتوره با آپشن های استثنایی .\n\n❌️لایسنس دار ❌️\nصندلی چرم دو نفره ✅\nتحمل وزن ۹۵ کیلو ✅\nپلاستیک ABS نشکن ✅\nباتری تاریخ روز ✅\nضبط باند اسپیکر بلوتوث ✅\nفرمان کربن هیدرولیک ✅\nشروع قیمت از 8.450✅\nکمربند ایمنی ✅\nحالت گهواره ✅\nمناسب تا ۱۲سال✅\n\nتنوع محصولات با۳۰۰ مدل از بروزترینهای دنیا هرآنچه از ماشینشارژی و موتورشارژی بخواهید اینجاست با لاکچری ترین مدل های روز\n\n✅️برای کرج تسویه درب منزل باخیال راحت از فروشگاه معتبر خرید کنید وارزان بخرید✅️\nآدرس فروشگاه : کرج مهرشهر بلوار ارم بعد از خیابان افشار پشت بوستان باران مجتمع تجاری توسکا واحد 74\nقسطی قسطی قسطی قسطی\nنقدی نقدی نقدی نقدی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ تیر ۱۴۰۴، ۱۷:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/webp_thumbnail\/Y7QZ-FMf5xnIPfhYLjgaWw\/9bd5052a-4008-4b20-ad38-40274b8e519a.jpg.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaTO-5aU",
+            "adId": "gaTO-5aU",
+            "city": "کرج",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "اقساط12و18ماهه بدون نیاز به چک ماشین شارژی و موتور",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZEDf3pyWcPlpWnh3ThZ-ow\/874a9ae5-e59a-4929-8862-f5f905a6808a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6o3sIeqhefMo4KRIKvAXTw\/3ebfe151-78be-4eb6-9505-d22f1f374d27.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ja9dc4llV0DceBVVuls4jw\/f583c3d3-b246-4e32-bc0e-a22c3ca68545.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DpN_OmpyvOc0QVeB2lQgLQ\/ca717d5a-f854-460a-8ae3-a3c59407d29b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dADuQN6F9kYFH-zc-SxtWw\/0fce3e50-32a2-4058-9150-aba000fd3394.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/o4cTekF4WhCkmRYTtC6M_g\/804e2ad5-8513-4c47-b5d1-5843389cc3ed.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-28T09:00:00Z",
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "فاز ۱ مهرشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:00:44Z",
+            "location": {
+                "lat": 35.81283847771583,
+                "lng": 50.90407378960439
+            },
+            "platform": "divar",
+            "postedAt": "2026-08-30T08:12:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.276923Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaTO-5aU",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 6,
+            "description": "اقساط ویژه بازنشستگان تامین اجتماعی بدون نیاز به چک و سفته\n\nمخصوص ماشین شارژی - موتور شارژی - اسکوتر برقی\n\n12 و 18 و 24 ماهه\nبا 3 درصد سود\n\nآدرس : کرج مهرشهر بلوار ارم بعد از خیابان افشار پشت بوستان باران مجتمع تجاری توسکا واحد 74 و21\n\nساعت کاری 12 تا 9 شب یکسره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ شهریور ۱۴۰۵، ۱۱:۴۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/bFa-3YxMhldulaHcDpbslw\/874a9ae5-e59a-4929-8862-f5f905a6808a.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayUiK4d",
+            "adId": "wayUiK4d",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "وان بچه عروسگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mOZFz5x4sTwGjwQfV7dLEg\/fc85b9e2-0728-406f-af07-a8eb75bedb64.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/tgNfQWUIMpeOYmrnV8tuIg\/2a408931-09de-4d3b-b62b-df30a7e8f4c9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5bwfPY4OW7xhngCn6eymrg\/76143598-359b-4d26-b07f-8788a0614ebb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/36UuuRtoQ7joqVx451_lWA\/c9e45459-1331-494b-bdd9-7515d504140e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iyg9uUtd9GllwhkWhGB27Q\/94bda59b-56e1-47db-993b-d29871eec1d5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/H4bXboKxORWjrqDEUDhcJw\/3bc823c9-aa12-4206-a558-2c23f2de38c4.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "قراملک",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T09:00:37Z",
+            "location": {
+                "lat": 38.0867732,
+                "lng": 46.2160359
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T09:00:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.278355Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayUiK4d",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "عروسک"
+            },
+            "imageCount": 6,
+            "description": "وان بچه\nتوالت فرنگی بچه\nعروس بچه\nکسی ک واقعا نیاز داره ی قیمت منصفانه بگه بیاد ببره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۳۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/KDQMFHRMHydoBDOLz_gVxw\/fc85b9e2-0728-406f-af07-a8eb75bedb64.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayQSgqF",
+            "adId": "wayQSgqF",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 37000000,
+            "title": "ماشین شارژی جیپ دونفره نونوباطری امروز خریداری شده",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uXR0Qc1THH2tC5y_s1tIHw\/962e9eb2-cf4d-4eef-8b66-d5aa190a6208.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/JUZ1j9L-BhrhUodU7_Ghiw\/de709d44-ffb7-4a17-8c5b-de6db2f45d67.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZRExHTpKKXId6lU7hT58IQ\/ff32f431-8743-4555-b634-e34a98787307.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4ZCovLDQdCAFNwqiagcI8Q\/deb1b2a0-a026-4469-8162-a8da5dbe2c8e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ljJnWGCW93Y2SYBLBRJXZg\/78a1eacd-c8ba-4de1-8453-538043469a10.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-Gb3s9qHKRIifIJH1t1EtQ\/64089814-d57c-410b-9fcc-0ca8f58922c7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KvtdkGiwg8rv7_SxUZO7Qw\/b2dd3103-e3ab-4836-bdcb-b6f16a109cc0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DkMOCJZnx8FhHJ_V6iK8ww\/fc8930ca-33e5-42fb-9e26-66e9fc92d998.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rVBUo7FttuhgLVB1Gcxr2g\/a2d71448-5d04-493c-b0a7-f594d7f321bc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Zk4W4JLpxWt7MqL1QX2s3Q\/22c44ec1-cb2d-440d-894f-5c515dab1599.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/JK41ffBhExopRuQALgvrHg\/8a0402d0-0317-4072-b531-b8c6a17dcfe9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lk-H8YCMd1WD5jIFRHZAuQ\/7d453450-588a-48e8-91d7-236ed19cd35a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/f87QgwB43io6076qEMl_gQ\/317649c2-9c1c-41ef-ab4a-5a45e5742d16.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "حجتی",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T08:58:05Z",
+            "location": {
+                "lat": 38.09423419462799,
+                "lng": 46.26122760424386
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T08:58:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.281219Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayQSgqF",
+            "attributes": {
+                "جنس": "فلز",
+                "وضعیت": "نو",
+                "قطعات کامل": "هست",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 13,
+            "description": "کلا داخل سلفون نگهداری شده یکساله خریداری شده کاملا نو مونده حتی نقطه ای روش نداره\n\nلاستیک آفرودی داره\n\nموتوراش بزرگه از این فیک ها نیست اصل دبی بیایین از نزدیک اندازه موتور هاش ببینین مقایسه کنین\n\nتوضیحات کامل نوشتم قیمتش الان 110میلیونه میتونین استعلام کنین\n\nباتحمل وزن ۱۷۰ کیلو\nحتی بزرگسال هم میتونه برونه\n\nچند سرعته هست حالته دنده عوض میشه\n\nفلش رم میخوره موزیکال هم داره بلوتوث هم داره\n\nتمامی چراغاش روشن میشه دکمه مجزا داره برای روشن خاموشش\n\nصندلش چرم دونفره واقعی بزرگه از اینایی که ی وجبه نیست\n\nباطری و شارژکن داخل قوطی نو هست.\n\nکوچکترین زده خوردگی نداره واقعا نو‌هست\nباطری شارژکن امروز نو خریداری شده باطری قبلیش بدلیل عدم استفاده کمتر نگه می‌داشت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۲۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/9ZpvDh-opGN_Q43kV7txQw\/962e9eb2-cf4d-4eef-8b66-d5aa190a6208.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayMSgik",
+            "adId": "wayMSgik",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 1200000,
+            "title": "لباس و اسباب بازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/591179ff-2c8f-445d-9ced-57f5518142fb.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-ZhRR5DsmuK3uTk767Du9A\/4a7d07e5-1e32-4c7f-af8c-38eab5bd04d1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vlmjB8iGWxwrPbkxxwuF9A\/8ec8df77-f6ef-4517-8b75-e7d2b8ba2dd6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pbIZ39L96kTfhVXGtsbpWQ\/7fd85be2-83f7-47f6-9637-d291a51d4a32.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qVAhG2vlOSWJ1EWao3bMGA\/be433c0c-f1e7-49be-96e1-a63eebc82f6a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mbQFpZgRrJEN7FrGyeaUMw\/84b1538d-09ae-4989-b39e-a67dc65be637.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QqkHnQ9e1KOf88so2GYLDA\/c8725366-11a4-479e-aea1-f02ef19e9630.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/urAxrYLJcalTqXIQHi8zsw\/bbe24dee-4a9f-4a70-9ec1-31babc646a58.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/u11DsEYJA7WgTTtbLtWBKQ\/e1c573b2-456a-4e8e-9ece-0bb135a1d439.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qqnyc1tHc8jUmdwwCZcSJg\/17af7310-dd75-4fea-b728-21ce90dd7b1f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/NNWJ55OsoO4PvDMVt5_qPA\/ef85ce60-da67-4625-bf7e-09d649aae38b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XD6T0XlNVwj7D7YmIxmIPA\/2d902a26-bc04-4ae6-a078-d89da64f4de5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hFEFEqgKn7qxL8hoi2qZlw\/aa98a9a8-9a91-43ec-9526-ac7afc21328e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pZh1n0YW5aH4fA4io2UxGA\/e5c77422-2e65-4878-81e4-bcb550f8e929.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "خطیب",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T08:53:41Z",
+            "location": {
+                "lat": 38.069970275784,
+                "lng": 46.25450855848
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T08:53:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.282863Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayMSgik",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 14,
+            "description": "تمامی لباس ها و اسباب بازی ها و عروسک ها یک و دویست لطفا مشتری واقعی پیام بده وقت هم رو نگیریم یه سری ظروف آشپرخانه و پرده هم هست هر کسی خواست عکسش رو میفرستم چادر مسافرتی بچه گانه در حد نو",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۲۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/GNaum3NLPBQ56QrVpXgmXQ\/4a7d07e5-1e32-4c7f-af8c-38eab5bd04d1.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayIivTV",
+            "adId": "wayIivTV",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "عروسک های شیک سرامیکی، پارچه‌ای و...",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/d3bb1c30-1beb-4005-9d72-b9d5b9f099de.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/fc3B123VdQlIHDUGoqn72g\/e3d9c80a-feed-48e6-ad49-a8c5b76756bf.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vo_QZbUPrsp28O6Smee2kw\/ecee15da-0ff0-455a-bf2d-bee65743722f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dZcFxdDyJBMKPAevdzW8DA\/e2d345cb-69f4-4292-bcb6-ecf5da837c04.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AR290dK1tjScX_JnY5SfRQ\/2fcf3960-2e15-496a-8957-6f1ac500295f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/P2NGD17I8syUygEzZOrG2Q\/0bc5951f-4039-416f-8ade-b1d4a52f99f3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/O-ZwrVtj9DsLMjc1sQWRnQ\/289f5c20-adbe-4647-bfab-1ae64a741567.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BUyPRRUA5cjdds0ppgXyrw\/a183b122-bcd5-4b3a-a16e-9ae31007bb0d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/sqVCwhb2NitOhOzIkYJ-7A\/1c3a2d30-c454-4895-8726-1dc9ab062568.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pZ00O7g-y5YHX-NcFITavw\/cfecbb47-b3d6-46df-8feb-35497dae44ad.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HKpcXwXQpAcTtJzlA3jbjQ\/48e9e399-f303-4d7d-975d-53d1b35a4a42.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cJhxAfhG21hUHYXzJGVGfA\/45f358eb-7faa-47d5-8e95-95456ca73f67.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9IIMJUaRZXD4kM_RO9T3gw\/6c0f605e-d719-47de-94f6-9e144488a892.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HVkrfEV3FRdN2QKB8fAZmQ\/6ea8259b-d896-497d-a183-563a57a7b767.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uq8MFiztm3YFlqMkAoOoIQ\/51cca961-4b92-42c3-b8dd-c7be6d9f1ffd.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/m9yh1rnJkyEX9yiK-my2Rw\/3b5d24d8-c85c-4814-be33-fa5aed9fe14c.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "ولیعصر",
+            "itemType": "ad",
+            "listedAt": "2026-12-28T08:50:27Z",
+            "location": {
+                "lat": 38.0656396814112,
+                "lng": 46.35076997669157
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T08:50:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-28T09:20:17.284740Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayIivTV",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "عروسک"
+            },
+            "imageCount": 16,
+            "description": "۱: عروسک پیرهن زرد ۸۰۰ تومن\n۲: عروسک پیرهن آبی ۸۰۰ تومن\n۳: عروسک سرامیکی ۴۰۰ تومن\n۴: عروسک لباس صورتی ۶۰۰ تومن\n۵: عروسک بزرگ دامن آبی ۸۰۰ تومن\n۶،۷: عروسک های روسی هر کدوم ۳۰۰\n۸: عروسک دامن زرد راه راه ۴۰۰ تومن\n۹: عروسک های بزرگ خرگوش زرد و صورتی و خرس هر کدوم ۴۰۰\n۱۰: عروسک های لباس آبی و صورتی و... هر کدوم ۱۰۰\n۱۱: عروسک لباس زرد ۴۰۰ تومن\n۱۲: عروسک‌های خرس و تام و... هر کدوم ۱۰۰\n۱۳: اسباب بازی عروسک چرخان ۷۰۰ تومن(فیلمش رو هم گذاشتم)\nدر صورت خرید چند تا تخفیف داده میشه.\nمسیر ولیعصر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۲:۲۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/pnVT_HIeTtwiNJEMJMFywA\/e3d9c80a-feed-48e6-ad49-a8c5b76756bf.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

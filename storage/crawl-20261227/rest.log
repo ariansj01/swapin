@@ -1,0 +1,116 @@
+﻿اکتور: divar-scraper   |   پایه: https://barchin.net/api
+حالت: اجرای واقعی (مصرف کردیت)
+────────────────────────────────────────────────────────────────
+
+▶ دسته: cars
+  ورودی: {"category":"cars","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 25 | فایل: storage/crawl-20261227/divar/cars/20261227-170859-129d8032.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: real-estate
+  ورودی: {"category":"real-estate","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 25 | فایل: storage/crawl-20261227/divar/real-estate/20261227-170925-1d2f572b.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: electronics
+  ورودی: {"category":"electronic-devices","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 25 | فایل: storage/crawl-20261227/divar/electronics/20261227-171004-abf83e13.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: home-kitchen
+  ورودی: {"category":"home-kitchen","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 25 | فایل: storage/crawl-20261227/divar/home-kitchen/20261227-171119-6539cdd8.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: personal-items
+  ورودی: {"category":"personal-goods","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 26 | فایل: storage/crawl-20261227/divar/personal-items/20261227-171209-38288549.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: leisure-hobbies
+  ورودی: {"category":"sport","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 25 | فایل: storage/crawl-20261227/divar/leisure-hobbies/20261227-171237-8b0803ff.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: tools-equipment
+  ورودی: {"category":"tools-materials-equipment","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 25 | فایل: storage/crawl-20261227/divar/tools-equipment/20261227-171302-c4d74bf4.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: jobs-services
+  ورودی: {"category":"services","maxItems":10,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=208  base_credits=13  page_budget=13  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 26)
+    - residential: 15 کردیت/صفحه (رزرو 208)
+  اجرا در حال انجام...
+  ✓ انجام شد → 10 ردیف | کردیت مصرف‌شده: 25 | فایل: storage/crawl-20261227/divar/jobs-services/20261227-171329-7af21d6c.json
+
+────────────────────────────────────────────────────────────────
+خلاصه‌ی اجرا:
+  - cars: 10 ردیف در 1 دور | کردیت 25
+  - real-estate: 10 ردیف در 1 دور | کردیت 25
+  - electronics: 10 ردیف در 1 دور | کردیت 25
+  - home-kitchen: 10 ردیف در 1 دور | کردیت 25
+  - personal-items: 10 ردیف در 1 دور | کردیت 26
+  - leisure-hobbies: 10 ردیف در 1 دور | کردیت 25
+  - tools-equipment: 10 ردیف در 1 دور | کردیت 25
+  - jobs-services: 10 ردیف در 1 دور | کردیت 25
+اکتور: sheypoor-scraper   |   پایه: https://barchin.net/api
+حالت: اجرای واقعی (مصرف کردیت)
+────────────────────────────────────────────────────────────────
+
+▶ دسته: mobile-phones
+  ورودی: {"category":"mobile-tablet","maxItems":50,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=848  base_credits=8  page_budget=56  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 64)
+    - residential: 15 کردیت/صفحه (رزرو 848)
+  اجرا در حال انجام...
+  ✓ انجام شد → 50 ردیف | کردیت مصرف‌شده: 59 | فایل: storage/crawl-20261227/sheypoor/mobile-phones/20261227-171349-7175cf61.json
+  ⏳ فاصله بین دسته‌ها: 20s...
+
+▶ دسته: real-estate
+  ورودی: {"category":"real-estate","maxItems":50,"includeDetails":true,"includeImages":true,"cities":["tehran"]}
+  برآورد → auto_hold=848  base_credits=8  page_budget=56  js=no
+    - datacenter: 1 کردیت/صفحه (رزرو 64)
+    - residential: 15 کردیت/صفحه (رزرو 848)
+  اجرا در حال انجام...
+
+────────────────────────────────────────────────────────────────
+php :   ✗ اجرا شکست خورد: ad_fetch_failed
+At line:15 char:4438
++ ... n *>> $log; php tools/market-collect.php --actor=sheypoor-scraper --s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (  ✗ اجرا شکست خورد: ad_fetch_failed:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+خلاصه‌ی اجرا:
+  - mobile-phones: 50 ردیف در 1 دور | کردیت 59
+  - real-estate: خطا (ad_fetch_failed)

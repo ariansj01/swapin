@@ -1,0 +1,613 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "home-kitchen",
+    "run_id": "6539cdd8-650b-46b9-97f6-7ea764e368d5",
+    "fetched_at": "2026-12-27T17:11:19+01:00",
+    "status": "succeeded",
+    "credits_charged": 25,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgjcBP",
+            "adId": "waxgjcBP",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 19000000,
+            "title": "کمد کشودار",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qR0lFPjZK9yykPe7RKE6lA\/3aa77357-18a8-49c8-a83e-4240a17d2ea5.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "جاکفشی، کمد، دراور"
+                ],
+                "slug": null,
+                "nameFa": "جاکفشی، کمد، دراور"
+            },
+            "currency": "IRT",
+            "district": "خانی آباد نو شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:33Z",
+            "location": {
+                "lat": 35.624206958033,
+                "lng": 51.391963420672
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:10:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.036301Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgjcBP",
+            "attributes": {
+                "جنس": "MDF",
+                "رنگ": "سفید",
+                "وضعیت": "در حد نو",
+                "نوع کالا": "کمد لباس",
+                "تعداد درب": 2,
+                "تعداد کشو": 2
+            },
+            "imageCount": 1,
+            "description": "دو عدد کشو بزرگ و جادار فروش به دلیل کمبودجا",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۴۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/mhuYPfqEF4Ys22QOQtXKdg\/3aa77357-18a8-49c8-a83e-4240a17d2ea5.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaQDQE52",
+            "adId": "gaQDQE52",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7000000,
+            "title": "ابگرمکن اصلی دیواری بوتان رگلاتور برنجی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UMa7PWH9k-tWy7E2w0R8GA\/5038d5e5-9222-457b-956c-7c6b6d53b99c.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:10:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "تهویه، سرمایش، گرمایش",
+                    "آبگرمکن، پکیج، شوفاژ"
+                ],
+                "slug": null,
+                "nameFa": "آبگرمکن، پکیج، شوفاژ"
+            },
+            "currency": "IRT",
+            "district": "هاشمی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:33Z",
+            "location": {
+                "lat": 35.681483169916,
+                "lng": 51.364474029095
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-14T22:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.038735Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaQDQE52",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع سوخت": "گاز شهری",
+                "نوع کالا": "آبگرمکن دیواری گازی"
+            },
+            "imageCount": 1,
+            "description": "فروش به صورت تعویض با ابگرمکن فرسوده\n\nارسال درکمترین زمان ممکن با پیک ونصاب\n\nکارکرد بافشار کم اب\n\nدیگ ورادیات صد درصد مس\n\nخ دامپزشکی بعد از جیحون پلاک ۶۹۰",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۳ مهر ۱۴۰۵، ۰۱:۵۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/YIp98w1GueWg_dgiesjdZg\/5038d5e5-9222-457b-956c-7c6b6d53b99c.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/watgz1-n",
+            "adId": "watgz1-n",
+            "city": "صفادشت",
+            "rent": null,
+            "phone": null,
+            "price": 1000,
+            "title": "مبل ال امریکایی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/93b549d1-6b81-4705-b04a-2c0ec403061c.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8UqZhGTAdlJDlyrfH4BjeQ\/2bb95729-25ef-4734-aabd-dd54f9c3e469.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rq0p3aZoy5UFd6pEJtDG0w\/f7d08e44-f544-409b-9247-edc39d6a63a8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pD9GgU9aKfKs5MoyKsdfmw\/521db6b7-9d7e-44c1-b447-20ce90ed9d41.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/YAB8Q0Qci1X4oOzs8Os3Cw\/b4e59227-858c-46f5-a56e-d4635e29d514.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0RIpi_ccbbo5ZwbJsNFOxw\/f031dc7b-84fc-4040-985c-a5dfd5f5ef75.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S1yJksHNsyKTzxue4OeyOg\/b97e445f-a3f0-49ef-a3c0-1b0a1bce6013.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZF0OvhxrGh6OJMBg5rbVIQ\/0bc63ce2-a6d7-47b2-9a46-cf5c0b74eed0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:10:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "مبلمان خانگی و میز عسلی"
+                ],
+                "slug": null,
+                "nameFa": "مبلمان خانگی و میز عسلی"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:32Z",
+            "location": {
+                "lat": 35.69124536565105,
+                "lng": 50.83149683551426
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-24T15:23:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.043074Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/watgz1-n",
+            "attributes": {
+                "ضمانت": "دارد",
+                "وضعیت": "نو",
+                "نوع مبل": "راحتی",
+                "جنس بدنه": "چوب",
+                "جنس روکش": "پارچه",
+                "نوع کالا": "مبلمان",
+                "تعداد نشیمن": "۷ نفره"
+            },
+            "imageCount": 8,
+            "description": "با سلام\nال آمریکایی یک طراحی مدرن و خاص با راحتی بسیار بالا\n\nتعداد نشیمن ۷نفره\nقابلیت سفارش در ابعاد مختلف\nشامل گارانتی ۲ساله\nامکان خرید اقساطی با چک صیادی امکان پذیر است\n\nآگهی‌گذار، این آگهی را در محدوده‌های زیر نیز به نمایش گذاشته است:\n۱. تهران\n۲. کرج\n۳. مشهد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ دی ۱۴۰۵، ۱۸:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/JoRp7-MOqLbW-LzH74Tbsw\/2bb95729-25ef-4734-aabd-dd54f9c3e469.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gazpCxTo",
+            "adId": "gazpCxTo",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4500000,
+            "title": "ابگرمکن ایران رادیاتور دیواری بوتان کد 141",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RWBuJFijuS7TFqk-jkaD5g\/f59a715c-d402-4808-8aa1-7f65af83c74f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:10:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "تهویه، سرمایش، گرمایش",
+                    "آبگرمکن، پکیج، شوفاژ"
+                ],
+                "slug": null,
+                "nameFa": "آبگرمکن، پکیج، شوفاژ"
+            },
+            "currency": "IRT",
+            "district": "ستارخان",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:27Z",
+            "location": {
+                "lat": 35.705359358405,
+                "lng": 51.369942195717
+            },
+            "platform": "divar",
+            "postedAt": "2026-08-05T12:21:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.045899Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gazpCxTo",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "گارانتی": "دارد",
+                "نوع سوخت": "گاز شهری",
+                "نوع کالا": "آبگرمکن دیواری گازی"
+            },
+            "imageCount": 1,
+            "description": "♻️طرح تعویض آبگرمکن دیواری فرسوده با آبگرمکن نو ♻️\n\n⭕مناسب متراژ 40 الی 180متری ⭕\n\n◻️ارسال با پیک و نصاب در سریع ترین درمان ممکن در تهران\n\n◻️تسویه در محل بعد از تحویل کالا\n\n✅پمپ تمام برنجی\n\n✅مبدل و دیگ کاملا مسی 100درصد\n\nتوربو دار\n\nضد رسوب\n\nستارخان میدان توحید خ نصرت غربی پ136\n\n✔️با اولین تماس مشتری دائمی فروشگاه ما میشوید .✔️\n\n️️️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۴ مرداد ۱۴۰۵، ۱۵:۵۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/HhpMu-m277f49YG6HW3wBw\/f59a715c-d402-4808-8aa1-7f65af83c74f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gatLgxJ3",
+            "adId": "gatLgxJ3",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 280000,
+            "title": "میزوصندلی در انواع مختلف میزناهارخوری لوگا مینیمال",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Q2sVRNN_FVmDpZyj2OH1nA\/ac06959b-ac1c-4040-9a94-9febb82baa87.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/EGSLxIvaHtc8rRsRtSFHuw\/db840e0a-2a03-4c8c-b556-36a7e06e4392.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/z6S5gUrGBhzBq1EphgS8ig\/c34ba9e5-a182-453e-ac4b-11ad83ac7d48.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pV4CyLuQLLFKKQMq_4WJ8w\/dff27bce-3f63-4f41-a487-520fb3be77c8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6XLAXeKag6wLbaS17I792Q\/04b261d6-c32a-4bde-8642-c45ffa372728.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VuCmsnFK23ZRd2eBRBWUfA\/e371c3e5-f717-4280-8d2f-0aae4d2b4345.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7V298NwdS7oi5ii6YQsfgQ\/02097530-a262-4a2e-88bb-79a9c333009f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Hpe0aw6NAI96VjecttjyJQ\/f828dbcb-3c09-45c2-a1df-3959f55a0d86.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0M98okUH-JPqep-bHpznXw\/3cdc24f5-e81f-4a89-8797-96e4c73bda4e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zGyVGrvL6VO-cd3nq1mNOg\/bf2513cf-cd52-4ee7-af3d-2729d31e32a3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qjlAgPesVML9vMbeQ6yQXA\/1e646fed-d8a1-497c-8a9d-f255dfbbc4a9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ndu9b1R99OXnQ5RKijGtyg\/f7bc339e-0f9c-4b98-85b4-216218682748.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jI2GjYWiKbjIN-ifPJVctQ\/cd5f7bed-b8b0-4408-b796-008650d73b45.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DSGf1uAl9iROQ_L4SIaWfg\/32db0815-fbe9-4028-a1a2-01162892438c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AmP5lgo03qkufXbHyCvIrw\/18b546e3-552b-4e83-9f6d-f7fbe4518646.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KUNZqeVWnoyo2cG-lY31VQ\/287b4210-3a24-4c77-8769-977229634094.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TazPCJWKPw9Kzoff8FgyeA\/be0eb8f8-c808-470b-859c-f82f1a3b45bb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bFrlOVJHSUyfqzPsZQxOLA\/669fd429-cafc-48c5-bedb-f788216c435b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jrvjMpMJL4_r32Pk8UibGQ\/8fb57476-f9d4-4766-9db6-89ff120e0a18.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hDQiJV1o-RAbiZ5GM_PQrA\/6594d3a3-5fa0-409e-892f-e6874ce6e51a.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:10:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "میز و صندلی غذاخوری"
+                ],
+                "slug": null,
+                "nameFa": "میز و صندلی غذاخوری"
+            },
+            "currency": "IRT",
+            "district": "شهرک شریعتی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:26Z",
+            "location": {
+                "lat": 35.627631790265,
+                "lng": 51.376178547931
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-05T22:27:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.049774Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gatLgxJ3",
+            "attributes": {
+                "وضعیت": "نو",
+                "شکل میز": "مستطیل",
+                "جنس صندلی": "چوب",
+                "تعداد نشیمن": "۶ نفره",
+                "جنس صفحه میز": "چوب",
+                "جنس پایه میز": "چوب"
+            },
+            "imageCount": 20,
+            "description": "✨️ بسم الله الرحمن الرحیم ✨️\n\n⚜️ تولید انواع میز ناهارخوری با بهترین متریال....\n\n✔️ تضمین پایین ترین قیمت...\n\n✔️ تضمین بالاترین کیفیت...\n\n✔️ جهت استعلام قیمت عدد 18 بفرستید\n\n✔️ امکان بازدید از کارخانه و یا شوروم\n↩️ حتی ایام تعطیلات رسمی و پنجشنبه ها و جمعه ها بازیم لطفا اگه تصمیمتون هست که حضوری تشریف بیارید با هماهنگی قبلی بیایید☎️\n\n✔️ امکان خرید آنلاین و ارسال به سراسر ایران\n\n✔️ سایز بندی متنوع\n\n✔️ رنگ بندی متنوع\n\n✔️ لوکیشن درج شده دقیق و صحیح میباشد\n\n❤️ با آرزوی بهترین ها برای شما مشتری های عزیز...",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۵ آبان ۱۴۰۵، ۰۱:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/pDN4Lojv_0AWMEOKoazo4w\/ac06959b-ac1c-4040-9a94-9febb82baa87.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gazpywMS",
+            "adId": "gazpywMS",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5500000,
+            "title": "آبگرمکن کارکرده و نو بوتان دیواری و زمینی کد342",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XIX_mgalel7CNHvs76LK2Q\/c6970579-5fd6-41cc-8ddf-6f77294f5b9b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:10:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "تهویه، سرمایش، گرمایش",
+                    "آبگرمکن، پکیج، شوفاژ"
+                ],
+                "slug": null,
+                "nameFa": "آبگرمکن، پکیج، شوفاژ"
+            },
+            "currency": "IRT",
+            "district": "توحید",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:20Z",
+            "location": {
+                "lat": 35.705355879213,
+                "lng": 51.369935060589
+            },
+            "platform": "divar",
+            "postedAt": "2026-08-05T12:21:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.052968Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gazpywMS",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "گارانتی": "دارد",
+                "نوع سوخت": "گاز شهری",
+                "نوع کالا": "آبگرمکن دیواری گازی"
+            },
+            "imageCount": 1,
+            "description": "➡️طرح تعویض با ابگرمکن فرسوده\n↘️\n\n✔ارسال با پیک و نصاب در کوتاه ترین زمان\n\n✔قابلیت کارکرد با کمترین فشار اب و بازدهی گرم کردن ۱۵ لیتر اب در دقیقه\n\n✔پک اتصالات اصلی و رایگان بوتان\n\n✔دارای سنسور حرارتی دود\n\n✔قابلیت کارکرد با گاز شهری و گاز مایع کپسول\n\n✔دارای شیر تنظیم فشار خروجی آب\n\n✔تک ولوم و فندک ضربه ای پیزو الکتریک\n\n✅جوشکاری و رفع نشتی مبدل انجام میشود\n\n✅آبگرمکن کهنه خود را تحویل داده و یک ابگرمکن نو اصلی شرکتی با گارانتی ۳ ساله تحویل بگیرید\n\n✅از نمایندگی های معتبر خرید کنید\n\n✅فرشگاه همه روزه حتی در ایام تعطیل باز میباشد .",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۴ مرداد ۱۴۰۵، ۱۵:۵۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/erpniE44l43cqpCJTlrCgw\/c6970579-5fd6-41cc-8ddf-6f77294f5b9b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wat0wqWl",
+            "adId": "wat0wqWl",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 48000000,
+            "title": "مبلمان آریانا",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uFnP1ILJo7dcf_1zcYPdBg\/bce5ebd1-2e79-47eb-85d2-6289ce58898a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Qei9B9Tm2j4X5XoQ6ciaKg\/bfee048f-1fb0-4132-81a8-9adc41828614.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/E3lBlP0_ZBQ8J_9tyyV24Q\/e714deed-4aa5-418b-866c-5ae3818ecf09.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/JFrBj96FVh9ZAwxJ6aG77g\/174b7a7a-f32d-43e1-90fd-7c66313993f3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nK6iT-t9BpBhrNsCD60Rsg\/f8c3fa25-575a-41d8-bb65-7aad2a944633.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rTbtCB_VYMZ7wdb94zxuYA\/d99ad847-4ebe-4f40-ba5e-c6c0ea2f96ad.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XYvNe86MBzTNOszfOe5FBQ\/eec896b5-74b4-40b1-aae1-584dae71f170.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Y9eMquyDg2CFaBMXeejG6A\/0f3c2396-7525-44b3-9467-93b7a46003eb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ar6CLjnNjBJBbRUbQ0KFWw\/cf0d78ac-2cea-49f0-983e-5d426c81f28c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VYt-ilaGRCLhTaZ5-ie6lQ\/877c2c82-1494-4e3d-b549-4037ec34c72c.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:10:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "مبلمان خانگی و میز عسلی"
+                ],
+                "slug": null,
+                "nameFa": "مبلمان خانگی و میز عسلی"
+            },
+            "currency": "IRT",
+            "district": "شهرک ابوذر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:14Z",
+            "location": {
+                "lat": 35.621272351726,
+                "lng": 51.352941684229
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-24T12:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.056899Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wat0wqWl",
+            "attributes": {
+                "ضمانت": "دارد",
+                "وضعیت": "نو",
+                "نوع مبل": "راحتی",
+                "جنس بدنه": "چوب",
+                "جنس روکش": "پارچه",
+                "نوع کالا": "مبلمان",
+                "تعداد نشیمن": "۵ نفره"
+            },
+            "imageCount": 10,
+            "description": "مبلمان آریانا | تولید و پخش مستقیم\n\n- تولید و عرضه انواع مبلمان راحتی با مدل‌های متنوع و جدید\n- فروش مستقیم از تولیدکننده، بدون واسطه\n- تنوع در انتخاب پارچه و رنگ‌بندی مطابق سلیقه شما\n- تعدادی از مدل‌ها به‌صورت آماده در کارگاه موجود می‌باشد\n- امکان سفارش ساخت با طرح، رنگ و پارچه دلخواه مشتری\n- قیمت مناسب و کیفیت ساخت مطلوب\n- ارسال به سراسر کشور\n\nتوجه مهم: قیمت درج‌شده در آگهی مربوط به نیم‌ست مبلمان پنج‌نفره می‌باشد.\n\nسفارش و خرید:\nمی‌توانید از مدل‌های آماده موجود در کارگاه انتخاب کنید یا مدل دلخواه خود را با رنگ و پارچه موردنظرتان سفارش دهید تا مطابق سلیقه شما تولید و آماده شود.\n\nجهت مشاهده مدل‌های موجود، اطلاع از قیمت و ثبت سفارش پیام دهید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ دی ۱۴۰۵، ۱۵:۴۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/MncfKzhBCHqLP7iRzJPA6w\/bce5ebd1-2e79-47eb-85d2-6289ce58898a.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgTWWA",
+            "adId": "waxgTWWA",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 500000,
+            "title": "ظروف",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jjo_6p0fdK_FUMgnCULI_A\/2e7d25ba-52d9-4502-812f-38f0aee2e890.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/03NVfFb2ClfZcejfuQbTCw\/87ad9786-d8c8-4eec-b112-7eeacaecef37.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "ظروف و لوازم آشپزخانه",
+                    "ظروف سرو و پذیرایی"
+                ],
+                "slug": null,
+                "nameFa": "ظروف سرو و پذیرایی"
+            },
+            "currency": "IRT",
+            "district": "جوادیه تهرانپارس",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:10Z",
+            "location": {
+                "lat": 35.733031774913,
+                "lng": 51.546998973708
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:10:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.058715Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgTWWA",
+            "attributes": {
+                "جنس": "سفال",
+                "وضعیت": "در حد نو",
+                "نوع کالا": "سایر"
+            },
+            "imageCount": 2,
+            "description": "ظروف هفت سین",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۴۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/C40mxDxzdGDuM8mvWZaTfQ\/2e7d25ba-52d9-4502-812f-38f0aee2e890.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgDT_Z",
+            "adId": "waxgDT_Z",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2800000,
+            "title": "برنج ارزون فقط 2800معاوضه با برنج هندی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FiM9-YgrbZZ_-g6fCM5GPQ\/af98a2c7-8738-4043-ab05-e667031d47ea.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_mhS9UlLRwNYZkK9LOfnBg\/26b9f91b-ee7c-4854-b2cf-374c1edf76e0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "خوردنی و آشامیدنی"
+                ],
+                "slug": null,
+                "nameFa": "خوردنی و آشامیدنی"
+            },
+            "currency": "IRT",
+            "district": "شهادت",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:10:07Z",
+            "location": {
+                "lat": 35.6111826,
+                "lng": 51.4518632
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:10:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.060616Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgDT_Z",
+            "attributes": {
+                "نوع کالا": "برنج",
+                "واحد فروش": "کیلوگرم",
+                "قیمت هر واحد": "۲,۸۰۰,۰۰۰ تومان",
+                "مایل به معاوضه": "هستم",
+                "نوع بسته‌بندی": "بسته‌بندی کارخانه‌ای"
+            },
+            "imageCount": 2,
+            "description": "برنج معاوضه با هندی دارم قیمتشم برا فروش 2800\nهاشمی 5کیلو موجوده",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۴۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/rNxWlA05o0wTaS8VRoXYEQ\/af98a2c7-8738-4043-ab05-e667031d47ea.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waQAAXAM",
+            "adId": "waQAAXAM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 33000000,
+            "title": "بخارشو دلمونتی ( در حد آکبند )",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AOpb5nuA1lejIcN_pDO2YQ\/6ebf61a9-f1cf-4d46-9027-bcd2ee402de3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nfZ0zs0nUX8qT8el-pDB9g\/e6637305-d941-4ec6-9191-17722898249b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/MpfdfiEF2JlxTTPEM-SGuQ\/08fd1aa8-6d16-45e9-8e00-025e529e25b4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Jr6Lx4tTooQR7PnwNYtbjA\/fd7e6938-df73-4a51-b781-11b4965666e5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mr1rqBeOEsxrktGd9AZ9xA\/af9ea205-253c-45ee-9f81-e72cb95cbbba.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BhoHdqnMbAA4inUE-CjbhA\/30947c52-daf1-4f36-a858-e6ccbea70b3b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "لوازم خانگی برقی",
+                    "جاروبرقی، جارو شارژی، بخارشو"
+                ],
+                "slug": null,
+                "nameFa": "جاروبرقی، جارو شارژی، بخارشو"
+            },
+            "currency": "IRT",
+            "district": "بهار",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:59Z",
+            "location": {
+                "lat": 35.715817362068876,
+                "lng": 51.43780234789659
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-02T11:26:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:10:37.063352Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waQAAXAM",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "نوع کالا": "بخارشو",
+                "توان دستگاه (برای بخارشو)": "۲,۰۰۰ وات",
+                "ظرفیت مخزن آب (برای بخارشو)": "2.0 لیتر"
+            },
+            "imageCount": 6,
+            "description": "بخارشو جهیزیه بوده و تنها یک بار در حد تست استفاده شده.\nبه علت عدم نیاز و کمبود فضای نگهداری به فروش می‌رسد\nمدل DL200\nتمام تجهیزات و کارتن سالم و موجود هست\n\nلوازم جانبی\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۱ آذر ۱۴۰۵، ۱۴:۵۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hlV8zcTlMXeC3BifapkpKg\/6ebf61a9-f1cf-4d46-9027-bcd2ee402de3.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

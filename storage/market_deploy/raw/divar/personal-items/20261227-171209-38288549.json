@@ -1,0 +1,592 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "personal-items",
+    "run_id": "38288549-599b-4130-84c6-5eeb4f1cc442",
+    "fetched_at": "2026-12-27T17:12:09+01:00",
+    "status": "succeeded",
+    "credits_charged": 26,
+    "item_count": 10,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgTNq-",
+            "adId": "waxgTNq-",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4500000,
+            "title": "ماشین چهار چرخ کودک با دسته هدایت",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bL9D8OcWkIBjMQwk7hsuBw\/873cb3fe-3e07-410a-a5a3-128bd343a237.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nsTCh0aBtw6_-bCKlgeH6Q\/ba83d6a4-2847-4c80-a8be-59b9c6924963.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/e1HwfK6D6Q_Sdo2i3BCm5A\/cc8926f7-a0ef-4fbf-98a7-d61604d23c06.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "جیحون",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:42Z",
+            "location": {
+                "lat": 35.698306257039,
+                "lng": 51.369077214662
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:09:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.652522Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgTNq-",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 3,
+            "description": "ماشین چهار چرخ کودک همراه دسته هدایت کننده\nنونو میباشد داخل کارتن به دلیل عدم استفاده و کمبود جا بفروش میرسد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ySFz_sWdLjpEHFLTPoPc7A\/873cb3fe-3e07-410a-a5a3-128bd343a237.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/QaGfH1im",
+            "adId": "QaGfH1im",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1000,
+            "title": "پخش عمده\/بالش بغلی فانتزی قدی سایز بزرگ کالای خواب",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/75289139-6a92-4ee5-ba64-0d0e8246660a.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/yDT7QRE-2XPJ0sS0E9BIkw\/551aa7a6-5fc1-4c77-a4fc-7545c0949cbc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lDbPtUchevJZBUWftw9Ymg\/ac80f9fc-16d9-44c1-988b-f740ecac51b7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/YNomN9jj7H3o6f4Fo2U_Tg\/ac2b332e-5653-4398-9f03-35de68a317d2.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OM3WkF93TD-cY3GtPnDtkQ\/528ad4a7-f479-404b-903d-8afb1c3c1bf3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/YEIIa8s4CzS2GEC0rnKZeQ\/9b0aaacc-0057-4f3c-b5ad-b28d24ebe1db.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/3SE4u1-57TLNpLVzVQhJbw\/e6b55c6a-62e5-45a8-a055-1132c8805455.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/osqBvT36P52_nlrnqwTn0w\/3363b287-49db-4782-b837-9ecaa2cab800.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BtCBL1Gq3uMsgs6MYXnE4w\/ee5201d0-e650-420c-86b3-1073e57ae539.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BcMLdQO-k1bFRls66k-cdw\/4129a86c-766d-4b57-852f-59bb42b5cd1f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KzYSyNX1j8xJK1CSuhAtqg\/911d45a1-e7f1-4644-9074-3b328f18ae07.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/likSx8tfQ73qu3ve4oF7Zg\/7fa0e547-ba53-42cd-939a-963bc365a745.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bwJUK8sgqfF6hmnm8Kg54g\/344af887-1a95-4341-ab63-1f00e7267843.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jZGDOIo78JcFeF2XNRZY6A\/34b15d0b-8b8a-4f58-95ec-863ff2b7c419.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TG_-jPKDSTR8c_PitBzqWw\/23206c29-d2f9-4127-b4da-35769eafe990.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/fkIntXwRmjQLZEcdYbRT_A\/68eda76b-2a5b-49c7-807c-b9e0f7b9951e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dGO8Kn8KxARAp2drMb4hHw\/39108416-1fae-4ecc-8112-f2dea3842ca9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/L61UBSNOe5xac-lorxnVpQ\/7c150ae8-19f8-4d8a-99c5-8bab68942fa7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/g47m8SWJssdvxOeyxRmsjQ\/5053ecc8-0d6a-4245-b840-f09dbf24079c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/tSkca-DGAt6yuNhTSQ0b8Q\/de5bc471-5671-4de9-bb1e-ee7d665d432f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QxHQXy9j9V-MwHKmcri8Hg\/fa708e75-796c-44d3-b847-c92ff73c58e4.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T16:09:00Z",
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "بازار",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:09:15Z",
+            "location": {
+                "lat": 35.672080079396,
+                "lng": 51.421511657574
+            },
+            "platform": "divar",
+            "postedAt": "2026-03-27T13:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.657087Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/QaGfH1im",
+            "attributes": {
+                "جنس": "پارچه\/پولیش",
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "عروسک"
+            },
+            "imageCount": 21,
+            "description": "سلام و عرض ادب وقت بخیر\nباقری هستم مدیر فروش شرکت پنج ستاره توس تولید کننده:\nاین محصول ویژه فروشگاه های کالای خواب و عروسک است\n\n◀️بالش ایستاده\n◀️بالش بزرگ ارتفاع 140\n◀️بالش آغوشی\n◀️بالش پولیشی کشیده\n\n⚜️مزایای بالش آغوشی:\n✅ جذب مشتری به فروشگاه\n✅ قیمت مستقیم کارخانه بدون واسطه پخش\n✅ محصولی به صرفه بجای هزینه زیاد برای دکور جهت جذب مشتری\n✅ تداوم خرید این محصول؛ مشتریان بزرگسال هم برای هدیه و گیفت و ولنتاین از شما خرید می‌کنند\n✅ جایگزین به صرفه بالش‌های خارجی (ابعاد بزرگتر و کاربرد بالش) باعث فروش بیشتر این محصول نسبت به بالش‌های مشابه شده است\n\n⚜️ویژگی‌ها:\n✅ قابل شستشو در ماشین لباسشویی\n✅ تکه‌دوزی شده و برش‌کاری با دستگاه لیزر\n✅ تولید بهداشتی و صنعتی\n\n⚜️شرایط همکاری:\n✅ امکان خرید عمده با (پک 24 عددی از پرفروش‌ترین محصولات)\n✅ امکان پرداخت نقد و چک\n✅ ضمانت تعویض و برگشت تا 3 ماه\n✅ ارسال درب فروشگاه شما\n\nبا افتخار پاسخگوی شما همکاری گرامی هستیم\nبا تشکر\n\n☎️ مدیر فروش: عبدالله باقری\n‍",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ فروردین ۱۴۰۵، ۱۷:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/KhvcsJEMmIIbwzVc1wQeMg\/551aa7a6-5fc1-4c77-a4fc-7545c0949cbc.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxYjgKQ",
+            "adId": "waxYjgKQ",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 10000000,
+            "title": "ماشین شارژی کودک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ynpQSZDaqdZsKCbD-iwhhg\/c3723a34-8228-49b2-a5ca-c1b9c9a52f85.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/K-3pJDU7LMVwa-ypT9hVXg\/55073a90-00a8-4c78-9e0b-ec7ab0e51e1e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rQTlw_ujHbFExwPzW6eKEg\/35991945-ab33-46af-945b-9e91412fc193.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_h0Xeg7iZtRdQrNlSr9owQ\/735ad4dc-47d1-4f76-a937-94f9b6ed2c52.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "آشتیانی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T16:02:18Z",
+            "location": {
+                "lat": 35.7180848,
+                "lng": 51.5082732
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T16:02:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.660959Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxYjgKQ",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "کارکرده",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 4,
+            "description": "درود دوستان\n\nماشین شارژی مخصوص کودک شما بین ۲ سال تا ۷ سال\n\nاین وسیله ۱۰ سال پیش برای فرزندم خریدم و روز اول که روشن کردم از صدای استارت آن هم با صدای بلند که من هم متوجه نبودم ترسید ولی به مرور دوسال در اتاق استفاده شد و دیگر سوار نشد ۸ سال در انباری بود و الان نیاز به باتری دارد که در بازار به وفور موجوده ظاهرش و فیلم گذاشتم ملاحظه بفرمایید موتورش سالمه فقط باتری نیاز داره فکر کنم اگر نمونه نو در بازار باشه زیر ۵۰ ندهند من ۱۰ میلیون گذاشتم\n\nدر صورت تمایل اعلام بفرمایید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۳۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/rlqxLIipIAE3Q8qztjkyvA\/c3723a34-8228-49b2-a5ca-c1b9c9a52f85.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxUDHP2",
+            "adId": "waxUDHP2",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5000000000,
+            "title": "بیزینس آماده، خانه بازی کودک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/N9Fn7U2yWcu_2kswQT08Mw\/c3d67d53-3529-4bcb-be38-cfa8a1e03668.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "شهرک آزمایش",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:56:21Z",
+            "location": {
+                "lat": 35.73393604255046,
+                "lng": 51.35851286236294
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:56:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.664028Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxUDHP2",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 1,
+            "description": "تجهیزات بازیگاه کودک\nآماده نصب و شروع کار\nارسال به سراسر کشور\nبرای اطلاعات بیشتر تماس بگیرید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۲۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/EjvaLYZvevBuxEZxB-jNUQ\/c3d67d53-3529-4bcb-be38-cfa8a1e03668.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxQD-Jw",
+            "adId": "waxQD-Jw",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 700000,
+            "title": "عروسک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QyHwLIX25sEiQcxz2onCQQ\/6e001afb-f2cc-4a71-8474-2c738989852b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/d-97y5gy-dnL1NMRw7qfHQ\/69be6731-e149-4cca-b745-c62ebb9cd547.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-JGQ3TA1ujBWYymiw29Glg\/7913bea9-a63d-49e5-8797-5f4faf18e17f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "خاک سفید",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:55:44Z",
+            "location": {
+                "lat": 35.743526001377276,
+                "lng": 51.56479306198608
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:55:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.666612Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxQD-Jw",
+            "attributes": {
+                "جنس": "پارچه\/پولیش",
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "عروسک"
+            },
+            "imageCount": 3,
+            "description": "دو عدد عروسک پولیشی سگ",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۲۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/NraNDmnkZgwlRVj9eEOfRg\/6e001afb-f2cc-4a71-8474-2c738989852b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxQjtIW",
+            "adId": "waxQjtIW",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1100000,
+            "title": "ماشین اسباب بازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5q15xJJyleeWChJtXMA5pw\/e41954e0-8083-4a78-9875-2c5db2b72f73.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/YJgHJiStMl6z676NSx07pg\/3163280d-eca6-4e8c-bab7-9683624482a9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iXIE3BbPjOLRqdr8jDwoww\/8fe58fdd-c1e9-48c7-bafb-5c85c5fbcb55.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "خاک سفید",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:54:38Z",
+            "location": {
+                "lat": 35.74348386512166,
+                "lng": 51.56486876557062
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:54:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.669107Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxQjtIW",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 3,
+            "description": "ماشین بچگانه\nدسته ی هدایت ندارد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۲۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/uKmP0G_AEtzMW12s-MCBpw\/e41954e0-8083-4a78-9875-2c5db2b72f73.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxMT1UR",
+            "adId": "waxMT1UR",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 12000000,
+            "title": "ماشین شارژی کودک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/C6oih7CPHYye7mCmlKMNwA\/2fdbab93-641f-4158-a034-bc3e99a7a1a0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "انبار نفت",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:50:52Z",
+            "location": {
+                "lat": 35.664783790603,
+                "lng": 51.3915093552
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:50:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.671998Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxMT1UR",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "در حد نو",
+                "باتری اضافه": "دارد",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 1,
+            "description": "برند اصلی\nچهار کمک فنر\nدو موتوره\nدنده عقب جلو\nباطری نو شارژر نو\nموزیکال فلش خور\nمناسب کوکان بین ۳ تا ۵ سال عالی\nارسال به تمام نقاط حتی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۲۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/lJCQpRyIdXr5awSp8mrL5Q\/2fdbab93-641f-4158-a034-bc3e99a7a1a0.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxMTyMB",
+            "adId": "waxMTyMB",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 400000,
+            "title": "اسباب بازی فیل چرخ دار",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9BNMKyvjTLCzvzzyQ5qsOg\/d970c614-81c8-4bc1-8965-93a702430b7c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-Z247pddnOCsIttIq9FEsA\/3a5cb226-59d5-42da-859b-d7a936cf9352.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "خاک سفید",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:50:40Z",
+            "location": {
+                "lat": 35.74342564764514,
+                "lng": 51.565017616262864
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:50:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.674072Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxMTyMB",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 2,
+            "description": "اسباب بازی چرخ دار سالم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۲۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/letMC9prnKYO2PLxfNCaPw\/d970c614-81c8-4bc1-8965-93a702430b7c.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxEDT1c",
+            "adId": "waxEDT1c",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4000000,
+            "title": "میز موزیکال برند هانگر HE0509",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IEEdvOA0fm_Wzwx1oo5Nlw\/77600c64-4061-42ce-bf92-b7a4b92b0311.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OLC6Abc743h1xuxU3lbztQ\/b410bd10-7104-4a37-8f94-4f0f427c0489.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "اختیاریه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:40:04Z",
+            "location": {
+                "lat": 35.786920340531,
+                "lng": 51.452037594665
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:40:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.675423Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxEDT1c",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "قطعات کامل": "هست",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "اسباب بازی موزیکال"
+            },
+            "imageCount": 2,
+            "description": "میز موزیکال\nکاملا نو به همراه جعبه\nقیمت سایت ۶\/۵۰۰\nقیمت فروش ۴",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۱۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/47YX5jwfSsPIptefIJHuQg\/77600c64-4061-42ce-bf92-b7a4b92b0311.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxATma8",
+            "adId": "waxATma8",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "تعداد خیلی زیاد اسباب بازی( ورق بزنید)",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TzsGN4LnxGobgcw0y5KNEA\/a8d38e46-a6cf-4d26-87e5-e7fefa936bee.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/fzxi1fWmryiqdMGxgTsMVg\/9db23f2e-cf39-4046-badd-e1be66d2b00d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/F2rjafgQIK_d79y7xJy1jA\/74d9ec22-9dd6-4e5f-8ed4-470e70e556fd.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/YE_epv6zEfRMCLuN1BLlhg\/a1d8ab92-392f-45d4-8484-02f4e53d13a3.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "افسریه جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:37:06Z",
+            "location": {
+                "lat": 35.646382595613,
+                "lng": 51.490867030059
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:37:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T16:11:56.676816Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxATma8",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "کارکرده",
+                "باتری اضافه": "دارد",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 4,
+            "description": "خرده ریز از ۵۰ لوازم برند و باطری خور از۱ میلیون جهت بازدید چت دیوار یا تماس و جهت غیر حضوری چت دیوار. لینک کانال روبیکا براتون ارسال میشه باتشکر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/SIOimUQLlwpxB5wRX6wdRw\/a8d38e46-a6cf-4d26-87e5-e7fefa936bee.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}
