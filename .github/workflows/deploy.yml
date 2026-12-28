@@ -80,6 +80,8 @@ jobs:
         run: python tests/pwa-banners-browser.py
       - name: Test floating controls and login on mobile and desktop
         run: python tests/pwa-floating-login-browser.py
+      - name: Check single submission of completed login codes in isolation
+        run: python tests/login-otp-browser.py
       - name: Test listing prices and persistent bottom navigation
         run: python tests/pwa-card-nav-browser.py
       - name: Require explicit logout confirmation

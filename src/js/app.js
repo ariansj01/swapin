@@ -2764,11 +2764,41 @@ function initOtpInputs() {
     }
 
     const digitsOnly = (group.dataset.mode || 'digits') === 'digits';
+    const login = group.id === 'loginOtpGroup' && target?.form?.id === 'otpForm' ? target.form : null;
+    const verify = login?.querySelector('button[type="submit"]');
+    const complete = () => inputs.every(input => /^[0-9]$/.test(input.value));
+    let verifying = false;
+    if (verify) {
+      // Allow the OS to insert the whole SMS suggestion before splitting it into boxes.
+      inputs[0].removeAttribute('maxlength');
+      login.addEventListener('submit', event => {
+        if (verifying || !complete()) {
+          event.preventDefault();
+          if (!verifying) group.dispatchEvent(new CustomEvent('otp-shake'));
+          return;
+        }
+        if (event.defaultPrevented) return;
+        target.value = inputs.map(input => input.value).join('');
+        verifying = true;
+        verify.disabled = true;
+        login.setAttribute('aria-busy', 'true');
+      });
+      window.addEventListener('pageshow', event => {
+        if (!event.persisted || !verifying) return;
+        verifying = false;
+        verify.disabled = false;
+        login.removeAttribute('aria-busy');
+      });
+    }
 
-    const updateTarget = () => {
+    const updateTarget = (autoVerify = false) => {
       const joined = inputs.map(i => i.value || '').join('');
       if (target) target.value = joined;
       group.dispatchEvent(new CustomEvent('otp-change', { detail: { value: joined, complete: joined.length === inputs.length } }));
+      if (autoVerify && verify && !verifying && !verify.disabled && complete()) {
+        if (login.requestSubmit) login.requestSubmit(verify);
+        else verify.click();
+      }
     };
 
     const moveFocus = (idx) => {
@@ -2789,6 +2819,7 @@ function initOtpInputs() {
     group.addEventListener('otp-shake', () => setShake(true));
 
     inputs.forEach((inp, idx) => {
+      if (verify) inp.addEventListener('compositionend', () => updateTarget(true));
       inp.addEventListener('input', (e) => {
         let raw = inp.value || '';
         let cleaned = '';
@@ -2797,6 +2828,7 @@ function initOtpInputs() {
           if (digitsOnly && !/^[0-9]$/.test(nc)) continue;
           if (!/^\s$/.test(nc)) cleaned += nc;
         }
+        if (verify && (cleaned.length > inputs.length - idx || /[^0-9۰-۹٠-٩\s-]/.test(raw))) cleaned = '';
         if (!cleaned) {
           inp.value = '';
           inp.classList.remove('is-filled');
@@ -2814,18 +2846,19 @@ function initOtpInputs() {
             next++;
           }
           inputs.forEach(i => i.classList.toggle('is-filled', i.value.length > 0));
-          updateTarget();
+          updateTarget(!e.isComposing);
           moveFocus(next - 1);
           return;
         }
         inp.value = cleaned.charAt(0);
         inp.classList.add('is-filled');
-        updateTarget();
+        updateTarget(!e.isComposing);
         if (idx < inputs.length - 1) moveFocus(idx + 1);
       });
 
       inp.addEventListener('keydown', (e) => {
         const key = e.key;
+        if (verify && (e.ctrlKey || e.metaKey)) return;
         if (key === 'Backspace') {
           e.stopPropagation();
           if (!inp.value) {
@@ -2886,13 +2919,14 @@ function initOtpInputs() {
           if (!/^\s$/.test(nc)) clean += nc;
         }
         if (!clean) return;
-        const start = idx;
+        const start = verify && clean.length === inputs.length ? 0 : idx;
+        if (verify && (clean.length > inputs.length - start || /[^0-9۰-۹٠-٩\s-]/.test(txt))) return;
         for (let i = 0; i < inputs.length - start && i < clean.length; i++) {
           inputs[start + i].value = clean.charAt(i);
           inputs[start + i].classList.add('is-filled');
         }
         inputs.forEach(i => i.classList.toggle('is-filled', i.value.length > 0));
-        updateTarget();
+        updateTarget(true);
         const nextIdx = Math.min(start + clean.length, inputs.length - 1);
         moveFocus(nextIdx);
       });
