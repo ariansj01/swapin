@@ -14,8 +14,8 @@ OUT = Path(os.environ.get("VISUAL_OUTPUT", "tmp/visual-artifacts"))
 APPROVALS = json.loads(Path("tests/visual-approved-diffs.json").read_text(encoding="utf8"))
 WIDTHS = (320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920)
 STYLE_PATHS = ("src/css/main.css", "src/css/listing-wizard.css",
-               "src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css",
-               "src/css/fonts.css", "src/css/listing-card.css")
+               "src/css/listing-view-mobile.css", "src/css/listing-view-desktop-new.css", "src/css/listing-nearby.css",
+               "src/css/fonts.css", "src/vendor/bootstrap-icons/bootstrap-icons.css", "src/css/listing-card.css")
 CURRENT_STYLES = {path: Path(path).read_text(encoding="utf8") for path in STYLE_PATHS}
 BASE_STYLES = {path: subprocess.check_output(["git", "show", f"{BASE}:{path}"]).decode("utf8")
                for path in STYLE_PATHS}
@@ -29,7 +29,7 @@ FONT_CSS = "".join(
 )
 EXTRA_STYLES = {
     "wizard": ("src/css/listing-wizard.css",),
-    "listing_detail": ("src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css"),
+    "listing_detail": ("src/css/listing-view-mobile.css", "src/css/listing-view-desktop-new.css", "src/css/listing-nearby.css", "src/css/listing-card.css"),
     "listings": ("src/css/listing-card.css",),
 }
 
@@ -114,7 +114,7 @@ FIXTURES = {
     "listing_detail": """
       <main id='main-content' class='lv-mobile'><div class='lv-gallery'><div class='lv-gallery__track'>
         <div class='lv-gallery__slide fixture-image'></div></div>
-        <div class='lv-gallery__toolbar'><button class='lv-gallery__btn'>بازگشت</button></div>
+        <div class='lv-gallery__toolbar'><button class='lv-gallery__btn' aria-label='بازگشت'>→</button></div>
       </div><div class='lv-body'><div class='lv-header-mobile'><div class='lv-header-content'>
         <h1 class='lv-title'>گوشی سالم با جعبه و لوازم</h1></div></div>
         <section class='lv-section'><h2 class='lv-section__title'>درباره کالا</h2>
@@ -224,6 +224,9 @@ with sync_playwright() as pw:
     channel = os.environ.get("VISUAL_BROWSER_CHANNEL")
     for name, markup in FIXTURES.items():
         style_paths = ("src/css/main.css", "src/css/fonts.css") + EXTRA_STYLES.get(name, ())
+        if name == "listing_detail":
+            style_paths = ("src/css/fonts.css", "src/vendor/bootstrap-icons/bootstrap-icons.css",
+                           "src/css/main.css") + EXTRA_STYLES[name]
         base_css = "\n".join(BASE_STYLES[path] for path in style_paths)
         current_css = "\n".join(CURRENT_STYLES[path] for path in style_paths)
         # A fresh browser per fixture avoids retaining the large shared CSS

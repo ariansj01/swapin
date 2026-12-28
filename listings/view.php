@@ -196,6 +196,17 @@ $relatedTarget = function_exists('swaapin_listing_related_target') ? swaapin_lis
 
 // Handle offer submission
 $offerError   = '';
+require_once __DIR__ . '/../includes/listing_offer_input.php';
+$creditDigits = 0;
+if ($user && $myListings && !$mtListingRoom) {
+    try {
+        $creditColumn = DB::fetch("SHOW COLUMNS FROM trade_offers WHERE Field = 'offer_credit'");
+        $creditDigits = listing_credit_digits((string)($creditColumn['Type'] ?? ''));
+    } catch (Throwable) {
+        // Unverified precision blocks cash differences, not viewing or item-only offers.
+    }
+}
+
 $offerSuccess = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     csrf_verify_or_fail();
@@ -211,19 +222,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         } elseif ($hasPendingOffer) {
             $offerError = 'شما از قبل یک پیشنهاد فعال برای این آگهی دارید.';
         } else {
-            $offerType = clean($_POST['offer_type'] ?? 'message');
-            $offerListingId = (int)($_POST['offer_listing_id'] ?? 0) ?: null;
-            $message        = clean($_POST['message'] ?? '');
-            $creditDirection = clean($_POST['credit_direction'] ?? 'none');
-            $creditAmount    = (float)preg_replace('/[^\d.]/', '', (string)($_POST['credit_amount'] ?? '0'));
-            $offerCredit     = 0.0;
-            if ($creditDirection === 'pay' && $creditAmount > 0) {
-                $offerCredit = $creditAmount;
-            } elseif ($creditDirection === 'receive' && $creditAmount > 0) {
-                $offerCredit = -$creditAmount;
-            }
+            $fields = listing_offer_fields($_POST, $creditDigits);
+            [$offerType, $offerListingId, $offerCredit] = $fields ?? [null, null, 0];
+            $message = clean($_POST['message'] ?? '');
+            if (!$fields) {
+                $offerError = 'نوع پیشنهاد، کالا یا مبلغ اختلاف قیمت معتبر نیست.';
+            } elseif ($offerType === 'item') {
 
-            if ($offerType === 'item') {
                 if (!$myListings) {
                     $offerError = 'شما کالایی ندارید. ابتدا کالای خود را ثبت کنید.';
                 } elseif (!$offerListingId) {
@@ -241,7 +246,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
             
 
-
             if (!$offerError) {
                 $offerListing = $offerListingId
                     ? DB::fetch('SELECT estimated_value FROM listings WHERE id = ?', [$offerListingId])
@@ -256,14 +260,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
 
             if (!$offerError) {
-                $offerTypeInsert = 'item';
-                if ($offerType === 'message') {
-                    $offerTypeInsert = 'message';
-                } elseif ($offerType === 'swap' || $offerListingId) {
-                    $offerTypeInsert = 'swap';
-                } elseif ($offerType === 'buy') {
-                    $offerTypeInsert = 'buy';
-                }
+                $offerTypeInsert = $offerType === 'message' ? 'message' : 'swap';
                 $newOfferId = DB::insert('trade_offers', [
                     'listing_id'       => $id,
                     'from_user_id'     => $user['id'],
@@ -290,7 +287,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     'body'         => $offerBody,
                 ]);
                 $offerSuccess = 'پیشنهاد ارسال شد! فروشنده مطلع می‌شود.';
-                if ((int)($_POST['as_group'] ?? 0) === 1 && multi_trade_enabled()) {
+                if ($offerType === 'item' && (int)($_POST['as_group'] ?? 0) === 1 && multi_trade_enabled()) {
                     $res = multi_trade_request_on_offer($newOfferId, (int)$user['id']);
                     if (!isset($res['error'])) {
                         $offerSuccess = 'پیشنهاد ارسال شد و درخواست مبادله چندنفره ثبت شد.';
@@ -546,6 +543,7 @@ $wantChips = array_values(array_filter(array_map(
 )));
 $tradeAccepted = $user && $listing['trade_id']
     && ((int)$user['id'] === (int)$listing['user_a_id'] || (int)$user['id'] === (int)$listing['user_b_id']);
+$hasPendingOffer = $myOffer || $myStoreOffer;
 $canOfferMobile = !$isOwner && $listing['status'] === 'active' && !$hasPendingOffer && !$tradeAccepted;
 $storeSwapUrl = APP_URL . '/store-offers/create?listing_id=' . $id;
 $storeOfferViewUrl = $myStoreOffer ? APP_URL . '/store-offers/view?id=' . (int) $myStoreOffer['id'] : '';
@@ -643,6 +641,17 @@ render_navbar($user);
 <?php endif; ?>
 
 <!-- ── Mobile layout ─────────────────────────────────────────────────────── -->
+<?php
+$_lvLocParts = [];
+if (!empty($listing['city'])) { $_lvLocParts[] = (string) $listing['city']; }
+if ($_listingLoc && !empty($_listingLoc['name']) && (string) $_listingLoc['name'] !== (string) ($listing['city'] ?? '')) {
+    $_lvLocParts[] = (string) $_listingLoc['name'];
+}
+$_lvPostedAt = function_exists('listing_published_at') ? listing_published_at($listing) : ($listing['created_at'] ?? null);
+$wantCategory = trim((string)($listing['want_cat_name'] ?? ''));
+$wantText = (string)($listing['want_in_return'] ?? '');
+$showWants = ($listing['listing_mode'] ?? 'swap') !== 'sell' && ($wantCategory !== '' || trim($wantText) !== '');
+?>
 <main id="main-content" class="lv-mobile" data-listing-id="<?= $id ?>">
 
   <?php if ($offerError): ?>
@@ -675,9 +684,9 @@ render_navbar($user);
     <?php if ($images): ?>
     <div class="lv-gallery__track">
       <?php foreach ($images as $i => $img): ?>
-      <div class="lv-gallery__slide" style="cursor: zoom-in;" onclick="openImageLightbox('<?= UPLOAD_URL . h($img['filename']) ?>')">
+      <button type="button" class="lv-gallery__slide" aria-label="بزرگ‌نمایی تصویر <?= $i + 1 ?>">
         <img src="<?= UPLOAD_URL . h($img['filename']) ?>" alt="<?= h($listing['title']) ?>" width="400" height="300" decoding="async" <?= $i === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"' ?>>
-      </div>
+      </button>
       <?php endforeach; ?>
     </div>
     <?php if (count($images) > 1): ?>
@@ -703,6 +712,8 @@ render_navbar($user);
         <div class="lv-meta-mobile">
           <span class="lv-meta-item seller-label">فروشنده:</span>
           <span class="lv-meta-item seller-name"><?= h($listing['seller_name']) ?></span>
+          <?php if ($_lvPostedAt && function_exists('timeago')): ?><span><?= h(timeago((string) $_lvPostedAt)) ?></span><?php endif; ?>
+          <?php if ($_lvLocParts): ?><span><?= h(implode('، ', $_lvLocParts)) ?></span><?php endif; ?>
         </div>
       </div>
       <button type="button" class="lv-note-btn" data-disclaimer-open aria-label="اطلاعیه مهم" title="اطلاعیه مهم">!</button>
@@ -711,7 +722,7 @@ render_navbar($user);
     <?= render_listing_specs($listing) ?>
 
     <button type="button" class="lv-risk-link" data-risk-open>
-      <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله
+      <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله <i aria-hidden="true" class="bi bi-chevron-left"></i>
     </button>
 
     <!-- Description -->
@@ -724,18 +735,12 @@ render_navbar($user);
     </section>
 
     <!-- Wants -->
-    <?php 
-    $wantText = $listing['want_in_return'] ?? '';
-    if (!empty($listing['want_cat_name'])) {
-        $wantText = $listing['want_cat_name'] . (!empty($listing['want_in_return']) ? ' (' . $listing['want_in_return'] . ')' : '');
-    }
-    ?>
-    <?php if (!empty($wantText)): ?>
+    <?php if ($showWants): ?>
     <section class="lv-want-section">
       <h2 class="lv-section__title"><?= h($listing['seller_name']) ?> در ازای این کالا به دنبال چه چیزی هست؟</h2>
-      <div class="lv-chips">
-          <span class="lv-chip lv-chip--gold"><?= h($wantText) ?></span>
-      </div>
+      <?php if ($wantCategory !== ''): ?><div class="lv-chips"><span class="lv-chip lv-chip--gold"><?= h($wantCategory) ?></span></div><?php endif; ?>
+      <?php if (trim($wantText) !== ''): ?><p class="lv-want-text"><?= h($wantText) ?></p><?php endif; ?>
+
     </section>
     <?php endif; ?>
 
@@ -750,10 +755,15 @@ render_navbar($user);
       <div class="lv-section__card">
         <p class="fs-sm mb-3" style="color:var(--text-muted)"><i class="bi bi-info-circle"></i> این آگهی متعلق به شماست.</p>
         <a href="<?= APP_URL ?>/listings/edit?id=<?= $id ?>" class="btn btn-outline w-100 mb-2"><i class="bi bi-pencil"></i> ویرایش</a>
-        <a href="<?= APP_URL ?>/listings/offers?id=<?= $id ?>" class="btn btn-primary w-100"><i class="bi bi-inbox"></i> پیشنهادها</a>
+        <div class="lv-owner-mobile">
+          <?php include __DIR__ . '/../includes/listing_owner_actions.php'; ?>
+        </div>
       </div>
     </section>
     <?php endif; ?>
+        <button type="button" class="lv-report-link" data-report-open>
+          <i class="bi bi-flag"></i> گزارش آگهی
+        </button>
   </div>
 
   <?php if ($showNearbySection): ?>
@@ -792,7 +802,7 @@ render_navbar($user);
     <?php endif; ?>
     <?php endif; ?>
   </div>
-  <?php elseif ($canOfferMobile): ?>
+  <?php elseif ($canOfferMobile && ($listing['listing_mode'] ?? 'swap') !== 'sell'): ?>
   <div class="lv-bottom-bar lv-bottom-bar--dual">
     <?php if ($user): ?>
     <a href="<?= h($chatUrl) ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
@@ -807,7 +817,9 @@ render_navbar($user);
     <button type="button" class="lv-bottom-bar__btn" id="lv-open-offer" data-login-required data-trade-gate>
       <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
     </button>
-    <?php elseif ($myListings): ?>
+    <?php elseif ($isStoreSwappable): ?>
+    <a class="lv-bottom-bar__btn" href="<?= h($storeSwapUrl) ?>" data-trade-gate>درخواست معاوضه</a>
+    <?php elseif ($myListings || !$mtListingRoom): ?>
     <button type="button" class="lv-bottom-bar__btn" id="lv-open-offer" data-trade-gate>
       <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
     </button>
@@ -839,9 +851,16 @@ render_navbar($user);
   <section class="lv-related" aria-label="آگهی‌های مشابه">
     <h2 class="lv-section__title" style="padding-inline:16px">آگهی‌های مشابه</h2>
     <div class="listings-grid">
-      <?php listing_card_prefetch($related); $cardLayout = 'horizontal'; foreach ($related as $l): ?>
-      <?php include __DIR__ . '/../includes/listing_card.php'; ?>
-      <?php endforeach; unset($cardLayout); ?>
+      <?php
+      listing_card_prefetch($related);
+      (static function ($rows, $user) {
+          $detailCard = true;
+          $cardLayout = 'horizontal';
+          foreach ($rows as $l) {
+              include __DIR__ . '/../includes/listing_card.php';
+          }
+      })($related, $user);
+      ?>
     </div>
   </section>
   <?php endif; ?>
@@ -865,10 +884,16 @@ render_navbar($user);
       <?php if ($mtListingRoom): ?>
         <input type="hidden" name="room_id" value="<?= (int)$mtListingRoom ?>">
       <?php endif; ?>
-      <input type="hidden" name="offer_type" value="item">
-      <input type="hidden" name="credit_amount" value="">
+      <input type="hidden" name="offer_type" value="<?= $myListings || $mtListingRoom ? 'item' : 'message' ?>">
 
       <div class="lv-sheet__body">
+        <?php if (!$mtListingRoom && $myListings): ?>
+        <div class="lv-mode" role="group" aria-label="نوع پیشنهاد">
+          <button type="button" data-mode="item" aria-pressed="true">پیشنهاد کالا</button>
+          <button type="button" data-mode="message" aria-pressed="false">فقط پیام</button>
+        </div>
+        <?php endif; ?>
+        <div data-item-fields>
         <div class="lv-sheet__section">
           <h3 class="lv-sheet__section-title">انتخاب کالای پیشنهادی</h3>
           <?php if ($myListings): ?>
@@ -902,32 +927,12 @@ render_navbar($user);
           <?php endif; ?>
         </div>
 
-        <div class="lv-sheet__section">
-          <h3 class="lv-sheet__section-title">آیا مایل به پرداخت یا دریافت اختلاف قیمت هستید؟</h3>
-          <div class="lv-radio-group">
-            <div class="lv-radio-option">
-              <input type="radio" name="credit_direction" id="lv-credit-pay" value="pay">
-              <label for="lv-credit-pay">پرداخت می‌کنم</label>
-            </div>
-            <div class="lv-radio-option">
-              <input type="radio" name="credit_direction" id="lv-credit-receive" value="receive">
-              <label for="lv-credit-receive">دریافت می‌کنم</label>
-            </div>
-            <div class="lv-radio-option">
-              <input type="radio" name="credit_direction" id="lv-credit-none" value="none" checked>
-              <label for="lv-credit-none">بدون اختلاف قیمت</label>
-            </div>
-          </div>
-          <div class="lv-credit-amount">
-            <input type="text" class="form-control" id="lv-credit-amount" inputmode="numeric"
-                   placeholder="مبلغ به تومان" autocomplete="off">
-            <p class="lv-credit-amount__hint">مبلغ اختلاف قیمت را وارد کنید</p>
-          </div>
+        <?php $prefix = 'lv'; include __DIR__ . '/../includes/listing_credit_fields.php'; ?>
         </div>
 
         <div class="lv-sheet__section">
-          <h3 class="lv-sheet__section-title">توضیحات (اختیاری)</h3>
-          <textarea class="lv-sheet__textarea" name="message" rows="4"
+          <h3 class="lv-sheet__section-title">پیام برای فروشنده</h3>
+          <textarea aria-label="پیام برای فروشنده" class="lv-sheet__textarea" name="message" rows="4"
                     placeholder="پیام خود را برای فروشنده بنویسید..."></textarea>
         </div>
         <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
@@ -941,7 +946,7 @@ render_navbar($user);
       </div>
 
       <div class="lv-sheet__footer">
-        <button type="submit" class="lv-sheet__submit" <?= $myListings ? '' : 'disabled' ?>>
+        <button type="submit" class="lv-sheet__submit" <?= ($myListings || !$mtListingRoom) ? '' : 'disabled' ?>>
           <i class="bi bi-send"></i> ارسال پیشنهاد
         </button>
       </div>
@@ -972,18 +977,10 @@ render_navbar($user);
 
         <section class="lv-details-section">
           <div class="lv-title-row">
-            <div class="lv-title"><?= h($listing['title']) ?></div>
+            <div role="heading" aria-level="1" class="lv-title"><?= h($listing['title']) ?></div>
             <button type="button" class="lv-note-btn" data-disclaimer-open aria-label="اطلاعیه مهم" title="اطلاعیه مهم">!</button>
           </div>
 
-          <?php
-          $_lvLocParts = [];
-          if (!empty($listing['city'])) { $_lvLocParts[] = (string) $listing['city']; }
-          if ($_listingLoc && !empty($_listingLoc['name']) && (string) $_listingLoc['name'] !== (string) ($listing['city'] ?? '')) {
-              $_lvLocParts[] = (string) $_listingLoc['name'];
-          }
-          $_lvPostedAt = function_exists('listing_published_at') ? listing_published_at($listing) : ($listing['created_at'] ?? null);
-          ?>
           <div class="lv-subline">
             <?php if ($_lvPostedAt && function_exists('timeago')): ?>
             <span class="lv-subline__time"><?= h(timeago((string) $_lvPostedAt)) ?></span>
@@ -997,7 +994,7 @@ render_navbar($user);
           </div>
 
           <button type="button" class="lv-risk-link" data-risk-open>
-            <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله
+            <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله <i aria-hidden="true" class="bi bi-chevron-left"></i>
           </button>
 
           <div class="lv-action-row">
@@ -1072,19 +1069,13 @@ render_navbar($user);
           <div class="lv-description is-collapsed"><?= nl2br(h(mask_contact_numbers((string)$listing['description']))) ?></div>
           <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
 
-          <?php 
-          $wantText = $listing['want_in_return'] ?? '';
-          if (!empty($listing['want_cat_name'])) {
-              $wantText = $listing['want_cat_name'] . (!empty($listing['want_in_return']) ? ' (' . $listing['want_in_return'] . ')' : '');
-          }
-          ?>
-          <?php if (($listing['listing_mode'] ?? 'swap') !== 'sell' && !empty($wantText)): ?>
+          <?php if ($showWants): ?>
           <div class="lv-divider"></div>
           <div class="lv-wants">
             <div class="lv-wants-label"><i class="bi bi-stars"></i> <?= h($listing['seller_name']) ?> در ازای این کالا به دنبال چه چیزی است؟</div>
-            <div class="lv-chips">
-              <span class="lv-chip lv-chip--gold"><?= h($wantText) ?></span>
-            </div>
+      <?php if ($wantCategory !== ''): ?><div class="lv-chips"><span class="lv-chip lv-chip--gold"><?= h($wantCategory) ?></span></div><?php endif; ?>
+      <?php if (trim($wantText) !== ''): ?><p class="lv-want-text"><?= h($wantText) ?></p><?php endif; ?>
+
           </div>
           <?php endif; ?>
 
@@ -1101,22 +1092,7 @@ render_navbar($user);
           <h3 class="lv-offer-title"><i class="bi bi-gear"></i> مدیریت آگهی</h3>
           <div class="lv-seller-actions">
             <a href="<?= APP_URL ?>/listings/edit?id=<?= $id ?>" class="lv-btn lv-btn--outline"><i class="bi bi-pencil"></i> ویرایش آگهی</a>
-            <a href="<?= APP_URL ?>/listings/promote?id=<?= $id ?>" class="lv-btn lv-btn--outline"><i class="bi bi-rocket"></i> ارتقای آگهی</a>
-            <?php if (($listing['inspection_status'] ?? 'none') === 'none'): ?>
-            <form method="POST" onsubmit="return confirm('بازرسی کارشناس با هزینه <?= fmt_credit(INSPECTION_KBC) ?> درخواست شود؟')">
-              <?= csrf_field() ?>
-              <input type="hidden" name="action" value="request_inspection">
-              <button type="submit" class="lv-btn lv-btn--outline"><i class="bi bi-search"></i> درخواست بازرسی</button>
-            </form>
-            <?php endif; ?>
-            <a href="<?= APP_URL ?>/listings/offers?id=<?= $id ?>" class="lv-btn lv-btn--primary"><i class="bi bi-inbox"></i> مشاهده پیشنهادها</a>
-            <a href="<?= APP_URL ?>/iso/create?listing_id=<?= $id ?>" class="lv-btn lv-btn--outline"><i class="bi bi-search-heart"></i> بگو در ازای این آگهی چه می‌خواهی</a>
-            <?php if (!empty($myIsoForListing)): ?>
-            <a href="<?= APP_URL ?>/iso/view?id=<?= (int)$myIsoForListing[0]['id'] ?>" class="lv-btn lv-btn--outline" style="border-color:var(--accent);color:var(--accent)">
-              <i class="bi bi-stars"></i> مشاهده پیشنهادهای معاوضه
-              <span class="badge badge-accent" style="margin-inline-start:6px"><?= fmt_num(count($myIsoForListing)) ?></span>
-            </a>
-            <?php endif; ?>
+            <?php include __DIR__ . '/../includes/listing_owner_actions.php'; ?>
             <?php if (!empty($isoReverseMatches)): ?>
             <div class="alert alert-info" style="margin:12px 0 0;padding:10px 14px">
               <i class="bi bi-search-heart"></i>
@@ -1295,10 +1271,11 @@ render_navbar($user);
                 <a href="<?= APP_URL ?>/listings/create" class="btn btn-primary btn-sm" style="margin-top:8px">ثبت کالا</a>
               </div>
               <?php endif; ?>
+              <?php $prefix = 'desk'; include __DIR__ . '/../includes/listing_credit_fields.php'; ?>
             </div>
 
             <div class="form-group" style="margin-top:12px">
-              <label class="form-label">پیام</label>
+              <label class="form-label" for="lv-offer-message">پیام</label>
               <textarea class="lv-offer-textarea" name="message" id="lv-offer-message" placeholder="در مورد پیشنهادتان کمی توضیح بدهید..."></textarea>
             </div>
 
@@ -1406,13 +1383,13 @@ render_navbar($user);
       <aside class="lv-media-col" aria-label="تصاویر و اطلاعات مکانی آگهی">
         <?php if ($images): ?>
         <div class="lv-gallery-section">
-          <div class="lv-gallery-main" id="lv-gallery-main" onclick="openImageLightbox('<?= UPLOAD_URL . h($images[0]['filename']) ?>')">
+          <button type="button" class="lv-gallery-main" id="lv-gallery-main" aria-label="بزرگ‌نمایی تصویر">
             <img id="lv-gallery-main-img" src="<?= UPLOAD_URL . h($images[0]['filename']) ?>" alt="<?= h($listing['title']) ?>" width="800" height="500" loading="eager" fetchpriority="high" decoding="async">
-          </div>
+          </button>
           <?php if (count($images) > 1): ?>
           <div class="lv-gallery-thumbs" id="lv-gallery-thumbs">
             <?php foreach ($images as $i => $img): ?>
-            <img class="lv-gallery-thumb<?= $i === 0 ? ' active' : '' ?>" src="<?= UPLOAD_URL . h($img['filename']) ?>" alt="" width="80" height="60" loading="lazy" decoding="async" data-full="<?= UPLOAD_URL . h($img['filename']) ?>">
+            <button type="button" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>" aria-label="نمایش تصویر <?= $i + 1 ?>" class="lv-gallery-thumb<?= $i === 0 ? ' active' : '' ?>"><img src="<?= UPLOAD_URL . h($img['filename']) ?>" alt="" width="80" height="60" loading="lazy" decoding="async"></button>
             <?php endforeach; ?>
           </div>
           <?php endif; ?>
@@ -1474,23 +1451,6 @@ $reportReasons = [
 </div>
 
 <script>
-/* ── گالری دسکتاپ: تغییر تصویر اصلی با انتخاب بندانگشتی ─────────────────── */
-(function () {
-  var mainImg = document.getElementById('lv-gallery-main-img');
-  var thumbs  = document.getElementById('lv-gallery-thumbs');
-  if (!mainImg || !thumbs) return;
-  thumbs.querySelectorAll('.lv-gallery-thumb').forEach(function (thumb) {
-    thumb.addEventListener('click', function () {
-      var full = thumb.getAttribute('data-full');
-      if (!full) return;
-      mainImg.src = full;
-      var main = document.getElementById('lv-gallery-main');
-      if (main) main.setAttribute('onclick', "openImageLightbox('" + full + "')");
-      thumbs.querySelectorAll('.lv-gallery-thumb').forEach(function (t) { t.classList.remove('active'); });
-      thumb.classList.add('active');
-    });
-  });
-})();
 
 /* ── مودال گزارش آگهی ───────────────────────────────────────────────────── */
 (function () {
@@ -1524,68 +1484,8 @@ $reportReasons = [
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal.classList.contains('is-open')) close();
   });
-  if (modal.hasAttribute('data-auto-open')) open();
+  if (modal.hasAttribute('data-auto-open') && modal.closest('main').offsetWidth) open();
 })();
-
-const offerTypeInput = document.getElementById('lv-offer-type-input');
-const offerItemSection = document.getElementById('lv-offer-item-section');
-const offerTypeButtons = document.querySelectorAll('.lv-offer-type');
-
-document.querySelectorAll('[data-navigate]').forEach(function (el) {
-  el.addEventListener('click', function (e) {
-    const url = el.getAttribute('data-navigate');
-    if (!url) return;
-    e.preventDefault();
-    window.location.href = url;
-  });
-});
-
-function lvSetOfferType(type) {
-  if (!offerTypeInput) return;
-  offerTypeInput.value = type;
-  offerTypeButtons.forEach(function (button) {
-    button.classList.toggle('active', button.dataset.type === type);
-  });
-  if (offerItemSection) {
-    offerItemSection.style.display = type === 'item' ? '' : 'none';
-  }
-}
-
-offerTypeButtons.forEach(function (button) {
-  button.addEventListener('click', function () {
-    lvSetOfferType(button.dataset.type || 'message');
-  });
-});
-
-if (offerTypeInput) {
-  lvSetOfferType(offerTypeInput.value || 'message');
-}
-
-document.getElementById('offer-form')?.addEventListener('submit', function (e) {
-  const type = offerTypeInput?.value || 'message';
-  const message = document.getElementById('lv-offer-message')?.value.trim() || '';
-  if (type === 'item') {
-    const listing = document.getElementById('offer-listing');
-    if (!listing || !listing.value) {
-      e.preventDefault();
-      showToast('لطفاً یکی از کالاهای خود را انتخاب کنید.', 'error');
-      return;
-    }
-  }
-  if (type === 'message' && !message) {
-    e.preventDefault();
-    showToast('برای ارسال پیشنهاد بدون کالا، پیام لازم است.', 'error');
-  }
-});
-
-document.getElementById('share-listing-btn')?.addEventListener('click', function () {
-  const title = '<?= addslashes($listing['title']) ?>';
-  if (navigator.share) {
-    navigator.share({ title, url: location.href }).catch(() => {});
-  } else {
-    navigator.clipboard.writeText(location.href).then(() => showToast('لینک کپی شد!', 'success'));
-  }
-});
 
 document.querySelectorAll('.lv-specs__toggle').forEach(function (btn) {
   btn.addEventListener('click', function () {
@@ -1597,7 +1497,7 @@ document.querySelectorAll('.lv-specs__toggle').forEach(function (btn) {
   });
 });
 </script>
-<?php if ($offerError && ($_POST['action'] ?? '') === 'make_offer' && ($_POST['offer_type'] ?? '') === 'item'): ?>
+<?php if ($offerError && $canOfferMobile && ($_POST['action'] ?? '') === 'make_offer'): ?>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   if (!window.matchMedia('(max-width: 768px)').matches) return;
@@ -1618,7 +1518,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <p class="trade-note__text">
       سواَپین صرفاً بستر انتشار آگهی و ایجاد ارتباط میان کاربران است و در معاملات هیچ‌گونه دخالتی ندارد. مسئولیت صحت اطلاعات، شرایط تهاتر، ارزش‌گذاری و اجرای توافقات بر عهده کاربران می‌باشد. لطفاً پیش از هرگونه توافق، نسبت به بررسی دقیق آگهی، احراز هویت طرف مقابل و اطمینان از شرایط معامله اقدام نمایید. انجام معاملات آگاهانه و بررسی کامل، از بروز مشکلات احتمالی جلوگیری خواهد کرد.
     </p>
-    <button type="button" class="trade-note__ok" data-trade-note-close>متوجه شدم</button>
+    <button type="button" class="trade-note__ok" data-trade-confirm>متوجه شدم</button>
+    <button type="button" class="lv-cancel" data-trade-note-close>انصراف</button>
   </div>
 </div>
 
@@ -1648,35 +1549,11 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 
 <!-- Image Lightbox Modal -->
-<div id="image-lightbox" class="image-lightbox" onclick="closeImageLightbox()" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.9);z-index:9999;justify-content:center;align-items:center;cursor:zoom-out;">
-  <button type="button" onclick="event.stopPropagation();closeImageLightbox()" style="position:absolute;top:20px;right:20px;background:none;border:none;color:white;font-size:2rem;cursor:pointer;">
-    <i class="bi bi-x-lg"></i>
-  </button>
-  <img id="lightbox-img" src="" style="max-width:90%;max-height:90%;object-fit:contain;">
+<div id="image-lightbox" class="image-lightbox" role="dialog" aria-modal="true" aria-label="نمایش تصویر" hidden>
+  <button type="button" data-lightbox-close aria-label="بستن"><i class="bi bi-x-lg"></i></button>
+  <img id="lightbox-img" alt="">
 </div>
 
-<script>
-function openImageLightbox(imgSrc) {
-  const lightbox = document.getElementById('image-lightbox');
-  const img = document.getElementById('lightbox-img');
-  img.src = imgSrc;
-  lightbox.style.display = 'flex';
-  document.body.style.overflow = 'hidden';
-}
-
-function closeImageLightbox() {
-  const lightbox = document.getElementById('image-lightbox');
-  lightbox.style.display = 'none';
-  document.body.style.overflow = '';
-}
-
-// Close lightbox on escape key
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    closeImageLightbox();
-  }
-});
-</script>
 <script src="<?= APP_URL ?>/src/js/listing-view-mobile.js?v=<?= filemtime(__DIR__ . '/../src/js/listing-view-mobile.js') ?>"></script>
 <?php if ($showNearbySection): ?>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>

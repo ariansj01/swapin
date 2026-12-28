@@ -40,6 +40,10 @@ jobs:
           php tests/page-cache-release.php
           bash tests/product.sh
           php tests/sitemap-inventory.php
+          for file in listings/view.php includes/listing_{owner_actions,credit_fields,offer_input,card}.php tests/listing-{amount,detail-fixture}.php; do php -l "$file"; done
+          node --check src/js/listing-view-mobile.js
+          node --check src/js/listing-nearby.js
+          php tests/listing-amount.php
           php tests/wp-local-errors.php
           python3 tests/seo_inventory_test.py
           python3 tests/auth-log-privacy.py
@@ -68,6 +72,10 @@ jobs:
         env:
           VISUAL_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python tests/visual-regression.py
+      - name: Validate listing detail, touch targets, dialog flows and signed amounts
+        run: |
+          python tests/listing-detail-browser.py
+          python tests/listing-amount-db.py
       - name: Test listing wizard with isolated browser data
         run: python tests/wizard-browser.py
       - name: Test public PWA menus and popups with candidate CSS
@@ -180,6 +188,11 @@ jobs:
             cmp includes/config.php "$candidate/rollback-check/includes/config.php"
             cmp auth/login.php "$candidate/rollback-check/auth/login.php"
             echo "DEVICE_CODE_BACKUP_RESTORE_PASS"
+            for path in listings/view.php includes/listing_card.php src/css/listing-view-{mobile,desktop-new}.css src/js/listing-{nearby,view-mobile}.js; do
+              tar -xzf "$backup/release.tar.gz" -C "$candidate/rollback-check" "$path"
+              cmp "$path" "$candidate/rollback-check/$path"
+            done
+            echo "LISTING_CODE_BACKUP_RESTORE_PASS"
             if ! sudo -u www-data test -f storage/auth/remember.key; then
               # Only the existing application role can apply this additive schema.
               # Record the pre-change state for the two new tables before any DDL.
