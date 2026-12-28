@@ -154,7 +154,7 @@ $combinedPairs = [
             <h2 class="ex-title">دسته‌های اصلی معاوضه</h2>
             <div class="ex-grid">
                 <?php foreach ($mainCats as $cat): ?>
-                    <a href="<?= category_url($cat['slug']) ?>" class="ex-chip">
+                    <a href="<?= APP_URL ?>/iran?cat=<?= urlencode($cat['slug']) ?>" class="ex-chip">
                         معاوضه <?= h($cat['name']) ?>
                     </a>
                 <?php endforeach; ?>

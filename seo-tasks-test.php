@@ -17,7 +17,6 @@
  *   PAG    — گارد صفحه‌بندی: صفحهٔ بعد از آخر و page نامعتبر → ۴۰۴؛ کانونیکال تمیز
  *   LINK   — حذف لینک‌های داخلی به فروشگاه تستی (myket-test-store / test)
  *   CHIP   — چیپ‌های جستجو: لینک مستقیم مکان‌محور (بدون ?city=) + rel="nofollow"
- *   USED   — لندینگ «کارکرده» /{location}/{category}/used: کانونیکال/title + ساختار تمیز جستجو
  *   SCHEMA — اسکیمای Product فقط برای آگهی فروش/هر دو و همراه offers معتبر
  *
  * نکته امنیتی: بعد از تست، این فایل را از سرور حذف کن.
@@ -295,54 +294,6 @@ check('CHIP', 'لینک چیپ‌ها بدون پارامتر ?city= (بدون �
     'دارای city=' . $badCity . ($sampleBad ? ' → ' . $sampleBad : ''));
 check('CHIP', 'لینک چیپ‌ها مستقیم به مسیر مکان ' . $cityPath, $qLinks > 0 && $direct > 0,
     'مستقیم=' . $direct . ' از ' . $qLinks . ($sampleDirect ? ' → ' . $sampleDirect : ''));
-
-// ══════════════════════════════════════════════════════════════════════════════
-// USED — لندینگ «کارکرده» /{location}/{category}/used + ساختار تمیز جستجو
-// ══════════════════════════════════════════════════════════════════════════════
-$usedPath = $listPath . '/used';
-$pu = req(url($usedPath), true);
-check('USED', 'لندینگ کارکرده ' . $usedPath . ' ۲۰۰', $pu['code'] === 200, 'کد=' . $pu['code'] . req_err($pu));
-if ($pu['code'] === 200) {
-    $uCanon = html_canonical($pu['body']);
-    check('USED', 'کانونیکال کارکرده به /used ختم می‌شود',
-        (bool) preg_match('#/used/?$#', $uCanon), 'canonical=' . ($uCanon ?: '(خالی)'));
-    $uTitle = html_title($pu['body']);
-    check('USED', 'تایتل کارکرده شامل «کارکرده» است', str_contains($uTitle, 'کارکرده'), 'title=' . $uTitle);
-}
-
-// جستجوی متنی روی مسیر تمیز دسته: q روی همان URL می‌ماند و city/cat تکراری تولید نمی‌شود
-$pq2 = req(url($listPath . '?q=' . rawurlencode('مبل')), true);
-if ($pq2['code'] === 200) {
-    $qcCanon = html_canonical($pq2['body']);
-    check('USED', 'جستجوی متنی: کانونیکال به مسیر تمیز دسته (بدون q/cat/city)',
-        norm_path((string) parse_url($qcCanon, PHP_URL_PATH)) === norm_path($listPath)
-        && !str_contains($qcCanon, 'q=') && !str_contains($qcCanon, 'cat=') && !str_contains($qcCanon, 'city='),
-        'canonical=' . ($qcCanon ?: '(خالی)'));
-
-    // هیچ لینک جستجویی نباید q را با پارامتر تکراری city/cat ترکیب کند
-    $badCombo = '';
-    foreach (find_anchors($pq2['body']) as $a) {
-        if ($a['href'] === '' || !str_contains($a['href'], 'q=')) { continue; }
-        parse_str((string) (parse_url($a['href'], PHP_URL_QUERY) ?? ''), $qv);
-        if (isset($qv['cat']) || isset($qv['city'])) { $badCombo = $a['href']; break; }
-    }
-    check('USED', 'هیچ لینک جستجویی ?cat=/?city= تکراری تولید نمی‌کند', $badCombo === '', $badCombo ?: '');
-}
-
-// چیپ «کارکرده» (در صورت وجود) باید مقصد /used و بدون nofollow باشد
-$usedChipHref = '';
-$usedChipNofollow = false;
-foreach (find_anchors($p1['body']) as $a) {
-    if (stripos($a['tag'], 'filter-chip') === false) { continue; }
-    if (preg_match('#/used(?:\?|$)#', $a['href'])) {
-        $usedChipHref = $a['href'];
-        $usedChipNofollow = (bool) preg_match('/\bnofollow\b/i', $a['tag']);
-        break;
-    }
-}
-check('USED', 'چیپ «کارکرده» (در صورت وجود) مقصد /used و قابل کراول است',
-    $usedChipHref === '' || !$usedChipNofollow,
-    $usedChipHref === '' ? '(چیپ کارکرده یافت نشد؛ بررسی انجام نشد)' : $usedChipHref);
 
 // ══════════════════════════════════════════════════════════════════════════════
 // SCHEMA — اسکیمای Product (تست درون‌فرآیندی روی تابع)

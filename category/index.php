@@ -128,38 +128,30 @@ if ($_reqPath !== '') {
                 exit;
             }
 
-            // /{location}/{category} و عمیق‌تر (برند/مدل/تیپ) با سگمنت اختیاری پایانی «used»
+            // /{location}/{category} و عمیق‌تر (برند/مدل/تیپ)
             $catSeg = strtolower(rawurldecode((string) $_segments[1]));
             $catRow = DB::fetch('SELECT * FROM categories WHERE slug = ? AND is_active = 1', [$catSeg]);
             if ($catRow) {
                 $_GET['loc_slug'] = $_firstSeg;
                 $_GET['cat']      = $catRow['slug'];
 
-                // لندینگ «کارکرده» (سند — همهٔ غیرنو): سگمنت پایانی /{location}/{category}[/…]/used
-                $catalogSegs = array_slice($_segments, 2);
-                if (!empty($catalogSegs) && strtolower(rawurldecode((string) end($catalogSegs))) === 'used') {
-                    array_pop($catalogSegs);
-                    $_GET['used'] = '1';
-                }
-
-                if (!empty($catalogSegs)) {
+                if ($_segCount > 2) {
                     // برند/مدل/تیپ (سند — بخش ۱ و ۲): /{location}/{category}/{brand}[/{model}[/{trim}]]
                     $nodeKeys = ['brand', 'model', 'trim'];
                     $parentId = 0;
                     $resolved = true;
                     $found    = [];
-                    $segTotal = count($catalogSegs);
-                    for ($i = 0; $i < $segTotal && $i < 3; $i++) {
-                        $nodeSlug = strtolower(rawurldecode((string) $catalogSegs[$i]));
+                    for ($i = 2; $i < $_segCount && $i < 5; $i++) {
+                        $nodeSlug = strtolower(rawurldecode((string) $_segments[$i]));
                         $node = swaapin_catalog_node((int) $catRow['id'], $parentId, $nodeSlug);
                         if (!$node) {
                             $resolved = false;
                             break;
                         }
-                        $found[$nodeKeys[$i]] = $nodeSlug;
+                        $found[$nodeKeys[$i - 2]] = $nodeSlug;
                         $parentId = (int) $node['id'];
                     }
-                    if ($segTotal > 3 || !$resolved) {
+                    if ($_segCount > 5 || !$resolved) {
                         require __DIR__ . '/../404.php';
                         exit;
                     }
