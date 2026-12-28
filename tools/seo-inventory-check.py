@@ -29,12 +29,14 @@ def locations(xml, kind):
     if root.tag != ns+"urlset":
         raise ValueError("Invalid sitemap root")
     urls = [e.findtext(ns+"loc", "") for e in root.findall(ns+"url")]
-    if not urls or len(set(urls)) != len(urls):
+    if (not urls and kind not in ("brands", "shops")) or len(set(urls)) != len(urls):
         raise ValueError("Empty or duplicate sitemap inventory")
     for url in urls:
         if not url.startswith(BASE+"/") or any(c in url for c in "?#\\\r\n") or ".." in url:
             raise ValueError("Invalid sitemap location")
-        if url[len(BASE):].count("/") != (2 if kind == "categories" else 1):
+        patterns = {"locations": r"/[^/]+", "categories": r"/[^/]+/[^/]+",
+                    "brands": r"/iran/[^/]+/[^/]+(?:/[^/]+)?", "shops": r"/shop/[^/]+"}
+        if not re.fullmatch(patterns[kind], unquote(url[len(BASE):])):
             raise ValueError("Invalid inventory path")
     return set(urls)
 
@@ -64,12 +66,12 @@ def validate_removal(url, html, real_count):
 
 def check_empty(url, counts):
     path = url[len(BASE):]
-    validate_removal(url, fetch(url), counts.get(path))
+    validate_removal(url, fetch(url), counts.get(unquote(path)))
 
 
 def main(out):
     counts = None
-    for kind in ("categories", "locations"):
+    for kind in ("categories", "locations", "brands", "shops"):
         current = locations(fetch(f"{BASE}/sitemap-{kind}.xml"), kind)
         xml = subprocess.check_output(["php", "-r",
             f"define('SWAAPIN_PREVIEW',true); require 'sitemap-{kind}.php';"],
