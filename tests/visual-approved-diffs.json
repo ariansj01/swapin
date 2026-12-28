@@ -1,14 +1,7 @@
 {
-  "css_sha256": "11a440cc06921b864a52955a1eaca4de7cdf8c814bc6a2cffae98f03a344b442",
+  "css_sha256": "b97d1038cbc51e212ab34a9ce7d08fb30bdc1373d5fd36e374eb39c6032705a5",
   "fixture_sha256": "00b705f65f8e9ec7a9f15226e21d225027d012470a1f0a01c8e2d022721a363d",
   "approved_fixtures": [
-    "listing_detail-320",
-    "listing_detail-360",
-    "listing_detail-375",
-    "listing_detail-390",
-    "listing_detail-414",
-    "listing_detail-430",
-    "listing_detail-768",
     "login-320",
     "login-360",
     "login-375",
@@ -30,11 +23,7 @@
     "login_otp-1024",
     "login_otp-1280",
     "login_otp-1440",
-    "login_otp-1920",
-    "listing_detail-1024",
-    "listing_detail-1280",
-    "listing_detail-1440",
-    "listing_detail-1920"
+    "login_otp-1920"
   ],
-  "reason": "Detail comparison reviewed at all 11 widths. Production stylesheet order, the mobile action offset and the desktop action row changed. Existing login and OTP fixtures use their prior reviewed markup differences. No new unrelated fixture differences."
+  "reason": "All 110 candidate screenshots matched the reviewed PR 42 candidate byte-for-byte. Only the existing login and OTP fixtures differ from their older base markup. No detail exceptions remain."
 }
