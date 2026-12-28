@@ -11066,6 +11066,26 @@ aside.home-sidebar,
   .all-listings-grid .lc-badge--group { background: #0369a1 !important; }
 }
 
+/* On wide results cards the save button shares the top edge with badges.
+   Reserve its 40px target, both 12px insets and an 8px gap, including hover. */
+@media (width > 1376px) {
+  .all-listings-grid .listing-card--v2 .lc-media-wrapper:has(.lc-fav-btn) .lc-badges-row {
+    max-width: calc(100% - 72px);
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .all-listings-grid .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .lc-badge {
+    font-size: .75rem;
+    line-height: 1.25;
+    max-width: 100%;
+    padding: 3px 5px;
+  }
+  .all-listings-grid .listing-card--v2 .lc-value-row {
+    flex-wrap: wrap;
+    row-gap: 2px;
+  }
+}
+
 /* Home carousel photos are narrower than the full listings cards. Keep every
    deal and promotion badge on the photo without horizontal badge scrolling. */
 @media (max-width: 1024px) {

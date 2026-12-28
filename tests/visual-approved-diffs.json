@@ -1,5 +1,5 @@
 {
-  "css_sha256": "a3e0b2b521760560ee3ef9c98f7758c1358c3f0613f39969cb1eee0acfe3bcd5",
+  "css_sha256": "fc66369a91feba91837c3d9666f4b2502ebe940172315e46feeb44be30ddd2c5",
   "fixture_sha256": "fdb2b65c933c51f179c13c640b093451cdcd39ae0319160f5a53722bd1ecd2ea",
   "approved_fixtures": [
     "listings-320",
@@ -80,5 +80,5 @@
     "navigation-430",
     "navigation-768"
   ],
-  "reason": "Reviewed listing-card images and badge labels at 320, 390, 768, 1024 and 1280px. The existing approved CSS differences between PR #32 and PR #33 had 110 identical candidate PNG hashes. This follow-up overrides an older important nowrap rule only for home-carousel badges so long labels actually wrap inside narrow photos. No deterministic visual fixture contains a home carousel. The live-page browser fixture checks every badge's photo bounds and text scroll width at nine widths, including narrow photos at 768 and 1024px, while keeping price, image and navigation assertions. Login, OTP and navigation styles are untouched. Approval is bound to this exact CSS and fixture digest."
+  "reason": "Reviewed listings-1440: the long amount and currency move together below the price label. All 22 login/OTP candidate screenshots match the previous release candidates byte for byte; the fixture still compares to legacy form markup. No other material change across 110 candidate images. The separate browser test checks badges against the hovered save control at 1377, 1440 and 1920px. No new fixture exemptions."
 }
