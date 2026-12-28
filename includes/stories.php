@@ -86,7 +86,7 @@ function stories_render_section(): void {
 }
 .sw-story__ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid #fff; display: block; background: #f3f4f6; }
 .sw-story:hover .sw-story__ring { transform: scale(1.05); }
-.sw-story__name { font-size: .75rem; font-weight: 600; color: #374151; max-width: 86px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sw-story__name { display: none; font-size: .75rem; font-weight: 600; color: #374151; max-width: 86px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .sw-story-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; }
 .sw-story-modal[hidden] { display: none !important; }
@@ -105,9 +105,6 @@ function stories_render_section(): void {
 .sw-story-modal__close { border: 0; background: transparent; color: #fff; font-size: 1.05rem; cursor: pointer; line-height: 1; padding: 6px; }
 .sw-story-modal__media { position: relative; flex: 1; min-height: 0; }
 .sw-story-modal__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sw-story-modal__nav { position: absolute; top: 0; bottom: 0; width: 32%; border: 0; background: transparent; cursor: pointer; z-index: 3; padding: 0; }
-.sw-story-modal__nav--prev { right: 0; }
-.sw-story-modal__nav--next { left: 0; }
 .sw-story-modal__bottom {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
   display: flex; flex-direction: column; gap: 10px;
@@ -156,8 +153,6 @@ body.sw-story-open { overflow: hidden; }
     </header>
     <div class="sw-story-modal__media">
       <img id="sw-story-image" src="" alt="">
-      <button type="button" class="sw-story-modal__nav sw-story-modal__nav--prev" data-story-prev aria-label="استوری قبلی"></button>
-      <button type="button" class="sw-story-modal__nav sw-story-modal__nav--next" data-story-next aria-label="استوری بعدی"></button>
       <div class="sw-story-modal__bottom" id="sw-story-bottom" hidden>
         <p class="sw-story-modal__caption" id="sw-story-caption" hidden></p>
         <a class="sw-story-modal__link" id="sw-story-link" href="#" hidden target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-left"></i> مشاهده</a>
@@ -261,12 +256,6 @@ body.sw-story-open { overflow: hidden; }
 
   Array.prototype.forEach.call(root.querySelectorAll('[data-story-close]'), function (el) {
     el.addEventListener('click', close);
-  });
-  Array.prototype.forEach.call(root.querySelectorAll('[data-story-next]'), function (el) {
-    el.addEventListener('click', function (e) { e.stopPropagation(); next(); });
-  });
-  Array.prototype.forEach.call(root.querySelectorAll('[data-story-prev]'), function (el) {
-    el.addEventListener('click', function (e) { e.stopPropagation(); prev(); });
   });
 
   document.addEventListener('keydown', function (e) {

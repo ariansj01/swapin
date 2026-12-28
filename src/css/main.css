@@ -2969,6 +2969,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   padding-bottom: .5rem;
   border-bottom: 1px solid var(--border, #eef0f4);
   margin-bottom: var(--sp-4);
+  margin-top: 30px;
 }
 .all-listings-sidebar__title::before {
   content: "";
@@ -6465,6 +6466,11 @@ html body .categories-dropdown {
 }
 
 @media (max-width: 768px) {
+  /* موبایل: بخش «چطور معامله کنیم» کلاً نمایش داده نمی‌شود */
+  #home-steps {
+    display: none !important;
+  }
+
   .home-section.home-steps,
   .home-steps .container,
   .home-steps .listings-rows-container {

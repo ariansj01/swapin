@@ -301,7 +301,7 @@ if (function_exists('swaapin_real_listing_sql') && function_exists('swaapin_real
         $realTotal = $total;
     }
 }
-$perPage = 25;
+$perPage = 16; // ۴ ردیف در دسکتاپ (۴ ستون در هر ردیف)
 $pag = paginate($total, $perPage, $page);
 
 // گارد صفحه‌بندی (کارت A10): صفحهٔ نامعتبر (page=0 / page=-1 / page=abc) یا صفحهٔ بعد از
@@ -655,8 +655,8 @@ $fallbackListings = [];
 if ($page === 1 && !$hasOtherFilters && $total < 3
     && function_exists('swaapin_fallback_listings')) {
     $shownIds = array_map(static fn($l) => (int) $l['id'], $listings);
-    // پر کردن بقیه صفحه: یک سطح مکان بالاتر، سپس یک سطح دسته بالاتر (بدون تکرار)
-    $need = max(1, $perPage - $total);
+    // پر کردن بخش «سایر آگهی‌ها»: حداکثر ۸ آگهی (۲ ردیف در دسکتاپ)
+    $need = 8;
     $fb = swaapin_fallback_listings($locRow, $category, $shownIds, $need);
     $fallbackListings = $fb['rows'];
     $fallbackTitle    = $fb['title'];

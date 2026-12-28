@@ -2431,8 +2431,8 @@ function initNewestListingsInfiniteScroll() {
   observer.observe(sentinel);
 }
 
-/* دکمه «نمایش بیشتر» «جدیدترین آگهی‌ها» (فقط دسکتاپ): هر کلیک یک دسته (۱۰ کارت)
-   از کارت‌های مخفی را نمایان می‌کند. موبایل از اسکرول بی‌نهایت استفاده می‌کند. */
+/* دکمه «نمایش بیشتر» «جدیدترین آگهی‌ها» (فقط دسکتاپ): هر کلیک سه ردیف
+   (به اندازهٔ تعداد ستون‌های گرید) از کارت‌های مخفی را نمایان می‌کند. موبایل از اسکرول بی‌نهایت استفاده می‌کند. */
 function initNewestListingsShowMore() {
   const section = document.querySelector('.home-listings-section--newest');
   if (!section) return;
@@ -2448,13 +2448,19 @@ function initNewestListingsShowMore() {
     return row.querySelectorAll('.listings-scroll-card--extra:not(.is-shown)');
   }
 
+  // تعداد ستون‌های فعلی گرید تا هر کلیک دقیقاً چند ردیف اضافه کند.
+  function rowsPerClick() {
+    const cols = (getComputedStyle(row).gridTemplateColumns.match(/\S+/g) || []).length;
+    return Math.max(1, (cols || 4) * 3);
+  }
+
   function syncButton() {
     wrap.classList.toggle('is-hidden', !(isDesktop() && hiddenCards().length > 0));
   }
 
   btn.addEventListener('click', () => {
     const hidden = hiddenCards();
-    Array.prototype.slice.call(hidden, 0, 20).forEach((card) => card.classList.add('is-shown'));
+    Array.prototype.slice.call(hidden, 0, rowsPerClick()).forEach((card) => card.classList.add('is-shown'));
     syncButton();
   });
 

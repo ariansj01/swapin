@@ -184,7 +184,7 @@ $totalRow = DB::fetch(
     $params
 );
 $total = (int)($totalRow['c'] ?? 0);
-$displayLimit = 40;
+$displayLimit = 60;
 $pag   = paginate($total, $displayLimit, $page);
 
 $selectCols = "l.*, u.name AS seller_name, u.rating AS seller_rating, u.city AS seller_city,
@@ -658,8 +658,8 @@ render_navbar($user);
                 <i class="bi bi-chevron-right"></i>
               </button>
               <div class="listings-scroll-row" id="newest-listings-row">
-                <?php foreach (array_slice($listings, 0, 40) as $lcIdx => $l): ?>
-                <div class="listings-scroll-card<?= $lcIdx >= 10 ? ' listings-scroll-card--extra' : '' ?>">
+                <?php foreach (array_slice($listings, 0, 60) as $lcIdx => $l): ?>
+                <div class="listings-scroll-card<?= $lcIdx >= 20 ? ' listings-scroll-card--extra' : '' ?>">
                   <?php 
                     $cardLayout = 'premium-horizontal';
                     include __DIR__ . '/includes/listing_card.php'; 
