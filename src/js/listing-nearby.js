@@ -16,7 +16,7 @@ function initListingNearbySections() {
     if (section.dataset.initialized === '1') return;
     // بخش‌هایی که سمت سرور پنهان شده‌اند هم باید مقداردهی شوند تا در صورت یافتن پیشنهاد نمایان گردند.
     const pendingReveal = section.hasAttribute('hidden');
-    if (!pendingReveal && !isNearbySectionVisible(section)) return;
+    if (pendingReveal ? !section.parentElement.getClientRects().length : !isNearbySectionVisible(section)) return;
     section.dataset.initialized = '1';
     new ListingSwapSuggestionsSection(section);
   });
@@ -189,7 +189,11 @@ class ListingSwapSuggestionsSection {
   }
 
   ensureOfferModal() {
-    if (document.querySelector('[data-swap-offer-modal]')) return;
+    const existing = document.querySelector('[data-swap-offer-modal]');
+    if (existing) {
+      this.offerOwner = existing.offerOwner;
+      return;
+    }
 
     const modal = document.createElement('div');
     modal.className = 'lv-swap-offer-modal';
@@ -221,6 +225,7 @@ class ListingSwapSuggestionsSection {
 
     document.body.appendChild(modal);
     this.offerModal = modal;
+    modal.offerOwner = this;
     this.offerSourceTitleEl = modal.querySelector('[data-swap-offer-source-title]');
     this.offerTargetTitleEl = modal.querySelector('[data-swap-offer-target-title]');
     this.offerMessageEl = modal.querySelector('[data-swap-offer-message]');
@@ -246,6 +251,8 @@ class ListingSwapSuggestionsSection {
   }
 
   openOfferModal(targetId, targetTitle) {
+    if (this.offerOwner) return this.offerOwner.openOfferModal(targetId, targetTitle);
+    if (this.offerSubmitBtn?.disabled) return;
     if (!this.offerModal) return;
 
     this.pendingOfferTargetId = targetId;
@@ -287,8 +294,8 @@ class ListingSwapSuggestionsSection {
     return map[code] || 'ارسال پیشنهاد ناموفق بود. دوباره تلاش کنید.';
   }
 
-  markOfferSent(targetId) {
-    const card = this.swapEl?.querySelector(`[data-swap-offer][data-target-id="${targetId}"]`)?.closest('.lv-swap-card');
+  markOfferSent(targetId, list) {
+    const card = list?.querySelector(`[data-swap-offer][data-target-id="${targetId}"]`)?.closest('.lv-swap-card');
     if (!card) return;
 
     const btn = card.querySelector('[data-swap-offer]');
@@ -309,6 +316,8 @@ class ListingSwapSuggestionsSection {
   }
 
   async submitOffer() {
+    const targetId = this.pendingOfferTargetId;
+    if (this.offerSubmitBtn?.disabled) return;
     if (!this.pendingOfferTargetId || !this.appUrl) return;
 
     const message = (this.offerMessageEl?.value || '').trim();
@@ -345,9 +354,11 @@ class ListingSwapSuggestionsSection {
         throw apiErr;
       }
 
-      const targetId = this.pendingOfferTargetId;
       this.closeOfferModal();
-      this.markOfferSent(targetId);
+      document.querySelectorAll('[data-swap-cta]').forEach(section => {
+        const list = section.querySelector('[data-swap-list]') || section;
+        this.markOfferSent(targetId, list);
+      });
 
       const toast = document.createElement('div');
       toast.className = 'lv-swap-offer-toast';
@@ -363,6 +374,7 @@ class ListingSwapSuggestionsSection {
         this.offerErrorEl.hidden = false;
         this.offerErrorEl.textContent = this.offerErrorMessage(err.message, err.payload || {});
       }
+    } finally {
       if (this.offerSubmitBtn) this.offerSubmitBtn.disabled = false;
     }
   }
@@ -672,6 +684,7 @@ class ListingNearbySection {
   async load() {
     if (!this.listingId || !this.appUrl) return;
 
+    const seq = this.loadSeq = (this.loadSeq || 0) + 1;
     this.setLoading(true);
     if (this.emptyEl) this.emptyEl.hidden = true;
     this.closeDetail(false);
@@ -685,6 +698,7 @@ class ListingNearbySection {
         nearbyData = listingNearbyDataCache.get(cacheKey);
       } else {
         nearbyData = await this.fetchJson(this.buildNearbyUrl());
+        if (seq !== this.loadSeq) return;
         listingNearbyDataCache.set(cacheKey, nearbyData);
       }
 
@@ -700,7 +714,10 @@ class ListingNearbySection {
         this.emptyEl.textContent = 'در این شعاع، آگهی فعال دیگری یافت نشد.';
       }
     } catch {
-      if (this.mapEl) {
+      if (seq !== this.loadSeq) return;
+      this.nearbyListings = [];
+      this.renderList([]);
+      if (this.mapEl && !this.map) {
         this.mapEl.classList.add('is-empty');
         this.mapEl.textContent = 'بارگذاری نقشه ممکن نشد.';
       }
@@ -709,7 +726,7 @@ class ListingNearbySection {
         this.emptyEl.textContent = 'در حال حاضر آگهی اطراف در دسترس نیست.';
       }
     } finally {
-      this.setLoading(false);
+      if (seq === this.loadSeq) this.setLoading(false);
     }
   }
 

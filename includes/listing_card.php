@@ -224,7 +224,7 @@ $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
       </div>
     <?php elseif ($isHorizontal): ?>
     <!-- Horizontal Minimal Layout (Title -> Condition -> Price -> Time/Location) -->
-    <h3 class="lc-title"><?= h($l['title']) ?></h3>
+    <h3 class="lc-title"><?php if (!empty($detailCard)): ?><a href="<?= h($cardHref) ?>"><?= h($l['title']) ?></a><?php else: ?><?= h($l['title']) ?><?php endif; ?></h3>
     
     <div class="lc-h-minimal-body">
       <?php if (!empty($l['condition'])): ?>
