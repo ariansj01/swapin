@@ -56,10 +56,16 @@ with sync_playwright() as pw:
         assert metrics['input']['width'] >= 55, metrics
         assert metrics['iconBg'] == 'rgb(255, 255, 255)', metrics
         assert metrics['icon']['width'] >= 48, metrics
-        assert metrics['cardCount'] == 4, metrics
-        assert metrics['card']['width'] >= (180 if width <= 768 else 120), metrics
-        assert metrics['trackOverflow'] == (width <= 768), metrics
-        assert metrics['iconColor'] != 'rgb(255, 255, 255)', metrics
+        if width <= 768:
+            # موبایل: بخش «مراحل» عمداً کلاً پنهان می‌شود
+            assert metrics['parentDisplay'] == 'none', metrics
+            assert metrics['cardCount'] == 0, metrics
+        else:
+            assert metrics['parentDisplay'] != 'none', metrics
+            assert metrics['cardCount'] == 4, metrics
+            assert metrics['card']['width'] >= 120, metrics
+            assert metrics['trackOverflow'] is False, metrics
+            assert metrics['iconColor'] != 'rgb(255, 255, 255)', metrics
         assert metrics['scrollWidth'] <= metrics['clientWidth'] + 1, metrics
         if width in (390, 1440):
             output = Path('tmp/visual-artifacts')

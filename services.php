@@ -147,7 +147,7 @@ $servicePairs = [
             <h2 class="sv-title">دسته‌های اصلی خدمات</h2>
             <div class="sv-grid">
                 <?php foreach ($serviceCats as $cat): ?>
-                    <a href="<?= APP_URL ?>/iran?cat=<?= urlencode($cat['slug']) ?>" class="sv-chip">
+                    <a href="<?= category_url($cat['slug']) ?>" class="sv-chip">
                         <?= h($cat['name']) ?>
                     </a>
                 <?php endforeach; ?>

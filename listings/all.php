@@ -43,6 +43,9 @@ $pageRaw   = array_key_exists('page', $_GET) ? (is_scalar($_GET['page']) ? (stri
 $timeAgo   = in_array($_GET['time_ago'] ?? '', ['3h','12h','1d','3d','1w']) ? $_GET['time_ago'] : '';
 // دکمهٔ «فقط معاوضه» (کارت A16.2 — بند ۴): فیلتر پارامتری ?deal=swap برای لندینگ ثبت‌نشده
 $dealSwap  = (clean($_GET['deal'] ?? '') === 'swap');
+// لندینگ «کارکرده» (سند — ساختار /{location}/{category}/used): همهٔ آگهی‌های غیرنو.
+// پرچم از روتر (category/index.php) ست می‌شود و آدرس تمیز مستقل (کانونیکال/ایندکس) دارد.
+$used      = (clean($_GET['used'] ?? '') === '1');
 
 if ($locMode === 'nearby' && $nearbyCitiesList === []) {
     $locMode = '';
@@ -246,6 +249,10 @@ if ($condition) {
     $whereClauses[] = 'l.condition = ?';
     $params[] = $condition;
 }
+// لندینگ «کارکرده»: همهٔ وضعیت‌های غیرنو (like_new/good/fair/poor) — سند بخش «همهٔ غیرنو»
+if ($used) {
+    $whereClauses[] = "l.condition <> 'new'";
+}
 if ($pmin > 0) {
     $whereClauses[] = 'l.estimated_value >= ?';
     $params[] = $pmin;
@@ -433,6 +440,10 @@ if ($locRow && (string) ($locRow['level'] ?? '') !== 'country' && function_exist
 foreach ($catChainCrumbs as $crumb) {
     $breadcrumbItems[] = $crumb;
 }
+// لندینگ «کارکرده»: افزودن قلم پایانی به بردکرامب (مقصد جاری، بدون لینک به خودش)
+if ($used) {
+    $breadcrumbItems[] = ['name' => 'کارکرده', 'url' => null];
+}
 
 // ── سئو: تایتل/H1/متا طبق شیت «قالب تایتل و H1» (کارت A15) ──
 // قاعده‌ها: بدون «معاوضه» در صفحه‌های دسته؛ بدون زنجیره‌ی بردکرامب در تایتل؛
@@ -489,7 +500,25 @@ $title = '';
 $h1    = '';
 $desc  = '';
 $catSlugForTitle = $category ? (string) $category['slug'] : '';
-if ($swapInfo) {
+if ($used) {
+    // لندینگ «کارکرده» (ساختار /{location}/{category}/used): تایتل/H1 اختصاصی و ایندکس‌پذیر
+    $usedSubject = trim(
+        $catTitleName
+        . ($brandNodeName !== '' ? ' ' . $brandNodeName : '')
+        . ($modelNodeName !== '' ? ' ' . $modelNodeName : '')
+        . ($trimNodeName !== '' ? ' ' . $trimNodeName : '')
+    );
+    if ($usedSubject === '') { $usedSubject = 'کالا'; }
+    $title = $fitMeta([
+        'خرید و فروش ' . $usedSubject . ' کارکرده' . $locSuffix,
+        'خرید و فروش ' . $usedSubject . ' کارکرده',
+    ], 60);
+    $h1    = 'آگهی‌های ' . $usedSubject . ' کارکرده' . $locSuffix;
+    $desc  = $fitMeta([
+        'آگهی‌های ' . $usedSubject . ' کارکرده' . $locSuffix . ' را ببینید؛ همهٔ موارد غیرنو با قیمت و مشخصات کامل.',
+        'آگهی‌های ' . $usedSubject . ' کارکرده' . $locSuffix . ' را ببینید.',
+    ], 150);
+} elseif ($swapInfo) {
     // لندینگ معاوضه (کارت A16.2 — تایتل و H1 نهایی از پنل لندینگ‌ها قابل بازنویسی است)
     if ($swapLanding) {
         $title = swaapin_swap_landing_title($swapLanding);
@@ -600,6 +629,10 @@ if ($locRow) {
     foreach ($catalogChain as $node) {
         $baseCanonical .= '/' . $node['slug'];
     }
+    // لندینگ «کارکرده»: کانونیکال مستقل /{location}/{category}[/…]/used (سند — لندینگ اختصاصی)
+    if ($used) {
+        $baseCanonical .= '/used';
+    }
 } elseif ($categorySlugPath !== '' && $requestCanonicalPath !== '') {
     $baseCanonical = APP_URL . rtrim($requestCanonicalPath, '/');
 } else {
@@ -620,6 +653,18 @@ $canonical = $baseCanonical;
 if (!$hasOtherFilters && $page > 1) {
     // صفحه‌بندی Self-canonical: هر صفحه به خودش اشاره می‌کند، نه به صفحه اول
     $canonical = rtrim($baseCanonical, '/') . '?page=' . $page;
+}
+
+// مسیر تمیز جاری (بدون پارامتر) برای ساخت لینک‌های جستجو/فیلتر — طبق ساختار فاز ۲.
+// مکان و دسته از خودِ مسیر گرفته می‌شود؛ دیگر پارامتر ?city=/?cat= تولید نمی‌شود.
+$cleanPath = APP_URL . '/iran';
+if ($locRow) {
+    $cleanPath = swaapin_location_url($locRow);
+    if ($category) { $cleanPath .= '/' . $category['slug']; }
+    foreach ($catalogChain as $node) { $cleanPath .= '/' . $node['slug']; }
+    if ($used) { $cleanPath .= '/used'; }
+} elseif ($category) {
+    $cleanPath = category_url($category['slug']);
 }
 // قاعدهٔ ضد-تکرار صفحهٔ استان+دسته (سند — بخش ۳ و ۷):
 // اگر همهٔ آگهی‌های فعال استان در یک دسته در یک شهر متمرکز باشند و سایر شهرها
@@ -758,9 +803,7 @@ render_navbar($user);
         <!-- جستجو -->
         <div class="mb-5">
           <label class="fs-xs" for="q">جستجو در آگهی‌ها</label>
-          <form method="GET" action="<?= APP_URL ?>/iran" class="d-flex gap-2 align-center">
-            <input type="hidden" name="cat" value="<?= h($catSlug) ?>">
-            <input type="hidden" name="city" value="<?= h($city) ?>">
+          <form method="GET" action="<?= h($cleanPath) ?>" class="d-flex gap-2 align-center">
             <input type="hidden" name="loc" value="<?= h($locMode) ?>">
             <input type="hidden" name="nearby_cities" value="<?= h($nearbyCitiesRaw) ?>">
             <input type="hidden" name="want" value="<?= h($wantType) ?>">
@@ -779,8 +822,8 @@ render_navbar($user);
         </div>
 
         <?php
-        // لینک‌ساز جستجو با حفظ فیلترهای فعلی — مستقیم به آدرس نهایی مکان (بدون ریدایرکت ?city=)
-        $buildSearchLink = function (string $kw) use ($catSlug, $city, $locMode, $nearbyCitiesRaw, $wantType, $condition, $pmin, $pmax, $sort, $timeAgo): string {
+        // لینک‌ساز جستجو با حفظ فیلترهای فعلی — روی همان مسیر تمیز (بدون پارامتر ?city=/?cat=)
+        $buildSearchLink = function (string $kw) use ($cleanPath, $locMode, $nearbyCitiesRaw, $wantType, $condition, $pmin, $pmax, $sort, $timeAgo): string {
             $params = array_filter([
                 'q'              => $kw,
                 'loc'            => $locMode === 'nearby' ? 'nearby' : null,
@@ -792,22 +835,13 @@ render_navbar($user);
                 'sort'           => $sort !== 'new' ? $sort : null,
                 'time_ago'       => $timeAgo !== '' ? $timeAgo : null,
             ]);
-            $direct = swaapin_location_search_url($city, $catSlug, $params);
-            if ($direct !== null) {
-                return $direct;
-            }
-            // fallback: مسیر پارامتری قدیمی (اگر جدول مکان در دسترس نباشد)
-            $qs = http_build_query(array_filter(array_merge($params, [
-                'cat'  => $catSlug !== '' ? $catSlug : null,
-                'city' => $city !== '' ? $city : null,
-            ])));
-            return APP_URL . '/iran' . ($qs !== '' ? '?' . $qs : '');
+            $qs = http_build_query($params);
+            return $cleanPath . ($qs !== '' ? '?' . $qs : '');
         };
 
         if ($category):
             // جستجوی هوشمند: کلیدواژه‌های پیشنهادی هوش مصنوعی بر اساس آگهی‌های همین دسته
-            aick_render_sidebar($category, APP_URL . '/iran', [
-                'city'          => $city,
+            aick_render_sidebar($category, $cleanPath, [
                 'loc'           => $locMode === 'nearby' ? 'nearby' : null,
                 'nearby_cities' => $locMode === 'nearby' ? $nearbyCitiesRaw : null,
                 'want'          => $wantType,
@@ -854,9 +888,12 @@ render_navbar($user);
                 $up = $pid;
             }
         }
-        $buildFilterLink = function (string $slug) use ($catSlug, $search, $city, $cityFilter, $locMode, $nearbyCitiesRaw, $wantType, $condition, $pmin, $pmax, $sort, $timeAgo): string {
-            $baseCatUrl = category_url($slug);
-            $hasOtherFilters = $search || $cityFilter !== '' || $locMode === 'nearby' || $wantType || $condition || $pmin > 0 || $pmax > 0 || $sort !== 'new' || $timeAgo !== '';
+        $buildFilterLink = function (string $slug) use ($locRow, $search, $locMode, $nearbyCitiesRaw, $wantType, $condition, $pmin, $pmax, $sort, $timeAgo): string {
+            // آدرس تمیز دسته با حفظ مکانِ جاری: /{location}/{category} (بدون پارامتر ?city=/?cat=)
+            $baseCatUrl = $locRow
+                ? rtrim(swaapin_location_url($locRow), '/') . '/' . $slug
+                : category_url($slug);
+            $hasOtherFilters = $search || $locMode === 'nearby' || $wantType || $condition || $pmin > 0 || $pmax > 0 || $sort !== 'new' || $timeAgo !== '';
             if ($hasOtherFilters) {
                 $params = array_filter([
                     'q' => $search !== '' ? $search : null,
@@ -869,16 +906,8 @@ render_navbar($user);
                     'sort' => $sort !== 'new' ? $sort : null,
                     'time_ago' => $timeAgo !== '' ? $timeAgo : null,
                 ]);
-                // مستقیم به آدرس نهایی مکان (بدون ریدایرکت ?city=)
-                $direct = swaapin_location_search_url($city, $slug, $params);
-                if ($direct !== null) {
-                    return $direct;
-                }
-                $qs = http_build_query(array_merge($params, [
-                    'cat' => $slug,
-                    'city' => $city !== '' ? $city : null,
-                ]));
-                return APP_URL . '/iran' . ($qs !== '' ? '?' . $qs : '');
+                $qs = http_build_query($params);
+                return $baseCatUrl . ($qs !== '' ? '?' . $qs : '');
             }
             return $baseCatUrl;
         };
@@ -933,8 +962,7 @@ render_navbar($user);
         </div>
 
         <p class="all-listings-sidebar__subtitle">فیلترهای دیگر</p>
-        <form method="GET" action="<?= APP_URL ?>/iran" class="all-listings-filters" id="all-listings-filters">
-          <input type="hidden" name="cat" value="<?= h($catSlug) ?>">
+        <form method="GET" action="<?= h($cleanPath) ?>" class="all-listings-filters" id="all-listings-filters">
           <?php if ($search): ?><input type="hidden" name="q" value="<?= h($search) ?>"><?php endif; ?>
           <input type="hidden" name="nearby_cities" id="nearby-cities" value="<?= h($nearbyCitiesRaw) ?>">
           <input type="hidden" name="time_ago" value="<?= h($timeAgo) ?>">
@@ -1188,7 +1216,7 @@ render_navbar($user);
 
         $qs = $_GET;
 
-        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo, $dealSwap) {
+        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo, $dealSwap, $used) {
             // پارامتر فیلتر «فقط معاوضه» باید در صفحه‌بندی حفظ شود (کارت A16)
             $dealQs = $dealSwap ? 'deal=swap' : '';
             // لندینگ معاوضه: صفحه‌بندی روی /[location/]list/swap...
@@ -1201,6 +1229,10 @@ render_navbar($user);
                 $locBase = swaapin_location_url($locRow) . ($category ? '/' . $category['slug'] : '');
                 foreach ($catalogChain as $node) {
                     $locBase .= '/' . $node['slug'];
+                }
+                // لندینگ «کارکرده»: حفظ سگمنت /used در صفحه‌بندی
+                if ($used) {
+                    $locBase .= '/used';
                 }
                 return $locBase . '?page=' . $p . ($dealQs !== '' ? '&' . $dealQs : '');
             }

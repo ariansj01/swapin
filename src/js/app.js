@@ -2671,6 +2671,9 @@ function initListingsLocationFilter() {
   function buildFilterUrl(extraParams = {}) {
     const params = new URLSearchParams(new FormData(form));
     params.delete('page');
+    // مکان و دسته از مسیر تمیزِ URL گرفته می‌شود؛ پارامتر تکراری city/cat تولید نمی‌شود.
+    params.delete('cat');
+    params.delete('city');
 
     if (locSelect.value !== 'nearby') {
       params.delete('loc');
@@ -2686,7 +2689,8 @@ function initListingsLocationFilter() {
     });
 
     const qs = params.toString();
-    return `${appUrl}/iran${qs ? `?${qs}` : ''}`;
+    const base = (form.getAttribute('action') || `${appUrl}/iran`).split('?')[0];
+    return `${base}${qs ? `?${qs}` : ''}`;
   }
 
   locSelect.addEventListener('change', () => {
