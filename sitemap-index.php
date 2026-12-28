@@ -41,7 +41,9 @@ if ($total > SWAAPIN_SITEMAP_ADS_CHUNK) {
     $children[] = ['/sitemap-ads.xml', $listLast];
 }
 
-$children[] = ['/sitemap-shops.xml', $storeLast];
+if (swaapin_sitemap_shop_paths() !== []) {
+    $children[] = ['/sitemap-shops.xml', $storeLast];
+}
 $children[] = ['/sitemap-pages.xml', $pageLast];
 
 swaapin_sitemap_open('sitemapindex');

@@ -28,3 +28,15 @@ reject(check, url, empty, None)
 for page in (empty.replace("noindex", "index"), empty.replace(url, url+"/"), ""):
     reject(check, url, page, 0)
 print("PASS sitemap removal checks")
+
+for kind, path in [('brands', '/iran/mobile/apple'), ('brands', '/iran/car/brand/model'), ('shops', '/shop/demo')]:
+    target = checks['BASE'] + path
+    assert parse(xml.replace(url, target), kind) == {target}
+    reject(parse, xml, kind)
+    reject(parse, xml.replace(url, target + '/extra/extra'), kind)
+    for count in (None, 1):
+        reject(check, target, empty.replace(url, target), count)
+    check(target, empty.replace(url, target), 0)
+    blank = xml.replace(f'<url><loc>{url}</loc></url>', '')
+    assert parse(blank, kind) == set()
+    reject(parse, blank, 'categories')
