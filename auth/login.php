@@ -304,21 +304,49 @@ render_navbar(null);
     const phoneInput = document.querySelector('input[name="phone"]');
     const otpGroup = document.getElementById('loginOtpGroup');
 
-    // Keep the focused control visible when a mobile keyboard reduces the visual viewport.
+    // Login viewport: some keyboards resize both viewports, others only the visual one.
+    let loginFrame = 0;
     function syncLoginKeyboard() {
+        cancelAnimationFrame(loginFrame);
+        loginFrame = requestAnimationFrame(positionLoginControls);
+    }
+    function positionLoginControls() {
         const viewport = window.visualViewport;
         const active = document.activeElement;
-        const focusedField = active && active.closest('.auth-login-page') && active.matches('input:not([type="hidden"])');
-        const keyboardOpen = focusedField && viewport &&
-            window.innerHeight - viewport.height - viewport.offsetTop > 120;
-        document.body.classList.toggle('auth-login-keyboard-open', !!keyboardOpen);
-        if (keyboardOpen) {
-            requestAnimationFrame(() => active.scrollIntoView({block: 'center', inline: 'nearest'}));
+        const form = active?.closest('#phoneForm, #otpForm');
+        const mobile = matchMedia('(max-width: 991px)').matches;
+        const height = viewport?.height ?? innerHeight;
+        const offset = viewport?.offsetTop ?? 0;
+        const editing = mobile && form && active.matches('input:not([type="hidden"])');
+        const keyboard = editing && (innerHeight - height > 120 || height < 510);
+        document.body.classList.toggle('auth-login-keyboard-open', !!keyboard);
+        // A tall layout viewport may otherwise have no scroll range above the keyboard.
+        const page = document.querySelector('.auth-login-page');
+        page.style.paddingBottom = keyboard ? Math.max(0, innerHeight - height) + 'px' : '';
+        if (!editing || viewport?.scale > 1) return;
+
+        const field = (otpGroup || phoneInput).getBoundingClientRect();
+        const label = form.querySelector('.form-label').getBoundingClientRect();
+        const submit = form.querySelector('button[type="submit"]').getBoundingClientRect();
+        const top = Math.max(offset, document.querySelector('.navbar-top')?.getBoundingClientRect().bottom || 0) + 8;
+        let bottom = offset + height - 10;
+        for (const element of document.querySelectorAll('.mobile-bottom-nav, #support-widget-toggle')) {
+            if (getComputedStyle(element).visibility === 'visible' && element.getClientRects().length) {
+                bottom = Math.min(bottom, element.getBoundingClientRect().top - 10);
+            }
         }
+        const secondary = document.querySelector('#googleSigninTrigger, #resendArea')?.getBoundingClientRect();
+        const start = submit.bottom - label.top <= bottom - top ? label.top : field.top;
+        const end = secondary && secondary.bottom - start <= bottom - top ? secondary.bottom : submit.bottom;
+        const delta = Math.min(start - top, Math.max(0, end - bottom));
+        if (Math.abs(delta) > 1) window.scrollBy({top: delta, behavior: 'instant'});
     }
     document.addEventListener('focusin', syncLoginKeyboard);
     document.addEventListener('focusout', () => setTimeout(syncLoginKeyboard, 80));
+    window.addEventListener('resize', syncLoginKeyboard);
+    window.addEventListener('pageshow', syncLoginKeyboard);
     window.visualViewport?.addEventListener('resize', syncLoginKeyboard);
+    document.fonts.ready.then(syncLoginKeyboard);
     syncLoginKeyboard();
 
     if (phoneInput) {

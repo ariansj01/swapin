@@ -3,7 +3,7 @@
  * Imported by: sw-android.js, sw-ios.js, sw.js (fallback)
  * ========================================================= */
 
-self.SWAAPIN_SW_CORE_VERSION = '1.0.3';
+self.SWAAPIN_SW_CORE_VERSION = '1.0.4';
 self.SWAAPIN_CACHE_BASE = 'swaapin-cache';
 
 self.SwaapinSWCore = (function () {
@@ -33,7 +33,9 @@ self.SwaapinSWCore = (function () {
       '/listings/create', '/listings/edit', '/listings/map', '/iso',
       '/messages', '/panel', '/profile', '/wallet', '/checkout', '/auth',
       '/login', '/register', '/user', '/api', '/meta', '/trades',
-      '/orders', '/chat', '/support', '/notifications',
+      '/orders', '/chat', '/support', '/notifications', '/my',
+      '/listings/offers', '/listings/saved', '/listings/success',
+      '/listings/promote', '/listings/welcome',
     ];
     return privatePrefixes.some((prefix) =>
       p === prefix || p === `${prefix}.php` || p.startsWith(`${prefix}/`)
@@ -52,7 +54,7 @@ self.SwaapinSWCore = (function () {
   }
 
   function activateHandler(cacheName) {
-    return caches.keys().then((keys) =>
+    const obsolete = caches.keys().then((keys) =>
       Promise.all(
         keys
           .filter((k) => k !== cacheName)
@@ -60,18 +62,35 @@ self.SwaapinSWCore = (function () {
           .map((k) => caches.delete(k))
       )
     );
+    // Older builds stored authenticated documents in the active asset cache.
+    // Keep static assets and the offline shell during the upgrade.
+    const cleanup = caches.open(cacheName).then(async (cache) => {
+      for (const request of await cache.keys()) {
+        const url = new URL(request.url);
+        if (url.origin !== location.origin || url.pathname === OFFLINE_URL) continue;
+        if (isAdminRoute(url) || (!isStaticAsset(url) && !cacheablePage(await cache.match(request)))) {
+          await cache.delete(request);
+        }
+      }
+    });
+    return Promise.all([obsolete, cleanup]);
+  }
+
+  function cacheablePage(res) {
+    return res && res.status === 200 && !res.redirected &&
+      !/\b(private|no-store)\b/i.test(res.headers.get('Cache-Control') || '');
   }
 
   function navigateResponse(req, cacheName) {
     return fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        if (res && res.status === 200) {
+        if (cacheablePage(res)) {
+          const copy = res.clone();
           caches.open(cacheName).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
       })
-      .catch(() => caches.match(req).then((r) => r || caches.match(OFFLINE_URL)));
+      .catch(() => caches.match(req).then((r) => cacheablePage(r) ? r : caches.match(OFFLINE_URL)));
   }
 
   function staticResponse(req, cacheName) {
@@ -101,11 +120,13 @@ self.SwaapinSWCore = (function () {
   function defaultFetchResponse(req, cacheName) {
     return fetch(req)
       .then((res) => {
-        const copy = res.clone();
-        caches.open(cacheName).then((c) => c.put(req, copy)).catch(() => {});
+        if (cacheablePage(res)) {
+          const copy = res.clone();
+          caches.open(cacheName).then((c) => c.put(req, copy)).catch(() => {});
+        }
         return res;
       })
-      .catch(() => caches.match(req));
+      .catch(() => caches.match(req).then((r) => cacheablePage(r) ? r : Response.error()));
   }
 
   function defaultFetchHandler(event, cacheName, extensions) {
