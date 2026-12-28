@@ -12,7 +12,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 PRICES = ('۸٬۴۰۰٬۰۰۰ تومان', '۱۴۵٬۰۰۰٬۰۰۰ تومان',
           '۱۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان', '۸٬۴۰۰٬۰۰۰٬۰۰۰ تومان',
           '۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان')
-WIDTHS = (320, 360, 375, 390, 414, 430, 667, 768, 1024, 1280, 1440)
+WIDTHS = (320, 360, 375, 390, 414, 430, 667, 768, 1024, 1280, 1377, 1440, 1920)
 UA = ('Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/125.0.0.0 Mobile Safari/537.36')
 
@@ -35,6 +35,7 @@ def metrics(page):
             const box=item.getBoundingClientRect();
             return box.left>=badge.left-1 && box.right<=badge.right+1 &&
               box.top>=badge.top-1 && box.bottom<=badge.bottom+1 &&
+              box.width>0 && box.height>0 && item.scrollWidth<=item.clientWidth+1 &&
               parseFloat(getComputedStyle(item).fontSize)>=12;
           });
       });
@@ -89,8 +90,7 @@ with sync_playwright() as pw:
                 assert not g['overflow'], (width, price, g)
                 if 992 <= width <= 1376:
                     assert g['card']['width'] >= 220, (width,price,g)
-                if width <= 1376:
-                    assert g['badgeCount'] and g['badgesInsideImage'] and g['badgeFavClear'], (width,price,g)
+                assert g['badgeCount'] and g['badgesInsideImage'] and g['badgeFavClear'], (width,price,g)
                 assert g['price']['left'] >= g['card']['left'] - 1 and g['price']['right'] <= g['card']['right'] + 1, (width,price,g)
                 assert g['amount']['left'] >= g['price']['left'] - 1 and g['amount']['right'] <= g['price']['right'] + 1, (width,price,g)
                 assert g['image']['bottom'] <= g['media']['bottom'] + 1, (width,price,g)
@@ -104,6 +104,22 @@ with sync_playwright() as pw:
                 has=page.locator('.lc-badges-row .lc-badge--promo')).first
             badge_rich.scroll_into_view_if_needed()
             badge_rich.screenshot(path=str(OUT/f'listing-badges-{width}.png'))
+        if width > 1376:
+            # Reproduce a promoted guest result even if today's listings have no promotions.
+            fav = card.locator('.lc-fav-btn')
+            fav.wait_for(state='visible')
+            card.locator('.lc-badges-row').evaluate("""row => {
+              row.innerHTML = '<span class="lc-badge lc-badge--deal"><i class="bi bi-arrow-left-right"></i>معاوضه یا فروش</span>' +
+                '<span class="lc-badge lc-badge--promo listing-promo-badge--vip">VIP</span>' +
+                '<span class="lc-badge lc-badge--promo listing-promo-badge--featured"><i class="bi bi-star-fill"></i>ویژه</span>';
+            }""")
+            fav.hover()
+            page.evaluate("document.fonts.ready.then(() => true)")
+            page.wait_for_function("() => !document.querySelector('.all-listings-grid .lc-fav-btn').getAnimations().length")
+            fixture = metrics(page)
+            assert fixture['badgesInsideImage'] and fixture['badgeFavClear'], (width,fixture)
+            if width == 1440:
+                card.screenshot(path=str(OUT/'listing-favorite-1440.png'))
         if width <= 768:
             card.locator('.lc-badges-row').evaluate('''row => {
               for (const label of ['ویژه', 'VIP', 'مبادله چندنفره', 'پیشنهاد ویژه']) {
