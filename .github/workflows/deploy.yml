@@ -23,6 +23,7 @@ jobs:
           persist-credentials: false
       - run: |
           node --check src/js/app.js
+          node --check src/js/pwa/pwa-ios.js
           node --check src/js/behavior.js
           node tools/analytics-search-click-test.js
           node tools/analytics-recommendation-click-test.js
@@ -35,18 +36,76 @@ jobs:
           php tools/analytics-event-contract-test.php
           php tools/analytics-recommendation-contract-test.php
           php tools/analytics-acquisition-contract-test.php
-          for file in api/save_listing.php api/v1/index.php auth/login.php auth/google-login.php includes/acquisition.php includes/behavior.php includes/config.php includes/google_auth.php includes/listing_swap_offers.php includes/store_swap_offers.php includes/user_chat.php includes/v2.php listings/create.php listings/edit.php listings/view.php listings/offers.php trades.php store/index.php tools/analytics-auth-flow-test.php tools/analytics-offer-chat-flow-test.php tools/analytics-offer-rejection-flow-test.php tools/analytics-listing-edit-qa-fixture.php tools/analytics-save-flow-fixture.php tools/analytics-qa-router.php; do php -l "$file"; done
+          for file in api/save_listing.php api/v1/index.php auth/login.php auth/google-login.php includes/acquisition.php includes/behavior.php includes/config.php includes/google_auth.php includes/layout.php includes/sidebar_home.php includes/stories.php includes/page_cache.php includes/listing_swap_offers.php includes/store_swap_offers.php includes/user_chat.php includes/v2.php index.php listings/all.php listings/create.php listings/edit.php listings/view.php listings/offers.php trades.php store/index.php tools/page-cache-deploy.php tools/analytics-auth-flow-test.php tools/analytics-offer-chat-flow-test.php tools/analytics-offer-rejection-flow-test.php tools/analytics-listing-edit-qa-fixture.php tools/analytics-save-flow-fixture.php tools/analytics-qa-router.php; do php -l "$file"; done
+          php tests/page-cache-release.php
           bash tests/product.sh
           php tests/sitemap-inventory.php
           php tests/wp-local-errors.php
           python3 tests/seo_inventory_test.py
+          python3 tests/auth-log-privacy.py
+          bash tools/pwa-asset-deploy-gate.sh pre
           bash tests/seo-destinations.sh
           bash tests/deploy-gates.sh
           bash tests/monitor-intake.sh
           python3 tests/monitor_health_test.py
 
+  visual:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0 Pillow==12.0.0
+          python -m playwright install --with-deps chromium
+      - name: Compare fixed UI screenshots with approved base
+        env:
+          VISUAL_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python tests/visual-regression.py
+      - name: Test listing wizard with isolated browser data
+        run: python tests/wizard-browser.py
+      - name: Test public PWA menus and popups with candidate CSS
+        run: python tests/pwa-interactions.py
+      - name: Test story navigation and focus in isolated browser
+        run: python tests/stories-browser.py
+      - name: Test search, sidebar and step layout in isolated browser
+        run: python tests/pwa-design-browser.py
+      - name: Keep PWA banners clear of mobile navigation
+        run: python tests/pwa-banners-browser.py
+      - name: Test floating controls and login on mobile and desktop
+        run: python tests/pwa-floating-login-browser.py
+      - name: Check single submission of completed login codes in isolation
+        run: python tests/login-otp-browser.py
+      - name: Test listing prices and persistent bottom navigation
+        run: python tests/pwa-card-nav-browser.py
+      - name: Require explicit logout confirmation
+        run: python tests/pwa-logout-browser.py
+      - name: Verify PHP sessions, worker privacy and Back after logout on loopback
+        run: python tests/session-browser.py
+      - name: Verify device grants, OTP, revocation and expiry in disposable MariaDB
+        env:
+          VISUAL_BROWSER_CHANNEL: chrome
+        run: |
+          php -m | grep -Fx pdo_mysql
+          php -l includes/remember_device.php
+          php -l my.php
+          php -l includes/admin.php
+          python tests/remember-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-regression
+          path: tmp/visual-artifacts/
+          retention-days: 7
+
   deploy:
-    needs: verify
+    needs: [verify, visual]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
@@ -115,6 +174,17 @@ jobs:
             git archive HEAD | gzip > "$backup/release.tar.gz"
             cp "$NGINX_TARGET" "$backup/nginx.conf"
             if [[ -e "$expiry" ]]; then cp -p "$expiry" "$backup/expiry.cron"; else touch "$backup/expiry.absent"; fi
+            gzip -t "$backup/release.tar.gz"
+            mkdir "$candidate/rollback-check"
+            tar -xzf "$backup/release.tar.gz" -C "$candidate/rollback-check" includes/config.php auth/login.php
+            cmp includes/config.php "$candidate/rollback-check/includes/config.php"
+            cmp auth/login.php "$candidate/rollback-check/auth/login.php"
+            echo "DEVICE_CODE_BACKUP_RESTORE_PASS"
+            if ! sudo -u www-data test -f storage/auth/remember.key; then
+              # Only the existing application role can apply this additive schema.
+              # Record the pre-change state for the two new tables before any DDL.
+              php "$candidate/tools/device-migrate.php" --prepare | tee "$backup/device-schema.txt"
+            fi
             git merge --ff-only --no-overwrite-ignore "${{ github.sha }}"
             test "$(git rev-parse HEAD)" = "${{ github.sha }}"
 
@@ -162,6 +232,7 @@ jobs:
             sudo nginx -t
 
             echo "[7/8] Reloading services..."
+            sudo -u www-data php "$APP_DIR/tools/page-cache-deploy.php" "$(git rev-parse HEAD)"
             sudo systemctl reload php8.4-fpm
             echo "Running SEO static deployment gate..."
             bash "$APP_DIR/tools/seo-static-deploy-gate.sh"
@@ -179,6 +250,7 @@ jobs:
             "$APP_DIR/tools/swaapin-production-guard.sh"
             bash tools/seo-production-check.sh
             bash scripts/check-seo-analytics.sh
+            bash tools/pwa-asset-deploy-gate.sh post
 
             echo
             echo "========================================"
@@ -187,6 +259,16 @@ jobs:
 
             bash tools/check-local-monitor.sh
             cmp ops/wordpress/swaapin-local-errors.php blog/wp-content/mu-plugins/swaapin-local-errors.php
+            if ! sudo -u www-data test -f storage/auth/remember.key; then
+              if [[ ! -e storage/auth ]]; then sudo install -d -o www-data -g www-data -m 0700 storage/auth; fi
+              sudo -u www-data /usr/bin/php tools/device-migrate.php --activate
+              if ! curl --max-time 25 -fsS https://swaapin.ir/auth/login | grep 'id="rememberDevice"' >/dev/null; then
+                sudo -u www-data touch storage/auth/remember.disabled
+                echo "Device enrollment disabled after failed login smoke check"
+                exit 1
+              fi
+              echo "DEVICE_LOGIN_SMOKE_PASS"
+            fi
             echo "DEPLOY COMPLETED SUCCESSFULLY"
             echo "SEO PRODUCTION GUARD PASSED"
             echo "========================================"

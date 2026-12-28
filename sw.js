@@ -3,7 +3,7 @@ importScripts('/sw-core.js');
 (function () {
   'use strict';
 
-  const CACHE_NAME = 'swaapin-cache-v1';
+  const CACHE_NAME = 'swaapin-cache-v2';
 
   self.SwaapinSWCore.registerCoreLifecycle(CACHE_NAME, {
     extraPrecacheUrls: [],

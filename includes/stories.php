@@ -77,8 +77,15 @@ function stories_render_section(): void {
 .sw-stories { margin-top: 20px; }
 .sw-stories__title { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 800; margin: 0 0 14px; color: #071A33; }
 .sw-stories__title i { color: #FF6600; }
-.sw-stories__track { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.sw-stories__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sw-stories__controls { display: flex; gap: 8px; }
+.sw-stories__scroll { width: 40px; height: 40px; border: 1px solid rgba(7,26,51,.24); border-radius: 50%; background: #fff; color: #071A33; cursor: pointer; }
+.sw-stories__scroll:hover, .sw-stories__scroll:focus-visible { background: #FFF8E1; border-color: #F5B700; outline: 2px solid #071A33; outline-offset: 2px; }
+.sw-stories__track { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 10px; scrollbar-width: thin; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+.sw-stories__track:focus-visible { outline: 2px solid #071A33; outline-offset: 2px; }
 .sw-story { display: flex; flex-direction: column; align-items: center; gap: 8px; background: none; border: 0; padding: 0; cursor: pointer; flex: 0 0 auto; width: 86px; }
+.sw-story { scroll-snap-align: start; }
+.sw-story:focus-visible { outline: 2px solid #071A33; outline-offset: 2px; border-radius: 8px; }
 .sw-story__ring {
   width: 76px; height: 76px; border-radius: 50%; padding: 3px; display: block;
   background: conic-gradient(from 200deg, #0066ff, #ff6600, #0066ff);
@@ -102,9 +109,16 @@ function stories_render_section(): void {
 .sw-story-modal__head { position: absolute; top: 22px; left: 12px; right: 12px; display: flex; align-items: center; gap: 10px; z-index: 6; }
 .sw-story-modal__avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.8); flex: 0 0 auto; }
 .sw-story-modal__name { flex: 1; min-width: 0; color: #fff; font-size: .85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sw-story-modal__close { border: 0; background: transparent; color: #fff; font-size: 1.05rem; cursor: pointer; line-height: 1; padding: 6px; }
+.sw-story-modal__close { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(4,10,22,.86); color: #fff; font-size: 1.05rem; cursor: pointer; line-height: 1; padding: 0; }
+.sw-story-modal__close:focus-visible, .sw-story-modal__nav:focus-visible { outline: 3px solid #FFC928; outline-offset: -3px; }
 .sw-story-modal__media { position: relative; flex: 1; min-height: 0; }
-.sw-story-modal__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sw-story-modal__media img { width: 100%; height: 100%; object-fit: contain; display: block; background: #0b1220; }
+.sw-story-modal__nav { position: absolute; top: 0; bottom: 0; width: 32%; border: 0; background: transparent; cursor: pointer; z-index: 3; padding: 0; }
+.sw-story-modal__nav--prev { right: 0; }
+.sw-story-modal__nav--next { left: 0; }
+.sw-story-modal__nav i { position: absolute; top: 50%; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(4,10,22,.82); color: #fff; font-size: 1.1rem; }
+.sw-story-modal__nav--prev i { right: 12px; }
+.sw-story-modal__nav--next i { left: 12px; }
 .sw-story-modal__bottom {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 6;
   display: flex; flex-direction: column; gap: 10px;
@@ -122,20 +136,34 @@ function stories_render_section(): void {
 .sw-story-modal__link[hidden] { display: none !important; }
 body.sw-story-open { overflow: hidden; }
 @media (max-width: 560px) {
-  .sw-story-modal__stage { width: 100vw; height: 100vh; border-radius: 0; }
+  .sw-stories__controls { display: none; }
+  .sw-stories__track { scrollbar-width: none; }
+  .sw-stories__track::-webkit-scrollbar { display: none; }
+  .sw-story-modal__stage { width: 100vw; height: 100vh; height: 100dvh; border-radius: 0; }
+  .sw-story-modal__head { top: calc(22px + env(safe-area-inset-top, 0px)); }
+  .sw-story-modal__bars { top: calc(10px + env(safe-area-inset-top, 0px)); }
+  .sw-story-modal__bottom { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .sw-story-modal__nav i { display: none; }
 }
 </style>
 
 <section class="sw-stories" aria-label="استوری‌ها">
   <div class="container">
-    <h2 class="sw-stories__title"><i class="bi bi-lightning-charge-fill"></i> استوری‌ها</h2>
-    <div class="sw-stories__track">
+    <div class="sw-stories__head">
+      <h2 class="sw-stories__title"><i class="bi bi-lightning-charge-fill"></i> استوری‌ها</h2>
+      <div class="sw-stories__controls">
+        <button type="button" class="sw-stories__scroll" data-stories-prev aria-label="استوری‌های قبلی" aria-controls="sw-stories-track"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        <button type="button" class="sw-stories__scroll" data-stories-next aria-label="استوری‌های بعدی" aria-controls="sw-stories-track"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="sw-stories__track" id="sw-stories-track" tabindex="0" aria-label="فهرست استوری‌ها">
       <?php foreach ($stories as $i => $s): ?>
-      <button type="button" class="sw-story" data-story-index="<?= (int)$i ?>" aria-label="مشاهده استوری <?= h($s['title'] !== '' ? $s['title'] : '') ?>">
+      <?php $storyLabel = $s['title'] !== '' ? $s['title'] : 'استوری ' . ($i + 1); ?>
+      <button type="button" class="sw-story" data-story-index="<?= (int)$i ?>" aria-label="مشاهده <?= h($storyLabel) ?>">
         <span class="sw-story__ring">
-          <img src="<?= UPLOAD_URL . h($s['image']) ?>" alt="<?= h($s['title'] !== '' ? $s['title'] : 'استوری') ?>" loading="lazy" decoding="async">
+          <img src="<?= UPLOAD_URL . h($s['image']) ?>" alt="<?= h($storyLabel) ?>" loading="lazy" decoding="async">
         </span>
-        <span class="sw-story__name"><?= h($s['title'] !== '' ? $s['title'] : '') ?></span>
+        <span class="sw-story__name"><?= h($storyLabel) ?></span>
       </button>
       <?php endforeach; ?>
     </div>
@@ -153,6 +181,8 @@ body.sw-story-open { overflow: hidden; }
     </header>
     <div class="sw-story-modal__media">
       <img id="sw-story-image" src="" alt="">
+      <button type="button" class="sw-story-modal__nav sw-story-modal__nav--prev" data-story-prev aria-label="استوری قبلی"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      <button type="button" class="sw-story-modal__nav sw-story-modal__nav--next" data-story-next aria-label="استوری بعدی"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
       <div class="sw-story-modal__bottom" id="sw-story-bottom" hidden>
         <p class="sw-story-modal__caption" id="sw-story-caption" hidden></p>
         <a class="sw-story-modal__link" id="sw-story-link" href="#" hidden target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-left"></i> مشاهده</a>
@@ -175,9 +205,21 @@ body.sw-story-open { overflow: hidden; }
   var elBottom  = document.getElementById('sw-story-bottom');
   var elCaption = document.getElementById('sw-story-caption');
   var elLink    = document.getElementById('sw-story-link');
+  var track     = document.getElementById('sw-stories-track');
+  var stage     = root.querySelector('.sw-story-modal__stage');
+  var closeBtn  = root.querySelector('.sw-story-modal__close');
   var bars = [];
   var current = 0;
   var timer = null;
+  var lastFocus = null;
+  var touchStart = null;
+
+  document.querySelectorAll('[data-stories-prev], [data-stories-next]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var direction = button.hasAttribute('data-stories-next') ? -1 : 1;
+      track.scrollBy({ left: direction * Math.max(160, track.clientWidth * .8), behavior: 'smooth' });
+    });
+  });
 
   DATA.forEach(function () {
     var bar = document.createElement('span');
@@ -225,10 +267,12 @@ body.sw-story-open { overflow: hidden; }
   }
 
   function open(index) {
+    lastFocus = document.activeElement;
     root.hidden = false;
     root.setAttribute('aria-hidden', 'false');
     document.body.classList.add('sw-story-open');
     render(index);
+    closeBtn.focus();
   }
 
   function close() {
@@ -237,6 +281,8 @@ body.sw-story-open { overflow: hidden; }
     root.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('sw-story-open');
     elImage.removeAttribute('src');
+    if (lastFocus && lastFocus.isConnected) lastFocus.focus();
+    lastFocus = null;
   }
 
   function next() {
@@ -257,6 +303,19 @@ body.sw-story-open { overflow: hidden; }
   Array.prototype.forEach.call(root.querySelectorAll('[data-story-close]'), function (el) {
     el.addEventListener('click', close);
   });
+
+  stage.addEventListener('touchstart', function (event) {
+    if (event.touches.length !== 1) return;
+    touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+  }, { passive: true });
+  stage.addEventListener('touchend', function (event) {
+    if (!touchStart || !event.changedTouches.length) return;
+    var dx = event.changedTouches[0].clientX - touchStart.x;
+    var dy = event.changedTouches[0].clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    if (dx < 0) next(); else prev();
+  }, { passive: true });
 
   document.addEventListener('keydown', function (e) {
     if (root.hidden) { return; }

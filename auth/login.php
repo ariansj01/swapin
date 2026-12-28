@@ -10,8 +10,10 @@ $error         = (string) ($_SESSION['auth_error'] ?? '');
 $googleClientId = google_client_id();
 $redir         = safe_redirect_path(clean($_GET['redirect'] ?? ''));
 $step          = $_GET['step'] ?? 'phone';
-$phone         = $_GET['phone'] ?? '';
+$phone         = $_SESSION['otp_phone_raw'] ?? '';
 $cooldownSecs  = 0;
+$rememberEnabled = device_enabled();
+$rememberChoice = $step === 'otp' && !empty($_SESSION['remember_choice']);
 
 unset($_SESSION['auth_error']);
 
@@ -24,7 +26,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify_or_fail();
     $action = clean($_POST['action'] ?? '');
 
-    if ($action === 'send_otp') {
+    if ($action === 'resume_device') {
+        rate_limit_ip_or_fail('resume_device', 10, 900);
+        if (!device_request_allowed()) {
+            http_response_code(403);
+            exit('برای ادامه از دکمه ورود استفاده کنید.');
+        }
+        try {
+            if (device_resume()) {
+                header('Location: '.APP_URL.'/my', true, 303);
+                exit;
+            }
+        } catch (Throwable) {
+            error_log('remember_device_resume_failed');
+        }
+        $error = 'برای ادامه دوباره با کد تأیید یا گوگل وارد شوید.';
+    } elseif ($action === 'send_otp') {
         // محدودیت کلی: ۳ درخواست در ۱۰ دقیقه برای هر IP
         $overallStatus = rate_limit_ip_status('otp_request', MAX_OTP_REQUESTS, OTP_BAN_SECONDS);
         if (!$overallStatus['allowed']) {
@@ -56,15 +73,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     );
                     
                     // در پروداکشن، کد OTP هرگز در لاگ ثبت نمی‌شود (جلوگیری از افشای کد)
-                    $otpLogContext = ['phone' => sms_mask_phone($phoneIntl)];
-                    if (!app_is_production()) {
-                        $otpLogContext['code'] = $code;
-                    }
-                    swapin_debug_log('otp-code-generated', $otpLogContext);
+                    swapin_debug_log('otp-code-generated', ['phone' => sms_mask_phone($phoneIntl)]);
                     
                     $smsSent = send_otp_sms($phoneIntl, $code);
                     $_SESSION['otp_phone_raw'] = $phoneRaw;
                     $_SESSION['otp_phone_intl'] = $phoneIntl;
+                    $_SESSION['remember_choice'] = $rememberEnabled && ($_POST['remember_device'] ?? '') === '1';
                     $_SESSION['last_otp_send'] = time();
                     
                     if (!$smsSent) {
@@ -82,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                     
                     // Always go to OTP step, even if SMS failed (dev fallback)
-                    header('Location: ?step=otp&phone=' . urlencode($phoneRaw) . ($redir ? '&redirect=' . urlencode($redir) : '')); exit;
+                    header('Location: ?step=otp' . ($redir ? '&redirect=' . urlencode($redir) : '')); exit;
                 }
             }
         }
@@ -95,24 +109,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             header('Location: ?step=phone'); exit;
         }
         
-        // Deep debug log - list ALL OTP codes for this phone to check DB state
-        $allRows = DB::fetchAll('SELECT * FROM otp_codes WHERE phone = ? ORDER BY created_at DESC', [$phoneIntl]);
-        swapin_debug_log('otp-verify-all-rows', [
-            'phone_from_session' => $phoneIntl,
-            'masked_phone' => sms_mask_phone($phoneIntl),
-            'all_rows_count' => count($allRows),
-            'all_rows' => array_map(function($r) {
-                return [
-                    'id' => $r['id'],
-                    'phone_db' => $r['phone'],
-                    'used' => $r['used'],
-                    'expires_at' => $r['expires_at'],
-                    'expired' => strtotime($r['expires_at']) <= time(),
-                    'created_at' => $r['created_at'],
-                ];
-            }, $allRows)
-        ]);
-        
         $row = DB::fetch(
             'SELECT * FROM otp_codes WHERE phone = ? AND used = 0 AND expires_at > NOW() ORDER BY created_at DESC LIMIT 1',
             [$phoneIntl]
@@ -122,7 +118,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             swapin_debug_log('otp-verify-success', [
                 'phone' => sms_mask_phone($phoneIntl),
             ]);
-            DB::query('UPDATE otp_codes SET used = 1 WHERE id = ?', [$row['id']]);
+            if (DB::query('UPDATE otp_codes SET used = 1 WHERE id = ? AND used = 0 AND expires_at > NOW()', [$row['id']])->rowCount() !== 1) {
+                $_SESSION['auth_error'] = 'کد نامعتبر یا منقضی شده است.';
+                header('Location: ?step=phone', true, 303);
+                exit;
+            }
             
             $user = DB::fetch('SELECT id, name, city, phone_verified_at, is_active FROM users WHERE phone = ? LIMIT 1', [$phoneIntl]);
             if ($user && (int)$user['is_active'] !== 1) {
@@ -138,6 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 $_SESSION['auth_via_phone_otp'] = true;
                 login_user((int)$user['id'], ($_POST['link_current_session'] ?? '') === '1');
+                device_after_login((int)$user['id'], $rememberChoice && ($_POST['remember_device'] ?? '') === '1');
                 unset($_SESSION['otp_phone_raw'], $_SESSION['otp_phone_intl'], $_SESSION['last_otp_send']);
                 $dest = $redir ? APP_URL . $redir : APP_URL . '/';
                 if (!user_profile_is_complete($user)) {
@@ -148,6 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $uid = register_phone_user($phoneIntl);
                 $_SESSION['auth_via_phone_otp'] = true;
                 login_user($uid, ($_POST['link_current_session'] ?? '') === '1');
+                device_after_login($uid, $rememberChoice && ($_POST['remember_device'] ?? '') === '1');
                 notify_profile_completion($uid);
                 unset($_SESSION['otp_phone_raw'], $_SESSION['otp_phone_intl'], $_SESSION['last_otp_send']);
                 $dest = APP_URL . '/auth/complete-name' . ($redir ? '?redirect=' . urlencode($redir) : '');
@@ -158,7 +160,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'phone' => sms_mask_phone($phoneIntl),
                 'has_active_row' => (bool) $row,
                 'code_length' => strlen($code),
-                'code_entered' => $code,
             ]);
             $error = 'کد نامعتبر یا منقضی شده است. لطفاً دوباره تلاش کنید.';
         }
@@ -172,15 +173,15 @@ render_head('ورود / ثبت‌نام | سواَپین', 'ورود یا ثبت
 render_navbar(null);
 ?>
 
-<div style="min-height:calc(100vh - 130px);display:flex;align-items:center;padding:var(--sp-8) 0">
-  <div class="container-sm" style="width: 80vh;">
-    <div class="card" style="max-width:440px;margin:0 auto;min-height:520px;">
-        <div class="card-body" style="padding:var(--sp-8); display:flex; flex-direction:column; min-height:520px;">
+<main class="auth-login-page">
+  <div class="container-sm auth-login-container">
+    <div class="card auth-login-card">
+        <div class="card-body auth-login-card__body">
 
-          <div class="text-center mb-8">
-            <img src="<?= LOGO_URL ?>" alt="<?= APP_NAME ?>" class="brand-logo" style="height:56px;margin:0 auto var(--sp-4)">
+          <div class="text-center auth-login-heading">
+            <img src="<?= LOGO_URL ?>" alt="<?= APP_NAME ?>" class="brand-logo auth-login-logo">
             <h2>ورود / ثبت‌نام</h2>
-            <p style="color:var(--text-muted);margin-top:var(--sp-2)">
+            <p class="auth-login-description">
               <?php if ($step === 'phone'): ?>
               شماره تلفن خود را وارد کنید
               <?php else: ?>
@@ -190,7 +191,7 @@ render_navbar(null);
           </div>
 
           <?php if ($error): ?>
-          <div class="alert alert-danger mb-6">
+          <div class="alert alert-danger mb-6" role="alert">
             <i class="bi bi-exclamation-circle"></i> 
             <?php if (strpos($error, 'کد تأیید شما:') !== false): ?>
             <!-- Allow HTML for dev OTP display message -->
@@ -201,21 +202,35 @@ render_navbar(null);
           </div>
           <?php endif; ?>
 
-          <div style="flex-grow:1; display:flex; flex-direction:column; justify-content:flex-start;">
+          <div class="auth-login-content">
           <?php if ($step === 'phone'): ?>
           <!-- Phone Entry -->
+          <?php if ($rememberEnabled && device_present() && empty($_SESSION['remembered_uid']) && !isset($_GET['reauth'])): ?>
+          <form method="post" class="device-resume">
+            <?= csrf_field() ?>
+            <button type="submit" class="btn btn-primary w-100" name="action" value="resume_device">ادامه روی این دستگاه</button>
+          </form>
+          <?php elseif (!empty($_SESSION['remembered_uid'])): ?>
+          <p role="status">برای دسترسی کامل، دوباره وارد شوید.</p>
+          <?php endif; ?>
           <form method="POST" id="phoneForm">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="send_otp">
             <div class="form-group">
               <label class="form-label" for="login-phone">شماره تلفن</label>
               <input type="tel" id="login-phone" class="form-control login-input-tall" name="phone" placeholder="09123456789"
-                     autocomplete="tel" inputmode="numeric" maxlength="11" pattern="09[0-9]{9}" required autofocus
+                     autocomplete="tel" inputmode="numeric" maxlength="11" pattern="09[0-9]{9}" required
+                     <?= $rememberEnabled && device_present() ? '' : 'autofocus' ?>
                      value="<?= isset($_POST['phone']) ? h($_POST['phone']) : '' ?>"
-                     style="font-size: 1rem;"
                      >
             </div>
             <button type="submit" class="btn btn-primary w-100 btn-lg" id="sendBtn">ارسال کد</button>
+            <?php if ($rememberEnabled): ?>
+            <label class="device-choice">
+              <input id="rememberDevice" type="checkbox" name="remember_device" value="1" autocomplete="off">
+              <span>مرا در این دستگاه به خاطر بسپار</span>
+            </label>
+            <?php endif; ?>
           </form>
 
           <?php if ($googleClientId !== ''): ?>
@@ -231,9 +246,10 @@ render_navbar(null);
             <input type="hidden" name="redirect" value="<?= h($redir) ?>">
             <?php endif; ?>
             <input type="hidden" name="credential" id="googleCredentialInput" value="">
+            <input type="hidden" name="remember_device" value="0">
           </form>
 
-          <button type="button" class="btn btn-lg w-100" id="googleSigninTrigger" style="display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid var(--border);color:var(--text);">
+          <button type="button" class="btn btn-lg w-100 auth-login-google" id="googleSigninTrigger">
             <svg class="google-logo" width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false" style="flex-shrink:0">
               <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
               <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -250,10 +266,13 @@ render_navbar(null);
           <form method="POST" id="otpForm">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="verify_otp">
+            <?php if ($rememberChoice): ?>
+            <input type="hidden" name="remember_device" value="1">
+            <?php endif; ?>
             <input type="hidden" name="code" value="">
             <div class="form-group">
-              <label class="form-label">کد تأیید</label>
-              <div class="otp-group" data-target="code" data-mode="digits" id="loginOtpGroup">
+              <label class="form-label" id="login-otp-label">کد تأیید</label>
+              <div class="otp-group" data-target="code" data-mode="digits" id="loginOtpGroup" role="group" aria-labelledby="login-otp-label">
                 <?php for ($i = 0; $i < 6; $i++): ?>
                   <input
                     type="text"
@@ -283,7 +302,7 @@ render_navbar(null);
       </div>
     </div>
   </div>
-</div>
+</main>
 
 <?php if ($googleClientId !== '' && $step === 'phone'): ?>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -328,6 +347,51 @@ render_navbar(null);
     const phoneInput = document.querySelector('input[name="phone"]');
     const otpGroup = document.getElementById('loginOtpGroup');
 
+    // Login viewport: some keyboards resize both viewports, others only the visual one.
+    let loginFrame = 0;
+    function syncLoginKeyboard() {
+        cancelAnimationFrame(loginFrame);
+        loginFrame = requestAnimationFrame(positionLoginControls);
+    }
+    function positionLoginControls() {
+        const viewport = window.visualViewport;
+        const active = document.activeElement;
+        const form = active?.closest('#phoneForm, #otpForm');
+        const mobile = matchMedia('(max-width: 991px)').matches;
+        const height = viewport?.height ?? innerHeight;
+        const offset = viewport?.offsetTop ?? 0;
+        const editing = mobile && form && active.matches('input:not([type="hidden"])');
+        const keyboard = editing && (innerHeight - height > 120 || height < 510);
+        document.body.classList.toggle('auth-login-keyboard-open', !!keyboard);
+        // A tall layout viewport may otherwise have no scroll range above the keyboard.
+        const page = document.querySelector('.auth-login-page');
+        page.style.paddingBottom = keyboard ? Math.max(0, innerHeight - height) + 'px' : '';
+        if (!editing || viewport?.scale > 1) return;
+
+        const field = (otpGroup || phoneInput).getBoundingClientRect();
+        const label = form.querySelector('.form-label').getBoundingClientRect();
+        const submit = form.querySelector('button[type="submit"]').getBoundingClientRect();
+        const top = Math.max(offset, document.querySelector('.navbar-top')?.getBoundingClientRect().bottom || 0) + 8;
+        let bottom = offset + height - 10;
+        for (const element of document.querySelectorAll('.mobile-bottom-nav, #support-widget-toggle')) {
+            if (getComputedStyle(element).visibility === 'visible' && element.getClientRects().length) {
+                bottom = Math.min(bottom, element.getBoundingClientRect().top - 10);
+            }
+        }
+        const secondary = document.querySelector('#googleSigninTrigger, #resendArea')?.getBoundingClientRect();
+        const start = submit.bottom - label.top <= bottom - top ? label.top : field.top;
+        const end = secondary && secondary.bottom - start <= bottom - top ? secondary.bottom : submit.bottom;
+        const delta = Math.min(start - top, Math.max(0, end - bottom));
+        if (Math.abs(delta) > 1) window.scrollBy({top: delta, behavior: 'instant'});
+    }
+    document.addEventListener('focusin', syncLoginKeyboard);
+    document.addEventListener('focusout', () => setTimeout(syncLoginKeyboard, 80));
+    window.addEventListener('resize', syncLoginKeyboard);
+    window.addEventListener('pageshow', syncLoginKeyboard);
+    window.visualViewport?.addEventListener('resize', syncLoginKeyboard);
+    document.fonts.ready.then(syncLoginKeyboard);
+    syncLoginKeyboard();
+
     if (phoneInput) {
         phoneInput.addEventListener('input', function () {
             this.value = normalizeDigits(this.value).replace(/\D+/g, '').slice(0, 11);
@@ -339,7 +403,8 @@ render_navbar(null);
         if (!errorBox) {
             errorBox = document.createElement('div');
             errorBox.className = 'alert alert-danger mb-6';
-            const target = document.querySelector('.text-center.mb-8');
+            errorBox.setAttribute('role', 'alert');
+            const target = document.querySelector('.auth-login-heading');
             if (target && target.parentNode) {
                 target.insertAdjacentElement('afterend', errorBox);
             }
@@ -371,6 +436,7 @@ render_navbar(null);
         }
 
         credentialInput.value = response.credential;
+        googleForm.elements.remember_device.value = document.getElementById('rememberDevice')?.checked ? '1' : '0';
         googleForm.submit();
     }
 

@@ -6,6 +6,7 @@ function render_admin_head(string $title = ''): void {
     $url  = APP_URL;
     $csrf = h(csrf_token());
     $adminCssV = filemtime(__DIR__ . '/../src/css/admin.css');
+    $mainCssV = filemtime(__DIR__ . '/../src/css/main.css');
     echo <<<HTML
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -17,7 +18,7 @@ function render_admin_head(string $title = ''): void {
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="{$url}/src/css/fonts.css">
 <link rel="stylesheet" href="{$url}/src/vendor/bootstrap-icons/bootstrap-icons.css">
-<link rel="stylesheet" href="{$url}/src/css/main.css">
+<link rel="stylesheet" href="{$url}/src/css/main.css?v={$mainCssV}">
 <link rel="stylesheet" href="{$url}/src/css/admin.css?v={$adminCssV}">
 </head>
 <body class="admin-body">

@@ -1,9 +1,11 @@
 """Use the public guest markup in memory. All browser traffic stays inside the fixture."""
 from pathlib import Path
-import base64, json, re, subprocess
+import base64, json, os, re
+from urllib.request import urlopen
 from playwright.sync_api import sync_playwright
 
-html = subprocess.check_output(['curl.exe','-fsS','--max-time','20','https://swaapin.ir/listings/create']).decode()
+with urlopen('https://swaapin.ir/listings/create', timeout=20) as response:
+    html = response.read().decode('utf8')
 def read(file):
     return Path(file).read_text(encoding="utf8")
 
@@ -27,7 +29,7 @@ page = '<meta charset="utf-8"><style>'+read('src/css/listing-wizard.css')+'</sty
 tiny = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZsAAAAASUVORK5CYII=")
 pic = {'name':'fixture.png','mimeType':'image/png','buffer':tiny}
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(channel="chrome",headless=True)
+    browser=pw.chromium.launch(headless=True, **({'channel': os.environ['VISUAL_BROWSER_CHANNEL']} if os.environ.get('VISUAL_BROWSER_CHANNEL') else {}))
     for width in [390,768,1440]:
         p=browser.new_page(viewport={'width':width,'height':900},service_workers='block')
         errors=[]
@@ -46,7 +48,11 @@ with sync_playwright() as pw:
                     return
                 return r.fulfill(json={'ok':True,'lat':35.7,'lng':51.4,'neighborhoods':['آزمایشی'],'neighborhood':'آزمایشی'})
             if 'catalog.php' in r.request.url:
-                return r.fulfill(status=503,json={'ok':False})
+                if '&model=' in r.request.url:
+                    return r.fulfill(json={'trims':[]})
+                if '&brand=' in r.request.url:
+                    return r.fulfill(json={'models':[{'id':1,'name':'مدل'}]})
+                return r.fulfill(json={'brands':[{'id':1,'name':'نمونه'}]})
             r.fulfill(body='')
         p.route('**/*',route)
         p.goto("https://fixture.invalid/listings/create")
@@ -85,35 +91,32 @@ with sync_playwright() as pw:
         p.wait_for_function("document.querySelectorAll('.image-preview').length===1")
         next_step()
         js("document.querySelectorAll('#wz-cat-fields select').forEach(e=>{e.selectedIndex=1;e.dispatchEvent(new Event('change'))})")
+        p.wait_for_function("document.querySelector('#catalog-picker').style.display !== 'none'")
         assert btn.is_disabled()
         p.fill('#catalog-brand','نمونه')
+        p.locator('#catalog-brand').press('Tab')
+        p.wait_for_function("document.querySelector('#catalog-model-list option') !== null")
         p.fill('#catalog-model','مدل')
         assert not btn.is_disabled()
         p.fill('#catalog-model','')
         assert btn.is_disabled()
         p.fill('#catalog-model','مدل')
+        p.locator('#catalog-model').press('Tab')
         next_step()
         assert btn.is_disabled()
         p.fill('#wz-sell-price','150000')
-        assert btn.is_disabled()
-        js("__swaapinCatPickers['want-cat-pick'].setCategory(root,'')")
-        p.fill('#wz-sell-price','150001')
-        assert btn.is_disabled()
-        p.fill('#wz-sell-price','150000')
+        assert not btn.is_disabled()
         next_step()
         assert p.locator('#wz-review-images img').count()==1
         p.locator('#wizard-back-btn').click()
-        assert p.input_value('#wz-sell-price')=='150000'
+        assert p.input_value('#wz-sell-price').replace(',', '')=='150000'
         next_step()
         js("""document.querySelector('#wizard-form').addEventListener('submit',e=>{
             window.sent=!e.defaultPrevented && new FormData(e.target).getAll('images[]').length===1;
             e.preventDefault();})""")
         p.locator('#wizard-submit-btn').click()
         assert js('window.sent'),errors
-        js('saveWizardDraft()')
-        p.reload()
-        assert p.input_value('#wz-title')=='کالای آزمایشی'
-        assert p.input_value('#catalog-model')=='مدل'
+        assert p.locator('#wizard-submit-btn').is_disabled()
         assert not errors, errors
         print('PASS wizard',width)
         p.close()

@@ -151,10 +151,10 @@
         <?php
         $timeChipList = [
           ['value' => '',    'label' => 'همه'],
-          ['value' => '1d',  'label' => 'اروزه'],
+          ['value' => '1d',  'label' => 'امروز'],
           ['value' => '3h',  'label' => '۳ساعته'],
           ['value' => '12h', 'label' => '۱۲ساعته'],
-          ['value' => '1w',  'label' => 'اهفته'],
+          ['value' => '1w',  'label' => 'یک هفته'],
           ['value' => '3d',  'label' => '۳روزه'],
         ];
         foreach ($timeChipList as $tc):

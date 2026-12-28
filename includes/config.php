@@ -145,6 +145,7 @@ define('DB_CHAR', 'utf8mb4');
 unset($_swapinDbHost, $_swapinDbName, $_swapinDbUser, $_swapinDbPass);
 
 require_once __DIR__ . '/security.php';
+require_once __DIR__ . '/remember_device.php';
 require_once __DIR__ . '/page_cache.php';
 send_security_headers();
 
@@ -1750,6 +1751,10 @@ class DB {
     }
 }
 
+if (session_status() === PHP_SESSION_ACTIVE && PHP_SAPI !== 'cli') {
+    device_guard();
+}
+
 function db_table_columns(string $table): array {
     static $cache = [];
     $table = preg_replace('/[^a-z0-9_]/', '', $table);
@@ -2158,10 +2163,11 @@ function get_site_stats(): array {
 // Auth helpers
 // ══════════════════════════════════════════════════════════════════════════════
 function auth_user(): ?array {
-    if (empty($_SESSION['user_id'])) return null;
+    $uid = $_SESSION['user_id'] ?? (defined('DEVICE_READ_UID') ? DEVICE_READ_UID : null);
+    if (!$uid) return null;
     static $cached = null;
     if ($cached !== null) return $cached;
-    $cached = DB::fetch('SELECT * FROM users WHERE id = ? AND is_active = 1', [$_SESSION['user_id']]);
+    $cached = DB::fetch('SELECT * FROM users WHERE id = ? AND is_active = 1', [$uid]);
     return $cached;
 }
 
@@ -2198,11 +2204,16 @@ function require_complete_profile(array $user, ?string $redirectBack = null): vo
 }
 
 function login_user(int $uid, bool $linkCurrentSession = false): void {
+    if (isset($_SESSION['device_family']) || isset($_COOKIE['__Host-swaapin-device'])) {
+        device_forget();
+    }
     $wasAnonymous = empty($_SESSION['user_id']);
     $preauthSessionKey = $linkCurrentSession && $wasAnonymous
         && session_status() === PHP_SESSION_ACTIVE && session_id() !== ''
         ? hash('sha256', session_id()) : null;
-    session_regenerate_id(true);
+    if (!session_regenerate_id(true)) {
+        throw new RuntimeException('Session initialization failed');
+    }
     $_SESSION['user_id'] = $uid;
     DB::query('UPDATE users SET last_seen = NOW() WHERE id = ?', [$uid]);
     require_once __DIR__ . '/behavior.php';
@@ -2235,6 +2246,9 @@ function login_user(int $uid, bool $linkCurrentSession = false): void {
 }
 
 function logout_user(): void {
+    if (isset($_SESSION['device_family']) || isset($_COOKIE['__Host-swaapin-device'])) {
+        device_forget();
+    }
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
         $p = session_get_cookie_params();
