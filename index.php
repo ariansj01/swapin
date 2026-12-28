@@ -959,9 +959,6 @@ render_navbar($user);
           </a>
         </div>
         <p class="home-ai__desc-link-row">
-          <a href="<?= APP_URL ?>/valuation">
-            <i class="bi bi-tag-fill"></i> ارزش تقریبی کالا و قیمت‌گذاری هوشمند کالا را رایگان ببین
-          </a>
         </p>
       </div>
     </div>
