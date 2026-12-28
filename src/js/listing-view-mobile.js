@@ -487,8 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const focusable = () => [...active.querySelectorAll('button,a[href],input,select,textarea,[tabindex]')]
     .filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
   document.addEventListener('click', e => {
-    if (!active) trigger = e.target.closest('#mobile-drawer') && e.target.closest('#mobile-search-link')
-      ? document.getElementById('nav-hamburger') : e.target.closest('button,a,[tabindex]');
+    if (!active) trigger = e.target.closest('button,a,[tabindex]');
   }, true);
   function refresh() {
     const next = document.querySelector('#trade-note.is-open') ||
@@ -496,7 +495,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (next === active) return;
     blocked.forEach(node => node.inert = false);
     blocked.clear();
-    if (!active) origin = trigger || document.activeElement;
+    if (!active) {
+      // The drawer closes via a nested click before search opens. Its close
+      // button is now inert, so restore to the visible menu launcher instead.
+      origin = next?.id === 'search-modal' && trigger?.closest('#mobile-drawer')
+        ? document.getElementById('nav-hamburger') : trigger || document.activeElement;
+    }
     active = next;
     html.classList.toggle('lv-locked', !!active);
     if (!active) {
@@ -514,7 +518,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (!active.contains(document.activeElement)) {
       const first = active.querySelector("#search-modal-input") || focusable().find(el => !el.className.includes('backdrop'));
-      (first || focusable()[0])?.focus({preventScroll:true});
+      const target = first || focusable()[0];
+      target?.focus({preventScroll:true});
+      if (target && !next.contains(document.activeElement)) {
+        requestAnimationFrame(() => {
+          if (active === next && !next.contains(document.activeElement)) target.focus({preventScroll:true});
+        });
+      }
     }
   }
   new MutationObserver(refresh).observe(document.body, {

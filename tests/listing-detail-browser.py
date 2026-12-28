@@ -152,7 +152,7 @@ def run(page):
     width=390
     page.set_viewport_size(dict(width=width,height=740))
     load('member')
-    page.add_style_tag(content='*{transition:none!important;animation:none!important}')
+    page.add_style_tag(content='*:not(.pwa-install-banner,.pwa-notify-hint){transition:none!important;animation:none!important}')
     assert not check(page),check(page)
     assert page.locator('.lv-mobile [data-nearby-empty]').is_visible()
     assert 'یافت نشد' in page.locator('.lv-mobile [data-nearby-empty]').inner_text()
@@ -172,16 +172,43 @@ def run(page):
         style.evaluate('e=>e.remove()')
     page.wait_for_timeout(120)
     assert not check(page)
+    # Sample actual entry keyframes, including the first frame after a prompt swap.
+    # A short animation can still translate the box with reduced motion enabled.
+    def check_prompt_frames(selector):
+        gaps = page.locator(selector).evaluate("""el => {
+            const bottom = s => document.querySelector(s).getBoundingClientRect().bottom;
+            const top = s => document.querySelector(s).getBoundingClientRect().top;
+            const animations = el.getAnimations().filter(a => a.effect.target === el);
+            if (!animations.length) throw Error('Expected the prompt entry animation');
+            const samples = [0, .1, .5, 1].map(f => {
+                for (const a of animations) {
+                    a.pause();
+                    a.currentTime = a.effect.getTiming().duration * f;
+                }
+                const r = el.getBoundingClientRect();
+                return [r.top - bottom('.support-widget__toggle'), top('.lv-bottom-bar') - r.bottom];
+            });
+            animations.forEach(a => a.finish());
+            return samples;
+        }""")
+        assert all(min(pair) >= 12 for pair in gaps), (selector, gaps)
+
+    page.emulate_media(reduced_motion='no-preference')
+    pause = page.add_style_tag(content='.pwa-install-banner,.pwa-notify-hint{animation-play-state:paused}')
     page.evaluate("""() => {
       document.body.insertAdjacentHTML('beforeend','<div class="pwa-install-banner" style="height:84px">نصب</div><div class="pwa-notify-hint">اعلان</div>');
     }""")
     page.wait_for_timeout(220)
-    assert not check(page),check(page)
     assert page.locator('.pwa-notify-hint').is_hidden()
+    check_prompt_frames('.pwa-install-banner')
+    assert not check(page),check(page)
     shot('banner')
     page.evaluate("document.querySelector('.pwa-install-banner').remove()")
     page.wait_for_timeout(180)
     assert page.locator('.pwa-notify-hint').is_visible()
+    check_prompt_frames('.pwa-notify-hint')
+    pause.evaluate('el=>el.remove()')
+    page.emulate_media(reduced_motion='reduce')
     page.evaluate("document.querySelector('.pwa-notify-hint').remove()")
     assert page.locator('.lv-related .lc-title a').first.get_attribute('href')=='/item/5'
     badges=page.locator('.lv-related .lc-badges-row').first
@@ -192,17 +219,20 @@ def run(page):
     assert page.url==origin+'/member'
     page.locator('.lv-gallery [data-save-toggle]').click()
     page.wait_for_function("document.querySelector('.lv-action-row [data-save-toggle]').dataset.saveToggle==='true'")
-    page.evaluate('''() => {
-      const t=document.createElement('button'); t.id='search-modal-trigger-test';
-      t.onclick=()=>openModal('search-modal'); document.body.append(t);
-      t.insertAdjacentHTML('afterend','<div id="search-modal" class="modal-overlay"><div class="modal"><input id="search-modal-input"><button id="search-modal-close">×</button></div></div>');
-      document.querySelector('#search-modal-close').onclick=()=>closeModal('search-modal');
-      t.click();
-    }''')
-    for _ in range(6):
-        page.keyboard.press('Tab')
-        assert page.evaluate("!!document.activeElement.closest('#search-modal')")
-    page.keyboard.press('Escape')
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    # Opening search closes the drawer through a second, nested click.
+    for close in ['Escape', 'button']:
+        page.locator('#nav-hamburger').click()
+        page.locator('#mobile-search-link').click()
+        page.wait_for_function("document.activeElement.id === 'search-modal-input'", timeout=1000)
+        for key in ['Tab']*6 + ['Shift+Tab']*4:
+            page.keyboard.press(key)
+            assert page.evaluate("!!document.activeElement.closest('#search-modal')")
+        if close == 'Escape':
+            page.keyboard.press('Escape')
+        else:
+            page.locator('#search-modal-close').click()
+        assert page.evaluate("document.activeElement.id==='nav-hamburger' && !document.querySelector('#search-modal.show')")
     for w in [1024,390]:
         page.set_viewport_size(dict(width=w,height=740))
         page.wait_for_timeout(250)

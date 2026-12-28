@@ -7965,12 +7965,13 @@ html body .categories-dropdown {
   background: #fff;
   border-top: 1px solid var(--border);
   box-shadow: 0 -6px 24px rgba(7,26,51,.08);
-  animation: pwaBannerUp .3s ease;
+  animation: pwaBannerFade .3s ease;
 }
 
-@keyframes pwaBannerUp {
-  from { transform: translateY(-8px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+/* Keep the measured gap to support and bottom actions throughout entry. */
+@keyframes pwaBannerFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (min-width: 769px) {
@@ -8038,7 +8039,7 @@ html body .categories-dropdown {
   background: #fff;
   border-top: 1px solid var(--border);
   box-shadow: 0 -6px 24px rgba(7,26,51,.08);
-  animation: pwaBannerUp .3s ease;
+  animation: pwaBannerFade .3s ease;
 }
 
 @media (min-width: 769px) {
