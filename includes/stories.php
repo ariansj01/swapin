@@ -304,6 +304,14 @@ body.sw-story-open { overflow: hidden; }
     el.addEventListener('click', close);
   });
 
+  Array.prototype.forEach.call(root.querySelectorAll('[data-story-next]'), function (el) {
+    el.addEventListener('click', function (e) { e.stopPropagation(); next(); });
+  });
+
+  Array.prototype.forEach.call(root.querySelectorAll('[data-story-prev]'), function (el) {
+    el.addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+  });
+
   stage.addEventListener('touchstart', function (event) {
     if (event.touches.length !== 1) return;
     touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
