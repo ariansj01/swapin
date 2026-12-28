@@ -32,7 +32,7 @@ function worker(entry) {
     fetch: async (req, options) => {
       calls.push({ url: key(req), cache: options?.cache || '' });
       if (!online) throw new Error('offline');
-      return { status: 200, value: 'fresh', clone() { return this; } };
+      return { status: 200, value: 'fresh', headers: new Headers(), clone() { return this; } };
     },
   };
   vm.runInNewContext(fs.readFileSync('sw-core.js', 'utf8'), context);
@@ -61,10 +61,15 @@ async function main() {
     w.offline();
     assert.equal((await w.dispatch(css)).value, 'fresh', `${entry}: updated offline CSS fallback`);
 
-    for (const path of ['/api/v1/user', '/meta/base/api/dashboard/1', '/trades', '/orders/1']) {
+    for (const path of ['/api/v1/user', '/meta/base/api/dashboard/1', '/trades', '/orders/1',
+      '/auth/login', '/my', '/my.php', '/listings/offers', '/listings/saved.php', '/profile', '/chat']) {
       assert.equal(await w.dispatch(w.request(path, 'navigate')), undefined,
         `${entry}: private route must bypass the service worker: ${path}`);
     }
+    const legacy = w.request('/', 'navigate');
+    w.cache.set(legacy.url, {status:200, headers:new Headers({'Cache-Control':'private, no-store'})});
+    w.cache.set('/offline.html', {value:'offline'});
+    assert.equal((await w.dispatch(legacy)).value, 'offline', 'do not replay a private page after logout');
     assert.equal(w.self.SwaapinSWCore.isAdminRoute(new URL('https://swaapin.ir/iran/electronics')), false);
   }
 

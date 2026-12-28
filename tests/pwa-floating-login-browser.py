@@ -19,6 +19,60 @@ WIDTHS = ((320, 568), (360, 740), (375, 812), (390, 844), (414, 896),
           (430, 932), (768, 1024), (900, 700), (1024, 768), (1440, 900))
 pages = {}
 
+def check_login_touches(page, width, height, stage):
+    field = page.locator('#login-phone, .otp-group__digit').first
+    field.focus()
+    page.evaluate("""() => {
+      window.testLoginTaps = 0;
+      document.addEventListener('click', event => {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (event.target.closest('#sendBtn, #otpForm button[type=submit]')) window.testLoginTaps++;
+      }, true);
+    }""")
+    assert page.evaluate('!SwaapinPWA.showNotifyHint() && !SwaapinPWA.canShowInstallBanner()')
+    for count, short in enumerate((568, 640, 740, 325, 400, 442), 1):
+        page.set_viewport_size({'width':width, 'height':short})
+        field.focus()
+        page.wait_for_function("""() => document.body.classList.contains('auth-login-keyboard-open')
+          === (innerHeight < 510)""")
+        page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
+        page.wait_for_function("""() => {
+          const button = document.querySelector('#sendBtn,#otpForm button[type=submit]');
+          const b = button.getBoundingClientRect();
+          const f = document.querySelector('#login-phone,.otp-group').getBoundingClientRect();
+          return f.top >= document.querySelector('.navbar-top').getBoundingClientRect().bottom &&
+            b.bottom <= innerHeight && b.top >= f.bottom &&
+            [b.left+12, b.x+b.width/2, b.right-12].every(x =>
+              [b.top+9, b.y+b.height/2, b.bottom-9].every(y => button.contains(document.elementFromPoint(x,y))));
+        }""", timeout=3500)
+        if width == 390 and short == 400:
+            page.screenshot(path=str(OUT/f'login-{stage}-compact.png'))
+        box = page.locator('#sendBtn, #otpForm button[type=submit]').bounding_box()
+        page.touchscreen.tap(box['x'] + box['width']/2, box['y'] + box['height']/2)
+        page.wait_for_function('count => window.testLoginTaps === count', arg=count, timeout=1500)
+    page.set_viewport_size({'width':width, 'height':height})
+    field.focus()
+    # A mobile keyboard may shrink visualViewport without resizing the layout.
+    page.evaluate("""() => {
+      Object.defineProperty(visualViewport,'height',{configurable:true,value:310});
+      visualViewport.dispatchEvent(new Event('resize'));
+    }""")
+    page.wait_for_function("""() => {
+        const btn = document.querySelector('#sendBtn,#otpForm button[type=submit]');
+        const b = btn.getBoundingClientRect();
+        const f = document.querySelector('#login-phone,.otp-group').getBoundingClientRect();
+        return document.body.classList.contains('auth-login-keyboard-open') &&
+          f.top >= document.querySelector('.navbar-top').getBoundingClientRect().bottom &&
+          b.bottom <= visualViewport.height &&
+          btn.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+    }""", timeout=3500)
+    page.evaluate("""() => {
+      delete visualViewport.height;
+      visualViewport.dispatchEvent(new Event('resize'));
+    }""")
+    page.wait_for_function("!document.body.classList.contains('auth-login-keyboard-open')")
+
 def browser_options():
     channel = os.environ.get('VISUAL_BROWSER_CHANNEL')
     return {'channel': channel} if channel else {}
@@ -88,7 +142,15 @@ with sync_playwright() as pw:
                 if key not in pages:
                     response = r.fetch(timeout=30000)
                     assert response.status == 200, (key, response.status)
-                    pages[key] = response.text()
+                    html = response.text()
+                    if path == '/auth/login':
+                        start = html.index('function syncLoginKeyboard()')
+                        end = html.index('if (phoneInput)', start)
+                        candidate = LOGIN[LOGIN.index('// Login viewport:'):LOGIN.index('if (phoneInput)')]
+                        if '// Login viewport:' in html:
+                            start = html.index('// Login viewport:')
+                        html = html[:start] + candidate + html[end:]
+                    pages[key] = html
                 return r.fulfill(status=200, body=pages[key], content_type='text/html; charset=utf-8')
             if '/src/css/main.css' in url:
                 hits['css'] += 1
@@ -152,6 +214,7 @@ with sync_playwright() as pw:
         if mobile:
             assert g['cta']['bottom'] <= g['nav']['top'] + 1, (width,g)
         if width == 390: page.screenshot(path=str(OUT/'login-phone-390.png'))
+        if width <= 430: check_login_touches(page, width, height, 'phone')
         page.goto(BASE + '/auth/login?step=otp', wait_until='domcontentloaded', timeout=45000)
         adapt_old_login(page)
         page.wait_for_timeout(250)
@@ -162,6 +225,7 @@ with sync_playwright() as pw:
         if mobile:
             assert g['cta']['bottom'] <= g['nav']['top'] + 1, (width,g)
         if width == 390: page.screenshot(path=str(OUT/'login-otp-390.png'))
+        if width <= 430: check_login_touches(page, width, height, 'otp')
         assert not errors, (width, errors)
         print(f'PASS floating controls and login phone/OTP at {width}px', flush=True)
         context.close()

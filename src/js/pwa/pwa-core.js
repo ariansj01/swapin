@@ -85,6 +85,7 @@
   }
 
   function canShowInstallBanner() {
+    if (document.querySelector('.auth-login-page')) return false;
     if (P.isStandalone()) return false;
     try {
       if (localStorage.getItem(STORAGE_KEYS.INSTALL_ACCEPTED) === '1') return false;
@@ -142,6 +143,7 @@
   }
 
   function shouldShowNotifyHint() {
+    if (document.querySelector('.auth-login-page')) return false;
     if (P.isStandalone()) return false;
     try {
       if (localStorage.getItem(STORAGE_KEYS.NOTIFY_HINT_SHOWN) === '1') return false;

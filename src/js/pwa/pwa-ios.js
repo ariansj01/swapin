@@ -85,6 +85,7 @@
   }
 
   function shouldShowIosAddHint() {
+    if (document.querySelector('.auth-login-page')) return false;
     if (P.isStandalone()) return false;
     if (!P.isSafari()) return false;
     try {

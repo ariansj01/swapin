@@ -2913,6 +2913,8 @@ function initOtpInputs() {
 
 /* ── Reset scroll position on page load/reload ────────────────────────── */
 function initScrollReset() {
+  // Login owns its scroll position so focus and keyboard adjustments survive pageshow.
+  if (document.querySelector('.auth-login-page')) return;
   if ('scrollRestoration' in window.history) {
     window.history.scrollRestoration = 'manual';
   }
