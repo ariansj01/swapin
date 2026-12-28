@@ -276,6 +276,9 @@ function admin_resolve_dispute(int $disputeId, string $status, string $note = ''
 
 function admin_toggle_user_active(int $userId, bool $active): void {
     DB::update('users', ['is_active' => $active ? 1 : 0], 'id = ? AND role != "admin"', [$userId]);
+    if (!$active && is_file(STORAGE_DIR.'/auth/remember.key')) {
+        DB::query('UPDATE remembered_devices SET revoked_at=UNIX_TIMESTAMP() WHERE user_id=? AND revoked_at IS NULL', [$userId]);
+    }
 }
 
 function admin_ensure_default_admin(): void {

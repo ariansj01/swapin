@@ -11,6 +11,7 @@ uploads/*
 !uploads/.gitkeep
 storage/rate_limit/*
 storage/private/*
+storage/auth/
 storage/sessions/*
 storage/page_cache/*
 storage/logs/*
@@ -60,6 +61,7 @@ includes/layout.php.*
 
 # Database backups
 *.sql
+!database/migrations/20261228_remember_device.sql
 *.sql.gz
 
 # نمونه‌آگهی‌های seed: تصاویر به‌صورت دستی منتقل می‌شوند (در گیت نگه‌داری نمی‌شوند)

@@ -3,6 +3,36 @@ require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/layout.php';
 
 $user = require_auth();
+$uid = (int)$user['id'];
+$devices = [];
+if (device_enabled()) {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['forget_device'])) {
+        csrf_verify_or_fail();
+        rate_limit_ip_or_fail('forget_device', 20, 900);
+        $family = (string)$_POST['forget_device'];
+        $current = $_SESSION['device_family'] ?? '';
+        if (defined('DEVICE_READ_UID') && $family !== $current) {
+            header('Location: '.APP_URL.'/auth/login?reauth=1&redirect=%2Fmy', true, 303);
+            exit;
+        }
+        if ($family === 'all') {
+            DB::query('UPDATE remembered_devices SET revoked_at=UNIX_TIMESTAMP()
+                       WHERE user_id=? AND revoked_at IS NULL', [$uid]);
+        } elseif (preg_match('/^[a-f0-9]{32}$/D', $family)) {
+            device_revoke($family,$uid);
+        }
+        if ($current !== '' && ($family === $current || $family === 'all')) {
+            logout_user();
+            header('Location: '.APP_URL.'/',true,303);
+            exit;
+        }
+        header('Location: '.APP_URL.'/my',true,303);
+        exit;
+    }
+    $devices = DB::fetchAll('SELECT family,issued_at FROM remembered_devices WHERE user_id=?
+        AND revoked_at IS NULL AND idle_end>UNIX_TIMESTAMP() AND absolute_end>UNIX_TIMESTAMP()
+        ORDER BY issued_at DESC LIMIT 5',[$uid]);
+}
 $isStore      = is_store_seller($user);
 $providerType = user_provider_type($user);
 $nav          = panel_nav_items($user);
@@ -114,6 +144,31 @@ $phone = (string)($user['phone'] ?? '');
     ?>
   </div>
 
+  <?php if ($devices): ?>
+    <details class="my-group">
+      <summary class="my-row">دستگاه‌های به خاطر سپرده‌شده</summary>
+      <form method="post" action="<?= APP_URL ?>/my">
+        <?= csrf_field() ?>
+        <?php foreach ($devices as $device): ?>
+          <?php $here = $device['family'] === ($_SESSION['device_family'] ?? ''); ?>
+          <div class="my-row">
+            <span class="my-row__body"><?= $here ? 'این دستگاه' : 'ورود در' ?>
+              <bdi><?= h(persian_digits(date('Y/m/d H:i', (int)$device['issued_at']))) ?></bdi>
+            </span>
+            <?php if (!$here && !defined('DEVICE_READ_UID')): ?>
+              <button type="submit" class="btn btn-outline" name="forget_device" value="<?= h($device['family']) ?>">لغو دسترسی</button>
+            <?php endif; ?>
+          </div>
+        <?php endforeach; ?>
+        <?php if (defined('DEVICE_READ_UID')): ?>
+          <a class="my-row" href="<?= APP_URL ?>/auth/login?reauth=1&amp;redirect=%2Fmy">ورود دوباره برای مدیریت دستگاه‌ها</a>
+        <?php else: ?>
+          <button type="submit" class="my-row my-row--danger" name="forget_device" value="all"
+                  onclick="return confirm('دسترسی همه دستگاه‌های به خاطر سپرده‌شده لغو شود؟')">لغو دسترسی همه دستگاه‌های ذخیره‌شده</button>
+        <?php endif; ?>
+      </form>
+    </details>
+  <?php endif; ?>
   <form method="POST" action="<?= APP_URL ?>/auth/logout" class="my-logout">
     <?= csrf_field() ?>
     <button type="submit" class="my-row my-row--danger">

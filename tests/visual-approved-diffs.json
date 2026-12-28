@@ -1,5 +1,5 @@
 {
-  "css_sha256": "fc66369a91feba91837c3d9666f4b2502ebe940172315e46feeb44be30ddd2c5",
+  "css_sha256": "ba6a0d683221644bb1e4ae0a45d1a923cdd47d26fffdb0d07bbd10b37830bc76",
   "fixture_sha256": "fdb2b65c933c51f179c13c640b093451cdcd39ae0319160f5a53722bd1ecd2ea",
   "approved_fixtures": [
     "listings-320",
@@ -80,5 +80,5 @@
     "navigation-430",
     "navigation-768"
   ],
-  "reason": "Reviewed listings-1440: the long amount and currency move together below the price label. All 22 login/OTP candidate screenshots match the previous release candidates byte for byte; the fixture still compares to legacy form markup. No other material change across 110 candidate images. The separate browser test checks badges against the hovered save control at 1377, 1440 and 1920px. No new fixture exemptions."
+  "reason": "All 110 candidate images in run 52277126361 match released run 52263334504 byte for byte. The 22 login/OTP comparisons retain the approved legacy markup difference. The opt-in is covered by the floating-login and real PHP browser tests. No new fixture exemptions."
 }
