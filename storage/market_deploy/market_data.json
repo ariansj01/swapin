@@ -80,7 +80,7 @@
                 "car_year": "2012"
             },
             "condition": null,
-            "want_in_return": "با خودروی هم‌ارزش یا یه پله بالاتر معاوضه می‌کنم.",
+            "want_in_return": "دنبال یه ماشین مناسب کار روزمره می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -143,7 +143,7 @@
                 "car_year": "۱۳۹۶ - ۲۰۱۷"
             },
             "condition": null,
-            "want_in_return": "خودرویی با کارکرد کمتر در همین حد می‌خوام.",
+            "want_in_return": "ترجیح می‌دم با یه خودروی هم‌رده معاوضه کنم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -208,7 +208,7 @@
                 "car_year": "2014"
             },
             "condition": null,
-            "want_in_return": "دنبال خودروی بی‌حادثه در همین رده می‌گردم.",
+            "want_in_return": "به دنبال معاوضه با یه ماشین اتوماتیک و تمیز هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -273,7 +273,7 @@
                 "car_year": "2013"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با خودروی اتوماتیک هستم.",
+            "want_in_return": "دنبال کیا یا یه گزینه‌ی هم‌رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -340,7 +340,7 @@
                 "car_year": "۱۳۹۶ - ۲۰۱۷"
             },
             "condition": null,
-            "want_in_return": "دنبال یه ماشین مناسب کار روزمره می‌گردم.",
+            "want_in_return": "دنبال خودرویی با کارکرد کمتر می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -459,7 +459,7 @@
                 "car_year": "2026"
             },
             "condition": null,
-            "want_in_return": "دنبال خودرویی با بدنه‌ی سالم و فنی بی‌مشکل هستم.",
+            "want_in_return": "به دنبال خودروی سالم در همین رده هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -595,7 +595,7 @@
                 "car_year": "۱۴۰۴ - ۲۰۲۵"
             },
             "condition": null,
-            "want_in_return": "با خودروی هم‌ارزش یا یه پله بالاتر معاوضه می‌کنم.",
+            "want_in_return": "دنبال خودروی هم‌رده می‌گردم؛ فرقی نمی‌کنه فقط فنی سالم باشه.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -667,7 +667,7 @@
                 "car_year": "۱۳۹۸ - ۲۰۱۹"
             },
             "condition": null,
-            "want_in_return": "به دنبال خودروی سالم در همین رده هستم.",
+            "want_in_return": "دنبال سواری هم‌رده یا یه پله بالاتر هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -727,7 +727,7 @@
                 "car_year": "2011"
             },
             "condition": null,
-            "want_in_return": "حاضرم با خودروی هم‌رده یا موتور معاوضه کنم.",
+            "want_in_return": "دنبال خودرویی با بدنه‌ی سالم و فنی بی‌مشکل هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -796,7 +796,7 @@
                 "car_year": "۱۳۹۳ - ۲۰۱۴"
             },
             "condition": null,
-            "want_in_return": "خودرویی با کارکرد کمتر در همین حد می‌خوام.",
+            "want_in_return": "یه ماشین تمیز و بی‌معایب در همین حد می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -854,7 +854,7 @@
                 "car_year": "۱۳۸۷ - ۲۰۰۸"
             },
             "condition": null,
-            "want_in_return": "دنبال هیوندای یا یه گزینه‌ی هم‌رده می‌گردم.",
+            "want_in_return": "با خودروی هم‌ارزش یا یه پله بالاتر معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -910,7 +910,7 @@
                 "car_year": "۱۳۷۷ - ۱۹۹۸"
             },
             "condition": null,
-            "want_in_return": "دنبال یه خودروی اقتصادی‌تر یا موتور می‌گردم.",
+            "want_in_return": "اگه یه ماشین هم‌قیمت داری پیشنهاد بده.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -968,7 +968,7 @@
                 "car_year": "۱۴۰۵ - ۲۰۲۶"
             },
             "condition": null,
-            "want_in_return": "با خودروی هم‌ارزش یا یه پله بالاتر معاوضه می‌کنم.",
+            "want_in_return": "به دنبال معاوضه با خودروی اتوماتیک هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1025,7 +1025,7 @@
                 "car_year": "۱۴۰۵ - ۲۰۲۶"
             },
             "condition": null,
-            "want_in_return": "دنبال خودرویی با بدنه‌ی سالم و فنی بی‌مشکل هستم.",
+            "want_in_return": "دنبال یه خودروی اقتصادی‌تر یا موتور می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1088,7 +1088,7 @@
                 "car_year": "۱۴۰۲ - ۲۰۲۳"
             },
             "condition": null,
-            "want_in_return": "خودرویی با کارکرد کمتر در همین حد می‌خوام.",
+            "want_in_return": "یه خودرو در حد همین می‌خوام؛ مدلش مهم نیست سالم باشه.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1151,7 +1151,7 @@
                 "car_year": "۱۴۰۱ - ۲۰۲۲"
             },
             "condition": null,
-            "want_in_return": "حاضرم با خودروی هم‌رده یا موتور معاوضه کنم.",
+            "want_in_return": "دنبال خودروی بی‌حادثه در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1224,7 +1224,7 @@
                 "car_year": "۱۳۹۳ - ۲۰۱۴"
             },
             "condition": null,
-            "want_in_return": "حاضرم با خودروی هم‌رده یا موتور معاوضه کنم.",
+            "want_in_return": "دنبال یه ماشین مناسب کار روزمره می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1292,7 +1292,7 @@
                 "car_year": "۱۳۹۶ - ۲۰۱۷"
             },
             "condition": null,
-            "want_in_return": "با خودروی هم‌ارزش یا یه پله بالاتر معاوضه می‌کنم.",
+            "want_in_return": "ترجیح می‌دم با یه خودروی هم‌رده معاوضه کنم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1350,7 +1350,7 @@
                 "car_year": "2026"
             },
             "condition": null,
-            "want_in_return": "دنبال خودرویی با بدنه‌ی سالم و فنی بی‌مشکل هستم.",
+            "want_in_return": "به دنبال معاوضه با یه ماشین اتوماتیک و تمیز هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1422,7 +1422,7 @@
                 "car_year": "۱۴۰۲ - ۲۰۲۳"
             },
             "condition": null,
-            "want_in_return": "خودرویی با کارکرد کمتر در همین حد می‌خوام.",
+            "want_in_return": "دنبال پژو یا یه گزینه‌ی هم‌رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1481,7 +1481,7 @@
                 "car_year": "۱۳۸۸ - ۲۰۰۹"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با خودروی اتوماتیک هستم.",
+            "want_in_return": "دنبال خودرویی با کارکرد کمتر می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1545,7 +1545,7 @@
                 "car_year": "۱۳۹۶ - ۲۰۱۷"
             },
             "condition": null,
-            "want_in_return": "دنبال یه خودروی اقتصادی‌تر یا موتور می‌گردم.",
+            "want_in_return": "حاضرم با خودروی هم‌رده یا موتور معاوضه کنم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1604,7 +1604,7 @@
                 "car_year": "۱۴۰۳ - ۲۰۲۴"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با خودروی اتوماتیک هستم.",
+            "want_in_return": "به دنبال خودروی سالم در همین رده هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1736,7 +1736,7 @@
                 "car_year": "۱۴۰۲ - ۲۰۲۳"
             },
             "condition": null,
-            "want_in_return": "به دنبال خودروی سالم در همین رده هستم.",
+            "want_in_return": "دنبال خودروی هم‌رده می‌گردم؛ فرقی نمی‌کنه فقط فنی سالم باشه.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1797,7 +1797,7 @@
                 "car_year": "۱۴۰۲ - ۲۰۲۳"
             },
             "condition": null,
-            "want_in_return": "دنبال یه خودروی اقتصادی‌تر یا موتور می‌گردم.",
+            "want_in_return": "دنبال سواری هم‌رده یا یه پله بالاتر هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1863,7 +1863,7 @@
                 "car_year": "۱۳۹۸ - ۲۰۱۹"
             },
             "condition": null,
-            "want_in_return": "دنبال یه ماشین مناسب کار روزمره می‌گردم.",
+            "want_in_return": "دنبال خودرویی با بدنه‌ی سالم و فنی بی‌مشکل هستم.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1932,7 +1932,7 @@
                 "car_year": "۱۴۰۲ - ۲۰۲۳"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با خودروی اتوماتیک هستم.",
+            "want_in_return": "یه ماشین تمیز و بی‌معایب در همین حد می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "car_year"
@@ -1977,7 +1977,7 @@
                 "sim_type": "همراه اول"
             },
             "condition": null,
-            "want_in_return": "با گجت یا لوازم جانبی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "به دنبال یه گجت سالم و کاربردی در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2040,7 +2040,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال چیزی در همین رده‌ی دیجیتال هستم.",
+            "want_in_return": "اگه یه گجت هم‌قیمت داری پیشنهاد بده.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2103,7 +2103,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال چیزی در همین رده‌ی دیجیتال هستم.",
+            "want_in_return": "دنبال یه وسیله‌ی برقی هم‌رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "computer_type"
@@ -2148,7 +2148,7 @@
                 "sim_type": "همراه اول"
             },
             "condition": null,
-            "want_in_return": "با گجت یا لوازم جانبی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال لوازم جانبی دیجیتال در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2205,7 +2205,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "یه گجت هم‌رده با کیفیت مشابه می‌خوام.",
+            "want_in_return": "یه گجت یا لوازم برقی در همین حد می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "av_type"
@@ -2250,7 +2250,7 @@
                 "sim_type": "همراه اول"
             },
             "condition": null,
-            "want_in_return": "به دنبال سیم‌کارت یا گجت مشابه هستم.",
+            "want_in_return": "به دنبال یه گجت یا وسیله‌ی دیجیتال تمیز هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2347,7 +2347,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "یه گجت هم‌رده با کیفیت مشابه می‌خوام.",
+            "want_in_return": "دنبال چیزی در همین رده‌ی دیجیتال هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2396,7 +2396,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "با گجت یا لوازم جانبی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال یه وسیله‌ی دیجیتال سالم با شرایط مشابه می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "av_type"
@@ -2459,7 +2459,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "به دنبال یه گجت یا وسیله‌ی دیجیتال تمیز هستم.",
+            "want_in_return": "با گجت یا لوازم جانبی هم‌ارزش معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "console_type"
@@ -2525,7 +2525,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال یه گزینه‌ی هم‌رده در دنیای دیجیتال هستم.",
+            "want_in_return": "یه گجت هم‌رده با کیفیت مشابه می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2590,7 +2590,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "با گجت یا لوازم جانبی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال لوازم دیجیتال سالم در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2645,7 +2645,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال apple iphone xs max سالم با شرایط مشابه می‌گردم.",
+            "want_in_return": "به دنبال یه گزینه‌ی دیجیتال مشابه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2715,7 +2715,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال یه گجت یا وسیله‌ی دیجیتال تمیز هستم.",
+            "want_in_return": "دنبال چیزی تو مایه‌های همین می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "computer_type"
@@ -2785,7 +2785,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال یه گزینه‌ی هم‌رده در دنیای دیجیتال هستم.",
+            "want_in_return": "دنبال یه وسیله‌ی دیجیتال هم‌ارزش می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -2830,7 +2830,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال یه وسیله‌ی دیجیتال هم‌ارزش می‌گردم.",
+            "want_in_return": "دنبال یه گزینه‌ی هم‌رده در دنیای دیجیتال هستم.",
             "enrich": {
                 "required_filled": [
                     "console_type"
@@ -2877,7 +2877,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "یه گجت هم‌رده با کیفیت مشابه می‌خوام.",
+            "want_in_return": "ترجیح می‌دم با یه وسیله‌ی دیجیتال هم‌رده معاوضه کنم.",
             "enrich": {
                 "required_filled": [
                     "console_type"
@@ -2953,7 +2953,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "به دنبال others یا گجت مشابه هستم.",
+            "want_in_return": "به دنبال یه گجت مشابه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": [
@@ -3002,7 +3002,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال یه وسیله‌ی دیجیتال هم‌ارزش می‌گردم.",
+            "want_in_return": "به دنبال یه گجت سالم و کاربردی در همین رده هستم.",
             "enrich": {
                 "required_filled": [
                     "console_type"
@@ -3074,7 +3074,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "یه گجت هم‌رده با کیفیت مشابه می‌خوام.",
+            "want_in_return": "اگه یه گجت هم‌قیمت داری پیشنهاد بده.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -3125,7 +3125,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "با لوازم خونه یا آشپزخانه معاوضه می‌کنم.",
+            "want_in_return": "دنبال لوازم خانگی سالم در همین حدود می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "furniture_type"
@@ -3174,7 +3174,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "به دنبال آبگرمکن و پکیج و شوفاژ تمیز با کارکرد خوب هستم.",
+            "want_in_return": "دنبال چیزی برای خونه در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -3241,7 +3241,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "یه وسیله‌ی خونه‌ی هم‌رده می‌خوام.",
+            "want_in_return": "یه گزینه‌ی هم‌رده برای خونه می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "furniture_type"
@@ -3292,7 +3292,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال آبگرمکن و پکیج و شوفاژ هم‌ارزش هستم.",
+            "want_in_return": "به دنبال یه وسیله‌ی هم‌ارزش برای خونه هستم.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -3381,7 +3381,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "یه گزینه‌ی هم‌رده برای خونه می‌خوام.",
+            "want_in_return": "به دنبال یه وسیله‌ی تمیز با کارکرد خوب هستم.",
             "enrich": {
                 "required_filled": [
                     "furniture_type"
@@ -3432,7 +3432,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "با وسیله‌ی خونه‌ی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "به دنبال لوازم برقی خونه در همین رده هستم.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -3503,7 +3503,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال وسیله‌ی مشابه برای خونه می‌گردم.",
+            "want_in_return": "دنبال لوازم خونه در حد همین می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "furniture_type"
@@ -3554,7 +3554,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال وسیله‌ای مشابه برای خونه هستم.",
+            "want_in_return": "اگه یه وسیله‌ی خونه‌ی هم‌قیمت داری بگو.",
             "enrich": {
                 "required_filled": [
                     "kitchen_type"
@@ -3605,7 +3605,7 @@
                 "kitchen_type": "خوردنی و آشامیدنی"
             },
             "condition": null,
-            "want_in_return": "با وسیله‌ی خونه‌ی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال وسیله‌ای مشابه برای خونه هستم.",
             "enrich": {
                 "required_filled": [
                     "kitchen_type"
@@ -3666,7 +3666,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال جاروبرقی و جارو شارژی و بخارشو تمیز با کارکرد خوب هستم.",
+            "want_in_return": "به دنبال یه گزینه‌ی دیگه برای خونه هستم.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -3715,7 +3715,7 @@
                 "kitchen_type": "خوردنی و آشامیدنی"
             },
             "condition": null,
-            "want_in_return": "به دنبال خوردنی و آشامیدنی هم‌ارزش هستم.",
+            "want_in_return": "دنبال وسیله‌ی مشابه برای خونه می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "kitchen_type"
@@ -3770,7 +3770,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "به دنبال چرخ خیاطی و ریسندگی تمیز با کارکرد خوب هستم.",
+            "want_in_return": "دنبال لوازم خونه در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "kitchen_type"
@@ -3849,7 +3849,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال لوازم خانگی سالم در همین حدود می‌گردم.",
+            "want_in_return": "یه وسیله‌ی خونه‌ی هم‌رده می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "furniture_type"
@@ -3909,7 +3909,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "به دنبال ماشین ظرفشویی تمیز با کارکرد خوب هستم.",
+            "want_in_return": "یه وسیله‌ی خانگی هم‌رده می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -3963,7 +3963,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال آب‌سردکن و تصفیه آب هم‌ارزش هستم.",
+            "want_in_return": "دنبال یه وسیله‌ی خونه‌ی سالم می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -4012,7 +4012,7 @@
                 "condition": "fair"
             },
             "condition": "fair",
-            "want_in_return": "دنبال وسیله‌ی مشابه برای خونه می‌گردم.",
+            "want_in_return": "با وسیله‌ی خونه‌ی هم‌ارزش معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -4100,7 +4100,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال وسیله‌ی مشابه برای خونه می‌گردم.",
+            "want_in_return": "با لوازم خونه یا آشپزخانه معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "av_type"
@@ -4166,7 +4166,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "یه گزینه‌ی هم‌رده برای خونه می‌خوام.",
+            "want_in_return": "ترجیح می‌دم با لوازم خونه‌ی هم‌رده معاوضه کنم.",
             "enrich": {
                 "required_filled": [
                     "appliance_type"
@@ -4219,7 +4219,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "با لوازم خونه یا آشپزخانه معاوضه می‌کنم.",
+            "want_in_return": "دنبال لوازم خانگی سالم در همین حدود می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "kitchen_type"
@@ -4270,7 +4270,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال لوازم خانگی سالم در همین حدود می‌گردم.",
+            "want_in_return": "دنبال چیزی برای خونه در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "kitchen_type"
@@ -4315,7 +4315,7 @@
                 "service_type": "خدمات مالی، حقوقی و اداری"
             },
             "condition": null,
-            "want_in_return": "دنبال معاوضه‌ی خدمت هستم.",
+            "want_in_return": "این خدمت را با کالا یا خدمت هم‌ارزش معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4398,7 +4398,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "دنبال همکاری یا معاوضه‌ی خدمت در همین زمینه هستم.",
+            "want_in_return": "برای همین کار دنبال همکار یا مشتری می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4443,7 +4443,7 @@
                 "service_type": "خدمات زیبایی و سلامت"
             },
             "condition": null,
-            "want_in_return": "آماده‌ی ارائه‌ی خدمت در ازای کالا یا خدمت مشابه هستم.",
+            "want_in_return": "آماده‌ام خدمتم را با چیزی هم‌ارزش معاوضه کنم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4500,7 +4500,7 @@
                 "service_type": "خدمات آموزشی"
             },
             "condition": null,
-            "want_in_return": "برای همین کار دنبال همکار یا مشتری می‌گردم.",
+            "want_in_return": "خدمتم را با خدمت یا کالای هم‌رده عوض می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4559,7 +4559,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "به دنبال همکاری یا خدمت متقابل هستم.",
+            "want_in_return": "آماده‌ی ارائه‌ی خدمت در ازای کالا یا خدمت مشابه هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4610,7 +4610,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "دنبال معاوضه‌ی خدمت هستم.",
+            "want_in_return": "به دنبال همکاری یا خدمت متقابل هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4688,7 +4688,7 @@
                 "service_type": "خدمات زیبایی و سلامت"
             },
             "condition": null,
-            "want_in_return": "دنبال معاوضه‌ی خدمت با کالای هم‌ارزش هستم.",
+            "want_in_return": "دنبال یه معاوضه‌ی خدمت منصفانه هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4735,7 +4735,7 @@
                 "service_type": "خدمات حمل و نقل"
             },
             "condition": null,
-            "want_in_return": "برای همین کار دنبال همکار یا مشتری می‌گردم.",
+            "want_in_return": "دنبال معاوضه‌ی خدمت هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4778,7 +4778,7 @@
                 "service_type": "خدمات مالی، حقوقی و اداری"
             },
             "condition": null,
-            "want_in_return": "دنبال مشتری یا همکار در همین زمینه می‌گردم.",
+            "want_in_return": "به دنبال همکاری یا مشتری در همین کار هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4826,7 +4826,7 @@
                 "service_type": "خدمات آموزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال همکاری یا معاوضه‌ی خدمت در همین زمینه هستم.",
+            "want_in_return": "دنبال یه همکار یا مشتری در همین حرفه می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -4897,7 +4897,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "دنبال معاوضه‌ی خدمت با کالای هم‌ارزش هستم.",
+            "want_in_return": "دنبال همکاری یا معاوضه‌ی خدمت در همین زمینه هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -5101,7 +5101,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "دنبال مشتری یا همکار در همین زمینه می‌گردم.",
+            "want_in_return": "دنبال معاوضه یا همکاری در همین زمینه هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -5146,7 +5146,7 @@
                 "service_type": "خدمات زیبایی و سلامت"
             },
             "condition": null,
-            "want_in_return": "خدمت من در ازای کالا یا خدمت مشابه؛ پیشنهاد بده.",
+            "want_in_return": "آماده‌ی همکاری در ازای کالا یا خدمت هستم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -5191,7 +5191,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "دنبال مشتری یا همکار در همین زمینه می‌گردم.",
+            "want_in_return": "خدمت من در ازای کالا یا خدمت مشابه؛ پیشنهاد بده.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -5289,7 +5289,7 @@
                 "service_type": "خدمات پذیرایی، مراسم"
             },
             "condition": null,
-            "want_in_return": "دنبال معاوضه‌ی خدمت با کالای هم‌ارزش هستم.",
+            "want_in_return": "اگه کالا یا خدمت هم‌ارزشی داری پیشنهاد بده.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -5334,7 +5334,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "خدمتم را با خدمت یا کالای هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "این خدمت را با کالا یا خدمت هم‌ارزش معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -5395,7 +5395,7 @@
                 "service_type": "خدمات پیشه و مهارت"
             },
             "condition": null,
-            "want_in_return": "خدمتم را با خدمت یا کالای هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "برای همین کار دنبال همکار یا مشتری می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "service_type"
@@ -5438,7 +5438,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال یه گزینه‌ی تفریحی هم‌ارزش می‌گردم.",
+            "want_in_return": "دنبال یه گزینه‌ی تفریحی دیگه می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5481,7 +5481,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "با لوازم تفریحی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال یه وسیله‌ی سرگرمی در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5524,7 +5524,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "با چیزی هم‌ارزش در همین رده معاوضه می‌کنم.",
+            "want_in_return": "به دنبال یه وسیله‌ی سرگرمی هم‌رده هستم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5567,7 +5567,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال یه گزینه‌ی تفریحی دیگه می‌گردم.",
+            "want_in_return": "دنبال یه گزینه برای اوقات فراغت در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5610,7 +5610,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "با چیزی هم‌ارزش در همین رده معاوضه می‌کنم.",
+            "want_in_return": "یه گزینه‌ی هم‌رده برای اوقات فراغت می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5653,7 +5653,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال چیز مشابه در همین رده می‌گردم.",
+            "want_in_return": "به دنبال لوازم سرگرمی مشابه هستم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5698,7 +5698,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال بلیت ورزشی یا چیز مشابه می‌گردم.",
+            "want_in_return": "دنبال لوازم تفریحی و سرگرمی می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5741,7 +5741,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "با لوازم تفریحی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "به دنبال یه وسیله‌ی هم‌ارزش برای سرگرمی هستم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5784,7 +5784,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "یه گزینه‌ی هم‌رده برای اوقات فراغت می‌خوام.",
+            "want_in_return": "با لوازم تفریحی هم‌ارزش معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5827,7 +5827,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "با چیزی هم‌ارزش در همین رده معاوضه می‌کنم.",
+            "want_in_return": "دنبال یه گزینه‌ی تفریحی هم‌ارزش می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5870,7 +5870,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "یه چیز هم‌رده برای سرگرمی می‌خوام.",
+            "want_in_return": "اگه یه وسیله‌ی تفریحی هم‌قیمت داری بگو.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5913,7 +5913,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "یه گزینه‌ی هم‌رده برای اوقات فراغت می‌خوام.",
+            "want_in_return": "دنبال یه وسیله‌ی هم‌رده سرگرمی می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -5958,7 +5958,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال یه گزینه‌ی تفریحی هم‌ارزش می‌گردم.",
+            "want_in_return": "به دنبال چیزی برای تفریح در همین حد هستم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -6001,7 +6001,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "با لوازم تفریحی هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "یه وسیله‌ی سرگرمی هم‌رده می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -6044,7 +6044,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال بلیت ورزشی یا چیز مشابه می‌گردم.",
+            "want_in_return": "با چیزی هم‌ارزش در همین رده معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -6130,7 +6130,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال یه گزینه‌ی تفریحی هم‌ارزش می‌گردم.",
+            "want_in_return": "یه چیز هم‌رده برای سرگرمی می‌خوام.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -6177,7 +6177,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "با چیزی هم‌ارزش در همین رده معاوضه می‌کنم.",
+            "want_in_return": "ترجیح می‌دم با لوازم سرگرمی هم‌رده معاوضه کنم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -6222,7 +6222,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "دنبال چیز مشابه در همین رده می‌گردم.",
+            "want_in_return": "دنبال یه گزینه‌ی تفریحی دیگه می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -6265,7 +6265,7 @@
                 "sport_type": "بلیت ورزشی"
             },
             "condition": null,
-            "want_in_return": "به دنبال بلیت ورزشی هم‌ارزش هستم.",
+            "want_in_return": "دنبال یه وسیله‌ی سرگرمی در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "sport_type"
@@ -6339,7 +6339,7 @@
                 "condition": "fair"
             },
             "condition": "fair",
-            "want_in_return": "دنبال گوشی مناسب کار روزمره می‌گردم.",
+            "want_in_return": "یه گوشی در حد و اندازه‌ی همین می‌خوام؛ ترجیحاً با کارتن.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6394,7 +6394,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال یه گوشی هم‌رده و سالم می‌گردم؛ بدون خط و خش باشه بهتره.",
+            "want_in_return": "به دنبال گوشی با حافظه‌ی بیشتر هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6452,7 +6452,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "یه گوشی تمیز و بی‌خط‌وخش در همین رده می‌خوام.",
+            "want_in_return": "ترجیح می‌دم با یه گوشی هم‌قیمت معاوضه کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6533,7 +6533,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "یه گوشی تمیز و بی‌خط‌وخش در همین رده می‌خوام.",
+            "want_in_return": "دنبال گوشی‌ای هستم که کارکردش مثل همین باشه.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6599,7 +6599,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال گوشی مناسب کار روزمره می‌گردم.",
+            "want_in_return": "دنبال سامسونگ در همین رده می‌گردم؛ ترجیحاً با گارانتی.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6660,7 +6660,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال گوشی مشابه با باتری سالم هستم.",
+            "want_in_return": "دنبال یه گوشی هم‌رده و سالم می‌گردم؛ بدون خط و خش باشه بهتره.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6729,7 +6729,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "یه گوشی تمیز و بی‌خط‌وخش در همین رده می‌خوام.",
+            "want_in_return": "دنبال گوشی هم‌رده می‌گردم؛ مدلش فرقی نمی‌کنه فقط سالم باشه.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6799,7 +6799,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "اگه گوشی هم‌رده‌ای داری پیشنهاد بده.",
+            "want_in_return": "دنبال گوشی مشابه با باتری سالم هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6868,7 +6868,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "با گوشی هم‌ارزش یا یه مدل بالاتر معاوضه می‌کنم.",
+            "want_in_return": "به دنبال گوشی مشابه یا یه مدل بالاتر هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6924,7 +6924,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال گوشی رجیستر‌شده و تمیز در همین رده هستم.",
+            "want_in_return": "اگه یه گوشی تمیز و بی‌سروصدا داری بگو.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -6990,7 +6990,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "اگه گوشی هم‌رده‌ای داری پیشنهاد بده.",
+            "want_in_return": "یه گوشی تمیز و بی‌خط‌وخش در همین رده می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7059,7 +7059,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال اپل در همین رده هستم؛ ترجیحاً با گارانتی.",
+            "want_in_return": "به دنبال گوشی رجیستر‌شده و تمیز در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7136,7 +7136,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال گوشی مشابه یا یه مدل بالاتر هستم.",
+            "want_in_return": "دنبال یه گوشی نو یا در حد نو می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7198,7 +7198,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال گوشی مناسب کار روزمره می‌گردم.",
+            "want_in_return": "به دنبال گوشی با دوربین بهتر در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7266,7 +7266,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال گوشی مناسب کار روزمره می‌گردم.",
+            "want_in_return": "یه گوشی با رم و حافظه‌ی مشابه می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7320,7 +7320,7 @@
                 "condition": "fair"
             },
             "condition": "fair",
-            "want_in_return": "دنبال یه گوشی هم‌رده و سالم می‌گردم؛ بدون خط و خش باشه بهتره.",
+            "want_in_return": "دنبال گوشی مناسب کار روزمره می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7380,7 +7380,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال تی در همین رده هستم؛ ترجیحاً با گارانتی.",
+            "want_in_return": "اگه گوشی هم‌رده‌ای داری پیشنهاد بده.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7440,7 +7440,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال اپل در همین رده هستم؛ ترجیحاً با گارانتی.",
+            "want_in_return": "با گوشی هم‌ارزش یا یه مدل بالاتر معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7500,7 +7500,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "یه گوشی تمیز و بی‌خط‌وخش در همین رده می‌خوام.",
+            "want_in_return": "یه گوشی در حد و اندازه‌ی همین می‌خوام؛ ترجیحاً با کارتن.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7560,7 +7560,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "اگه گوشی هم‌رده‌ای داری پیشنهاد بده.",
+            "want_in_return": "به دنبال گوشی با حافظه‌ی بیشتر هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7632,7 +7632,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال گوشی مشابه با باتری سالم هستم.",
+            "want_in_return": "ترجیح می‌دم با یه گوشی هم‌قیمت معاوضه کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7696,7 +7696,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال گوشی مناسب کار روزمره می‌گردم.",
+            "want_in_return": "دنبال گوشی‌ای هستم که کارکردش مثل همین باشه.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7763,7 +7763,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "به دنبال گوشی رجیستر‌شده و تمیز در همین رده هستم.",
+            "want_in_return": "دنبال شیائومی در همین رده می‌گردم؛ ترجیحاً با گارانتی.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7813,7 +7813,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال اپل در همین رده هستم؛ ترجیحاً با گارانتی.",
+            "want_in_return": "دنبال یه گوشی هم‌رده و سالم می‌گردم؛ بدون خط و خش باشه بهتره.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7873,7 +7873,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال گوشی با حافظه‌ی بیشتر هستم.",
+            "want_in_return": "دنبال گوشی هم‌رده می‌گردم؛ مدلش فرقی نمی‌کنه فقط سالم باشه.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -7990,7 +7990,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال گوشی مشابه با باتری سالم هستم.",
+            "want_in_return": "به دنبال گوشی مشابه یا یه مدل بالاتر هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8055,7 +8055,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال گوشی مشابه با باتری سالم هستم.",
+            "want_in_return": "اگه یه گوشی تمیز و بی‌سروصدا داری بگو.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8116,7 +8116,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال گوشی مشابه یا یه مدل بالاتر هستم.",
+            "want_in_return": "یه گوشی تمیز و بی‌خط‌وخش در همین رده می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8175,7 +8175,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "به دنبال گوشی مشابه یا یه مدل بالاتر هستم.",
+            "want_in_return": "به دنبال گوشی رجیستر‌شده و تمیز در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8230,7 +8230,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "به دنبال گوشی با حافظه‌ی بیشتر هستم.",
+            "want_in_return": "دنبال یه گوشی نو یا در حد نو می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8281,7 +8281,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال وسیله‌ی مشابه می‌گردم.",
+            "want_in_return": "به دنبال کالای مشابه در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8368,7 +8368,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "یه وسیله‌ی هم‌رده می‌خوام.",
+            "want_in_return": "به دنبال کالای هم‌رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8422,7 +8422,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال اسباب‌بازی بچه در همین رده می‌گردم.",
+            "want_in_return": "یه وسیله در همین رده می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8467,7 +8467,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "با وسیله‌ی هم‌ارزش معاوضه می‌کنم؛ پیشنهاد بده.",
+            "want_in_return": "به دنبال یه گزینه‌ی هم‌ارزش هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8518,7 +8518,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال اسباب‌بازی بچه در همین رده می‌گردم.",
+            "want_in_return": "دنبال یه وسیله‌ی تمیز در همین حد هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8569,7 +8569,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "یه گزینه‌ی هم‌ارزش می‌خوام.",
+            "want_in_return": "دنبال یه وسیله‌ی دیگه در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8618,7 +8618,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال وسیله‌ی مشابه می‌گردم.",
+            "want_in_return": "دنبال چیزی در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8667,7 +8667,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "یه وسیله‌ی هم‌رده می‌خوام.",
+            "want_in_return": "دنبال یه وسیله در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8718,7 +8718,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال اسباب‌بازی بچه در همین رده می‌گردم.",
+            "want_in_return": "ترجیح می‌دم با یه وسیله‌ی هم‌رده معاوضه کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8773,7 +8773,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "با کالای هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال یه کالای مشابه و سالم می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8842,7 +8842,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال اسباب‌بازی بچه سالم و تمیز هستم.",
+            "want_in_return": "یه گزینه‌ی هم‌ارزش می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -8965,7 +8965,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "به دنبال کالای مشابه در همین رده هستم.",
+            "want_in_return": "با کالای هم‌ارزش معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9022,7 +9022,7 @@
                 "condition": "fair"
             },
             "condition": "fair",
-            "want_in_return": "به دنبال کالای مشابه در همین رده هستم.",
+            "want_in_return": "دنبال یه وسیله‌ی سالم و تمیز هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9071,7 +9071,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال چیزی در همین رده می‌گردم.",
+            "want_in_return": "یه وسیله‌ی هم‌رده می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9185,7 +9185,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "یه گزینه‌ی هم‌ارزش می‌خوام.",
+            "want_in_return": "به دنبال گزینه‌ای در همین حد هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9257,7 +9257,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال چیزی در همین رده می‌گردم.",
+            "want_in_return": "اگه یه وسیله‌ی هم‌قیمت داری پیشنهاد بده.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9328,7 +9328,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال اسباب‌بازی بچه در همین رده می‌گردم.",
+            "want_in_return": "به دنبال کالای مشابه در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9403,7 +9403,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال وسیله‌ی مشابه می‌گردم.",
+            "want_in_return": "به دنبال کالای هم‌رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9498,7 +9498,7 @@
                 "area_sqm": "140"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک یا واحدی در همین محدوده می‌گردم.",
+            "want_in_return": "با ملک هم‌ارزش در همین منطقه معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9563,7 +9563,7 @@
                 "area_sqm": "80"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک مناسب سرمایه‌گذاری می‌گردم.",
+            "want_in_return": "یه واحد در همین محدوده و متراژ می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9627,7 +9627,7 @@
                 "area_sqm": "65"
             },
             "condition": null,
-            "want_in_return": "دنبال ملکی با موقعیت مشابه هستم.",
+            "want_in_return": "ترجیح می‌دم با یه ملک هم‌قیمت معاوضه کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9704,7 +9704,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "با ملک هم‌ارزش در همین منطقه معاوضه می‌کنم.",
+            "want_in_return": "به دنبال معاوضه با ملک مسکونی در همین منطقه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9820,7 +9820,7 @@
                 "area_sqm": "10"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با ملک یا مغازه هستم.",
+            "want_in_return": "دنبال ملکی با موقعیت مشابه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9883,7 +9883,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال واحد یا ملکی با شرایط مشابه هستم.",
+            "want_in_return": "اگه ملک یا واحدی در همین حد داری بگو.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -9948,7 +9948,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با ملک یا مغازه هستم.",
+            "want_in_return": "دنبال زمین یا واحد در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10004,7 +10004,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک یا واحدی در همین محدوده می‌گردم.",
+            "want_in_return": "به دنبال معاوضه با ملک یا مغازه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10065,7 +10065,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال ملک یا واحدی در همین محدوده می‌گردم.",
+            "want_in_return": "دنبال واحد یا مغازه‌ای با موقعیت مشابه می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10147,7 +10147,7 @@
                 "area_sqm": "75"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک مناسب سرمایه‌گذاری می‌گردم.",
+            "want_in_return": "یه ملک هم‌رده در همین محله می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10208,7 +10208,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "حاضرم با ملک یا واحد هم‌ارزش معاوضه کنم.",
+            "want_in_return": "دنبال واحد یا زمینی در همین حدود هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10265,7 +10265,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با ملک یا مغازه هستم.",
+            "want_in_return": "دنبال واحدی با متراژ مشابه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10322,7 +10322,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "دنبال زمین یا واحد در همین رده هستم.",
+            "want_in_return": "دنبال ملک یا واحدی در همین محدوده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10375,7 +10375,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "دنبال زمین یا واحد در همین رده هستم.",
+            "want_in_return": "دنبال ملک یا مغازه‌ای در همین حدود می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10508,7 +10508,7 @@
                 "area_sqm": "80"
             },
             "condition": null,
-            "want_in_return": "حاضرم با ملک یا واحد هم‌ارزش معاوضه کنم.",
+            "want_in_return": "دنبال ملک هم‌رده می‌گردم؛ کلید نخورده باشه بهتره.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10560,7 +10560,7 @@
                 "area_sqm": "18"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک مناسب سرمایه‌گذاری می‌گردم.",
+            "want_in_return": "حاضرم با ملک یا واحد هم‌ارزش معاوضه کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10633,7 +10633,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک یا مغازه‌ای در همین حدود می‌گردم.",
+            "want_in_return": "با ملک هم‌ارزش در همین منطقه معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10687,7 +10687,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک مناسب سرمایه‌گذاری می‌گردم.",
+            "want_in_return": "یه واحد در همین محدوده و متراژ می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10743,7 +10743,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "دنبال واحدی با متراژ مشابه هستم.",
+            "want_in_return": "ترجیح می‌دم با یه ملک هم‌قیمت معاوضه کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10842,7 +10842,7 @@
                 "area_sqm": "1000"
             },
             "condition": null,
-            "want_in_return": "به دنبال معاوضه با ملک یا مغازه هستم.",
+            "want_in_return": "به دنبال معاوضه با ملک مسکونی در همین منطقه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10899,7 +10899,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "با ملک هم‌ارزش در همین منطقه معاوضه می‌کنم.",
+            "want_in_return": "دنبال ملک مناسب سرمایه‌گذاری می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -10962,7 +10962,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "با ملک هم‌ارزش در همین منطقه معاوضه می‌کنم.",
+            "want_in_return": "دنبال ملکی با موقعیت مشابه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11021,7 +11021,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال ملک مناسب سرمایه‌گذاری می‌گردم.",
+            "want_in_return": "اگه ملک یا واحدی در همین حد داری بگو.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11094,7 +11094,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "حاضرم با ملک یا واحد هم‌ارزش معاوضه کنم.",
+            "want_in_return": "دنبال زمین یا واحد در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11149,7 +11149,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "دنبال ملک یا مغازه‌ای در همین حدود می‌گردم.",
+            "want_in_return": "به دنبال معاوضه با ملک یا مغازه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11208,7 +11208,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "با ملک هم‌ارزش در همین منطقه معاوضه می‌کنم.",
+            "want_in_return": "دنبال واحد یا مغازه‌ای با موقعیت مشابه می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11279,7 +11279,7 @@
                 "parking": "1"
             },
             "condition": null,
-            "want_in_return": "حاضرم با ملک یا واحد هم‌ارزش معاوضه کنم.",
+            "want_in_return": "یه ملک هم‌رده در همین محله می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11334,7 +11334,7 @@
                 "area_sqm": "442"
             },
             "condition": null,
-            "want_in_return": "دنبال واحد یا ملکی با شرایط مشابه هستم.",
+            "want_in_return": "دنبال واحد یا زمینی در همین حدود هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11382,7 +11382,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "یه ابزار مشابه می‌خوام.",
+            "want_in_return": "به دنبال ابزار یا تجهیزات مشابه هستم.",
             "enrich": {
                 "required_filled": [
                     "equip_type"
@@ -11435,7 +11435,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال یه ابزار یا تجهیزات هم‌رده می‌گردم.",
+            "want_in_return": "دنبال یه ابزار هم‌رده و کاربردی می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11495,7 +11495,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال ابزار یا تجهیزات هم‌ارزش می‌گردم.",
+            "want_in_return": "به دنبال یه ابزار مشابه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11551,7 +11551,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "یه ابزار مشابه می‌خوام.",
+            "want_in_return": "یه تجهیزات هم‌رده می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11605,7 +11605,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "با ابزار هم‌ارزش معاوضه می‌کنم؛ پیشنهاد بده.",
+            "want_in_return": "دنبال یه ابزار سالم در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11654,7 +11654,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال ابزار یا تجهیزات هم‌ارزش می‌گردم.",
+            "want_in_return": "یه ابزار هم‌رده می‌خوام.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11701,7 +11701,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال یه ابزار یا تجهیزات هم‌رده می‌گردم.",
+            "want_in_return": "به دنبال تجهیزات هم‌رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11762,7 +11762,7 @@
                 "condition": "like_new"
             },
             "condition": "like_new",
-            "want_in_return": "دنبال آرایشگاه و سالن‌های زیبایی سالم و کاربردی هستم.",
+            "want_in_return": "دنبال یه ابزار یا تجهیزات هم‌رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "beauty_type"
@@ -11817,7 +11817,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "با ابزار یا تجهیزات هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال ابزار یا تجهیزات هم‌ارزش می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -11880,7 +11880,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "دنبال فروشگاه و مغازه سالم و کاربردی هستم.",
+            "want_in_return": "دنبال ابزاری در همین رده می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "equip_type"
@@ -11946,7 +11946,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "با ابزار یا تجهیزات هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال یه ابزار کاربردی در همین حد می‌گردم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -12046,7 +12046,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال مصالح و تجهیزات ساختمان سالم و کاربردی هستم.",
+            "want_in_return": "به دنبال تجهیزات مشابه در همین رده هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -12092,7 +12092,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "با ابزار یا تجهیزات هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "ترجیح می‌دم با ابزار یا تجهیزات هم‌رده معاوضه کنم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -12137,7 +12137,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "به دنبال تجهیزات مشابه در همین رده هستم.",
+            "want_in_return": "با ابزار هم‌ارزش معاوضه می‌کنم؛ پیشنهاد بده.",
             "enrich": {
                 "required_filled": [
                     "equip_type"
@@ -12197,7 +12197,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال مصالح و تجهیزات ساختمان سالم و کاربردی هستم.",
+            "want_in_return": "دنبال یه ابزار سالم و کاربردی هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -12247,7 +12247,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "دنبال ابزاری در همین رده می‌گردم.",
+            "want_in_return": "با ابزار یا تجهیزات هم‌ارزش معاوضه می‌کنم.",
             "enrich": {
                 "required_filled": [
                     "equip_type"
@@ -12295,7 +12295,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "با ابزار یا تجهیزات هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "اگه یه ابزار هم‌قیمت داری پیشنهاد بده.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -12364,7 +12364,7 @@
                 "condition": "new"
             },
             "condition": "new",
-            "want_in_return": "با ابزار هم‌ارزش معاوضه می‌کنم؛ پیشنهاد بده.",
+            "want_in_return": "به دنبال ابزار یا تجهیزات مشابه هستم.",
             "enrich": {
                 "required_filled": [],
                 "required_missing": []
@@ -12423,7 +12423,7 @@
                 "condition": "good"
             },
             "condition": "good",
-            "want_in_return": "با ابزار یا تجهیزات هم‌ارزش معاوضه می‌کنم.",
+            "want_in_return": "دنبال یه ابزار هم‌رده و کاربردی می‌گردم.",
             "enrich": {
                 "required_filled": [
                     "equip_type"
