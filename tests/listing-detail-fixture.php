@@ -58,5 +58,12 @@ echo '<!doctype html><html dir="rtl" lang="fa"><meta charset="utf-8"><meta name=
 $layout=file_get_contents('includes/layout.php');
 preg_match_all('~<link rel="stylesheet" href="[^"]+?(/src/(?:css/(?:fonts|main)|vendor/bootstrap-icons/bootstrap-icons)\.css)~',$layout,$matches);
 foreach (array_unique($matches[1]) as $file) echo '<link rel="stylesheet" href="'.$file.'">';
-echo '<body>';
+echo '<body><button type="button" id="nav-hamburger" class="navbar-hamburger">منو</button>
+<div id="mobile-nav-overlay"></div>
+<div id="mobile-drawer" class="mobile-drawer"><button id="nav-hamburger-close">بستن</button><button id="mobile-search-link">جستجو</button></div>
+<div id="search-modal" class="modal-overlay"><div class="modal-box">
+<button id="search-modal-close">بستن</button>
+<form id="search-modal-form"><input id="search-modal-input"><button type="submit">جستجو</button></form>
+</div></div>
+';
 require $argv[2];

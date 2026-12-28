@@ -219,17 +219,20 @@ def run(page):
     assert page.url==origin+'/member'
     page.locator('.lv-gallery [data-save-toggle]').click()
     page.wait_for_function("document.querySelector('.lv-action-row [data-save-toggle]').dataset.saveToggle==='true'")
-    page.evaluate('''() => {
-      const t=document.createElement('button'); t.id='search-modal-trigger-test';
-      t.onclick=()=>openModal('search-modal'); document.body.append(t);
-      t.insertAdjacentHTML('afterend','<div id="search-modal" class="modal-overlay"><div class="modal"><input id="search-modal-input"><button id="search-modal-close">×</button></div></div>');
-      document.querySelector('#search-modal-close').onclick=()=>closeModal('search-modal');
-      t.click();
-    }''')
-    for _ in range(6):
-        page.keyboard.press('Tab')
-        assert page.evaluate("!!document.activeElement.closest('#search-modal')")
-    page.keyboard.press('Escape')
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    # Opening search closes the drawer through a second, nested click.
+    for close in ['Escape', 'button']:
+        page.locator('#nav-hamburger').click()
+        page.locator('#mobile-search-link').click()
+        page.wait_for_function("document.activeElement.id === 'search-modal-input'", timeout=1000)
+        for key in ['Tab']*6 + ['Shift+Tab']*4:
+            page.keyboard.press(key)
+            assert page.evaluate("!!document.activeElement.closest('#search-modal')")
+        if close == 'Escape':
+            page.keyboard.press('Escape')
+        else:
+            page.locator('#search-modal-close').click()
+        assert page.evaluate("document.activeElement.id==='nav-hamburger' && !document.querySelector('#search-modal.show')")
     for w in [1024,390]:
         page.set_viewport_size(dict(width=w,height=740))
         page.wait_for_timeout(250)
