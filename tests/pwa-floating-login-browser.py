@@ -24,6 +24,14 @@ def check_login_touches(page, width, height, stage):
     field.focus()
     page.evaluate("""() => {
       window.testLoginTaps = 0;
+      window.tapTrace = [];
+      for (const type of ['touchstart','touchend','touchcancel','click']) {
+        document.addEventListener(type, event => {
+          window.tapTrace.push([type, event.target.tagName,
+            !!event.target.closest('#sendBtn, #otpForm button[type=submit]'),
+            Math.round(scrollY), Math.round(visualViewport.height)]);
+        }, true);
+      }
       document.addEventListener('click', event => {
         event.preventDefault();
         event.stopImmediatePropagation();
@@ -31,16 +39,26 @@ def check_login_touches(page, width, height, stage):
       }, true);
     }""")
     assert page.evaluate('!SwaapinPWA.showNotifyHint() && !SwaapinPWA.canShowInstallBanner()')
+    page.evaluate('document.fonts.ready.then(() => true)')
     for count, short in enumerate((568, 640, 740, 325, 400, 442), 1):
         page.set_viewport_size({'width':width, 'height':short})
         field.focus()
         page.wait_for_function("""() => document.body.classList.contains('auth-login-keyboard-open')
           === (innerHeight < 510)""")
-        page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))))")
+        # A resize can schedule a second scroll after the first successful hit test.
+        page.evaluate("""() => {window.tapTrace = []; window.stableSince = performance.now();
+          window.lastGeometry = null;}""")
         page.wait_for_function("""() => {
           const button = document.querySelector('#sendBtn,#otpForm button[type=submit]');
           const b = button.getBoundingClientRect();
           const f = document.querySelector('#login-phone,.otp-group').getBoundingClientRect();
+          const current = [innerWidth, innerHeight, visualViewport.height, visualViewport.offsetTop,
+            b.x, b.y, b.width, b.height, f.y, scrollY].join(',');
+          if (current !== window.lastGeometry) {
+            window.lastGeometry = current;
+            window.stableSince = performance.now();
+          }
+          if (performance.now() - window.stableSince < 300) return false;
           return f.top >= document.querySelector('.navbar-top').getBoundingClientRect().bottom &&
             b.bottom <= innerHeight && b.top >= f.bottom &&
             [b.left+12, b.x+b.width/2, b.right-12].every(x =>
@@ -50,7 +68,11 @@ def check_login_touches(page, width, height, stage):
             page.screenshot(path=str(OUT/f'login-{stage}-compact.png'))
         box = page.locator('#sendBtn, #otpForm button[type=submit]').bounding_box()
         page.touchscreen.tap(box['x'] + box['width']/2, box['y'] + box['height']/2)
-        page.wait_for_function('count => window.testLoginTaps === count', arg=count, timeout=1500)
+        try:
+            page.wait_for_function('count => window.testLoginTaps === count', arg=count, timeout=1500)
+        except Exception as exc:
+            raise AssertionError((stage, width, short, box, page.evaluate(
+                '() => [window.testLoginTaps, window.tapTrace, window.lastGeometry]'))) from exc
     page.set_viewport_size({'width':width, 'height':height})
     field.focus()
     # A mobile keyboard may shrink visualViewport without resizing the layout.
