@@ -1310,6 +1310,14 @@ p { color: var(--text-secondary); line-height: 1.6; }
 .auth-login-logo { height: 48px; max-width: 100%; object-fit: contain; margin: 0 auto var(--sp-4); }
 .auth-login-description { color: var(--text-muted); margin-top: var(--sp-2); line-height: 1.7; }
 .auth-login-content { display: flex; flex-direction: column; }
+.auth-login-page .device-choice {
+  display: flex; align-items: center; gap: 10px; min-height: 44px;
+  line-height: 1.8; letter-spacing: 0; font-size: .92rem; cursor: pointer;
+  color: var(--text-primary); margin-top: 4px;
+}
+.auth-login-page .device-choice input { width: 20px; height: 20px; flex: none; accent-color: #071a33; }
+.auth-login-page .device-resume { margin-bottom: var(--sp-3); }
+.auth-login-page .device-resume button { min-height: 44px; }
 .auth-login-page .form-group { margin-bottom: var(--sp-4); }
 .auth-login-page .form-label { display: block; margin-bottom: var(--sp-2); }
 .auth-login-page .login-input-tall { font-size: 1rem; scroll-margin-block: var(--sp-6); }

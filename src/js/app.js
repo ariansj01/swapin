@@ -2199,6 +2199,9 @@ function initPwaFloatingLayout() {
 /* Ask once before any site or admin logout form can submit. The server keeps
    its existing POST and CSRF validation; closing this dialog changes no session. */
 function initLogoutConfirmation() {
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && document.querySelector('form[action$="/auth/logout"]')) location.reload();
+  });
   const forms = [...document.querySelectorAll('form[action]')].filter((form) => {
     if (form.method.toUpperCase() !== 'POST') return false;
     const target = new URL(form.action, location.href);

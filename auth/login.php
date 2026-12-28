@@ -10,8 +10,10 @@ $error         = (string) ($_SESSION['auth_error'] ?? '');
 $googleClientId = google_client_id();
 $redir         = safe_redirect_path(clean($_GET['redirect'] ?? ''));
 $step          = $_GET['step'] ?? 'phone';
-$phone         = $_GET['phone'] ?? '';
+$phone         = $_SESSION['otp_phone_raw'] ?? '';
 $cooldownSecs  = 0;
+$rememberEnabled = device_enabled();
+$rememberChoice = $step === 'otp' && !empty($_SESSION['remember_choice']);
 
 unset($_SESSION['auth_error']);
 
@@ -24,7 +26,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_verify_or_fail();
     $action = clean($_POST['action'] ?? '');
 
-    if ($action === 'send_otp') {
+    if ($action === 'resume_device') {
+        rate_limit_ip_or_fail('resume_device', 10, 900);
+        if (!device_request_allowed()) {
+            http_response_code(403);
+            exit('برای ادامه از دکمه ورود استفاده کنید.');
+        }
+        try {
+            if (device_resume()) {
+                header('Location: '.APP_URL.'/my', true, 303);
+                exit;
+            }
+        } catch (Throwable) {
+            error_log('remember_device_resume_failed');
+        }
+        $error = 'برای ادامه دوباره با کد تأیید یا گوگل وارد شوید.';
+    } elseif ($action === 'send_otp') {
         // محدودیت کلی: ۳ درخواست در ۱۰ دقیقه برای هر IP
         $overallStatus = rate_limit_ip_status('otp_request', MAX_OTP_REQUESTS, OTP_BAN_SECONDS);
         if (!$overallStatus['allowed']) {
@@ -61,6 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $smsSent = send_otp_sms($phoneIntl, $code);
                     $_SESSION['otp_phone_raw'] = $phoneRaw;
                     $_SESSION['otp_phone_intl'] = $phoneIntl;
+                    $_SESSION['remember_choice'] = $rememberEnabled && ($_POST['remember_device'] ?? '') === '1';
                     $_SESSION['last_otp_send'] = time();
                     
                     if (!$smsSent) {
@@ -78,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
                     
                     // Always go to OTP step, even if SMS failed (dev fallback)
-                    header('Location: ?step=otp&phone=' . urlencode($phoneRaw) . ($redir ? '&redirect=' . urlencode($redir) : '')); exit;
+                    header('Location: ?step=otp' . ($redir ? '&redirect=' . urlencode($redir) : '')); exit;
                 }
             }
         }
@@ -100,7 +118,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             swapin_debug_log('otp-verify-success', [
                 'phone' => sms_mask_phone($phoneIntl),
             ]);
-            DB::query('UPDATE otp_codes SET used = 1 WHERE id = ?', [$row['id']]);
+            if (DB::query('UPDATE otp_codes SET used = 1 WHERE id = ? AND used = 0 AND expires_at > NOW()', [$row['id']])->rowCount() !== 1) {
+                $_SESSION['auth_error'] = 'کد نامعتبر یا منقضی شده است.';
+                header('Location: ?step=phone', true, 303);
+                exit;
+            }
             
             $user = DB::fetch('SELECT id, name, city, phone_verified_at, is_active FROM users WHERE phone = ? LIMIT 1', [$phoneIntl]);
             if ($user && (int)$user['is_active'] !== 1) {
@@ -116,6 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 $_SESSION['auth_via_phone_otp'] = true;
                 login_user((int)$user['id'], ($_POST['link_current_session'] ?? '') === '1');
+                device_after_login((int)$user['id'], $rememberChoice && ($_POST['remember_device'] ?? '') === '1');
                 unset($_SESSION['otp_phone_raw'], $_SESSION['otp_phone_intl'], $_SESSION['last_otp_send']);
                 $dest = $redir ? APP_URL . $redir : APP_URL . '/';
                 if (!user_profile_is_complete($user)) {
@@ -126,6 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $uid = register_phone_user($phoneIntl);
                 $_SESSION['auth_via_phone_otp'] = true;
                 login_user($uid, ($_POST['link_current_session'] ?? '') === '1');
+                device_after_login($uid, $rememberChoice && ($_POST['remember_device'] ?? '') === '1');
                 notify_profile_completion($uid);
                 unset($_SESSION['otp_phone_raw'], $_SESSION['otp_phone_intl'], $_SESSION['last_otp_send']);
                 $dest = APP_URL . '/auth/complete-name' . ($redir ? '?redirect=' . urlencode($redir) : '');
@@ -181,17 +205,32 @@ render_navbar(null);
           <div class="auth-login-content">
           <?php if ($step === 'phone'): ?>
           <!-- Phone Entry -->
+          <?php if ($rememberEnabled && device_present() && empty($_SESSION['remembered_uid']) && !isset($_GET['reauth'])): ?>
+          <form method="post" class="device-resume">
+            <?= csrf_field() ?>
+            <button type="submit" class="btn btn-primary w-100" name="action" value="resume_device">ادامه روی این دستگاه</button>
+          </form>
+          <?php elseif (!empty($_SESSION['remembered_uid'])): ?>
+          <p role="status">برای دسترسی کامل، دوباره وارد شوید.</p>
+          <?php endif; ?>
           <form method="POST" id="phoneForm">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="send_otp">
             <div class="form-group">
               <label class="form-label" for="login-phone">شماره تلفن</label>
               <input type="tel" id="login-phone" class="form-control login-input-tall" name="phone" placeholder="09123456789"
-                     autocomplete="tel" inputmode="numeric" maxlength="11" pattern="09[0-9]{9}" required autofocus
+                     autocomplete="tel" inputmode="numeric" maxlength="11" pattern="09[0-9]{9}" required
+                     <?= $rememberEnabled && device_present() ? '' : 'autofocus' ?>
                      value="<?= isset($_POST['phone']) ? h($_POST['phone']) : '' ?>"
                      >
             </div>
             <button type="submit" class="btn btn-primary w-100 btn-lg" id="sendBtn">ارسال کد</button>
+            <?php if ($rememberEnabled): ?>
+            <label class="device-choice">
+              <input id="rememberDevice" type="checkbox" name="remember_device" value="1" autocomplete="off">
+              <span>مرا در این دستگاه به خاطر بسپار</span>
+            </label>
+            <?php endif; ?>
           </form>
 
           <?php if ($googleClientId !== ''): ?>
@@ -207,6 +246,7 @@ render_navbar(null);
             <input type="hidden" name="redirect" value="<?= h($redir) ?>">
             <?php endif; ?>
             <input type="hidden" name="credential" id="googleCredentialInput" value="">
+            <input type="hidden" name="remember_device" value="0">
           </form>
 
           <button type="button" class="btn btn-lg w-100 auth-login-google" id="googleSigninTrigger">
@@ -226,6 +266,9 @@ render_navbar(null);
           <form method="POST" id="otpForm">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="verify_otp">
+            <?php if ($rememberChoice): ?>
+            <input type="hidden" name="remember_device" value="1">
+            <?php endif; ?>
             <input type="hidden" name="code" value="">
             <div class="form-group">
               <label class="form-label" id="login-otp-label">کد تأیید</label>
@@ -393,6 +436,7 @@ render_navbar(null);
         }
 
         credentialInput.value = response.credential;
+        googleForm.elements.remember_device.value = document.getElementById('rememberDevice')?.checked ? '1' : '0';
         googleForm.submit();
     }
 

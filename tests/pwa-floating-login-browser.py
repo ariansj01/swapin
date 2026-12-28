@@ -166,6 +166,11 @@ with sync_playwright() as pw:
                     assert response.status == 200, (key, response.status)
                     html = response.text()
                     if path == '/auth/login':
+                        if not key[1] and 'id="rememberDevice"' not in html:
+                            label = LOGIN[LOGIN.index('<label class="device-choice">'):]
+                            label = label[:label.index('</label>')+8]
+                            pos = html.index('</form>',html.index('id="phoneForm"'))
+                            html = html[:pos] + label + html[pos:]
                         start = html.index('function syncLoginKeyboard()')
                         end = html.index('if (phoneInput)', start)
                         candidate = LOGIN[LOGIN.index('// Login viewport:'):LOGIN.index('if (phoneInput)')]
@@ -232,6 +237,9 @@ with sync_playwright() as pw:
         page.wait_for_timeout(250)
         g = geometry(page)
         assert g['card'] and g['phone'] and g['cta'] and not g['overflow'], (width,g)
+        choice = page.locator('#rememberDevice')
+        assert choice.is_visible() and not choice.is_checked()
+        assert choice.locator('..').bounding_box()['height'] >= 44
         assert g['card']['left'] >= -1 and g['card']['right'] <= width + 1, (width,g)
         if mobile:
             assert g['cta']['bottom'] <= g['nav']['top'] + 1, (width,g)
