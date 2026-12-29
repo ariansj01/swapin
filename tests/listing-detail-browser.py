@@ -16,7 +16,7 @@ pages = {}
 with tempfile.TemporaryDirectory() as temp:
     path = Path(temp)/'render.php'
     path.write_text(fragment.replace('__DIR__', "'listings'"), encoding='utf8')
-    for role in ['member','owner','guest','empty']:
+    for role in ['member','owner','guest','empty','short','mixed']:
         body = subprocess.check_output([PHP,'-n','tests/listing-detail-fixture.php',role,str(path)]).decode()
         assert 'Warning:' not in body and 'Fatal error:' not in body
         assert re.findall(r'href="[^"]*/src/[^"]*/([^"/?]+\.css)',body) == styles, role
@@ -148,6 +148,42 @@ def run(page):
         page.wait_for_timeout(180)
         assert not page.locator('html.lv-locked').count()
         assert not errors, errors
+    for width,height in [(320,568),(360,800),(375,812),(390,844),(430,932),(768,1024),(1440,900)]:
+        page.set_viewport_size(dict(width=width,height=height))
+        root=page.locator('.lv-mobile' if width<=768 else '.lv-desktop')
+        btn=root.locator('.lv-read-more')
+        desc=root.locator('.lv-desc, .lv-description')
+        load('short')
+        assert btn.is_hidden() and 'با جعبه' in desc.inner_text()
+        load('mixed')
+        assert not desc.locator('img').count()
+        assert btn.get_attribute('aria-controls')==desc.get_attribute('id')
+        assert btn.get_attribute('aria-expanded')=='false'
+        assert 'مشاهده کامل توضیحات' in btn.inner_text()
+        assert desc.evaluate("""e=>Math.abs(e.getBoundingClientRect().height -
+            5*parseFloat(getComputedStyle(e).lineHeight))<1 && e.scrollWidth<=e.clientWidth+1"""), width
+        assert 'خط پنجم' in desc.inner_text() and '\n\n' not in desc.inner_text()
+        btn.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        shot('preview')
+        btn.tap()
+        assert btn.get_attribute('aria-expanded')=='true' and 'نمایش کمتر' in btn.inner_text()
+        assert '\n\nEnglish' in desc.inner_text() and desc.inner_text().endswith('پایان')
+        assert desc.evaluate('e=>e.scrollHeight<=e.clientHeight+1 && e.scrollWidth<=e.clientWidth+1')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        btn.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+        shot('expanded')
+        btn.tap()
+        assert btn.get_attribute('aria-expanded')=='false'
+        assert btn.evaluate("""e=>{const r=e.getBoundingClientRect();
+            return r.height>=44 && e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}""")
+    load('member')
+    btn.tap()
+    for w in [390,1440,390]:
+        page.set_viewport_size(dict(width=w,height=810))
+        page.wait_for_function("""()=>document.querySelector('.lv-read-more:not([hidden])')
+          && [...document.querySelectorAll('.lv-read-more')].some(b=>b.offsetWidth && b.ariaExpanded==='true')""")
+    page.locator('.lv-read-more:visible').tap()
+    print('PASS short and mixed descriptions, five lines, escaping, tap, resize and collapse')
     # These are mutations of the isolated DOM only. Require the exact detector to trip.
     width=390
     page.set_viewport_size(dict(width=width,height=740))

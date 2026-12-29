@@ -421,7 +421,7 @@ render_navbar($user);
 
       <!-- 4 Steps Cards — چطور معامله کنیم (عرض کامل) -->
     <section class="home-steps home-steps--compact mb-8" id="home-steps" aria-label="چطور معامله کنیم">
-      <div class="steps-grid steps-grid--compact" tabindex="0" aria-label="مراحل معامله در سواپین">
+      <div class="steps-grid steps-grid--compact">
         <?php
         $steps = [
           ['۱', 'ثبت آگهی', 'عکس بگیرید و ثبت کنید.', 'bi-camera'],
@@ -436,7 +436,7 @@ render_navbar($user);
           <div class="step-card__content step-card__content--compact">
             <div class="step-card__icon-wrap">
               <div class="step-card__icon step-card__icon--compact">
-                <i class="bi <?= $icon ?>"></i>
+                <i class="bi <?= $icon ?>" aria-hidden="true"></i>
               </div>
             </div>
             <div class="step-card__text step-card__text--compact">

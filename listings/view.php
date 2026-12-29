@@ -651,6 +651,9 @@ $_lvPostedAt = function_exists('listing_published_at') ? listing_published_at($l
 $wantCategory = trim((string)($listing['want_cat_name'] ?? ''));
 $wantText = (string)($listing['want_in_return'] ?? '');
 $showWants = ($listing['listing_mode'] ?? 'swap') !== 'sell' && ($wantCategory !== '' || trim($wantText) !== '');
+// Keep the masked listing as plain text. Only the preview skips blank lines.
+$descriptionText = trim(str_replace(["\r\n", "\r"], "\n", mask_contact_numbers((string)$listing['description'])));
+$descriptionHtml = preg_replace('/\n((?:[ \t]*\n)+)/', "\n" . '<span class="lv-paragraph-gap">$1</span>', h($descriptionText));
 ?>
 <main id="main-content" class="lv-mobile" data-listing-id="<?= $id ?>">
 
@@ -729,8 +732,10 @@ $showWants = ($listing['listing_mode'] ?? 'swap') !== 'sell' && ($wantCategory !
     <section class="lv-section">
       <h2 class="lv-section__title">درباره کالا</h2>
       <div class="lv-section__card">
-        <p class="lv-desc is-collapsed"><?= h(mask_contact_numbers((string)$listing['description'])) ?></p>
-        <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
+        <p class="lv-desc" id="description-mobile"><?= $descriptionHtml ?></p>
+        <button type="button" class="lv-read-more" hidden aria-expanded="false" aria-controls="description-mobile">
+          <span>مشاهده کامل توضیحات</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </button>
       </div>
     </section>
 
@@ -1066,8 +1071,10 @@ $showWants = ($listing['listing_mode'] ?? 'swap') !== 'sell' && ($wantCategory !
 
           <div class="lv-divider"></div>
           <h3 class="lv-section-title">توضیحات</h3>
-          <div class="lv-description is-collapsed"><?= nl2br(h(mask_contact_numbers((string)$listing['description']))) ?></div>
-          <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
+          <div class="lv-description" id="description-desktop"><?= $descriptionHtml ?></div>
+          <button type="button" class="lv-read-more" hidden aria-expanded="false" aria-controls="description-desktop">
+            <span>مشاهده کامل توضیحات</span><i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
 
           <?php if ($showWants): ?>
           <div class="lv-divider"></div>

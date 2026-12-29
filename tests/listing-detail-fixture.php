@@ -41,6 +41,11 @@ $listing=['id'=>1,'user_id'=>2,'status'=>'active','listing_mode'=>'swap','create
     'description'=>str_repeat('توضیحات آگهی برای آزمون نمایش متن و فاصله‌ها. ',22),
     'want_in_return'=>str_repeat('خواسته بلند فروشنده ',18).'پایان','want_cat_name'=>'گوشی','estimated_value'=>125000000000,
     'condition'=>'new','category_id'=>2,'category_name'=>'دیجیتال','inspection_status'=>'approved','views'=>1];
+if ($argv[1] === 'short') $listing['description'] = "سالم و تمیز\nبا جعبه";
+if ($argv[1] === 'mixed') {
+    $listing['description'] = "فارسی 🎧\n\nEnglish QCY\n\nمدل جدید\nخط چهارم\nخط پنجم\n"
+        . str_repeat('QCY', 95) . "\n<img src=x onerror=alert(1)> پایان";
+}
 $isOwner=$argv[1]==='owner';
 $user=$argv[1]==='guest'?null:['id'=>$isOwner?2:3];
 $myListings=$user && $argv[1]!=='empty' ? [['id'=>4,'condition'=>'new','title'=>'کالای من','thumb'=>null,'estimated_value'=>10,'city'=>'شیراز']] : [];
