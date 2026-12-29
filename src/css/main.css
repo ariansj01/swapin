@@ -1991,6 +1991,13 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   gap: var(--sp-5);
 }
 
+/* دسکتاپ: هر ردیف حداکثر ۳ کارت آگهی */
+@media (min-width: 992px) {
+  .listings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 
 /* Scrollable listing rows */
 .listings-rows-container {
@@ -2109,7 +2116,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   }
   #newest-listings-row {
     grid-auto-flow: row !important;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     grid-template-rows: none !important;
     grid-auto-columns: auto !important;
     margin-right: 0 !important;
@@ -3130,7 +3137,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 
 .all-listings-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-5);
 }
 
@@ -9785,7 +9792,7 @@ aside.home-sidebar,
 /* -- 25.5 Home Stores Section (Yellow BG like Premium on mobile) ----------- */
 @media (max-width: 1024px) {
     .home-listings-section--yellow {
-        background: #ffc9289e;
+        background: #F1D49B;
         width: 100vw;
         position: relative;
         left: 50%;
