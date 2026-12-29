@@ -2155,8 +2155,9 @@ function initPwaFloatingLayout() {
     const keyboardPixels = viewport ? Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop) : 0;
     const keyboardOpen = keyboardPixels > 120;
     const chatOpen = !!(chat && !chat.hidden);
-    const navHeight = !keyboardOpen && nav && getComputedStyle(nav).display !== 'none'
-      ? Math.ceil(nav.getBoundingClientRect().height) : 0;
+    const navRect = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
+    // فاصلهٔ کف ویوپورت تا بالای نوار (شامل شکاف شناور پایین) تا محتوا/دکمه‌های شناور زیر نوار نروند.
+    const navHeight = !keyboardOpen && navRect ? Math.ceil(window.innerHeight - navRect.top) : 0;
     const prompt = keyboardOpen || chatOpen ? null : install || (notify && !notify.hidden ? notify : null);
     if (resizeObserver && observedPrompt !== prompt) {
       if (observedPrompt) resizeObserver.unobserve(observedPrompt);

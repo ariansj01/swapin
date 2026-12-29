@@ -646,24 +646,26 @@ p { color: var(--text-secondary); line-height: 1.6; }
 .mobile-bottom-nav {
   display: none;
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  left: 10px;
+  right: 10px;
   z-index: 250;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-around;
   background: var(--primary);
-  border-top: 1px solid var(--border);
-  box-shadow: 0 -4px 20px rgba(7,26,51,.08);
+  border: 0;
+  border-radius: 22px;
+  padding: 7px 8px;
+  box-shadow: 0 16px 34px -14px rgba(7,26,51,.6), 0 4px 12px rgba(7,26,51,.14);
 }
 
 .mobile-bottom-nav__item {
-  flex: 1;
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 4px 2px;
+  gap: 3px;
+  padding: 2px 2px;
   font-size: .6875rem;
   font-weight: 600;
   color: #e8edf5;
@@ -671,7 +673,7 @@ p { color: var(--text-secondary); line-height: 1.6; }
   min-width: 0;
 }
 
-.mobile-bottom-nav__item i { font-size: 1.25rem; }
+.mobile-bottom-nav__item i { font-size: 1.3125rem; }
 
 .mobile-bottom-nav__item:hover,
 .mobile-bottom-nav__item.active {
@@ -679,26 +681,29 @@ p { color: var(--text-secondary); line-height: 1.6; }
 }
 
 .mobile-bottom-nav__item--fab {
-  position: relative;
-  top: -18px;
-  justify-content: flex-start;
-  padding-bottom: 12px;
+  position: static;
+  align-self: center;
+  justify-content: center;
+  padding: 0;
 }
 
 .mobile-bottom-nav__fab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -34px);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  background: var(--accent);
+  background: linear-gradient(180deg, #FFD84D 0%, #FFC928 100%);
   color: var(--primary);
-  font-size: 1.5rem;
-  box-shadow: 0 6px 16px rgba(255,201,40,.5);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.9), 0 10px 22px rgba(7,26,51,.28);
 }
 
-.mobile-bottom-nav__fab i { font-size: 1.5rem; color: var(--primary); }
+.mobile-bottom-nav__fab i { font-size: 1.9rem; color: var(--primary); line-height: 1; }
 
 @media (max-width: 991px) {
   :root { --pwa-nav-height: 88px; }
@@ -724,6 +729,9 @@ p { color: var(--text-secondary); line-height: 1.6; }
 
   .all-listings-grid {
     grid-template-columns: 1fr !important;
+  }
+  .all-listings-results .all-listings-grid{
+    width: 115%;
   }
 
   .all-listings-categories {
@@ -4501,7 +4509,8 @@ html body .categories-dropdown {
 }
 
 #open-filter-modal,
-#close-filter-modal {
+#close-filter-modal,
+#toggle-listings-map {
   min-height: 44px;
   font-size: .875rem;
 }
@@ -8215,7 +8224,7 @@ html.swaapin-ios--standalone body {
 }
 
 html.swaapin-ios .mobile-bottom-nav {
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-bottom: 7px;
 }
 
 body.swaapin-ios--overscroll {
@@ -9810,8 +9819,8 @@ aside.home-sidebar,
     }
 
     .home-listings-section--yellow .home-section-heading__link {
-        color: #071A33;
-        opacity: 0.8;
+        color: var(--text-muted);
+        opacity: 1;
     }
 
     .home-listings-section--yellow .home-section-heading::after {
@@ -10890,8 +10899,7 @@ aside.home-sidebar,
         background: linear-gradient(90deg, rgba(7, 26, 51, 0) 0%, rgba(7, 26, 51, 0.2) 100%);
     }
 
-    /* لینک/فلش کنار عنوان: دکمه شیشه‌ای مینیمال */
-    .home-listings-section--yellow .home-section-heading__link,
+    /* فلش کنار عنوان (بخش پریمیوم): دکمه شیشه‌ای مینیمال */
     .home-listings-section--premium .home-section-heading__back {
         display: inline-flex;
         align-items: center;
@@ -10910,12 +10918,10 @@ aside.home-sidebar,
         transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .home-listings-section--yellow .home-section-heading__link i,
     .home-listings-section--premium .home-section-heading__back i {
         color: #071A33 !important;
     }
 
-    .home-listings-section--yellow .home-section-heading__link:hover,
     .home-listings-section--premium .home-section-heading__back:hover {
         background: rgba(255, 255, 255, 0.78);
         transform: translateX(-2px);
