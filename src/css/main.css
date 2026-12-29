@@ -2131,10 +2131,12 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   .home-listings-section--yellow .listings-slider-arrow {
     display: inline-flex !important;
   }
-  /* دسکتاپ: در بخش «آگهی‌های ویژه» دقیقاً ۳ کارت در هر نما دیده شود */
+  /* دسکتاپ: «آگهی‌های ویژه» — عرض ثابت (px) تا با زوم صفحه سایز کارت تغییر نکند؛
+     در صورت کمبود فضا، ردیف به‌صورت افقی اسکرول می‌خورد.
+     برای تغییر اندازهٔ کارت کافیست همین مقدار را کم/زیاد کنید. */
   #featured-listings-row > .listings-scroll-card {
-    flex: 0 0 calc((100% - (var(--sp-4) * 2)) / 3) !important;
-    max-width: calc((100% - (var(--sp-4) * 2)) / 3) !important;
+    flex: 0 0 360px !important;
+    max-width: 360px !important;
   }
 
   /* دسکتاپ: کارت‌های بیشتر از ۱۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
@@ -9059,20 +9061,12 @@ aside.home-sidebar,
   box-shadow: 0 12px 40px rgba(7, 26, 51, 0.08), 0 4px 12px rgba(7, 26, 51, 0.04);
   background: #ffffff;
   border: 1px solid rgba(7, 26, 51, 0.06);
-  scrollbar-width: thin;
-  scrollbar-color: #D1D5DB transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .home-sidebar::-webkit-scrollbar {
-  width: 6px;
-}
-.home-sidebar::-webkit-scrollbar-track {
-  background: transparent;
-  border-radius: 999px;
-}
-.home-sidebar::-webkit-scrollbar-thumb {
-  background: #D1D5DB;
-  border-radius: 999px;
+  display: none;
 }
 
 .home-sidebar__inner {
@@ -9131,6 +9125,7 @@ aside.home-sidebar,
   text-decoration: none;
   color: #111827;
   transition: background-color 0.15s ease, transform 0.1s ease;
+  width: 112%;
 }
 .home-sidebar-cats__item:hover {
   background: var(--accent-light);
@@ -9164,7 +9159,7 @@ aside.home-sidebar,
   height: 100%;
 }
 .home-sidebar-cats__label {
-  font-size: 0.9375rem;
+  font-size: 0.8rem;
   font-weight: 600;
   line-height: 1.3;
 }

@@ -372,7 +372,7 @@ render_navbar($user);
 
 <?php if (!$search && !$catSlug && $page === 1): ?>
 <section class="hero hero--compact">
-  <div class="container hero__inner" style="background: var(--gradient-brand);border-radius: 10px;margin-top: 13px;padding: 15px;">
+  <div class="container hero__inner" style="background: var(--gradient-brand);border-radius: 10px;margin-top: 13px;">
     <div class="hero__visual">
       <picture>
         <source srcset="<?= APP_URL ?>/src/img/heropng.webp" type="image/webp">
