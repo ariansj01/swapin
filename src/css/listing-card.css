@@ -1,137 +1,236 @@
-/* Listing card (V2) styles — extracted from includes/listing_card.php to avoid per-card duplication */
+/* Listing card — unified horizontal design (image left / content right)
+   به‌کاررفته در تمام صفحات و در موبایل و دسکتاپ یکسان. */
+
 /* =========================================================
-   NEW LISTING CARD (V2) — Image-Top Layout
+   CARD ROOT
    ========================================================= */
-.listing-card--v2 {
-  display: flex;
-  flex-direction: column;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 18px;
-  overflow: visible;
-  transition: all 0.25s ease;
-  height: 100%;
+.listing-card.lc-uni {
+  display: flex !important;
+  flex-direction: row-reverse !important;   /* تصویر (فرزند اول) در RTL سمت چپ */
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100%;
+  padding: 10px !important;
+  background: #ffffff !important;
+  border: 1px solid #e8edf3 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 2px 10px rgba(7, 26, 51, 0.05) !important;
+  overflow: hidden !important;
+  text-decoration: none;
+  color: inherit;
+  height: auto !important;
+  min-height: 0 !important;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease !important;
 }
-.listing-card--v2:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px -12px rgba(7, 26, 51, 0.25);
-  border-color: #d1d5db;
+.listing-card.lc-uni:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 26px -12px rgba(7, 26, 51, 0.22) !important;
+  border-color: #dbe3ec !important;
 }
 
-/* ---------- Media / Image - Fixed height for ALL cards ---------- */
-.lc-media-wrapper {
+/* =========================================================
+   IMAGE
+   ========================================================= */
+.lc-uni__media {
   position: relative;
-  width: 100%;
-  height: 200px !important;
-  min-height: 200px !important;
-  max-height: 200px !important;
-  flex: 0 0 240px !important;
-  background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
-  overflow: visible;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
-  border-bottom-left-radius: 18px;
-  border-bottom-right-radius: 18px;
+  flex: 0 0 auto !important;
+  width: clamp(84px, 24vw, 104px);
+  height: clamp(84px, 24vw, 104px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f5f9;
 }
-.listing-card__media-img {
+.lc-uni__img {
   width: 100% !important;
-  height: 200px !important;
-  min-height: 200px !important;
-  max-height: 200px !important;
+  height: 100% !important;
   object-fit: cover !important;
   object-position: center center !important;
   display: block !important;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
 }
-.listing-card__media-placeholder {
+.lc-uni__placeholder {
   width: 100%;
-  height: 240px !important;
-  min-height: 240px !important;
-  max-height: 240px !important;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #9ca3af;
-  flex-shrink: 0;
+  color: #9aa7b8;
+  font-size: 1.8rem;
 }
-.listing-card__media-placeholder i { font-size: 3rem; }
 
-/* ---------- Favorite Button (Top-Left, white round) - ALWAYS VISIBLE ---------- */
-html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-fav-btn,
-.lc-fav-btn {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(4px);
-  border: none;
-  color: #071A33;
-  font-size: 1.15rem;
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  text-decoration: none;
-  z-index: 10;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) scale(1) !important;
-  pointer-events: auto !important;
-}
-html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-fav-btn:hover,
-.lc-fav-btn:hover {
-  background: #fff;
-  transform: scale(1.08) !important;
-  color: #ef4444;
-}
-html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-fav-btn.is-saved,
-.lc-fav-btn.is-saved { color: #ef4444; }
-
-/* ---------- Badges Row (Top Right/Center) - ALWAYS VISIBLE ---------- */
-html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row,
-.lc-badges-row {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+/* =========================================================
+   CONTENT
+   ========================================================= */
+.lc-uni__body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
   display: flex !important;
-  align-items: center;
-  gap: 8px;
-  z-index: 10;
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) translateX(0) scale(1) !important;
-  pointer-events: auto !important;
-  filter: none !important;
-  will-change: auto !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  text-align: right !important;
 }
-html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .lc-badge,
-.lc-badge {
-  position: relative;
+
+/* ---------- Badges ---------- */
+.lc-uni__badges {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.lc-uni__badge {
   display: inline-flex !important;
-  align-items: center;
-  gap: 3px;
-  padding: 3px 7px;
+  align-items: center !important;
+  gap: 4px;
+  padding: 4px 9px;
   border-radius: 999px;
-  font-size: .6rem;
+  font-size: 0.68rem;
   font-weight: 800;
   line-height: 1;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
-  backdrop-filter: blur(12px) saturate(160%);
-  -webkit-backdrop-filter: blur(12px) saturate(160%);
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateY(0) scale(1) !important;
-  filter: none !important;
-  cursor: help;
+  white-space: nowrap;
+  text-decoration: none;
+  border: 1px solid transparent;
 }
-.lc-badge i { font-size: .68rem; line-height: 1; display: inline-flex; align-items: center; }
+.lc-uni__badge i { font-size: 0.72rem; line-height: 1; }
 
+/* نوع معامله */
+.lc-uni__badge--sell {
+  background: #FFF3E9;
+  color: #E2661B;
+  border-color: #FBD9BE;
+}
+.lc-uni__badge--sell i { color: #F97316; }
+
+.lc-uni__badge--swap {
+  background: #EEF3F9;
+  color: #0B2C5C;
+  border-color: #DCE6F2;
+}
+.lc-uni__badge--swap i { color: #0B2C5C; }
+
+.lc-uni__badge--both {
+  background: #E8F0FF;
+  color: #0B54D0;
+  border-color: #CFE0FC;
+}
+.lc-uni__badge--both i { color: #0B54D0; }
+
+.lc-uni__badge--group {
+  background: #E8F6FF;
+  color: #0369A1;
+  border-color: #BAE6FD;
+}
+
+/* پلن/پروموشن */
+.lc-uni__badge--promo {
+  background: #FFF7E6;
+  color: #92600E;
+  border-color: #FDE2A6;
+}
+.lc-uni__badge--promo i { color: #F59E0B; }
+.lc-uni__badge--promo.listing-promo-badge--vip {
+  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
+  color: #ffffff;
+  border-color: #6D28D9;
+}
+.lc-uni__badge--promo.listing-promo-badge--vip i { color: #FFD76A; }
+.lc-uni__badge--promo.listing-promo-badge--featured {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  color: #4A2A00;
+  border-color: #D97706;
+}
+.lc-uni__badge--promo.listing-promo-badge--featured i { color: #4A2A00; }
+.lc-uni__badge--promo.listing-promo-badge--bumped {
+  background: linear-gradient(135deg, #34D399 0%, #059669 100%);
+  color: #ffffff;
+  border-color: #047857;
+}
+.lc-uni__badge--promo.listing-promo-badge--bumped i { color: #ECFDF5; }
+
+/* ---------- Title ---------- */
+.lc-uni__title {
+  margin: 0 !important;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #071A33;
+  line-height: 1.5;
+  text-align: right;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden !important;
+  word-break: break-word;
+}
+
+/* ---------- Price / Swap row ---------- */
+.lc-uni__info {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  font-size: 0.82rem;
+}
+.lc-uni__info--price { gap: 5px !important; }
+.lc-uni__price-label {
+  color: #6B7280;
+  font-weight: 600;
+}
+.lc-uni__price-amount {
+  color: #F59E0B;
+  font-weight: 900;
+}
+.lc-uni__info--want {
+  color: #334155;
+  font-weight: 700;
+}
+.lc-uni__info--want i {
+  color: #F59E0B;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.lc-uni__info--want span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Meta ---------- */
+.lc-uni__meta {
+  margin-top: auto !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px 16px !important;
+  color: #6B7280;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.lc-uni__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.lc-uni__meta i {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* =========================================================
+   RESPONSIVE TWEAKS
+   ========================================================= */
+@media (max-width: 400px) {
+  .listing-card.lc-uni { padding: 8px !important; gap: 8px !important; }
+  .lc-uni__media {
+    width: clamp(72px, 22vw, 88px);
+    height: clamp(72px, 22vw, 88px);
+  }
+  .lc-uni__title { font-size: 0.88rem; }
+  .lc-uni__price-amount { font-size: 0.88rem; }
+  .lc-uni__meta { font-size: 0.72rem; gap: 5px 12px !important; }
+}
+
+/* =========================================================
+   Badge tooltip helpers (shared by promo badge markup)
+   ========================================================= */
 .lc-badge-help {
   position: absolute;
   top: -4px;
@@ -186,425 +285,9 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
   transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
   z-index: 30;
 }
-.lc-badge:hover .lc-badge-tip,
-.lc-badge:focus-within .lc-badge-tip {
+.listing-promo-badge:hover .lc-badge-tip,
+.listing-promo-badge:focus-within .lc-badge-tip {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
-}
-
-/* VIP/Plan Badge — cream/yellow with star */
-.lc-badge--promo {
-  background: rgba(255, 245, 209, 0.55);
-  color: #92400e;
-  border: 1px solid rgba(253, 230, 138, 0.6);
-}
-.lc-badge--promo i { color: #F59E0B; }
-.lc-badge--promo.listing-promo-badge--vip {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.55) 0%, rgba(79, 70, 229, 0.55) 100%);
-  color: #ffffff;
-  border: 1px solid rgba(109, 40, 217, 0.5);
-}
-.lc-badge--promo.listing-promo-badge--vip i { color: #fbbf24; }
-.lc-badge--promo.listing-promo-badge--featured {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.55) 0%, rgba(245, 158, 11, 0.55) 100%);
-  color: #78350f;
-  border: 1px solid rgba(217, 119, 6, 0.5);
-}
-.lc-badge--promo.listing-promo-badge--featured i { color: #78350f; }
-.lc-badge--promo.listing-promo-badge--bumped {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.55) 0%, rgba(5, 150, 105, 0.55) 100%);
-  color: #ffffff;
-  border: 1px solid rgba(4, 120, 87, 0.5);
-}
-.lc-badge--promo.listing-promo-badge--bumped i { color: #ecfdf5; }
-
-/* Swap Badge — navy background */
-.lc-badge--swap {
-  background: rgba(7, 26, 51, 0.55);
-  color: #ffffff;
-  border: 1px solid rgba(7, 26, 51, 0.4);
-}
-.lc-badge--swap i { color: #FBBF24; }
-
-/* Deal Type Badge — نوع معامله (معاوضه / فروش / معاوضه یا فروش) */
-.lc-badge--deal {
-  background: rgba(255, 255, 255, 0.72);
-  color: #071A33;
-  border: 1px solid rgba(7, 26, 51, 0.15);
-  cursor: default;
-}
-.lc-badge--deal-swap {
-  background: rgba(7, 26, 51, 0.55);
-  color: #ffffff;
-  border: 1px solid rgba(7, 26, 51, 0.4);
-}
-.lc-badge--deal-swap i { color: #FBBF24; }
-.lc-badge--deal-sell {
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.62) 0%, rgba(234, 88, 12, 0.62) 100%);
-  color: #ffffff;
-  border: 1px solid rgba(194, 65, 12, 0.5);
-}
-.lc-badge--deal-sell i { color: #ffffff; }
-.lc-badge--deal-both {
-  background: linear-gradient(135deg, rgba(0, 102, 255, 0.62) 0%, rgba(7, 26, 51, 0.62) 100%);
-  color: #ffffff;
-  border: 1px solid rgba(0, 102, 255, 0.5);
-}
-.lc-badge--deal-both i { color: #FBBF24; }
-
-/* Multi-party swap Badge — blue/teal distinguishing entry point */
-.lc-badge--group {
-  background: linear-gradient(135deg, rgba(0, 102, 255, 0.62) 0%, rgba(13, 148, 136, 0.62) 100%);
-  color: #ffffff;
-  border: 1px solid rgba(2, 132, 199, 0.5);
-  text-decoration: none;
-}
-.lc-badge--group i { color: #ffffff; }
-.lc-badge--group:hover { color: #ffffff; filter: brightness(1.08); }
-
-/* ---------- Content ---------- */
-.lc-content {
-  padding: 9px 9px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-  min-height: 200px;
-}
-
-.lc-title {
-  margin: 0;
-  font-size: 0.90rem;
-  font-weight: 800;
-  color: #071A33;
-  line-height: 1.55;
-  /* text-align: center; */
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  margin-inline: auto;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Value row */
-.lc-value-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 4px;
-}
-.lc-value-label {
-  font-size: .9rem;
-  color: #6b7280;
-  font-weight: 600;
-}
-.lc-value-amount {
-  font-size: 1rem;
-  font-weight: 900;
-  color: #F59E0B;
-  line-height: 1.2;
-}
-
-/* Want Box */
-.lc-want-box {
-  margin-top: 2px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-}
-.lc-want-arrow {
-  color: #F59E0B;
-  display: inline-flex;
-  align-items: center;
-}
-.lc-want-arrow i { font-size: 1.05rem; }
-.lc-want-text {
-  flex: 1;
-  min-width: 0;
-  color: #071A33;
-  font-size: .70rem;
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.6;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Store badges */
-.lc-store-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: .78rem;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  align-self: flex-start;
-}
-.lc-store-badge--both {
-  color: #2563eb;
-  background: rgba(37,99,235,.1);
-}
-.lc-store-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: .78rem;
-  font-weight: 600;
-  color: #071A33;
-  text-decoration: none;
-  padding: 4px 10px;
-  background: rgba(59,130,246,.08);
-  border-radius: 999px;
-  align-self: flex-start;
-}
-
-/* Meta row */
-.lc-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  /* padding: 8px 0 4px; */
-  color: #6b7280;
-  font-size: .82rem;
-  font-weight: 600;
-  line-height: 1.8;
-  /* متادیتا به پایین کارت و بلافاصله بالای دکمه می‌چسبد */
-  margin-top: auto;
-}
-.lc-meta i {
-  font-size: .82rem;
-  opacity: .8;
-  margin-left: 2px;
-}
-
-/* CTA */
-.lc-cta {
-  padding-top: 4px;
-  margin-top: 6px;
-}
-.lc-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 14px 22px;
-  min-height: 46px;
-  border-radius: 14px;
-  font-size: 0.88rem;
-  font-weight: 800;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  border: 2px solid transparent;
-  line-height: 1.2;
-}
-.lc-btn i { font-size: 0.9rem; line-height: 1; }
-
-/* Swap button — yellow/orange border, navy text */
-.lc-btn--swap {
-  background: transparent;
-  border-color: #FBBF24;
-  color: #071A33;
-}
-.lc-btn--swap i { color: #F59E0B; }
-.lc-btn--swap:hover {
-  background: rgba(251, 191, 36, 0.12);
-  transform: scale(1.01);
-}
-
-/* View button (non-swap mode) */
-.lc-btn--view {
-  background: #071A33;
-  border-color: #071A33;
-  color: #ffffff;
-}
-.lc-btn--view:hover {
-  background: #14305e;
-  transform: scale(1.01);
-}
-
-/* Buy button (sell-mode listings) */
-.lc-btn--buy {
-  background: #071A33;
-  border-color: #071A33;
-  color: #ffffff;
-}
-.lc-btn--buy i { color: #ffffff; }
-.lc-btn--buy:hover {
-  background: #e65c00;
-  transform: scale(1.01);
-}
-
-/* =========================================================
-   HORIZONTAL CARD VARIANT — Image Left, Content Right
-   Used for "آگهی‌های مشابه" section
-   ========================================================= */
-.listing-card.listing-card--v2.listing-card--horizontal {
-  flex-direction: row-reverse; /* Force image to left in RTL */
-  align-items: center;
-  gap: 0;
-  padding: 10px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  overflow: hidden;
-  text-decoration: none;
-}
-.listing-card.listing-card--v2.listing-card--horizontal:hover {
-  transform: none;
-  box-shadow: 0 4px 14px rgba(7, 26, 51, 0.12);
-  border-color: #d1d5db;
-}
-
-/* Image on the left */
-.listing-card.listing-card--v2.listing-card--horizontal .lc-media-wrapper {
-  width: 90px !important;
-  min-width: 90px !important;
-  height: 90px !important;
-  min-height: 90px !important;
-  max-height: 90px !important;
-  flex: 0 0 90px !important;
-  border-radius: 6px;
-  overflow: hidden;
-  background: #f3f4f6;
-}
-.listing-card.listing-card--v2.listing-card--horizontal .listing-card__media-img {
-  width: 100% !important;
-  height: 100% !important;
-  min-height: 100% !important;
-  max-height: none !important;
-  object-fit: cover !important;
-  border-radius: 6px;
-}
-.listing-card.listing-card--v2.listing-card--horizontal .listing-card__media-placeholder {
-  width: 100%;
-  height: 100% !important;
-  min-height: 90px !important;
-  max-height: none !important;
-  border-radius: 6px;
-}
-
-/* Image count badge */
-.lc-img-count {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(0,0,0,0.6);
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  z-index: 5;
-}
-
-/* Content on the right */
-.listing-card.listing-card--v2.listing-card--horizontal .lc-content {
-  flex: 1;
-  min-width: 0;
-  min-height: 0;
-  padding: 0 16px 0 0; /* Content is to the right of image */
-  gap: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  text-align: right;
-  background: transparent;
-}
-
-/* Title — right aligned, bold navy */
-.listing-card.listing-card--v2.listing-card--horizontal .lc-title {
-  text-align: right;
-  max-width: none;
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #071A33;
-  white-space: normal;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  line-height: 1.4;
-  width: 100%;
-}
-
-.lc-h-minimal-body {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  width: 100%;
-  margin-top: auto;
-}
-
-/* Condition */
-.listing-card.listing-card--v2.listing-card--horizontal .lc-h-condition {
-  font-size: 0.85rem;
-  color: #6b7280;
-  font-weight: 400;
-  text-align: right;
-  width: 100%;
-}
-
-/* Price */
-.listing-card.listing-card--v2.listing-card--horizontal .lc-h-price {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #071A33;
-  line-height: 1.2;
-  direction: rtl;
-  text-align: right;
-  width: 100%;
-}
-.listing-card.listing-card--v2.listing-card--horizontal .lc-h-unit {
-  font-size: 0.85rem;
-  color: #071A33;
-  margin-right: 2px;
-}
-
-/* Meta row (time + location) */
-.listing-card.listing-card--v2.listing-card--horizontal .lc-h-meta {
-  color: #6b7280;
-  font-size: 0.85rem;
-  font-weight: 400;
-  text-align: right;
-  width: 100%;
-}
-
-/* Hide elements not needed in minimal layout */
-.listing-card.listing-card--v2.listing-card--horizontal .lc-cta,
-.listing-card.listing-card--v2.listing-card--horizontal .lc-fav-btn,
-.listing-card.listing-card--v2.listing-card--horizontal .lc-badges-row {
-  display: none !important;
-}
-
-/* Responsive */
-@media (max-width: 480px) {
-  .listing-card.listing-card--v2.listing-card--horizontal .lc-media-wrapper {
-    width: 72px !important;
-    min-width: 72px !important;
-    height: 72px !important;
-    min-height: 72px !important;
-    max-height: 72px !important;
-    flex: 0 0 72px !important;
-  }
-  .listing-card.listing-card--v2.listing-card--horizontal .lc-title {
-    font-size: 0.9rem;
-  }
 }
