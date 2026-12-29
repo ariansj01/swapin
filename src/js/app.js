@@ -2539,8 +2539,30 @@ function initListingsSliderArrows() {
   });
 }
 
-/* اسکرول بی‌نهایت «جدیدترین آگهی‌ها» (فقط موبایل): با رسیدن به انتهای لیست،
-   دستهٔ بعدی کارت‌ها به‌صورت خودکار نمایش داده می‌شود. */
+/* واکشی دستهٔ بعدی کارت‌های «جدیدترین آگهی‌ها» از سرور (offset/limit).
+   برای اسکرول بی‌نهایت موبایل و دکمهٔ «نمایش بیشتر» دسکتاپ استفاده می‌شود. */
+async function fetchNewestListingsPage(offset, limit) {
+  const params = new URLSearchParams(window.location.search);
+  params.set('partial', 'newest');
+  params.set('offset', String(offset));
+  params.set('limit', String(limit));
+  try {
+    const res = await fetch(getAppUrl() + '/?' + params.toString(), {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    });
+    if (!res.ok) return null;
+    const html = await res.text();
+    const m = html.match(/<!--HASMORE:([01])-->/);
+    const itemsHtml = html.replace(/<!--HASMORE:[01]-->/, '');
+    const count = (itemsHtml.match(/class="listings-scroll-card"/g) || []).length;
+    return { itemsHtml, count, hasMore: m ? m[1] === '1' : false };
+  } catch (_) {
+    return null;
+  }
+}
+
+/* اسکرول بی‌نهایت «جدیدترین آگهی‌ها» (فقط موبایل): ابتدا کارت‌های پنهانِ همان
+   صفحه، سپس دسته‌های بعدی از سرور تا نمایش همهٔ آگهی‌ها بارگذاری می‌شوند. */
 function initNewestListingsInfiniteScroll() {
   const section = document.querySelector('.home-listings-section--newest');
   if (!section) return;
@@ -2551,6 +2573,11 @@ function initNewestListingsInfiniteScroll() {
 
   const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
+  let nextOffset = parseInt(row.dataset.nextOffset || '0', 10) || 0;
+  const total = parseInt(row.dataset.total || '0', 10) || 0;
+  let serverDone = nextOffset >= total;
+  let loading = false;
+
   function revealNext(batch) {
     const hidden = row.querySelectorAll('.listings-scroll-card--extra:not(.is-shown)');
     if (!hidden.length) return false;
@@ -2558,22 +2585,35 @@ function initNewestListingsInfiniteScroll() {
     return true;
   }
 
+  async function loadMore() {
+    if (loading || serverDone || !isMobile()) return;
+    loading = true;
+    const data = await fetchNewestListingsPage(nextOffset, 12);
+    loading = false;
+    if (!data || !data.count) { serverDone = true; return; }
+    row.insertAdjacentHTML('beforeend', data.itemsHtml);
+    nextOffset += data.count;
+    if (!data.hasMore) serverDone = true;
+  }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting || !isMobile()) return;
-      // تا وقتی sentinel در دید است و کارت مخفی باقی مانده، دستهٔ بعدی را نشان بده
+      // تا وقتی کارت پنهانی مانده، دستهٔ بعدیِ همان صفحه را نشان بده
       if (revealNext(10)) {
         observer.unobserve(sentinel);
         requestAnimationFrame(() => observer.observe(sentinel));
+        return;
       }
+      loadMore();
     });
   }, { rootMargin: '300px 0px' });
 
   observer.observe(sentinel);
 }
 
-/* دکمه «نمایش بیشتر» «جدیدترین آگهی‌ها» (فقط دسکتاپ): هر کلیک سه ردیف
-   (به اندازهٔ تعداد ستون‌های گرید) از کارت‌های مخفی را نمایان می‌کند. موبایل از اسکرول بی‌نهایت استفاده می‌کند. */
+/* دکمه «نمایش بیشتر» «جدیدترین آگهی‌ها» (فقط دسکتاپ): ابتدا کارت‌های پنهانِ همان
+   صفحه را نمایان می‌کند و پس از اتمام آن‌ها، دستهٔ بعدی را از سرور بارگذاری می‌کند. */
 function initNewestListingsShowMore() {
   const section = document.querySelector('.home-listings-section--newest');
   if (!section) return;
@@ -2585,6 +2625,11 @@ function initNewestListingsShowMore() {
 
   const isDesktop = () => window.matchMedia('(min-width: 992px)').matches;
 
+  let nextOffset = parseInt(row.dataset.nextOffset || '0', 10) || 0;
+  const total = parseInt(row.dataset.total || '0', 10) || 0;
+  let serverDone = nextOffset >= total;
+  let loading = false;
+
   function hiddenCards() {
     return row.querySelectorAll('.listings-scroll-card--extra:not(.is-shown)');
   }
@@ -2592,16 +2637,35 @@ function initNewestListingsShowMore() {
   // تعداد ستون‌های فعلی گرید تا هر کلیک دقیقاً چند ردیف اضافه کند.
   function rowsPerClick() {
     const cols = (getComputedStyle(row).gridTemplateColumns.match(/\S+/g) || []).length;
-    return Math.max(1, (cols || 4) * 3);
+    return Math.max(1, (cols || 3) * 3);
   }
 
   function syncButton() {
-    wrap.classList.toggle('is-hidden', !(isDesktop() && hiddenCards().length > 0));
+    const hasMore = hiddenCards().length > 0 || !serverDone;
+    wrap.classList.toggle('is-hidden', !(isDesktop() && hasMore));
   }
 
-  btn.addEventListener('click', () => {
+  async function loadServerPage() {
+    if (loading || serverDone) return;
+    loading = true;
+    btn.disabled = true;
+    const data = await fetchNewestListingsPage(nextOffset, rowsPerClick());
+    loading = false;
+    btn.disabled = false;
+    if (!data || !data.count) { serverDone = true; return; }
+    row.insertAdjacentHTML('beforeend', data.itemsHtml);
+    nextOffset += data.count;
+    if (!data.hasMore) serverDone = true;
+  }
+
+  btn.addEventListener('click', async () => {
     const hidden = hiddenCards();
-    Array.prototype.slice.call(hidden, 0, rowsPerClick()).forEach((card) => card.classList.add('is-shown'));
+    if (hidden.length) {
+      Array.prototype.slice.call(hidden, 0, rowsPerClick()).forEach((card) => card.classList.add('is-shown'));
+      syncButton();
+      return;
+    }
+    await loadServerPage();
     syncButton();
   });
 

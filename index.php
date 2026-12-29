@@ -196,18 +196,42 @@ if ($searchFilter['relevance'] !== '') {
     $selectCols  .= ', (' . $searchFilter['relevance'] . ') AS search_score';
     $selectParams = $searchFilter['relevance_params'];
 }
-$listings = DB::fetchAll(
-    "SELECT {$selectCols}
+$listingsSql = "SELECT {$selectCols}
      FROM listings l
      JOIN users u ON u.id = l.user_id
      JOIN categories c ON c.id = l.category_id
      LEFT JOIN categories wc ON wc.id = l.want_category_id
      {$where}
-     ORDER BY {$orderBy}
-     LIMIT ? OFFSET ?",
+     ORDER BY {$orderBy}";
+$listings = DB::fetchAll(
+    $listingsSql . " LIMIT ? OFFSET ?",
     array_merge($selectParams, $params, [$displayLimit, $pag['offset']])
 );
 listing_card_prefetch($listings);
+
+// ─── رندر پارشیال: فقط کارت‌های «جدیدترین آگهی‌ها» ──────────────────────────────
+// برای اسکرول بی‌نهایت موبایل و دکمهٔ «نمایش بیشتر» دسکتاپ؛ دستهٔ بعدی آگهی‌ها
+// با پارامترهای offset/limit از همان کوئری صفحهٔ اصلی خوانده می‌شود.
+if (($_GET['partial'] ?? '') === 'newest') {
+    $pOffset = max(0, (int)($_GET['offset'] ?? 0));
+    $pLimit  = min(24, max(1, (int)($_GET['limit'] ?? 12)));
+    $pRows   = DB::fetchAll(
+        $listingsSql . " LIMIT ? OFFSET ?",
+        array_merge($selectParams, $params, [$pLimit, $pOffset])
+    );
+    listing_card_prefetch($pRows);
+    // استایل کارت‌ها قبلاً در صفحهٔ اصلی بارگذاری شده؛ از تکرار لینک CSS در HTML پارشیال جلوگیری می‌کنیم.
+    $GLOBALS['lc_card_assets_loaded'] = true;
+    header('Content-Type: text/html; charset=utf-8');
+    header('X-Robots-Tag: noindex, nofollow');
+    echo '<!--HASMORE:' . (($pOffset + count($pRows)) < $total ? '1' : '0') . '-->';
+    foreach ($pRows as $l) {
+        echo '<div class="listings-scroll-card">';
+        include __DIR__ . '/includes/listing_card.php';
+        echo '</div>';
+    }
+    exit;
+}
 
 // ─── آگهی‌های ویژه ───────────────────────────────────────────────────────────
 // ردیف ویژهٔ صفحهٔ اصلی: فقط در صفحهٔ ۱ و بدون فیلتر متنی/دسته، آگهی‌های دارای
@@ -657,7 +681,7 @@ render_navbar($user);
               <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="newest-listings-row" aria-label="آگهی بعدی">
                 <i class="bi bi-chevron-right"></i>
               </button>
-              <div class="listings-scroll-row" id="newest-listings-row">
+              <div class="listings-scroll-row" id="newest-listings-row" data-next-offset="<?= (int)$pag['offset'] + count($listings) ?>" data-total="<?= (int)$total ?>">
                 <?php foreach (array_slice($listings, 0, 60) as $lcIdx => $l): ?>
                 <div class="listings-scroll-card<?= $lcIdx >= 20 ? ' listings-scroll-card--extra' : '' ?>">
                   <?php 
