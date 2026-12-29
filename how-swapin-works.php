@@ -228,9 +228,9 @@ render_navbar($user);
 
         <div class="howx-howto">
           <img
-            src="<?= APP_URL ?>/src/img/how-swapin-works.webp"
-            alt="مراحل مبادله در سواپین: ثبت کالا، ارزش‌گذاری، پیشنهاد هوشمند، توافق، اتاق امن و تحویل"
-            width="1620" height="1163" loading="lazy" decoding="async">
+            src="<?= APP_URL ?>/src/img/017221ab-2787-4a9e-b661-1b51030e8b2d.png"
+            alt="خرید قسطی و معاوضه کالا با سواپین: خرید از فروشگاه‌ها، معاوضه با افراد، پرداخت مابه‌التفاوت قسطی و اعتبار و شرایط متنوع"
+            width="1902" height="827" loading="lazy" decoding="async">
         </div>
       </section>
     </div>

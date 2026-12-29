@@ -338,6 +338,15 @@ function aick_state(int $categoryId): array {
 }
 
 /**
+ * آیا کلیدواژه به لندینگ «کارکرده» اشاره دارد؟ (چیپ‌های حاوی «کارکرده»)
+ * نرمال‌سازی: ي→ی و ك→ک تا املای عربی/فارسی یکسان دیده شود.
+ */
+function aick_is_used_keyword(string $kw): bool {
+    $norm = str_replace(['ي', 'ك'], ['ی', 'ک'], trim($kw));
+    return str_contains($norm, 'کارکرده');
+}
+
+/**
  * رندر بخش «جستجوی هوشمند» در سایدبار صفحه دسته‌بندی.
  * در هر صفحه‌ای که سایدبار دسته‌بندی دارد (همه‌ی آگهی‌ها، نقشه و …) قابل استفاده است.
  *
@@ -361,24 +370,26 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
         return $v !== null && $v !== '' && $v !== '0';
     };
 
-    // اگر پایه، مسیر جستجوی «/iran» است و مکان مشخص است، مستقیم به آدرس نهایی مکان
-    // لینک بده تا کلیک چیپ باعث ریدایرکت ۳۰۱ (?city= → /{location}) نشود.
-    $basePath     = rtrim((string) parse_url($baseUrl, PHP_URL_PATH), '/');
-    $cityName     = trim((string) ($baseParams['city'] ?? ''));
-    $filterParams = $baseParams;
-    unset($filterParams['city']);
-    $directPath = ($basePath === '/iran' && $cityName !== '')
-        ? swaapin_location_search_url($cityName, $catSlug, [])
-        : null;
-
-    if ($directPath !== null) {
-        $baseUrl   = $directPath;
-        $baseQuery = http_build_query(array_filter($filterParams, $keep));
+    // پایه لینک = مسیر تمیز جاری (/{location}/{category}[/…][/used]) که از فراخوان پاس داده می‌شود.
+    // اگر دسته در خودِ مسیر باشد (ساختار فاز ۲) مکان و دسته از مسیر گرفته می‌شوند و هیچ پارامتر
+    // ?city=/?cat= تولید نمی‌شود؛ در غیر این صورت (صفحهٔ پارامتری مثل /listings/map) cat حفظ می‌شود.
+    $baseUrl    = rtrim($baseUrl, '/');
+    $basePath   = (string) parse_url($baseUrl, PHP_URL_PATH);
+    $catInPath  = ($catSlug !== '' && preg_match('#/' . preg_quote($catSlug, '#') . '(?:/|$)#i', $basePath) === 1);
+    if ($catInPath) {
+        unset($baseParams['city'], $baseParams['cat']);
     } else {
-        $baseQuery = http_build_query(array_filter(array_merge($baseParams, ['cat' => $catSlug]), $keep));
+        $baseParams['cat'] = $catSlug;
     }
+    $baseQuery  = http_build_query(array_filter($baseParams, $keep));
+    $isUsedBase = $catInPath && str_ends_with($basePath, '/used');
+    // چیپ «کارکرده» → لندینگ اختصاصی /{location}/{category}/used (نه جستجوی متنی ?q=)
+    $usedUrl    = ($catInPath && !$isUsedBase) ? $baseUrl . '/used' : '';
 
-    $buildSearchLink = static function (string $kw) use ($baseUrl, $baseQuery): string {
+    $buildSearchLink = static function (string $kw) use ($baseUrl, $baseQuery, $usedUrl, $isUsedBase): string {
+        if ($usedUrl !== '' && !$isUsedBase && aick_is_used_keyword($kw)) {
+            return $usedUrl . ($baseQuery !== '' ? '?' . $baseQuery : '');
+        }
         $qs = $baseQuery !== '' ? $baseQuery . '&' : '';
         return $baseUrl . '?' . $qs . 'q=' . urlencode($kw);
     };
@@ -388,15 +399,16 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
          data-stale="<?= $stale ?>"
          data-endpoint="<?= h($endpoint) ?>"
          data-base-url="<?= h($baseUrl) ?>"
-         data-base-query="<?= h($baseQuery) ?>">
+         data-base-query="<?= h($baseQuery) ?>"
+         data-used-url="<?= h($usedUrl) ?>">
       <p style="font-size:.9rem;font-weight:bold;color:#555;margin:0 0 6px;display:flex;align-items:center;gap:8px">
         <i class="bi bi-stars"></i> جستجوی هوشمند
       </p>
       <p class="fs-xs text-muted" style="margin:0 0 8px">پیشنهاد هوش مصنوعی بر اساس آگهی‌های همین دسته</p>
       <div class="related-searches__chips" id="ai-cat-search-chips">
         <?php if ($keywords): ?>
-          <?php foreach ($keywords as $kw): ?>
-          <a href="<?= h($buildSearchLink($kw)) ?>" class="filter-chip" rel="nofollow"><?= h($kw) ?></a>
+          <?php foreach ($keywords as $kw): $kwIsUsed = !$isUsedBase && aick_is_used_keyword($kw); ?>
+          <a href="<?= h($buildSearchLink($kw)) ?>" class="filter-chip"<?= $kwIsUsed ? '' : ' rel="nofollow"' ?>><?= h($kw) ?></a>
           <?php endforeach; ?>
         <?php else: ?>
           <span class="fs-xs text-muted"><i class="bi bi-arrow-repeat"></i> در حال آماده‌سازی کلیدواژه‌ها…</span>
@@ -421,10 +433,19 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
         var endpoint  = box.getAttribute('data-endpoint') || '';
         var baseUrl   = box.getAttribute('data-base-url') || '';
         var baseQuery = box.getAttribute('data-base-query') || '';
+        var usedUrl   = box.getAttribute('data-used-url') || '';
         var chips     = document.getElementById('ai-cat-search-chips');
         if (!slug || !endpoint || !chips) { return; }
 
+        function isUsedKeyword(kw) {
+          return /کارکرده/.test(String(kw).replace(/ي/g, 'ی').replace(/ك/g, 'ک'));
+        }
+
         function keywordLink(kw) {
+          // چیپ «کارکرده» → لندینگ اختصاصی /used (نه جستجوی متنی ?q=)
+          if (usedUrl && isUsedKeyword(kw)) {
+            return usedUrl + (baseQuery ? '?' + baseQuery : '');
+          }
           var qs = baseQuery ? (baseQuery + '&q=' + encodeURIComponent(kw)) : ('q=' + encodeURIComponent(kw));
           return baseUrl + '?' + qs;
         }
@@ -437,7 +458,8 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
             if (!kw) { return; }
             var a = document.createElement('a');
             a.className = 'filter-chip';
-            a.setAttribute('rel', 'nofollow');
+            // چیپ «کارکرده» لندینگ اختصاصی دارد → قابل کراول؛ بقیه جستجوهای آزاد nofollow
+            if (!isUsedKeyword(kw)) { a.setAttribute('rel', 'nofollow'); }
             a.textContent = kw;
             a.setAttribute('href', keywordLink(kw));
             chips.appendChild(a);
