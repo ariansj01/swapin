@@ -644,6 +644,7 @@ p { color: var(--text-secondary); line-height: 1.6; }
 }
 
 .mobile-bottom-nav {
+  height: 10%;
   display: none;
   position: fixed;
   bottom: calc(10px + env(safe-area-inset-bottom, 0px));
