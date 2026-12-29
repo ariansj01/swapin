@@ -87,18 +87,36 @@ function initLvReadMore(root) {
   const desc = root.querySelector('.lv-desc, .lv-description');
   const btn = root.querySelector('.lv-read-more');
   if (!desc || !btn) return;
-  function measure() {
-    if (!root.offsetWidth) return;
-    desc.classList.add('is-collapsed');
-    const overflows = desc.scrollHeight > desc.clientHeight + 1;
-    desc.classList.toggle('is-collapsed', overflows && !lvExpanded);
-    btn.style.display = overflows ? '' : 'none';
-    btn.setAttribute('aria-expanded', String(lvExpanded));
-    btn.innerHTML = lvExpanded ? 'بستن <i class="bi bi-chevron-up"></i>' :
-      'مشاهده بیشتر <i class="bi bi-chevron-down"></i>';
+  const label = btn.querySelector('span');
+  let needsToggle = false;
+  function render() {
+    desc.classList.toggle('is-collapsed', needsToggle && !lvExpanded);
+    btn.hidden = !needsToggle;
+    btn.setAttribute('aria-expanded', String(lvExpanded && needsToggle));
+    (label || btn).textContent = lvExpanded ? 'نمایش کمتر' : 'مشاهده کامل توضیحات';
   }
-  btn.addEventListener('click', () => { lvExpanded = !lvExpanded; measure(); });
-  new ResizeObserver(measure).observe(root);
+  function measure() {
+    if (!desc.clientWidth) return;
+    // Measure the actual preview after layout, excluding blank paragraph gaps.
+    desc.classList.add('is-collapsed');
+    needsToggle = desc.scrollHeight > desc.clientHeight + 1;
+    render();
+  }
+  btn.addEventListener('click', () => {
+    const before = btn.getBoundingClientRect().top;
+    lvExpanded = !lvExpanded;
+    render();
+    // Keep the control under the finger when a long explanation folds away.
+    if (!lvExpanded && btn.getBoundingClientRect().top < before - 1) {
+      window.scrollBy({top: btn.getBoundingClientRect().top - before, behavior: 'instant'});
+    }
+  });
+  let lastWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastWidth) return;
+    lastWidth = entry.contentRect.width;
+    measure();
+  }).observe(desc);
   document.fonts.ready.then(measure);
   measure();
 }

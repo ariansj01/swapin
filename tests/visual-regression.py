@@ -154,17 +154,18 @@ FIXTURES = {
     """,
     "steps_compact": """
       <main class='container section-sm'><section class='home-steps home-steps--compact' id='home-steps'>
-        <div class='steps-grid steps-grid--compact'>
-          <article class='step-card step-card--compact is-visible'><div class='step-card__content step-card__content--compact'>
-            <div class='step-card__icon-wrap'><div class='step-card__icon step-card__icon--compact'><i>◆</i></div></div>
-            <div class='step-card__text step-card__text--compact'><h3>ثبت آگهی</h3><p>عکس بگیرید و ثبت کنید.</p></div>
-          </div></article>
-          <article class='step-card step-card--compact is-visible'><div class='step-card__content step-card__content--compact'>
-            <div class='step-card__icon-wrap'><div class='step-card__icon step-card__icon--compact'><i>◆</i></div></div>
-            <div class='step-card__text step-card__text--compact'><h3>دریافت پیشنهاد</h3><p>پیشنهادهای معامله بگیرید.</p></div>
-          </div></article>
-        </div></section></main>
-    """,
+        <div class='steps-grid steps-grid--compact'>""" + "".join(
+          f"""<article class='step-card step-card--compact is-visible'>
+            <span class='step-card__number step-card__number--compact'>{number}</span>
+            <div class='step-card__content step-card__content--compact'>
+              <div class='step-card__icon-wrap'><div class='step-card__icon step-card__icon--compact'><i>◆</i></div></div>
+              <div class='step-card__text step-card__text--compact'><h3>{title}</h3><p>{description}</p></div>
+            </div></article>""" for number, title, description in (
+              ("۱", "ثبت آگهی", "عکس بگیرید و ثبت کنید."),
+              ("۲", "دریافت پیشنهاد", "پیشنهادهای معامله بگیرید."),
+              ("۳", "توافق با طرف مقابل", "درباره شرایط توافق کنید."),
+              ("۴", "انجام معامله", "در مکان امن معامله کنید."),
+          )) + "</div></section></main>",
 }
 
 BASE_FIXTURES = {

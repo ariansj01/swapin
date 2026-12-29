@@ -1,6 +1,6 @@
 {
-  "css_sha256": "11a440cc06921b864a52955a1eaca4de7cdf8c814bc6a2cffae98f03a344b442",
-  "fixture_sha256": "00b705f65f8e9ec7a9f15226e21d225027d012470a1f0a01c8e2d022721a363d",
+  "css_sha256": "907d33c32bfacc0935d7b22410df6d26089987b916cc6c2b23659681f3057219",
+  "fixture_sha256": "623bc9f9c135e0e9c6494f5ec785c5c71ac0f8a1e781f236b80327243d1a6d12",
   "approved_fixtures": [
     "listing_detail-320",
     "listing_detail-360",
@@ -34,7 +34,18 @@
     "listing_detail-1024",
     "listing_detail-1280",
     "listing_detail-1440",
-    "listing_detail-1920"
+    "listing_detail-1920",
+    "steps_compact-320",
+    "steps_compact-360",
+    "steps_compact-375",
+    "steps_compact-390",
+    "steps_compact-414",
+    "steps_compact-430",
+    "steps_compact-768",
+    "steps_compact-1024",
+    "steps_compact-1280",
+    "steps_compact-1440",
+    "steps_compact-1920"
   ],
-  "reason": "Detail comparison reviewed at all 11 widths. Production stylesheet order, the mobile action offset and the desktop action row changed. Existing login and OTP fixtures use their prior reviewed markup differences. No new unrelated fixture differences."
+  "reason": "Four numbered steps in one, two or four columns and listing text leading reviewed at 11 widths. Existing login and OTP fixture differences retained. No other visual changes."
 }
