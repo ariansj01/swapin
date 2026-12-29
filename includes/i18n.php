@@ -418,7 +418,7 @@ function wizard_category_seed(): array {
         'electronics'     => ['name' => 'کالای دیجیتال',           'icon' => 'bi bi-phone',       'sort_order' => 1],
         'real-estate'     => ['name' => 'املاک',                   'icon' => 'bi bi-buildings',   'sort_order' => 2],
         'vehicles'        => ['name' => 'وسایل نقلیه',             'icon' => 'bi bi-car-front',   'sort_order' => 3],
-        'home-kitchen'    => ['name' => 'لوازم خانه و آشپزخانه',   'icon' => 'bi bi-house-heart', 'sort_order' => 4],
+        'home-kitchen'    => ['name' => 'خانه و آشپزخانه',   'icon' => 'bi bi-house-heart', 'sort_order' => 4],
         'personal-items'  => ['name' => 'وسایل شخصی',              'icon' => 'bi bi-person-badge','sort_order' => 5],
         'leisure-hobbies' => ['name' => 'سرگرمی و فراغت',          'icon' => 'bi bi-joystick',    'sort_order' => 6],
         'tools-equipment' => ['name' => 'مصالح، ابزار و تجهیزات',  'icon' => 'bi bi-hammer',      'sort_order' => 7],
@@ -467,7 +467,7 @@ function swaapin_category_tree(): array {
         ],
         // ─────────────────────────────────────────────── 4. خانه و آشپزخانه
         'home-kitchen' => [
-            'name' => 'لوازم خانه و آشپزخانه', 'icon' => 'bi bi-house-heart', 'sort_order' => 4,
+            'name' => 'خانه و آشپزخانه', 'icon' => 'bi bi-house-heart', 'sort_order' => 4,
             'children' => [
                 ['slug' => 'furniture',       'name' => 'مبلمان و دکور',          'sort_order' => 1],
                 ['slug' => 'carpet',          'name' => 'فرش و منسوجات خانگی',    'sort_order' => 2],

@@ -96,7 +96,7 @@ function commission_public_table(): array {
         'vehicles'        => 'وسایل نقلیه (خودرو، موتورسیکلت)',
         'real-estate'     => 'املاک و مستغلات',
         'electronics'     => 'کالای دیجیتال (موبایل، لپ‌تاپ، کنسول)',
-        'home-kitchen'    => 'لوازم خانه و آشپزخانه',
+        'home-kitchen'    => 'خانه و آشپزخانه',
         'personal-items'  => 'وسایل شخصی (پوشاک، ساعت، زیورآلات)',
         'leisure-hobbies' => 'سرگرمی و فراغت (بازی، کتاب، ورزشی)',
         'tools-equipment' => 'مصالح، ابزار و تجهیزات',

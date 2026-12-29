@@ -17,7 +17,7 @@
 
     <!-- Title + Count -->
     <div class="home-sidebar__header">
-      <h3 class="home-sidebar__title">دسته‌بندی‌های محبوب</h3>
+      <h3 class="home-sidebar__title">دسته‌بندی‌ها</h3>
       <!-- <span class="home-sidebar__count"><?= fmt_num($total ?? 0) ?> دسته</span> -->
     </div>
 
@@ -28,7 +28,7 @@
           ['slug' => 'real-estate',     'name' => 'املاک',                  'icon' => 'bi-house',      'img'  => 'real-estate.png'],
           ['slug' => 'vehicles',        'name' => 'وسایل نقلیه',            'icon' => 'bi-car-front',  'img'  => 'vehicles.png'],
           ['slug' => 'electronics',     'name' => 'کالای دیجیتال',          'icon' => 'bi-phone',      'img'  => 'electronic-devices.png'],
-          ['slug' => 'home-kitchen',    'name' => 'لوازم خانه و آشپزخانه',  'icon' => 'bi-chef-hat',   'img'  => 'home-kitchen.png'],
+          ['slug' => 'home-kitchen',    'name' => 'خانه و آشپزخانه',  'icon' => 'bi-chef-hat',   'img'  => 'home-kitchen.png'],
           ['slug' => 'personal-items',  'name' => 'وسایل شخصی',             'icon' => 'bi-t-shirt',    'img'  => 'personal.png'],
           ['slug' => 'leisure-hobbies', 'name' => 'سرگرمی و فراغت',         'icon' => 'bi-soccer',     'img'  => 'leisure-hobbies.png'],
           ['slug' => 'tools-equipment', 'name' => 'مصالح، ابزار و تجهیزات', 'icon' => 'bi-hammer',     'img'  => 'tools-materials-equipment.png'],
@@ -103,7 +103,7 @@
         </div>
 
         <!-- مرتب‌سازی -->
-        <div class="home-sidebar-field">
+        <div class="home-sidebar-field" style="margin-top: 25px;">
           <label class="home-sidebar-field__label" for="sidebar-sort-select">
             <i class="bi bi-sort-down-alt"></i> مرتب‌سازی
           </label>

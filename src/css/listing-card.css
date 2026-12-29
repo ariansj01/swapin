@@ -127,23 +127,23 @@
 }
 .lc-uni__badge--promo i { color: #F59E0B; }
 .lc-uni__badge--promo.listing-promo-badge--vip {
-  background: linear-gradient(135deg, #8B5CF6 0%, #6D28D9 100%);
-  color: #ffffff;
-  border-color: #6D28D9;
+  background: #F2ECFE;
+  color: #5B21B6;
+  border-color: #DDD1FB;
 }
-.lc-uni__badge--promo.listing-promo-badge--vip i { color: #FFD76A; }
+.lc-uni__badge--promo.listing-promo-badge--vip i { color: #7C3AED; }
 .lc-uni__badge--promo.listing-promo-badge--featured {
-  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
-  color: #4A2A00;
-  border-color: #D97706;
+  background: #FFF8E3;
+  color: #8A5A00;
+  border-color: #FBE7A6;
 }
-.lc-uni__badge--promo.listing-promo-badge--featured i { color: #4A2A00; }
+.lc-uni__badge--promo.listing-promo-badge--featured i { color: #D99A00; }
 .lc-uni__badge--promo.listing-promo-badge--bumped {
-  background: linear-gradient(135deg, #34D399 0%, #059669 100%);
-  color: #ffffff;
-  border-color: #047857;
+  background: #E7F8F0;
+  color: #047857;
+  border-color: #B9EBD6;
 }
-.lc-uni__badge--promo.listing-promo-badge--bumped i { color: #ECFDF5; }
+.lc-uni__badge--promo.listing-promo-badge--bumped i { color: #059669; }
 
 /* ---------- Title ---------- */
 .lc-uni__title {
