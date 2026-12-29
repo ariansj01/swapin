@@ -3,15 +3,25 @@
    NEW LISTING CARD (V2) — Image-Top Layout
    ========================================================= */
 .listing-card--v2 {
+  --lc-radius: 18px;
+  --lc-gap: 8px;
+  --lc-inset: 12px;
+  --lc-ink: var(--primary, #071a33);
+  --lc-muted: #526078;
+  --lc-photo-height: 200px;
+  --lc-outline: #e5e7eb;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 18px;
+  border: 1px solid var(--lc-outline);
+  border-radius: var(--lc-radius);
   overflow: visible;
-  transition: all 0.25s ease;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
   height: 100%;
 }
+.listing-card--v2.listing-plan-vip { --lc-outline: #b7a5ee; }
+.listing-card--v2.listing-plan-featured { --lc-outline: #e6b431; }
 .listing-card--v2:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 32px -12px rgba(7, 26, 51, 0.25);
@@ -22,40 +32,45 @@
 .lc-media-wrapper {
   position: relative;
   width: 100%;
-  height: 200px !important;
-  min-height: 200px !important;
-  max-height: 200px !important;
-  flex: 0 0 240px !important;
+  height: var(--lc-photo-height);
+  flex: none;
   background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
-  overflow: visible;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
-  border-bottom-left-radius: 18px;
-  border-bottom-right-radius: 18px;
+  border-radius: var(--lc-radius) var(--lc-radius) 0 0;
 }
-.listing-card__media-img {
-  width: 100% !important;
-  height: 200px !important;
-  min-height: 200px !important;
-  max-height: 200px !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  display: block !important;
-  border-top-left-radius: 18px;
-  border-top-right-radius: 18px;
-}
-.listing-card__media-placeholder {
+.lc-media-wrapper :is(.listing-card__media-img, .listing-card__media-placeholder) {
   width: 100%;
-  height: 240px !important;
-  min-height: 240px !important;
-  max-height: 240px !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #9ca3af;
-  flex-shrink: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border-radius: inherit;
+}
+.lc-media-wrapper .listing-card__media-placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--lc-muted);
+}
+@media (max-width: 1024px) {
+  .listings-scroll-card .listing-card--premium-horizontal {
+    padding: var(--lc-inset);
+    row-gap: var(--lc-gap);
+    grid-template-rows: auto 1fr auto auto;
+  }
+  .listings-scroll-card .listing-card--premium-horizontal .lc-media-wrapper {
+    border-radius: calc(var(--lc-radius) - 6px);
+  }
+  .listings-scroll-card .listing-card--premium-horizontal .lc-want-box {
+    align-self: start;
+    padding: 6px;
+  }
 }
 .listing-card__media-placeholder i { font-size: 3rem; }
+
+@media (min-width: 1025px) {
+  .listing-card--v2:not(.listing-card--horizontal) .lc-media-wrapper:has(.lc-fav-btn) .lc-badges-row {
+    max-width: calc(100% - 74px);
+  }
+}
 
 /* ---------- Favorite Button (Top-Left, white round) - ALWAYS VISIBLE ---------- */
 html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-fav-btn,
@@ -101,7 +116,9 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row,
   right: 12px;
   display: flex !important;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  max-width: calc(100% - 24px);
+  flex-wrap: wrap;
   z-index: 10;
   opacity: 1 !important;
   visibility: visible !important;
@@ -118,9 +135,9 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
   gap: 3px;
   padding: 3px 7px;
   border-radius: 999px;
-  font-size: .6rem;
+  font-size: .75rem;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.35;
   box-shadow: 0 3px 10px rgba(0,0,0,0.12);
   backdrop-filter: blur(12px) saturate(160%);
   -webkit-backdrop-filter: blur(12px) saturate(160%);
@@ -201,19 +218,19 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
 }
 .lc-badge--promo i { color: #F59E0B; }
 .lc-badge--promo.listing-promo-badge--vip {
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.55) 0%, rgba(79, 70, 229, 0.55) 100%);
+  background: #6d28d9;
   color: #ffffff;
   border: 1px solid rgba(109, 40, 217, 0.5);
 }
 .lc-badge--promo.listing-promo-badge--vip i { color: #fbbf24; }
 .lc-badge--promo.listing-promo-badge--featured {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.55) 0%, rgba(245, 158, 11, 0.55) 100%);
+  background: #fbbf24;
   color: #78350f;
   border: 1px solid rgba(217, 119, 6, 0.5);
 }
 .lc-badge--promo.listing-promo-badge--featured i { color: #78350f; }
 .lc-badge--promo.listing-promo-badge--bumped {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.55) 0%, rgba(5, 150, 105, 0.55) 100%);
+  background: #047857;
   color: #ffffff;
   border: 1px solid rgba(4, 120, 87, 0.5);
 }
@@ -235,19 +252,19 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
   cursor: default;
 }
 .lc-badge--deal-swap {
-  background: rgba(7, 26, 51, 0.55);
+  background: var(--lc-ink);
   color: #ffffff;
   border: 1px solid rgba(7, 26, 51, 0.4);
 }
 .lc-badge--deal-swap i { color: #FBBF24; }
 .lc-badge--deal-sell {
-  background: linear-gradient(135deg, rgba(255, 102, 0, 0.62) 0%, rgba(234, 88, 12, 0.62) 100%);
+  background: #c2410c;
   color: #ffffff;
   border: 1px solid rgba(194, 65, 12, 0.5);
 }
 .lc-badge--deal-sell i { color: #ffffff; }
 .lc-badge--deal-both {
-  background: linear-gradient(135deg, rgba(0, 102, 255, 0.62) 0%, rgba(7, 26, 51, 0.62) 100%);
+  background: var(--lc-ink);
   color: #ffffff;
   border: 1px solid rgba(0, 102, 255, 0.5);
 }
@@ -255,7 +272,7 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
 
 /* Multi-party swap Badge — blue/teal distinguishing entry point */
 .lc-badge--group {
-  background: linear-gradient(135deg, rgba(0, 102, 255, 0.62) 0%, rgba(13, 148, 136, 0.62) 100%);
+  background: #0369a1;
   color: #ffffff;
   border: 1px solid rgba(2, 132, 199, 0.5);
   text-decoration: none;
@@ -265,78 +282,71 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
 
 /* ---------- Content ---------- */
 .lc-content {
-  padding: 9px 9px 10px;
+  padding: var(--lc-inset);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--lc-gap);
   flex: 1;
-  min-height: 200px;
+  min-width: 0;
 }
 
 .lc-title {
   margin: 0;
-  font-size: 0.90rem;
+  font-size: .9375rem;
   font-weight: 800;
-  color: #071A33;
-  line-height: 1.55;
-  /* text-align: center; */
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  margin-inline: auto;
-  white-space: nowrap;
+  color: var(--lc-ink);
+  line-height: 1.65;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
+.lc-title a { color: inherit; text-decoration: none; }
+.lc-title:focus-within { outline: 2px solid var(--lc-ink); outline-offset: 2px; }
 
-/* Value row */
 .lc-value-row {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 4px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px var(--lc-gap);
+  min-width: 0;
 }
-.lc-value-label {
-  font-size: .9rem;
-  color: #6b7280;
-  font-weight: 600;
-}
+.lc-value-label { font-size: .8125rem; color: var(--lc-muted); font-weight: 600; }
 .lc-value-amount {
-  font-size: 1rem;
-  font-weight: 900;
-  color: #F59E0B;
-  line-height: 1.2;
+  min-width: 0;
+  max-width: 100%;
+  font-size: .9375rem;
+  font-weight: 800;
+  color: #995000;
+  line-height: 1.6;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
 }
-
-/* Want Box */
 .lc-want-box {
-  margin-top: 2px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 16px;
+  gap: var(--lc-gap);
+  padding: var(--lc-gap) var(--lc-inset);
   background: #f9fafb;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-}
-.lc-want-arrow {
-  color: #F59E0B;
-  display: inline-flex;
-  align-items: center;
-}
-.lc-want-arrow i { font-size: 1.05rem; }
-.lc-want-text {
-  flex: 1;
   min-width: 0;
-  color: #071A33;
-  font-size: .70rem;
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.6;
-  white-space: nowrap;
+}
+.lc-want-arrow { color: #995000; display: inline-flex; align-items: center; }
+.lc-want-arrow i { font-size: 1rem; }
+.lc-want-text {
+  min-width: 0;
+  color: var(--lc-ink);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 /* Store badges */
@@ -373,10 +383,11 @@ html body main .listing-card.listing-card--v2 .lc-media-wrapper .lc-badges-row .
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 18px;
+  gap: 4px var(--lc-inset);
+  overflow-wrap: anywhere;
   /* padding: 8px 0 4px; */
-  color: #6b7280;
-  font-size: .82rem;
+  color: var(--lc-muted);
+  font-size: .8125rem;
   font-weight: 600;
   line-height: 1.8;
   /* متادیتا به پایین کارت و بلافاصله بالای دکمه می‌چسبد */

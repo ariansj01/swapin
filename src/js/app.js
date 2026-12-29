@@ -1032,7 +1032,7 @@ function initSmoothAnchors() {
 
   document.querySelectorAll('a[href*="#"]').forEach(link => {
     const hash = resolveSamePageHash(link.getAttribute('href') || '');
-    if (!hash) return;
+    if (!hash || link.closest('#mobile-drawer')) return;
     link.addEventListener('click', e => {
       const target = document.querySelector(hash);
       if (target) {
@@ -1497,42 +1497,108 @@ function initMobileNav() {
   const closeBtn  = document.getElementById('nav-hamburger-close');
   const drawer    = document.getElementById('mobile-drawer');
   const overlay   = document.getElementById('mobile-nav-overlay');
-  if (!hamburger || !drawer || !overlay) return;
-
+  if (!hamburger || !closeBtn || !drawer || !overlay || drawer.dataset.bound) return;
+  drawer.dataset.bound = '1';
+  const desktop = matchMedia('(min-width: 992px)');
+  const root = document.documentElement;
+  const background = new Set();
+  let open = false;
+  let returning = false;
+  let pendingLink = '';
   hamburger.setAttribute('aria-controls', drawer.id);
   hamburger.setAttribute('aria-expanded', 'false');
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
+  drawer.setAttribute('aria-label', 'منو');
   drawer.inert = true;
-  let previousOverflow = '';
-  const open  = () => {
-    if (!drawer.inert) return;
-    previousOverflow = document.body.style.overflow;
+
+  function show(fromHistory = false) {
+    if (open || desktop.matches || document.querySelector('dialog[open],.modal.show,.lv-sheet.is-open,.filter-modal-overlay.active')) return;
+    if (!returning && !fromHistory) {
+      history.pushState({ ...history.state, swaapinDrawer: true }, '');
+    }
+    open = true;
+    for (const child of drawer.parentElement.children) {
+      if (child === drawer || child === overlay || child.inert || child.matches('script,style,link')) continue;
+      child.inert = true;
+      background.add(child);
+    }
     drawer.inert = false;
     hamburger.setAttribute('aria-expanded', 'true');
+    // Cancel an in-flight smooth scroll before locking the document.
+    window.scrollTo({top:window.scrollY, behavior:'instant'});
+    root.classList.add('drawer-open');
     drawer.classList.add('is-open');
-    closeBtn?.focus({preventScroll:true});
     overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  };
-  const close = () => {
-    if (drawer.inert) return;
+    drawer.querySelector('nav').scrollTop = 0;
+    closeBtn.focus({preventScroll:true});
+  }
+  function hide() {
+    if (!open) return;
+    open = false;
     drawer.classList.remove('is-open');
     overlay.classList.remove('is-open');
-    document.body.style.overflow = previousOverflow;
-    hamburger.setAttribute('aria-expanded', 'false');
+    root.classList.remove('drawer-open');
+    background.forEach(node => { node.inert = false; });
+    background.clear();
     drawer.inert = true;
+    hamburger.setAttribute('aria-expanded', 'false');
     hamburger.focus({preventScroll:true});
-  };
-
+  }
+  function dismiss() {
+    if (!open) return;
+    hide();
+    if (!returning && history.state?.swaapinDrawer) {
+      returning = true;
+      history.back();
+    }
+  }
+  window.addEventListener('popstate', () => {
+    if (!returning) {
+      if (history.state?.swaapinDrawer) show(true);
+      else hide();
+      return;
+    }
+    returning = false;
+    if (pendingLink) {
+      const url = pendingLink;
+      pendingLink = '';
+      location.assign(url);
+    } else if (open) {
+      // A second tap can open the menu before the preceding back() completes.
+      history.pushState({ ...history.state, swaapinDrawer: true }, '');
+    }
+  });
+  window.addEventListener('pagehide', () => { hide(); returning = false; pendingLink = ''; });
+  window.addEventListener('pageshow', () => { if (history.state?.swaapinDrawer) show(true); });
   document.addEventListener('keydown', e => {
-    if (!drawer.inert && e.key === 'Escape') close();
+    if (!open || document.querySelector('dialog[open]')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dismiss();
+    } else if (e.key === 'Tab') {
+      const items = [...drawer.querySelectorAll('button:enabled,a[href]')].filter(el => el.getClientRects().length);
+      if (document.activeElement === (e.shiftKey ? items[0] : items.at(-1))) {
+        e.preventDefault();
+        (e.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    }
   });
-  window.matchMedia('(min-width: 992px)').addEventListener('change', e => {
-    if (e.matches) close();
+  desktop.addEventListener('change', e => { if (e.matches) dismiss(); });
+  hamburger.addEventListener('click', () => show());
+  closeBtn.addEventListener('click', dismiss);
+  overlay.addEventListener('click', dismiss);
+  drawer.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (!link || !open || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey ||
+        e.altKey || link.target || link.hasAttribute('download')) return;
+    // Remove only our history entry before following the actual menu link.
+    if (returning || history.state?.swaapinDrawer) {
+      e.preventDefault();
+      pendingLink = link.href;
+    }
+    dismiss();
   });
-  hamburger.addEventListener('click', open);
-  if (closeBtn) closeBtn.addEventListener('click', close);
-  overlay.addEventListener('click', close);
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
 
 }
 
@@ -2516,26 +2582,79 @@ function initStepsReveal() {
 }
 
 function initListingsSliderArrows() {
-  const arrows = document.querySelectorAll('.listings-slider-arrow');
-  if (!arrows.length) return;
-
-  arrows.forEach((arrow) => {
-    arrow.addEventListener('click', () => {
-      const targetId = arrow.getAttribute('data-target');
-      const row = targetId ? document.getElementById(targetId) : null;
-      if (!row) return;
-
-      const firstCard = row.querySelector('.listings-scroll-card') || row.querySelector('.home-stores-card');
-      const scrollStep = firstCard
-        ? firstCard.getBoundingClientRect().width + 20
-        : Math.max(row.clientWidth * 0.75, 280);
-      const direction = arrow.classList.contains('listings-slider-arrow--prev') ? -1 : 1;
-
-      row.scrollBy({
-        left: direction * scrollStep,
-        behavior: 'smooth',
-      });
+  document.querySelectorAll('.listings-scroll-row[id]').forEach(row => {
+    if (row.id === 'newest-listings-row') return; // Static grid with load-more, not a carousel.
+    const controls = row.parentElement.querySelectorAll('.listings-slider-arrow');
+    if (!controls.length || row.dataset.sliderBound) return;
+    row.dataset.sliderBound = '1';
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const sign = rtl ? -1 : 1;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const buttons = new Map();
+    function bounds() {
+      const rect = row.getBoundingClientRect();
+      // Compare physical edges, independent of the browser's RTL scrollLeft origin.
+      const offset = el => sign * (rtl ? el.right - rect.right : el.left - rect.left);
+      return {offset, width: rect.width};
+    }
+    function sync() {
+      const {offset, width} = bounds();
+      const first = row.firstElementChild?.getBoundingClientRect();
+      const last = row.lastElementChild?.getBoundingClientRect();
+      const scrollable = first && last && row.scrollWidth > row.clientWidth + 1;
+      for (const [step, btn] of buttons) {
+        btn.disabled = !scrollable || (step < 0 ? offset(first) >= -1 : offset(last) + last.width <= width + 1);
+      }
+    }
+    function move(step) {
+      if (buttons.get(step)?.disabled) return;
+      const {offset} = bounds();
+      const edges = [...row.children].map(card => offset(card.getBoundingClientRect()));
+      const delta = step > 0 ? edges.find(x => x > 1) : edges.reverse().find(x => x < -1);
+      if (delta != null) row.scrollBy({left:sign * delta, behavior:reduced.matches ? 'instant' : 'smooth'});
+    }
+    controls.forEach(btn => {
+      if (btn.dataset.target !== row.id) return;
+      // A cached template may still label the right chevron as 'next'.
+      const step = btn.querySelector('.bi-chevron-left') ? 1 : -1;
+      const noun = row.id === 'home-stores-row' ? 'فروشگاه' : 'آگهی';
+      btn.setAttribute('aria-label', noun + (step > 0 ? ' بعدی' : ' قبلی'));
+      buttons.set(step, btn);
+      btn.setAttribute('aria-controls', row.id);
+      btn.addEventListener('click', () => move(step));
     });
+    row.addEventListener('keydown', e => {
+      if (e.target !== row || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      move((e.key === 'ArrowLeft' ? -1 : 1) * sign);
+    });
+    row.addEventListener('scroll', sync, {passive:true});
+    const observer = new ResizeObserver(sync);
+    observer.observe(row);
+    if (row.firstElementChild) observer.observe(row.firstElementChild);
+    new MutationObserver(sync).observe(row, {childList:true});
+    sync();
+
+    // Preserve native pan and taps. Suppress only the click from a dragged pointer.
+    let start;
+    let dragged = false;
+    row.addEventListener('pointerdown', e => {
+      if (!e.isPrimary) return;
+      start = e;
+      dragged = false;
+    });
+    row.addEventListener('pointermove', e => {
+      if (start?.pointerId === e.pointerId && Math.abs(e.clientX - start.clientX) > 8) dragged = true;
+    });
+    row.addEventListener('pointercancel', () => { start = null; });
+    row.addEventListener('pointerup', () => { start = null; });
+    row.addEventListener('click', e => {
+      if (dragged && e.detail) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+      dragged = false;
+    }, true);
   });
 }
 

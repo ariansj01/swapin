@@ -52,16 +52,16 @@ if ((!$storeName || !$storeSlug) && !empty($l['user_id'])) {
 }
 $hasStore = $storeName && $storeSlug;
 
+// A stale or missing mode must never advertise an unsupported transaction.
 $listingMode = trim((string)($l['listing_mode'] ?? ''));
-if ($listingMode === '') {
-    $listingMode = 'swap';
+$dealType = trim((string)($l['deal_type'] ?? ''));
+if (!in_array($dealType, ['sell', 'both', 'swap'], true)) {
+    $dealType = in_array($listingMode, ['sell', 'both', 'swap'], true) ? $listingMode : 'swap';
 }
-$dealType = trim((string)($l['deal_type'] ?? $listingMode));
-if ($dealType === '') {
-    $dealType = 'swap';
-}
-$hasSwapCta = in_array($listingMode, ['swap', 'both'], true);
-$hasSellCta = $hasStore && in_array($listingMode, ['sell', 'both'], true);
+$cardViewer = $user ?? auth_user();
+$hasSwapCta = in_array($listingMode, ['swap', 'both'], true) && $dealType !== 'sell'
+    && ($l['status'] ?? 'active') === 'active'
+    && (empty($cardViewer['id']) || (int)$cardViewer['id'] !== (int)($l['user_id'] ?? 0));
 $isSaved  = isset($l['id']) && in_array((int)$l['id'], $_savedListingIds, true);
 $cardHref = listing_url($l);
 $cardPath = (string) parse_url($cardHref, PHP_URL_PATH);
@@ -70,7 +70,6 @@ $cardPath = (string) parse_url($cardHref, PHP_URL_PATH);
 $cardBuyUrl = null;
 if ($listingMode === 'sell') {
     require_once __DIR__ . '/store_orders.php';
-    $cardViewer = $user ?? auth_user();
     if (function_exists('listing_can_cash_buy') && listing_can_cash_buy($l, $cardViewer)) {
         $cardCheckoutPath = '/orders/checkout?listing_id=' . (int)$l['id'];
         $cardBuyUrl = !empty($cardViewer['id'])
@@ -87,7 +86,7 @@ $cardLayout = isset($cardLayout) ? $cardLayout : 'vertical';
 $isHorizontal = $cardLayout === 'horizontal';
 $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
 ?>
-<article class="listing-card listing-card--v2 <?= $isHorizontal ? 'listing-card--horizontal' : '' ?> <?= $isPremiumHorizontal ? 'listing-card--premium-horizontal' : '' ?> <?= h($promotionClass) ?>" style="cursor: pointer;" data-navigate="<?= $cardHref ?>" data-listing-id="<?= (int)$l['id'] ?>" data-category-id="<?= (int)($l['category_id'] ?? 0) ?>"<?= !empty($l['recommendation_log_id']) ? ' data-recommendation-log-id="' . (int)$l['recommendation_log_id'] . '"' : '' ?>>
+<article class="listing-card listing-card--v2 <?= $isHorizontal ? 'listing-card--horizontal' : '' ?> <?= $isPremiumHorizontal ? 'listing-card--premium-horizontal' : '' ?> <?= h($promotionClass) ?>" style="cursor: pointer;" data-navigate="<?= h($cardHref) ?>" data-listing-id="<?= (int)$l['id'] ?>" data-category-id="<?= (int)($l['category_id'] ?? 0) ?>"<?= !empty($l['recommendation_log_id']) ? ' data-recommendation-log-id="' . (int)$l['recommendation_log_id'] . '"' : '' ?>>
 
   <!-- ========== IMAGE SECTION (TOP) ========== -->
   <div class="lc-media-wrapper">
@@ -167,62 +166,7 @@ $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
 
   <!-- ========== CONTENT SECTION ========== -->
   <div class="lc-content">
-    <?php if ($isPremiumHorizontal): ?>
-      <h3 class="lc-title"><?= h($l['title']) ?></h3>
-      
-      <!-- Want in Return Box -->
-      <?php 
-      $wantText = $l['want_in_return'] ?? '';
-      if (!empty($l['want_cat_name'])) {
-          $wantText = $l['want_cat_name'] . (!empty($l['want_in_return']) ? ' (' . $l['want_in_return'] . ')' : '');
-      }
-      ?>
-      <?php if (!empty($wantText)): ?>
-      <div class="lc-want-box">
-        <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
-        <span class="lc-want-text" style="text-align: start;">مبادله با <?= h($wantText) ?></span>
-      </div>
-      <?php else: ?>
-      <!-- فضای جایگزین نامرئی برای هم‌ترازی ردیف lc-meta با کارت‌های معاوضه -->
-      <div class="lc-want-box" aria-hidden="true" style="visibility: hidden;">
-        <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
-        <span class="lc-want-text" style="text-align: start;">مبادله با —</span>
-      </div>
-      <?php endif; ?>
-
-      <!-- Value / Price Row -->
-      <?php if (!empty($l['estimated_value']) && (float)$l['estimated_value'] > 0): ?>
-      <div class="lc-value-row">
-        <span class="lc-value-label">قیمت:</span>
-        <span class="lc-value-amount"><?= fmt_credit((float)$l['estimated_value']) ?></span>
-      </div>
-      <?php endif; ?>
-
-      <!-- Meta Row -->
-      <div class="lc-meta">
-        <?php if (!empty($l['created_at'])): ?>
-        <span><i class="bi bi-clock"></i> <?= timeago($l['created_at']) ?></span>
-        <?php endif; ?>
-        <?php if (!empty($l['city'])): ?>
-        <span><i class="bi bi-geo-alt"></i> <?= h($l['city']) ?></span>
-        <?php endif; ?>
-      </div>
-
-      <!-- CTA Button (only shown on desktop) -->
-      <div class="lc-cta lc-cta--premium">
-        <?php if ($cardBuyUrl): ?>
-        <a href="<?= h($cardBuyUrl) ?>" class="lc-btn lc-btn--buy" data-navigate="<?= h($cardBuyUrl) ?>" onclick="handleCardV2Click(event, this)">
-          <i class="bi bi-cart-check"></i>
-          <span>خرید</span>
-        </a>
-        <?php else: ?>
-        <a href="<?= $cardHref ?>" class="lc-btn <?= $hasSwapCta ? 'lc-btn--swap' : 'lc-btn--view' ?>" onclick="handleCardV2Click(event, this)">
-          <i class="bi <?= $hasSwapCta ? 'bi-arrow-left-right' : 'bi-eye' ?>"></i>
-          <span><?= $hasSwapCta ? 'پیشنهاد معاوضه' : 'مشاهده آگهی' ?></span>
-        </a>
-        <?php endif; ?>
-      </div>
-    <?php elseif ($isHorizontal): ?>
+    <?php if ($isHorizontal): ?>
     <!-- Horizontal Minimal Layout (Title -> Condition -> Price -> Time/Location) -->
     <h3 class="lc-title"><?php if (!empty($detailCard)): ?><a href="<?= h($cardHref) ?>"><?= h($l['title']) ?></a><?php else: ?><?= h($l['title']) ?><?php endif; ?></h3>
     
@@ -250,64 +194,54 @@ $isPremiumHorizontal = $cardLayout === 'premium-horizontal';
         <?php endif; ?>
       </div>
     </div>
-    <?php else: ?>
-    <!-- Vertical Layout (Existing) -->
-    <h3 class="lc-title"><?= h($l['title']) ?></h3>
-
-    <!-- Value / Price Row -->
-    <?php if (!empty($l['estimated_value']) && (float)$l['estimated_value'] > 0): ?>
-    <div class="lc-value-row">
-      <span class="lc-value-label">قیمت:</span>
-      <span class="lc-value-amount" style="font-size: 0.90rem;"><?= fmt_credit((float)$l['estimated_value']) ?></span>
-    </div>
-    <?php endif; ?>
-
-    <!-- Want in Return Box -->
-    <?php 
-    $wantText = $l['want_in_return'] ?? '';
-    if (!empty($l['want_cat_name'])) {
-        $wantText = $l['want_cat_name'] . (!empty($l['want_in_return']) ? ' (' . $l['want_in_return'] . ')' : '');
-    }
+    <?php else:
+      $cardWant = '';
+      if ($dealType !== 'sell' && $listingMode !== 'sell') {
+          $categoryLabel = trim((string)($l['want_cat_name'] ?? ''));
+          $cardWant = $categoryLabel !== '' ? $categoryLabel : (string)($l['want_in_return'] ?? '');
+          $cardWant = trim(preg_replace('/\s+/u', ' ', $cardWant) ?? '');
+          if (preg_match('/^(.{1,48})./u', $cardWant, $preview)) {
+              $cardWant = rtrim($preview[1]) . '…';
+          }
+      }
+      $cardAction = $cardBuyUrl ? 'buy' : ($hasSwapCta && $dealType === 'swap' ? 'swap' : 'view');
+      $cardActionLabel = match ($cardAction) {
+          'buy' => 'خرید', 'swap' => 'پیشنهاد معاوضه', default => 'مشاهده آگهی',
+      };
+      $cardActionIcon = ['buy'=>'cart-check', 'swap'=>'arrow-left-right', 'view'=>'eye'][$cardAction];
     ?>
-    <?php if (!empty($wantText)): ?>
-    <div class="lc-want-box">
-      <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
-      <span class="lc-want-text" style="text-align: start;">مبادله با <?= h($wantText) ?></span>
-    </div>
-    <?php else: ?>
-    <!-- فضای جایگزین نامرئی برای هم‌ترازی ردیف lc-meta با کارت‌های معاوضه -->
-    <div class="lc-want-box" aria-hidden="true" style="visibility: hidden;">
-      <span class="lc-want-arrow"><i class="bi bi-arrow-left-right"></i></span>
-      <span class="lc-want-text" style="text-align: start;">مبادله با —</span>
-    </div>
-    <?php endif; ?>
-
-    <!-- Meta Row -->
-    <div class="lc-meta">
-      <?php if (!empty($l['created_at'])): ?>
-      <span><i class="bi bi-clock"></i> <?= timeago($l['created_at']) ?></span>
+      <h3 class="lc-title"><a href="<?= h($cardHref) ?>"><?= h($l['title']) ?></a></h3>
+      <?php if ($cardWant !== ''): ?>
+      <div class="lc-want-box">
+        <span class="lc-want-arrow" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
+        <span class="lc-want-text">مبادله با <?= h($cardWant) ?></span>
+      </div>
       <?php endif; ?>
-      <!-- <?php $lcViews = (int)($l['views'] ?? 0); ?>
-      <span><i class="bi bi-eye"></i> بازدید: <?= $lcViews > 5000 ? fmt_num(5000) . '+' : fmt_num($lcViews) ?></span> -->
-      <?php if (!empty($l['city'])): ?>
-      <span><i class="bi bi-geo-alt"></i> <?= h($l['city']) ?><?= !empty($l['neighborhood']) ? '، ' . h($l['neighborhood']) : '' ?></span>
+      <?php
+      $cardValue = (float)($l['estimated_value'] ?? 0);
+      if (($listingMode === 'sell' || $dealType === 'sell') && (float)($l['sell_price'] ?? 0) > 0) {
+          $cardValue = (float)$l['sell_price'];
+      }
+      if ($cardValue > 0): ?>
+      <div class="lc-value-row">
+        <span class="lc-value-label">قیمت:</span>
+        <span class="lc-value-amount"><?= fmt_credit($cardValue) ?></span>
+      </div>
       <?php endif; ?>
-    </div>
-
-    <!-- CTA Button -->
-    <div class="lc-cta">
-      <?php if ($cardBuyUrl): ?>
-      <a href="<?= h($cardBuyUrl) ?>" class="lc-btn lc-btn--buy" data-navigate="<?= h($cardBuyUrl) ?>" onclick="handleCardV2Click(event, this)">
-        <i class="bi bi-cart-check"></i>
-        <span>خرید</span>
-      </a>
-      <?php else: ?>
-      <a href="<?= $cardHref ?>" class="lc-btn <?= $hasSwapCta ? 'lc-btn--swap' : 'lc-btn--view' ?>" onclick="handleCardV2Click(event, this)">
-        <i class="bi <?= $hasSwapCta ? 'bi-arrow-left-right' : 'bi-eye' ?>"></i>
-        <span><?= $hasSwapCta ? 'پیشنهاد معاوضه' : 'مشاهده آگهی' ?></span>
-      </a>
-      <?php endif; ?>
-    </div>
+      <div class="lc-meta">
+        <?php if (!empty($l['created_at'])): ?>
+        <span><i class="bi bi-clock"></i> <?= timeago($l['created_at']) ?></span>
+        <?php endif; ?>
+        <?php if (!empty($l['city'])): ?>
+        <span><i class="bi bi-geo-alt"></i> <?= h($l['city']) ?><?= !$isPremiumHorizontal && !empty($l['neighborhood']) ? '، ' . h($l['neighborhood']) : '' ?></span>
+        <?php endif; ?>
+      </div>
+      <div class="lc-cta<?= $isPremiumHorizontal ? ' lc-cta--premium' : '' ?>">
+        <a href="<?= h($cardBuyUrl ?: $cardHref) ?>" class="lc-btn lc-btn--<?= $cardAction ?>">
+          <i class="bi bi-<?= $cardActionIcon ?>" aria-hidden="true"></i>
+          <span><?= $cardActionLabel ?></span>
+        </a>
+      </div>
     <?php endif; ?>
   </div>
 </article>
@@ -319,10 +253,4 @@ if (empty($GLOBALS['lc_card_assets_loaded'])):
     $lcCardCssVer = @filemtime(__DIR__ . '/../src/css/listing-card.css') ?: time();
 ?>
 <link rel="stylesheet" href="<?= APP_URL ?>/src/css/listing-card.css?v=<?= $lcCardCssVer ?>">
-<script>
-function handleCardV2Click(event, element) {
-    event.stopPropagation();
-    window.location.href = element.href;
-}
-</script>
 <?php endif; ?>

@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
 CSS = Path('src/css/main.css').read_text(encoding='utf-8')
+CARD_CSS = Path('src/css/listing-card.css').read_text(encoding='utf-8')
 APP = Path('src/js/app.js').read_text(encoding='utf-8')
 OUT = Path('tmp/visual-artifacts')
 OUT.mkdir(parents=True, exist_ok=True)
@@ -60,6 +61,7 @@ def metrics(page):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **({'channel': os.environ['VISUAL_BROWSER_CHANNEL']} if os.environ.get('VISUAL_BROWSER_CHANNEL') else {}))
+    documents = {}
     for width in WIDTHS:
         mobile = width <= 768
         context = browser.new_context(viewport={'width': width, 'height': 375 if width == 667 else 844},
@@ -72,7 +74,16 @@ with sync_playwright() as pw:
         def route(r):
             if r.request.method != 'GET': return r.abort()
             path = urlparse(r.request.url).path
+            if r.request.is_navigation_request() and path in ('/', '/iran'):
+                # Use one anonymous document per layout to compare the same inventory across widths.
+                key = (mobile, path)
+                if key not in documents:
+                    response = r.fetch(timeout=45000, max_redirects=0)
+                    assert response.status == 200
+                    documents[key] = response.body()
+                return r.fulfill(body=documents[key], content_type='text/html; charset=utf-8')
             if path == '/src/css/main.css': return r.fulfill(body=CSS, content_type='text/css')
+            if path == '/src/css/listing-card.css': return r.fulfill(body=CARD_CSS, content_type='text/css')
             if path == '/src/js/app.js': return r.fulfill(body=APP, content_type='application/javascript')
             return r.continue_()
 
@@ -163,6 +174,10 @@ with sync_playwright() as pw:
                 home_card.locator('.lc-media-wrapper').evaluate('''media => {
                   media.style.setProperty('width', '99px', 'important');
                   media.style.setProperty('flex', '0 0 99px', 'important');
+                }''')
+                home_card.locator('.lc-media-wrapper').evaluate('''async media => {
+                  media.getBoundingClientRect();
+                  await Promise.all(media.getAnimations().map(a=>a.finished));
                 }''')
             home_badges = home_card.evaluate('''card => {
               const media=card.querySelector('.lc-media-wrapper').getBoundingClientRect();

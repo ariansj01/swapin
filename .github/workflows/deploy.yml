@@ -92,6 +92,8 @@ jobs:
         run: python tests/login-otp-browser.py
       - name: Test listing prices and persistent bottom navigation
         run: python tests/pwa-card-nav-browser.py
+      - name: Verify RTL drawer, featured gestures and listing card variants
+        run: python tests/pwa-market-browser.py
       - name: Require explicit logout confirmation
         run: python tests/pwa-logout-browser.py
       - name: Verify PHP sessions, worker privacy and Back after logout on loopback
