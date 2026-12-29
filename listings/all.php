@@ -741,7 +741,7 @@ render_navbar($user);
 .breadcrumb-nav__sep{opacity:.6}
 .breadcrumb-nav [aria-current="page"]{color:var(--text-muted);font-weight:600}
 .all-listings-related-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.all-listings-map-toggle{display:flex}
+.all-listings-map-toggle{display:flex;gap:8px}
 .all-listings-map{margin-bottom:32px}
 #listings-map{height:480px;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border);z-index:1}
 .map-marker-popup img{width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:6px}
@@ -749,13 +749,6 @@ render_navbar($user);
 .map-marker-popup a{color:var(--primary);font-weight:600}
 @media(max-width:768px){#listings-map{height:320px}}
 </style>
-
-<!-- Filter Button (Mobile & Tablet Only) -->
-<div class="container mb-4 d-block d-lg-none">
-  <button type="button" id="open-filter-modal" style="margin-top: 25px;" class="btn btn-primary w-100">
-    <i class="bi bi-funnel"></i> فیلترها
-  </button>
-</div>
 
 <main class="section-sm">
   <!-- H1 بالای همه سکشن‌ها (الزام سئو — اولین هدینگ صفحه) -->
@@ -766,15 +759,19 @@ render_navbar($user);
       </h1>
       <span class="badge badge-primary"><?= fmt_num($total) ?> آگهی</span>
     </header>
-    <?php if (!empty($mapListings)): ?>
-    <!-- نمای نقشه (کارت Q19): لایهٔ نمایشی JS — آدرس صفحه تغییر نمی‌کند و پارامتر کراولی اضافه نمی‌شود -->
     <div class="all-listings-map-toggle mb-4">
+      <!-- Filter Button (Mobile & Tablet Only) — هم‌اندازهٔ دکمهٔ نقشه و سمت راست آن -->
+      <button type="button" id="open-filter-modal" class="btn btn-outline d-lg-none">
+        <i class="bi bi-funnel"></i> فیلترها
+      </button>
+      <?php if (!empty($mapListings)): ?>
+      <!-- نمای نقشه (کارت Q19): لایهٔ نمایشی JS — آدرس صفحه تغییر نمی‌کند و پارامتر کراولی اضافه نمی‌شود -->
       <button type="button" id="toggle-listings-map" class="btn btn-outline"
               aria-expanded="false" aria-controls="listings-map-wrap">
         <i class="bi bi-map"></i> نمایش روی نقشه
       </button>
+      <?php endif; ?>
     </div>
-    <?php endif; ?>
   </div>
 
   <?php if (!empty($mapListings)): ?>

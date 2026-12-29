@@ -72,6 +72,7 @@ function render_admin_shell(array $admin, string $active, string $content): void
         'stories'        => ['/stories.php', 'استوری‌ها', 'bi-images', 0],
         'listings'       => ['/listings.php', 'آگهی‌ها', 'bi-grid', $counts['listings']],
         'ai_moderation'  => ['/ai_moderation.php', 'ربات نظارت AI', 'bi-robot', 0],
+        'ai_errors'      => ['/ai_errors.php', 'خطاهای هوش مصنوعی', 'bi-bug', 0],
         'stores'         => ['/stores.php', 'فروشگاه‌ها', 'bi-shop', 0],
         'store_requests' => ['/store_requests.php', 'درخواست فروشگاه', 'bi-inbox', $counts['store_requests']],
         'clubs'          => ['/clubs.php', 'کلاب‌ها', 'bi-people', $counts['clubs'] ?? 0],

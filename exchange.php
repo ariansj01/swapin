@@ -170,7 +170,7 @@ $combinedPairs = [
                     <div class="ex-combined-label"><?= h($group) ?> با...</div>
                     <div class="ex-scroll">
                         <?php foreach ($subs as $sub): ?>
-                            <a href="<?= APP_URL ?>/iran?q=<?= urlencode($sub['q']) ?>&want=<?= urlencode($sub['w']) ?>" class="ex-sub-chip">
+                            <a href="<?= APP_URL ?>/iran?q=<?= urlencode($sub['q']) ?>&want=<?= urlencode($sub['w']) ?>" class="ex-sub-chip" rel="nofollow">
                                 <?= h($sub['label']) ?>
                             </a>
                         <?php endforeach; ?>

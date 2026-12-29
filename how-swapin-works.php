@@ -89,7 +89,7 @@ render_navbar($user);
   line-height: 1.42; margin: 18px 0 16px; font-weight: 800; color: var(--howx-navy);
   letter-spacing: -.5px;
 }
-.howx-hero h1 span { color: var(--howx-blue); display: block; }
+.howx-hero h1 span { color: #FFC928; display: block; }
 .howx-hero__lead {
   font-size: 1.0625rem; line-height: 2; color: var(--text-secondary);
   margin: 0 0 26px; max-width: 46ch;

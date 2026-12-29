@@ -80,6 +80,7 @@ $sections = [
     'stories'        => 'استوری‌ها',
     'listings'       => 'آگهی‌ها',
     'ai_moderation'  => 'نظارت AI',
+    'ai_errors'      => 'خطاهای هوش مصنوعی',
     'stores'         => 'فروشگاه‌ها',
     'store_requests' => 'درخواست فروشگاه',
     'clubs'          => 'کلاب‌ها',

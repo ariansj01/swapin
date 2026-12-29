@@ -163,7 +163,7 @@ $servicePairs = [
                     <div class="sv-combined-label"><?= h($group) ?> در قبال...</div>
                     <div class="sv-scroll">
                         <?php foreach ($subs as $sub): ?>
-                            <a href="<?= APP_URL ?>/iran?q=<?= urlencode($sub['q']) ?>&want=<?= urlencode($sub['w']) ?>" class="sv-sub-chip">
+                            <a href="<?= APP_URL ?>/iran?q=<?= urlencode($sub['q']) ?>&want=<?= urlencode($sub['w']) ?>" class="sv-sub-chip" rel="nofollow">
                                 <?= h($sub['label']) ?>
                             </a>
                         <?php endforeach; ?>

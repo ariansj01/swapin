@@ -128,6 +128,7 @@ function ai_chat_completion(array $messages, float $temperature = 0.25, bool $us
     $providers = ai_provider_order();
     if (empty($providers)) {
         $debug['reason'] = 'no_providers_configured';
+        ai_record_failure($feature, $debug);
         return ['parsed' => null, 'provider' => null, 'debug' => $debug];
     }
 
@@ -184,6 +185,7 @@ function ai_chat_completion(array $messages, float $temperature = 0.25, bool $us
     }
 
     $debug['reason'] = 'all_providers_failed';
+    ai_record_failure($feature, $debug);
     if (function_exists('notify_admin_event')) {
         try {
             notify_admin_event('ai_error', ['feature' => $feature !== '' ? $feature : 'دستیار هوشمند']);
@@ -324,6 +326,144 @@ function ai_log_error(string $message, ?array $context = null): void {
         @file_put_contents(ai_log_dir() . DIRECTORY_SEPARATOR . 'ai_errors.log', $line . PHP_EOL, FILE_APPEND | LOCK_EX);
     } catch (Throwable) {
     }
+}
+
+function ai_failures_file(): string {
+    return ai_log_dir() . DIRECTORY_SEPARATOR . 'ai_failures.jsonl';
+}
+
+/**
+ * تشخیص علت شکست هوش مصنوعی به زبان ساده برای نمایش در پنل مدیریت.
+ *
+ * @return array{summary:string,hint:string}
+ */
+function ai_failure_diagnose(array $debug): array {
+    $reason   = (string) ($debug['reason'] ?? '');
+    $attempts = is_array($debug['attempts'] ?? null) ? $debug['attempts'] : [];
+    $proxy    = !empty($debug['proxy_configured']);
+
+    if ($reason === 'no_providers_configured') {
+        return [
+            'summary' => 'هیچ سرویس هوش مصنوعی فعالی تنظیم نشده است.',
+            'hint'    => 'کلید GEMINI_API_KEY تعریف نشده یا خالی است.',
+        ];
+    }
+
+    $httpCodes = [];
+    $anyAttempt = false;
+    foreach ($attempts as $a) {
+        if (!empty($a['skipped'])) {
+            continue;
+        }
+        $anyAttempt = true;
+        $httpCodes[] = (int) ($a['http_code'] ?? 0);
+    }
+
+    if (!$anyAttempt && $attempts) {
+        return [
+            'summary' => 'همه سرویس‌ها موقتاً در حالت محدودیت نرخ بودند.',
+            'hint'    => 'سهمیه درخواست‌ها اخیراً پر شده و سیستم موقتاً سرویس را کنار گذاشته است؛ کمی بعد دوباره تلاش می‌شود.',
+        ];
+    }
+
+    if (in_array(429, $httpCodes, true)) {
+        return [
+            'summary' => 'سهمیه یا نرخ درخواست هوش مصنوعی پر شده است (خطای 429).',
+            'hint'    => 'سهمیه سرویس تمام شده یا تعداد درخواست‌ها زیاد است؛ کمی صبر کنید یا سهمیه را افزایش دهید.',
+        ];
+    }
+    if (array_intersect([401, 403], $httpCodes)) {
+        return [
+            'summary' => 'کلید API نامعتبر است یا دسترسی رد شد (خطای 401/403).',
+            'hint'    => 'مقدار GEMINI_API_KEY را بررسی کنید.',
+        ];
+    }
+    if (in_array(404, $httpCodes, true)) {
+        return [
+            'summary' => 'نام مدل درخواستی یافت نشد (خطای 404).',
+            'hint'    => 'مقدار GEMINI_MODEL را بررسی کنید.',
+        ];
+    }
+    if ($httpCodes && max($httpCodes) >= 500) {
+        return [
+            'summary' => 'سرور هوش مصنوعی دچار خطای داخلی شده است (خطای 5xx).',
+            'hint'    => 'این خطا معمولاً موقت است و در تلاش بعدی حل می‌شود.',
+        ];
+    }
+    if (in_array(0, $httpCodes, true)) {
+        $hint = 'مشکل شبکه، تحریم/فیلترینگ یا نبود دسترسی سرور به سرور هوش مصنوعی است.';
+        if (!$proxy) {
+            $hint .= ' اگر سرور به گوگل دسترسی ندارد، مقدار AI_PROXY_URL (واسط) را تنظیم کنید.';
+        }
+        return ['summary' => 'اتصال به سرور هوش مصنوعی برقرار نشد.', 'hint' => $hint];
+    }
+    if (in_array(200, $httpCodes, true)) {
+        return [
+            'summary' => 'پاسخ هوش مصنوعی دریافت شد اما قابل‌خواندن نبود.',
+            'hint'    => 'مدل خروجی معتبری برنگردانده است؛ احتمالاً به‌خاطر محدودیت خود مدل رخ می‌دهد.',
+        ];
+    }
+
+    return [
+        'summary' => 'همه تلاش‌ها برای دریافت پاسخ هوش مصنوعی ناموفق بود.',
+        'hint'    => 'جزئیات تلاش‌ها را در ستون «جزئیات» ببینید.',
+    ];
+}
+
+/** ثبت ساختاریافتهٔ یک شکست هوش مصنوعی برای نمایش در پنل مدیریت. */
+function ai_record_failure(string $feature, array $debug): void {
+    try {
+        $diag  = ai_failure_diagnose($debug);
+        $entry = [
+            'time'      => time(),
+            'feature'   => $feature !== '' ? $feature : 'دستیار هوشمند',
+            'reason'    => (string) ($debug['reason'] ?? ''),
+            'summary'   => $diag['summary'],
+            'hint'      => $diag['hint'],
+            'proxy'     => !empty($debug['proxy_configured']),
+            'providers' => array_values(array_map('strval', (array) ($debug['providers_available'] ?? []))),
+            'attempts'  => array_slice(array_values((array) ($debug['attempts'] ?? [])), 0, 10),
+        ];
+        @file_put_contents(
+            ai_failures_file(),
+            json_encode($entry, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . PHP_EOL,
+            FILE_APPEND | LOCK_EX
+        );
+    } catch (Throwable) {
+    }
+}
+
+/**
+ * آخرین شکست‌های هوش مصنوعی (جدیدترین اول).
+ *
+ * @return list<array<string,mixed>>
+ */
+function ai_failures_read(int $limit = 100): array {
+    $file = ai_failures_file();
+    if (!is_readable($file)) {
+        return [];
+    }
+    $lines = @file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if (!is_array($lines)) {
+        return [];
+    }
+    $lines = array_slice($lines, -max(1, $limit));
+    $out   = [];
+    foreach (array_reverse($lines) as $line) {
+        $decoded = json_decode($line, true);
+        if (is_array($decoded)) {
+            $out[] = $decoded;
+        }
+    }
+    return $out;
+}
+
+function ai_failures_clear(): bool {
+    $file = ai_failures_file();
+    if (!is_file($file)) {
+        return true;
+    }
+    return @file_put_contents($file, '', LOCK_EX) !== false;
 }
 
 /** @return array{body:?array,code:int,rate_limited:bool,model_not_found:bool,raw?:?string} */

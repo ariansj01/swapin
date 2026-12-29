@@ -331,16 +331,30 @@ function render_navbar(?array $user = null): void {
             }
         }
     }
-    // آیا شهر به‌صورت صریح (از پارامتر یا مسیر) تعیین شده است؟ (نه پیش‌فرض صفحه)
-    $cityExplicit = ($city !== '');
     if ($city === '') {
         $city = 'تهران';
     }
 
-    $cityDisplay     = $cityLabel !== '' ? $cityLabel : h($city);
-    // جستجوی هدر: شهر فقط وقتی به فرم اضافه می‌شود که کاربر آن را صریحاً انتخاب کرده باشد؛
-    // در غیر این صورت جستجو در همهٔ شهرها انجام می‌شود (بدون محدود شدن به تهرانِ پیش‌فرض).
-    $cityHiddenInput = $cityExplicit ? '<input type="hidden" name="city" value="' . h($city) . '">' : '';
+    $cityDisplay = $cityLabel !== '' ? $cityLabel : h($city);
+
+    // جستجوی هدر (ساختار فاز ۲): مکان و دسته از مسیر تمیز گرفته می‌شود و پارامتر ?city=/?cat=
+    // تولید نمی‌شود. اگر در صفحهٔ تمیز مکان/دسته باشیم، مقصد جستجو همان مسیر است تا «q» روی
+    // URL تمیز دسته بماند (مثال: /iran/mobile-phones?q=…)؛ در غیر این صورت جستجوی سراسری.
+    $navSearchAction = "{$url}/";
+    $navLocSlug      = clean((string) ($_GET['loc_slug'] ?? ''));
+    if ($navLocSlug !== '' && function_exists('swaapin_location_by_slug')) {
+        $navLocRow = swaapin_location_by_slug($navLocSlug);
+        if ($navLocRow) {
+            $navSearchAction = rtrim(swaapin_location_url($navLocRow), '/');
+            $navCatSlug      = clean((string) ($_GET['cat'] ?? ''));
+            if ($navCatSlug !== '') { $navSearchAction .= '/' . rawurlencode($navCatSlug); }
+            foreach (['brand', 'model', 'trim'] as $navNodeKey) {
+                $navNodeVal = clean((string) ($_GET[$navNodeKey] ?? ''));
+                if ($navNodeVal !== '') { $navSearchAction .= '/' . rawurlencode($navNodeVal); }
+            }
+            if (clean((string) ($_GET['used'] ?? '')) === '1') { $navSearchAction .= '/used'; }
+        }
+    }
 
     $cities_list = iran_provinces();
     $allCitiesActive = ($cityLabel === 'همه شهرها') ? 'active' : '';
@@ -349,9 +363,15 @@ function render_navbar(?array $user = null): void {
     foreach ($cities_list as $c) {
         $cname = h($c);
         $active = ($cityLabel === '' && $city === $c) ? 'active' : '';
-        // آدرس تمیز مکان (/{location}) به‌جای پارامتر ?city= تا صفحه‌ی استانی قابل ایندکس باشد
+        // آدرس تمیز مکان (/{location}) به‌جای پارامتر ?city= تا صفحه‌ی استانی قابل ایندکس باشد.
         $provSlug = function_exists('swaapin_location_slug') ? swaapin_location_slug($c, 'province') : '';
-        $href = $provSlug !== '' ? "{$url}/" . rawurlencode($provSlug) : "{$url}/?city=" . urlencode($c);
+        if ($provSlug === '' && function_exists('swaapin_location_by_name')) {
+            // فال‌بک: اسلاگ از جدول مکان‌ها (بدون تولید پارامتر ?city=).
+            $provRow  = swaapin_location_by_name($c, 'province');
+            $provSlug = $provRow ? (string) ($provRow['slug'] ?? '') : '';
+        }
+        if ($provSlug === '') { continue; } // بدون اسلاگ معتبر، گزینه‌ی لینک‌دار ساخته نمی‌شود.
+        $href = "{$url}/" . rawurlencode($provSlug);
         // گزینه‌ها باید کنترل انتخاب دسترس‌پذیر (button) باشند، نه لینک HTML؛ ناوبری با JS انجام می‌شود.
         // مسیر لینک‌دار قابل‌کراول مکان‌ها در فوتر سایت (render_footer) برقرار است.
         $cityOptionsHtml .= "<button type=\"button\" class=\"dropdown-item navbar-city-select__item {$active}\" data-href=\"{$href}\" data-city=\"{$cname}\">{$cname}</button>";
@@ -380,14 +400,13 @@ function render_navbar(?array $user = null): void {
           </div>
         </div>
 
-        <form class="navbar-searchbar-form" action="{$url}/" method="get">
+        <form class="navbar-searchbar-form" action="{$navSearchAction}" method="get">
           <button type="submit" class="navbar-searchbar-form__submit" aria-label="جستجو">
             <i class="bi bi-search" aria-hidden="true"></i>
           </button>
           <input type="search" class="navbar-searchbar-form__input"
                  name="q" aria-label="جستجوی کالا" placeholder="دنبال چه کالایی می‌گردی؟"
                  value="{$search}">
-          {$cityHiddenInput}
         </form>
       </div>
 
@@ -689,9 +708,8 @@ function render_mobile_bottom_nav(?array $user = null): void {
       </a>
     </div>
   </div>
-  <a href="{$url}/listings/create" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab">
+  <a href="{$url}/listings/create" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab" aria-label="ثبت کالا">
     <span class="mobile-bottom-nav__fab"><i class="bi bi-plus-lg"></i></span>
-    <span>ثبت کالا</span>
   </a>
   <a href="{$trades}" class="mobile-bottom-nav__item">
     <i class="bi bi-shield-lock"></i>

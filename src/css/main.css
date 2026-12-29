@@ -680,24 +680,25 @@ p { color: var(--text-secondary); line-height: 1.6; }
 
 .mobile-bottom-nav__item--fab {
   position: relative;
-  top: -4px;
+  top: -18px;
+  justify-content: flex-start;
+  padding-bottom: 12px;
 }
 
 .mobile-bottom-nav__fab {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   background: var(--accent);
   color: var(--primary);
-  font-size: 1.375rem;
-  box-shadow: 0 4px 14px rgba(255,201,40,.45);
-  margin-bottom: 2px;
+  font-size: 1.5rem;
+  box-shadow: 0 6px 16px rgba(255,201,40,.5);
 }
 
-.mobile-bottom-nav__fab i { font-size: 1.375rem; color: var(--primary); }
+.mobile-bottom-nav__fab i { font-size: 1.5rem; color: var(--primary); }
 
 @media (max-width: 991px) {
   :root { --pwa-nav-height: 88px; }
@@ -2170,6 +2171,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     width: 100% !important;
     max-width: 100% !important;
     scroll-snap-align: none !important;
+    margin-right: -3px;
   }
 
   /* کارت‌های بیشتر از ۱۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
@@ -4706,8 +4708,8 @@ html body .categories-dropdown {
      }
 
     .mobile-category-circle {
-      width: 68px;
-      height: 68px;
+      width: 55px;
+      height: 55px;
       background-color: #071A33; /* Exact Navy blue from profile */
       border-radius: 50%;
       display: flex;
@@ -10990,9 +10992,12 @@ aside.home-sidebar,
   .all-listings-grid .listing-card--v2 .lc-fav-btn .bi-heart { margin-top: 0 !important; }
 }
 @media (max-width: 991px) {
-  .all-listings-layout,
   .all-listings-grid {
     grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .all-listings-layout{
+    width: 116%;
+    margin-right: -3px;
   }
   .all-listings-results,
   .all-listings-grid .all-page-listing-card {
