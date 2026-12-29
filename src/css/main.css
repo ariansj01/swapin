@@ -2131,6 +2131,11 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   .home-listings-section--yellow .listings-slider-arrow {
     display: inline-flex !important;
   }
+  /* دسکتاپ: در بخش «آگهی‌های ویژه» دقیقاً ۳ کارت در هر نما دیده شود */
+  #featured-listings-row > .listings-scroll-card {
+    flex: 0 0 calc((100% - (var(--sp-4) * 2)) / 3) !important;
+    max-width: calc((100% - (var(--sp-4) * 2)) / 3) !important;
+  }
 
   /* دسکتاپ: کارت‌های بیشتر از ۱۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
   #newest-listings-row > .listings-scroll-card--extra { display: none; }
