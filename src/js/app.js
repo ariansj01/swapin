@@ -2540,6 +2540,83 @@ function initListingsSliderArrows() {
   });
 }
 
+/* اسلایدر «آگهی‌های ویژه» در موبایل: یک کارت در هر اسلاید با نقاط نشانگر وسط‌چین.
+   نقاط با موقعیت اسکرول هم‌گام می‌شوند و پخش خودکار فعال است. */
+function initFeaturedListingsDots() {
+  const section = document.querySelector('.home-listings-section--yellow');
+  const dotsWrap = section && section.querySelector('.featured-slider-dots');
+  const row = section && section.querySelector('.listings-scroll-row');
+  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.featured-slider-dot')) : [];
+  if (!section || !dotsWrap || !row || !dots.length) return;
+
+  const mq = window.matchMedia('(max-width: 768px)');
+  const cards = () => Array.from(row.querySelectorAll('.listings-scroll-card'));
+  let timer = null;
+  let current = 0;
+  let raf = null;
+
+  const setActive = (i) => {
+    current = i;
+    dots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
+  };
+
+  const syncFromScroll = () => {
+    const list = cards();
+    if (!list.length) return;
+    const rowRect = row.getBoundingClientRect();
+    const rowCenter = rowRect.left + rowRect.width / 2;
+    let best = 0;
+    let bestDist = Infinity;
+    list.forEach((card, i) => {
+      const r = card.getBoundingClientRect();
+      const dist = Math.abs((r.left + r.width / 2) - rowCenter);
+      if (dist < bestDist) { bestDist = dist; best = i; }
+    });
+    setActive(best);
+  };
+
+  const goTo = (i) => {
+    const list = cards();
+    if (!list.length) return;
+    const idx = ((i % list.length) + list.length) % list.length;
+    list[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    setActive(idx);
+  };
+
+  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+  const start = () => {
+    stop();
+    if (mq.matches && cards().length > 1) {
+      timer = setInterval(() => goTo(current + 1), 5000);
+    }
+  };
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      goTo(parseInt(dot.dataset.index, 10) || 0);
+      start();
+    });
+  });
+
+  row.addEventListener('scroll', () => {
+    if (raf) return;
+    raf = requestAnimationFrame(() => { raf = null; syncFromScroll(); });
+  }, { passive: true });
+
+  row.addEventListener('touchstart', stop, { passive: true });
+  row.addEventListener('touchend', start, { passive: true });
+  row.addEventListener('mouseenter', stop);
+  row.addEventListener('mouseleave', start);
+
+  const onMqChange = () => {
+    if (mq.matches) { start(); } else { stop(); }
+  };
+  if (mq.addEventListener) mq.addEventListener('change', onMqChange);
+  else if (mq.addListener) mq.addListener(onMqChange);
+
+  onMqChange();
+}
+
 /* واکشی دستهٔ بعدی کارت‌های «جدیدترین آگهی‌ها» از سرور (offset/limit).
    برای اسکرول بی‌نهایت موبایل و دکمهٔ «نمایش بیشتر» دسکتاپ استفاده می‌شود. */
 async function fetchNewestListingsPage(offset, limit) {
@@ -3099,6 +3176,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSupportWidget();
   initStepsReveal();
   initListingsSliderArrows();
+  initFeaturedListingsDots();
   initNewestListingsInfiniteScroll();
   initNewestListingsShowMore();
   initFilterModal();

@@ -657,6 +657,11 @@ render_navbar($user);
               </button>
             </div>
           </div>
+          <div class="featured-slider-dots" data-featured-dots>
+            <?php foreach (array_slice($premiumListings, 0, 40) as $fi => $fl): ?>
+            <button type="button" class="featured-slider-dot<?= $fi === 0 ? ' is-active' : '' ?>" data-index="<?= $fi ?>" aria-label="اسلاید <?= $fi + 1 ?>"></button>
+            <?php endforeach; ?>
+          </div>
         </section>
         <?php endif; ?>
 
