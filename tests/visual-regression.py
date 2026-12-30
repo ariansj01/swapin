@@ -17,8 +17,12 @@ STYLE_PATHS = ("src/css/main.css", "src/css/listing-wizard.css",
                "src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css",
                "src/css/fonts.css", "src/css/listing-card.css")
 CURRENT_STYLES = {path: Path(path).read_text(encoding="utf8") for path in STYLE_PATHS}
-BASE_STYLES = {path: subprocess.check_output(["git", "show", f"{BASE}:{path}"]).decode("utf8")
-               for path in STYLE_PATHS}
+BASE_STYLES = {}
+for path in STYLE_PATHS:
+    try:
+        BASE_STYLES[path] = subprocess.check_output(["git", "show", f"{BASE}:{path}"], stderr=subprocess.DEVNULL).decode("utf8")
+    except subprocess.CalledProcessError:
+        BASE_STYLES[path] = ""  # If file doesn't exist in base commit, treat as empty
 CSS_DIGEST = hashlib.sha256("".join(CURRENT_STYLES[path] for path in STYLE_PATHS).encode("utf8")).hexdigest()
 FONT_CSS = "".join(
     "@font-face{font-family:IRANSansX;font-style:normal;font-display:block;"
