@@ -149,7 +149,8 @@ h4 { font-size: 1.0625rem; }
 p { color: var(--text-secondary); line-height: 1.6; }
 
 /* ── 3. Layout ─────────────────────────────────────────────────────────── */
-.container    { max-width: 85%;    margin: 0 auto; padding: 0 var(--sp-5); }
+/* حداکثر عرض کل محتوا سقف دارد تا روی صفحه‌های بسیار پهن / زوم کم کشیده نشود */
+.container    { max-width: min(85%, 1800px); margin: 0 auto; padding: 0 var(--sp-5); }
 .container-md { max-width: var(--container-md); margin: 0 auto; padding: 0 var(--sp-5); }
 .container-sm { max-width: var(--container-sm); margin: 0 auto; padding: 0 var(--sp-5); }
 
@@ -2112,41 +2113,51 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 }
 
 
-/* Desktop: newest listings shown across 4 stacked rows (columns scroll horizontally) */
+/* دسکتاپ/تبلت — ردیف کارت‌های آگهی */
 @media (min-width: 769px) {
+  #featured-listings-row { margin-right: 0%; }
+  .home-listings-section--yellow { margin-bottom: 3%; }
+  .heading-home-listings-section-yellow { width: 106%; margin: -6%; }
+
+  /* جلوگیری از کشیده‌شدن ردیف آگهی‌ها روی صفحه‌های پهن */
+  .home-listings-section--newest .listings-rows-container { max-width: 100% !important; }
+  .home-listings-section--newest .listings-row-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+  }
+}
+
+/* تبلت / زوم متوسط: کارت‌های «جدیدترین آگهی‌ها» دو ستونه (حداکثر ۳۶۰px) */
+@media (min-width: 769px) and (max-width: 1099px) {
+  .home-listings-section--newest .listings-slider-arrow { display: none !important; }
   #newest-listings-row {
     display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(6, minmax(0, 1fr));
-    grid-auto-columns: clamp(290px, 24vw, 290px);
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 360px));
+    grid-template-rows: none;
+    grid-auto-columns: auto;
     align-items: stretch;
+    margin-right: 0;
+    scroll-snap-type: none;
   }
-  #featured-listings-row{
-    margin-right: 0%;
-  }
-  .home-listings-section--yellow{
-    margin-bottom: 7%;
-  }
-    .heading-home-listings-section-yellow{
-    width: 100%;
-    margin: 0;
-  }
-
   #newest-listings-row > .listings-scroll-card {
     flex: initial;
     width: 100%;
     max-width: none;
+    scroll-snap-align: none;
   }
 }
 
-/* دسکتاپ: اسلایدر کارت‌های آگهی بدون فلش و بدون اسلاید افقی — کارت‌ها زیر هم */
-@media (min-width: 992px) {
+/* دسکتاپ بزرگ: کارت‌های «جدیدترین آگهی‌ها» سه ستونه — هم‌تراز با «آگهی‌های ویژه» */
+@media (min-width: 1100px) {
   .home-listings-section--newest .listings-slider-arrow {
     display: none !important;
   }
   #newest-listings-row {
+    display: grid !important;
     grid-auto-flow: row !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(3, minmax(0, 360px)) !important;
     grid-template-rows: none !important;
     grid-auto-columns: auto !important;
     margin-right: 0 !important;
@@ -2157,19 +2168,17 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     max-width: none !important;
     scroll-snap-align: none !important;
   }
-  /* دسکتاپ: «آگهی‌های ویژه» به‌صورت اسلایدر افقی با فلش (اسکرول) باقی می‌ماند */
+  /* دسکتاپ: «آگهی‌های ویژه» به‌صورت اسلایدر افقی با فلش باقی می‌ماند */
   .home-listings-section--yellow .listings-slider-arrow {
     display: inline-flex !important;
   }
-  /* دسکتاپ: «آگهی‌های ویژه» — عرض ثابت (px) تا با زوم صفحه سایز کارت تغییر نکند؛
-     در صورت کمبود فضا، ردیف به‌صورت افقی اسکرول می‌خورد.
-     برای تغییر اندازهٔ کارت کافیست همین مقدار را کم/زیاد کنید. */
+  /* «آگهی‌های ویژه» هم‌اندازهٔ کارت‌های «جدیدترین آگهی‌ها» (حداکثر ۳۶۰px و در عرض کم کوچک‌تر) */
   #featured-listings-row > .listings-scroll-card {
-    flex: 0 0 360px !important;
-    max-width: 360px !important;
+    flex: 0 0 min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
+    max-width: min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
   }
 
-  /* دسکتاپ: کارت‌های بیشتر از ۱۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
+  /* دسکتاپ: کارت‌های بیشتر از ۲۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
   #newest-listings-row > .listings-scroll-card--extra { display: none; }
   #newest-listings-row > .listings-scroll-card--extra.is-shown { display: block; }
 }
@@ -2221,7 +2230,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 /* دکمه «نمایش بیشتر» جدیدترین آگهی‌ها: فقط دسکتاپ */
 .newest-listings-more { display: none; }
 .newest-listings-more.is-hidden { display: none !important; }
-@media (min-width: 992px) {
+@media (min-width: 1100px) {
   .newest-listings-more {
     display: flex;
     justify-content: center;
@@ -9065,6 +9074,14 @@ body.is-offline::after {
   align-items: start;
 }
 
+/* روی صفحه‌های بسیار پهن (زوم کم) چیدمان کشیده نشود */
+@media (min-width: 1100px) {
+  .home-main-layout {
+    max-width: 1600px;
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 1024px) {
   .home-main-layout {
     grid-template-columns: 1fr;
@@ -9104,7 +9121,7 @@ aside.home-sidebar,
 }
 
 .home-sidebar__inner {
-  padding: 24px 0px 28px;
+  padding: 0px 5px 28px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -9149,6 +9166,8 @@ aside.home-sidebar,
   flex-direction: column;
   gap: 4px;
   width: 100%;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(7, 26, 51, .10);
 }
 .home-sidebar-cats__item {
   display: flex;
@@ -9233,63 +9252,6 @@ aside.home-sidebar,
   color: #2563eb;
 }
 
-/* ── Sidebar Time Chips ──────────────────────────────────────────────── */
-.home-sidebar-time {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.home-sidebar-time__header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.home-sidebar-time__header i {
-  color: #111827;
-  font-size: 1.1rem;
-}
-.home-sidebar-time__header h4 {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: #111827;
-  margin: 0;
-}
-.home-sidebar-time__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: flex-start;
-  width: 120%;
-}
-.time-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  color: #374151;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-.time-chip:hover {
-  border-color: #cbd5e1;
-  color: #111827;
-}
-.time-chip--active {
-  background: #2563eb;
-  border-color: #2563eb;
-  color: #ffffff;
-}
-.time-chip--active:hover {
-  background: #1d4ed8;
-  border-color: #1d4ed8;
-  color: #ffffff;
-}
-
 /* ── Sidebar Price Range ──────────────────────────────────────────────── */
 .home-sidebar-price {
   display: flex;
@@ -9350,6 +9312,10 @@ aside.home-sidebar,
   margin-right: -30px;
   width: 120%;
 }
+.home-sidebar-menu:first-of-type {
+  border-top: 1px solid rgba(7, 26, 51, .10);
+  padding-top: 16px;
+}
 .home-sidebar-menu a {
   font-size: 0.7rem;
   font-weight: 600;
@@ -9375,27 +9341,23 @@ aside.home-sidebar,
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
   flex-wrap: wrap;
 }
 .social-btn {
-  width: 48px;
-  height: 48px;
-  min-width: 48px;
-  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #2563eb;
-  color: #2563eb;
+  border: none;
+  background: none;
+  color: #6b7280;
   text-decoration: none;
-  transition: all 0.15s ease;
-  font-size: 1.2rem;
+  transition: color 0.15s ease;
+  font-size: 1.3rem;
+  line-height: 1;
 }
 .social-btn:hover {
-  background: #2563eb;
-  color: #ffffff;
-  transform: translateY(-2px);
+  color: #1f2937;
 }
 
 /* ── Sidebar Enamad ──────────────────────────────────────────────────── */
@@ -9426,8 +9388,8 @@ aside.home-sidebar,
 }
 @media (max-width: 991px) {
   .home-sidebar-enamad img { max-height: 80px; }
-  .home-sidebar-social { gap: 12px; }
-  .social-btn { width: 44px; height: 44px; min-width: 44px; font-size: 1.1rem; }
+  .home-sidebar-social { gap: 20px; }
+  .social-btn { font-size: 1.2rem; }
 }
 
 /* ── Sidebar Collapsible Filter Select Wraps ─────────────────────────── */
@@ -9493,13 +9455,6 @@ aside.home-sidebar,
   font-weight: 700;
 }
 
-/* ── Sidebar Time Chip (button) ──────────────────────────────────────── */
-.home-sidebar-time__chips .time-chip {
-  text-decoration: none;
-  cursor: pointer;
-  font-family: inherit;
-}
-
 /* ── Sidebar Price Apply Button ──────────────────────────────────────── */
 #apply-price-filter {
   font-weight: 700 !important;
@@ -9560,10 +9515,6 @@ aside.home-sidebar,
   color: #1f2937;
   padding: 0 4px;
 }
-.home-sidebar-field__label i {
-  color: #2563eb;
-  font-size: 0.95rem;
-}
 .home-sidebar-field .form-control {
   width: 100%;
   padding: 11px 14px;
@@ -9600,7 +9551,7 @@ aside.home-sidebar,
 }
 .home-sidebar-field__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 10px;
 }
 .home-sidebar-field__col {
@@ -11268,6 +11219,28 @@ aside.home-sidebar,
 
   .featured-slider-dots {
     display: flex;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   نهایی‌سازی چیدمان کارت‌های صفحهٔ اصلی
+   - خنثی‌سازی آفست‌های قدیمی (margin/width) که باعث کشیده‌شدن می‌شدند
+   - هم‌ترازی اندازهٔ کارت «آگهی‌های ویژه» با «جدیدترین آگهی‌ها»
+   ═══════════════════════════════════════════════════════════════════════ */
+@media (min-width: 769px) and (max-width: 1099px) {
+  #newest-listings-row { margin-right: 0 !important; }
+  .home-listings-section--newest .listings-rows-container,
+  .home-listings-section--newest .listings-row-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-right: 0 !important;
+  }
+}
+@media (min-width: 1100px) {
+  #newest-listings-row { margin-right: 0 !important; }
+  #featured-listings-row > .listings-scroll-card {
+    flex: 0 0 min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
+    max-width: min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
   }
 }
 

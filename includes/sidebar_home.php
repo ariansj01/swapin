@@ -63,13 +63,12 @@
     <!-- Filters: Real Dropdowns (همه شهرها، انواع معامله، جدیدترین) + جستجو -->
     <form id="sidebar-filters-form" method="GET" action="<?= APP_URL ?>/" class="home-sidebar-filters-form">
       <input type="hidden" name="cat" value="<?= h($f_catSlug) ?>">
-      <input type="hidden" name="time_ago" value="<?= h($f_timeAgo) ?>">
 
 
       <!-- همه شهرها -->
       <div class="home-sidebar-field">
         <label class="home-sidebar-field__label" for="sidebar-city-select">
-          <i class="bi bi-geo-alt"></i> همه استان‌ها
+          همه استان‌ها
         </label>
         <select id="sidebar-city-select" name="city" class="form-control">
           <option value="">همه استان‌ها</option>
@@ -84,7 +83,7 @@
         <!-- انواع معامله -->
         <div class="home-sidebar-field">
           <label class="home-sidebar-field__label" for="sidebar-want-select">
-            <i class="bi bi-arrow-left-right"></i> انواع معامله
+            انواع معامله
           </label>
           <select id="sidebar-want-select" name="want" class="form-control">
             <option value=""    <?= $f_wantType === '' ? 'selected' : '' ?>>همه انواع معامله</option>
@@ -97,7 +96,7 @@
         <!-- مرتب‌سازی -->
         <div class="home-sidebar-field" style="margin-top: 25px;">
           <label class="home-sidebar-field__label" for="sidebar-sort-select">
-            <i class="bi bi-sort-down-alt"></i> مرتب‌سازی
+            مرتب‌سازی
           </label>
           <select id="sidebar-sort-select" name="sort" class="form-control">
             <option value="new"   <?= $f_sort === 'new'   ? 'selected' : '' ?>>جدیدترین</option>
@@ -111,7 +110,7 @@
       <!-- Price Min/Max -->
       <div class="home-sidebar-field">
         <span class="home-sidebar-field__label" id="sidebar-price-range">
-          <i class="bi bi-tag"></i> محدوده قیمت
+          محدوده قیمت
         </span>
         <div class="home-sidebar-field__row" role="group" aria-labelledby="sidebar-price-range">
           <div class="home-sidebar-field__col">
@@ -127,51 +126,30 @@
         </div>
       </div>
 
+      <!-- زمان انتشار آگهی -->
+      <div class="home-sidebar-field">
+        <label class="home-sidebar-field__label" for="sidebar-time-select">زمان انتشار آگهی</label>
+        <select id="sidebar-time-select" name="time_ago" class="form-control">
+          <?php
+          $timeOptions = [
+            ''    => 'همه',
+            '1d'  => 'امروز',
+            '3h'  => '۳ ساعته',
+            '12h' => '۱۲ ساعته',
+            '3d'  => '۳ روزه',
+            '1w'  => 'یک هفته',
+          ];
+          foreach ($timeOptions as $tVal => $tLabel): ?>
+            <option value="<?= h($tVal) ?>" <?= $f_timeAgo === $tVal ? 'selected' : '' ?>><?= h($tLabel) ?></option>
+          <?php endforeach; ?>
+        </select>
+      </div>
+
       <!-- Apply Filter Button -->
       <button type="submit" class="btn btn-primary w-100 home-sidebar-apply-btn">
-        <i class="bi bi-funnel"></i> اعمال فیلترها
+        اعمال فیلترها
       </button>
     </form>
-
-    <!-- Time Chips -->
-    <div class="home-sidebar-time">
-      <div class="home-sidebar-time__header">
-        <i class="bi bi-question-circle"></i>
-        <h4>زمان انتشار آگهی:</h4>
-      </div>
-      <div class="home-sidebar-time__chips">
-        <?php
-        $timeChipList = [
-          ['value' => '',    'label' => 'همه'],
-          ['value' => '1d',  'label' => 'امروز'],
-          ['value' => '3h',  'label' => '۳ساعته'],
-          ['value' => '12h', 'label' => '۱۲ساعته'],
-          ['value' => '1w',  'label' => 'یک هفته'],
-          ['value' => '3d',  'label' => '۳روزه'],
-        ];
-        foreach ($timeChipList as $tc):
-          $isActive = ($f_timeAgo === $tc['value']);
-        ?>
-          <button type="button" class="time-chip <?= $isActive ? 'time-chip--active' : '' ?>" data-time-ago="<?= h($tc['value']) ?>">
-            <?= $tc['label'] ?>
-          </button>
-        <?php endforeach; ?>
-      </div>
-    </div>
-
-    <script>
-    (function () {
-      var form = document.getElementById('sidebar-filters-form');
-      if (!form) return;
-      var field = form.querySelector('input[name="time_ago"]');
-      document.querySelectorAll('.home-sidebar-time .time-chip[data-time-ago]').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          if (field) field.value = chip.getAttribute('data-time-ago') || '';
-          form.submit();
-        });
-      });
-    })();
-    </script>
 
     <!-- Menus -->
     <div class="home-sidebar-menu">
