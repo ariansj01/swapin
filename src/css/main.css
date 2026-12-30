@@ -2118,14 +2118,8 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   #featured-listings-row { margin-right: 0%; }
   .home-listings-section--yellow { margin-bottom: 3%; }
   .heading-home-listings-section-yellow { width: 106%; margin: -6%; }
-
-  /* جلوگیری از کشیده‌شدن ردیف آگهی‌ها روی صفحه‌های پهن */
-  .home-listings-section--newest .listings-rows-container { max-width: 100% !important; }
-  .home-listings-section--newest .listings-row-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-right: 0 !important;
-  }
+  /* توجه: ردیف «جدیدترین آگهی‌ها» باید bleed پیش‌فرض wrapper (‎-6%) را نگه دارد
+     تا از سمت راست با «آگهی‌های ویژه» هم‌تراز بماند؛ بنابراین هیچ override عرض/حاشیه‌ای اینجا اعمال نمی‌شود. */
 }
 
 /* تبلت / زوم متوسط: کارت‌های «جدیدترین آگهی‌ها» دو ستونه (حداکثر ۳۶۰px) */
@@ -4506,17 +4500,6 @@ html body .categories-dropdown {
 @media (min-width: 800px) and (max-width: 1194px) {
   .listings-row-wrapper {
     max-width: 97%;
-  }
-  #newest-listings-row {
-    grid-auto-columns: clamp(340px, 24vw, 290px);
-    margin-right: 8%;
-  }
-  #featured-listings-row {
-    margin-right: 20%;
-  }
-  .heading-home-listings-section-yellow {
-    width: 77%;
-    margin-right: 10%;
   }
 }
 
@@ -11228,13 +11211,8 @@ aside.home-sidebar,
    - هم‌ترازی اندازهٔ کارت «آگهی‌های ویژه» با «جدیدترین آگهی‌ها»
    ═══════════════════════════════════════════════════════════════════════ */
 @media (min-width: 769px) and (max-width: 1099px) {
+  /* ردیف «جدیدترین آگهی‌ها» از لبهٔ راست wrapper (با همان bleed ‎-6%) شروع شود تا با «آگهی‌های ویژه» هم‌تراز بماند */
   #newest-listings-row { margin-right: 0 !important; }
-  .home-listings-section--newest .listings-rows-container,
-  .home-listings-section--newest .listings-row-wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-right: 0 !important;
-  }
 }
 @media (min-width: 1100px) {
   #newest-listings-row { margin-right: 0 !important; }
