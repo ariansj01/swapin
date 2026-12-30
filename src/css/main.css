@@ -2117,7 +2117,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 @media (min-width: 769px) {
   #featured-listings-row { margin-right: 0%; }
   .home-listings-section--yellow { margin-bottom: 3%; }
-  .heading-home-listings-section-yellow { width: 106%; margin: -6%; }
+  .heading-home-listings-section-yellow { width: 106%;}
   /* توجه: ردیف «جدیدترین آگهی‌ها» باید bleed پیش‌فرض wrapper (‎-6%) را نگه دارد
      تا از سمت راست با «آگهی‌های ویژه» هم‌تراز بماند؛ بنابراین هیچ override عرض/حاشیه‌ای اینجا اعمال نمی‌شود. */
 }
