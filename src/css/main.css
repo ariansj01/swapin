@@ -9527,13 +9527,24 @@ aside.home-sidebar,
 .home-sidebar-filters-form {
   display: flex;
   flex-direction: column;
-  gap: 25px;
+  gap: 16px;
   padding-top: 4px;
 }
 .home-sidebar-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(7, 26, 51, .10);
+}
+/* ردیف دوتایی (انواع معامله + مرتب‌سازی): یک جداکننده در پایین ردیف */
+.home-sidebar-field-row {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(7, 26, 51, .10);
+}
+.home-sidebar-field-row > .home-sidebar-field {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 @media (max-width: 380px) {
   .home-sidebar-field-row {
