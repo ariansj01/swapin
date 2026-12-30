@@ -2027,6 +2027,12 @@ function auto_expire_listings(): int {
     if (!db_has_table('listings')) {
         return 0;
     }
+    // مدت اعتبار آگهی (روز) از .env قابل تنظیم است؛ مقدار ≤ ۰ یعنی انقضای خودکار غیرفعال (آگهی‌ها دائمی).
+    $ttlRaw = getenv('SWAPIN_LISTING_TTL_DAYS');
+    $ttl = ($ttlRaw === false || trim((string) $ttlRaw) === '') ? 60 : (int) $ttlRaw;
+    if ($ttl <= 0) {
+        return 0;
+    }
     try {
         db_ensure_enum_values(
             'listings',
@@ -2046,7 +2052,7 @@ function auto_expire_listings(): int {
         $stmt = DB::query(
             "UPDATE listings
              SET status = 'expired', updated_at = NOW(){$changedAt}
-             WHERE status = 'active' AND {$refExpr} < DATE_SUB(NOW(), INTERVAL 60 DAY)"
+             WHERE status = 'active' AND {$refExpr} < DATE_SUB(NOW(), INTERVAL {$ttl} DAY)"
         );
         return $stmt->rowCount();
     } catch (Throwable $e) {

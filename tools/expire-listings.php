@@ -2,7 +2,13 @@
 // This entry point never bootstraps the web application or runs schema changes.
 if (PHP_SAPI !== 'cli') exit(1);
 function expiry_due(string $now): string {
-    return "status = 'active' AND COALESCE(published_at, created_at) < DATE_SUB($now, INTERVAL 60 DAY)";
+    // مدت اعتبار آگهی (روز) از .env قابل تنظیم است؛ مقدار ≤ ۰ یعنی انقضای خودکار غیرفعال (آگهی‌ها دائمی).
+    $raw = getenv('SWAPIN_LISTING_TTL_DAYS');
+    $ttl = ($raw === false || trim((string) $raw) === '') ? 60 : (int) $raw;
+    if ($ttl <= 0) {
+        return '1 = 0';
+    }
+    return "status = 'active' AND COALESCE(published_at, created_at) < DATE_SUB($now, INTERVAL {$ttl} DAY)";
 }
 
 if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') !== __FILE__) return;

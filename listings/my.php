@@ -163,7 +163,13 @@ render_user_panel_open($user, 'my');
     </div>
     <?php endif; ?>
 
-    <div class="alert alert-warning mb-5"><i class="bi bi-rocket"></i> آگهی شما بعد از ۶۰ روز دیگر منقضی می‌شود</div>
+    <?php
+    $listingTtlRaw = getenv('SWAPIN_LISTING_TTL_DAYS');
+    $listingTtlDays = ($listingTtlRaw === false || trim((string) $listingTtlRaw) === '') ? 60 : (int) $listingTtlRaw;
+    ?>
+    <?php if ($listingTtlDays > 0): ?>
+    <div class="alert alert-warning mb-5"><i class="bi bi-rocket"></i> آگهی شما بعد از <?= fmt_num($listingTtlDays) ?> روز دیگر منقضی می‌شود</div>
+    <?php endif; ?>
     <?php if (isset($_GET['promoted'])): ?>
     <div class="alert alert-success mb-5"><i class="bi bi-rocket"></i> آگهی با موفقیت ارتقا یافت!</div>
     <?php endif; ?>

@@ -385,6 +385,117 @@ $WANT_TPL = [
     ],
 ];
 
+// ── جمله‌های «ترجیحات» وابسته به خودِ آگهی ─────────────────────────────────────
+// به هر متن یک جملهٔ دوم اضافه می‌شود که به داده‌ی همان آگهی اشاره می‌کند
+// (برند/مدل/سال ساخت/شهر) تا متن‌ها تکراری و ماشینی به‌نظر نرسند. قالب‌هایی که
+// توکن‌شان در آگهی موجود نیست، هنگام انتخاب رد می‌شوند.
+$WANT_TAIL = [
+    'mobile-phones' => [
+        'ترجیحاً سالم و بی‌خط‌وخش باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'با باتری سالم و کارکرد خوب بهتره',
+        'ترجیحاً {brand} یا یه مدل هم‌رده',
+        'مدلش مهم نیست فقط سالم باشه',
+        'حافظه‌ی بیشتر امتیاز داره',
+        'اگه گارانتی داره بهتره',
+        'ترجیحاً با کارتن و متعلقات',
+        'اگه {brand} {model} داری بگو',
+        'با رجیستر سالم مشکلی ندارم',
+    ],
+    'cars' => [
+        'ترجیحاً فنی سالم و بی‌نیاز به تعمیر باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'کارکرد کمتر امتیاز داره',
+        'ترجیحاً اتوماتیک',
+        'اگه بدنه بی‌خط‌وخش باشه بهتره',
+        'ترجیحاً مدل {year} به بالا',
+        'اگه {brand} {model} داری بگو',
+        'فرقی نمی‌کنه فقط فنی سالم باشه',
+        'با موتور یا خودروی هم‌رده هم اوکی‌ام',
+        'اگه بی‌حادثه باشه بهتره',
+    ],
+    'real-estate' => [
+        'ترجیحاً کلید نخورده باشه',
+        'اگه در {city} باشه بهتره',
+        'متراژ مشابه امتیاز داره',
+        'ترجیحاً سنددار و آماده',
+        'اگه واحد نوساز باشه بهتره',
+        'موقعیت مکانی مهمه',
+        'اگه پارکینگ داشته باشه بهتره',
+        'فرقی نمی‌کنه فقط شرایطش مشابه باشه',
+        'با مغازه یا واحد اداری هم اوکی‌ام',
+        'اگه در همین محدوده باشه پیشنهاد بده',
+    ],
+    'electronics' => [
+        'ترجیحاً سالم و بی‌عیب باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'اگه کارکرد خوبی داره بهتره',
+        'ترجیحاً {brand} یا یه برند هم‌رده',
+        'فرقی نمی‌کنه فقط سالم باشه',
+        'اگه متعلقاتش کامل باشه بهتره',
+        'اگه گارانتی داره بهتره',
+        'اگه {brand} {model} داری بگو',
+        'با یه گجت هم‌رده هم اوکی‌ام',
+    ],
+    'home-kitchen' => [
+        'ترجیحاً سالم و بی‌عیب باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'اگه کارکرد خوبی داره بهتره',
+        'فرقی نمی‌کنه فقط سالم باشه',
+        'ترجیحاً تمیز و بدون خط‌وخش',
+        'اگه متعلقاتش کامل باشه بهتره',
+        'با یه وسیله‌ی خونه‌ی هم‌رده هم اوکی‌ام',
+        'اگه نو یا در حد نو باشه بهتره',
+        'اگه برند معتبر باشه امتیاز داره',
+    ],
+    'personal-items' => [
+        'ترجیحاً سالم و تمیز باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'فرقی نمی‌کنه فقط سالم باشه',
+        'اگه نو یا در حد نو باشه بهتره',
+        'اگه کیفیت خوبی داره بهتره',
+        'با یه وسیله‌ی هم‌ارزش هم اوکی‌ام',
+        'اگه کامل و بی‌عیب باشه بهتره',
+        'اگه برند خوبی باشه امتیاز داره',
+    ],
+    'leisure-hobbies' => [
+        'ترجیحاً سالم و کامل باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'فرقی نمی‌کنه فقط سالم باشه',
+        'اگه متعلقاتش کامل باشه بهتره',
+        'اگه نو یا در حد نو باشه بهتره',
+        'با یه وسیله‌ی تفریحی هم‌رده هم اوکی‌ام',
+        'اگه کیفیت خوبی داره بهتره',
+        'ترجیحاً تمیز و بی‌عیب',
+    ],
+    'tools-equipment' => [
+        'ترجیحاً سالم و کارآمد باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'فرقی نمی‌کنه فقط سالم باشه',
+        'اگه کارکرد خوبی داره بهتره',
+        'اگه کامل و بی‌عیب باشه بهتره',
+        'با یه ابزار هم‌رده هم اوکی‌ام',
+        'ترجیحاً در حد نو',
+        'اگه برند معتبری باشه امتیاز داره',
+    ],
+    'jobs-services' => [
+        'اگه کالا یا خدمت هم‌ارزشی داری پیشنهاد بده',
+        'در همین زمینه آماده‌ی همکاری‌ام',
+        'اگه خدمت مشابهی داری در تماس باش',
+        'با کالای هم‌ارزش هم اوکی‌ام',
+        'فرقی نمی‌کنه فقط منصفانه باشه',
+    ],
+    '_default' => [
+        'ترجیحاً سالم و تمیز باشه',
+        'اگه {brand} داری پیشنهاد بده',
+        'فرقی نمی‌کنه فقط سالم باشه',
+        'اگه در حد نو باشه بهتره',
+        'اگه کیفیت خوبی داره بهتره',
+        'با چیزی هم‌ارزش هم اوکی‌ام',
+        'اگه کامل و بی‌عیب باشه بهتره',
+    ],
+];
+
 // ── اجرا ─────────────────────────────────────────────────────────────────────
 $data = json_decode((string) file_get_contents($cfg['in']), true);
 if (!is_array($data) || !isset($data['records']) || !is_array($data['records'])) {
@@ -406,7 +517,7 @@ foreach ($data['records'] as &$r) {
     }
     $group = (string) ($r['category_group'] ?? '');
     $slug  = map_site_slug($group, (string) ($r['category_name'] ?? ''), (string) ($r['category_path'] ?? ''));
-    $out = enrich_record($r, $group, $slug, $ALIAS, $CONDITION_KEYS, $CONDITION_MAP, $REQUIRED_SLUG, $TYPE_KEY, $WANT_TPL);
+    $out = enrich_record($r, $group, $slug, $ALIAS, $CONDITION_KEYS, $CONDITION_MAP, $REQUIRED_SLUG, $TYPE_KEY, $WANT_TPL, $WANT_TAIL);
     $touched++;
     $byGroup[$slug]['n']            = ($byGroup[$slug]['n'] ?? 0) + 1;
     $byGroup[$slug]['filled']       = ($byGroup[$slug]['filled'] ?? 0) + ($out['filled'] !== [] ? 1 : 0);
@@ -466,7 +577,7 @@ if ($cfg['apply']) {
 // ── توابع ────────────────────────────────────────────────────────────────────
 
 /** غنی‌سازی یک رکورد. */
-function enrich_record(array $r, string $group, string $slug, array $alias, array $condKeys, array $condMap, array $requiredSlug, array $typeKey, array $wantTpl): array
+function enrich_record(array $r, string $group, string $slug, array $alias, array $condKeys, array $condMap, array $requiredSlug, array $typeKey, array $wantTpl, array $wantTail): array
 {
     $raw = $r['attributes'] ?? [];
     if ($raw instanceof stdClass) { $raw = (array) $raw; }
@@ -531,7 +642,7 @@ function enrich_record(array $r, string $group, string $slug, array $alias, arra
     if ($condition !== '') { $site['condition'] = $condition; }
 
     // ۵) متن «به دنبال چه چیزی» (تمپلیت‌ها بر اساس گروه دسته)
-    $want = make_want($group, $r, $site, $wantTpl);
+    $want = make_want($group, $r, $site, $wantTpl, $wantTail);
 
     return [
         'site_attrs'     => $site,
@@ -626,14 +737,82 @@ function derive_condition(array $raw, array $r, array $condKeys, array $condMap)
     return '';
 }
 
-/** ساخت متن «به دنبال چه چیزی» — با ترتیب چرخشی تا آگهی‌های پشت‌سرهم متن یکسان نگیرند. */
-function make_want(string $group, array $r, array $site, array $templates): string
+/** آیا همهٔ توکن‌های موجود در یک قالب، مقدار متناظرشان در آگهی موجود است؟ */
+function want_tokens_ok(string $tpl, array $tokOk): bool
 {
-    static $seq = [];   // group => فهرست بُر‌خورده‌ی پایدار
-    static $pos = [];   // group => اندیس بعدی
+    foreach ($tokOk as $tk => $ok) {
+        if (str_contains($tpl, $tk) && !$ok) { return false; }
+    }
+    return true;
+}
 
+/** پاک‌سازی متن: کاما → « و » (تا در listings/view.php به چند چیپ شکسته نشود). */
+function clean_want_text(string $s): string
+{
+    $s = str_replace(['،', ','], ' و ', $s);
+    $s = preg_replace('/\s{2,}/u', ' ', $s) ?? $s;
+    $s = str_replace([' و  و ', '؛ ،'], [' و ', '؛'], $s);
+    return trim($s);
+}
+
+/**
+ * آیا جملهٔ ترجیح، واژه‌ی محتوایی مشترکی با جملهٔ پایه دارد؟ (برای پرهیز از
+ * تکرار مثل «بی‌حادثه … بی‌حادثه» که لحن را ماشینی می‌کند.)
+ */
+function want_redundant(string $base, string $tail): bool
+{
+    static $stop = [
+        'ترجیحا' => 1, 'ترجیح' => 1, 'بهتره' => 1, 'باشه' => 1, 'باشه' => 1,
+        'داری' => 1, 'پیشنهاد' => 1, 'بگو' => 1, 'فرقی' => 1, 'نمیکنه' => 1,
+        'همرده' => 1, 'همارزش' => 1, 'همقیمت' => 1, 'درحد' => 1, 'همین' => 1,
+        'میگردم' => 1, 'میخوام' => 1, 'دنبال' => 1, 'اوکیام' => 1, 'امتیاز' => 1,
+        'داره' => 1, 'حدودی' => 1, 'بیشتر' => 1,
+    ];
+    $clean = static fn(string $s): string => (string) preg_replace('/[\x{064B}-\x{0652}]/u', '', $s);
+    $tailC = $clean($tail);
+    $baseC = $clean($base);
+    if (!preg_match_all('/[\x{0600}-\x{06FF}]{4,}/u', $tailC, $m)) { return false; }
+    foreach ($m[0] as $w) {
+        if (isset($stop[$w])) { continue; }
+        if (mb_strpos($baseC, $w) !== false) { return true; }
+    }
+    return false;
+}
+
+/**
+ * ساخت متن «به دنبال چه چیزی» — یک جملهٔ پایه (چرخش پایدار) + یک جملهٔ ترجیحِ
+ * وابسته به خودِ آگهی (برند/مدل/سال/شهر). ترکیب این دو، متن‌ها را متنوع و
+ * طبیعی می‌کند و از یکنواختیِ ماشینی جلوگیری می‌کند.
+ */
+function make_want(string $group, array $r, array $site, array $templates, array $tails): string
+{
+    static $seq = [];   // group => فهرست بُر‌خوردهٔ پایدار جمله‌های پایه
+    static $pos = [];   // group => اندیس بعدی جملهٔ پایه
+    static $tseq = [];  // group => فهرست بُر‌خوردهٔ پایدار جمله‌های ترجیح
+    static $tpos = [];  // group => اندیس بعدی جملهٔ ترجیح
+
+    $brand = (string) ($site['brand'] ?? '');
+    $model = (string) ($site['model'] ?? '');
+    $year  = (string) ($site['car_year'] ?? '');
+    $city  = trim((string) ($r['city'] ?? ''));
+
+    $repl = [
+        '{brand}'     => $brand,
+        '{item_type}' => (string) ($site['item_type'] ?? (string) ($r['category_name'] ?? '')),
+        '{model}'     => $model,
+        '{year}'      => $year,
+        '{city}'      => $city,
+    ];
+    $tokOk = [
+        '{brand}' => $brand !== '',
+        '{model}' => $model !== '',
+        // فقط سالِ تمیز (۲ تا ۴ رقم، فارسی یا لاتین)؛ بازه/متنِ نامرتب رد می‌شود.
+        '{year}'  => (bool) preg_match('/^[0-9۰-۹]{2,4}$/u', $year),
+        '{city}'  => $city !== '',
+    ];
+
+    // ── جملهٔ پایه: چرخش پایدار تا آگهی‌های پشت‌سرهم متن یکسان نگیرند ──
     $list = $templates[$group] ?? $templates['_default'];
-
     if (!isset($seq[$group])) {
         $l = array_values($list);
         $n = count($l);
@@ -645,36 +824,60 @@ function make_want(string $group, array $r, array $site, array $templates): stri
         $seq[$group] = $l;
         $pos[$group] = 0;
     }
-
-    $brand = (string) ($site['brand'] ?? '');
-    $model = (string) ($site['model'] ?? '');
     $l = $seq[$group];
     $n = count($l);
-
     $tpl = '';
     for ($t = 0; $t < $n; $t++) {
         $i = ($pos[$group] + $t) % $n;
-        $cand = $l[$i];
-        if (str_contains($cand, '{brand}') && $brand === '') { continue; }
-        if (str_contains($cand, '{model}') && $model === '') { continue; }
-        $tpl = $cand;
+        if (!want_tokens_ok($l[$i], $tokOk)) { continue; }
+        $tpl = $l[$i];
         $pos[$group] = $i + 1;
         break;
     }
     if ($tpl === '') { $tpl = $l[$pos[$group] % $n]; $pos[$group]++; }
 
-    $repl = [
-        '{brand}'     => $brand,
-        '{item_type}' => (string) ($site['item_type'] ?? (string) ($r['category_name'] ?? '')),
-        '{model}'     => $model,
-    ];
-    $out = strtr($tpl, $repl);
-    // کاما (که ممکن است از نام دسته آمده باشد) با « و » جایگزین می‌شود تا در
-    // listings/view.php متن به چند «چیپ» تقسیم نشود و به صورت یک جمله بماند.
-    $out = str_replace(['،', ','], ' و ', $out);
-    $out = preg_replace('/\s{2,}/u', ' ', $out) ?? $out;
-    $out = str_replace([' و  و ', '؛ ،'], [' و ', '؛'], $out);
-    return trim($out);
+    $base = clean_want_text(strtr($tpl, $repl));
+
+    // توکن‌هایی که جملهٔ پایه از آن‌ها استفاده کرده (تا در جملهٔ دوم تکرار نشوند).
+    $used = [];
+    foreach ($tokOk as $tk => $ok) { if (str_contains($tpl, $tk)) { $used[$tk] = true; } }
+
+    // ── جملهٔ ترجیح: برای بیشتر آگهی‌ها اضافه می‌شود ولی نه همه (تنوع بیشتر) ──
+    $tlist = $tails[$group] ?? $tails['_default'];
+    if (!isset($tseq[$group])) {
+        $tl = array_values($tlist);
+        $tn = count($tl);
+        mt_srand(crc32('wanttail:' . $group) & 0x7fffffff);
+        for ($i = $tn - 1; $i > 0; $i--) {
+            $j = mt_rand(0, $i);
+            [$tl[$i], $tl[$j]] = [$tl[$j], $tl[$i]];
+        }
+        $tseq[$group] = $tl;
+        $tpos[$group] = 0;
+    }
+    $adId = (string) ($r['ad_id'] ?? '');
+    $addTail = (crc32('wtail-on:' . $adId) % 100) < 72;
+
+    if ($addTail && !empty($tseq[$group])) {
+        $tl = $tseq[$group];
+        $tn = count($tl);
+        for ($t = 0; $t < $tn; $t++) {
+            $i = ($tpos[$group] + $t) % $tn;
+            $cand = $tl[$i];
+            if (!want_tokens_ok($cand, $tokOk)) { continue; }
+            $dup = false;
+            foreach ($used as $tk => $_) { if (str_contains($cand, $tk)) { $dup = true; break; } }
+            if ($dup) { continue; }
+            $tail = clean_want_text(strtr($cand, $repl));
+            if (want_redundant($base, $tail)) { continue; }
+            $sep = preg_match('/[.!؟?]$/u', $base) ? ' ' : '. ';
+            $base = $base . $sep . $tail;
+            $tpos[$group] = $i + 1;
+            break;
+        }
+    }
+
+    return trim($base);
 }
 
 /** تولید seed آماده‌ی ایمپورت به listings: ads.json + users.json در پوشه‌ی مقصد. */

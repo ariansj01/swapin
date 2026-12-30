@@ -65,14 +65,6 @@
       <input type="hidden" name="cat" value="<?= h($f_catSlug) ?>">
       <input type="hidden" name="time_ago" value="<?= h($f_timeAgo) ?>">
 
-      <!-- جستجو -->
-      <div class="home-sidebar-field">
-        <label class="home-sidebar-field__label" for="sidebar-search-input">
-          <i class="bi bi-search"></i> جستجوی کالا
-        </label>
-        <input type="search" id="sidebar-search-input" name="q" class="form-control"
-               value="<?= h($f_search) ?>" placeholder="دنبال چه کالایی هستید؟">
-      </div>
 
       <!-- همه شهرها -->
       <div class="home-sidebar-field">

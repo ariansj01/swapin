@@ -741,13 +741,13 @@ render_navbar($user);
 .breadcrumb-nav__sep{opacity:.6}
 .breadcrumb-nav [aria-current="page"]{color:var(--text-muted);font-weight:600}
 .all-listings-related-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.all-listings-map-toggle{display:flex;gap:8px;margin-right: -10%;}
+.all-listings-map-toggle{display:flex;gap:8px;}
 .all-listings-map{margin-bottom:32px}
 #listings-map{height:480px;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--border);z-index:1}
 .map-marker-popup img{width:100%;height:90px;object-fit:cover;border-radius:8px;margin-bottom:6px}
 .map-marker-popup strong{font-size:.875rem}
 .map-marker-popup a{color:var(--primary);font-weight:600}
-@media(max-width:768px){#listings-map{height:320px}}
+@media(max-width:768px){#listings-map{height:320px}.all-listings-map-toggle{margin-right: -10%;}}
 </style>
 
 <main class="section-sm">
