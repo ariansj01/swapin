@@ -2117,13 +2117,13 @@ textarea.form-control { resize: vertical; min-height: 100px; }
 @media (min-width: 769px) {
   #featured-listings-row { margin-right: 0%; }
   .home-listings-section--yellow { margin-bottom: 3%; }
-  .heading-home-listings-section-yellow { width: 106%; margin: -6%; }
+  .heading-home-listings-section-yellow { width: 106%; }
   /* توجه: ردیف «جدیدترین آگهی‌ها» باید bleed پیش‌فرض wrapper (‎-6%) را نگه دارد
      تا از سمت راست با «آگهی‌های ویژه» هم‌تراز بماند؛ بنابراین هیچ override عرض/حاشیه‌ای اینجا اعمال نمی‌شود. */
 }
 
-/* تبلت / زوم متوسط: کارت‌های «جدیدترین آگهی‌ها» دو ستونه (حداکثر ۳۶۰px) */
-@media (min-width: 769px) and (max-width: 1099px) {
+/* تبلت / زوم متوسط و زیاد: کارت‌های «جدیدترین آگهی‌ها» دو ستونه (حداکثر ۳۶۰px) */
+@media (min-width: 769px) and (max-width: 1744px) {
   .home-listings-section--newest .listings-slider-arrow { display: none !important; }
   #newest-listings-row {
     display: grid;
@@ -2143,8 +2143,22 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   }
 }
 
-/* دسکتاپ بزرگ: کارت‌های «جدیدترین آگهی‌ها» سه ستونه — هم‌تراز با «آگهی‌های ویژه» */
+/* دسکتاپ/زوم کم: «آگهی‌های ویژه» اسلایدر افقی با فلش + صفحه‌بندی «جدیدترین آگهی‌ها» */
 @media (min-width: 1100px) {
+  /* «آگهی‌های ویژه» به‌صورت اسلایدر افقی با فلش باقی می‌ماند */
+  .home-listings-section--yellow .listings-slider-arrow {
+    display: inline-flex !important;
+  }
+
+  /* کارت‌های بیشتر از ۲۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
+  #newest-listings-row > .listings-scroll-card--extra { display: none; }
+  #newest-listings-row > .listings-scroll-card--extra.is-shown { display: block; }
+}
+
+/* دسکتاپ بزرگ (بدون زوم): کارت‌های «جدیدترین آگهی‌ها» سه ستونه — هم‌تراز با «آگهی‌های ویژه».
+   آستانهٔ ۱۷۴۵px طوری انتخاب شده که سه ستون ۳۶۰px واقعاً در ستون محتوا جا شوند؛
+   در غیر این صورت (زوم زیاد) گرید روی همان حالت دو ستونه باقی می‌ماند تا کارت‌ها مربع/له نشوند. */
+@media (min-width: 1745px) {
   .home-listings-section--newest .listings-slider-arrow {
     display: none !important;
   }
@@ -2162,19 +2176,6 @@ textarea.form-control { resize: vertical; min-height: 100px; }
     max-width: none !important;
     scroll-snap-align: none !important;
   }
-  /* دسکتاپ: «آگهی‌های ویژه» به‌صورت اسلایدر افقی با فلش باقی می‌ماند */
-  .home-listings-section--yellow .listings-slider-arrow {
-    display: inline-flex !important;
-  }
-  /* «آگهی‌های ویژه» هم‌اندازهٔ کارت‌های «جدیدترین آگهی‌ها» (حداکثر ۳۶۰px و در عرض کم کوچک‌تر) */
-  #featured-listings-row > .listings-scroll-card {
-    flex: 0 0 min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
-    max-width: min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
-  }
-
-  /* دسکتاپ: کارت‌های بیشتر از ۲۰ مورد تا فشردن «نمایش بیشتر» مخفی می‌مانند */
-  #newest-listings-row > .listings-scroll-card--extra { display: none; }
-  #newest-listings-row > .listings-scroll-card--extra.is-shown { display: block; }
 }
 
 /* موبایل: جدیدترین آگهی‌ها به‌صورت لیست عمودی (بدون اسلاید) — تا ۱۰ کارت + دکمه «نمایش بیشتر» */
@@ -11210,12 +11211,20 @@ aside.home-sidebar,
    - خنثی‌سازی آفست‌های قدیمی (margin/width) که باعث کشیده‌شدن می‌شدند
    - هم‌ترازی اندازهٔ کارت «آگهی‌های ویژه» با «جدیدترین آگهی‌ها»
    ═══════════════════════════════════════════════════════════════════════ */
-@media (min-width: 769px) and (max-width: 1099px) {
+@media (min-width: 769px) and (max-width: 1744px) {
   /* ردیف «جدیدترین آگهی‌ها» از لبهٔ راست wrapper (با همان bleed ‎-6%) شروع شود تا با «آگهی‌های ویژه» هم‌تراز بماند */
   #newest-listings-row { margin-right: 0 !important; }
 }
-@media (min-width: 1100px) {
+@media (min-width: 1100px) and (max-width: 1744px) {
+  /* «آگهی‌های ویژه» هم‌اندازهٔ کارت‌های دو ستونهٔ «جدیدترین آگهی‌ها» (حداکثر ۳۶۰px) */
+  #featured-listings-row > .listings-scroll-card {
+    flex: 0 0 min(360px, calc((100% - var(--sp-4)) / 2)) !important;
+    max-width: min(360px, calc((100% - var(--sp-4)) / 2)) !important;
+  }
+}
+@media (min-width: 1745px) {
   #newest-listings-row { margin-right: 0 !important; }
+  /* «آگهی‌های ویژه» هم‌اندازهٔ کارت‌های سه ستونهٔ «جدیدترین آگهی‌ها» (حداکثر ۳۶۰px) */
   #featured-listings-row > .listings-scroll-card {
     flex: 0 0 min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
     max-width: min(360px, calc((100% - 2 * var(--sp-4)) / 3)) !important;
