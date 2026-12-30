@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 css = Path('src/css/main.css').read_text(encoding='utf-8')
 layout = Path('includes/layout.php').read_text(encoding='utf-8')
 form = re.search(r'<form class="navbar-searchbar-form".*?</form>', layout, re.S).group(0)
-form = form.replace('{$url}', 'https://fixture.invalid').replace('{$search}', '').replace('{$cityHiddenInput}', '')
+form = form.replace('{$url}', 'https://fixture.invalid').replace('{$navSearchAction}', 'https://fixture.invalid').replace('{$search}', '').replace('{$cityHiddenInput}', '')
 assert 'navbar-searchbar-form__submit' in form
 modal_form = re.search(r'<form id="search-modal-form".*?</form>', layout, re.S).group(0)
 modal_form = modal_form.replace('{$url}', 'https://fixture.invalid').replace('{$searchValue}', '')

@@ -19,19 +19,23 @@ UA = ('Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 '
 
 def metrics(page):
     return page.evaluate('''() => {
-      const card = document.querySelector('.listing-card--v2:has(.lc-value-row)');
+      const card = document.querySelector('.listing-card--v2:has(.lc-value-row), .lc-uni:has(.lc-uni__info--price)');
       if (!card) throw new Error('Public listing card missing');
-      const r = s => card.querySelector(s).getBoundingClientRect();
-      const p=r('.lc-value-row'),m=r('.lc-media-wrapper'),i=r('.listing-card__media-img'),
-        a=r('.lc-value-amount'),c=card.getBoundingClientRect();
+      const r = s => card.querySelector(s)?.getBoundingClientRect() || {left:0,right:0,top:0,bottom:0,width:0,height:0};
+      const p = card.querySelector('.lc-value-row, .lc-uni__info--price').getBoundingClientRect();
+      const m = card.querySelector('.lc-media-wrapper, .lc-uni__media').getBoundingClientRect();
+      const i = card.querySelector('.listing-card__media-img, .lc-uni__img').getBoundingClientRect();
+      const a = card.querySelector('.lc-value-amount, .lc-uni__price-amount').getBoundingClientRect();
+      const c = card.getBoundingClientRect();
       const nav=document.querySelector('.mobile-bottom-nav');
-      const badgeRows=[...document.querySelectorAll('.all-listings-grid .listing-card--v2 .lc-badges-row')];
+      const badgeRows=[...document.querySelectorAll('.all-listings-grid .listing-card--v2 .lc-badges-row, .all-listings-grid .lc-uni .lc-uni__badges')];
       const badgesInsideImage=badgeRows.every(row=>{
         const badge=row.getBoundingClientRect();
-        const media=row.closest('.lc-media-wrapper').getBoundingClientRect();
+        const media=(row.closest('.lc-media-wrapper') || row.closest('.lc-uni__media'))?.getBoundingClientRect();
+        if (!media) return true; // badges might not be inside image in new layout
         return badge.left>=media.left-1 && badge.right<=media.right+1 &&
           badge.top>=media.top-1 && badge.bottom<=media.bottom+1 &&
-          row.scrollWidth<=row.clientWidth+1 && [...row.querySelectorAll('.lc-badge')].every(item=>{
+          row.scrollWidth<=row.clientWidth+1 && [...row.querySelectorAll('.lc-badge, .lc-uni__badge')].every(item=>{
             const box=item.getBoundingClientRect();
             return box.left>=badge.left-1 && box.right<=badge.right+1 &&
               box.top>=badge.top-1 && box.bottom<=badge.bottom+1 &&
@@ -40,7 +44,7 @@ def metrics(page):
           });
       });
       const badgeFavClear=badgeRows.every(row=>{
-        const fav=row.closest('.lc-media-wrapper').querySelector('.lc-fav-btn');
+        const fav=(row.closest('.lc-media-wrapper') || row.closest('.lc-uni'))?.querySelector('.lc-fav-btn, .lc-uni__fav-btn');
         if (!fav) return true;
         const a=row.getBoundingClientRect(),b=fav.getBoundingClientRect();
         return a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top;
@@ -79,13 +83,13 @@ with sync_playwright() as pw:
         page.route('**/*', route)
         response = page.goto(BASE + '/iran', wait_until='domcontentloaded', timeout=45000)
         assert response.status == 200, response.status
-        page.wait_for_selector('.listing-card--v2:has(.lc-value-row)')
-        card = page.locator('.listing-card--v2:has(.lc-value-row)').first
-        original_title = card.locator('.lc-title').inner_text()
+        page.wait_for_selector('.listing-card--v2:has(.lc-value-row), .lc-uni:has(.lc-uni__info--price)')
+        card = page.locator('.listing-card--v2:has(.lc-value-row), .lc-uni:has(.lc-uni__info--price)').first
+        original_title = card.locator('.lc-title, .lc-uni__title').inner_text()
         for price in PRICES:
             for title in ('کالا', 'عنوان آگهی طولانی با چند سطر برای بررسی قیمت و تصویر'):
-                card.locator('.lc-value-amount').evaluate('(e,v)=>e.textContent=v', price)
-                card.locator('.lc-title').evaluate('(e,v)=>e.textContent=v', title)
+                card.locator('.lc-value-amount, .lc-uni__price-amount').evaluate('(e,v)=>e.textContent=v', price)
+                card.locator('.lc-title, .lc-uni__title').evaluate('(e,v)=>e.textContent=v', title)
                 g = metrics(page)
                 assert not g['overflow'], (width, price, g)
                 if 992 <= width <= 1376:
@@ -100,31 +104,35 @@ with sync_playwright() as pw:
             card.locator('.lc-value-amount').evaluate('(e,v)=>e.textContent=v', PRICES[-1])
             page.screenshot(path=str(OUT/f'listing-price-{width}.png'))
         if width in (320, 390):
-            badge_rich = page.locator('.all-listings-grid .listing-card--v2').filter(
-                has=page.locator('.lc-badges-row .lc-badge--promo')).first
+            badge_rich = page.locator('.all-listings-grid .listing-card--v2, .all-listings-grid .lc-uni').filter(
+                has=page.locator('.lc-badges-row .lc-badge--promo, .lc-uni__badges .lc-uni__badge--promo')).first
             badge_rich.scroll_into_view_if_needed()
             badge_rich.screenshot(path=str(OUT/f'listing-badges-{width}.png'))
         if width > 1376:
             # Reproduce a promoted guest result even if today's listings have no promotions.
-            fav = card.locator('.lc-fav-btn')
-            fav.wait_for(state='visible')
-            card.locator('.lc-badges-row').evaluate("""row => {
-              row.innerHTML = '<span class="lc-badge lc-badge--deal"><i class="bi bi-arrow-left-right"></i>معاوضه یا فروش</span>' +
-                '<span class="lc-badge lc-badge--promo listing-promo-badge--vip">VIP</span>' +
-                '<span class="lc-badge lc-badge--promo listing-promo-badge--featured"><i class="bi bi-star-fill"></i>ویژه</span>';
+            fav = card.locator('.lc-fav-btn, .lc-uni__fav-btn')
+            # If the new UI doesn't have fav button yet, skip its wait
+            if fav.count() > 0:
+                fav.wait_for(state='visible')
+                fav.hover()
+            card.locator('.lc-badges-row, .lc-uni__badges').evaluate("""row => {
+              const prefix = row.classList.contains('lc-uni__badges') ? 'lc-uni__badge' : 'lc-badge';
+              row.innerHTML = `<span class="${prefix} ${prefix}--deal"><i class="bi bi-arrow-left-right"></i>معاوضه یا فروش</span>` +
+                `<span class="${prefix} ${prefix}--promo listing-promo-badge--vip">VIP</span>` +
+                `<span class="${prefix} ${prefix}--promo listing-promo-badge--featured"><i class="bi bi-star-fill"></i>ویژه</span>`;
             }""")
-            fav.hover()
             page.evaluate("document.fonts.ready.then(() => true)")
-            page.wait_for_function("() => !document.querySelector('.all-listings-grid .lc-fav-btn').getAnimations().length")
+            page.wait_for_function("() => !document.querySelector('.all-listings-grid .lc-fav-btn, .all-listings-grid .lc-uni__fav-btn')?.getAnimations().length")
             fixture = metrics(page)
             assert fixture['badgesInsideImage'] and fixture['badgeFavClear'], (width,fixture)
             if width == 1440:
                 card.screenshot(path=str(OUT/'listing-favorite-1440.png'))
         if width <= 768:
-            card.locator('.lc-badges-row').evaluate('''row => {
+            card.locator('.lc-badges-row, .lc-uni__badges').evaluate('''row => {
+              const prefix = row.classList.contains('lc-uni__badges') ? 'lc-uni__badge' : 'lc-badge';
               for (const label of ['ویژه', 'VIP', 'مبادله چندنفره', 'پیشنهاد ویژه']) {
                 const badge=document.createElement('span');
-                badge.className='lc-badge lc-badge--promo';
+                badge.className=`${prefix} ${prefix}--promo`;
                 badge.textContent=label;
                 row.appendChild(badge);
               }

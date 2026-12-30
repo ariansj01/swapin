@@ -800,7 +800,7 @@ render_navbar($user);
         <!-- جستجو -->
         <div class="mb-5">
           <label class="fs-xs" for="q">جستجو در آگهی‌ها</label>
-          <form method="GET" action="<?= h($cleanPath) ?>" class="d-flex gap-2 align-center">
+          <form method="GET" action="<?= APP_URL ?>/iran" class="d-flex gap-2 align-center">
             <input type="hidden" name="loc" value="<?= h($locMode) ?>">
             <input type="hidden" name="nearby_cities" value="<?= h($nearbyCitiesRaw) ?>">
             <input type="hidden" name="want" value="<?= h($wantType) ?>">
