@@ -208,7 +208,7 @@ function swaapin_sitemap_brand_paths(): array
             foreach ($brands as $brand) {
                 $brandPath = '/' . $countrySlug . '/' . $catSlugById[$catId] . '/' . $brand['slug'];
                 $bCount    = swaapin_catalog_active_listing_count([$brand], $catId);
-                if ($bCount >= $minIndex || isset($indexed[$brandPath])) {
+                if (swaapin_sitemap_has_inventory($bCount, $minIndex, isset($indexed[$brandPath]), false)) {
                     $paths[] = $brandPath;
                 }
                 $models = DB::fetchAll(
@@ -218,7 +218,7 @@ function swaapin_sitemap_brand_paths(): array
                 foreach ($models as $model) {
                     $modelPath = $brandPath . '/' . $model['slug'];
                     $mCount    = swaapin_catalog_active_listing_count([$brand, $model], $catId);
-                    if ($mCount >= $minIndex || isset($indexed[$modelPath])) {
+                    if (swaapin_sitemap_has_inventory($mCount, $minIndex, isset($indexed[$modelPath]), false)) {
                         $paths[] = $modelPath;
                     }
                 }

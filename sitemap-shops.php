@@ -52,7 +52,7 @@ foreach ($rows as $r) {
     }
     $path  = '/shop/' . $slug;
     $count = $countByUser[(int) ($r['id'] ?? 0)] ?? 0;
-    if ($count < $minIndex && !isset($indexed[$path])) {
+    if (!swaapin_sitemap_has_inventory($count, $minIndex, isset($indexed[$path]), false)) {
         continue;
     }
     swaapin_sitemap_url($base . '/shop/' . rawurlencode($slug), '0.6', 'weekly', $lastmod);
