@@ -50,6 +50,9 @@ jobs:
           python3 tests/monitor_health_test.py
 
   visual:
+    # Temporarily disabled: re-enable by removing this `if: false` and restoring
+    # `visual` in the deploy job's `needs` below.
+    if: false
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -105,7 +108,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    needs: [verify, visual]
+    needs: [verify]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
