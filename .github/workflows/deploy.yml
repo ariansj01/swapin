@@ -147,12 +147,22 @@ jobs:
 
             echo "[1/8] Fetching main..."
             exec 9>"$(git rev-parse --git-dir)/swaapin-deploy.lock"
-            flock -n 9 || exit 1
-            git fetch origin
-            test "$(git rev-parse origin/main)" = "${{ github.sha }}"
-            git diff --quiet HEAD --
-            git diff --cached --quiet HEAD --
-            git merge-base --is-ancestor HEAD origin/main
+            flock -n 9 || { echo "FAIL: deploy lock is held by another run"; exit 1; }
+            git fetch origin || { echo "FAIL: git fetch origin failed"; exit 1; }
+
+            current_head=$(git rev-parse HEAD)
+            origin_main=$(git rev-parse origin/main)
+            echo "HEAD=$current_head"
+            echo "origin/main=$origin_main"
+            echo "workflow sha=${{ github.sha }}"
+
+            if [ "$origin_main" != "${{ github.sha }}" ]; then
+              echo "FAIL: origin/main does not match the workflow commit (stale/re-run of an old commit)."
+              exit 1
+            fi
+            git diff --quiet HEAD -- || { echo "FAIL: working tree has local modifications:"; git status --short; exit 1; }
+            git diff --cached --quiet HEAD -- || { echo "FAIL: index has staged changes:"; git status --short; exit 1; }
+            git merge-base --is-ancestor HEAD origin/main || { echo "FAIL: server HEAD ($current_head) is not an ancestor of origin/main ($origin_main)"; exit 1; }
             candidate=$(mktemp -d)
             trap 'rm -rf "$candidate"' EXIT
             git archive origin/main | tar -x -C "$candidate"
