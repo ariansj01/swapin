@@ -46,6 +46,8 @@ $dealSwap  = (clean($_GET['deal'] ?? '') === 'swap');
 // لندینگ «کارکرده» (سند — ساختار /{location}/{category}/used): همهٔ آگهی‌های غیرنو.
 // پرچم از روتر (category/index.php) ست می‌شود و آدرس تمیز مستقل (کانونیکال/ایندکس) دارد.
 $used      = (clean($_GET['used'] ?? '') === '1');
+// فیلتر «آگهی‌های ویژه» (دکمهٔ مشاهده همهٔ بخش ویژهٔ خانه): ?promo=featured
+$promoFilter = clean($_GET['promo'] ?? '');
 
 if ($locMode === 'nearby' && $nearbyCitiesList === []) {
     $locMode = '';
@@ -143,15 +145,17 @@ if ($swapInfo) {
 }
 
 // ساخت شرط‌ها
-$whereClauses = [listing_public_sql('l'), 'l.listing_mode != "sell"'];
+// آگهی‌های «فقط فروش» در ویترین معاوضه نمایش داده نمی‌شوند؛ مقدار NULL/خالی معاوضه فرض می‌شود.
+$whereClauses = [listing_public_sql('l'), "(l.listing_mode IS NULL OR l.listing_mode != 'sell')"];
 $params       = [];
 
-// قانون جنرال «فقط معاوضه» (کارت A16): هم در فیلتر پارامتری ?deal=swap روی صفحهٔ
-// ویترین/دسته و هم در همهٔ لندینگ‌های /list/swap، فقط آگهی‌های با نوع معاملهٔ
-// «فقط معاوضه» (listing_mode = 'swap') نمایش داده می‌شوند و آگهی‌های
-// «معاوضه یا فروش» (both) کنار گذاشته می‌شوند؛ بنابراین شمارنده و فهرست واقعاً تغییر می‌کند.
+// قانون «فقط معاوضه» (کارت A16): هم در فیلتر پارامتری ?deal=swap روی صفحهٔ ویترین/دسته
+// و هم در همهٔ لندینگ‌های /list/swap، آگهی‌های قابل معاوضه نمایش داده می‌شوند
+// (حالت swap و «معاوضه یا فروش» both و مقدار خالی)؛ فقط آگهی‌های تک‌فروش کنار می‌روند.
+// این هم‌ترازی جلوی ناپدیدشدن آگهی‌هایی را می‌گیرد که برچسب «معاوضه» دارند ولی مقدار
+// listing_mode آن‌ها both یا خالی است.
 if ($dealSwap || $swapInfo !== null) {
-    $whereClauses[] = "l.listing_mode = 'swap'";
+    $whereClauses[] = "(l.listing_mode IS NULL OR l.listing_mode = '' OR l.listing_mode IN ('swap','both'))";
 }
 
 $searchFilter = ['where' => '', 'where_params' => [], 'relevance' => '', 'relevance_params' => []];
@@ -242,7 +246,8 @@ if ($wantCatId > 0) {
     $params[] = $wantCatId;
 }
 if ($dealType) {
-    $whereClauses[] = 'l.deal_type = ?';
+    // منبع واحد حقیقت برای نوع معامله، ستون listing_mode است (ستون deal_type در اسکیما وجود ندارد).
+    $whereClauses[] = 'l.listing_mode = ?';
     $params[] = $dealType;
 }
 if ($condition) {
@@ -253,13 +258,24 @@ if ($condition) {
 if ($used) {
     $whereClauses[] = "l.condition <> 'new'";
 }
-if ($pmin > 0) {
-    $whereClauses[] = 'l.estimated_value >= ?';
-    $params[] = $pmin;
+// فیلتر قیمت روی «قیمت نمایشی» آگهی اعمال می‌شود: قیمت فروش (sell_price) در اولویت و در
+// غیر آن ارزش تخمینی (estimated_value) — همان منطقی که در کارت و صفحهٔ جزئیات نمایش داده می‌شود.
+// بازهٔ نامعتبر (حداکثر کوچک‌تر از حداقل) باعث خطای اعتبارسنجی می‌شود و هیچ فیلتری اعمال نمی‌گردد.
+$priceRangeError = ($pmin > 0 && $pmax > 0 && $pmax < $pmin);
+if (!$priceRangeError) {
+    $priceExpr = '(CASE WHEN l.sell_price > 0 THEN l.sell_price ELSE l.estimated_value END)';
+    if ($pmin > 0) {
+        $whereClauses[] = "{$priceExpr} >= ?";
+        $params[] = $pmin;
+    }
+    if ($pmax > 0) {
+        $whereClauses[] = "{$priceExpr} <= ?";
+        $params[] = $pmax;
+    }
 }
-if ($pmax > 0 && $pmax >= $pmin) {
-    $whereClauses[] = 'l.estimated_value <= ?';
-    $params[] = $pmax;
+// فیلتر «آگهی‌های ویژه» (دکمهٔ مشاهده همهٔ بخش ویژهٔ خانه): همان تعریف بخش ویژهٔ صفحهٔ اصلی.
+if ($promoFilter === 'featured') {
+    $whereClauses[] = '(l.featured_until > NOW() OR l.bump_until > NOW() OR l.vip_until > NOW())';
 }
 if ($timeAgo) {
     $intervalMap = [
@@ -640,7 +656,7 @@ if ($locRow) {
 }
 // فیلترهای پارامتری (sort/q/min_price/city/...) → noindex,follow و کانونیکال به صفحه بدون پارامتر
 $hasOtherFilters = $search || $cityFilter !== '' || $locMode === 'nearby' || $wantType || $condition
-    || $pmin > 0 || $pmax > 0 || $sort !== 'new' || $timeAgo !== '' || $dealSwap;
+    || $pmin > 0 || $pmax > 0 || $sort !== 'new' || $timeAgo !== '' || $dealSwap || $promoFilter !== '';
 if (!$locRow && $category && !$hasOtherFilters && empty($catalogChain)) {
     $baseCanonical = category_url($category['slug']);
 }
@@ -1014,13 +1030,16 @@ render_navbar($user);
           <div class="all-listings-price-grid">
             <div>
               <label class="fs-xs" for="price_min">حداقل قیمت</label>
-              <input type="number" id="price_min" name="price_min" class="form-control" value="<?= $pmin > 0 ? (int)$pmin : '' ?>" min="0" step="1000" inputmode="numeric">
+              <input type="number" id="price_min" name="price_min" class="form-control<?= $priceRangeError ? ' is-invalid' : '' ?>" value="<?= $pmin > 0 ? (int)$pmin : '' ?>" min="0" step="1000" inputmode="numeric">
             </div>
             <div>
               <label class="fs-xs" for="price_max">حداکثر قیمت</label>
-              <input type="number" id="price_max" name="price_max" class="form-control" value="<?= $pmax > 0 ? (int)$pmax : '' ?>" min="0" step="1000" inputmode="numeric">
+              <input type="number" id="price_max" name="price_max" class="form-control<?= $priceRangeError ? ' is-invalid' : '' ?>" value="<?= $pmax > 0 ? (int)$pmax : '' ?>" min="0" step="1000" inputmode="numeric">
             </div>
           </div>
+          <?php if ($priceRangeError): ?>
+          <p class="text-danger fs-xs" role="alert" style="color:#dc3545;margin:-8px 0 12px">حداکثر قیمت باید بزرگ‌تر از حداقل قیمت باشد.</p>
+          <?php endif; ?>
 
           <div>
             <label class="fs-xs" for="sort">مرتب‌سازی</label>
@@ -1213,13 +1232,21 @@ render_navbar($user);
 
         $qs = $_GET;
 
-        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo, $dealSwap, $used) {
-            // پارامتر فیلتر «فقط معاوضه» باید در صفحه‌بندی حفظ شود (کارت A16)
-            $dealQs = $dealSwap ? 'deal=swap' : '';
+        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo, $used) {
+            // پارامترهای فیلتر (مرتب‌سازی، جستجو، بازهٔ قیمت و ...) باید در همهٔ حالت‌های
+            // صفحه‌بندی حفظ شوند؛ در غیر این صورت با رفتن به صفحهٔ ۲ مرتب‌سازی از دست می‌رفت.
+            $keepKeys = ['q','want','want_category_id','condition','deal_type','price_min','price_max','sort','time_ago','deal','promo','loc','nearby_cities'];
+            $extra = [];
+            foreach ($keepKeys as $k) {
+                if (isset($qs[$k]) && $qs[$k] !== '' && $qs[$k] !== null) {
+                    $extra[$k] = $qs[$k];
+                }
+            }
+            $extra['page'] = $p;
             // لندینگ معاوضه: صفحه‌بندی روی /[location/]list/swap...
             if ($swapInfo) {
                 $swapBase = $locRow ? rtrim(swaapin_location_url($locRow), '/') : APP_URL;
-                return $swapBase . '/list/' . $swapInfo['token'] . '?page=' . $p;
+                return $swapBase . '/list/' . $swapInfo['token'] . '?' . http_build_query($extra);
             }
             // صفحه مکان/دسته/برند/مدل: صفحه‌بندی روی آدرس تمیز
             if ($locRow) {
@@ -1231,7 +1258,7 @@ render_navbar($user);
                 if ($used) {
                     $locBase .= '/used';
                 }
-                return $locBase . '?page=' . $p . ($dealQs !== '' ? '&' . $dealQs : '');
+                return $locBase . '?' . http_build_query($extra);
             }
             // صفحه‌بندی روی مسیر تمیز دسته (Self-canonical) → بدون پارامترهای اضافی
             if ($categorySlugPath !== '' && $requestCanonicalPath !== '' && !$hasOtherFilters) {

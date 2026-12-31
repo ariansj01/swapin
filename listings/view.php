@@ -401,6 +401,16 @@ $canBuy  = listing_can_cash_buy($listing, $user);
 $buyPrice = $canBuy ? (float)$listing['sell_price'] : 0;
 $isStoreSwappable = listing_is_store_swappable($listing);
 $hasBothBuySwap = $canBuy && $isStoreSwappable;
+// نوع معامله (منبع واحد: listing_mode). «فقط فروش» قابل معاوضه نیست.
+$listingMode   = (string)($listing['listing_mode'] ?? 'swap');
+if ($listingMode === '') { $listingMode = 'swap'; }
+$isSwappable   = ($listingMode !== 'sell');
+// مبلغ نمایشی هم‌سان با کارت آگهی: قیمت فروش و در نبود آن ارزش تخمینی.
+// فقط آگهی‌های قابل‌فروش (فروش یا معاوضه‌یافروش) برچسب «قیمت» می‌گیرند؛ آگهی تک‌معاوضه قیمت ندارد.
+$sellPriceVal  = (float)($listing['sell_price'] ?? 0);
+$estimatedVal  = (float)($listing['estimated_value'] ?? 0);
+$displayPrice  = $sellPriceVal > 0 ? $sellPriceVal : $estimatedVal;
+$showSellPrice = ($displayPrice > 0 && $listingMode !== 'swap');
 $inspectionLabels = ['requested' => 'درخواست‌شده', 'pending' => 'در انتظار', 'approved' => 'تأیید‌شده', 'rejected' => 'رد شده'];
 $sellerSwapScore    = compute_swap_score((int)$listing['user_id']);
 
@@ -704,6 +714,15 @@ render_navbar($user);
           <span class="lv-meta-item seller-label">فروشنده:</span>
           <span class="lv-meta-item seller-name"><?= h($listing['seller_name']) ?></span>
         </div>
+
+        <?php if ($showSellPrice): ?>
+        <div class="lv-price-badge-row">
+          <div class="lv-price-col">
+            <span class="lv-price-label">قیمت</span>
+            <span class="lv-price"><?= fmt_credit($displayPrice) ?></span>
+          </div>
+        </div>
+        <?php endif; ?>
       </div>
       <button type="button" class="lv-note-btn" data-disclaimer-open aria-label="اطلاعیه مهم" title="اطلاعیه مهم">!</button>
     </div>
@@ -774,7 +793,7 @@ render_navbar($user);
       <i class="bi bi-cart-check"></i> ورود برای خرید
     </button>
     <?php endif; ?>
-    <?php if (($listing['listing_mode'] ?? 'swap') !== 'sell' && $canOfferMobile): ?>
+    <?php if ($isSwappable && $canOfferMobile): ?>
     <?php if ($isStoreSwappable): ?>
     <?php if ($user): ?>
     <a href="<?= $storeSwapUrl ?>" class="lv-bottom-bar__btn" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
@@ -803,6 +822,7 @@ render_navbar($user);
       <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
     </button>
     <?php endif; ?>
+    <?php if ($isSwappable): ?>
     <?php if (!$user): ?>
     <button type="button" class="lv-bottom-bar__btn" id="lv-open-offer" data-login-required data-trade-gate>
       <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
@@ -815,6 +835,7 @@ render_navbar($user);
     <a href="<?= APP_URL ?>/listings/create" class="lv-bottom-bar__btn" style="text-decoration:none" data-navigate="<?= APP_URL ?>/listings/create">
       <i class="bi bi-plus-circle"></i> ثبت کالا برای معاوضه
     </a>
+    <?php endif; ?>
     <?php endif; ?>
   </div>
   <?php elseif ($myStoreOffer): ?>
@@ -996,6 +1017,13 @@ render_navbar($user);
             <?php endif; ?>
           </div>
 
+          <?php if ($showSellPrice): ?>
+          <div class="lv-price-desk">
+            <span class="lv-price-desk__label">قیمت</span>
+            <span class="lv-price-desk__value"><?= fmt_credit($displayPrice) ?></span>
+          </div>
+          <?php endif; ?>
+
           <button type="button" class="lv-risk-link" data-risk-open>
             <i class="bi bi-exclamation-triangle-fill"></i> زنگ خطرهای قبل از معامله
           </button>
@@ -1011,7 +1039,7 @@ render_navbar($user);
               <?php endif; ?>
             <?php endif; ?>
 
-            <?php if ((($listing['listing_mode'] ?? 'swap') !== 'sell') && $canOfferMobile): ?>
+            <?php if ($isSwappable && $canOfferMobile): ?>
               <?php if ($isStoreSwappable): ?>
                 <?php if ($user): ?>
                 <a href="<?= $storeSwapUrl ?>" class="lv-row-btn lv-row-btn--swap" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate><i class="bi bi-arrow-left-right"></i> درخواست معامله</a>
@@ -1078,7 +1106,7 @@ render_navbar($user);
               $wantText = $listing['want_cat_name'] . (!empty($listing['want_in_return']) ? ' (' . $listing['want_in_return'] . ')' : '');
           }
           ?>
-          <?php if (($listing['listing_mode'] ?? 'swap') !== 'sell' && !empty($wantText)): ?>
+          <?php if ($isSwappable && !empty($wantText)): ?>
           <div class="lv-divider"></div>
           <div class="lv-wants">
             <div class="lv-wants-label"><i class="bi bi-stars"></i> <?= h($listing['seller_name']) ?> در ازای این کالا به دنبال چه چیزی است؟</div>

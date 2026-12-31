@@ -132,7 +132,8 @@ if ($wantCatId > 0) {
     $params[] = $wantCatId;
 }
 if ($dealType) {
-    $whereClauses[] = 'l.deal_type = ?';
+    // منبع واحد حقیقت برای نوع معامله، ستون listing_mode است (ستون deal_type در اسکیما وجود ندارد).
+    $whereClauses[] = 'l.listing_mode = ?';
     $params[] = $dealType;
 }
 if ($timeAgo) {
@@ -146,13 +147,18 @@ if ($timeAgo) {
     $interval = $intervalMap[$timeAgo] ?? '3 HOUR';
     $whereClauses[] = "l.created_at >= DATE_SUB(NOW(), INTERVAL {$interval})";
 }
-if ($pmin > 0) {
-    $whereClauses[] = 'l.estimated_value >= ?';
-    $params[] = $pmin;
-}
-if ($pmax > 0) {
-    $whereClauses[] = 'l.estimated_value <= ?';
-    $params[] = $pmax;
+// فیلتر قیمت روی «قیمت نمایشی» (sell_price در اولویت، سپس estimated_value) — هم‌تراز با کارت/صفحهٔ جزئیات.
+$homePriceExpr = '(CASE WHEN l.sell_price > 0 THEN l.sell_price ELSE l.estimated_value END)';
+$homePriceRangeError = ($pmin > 0 && $pmax > 0 && $pmax < $pmin);
+if (!$homePriceRangeError) {
+    if ($pmin > 0) {
+        $whereClauses[] = "{$homePriceExpr} >= ?";
+        $params[] = $pmin;
+    }
+    if ($pmax > 0) {
+        $whereClauses[] = "{$homePriceExpr} <= ?";
+        $params[] = $pmax;
+    }
 }
 
 $where   = 'WHERE ' . implode(' AND ', $whereClauses);
@@ -632,7 +638,7 @@ render_navbar($user);
         <section class="home-listings-section home-listings-section--yellow" aria-label="آگهی‌های ویژه">
           <div class="home-section-heading heading-home-listings-section-yellow newest-home-section-heading home-section-heading--large">
             <h2>آگهی‌های ویژه</h2>
-            <a href="<?= APP_URL ?>/iran" class="home-section-heading__link">
+            <a href="<?= APP_URL ?>/iran?promo=featured" class="home-section-heading__link">
               مشاهده همه
             </a>
           </div>

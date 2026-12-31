@@ -630,6 +630,22 @@
   gap: 4px;
 }
 
+.lv-price-desk {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+.lv-price-desk__label {
+  font-size: 0.8125rem;
+  color: var(--lv-muted);
+}
+.lv-price-desk__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #081B45;
+}
+
 .lv-action-row {
   /* display: flex; */
   flex-wrap: wrap;
