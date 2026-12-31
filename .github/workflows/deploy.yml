@@ -139,6 +139,12 @@ jobs:
             whoami
             id
 
+            # The working copy may be owned by a different service account than the
+            # one used for SSH deployment, which makes git refuse to operate
+            # ("detected dubious ownership"). Trust this path for the deploy user.
+            git config --global --get-all safe.directory | grep -qxF "$APP_DIR" \
+              || git config --global --add safe.directory "$APP_DIR"
+
             echo "[1/8] Fetching main..."
             exec 9>"$(git rev-parse --git-dir)/swaapin-deploy.lock"
             flock -n 9 || exit 1
