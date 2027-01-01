@@ -10,8 +10,7 @@
 
 /* Desktop: hide all mobile-only markup */
 @media (min-width: 769px) {
-  #main-content.lv-mobile,
-  .lv-sheet {
+  #main-content.lv-mobile {
     display: none !important;
   }
 }
@@ -515,22 +514,6 @@
     width: auto;
   }
 
-  .lv-bottom-bar__btn--buy {
-    background: var(--lv-navy);
-    color: #fff;
-  }
-
-  .lv-bottom-bar__btn--chat {
-    background: var(--lv-navy) !important;
-    color: #fff !important;
-    border: none !important;
-    box-shadow: 0 4px 14px rgba(8, 27, 69, 0.3) !important;
-  }
-
-  .lv-bottom-bar__btn--chat i {
-    color: #fff !important;
-  }
-
   .lv-bottom-bar__btn {
     width: 100%;
     min-height: 52px;
@@ -538,7 +521,7 @@
     line-height: 1.45;
     text-align: center;
     overflow-wrap: anywhere;
-    border: none;
+    border: 1.5px solid transparent;
     border-radius: var(--lv-radius);
     background: var(--lv-gold);
     color: var(--lv-navy);
@@ -554,15 +537,28 @@
     transition: transform 0.15s ease, opacity 0.15s ease;
   }
 
-  .lv-bottom-bar--dual .lv-bottom-bar__btn:not(.lv-bottom-bar__btn--buy) {
+  /* خرید نقدی و درخواست معامله — آبی همسان با دسکتاپ */
+  .lv-bottom-bar__btn--buy,
+  .lv-bottom-bar__btn--swap {
+    background: #0066FF;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 102, 255, 0.28);
+  }
+
+  .lv-bottom-bar__btn--swap i {
+    color: #FFD666;
+  }
+
+  /* چت — دکمهٔ ثانویه (outline) */
+  .lv-bottom-bar__btn--chat {
     background: #fff;
     color: var(--lv-navy);
-    border: 1.5px solid var(--lv-gold);
+    border-color: var(--lv-border);
     box-shadow: none;
   }
 
-  .lv-bottom-bar--dual .lv-bottom-bar__btn:not(.lv-bottom-bar__btn--buy) i {
-    color: var(--lv-gold);
+  .lv-bottom-bar__btn--chat i {
+    color: var(--lv-navy);
   }
 
   .lv-bottom-bar__btn:active { transform: scale(0.98); }
@@ -579,311 +575,10 @@
     padding: 8px 0;
   }
 
-  /* ── Full-screen offer sheet ─────────────────────────────────────────── */
+  /* ── Shared modal open state ─────────────────────────────────────────── */
   body.lv-modal-open {
     overflow: hidden;
     touch-action: none;
-  }
-
-  .lv-sheet {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 600;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
-  .lv-sheet.is-open {
-    visibility: visible;
-    pointer-events: auto;
-  }
-
-  .lv-sheet__backdrop {
-    position: absolute;
-    inset: 0;
-    background: rgba(8, 27, 69, 0.5);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .lv-sheet.is-open .lv-sheet__backdrop { opacity: 1; }
-
-  .lv-sheet__panel {
-    position: absolute;
-    inset: 0;
-    background: var(--lv-white);
-    display: flex;
-    flex-direction: column;
-    transform: translateY(100%);
-    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
-    will-change: transform;
-  }
-
-  .lv-sheet__form {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .lv-sheet.is-open .lv-sheet__panel { transform: translateY(0); }
-
-  .lv-sheet__header {
-    flex-shrink: 0;
-    padding: 16px 16px 12px;
-    padding-top: calc(16px + env(safe-area-inset-top, 0px));
-    border-bottom: 1px solid var(--border);
-  }
-
-  .lv-sheet__header-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
-  }
-
-  .lv-sheet__close {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(8, 27, 69, 0.06);
-    color: var(--lv-navy);
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .lv-sheet__title {
-    font-size: 1.0625rem;
-    font-weight: 800;
-    color: var(--lv-navy);
-    margin: 0;
-    flex: 1;
-  }
-
-  .lv-sheet__subtitle {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-    margin: 0;
-    padding-inline-start: 52px;
-  }
-
-  .lv-sheet__body {
-    flex: 1;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: var(--lv-gap) 16px;
-    padding-bottom: 100px;
-  }
-
-  .lv-sheet__section-title {
-    font-size: 0.9375rem;
-    font-weight: 700;
-    color: var(--lv-navy);
-    margin: 0 0 12px;
-  }
-
-  .lv-sheet__section + .lv-sheet__section {
-    margin-top: var(--lv-gap);
-  }
-
-  /* Offer item cards */
-  .lv-offer-items {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .lv-offer-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    border: 2px solid var(--border);
-    border-radius: var(--lv-radius);
-    cursor: pointer;
-    transition: border-color 0.2s ease, background 0.2s ease;
-    background: var(--lv-white);
-  }
-
-  .lv-offer-item.is-selected {
-    border-color: var(--lv-navy);
-    background: rgba(8, 27, 69, 0.03);
-  }
-
-  .lv-offer-item__radio {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--lv-navy);
-    flex-shrink: 0;
-    margin: 0;
-  }
-
-  .lv-offer-item__thumb {
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    object-fit: cover;
-    background: var(--bg);
-    flex-shrink: 0;
-  }
-
-  .lv-offer-item__thumb--empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-muted);
-    font-size: 1.25rem;
-  }
-
-  .lv-offer-item__info { flex: 1; min-width: 0; }
-
-  .lv-offer-item__title {
-    font-weight: 700;
-    font-size: 0.875rem;
-    color: var(--lv-navy);
-    margin-bottom: 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .lv-offer-item__meta {
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-  }
-
-  .lv-offer-item__price {
-    font-weight: 700;
-    color: var(--lv-navy);
-  }
-
-  /* Credit direction radios */
-  .lv-radio-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .lv-radio-option {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 14px 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
-
-  .lv-radio-option:has(input:checked) {
-    border-color: var(--lv-navy);
-    background: rgba(8, 27, 69, 0.04);
-  }
-
-  .lv-radio-option input {
-    width: 18px;
-    height: 18px;
-    accent-color: var(--lv-navy);
-    margin: 0;
-  }
-
-  .lv-radio-option label {
-    font-weight: 600;
-    font-size: 0.9375rem;
-    color: var(--lv-navy);
-    cursor: pointer;
-    flex: 1;
-  }
-
-  .lv-credit-amount {
-    margin-top: 12px;
-    display: none;
-  }
-
-  .lv-credit-amount.is-visible { display: block; }
-
-  .lv-credit-amount .form-control {
-    font-size: 1.0625rem;
-    font-weight: 700;
-    text-align: left;
-    direction: ltr;
-  }
-
-  .lv-credit-amount__hint {
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
-
-  .lv-sheet__textarea {
-    width: 100%;
-    min-height: 100px;
-    padding: 14px 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    font-family: inherit;
-    font-size: 0.9375rem;
-    resize: vertical;
-    transition: border-color 0.2s ease;
-  }
-
-  .lv-sheet__textarea:focus {
-    outline: none;
-    border-color: var(--lv-navy);
-    box-shadow: 0 0 0 3px rgba(8, 27, 69, 0.1);
-  }
-
-  .lv-sheet__footer {
-    flex-shrink: 0;
-    padding: 12px 16px;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-    border-top: 1px solid var(--border);
-    background: var(--lv-white);
-  }
-
-  .lv-sheet__submit {
-    width: 100%;
-    height: 52px;
-    border: none;
-    border-radius: var(--lv-radius);
-    background: var(--lv-gold);
-    color: var(--lv-navy);
-    font-size: 1rem;
-    font-weight: 800;
-    font-family: inherit;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    box-shadow: 0 4px 14px rgba(255, 193, 7, 0.4);
-    transition: opacity 0.15s ease;
-  }
-
-  .lv-sheet__submit:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  .lv-empty-offer {
-    text-align: center;
-    padding: var(--lv-gap);
-    background: rgba(255, 193, 7, 0.08);
-    border-radius: var(--lv-radius);
-  }
-
-  .lv-empty-offer p {
-    color: var(--text-secondary);
-    font-size: 0.9375rem;
-    margin-bottom: 16px;
   }
 
   .lv-alert-mobile {

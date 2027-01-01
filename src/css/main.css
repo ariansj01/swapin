@@ -661,7 +661,7 @@ html.drawer-open, html.drawer-open body { overflow: hidden; overscroll-behavior:
 
 
 .mobile-bottom-nav {
-  --nav-height: 66px;
+  --nav-height: 54px;
   --nav-radius: 28px;
   --nav-notch-r: 36px;
   min-height: var(--nav-height);

@@ -793,9 +793,11 @@ render_navbar($user);
   $lvBuy  = (bool) ($canBuy && $lvViewerActive);
   $lvSwap = (bool) ($isSwappable && $canOfferMobile);
   $lvChat = (bool) $canOfferMobile;
+  // یک مودال «ارسال پیشنهاد» مشترک بین موبایل و دسکتاپ (خارج از کانتینر دسکتاپ).
+  $lvOfferModal = !$isStoreSwappable && (bool) $canOfferMobile;
   ?>
   <?php if ($lvBuy && $lvSwap): ?>
-  <!-- خرید نقدی + درخواست معاوضه -->
+  <!-- خرید نقدی + درخواست معامله -->
   <div class="lv-bottom-bar lv-bottom-bar--dual">
     <?php if ($user): ?>
     <a href="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-navigate="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>">
@@ -808,32 +810,27 @@ render_navbar($user);
     <?php endif; ?>
     <?php if ($isStoreSwappable): ?>
     <?php if ($user): ?>
-    <a href="<?= $storeSwapUrl ?>" class="lv-bottom-bar__btn" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
-      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    <a href="<?= $storeSwapUrl ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
     </a>
     <?php else: ?>
-    <button type="button" class="lv-bottom-bar__btn" data-auth-gate data-trade-gate>
-      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-auth-gate data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
     </button>
     <?php endif; ?>
+    <?php elseif ($user): ?>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-offer-open data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
+    </button>
     <?php else: ?>
-    <button type="button" class="lv-bottom-bar__btn" id="lv-open-offer" data-trade-gate <?= !$user ? 'data-login-required' : '' ?>>
-      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-auth-gate data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
     </button>
     <?php endif; ?>
   </div>
   <?php elseif ($lvBuy && $lvChat): ?>
-  <!-- چت + خرید نقدی -->
+  <!-- خرید نقدی + چت -->
   <div class="lv-bottom-bar lv-bottom-bar--dual">
-    <?php if ($user): ?>
-    <a href="<?= h($chatUrl) ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
-      <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
-    </a>
-    <?php else: ?>
-    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-auth-gate data-trade-gate>
-      <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
-    </button>
-    <?php endif; ?>
     <?php if ($user): ?>
     <a href="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-navigate="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>">
       <i class="bi bi-cart-check"></i> خرید نقدی
@@ -841,6 +838,15 @@ render_navbar($user);
     <?php else: ?>
     <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-auth-gate>
       <i class="bi bi-cart-check"></i> ورود برای خرید
+    </button>
+    <?php endif; ?>
+    <?php if ($user): ?>
+    <a href="<?= h($chatUrl) ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
+      <i class="bi bi-chat-dots"></i> چت
+    </a>
+    <?php else: ?>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-auth-gate data-trade-gate>
+      <i class="bi bi-chat-dots"></i> چت
     </button>
     <?php endif; ?>
   </div>
@@ -858,41 +864,37 @@ render_navbar($user);
     <?php endif; ?>
   </div>
   <?php elseif ($lvChat): ?>
-  <!-- چت + درخواست معاوضه -->
+  <!-- درخواست معامله + چت -->
   <div class="lv-bottom-bar<?= $lvSwap ? ' lv-bottom-bar--dual' : '' ?>">
-    <?php if ($user): ?>
-    <a href="<?= h($chatUrl) ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
-      <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
-    </a>
-    <?php else: ?>
-    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-auth-gate data-trade-gate>
-      <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
-    </button>
-    <?php endif; ?>
     <?php if ($lvSwap): ?>
     <?php if ($isStoreSwappable): ?>
     <?php if ($user): ?>
-    <a href="<?= $storeSwapUrl ?>" class="lv-bottom-bar__btn" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
-      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    <a href="<?= $storeSwapUrl ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
     </a>
     <?php else: ?>
-    <button type="button" class="lv-bottom-bar__btn" data-auth-gate data-trade-gate>
-      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-auth-gate data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
     </button>
     <?php endif; ?>
-    <?php elseif (!$user): ?>
-    <button type="button" class="lv-bottom-bar__btn" id="lv-open-offer" data-login-required data-trade-gate>
-      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
-    </button>
-    <?php elseif ($myListings): ?>
-    <button type="button" class="lv-bottom-bar__btn" id="lv-open-offer" data-trade-gate>
-      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    <?php elseif ($user): ?>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-offer-open data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
     </button>
     <?php else: ?>
-    <a href="<?= APP_URL ?>/listings/create" class="lv-bottom-bar__btn" style="text-decoration:none" data-navigate="<?= APP_URL ?>/listings/create">
-      <i class="bi bi-plus-circle"></i> ثبت کالا برای معاوضه
-    </a>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--swap" data-auth-gate data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معامله
+    </button>
     <?php endif; ?>
+    <?php endif; ?>
+    <?php if ($user): ?>
+    <a href="<?= h($chatUrl) ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
+      <i class="bi bi-chat-dots"></i> چت
+    </a>
+    <?php else: ?>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-auth-gate data-trade-gate>
+      <i class="bi bi-chat-dots"></i> چت
+    </button>
     <?php endif; ?>
   </div>
   <?php elseif ($myStoreOffer): ?>
@@ -925,107 +927,129 @@ render_navbar($user);
   <?php endif; ?>
 </main>
 
-<!-- Offer sheet modal -->
-<div class="lv-sheet" id="lv-offer-sheet" role="dialog" aria-modal="true" aria-labelledby="lv-sheet-title">
-  <div class="lv-sheet__backdrop"></div>
-  <div class="lv-sheet__panel">
-    <div class="lv-sheet__header">
-      <div class="lv-sheet__header-top">
-        <button type="button" class="lv-sheet__close" aria-label="بستن">&times;</button>
-        <h2 class="lv-sheet__title" id="lv-sheet-title">ارسال پیشنهاد برای <?= h($listing['seller_name']) ?></h2>
-      </div>
-      <p class="lv-sheet__subtitle"><?= $mtListingRoom ? 'با انتخاب کالای خود، درخواست پیوستن به مبادله چندنفره را ارسال کنید.' : 'شما در ازای این کالا چه پیشنهادی دارید؟' ?></p>
+<?php if ($lvOfferModal): ?>
+<?php $isoFromListingId = (int)($_GET['iso_from'] ?? 0); ?>
+<!-- مودال ارسال پیشنهاد — مشترک بین موبایل و دسکتاپ -->
+<div class="lv-report-modal lv-offer-modal" id="lv-offer-modal" role="dialog" aria-modal="true" aria-labelledby="lv-offer-modal-title"<?= (($isoFromListingId > 0) || ($offerError && ($_POST['action'] ?? '') === 'make_offer')) ? ' data-auto-open' : '' ?>>
+  <div class="lv-report-modal__backdrop" data-offer-close></div>
+  <div class="lv-report-modal__panel">
+    <div class="lv-offer-modal__head">
+      <h3 class="lv-offer-title" id="lv-offer-modal-title"><i class="bi bi-send" style="color:var(--lv-gold)"></i> ارسال پیشنهاد</h3>
+      <button type="button" class="lv-report-modal__cancel lv-offer-modal__close" data-offer-close>بستن</button>
     </div>
 
-    <form method="POST" id="lv-offer-form" class="lv-sheet__form">
+    <?php if ($user && $isoFromListingId > 0): ?>
+      <?php
+        $isoFromOwned = false;
+        foreach ($myListings as $mlCheck) {
+            if ((int)$mlCheck['id'] === $isoFromListingId) { $isoFromOwned = true; break; }
+        }
+      ?>
+      <?php if ($isoFromOwned): ?>
+      <div class="alert alert-success mb-4" style="margin-top:0">
+        <i class="bi bi-search-heart"></i>
+        شما از طریق یکی از نیازهایتان به این صفحه آمده‌اید. کالای مبدا شما به‌صورت خودکار در فرم پیشنهاد انتخاب شده است.
+      </div>
+      <?php endif; ?>
+    <?php endif; ?>
+
+    <?php if (!$user): ?>
+    <p class="fs-sm mb-4" style="color:var(--text-muted)">برای ارسال پیشنهاد وارد شوید.</p>
+    <button type="button" class="lv-btn lv-btn--outline lv-btn--swap" data-auth-gate data-trade-gate><i class="bi bi-box-arrow-in-left"></i> ورود برای پیشنهاد</button>
+    <?php else: ?>
+    <?php if ($offerError): ?>
+    <div class="alert alert-danger mb-4"><i class="bi bi-exclamation-circle"></i> <?= h($offerError) ?></div>
+    <?php endif; ?>
+    <?php if ($offerSuccess): ?>
+    <div class="alert alert-success mb-4"><i class="bi bi-check-circle"></i> <?= h($offerSuccess) ?></div>
+    <?php endif; ?>
+
+    <form method="POST" id="offer-form">
       <?= csrf_field() ?>
       <input type="hidden" name="action" value="<?= $mtListingRoom ? 'mt_join_request' : 'make_offer' ?>">
       <?php if ($mtListingRoom): ?>
         <input type="hidden" name="room_id" value="<?= (int)$mtListingRoom ?>">
       <?php endif; ?>
-      <input type="hidden" name="offer_type" value="item">
-      <input type="hidden" name="credit_amount" value="">
+      <input type="hidden" name="offer_type" id="lv-offer-type-input" value="<?= ($mtListingRoom || $myListings) ? 'item' : 'message' ?>">
 
-      <div class="lv-sheet__body">
-        <div class="lv-sheet__section">
-          <h3 class="lv-sheet__section-title">انتخاب کالای پیشنهادی</h3>
-          <?php if ($myListings): ?>
-          <div class="lv-offer-items">
-            <?php foreach ($myListings as $i => $ml): ?>
-            <label class="lv-offer-item<?= $i === 0 ? ' is-selected' : '' ?>" data-listing-id="<?= $ml['id'] ?>">
-              <input type="radio" class="lv-offer-item__radio" name="offer_listing_id"
-                     value="<?= $ml['id'] ?>" <?= $i === 0 ? 'checked' : '' ?>>
-              <?php if ($ml['thumb']): ?>
-              <img src="<?= UPLOAD_URL . h($ml['thumb']) ?>" alt="" class="lv-offer-item__thumb">
-              <?php else: ?>
-              <div class="lv-offer-item__thumb lv-offer-item__thumb--empty"><i class="bi bi-image"></i></div>
-              <?php endif; ?>
-              <div class="lv-offer-item__info">
-                <div class="lv-offer-item__title"><?= h($ml['title']) ?></div>
-                <div class="lv-offer-item__meta">
-                  <span><?= condition_label($ml['condition']) ?></span>
-                  <?php if ((float)$ml['estimated_value'] > 0): ?>
-                  <span class="lv-offer-item__price"> · <?= fmt_credit((float)$ml['estimated_value']) ?></span>
-                  <?php endif; ?>
-                </div>
-              </div>
-            </label>
-            <?php endforeach; ?>
-          </div>
-          <?php else: ?>
-          <div class="lv-empty-offer">
-            <p><i class="bi bi-box-seam"></i> برای ارسال پیشنهاد، ابتدا یک کالا ثبت کنید.</p>
-            <a href="<?= APP_URL ?>/listings/create" class="btn btn-primary">ثبت کالا</a>
-          </div>
-          <?php endif; ?>
-        </div>
+      <?php if ($mtListingRoom): ?>
+      <div class="alert alert-info mb-4" style="font-size:13px; border:1px solid var(--lv-blue); background:rgba(0,102,255,.05);">
+        <i class="bi bi-people-fill"></i>
+        این کالا در یک <b>مبادله چندنفره</b> حضور دارد. با انتخاب کالای خود، درخواست پیوستن به این گروه را ارسال می‌کنید.
+      </div>
+      <?php endif; ?>
 
-        <div class="lv-sheet__section">
-          <h3 class="lv-sheet__section-title">آیا مایل به پرداخت یا دریافت اختلاف قیمت هستید؟</h3>
-          <div class="lv-radio-group">
-            <div class="lv-radio-option">
-              <input type="radio" name="credit_direction" id="lv-credit-pay" value="pay">
-              <label for="lv-credit-pay">پرداخت می‌کنم</label>
-            </div>
-            <div class="lv-radio-option">
-              <input type="radio" name="credit_direction" id="lv-credit-receive" value="receive">
-              <label for="lv-credit-receive">دریافت می‌کنم</label>
-            </div>
-            <div class="lv-radio-option">
-              <input type="radio" name="credit_direction" id="lv-credit-none" value="none" checked>
-              <label for="lv-credit-none">بدون اختلاف قیمت</label>
-            </div>
+      <?php if (!$mtListingRoom): ?>
+      <div class="lv-offer-types">
+        <button type="button" class="lv-offer-type<?= $myListings ? ' active' : '' ?>" data-type="item">
+          <div class="lv-offer-icon"><i class="bi bi-box-seam"></i></div>
+          <div class="lv-offer-type-info">
+            <div class="lv-offer-type-title">کالا دارم</div>
+            <p class="lv-offer-type-desc">یک کالای ثبت‌شده را برای معاوضه انتخاب کنید</p>
           </div>
-          <div class="lv-credit-amount">
-            <input type="text" class="form-control" id="lv-credit-amount" inputmode="numeric"
-                   placeholder="مبلغ به تومان" autocomplete="off">
-            <p class="lv-credit-amount__hint">مبلغ اختلاف قیمت را وارد کنید</p>
+        </button>
+        <button type="button" class="lv-offer-type<?= !$myListings ? ' active' : '' ?>" data-type="message">
+          <div class="lv-offer-icon"><i class="bi bi-chat-dots"></i></div>
+          <div class="lv-offer-type-info">
+            <div class="lv-offer-type-title">کالا جهت معاوضه ندارم</div>
+            <p class="lv-offer-type-desc">اگر کالایی ندارید، مستقیم پیام بگذارید</p>
           </div>
-        </div>
+        </button>
+      </div>
+      <?php endif; ?>
 
-        <div class="lv-sheet__section">
-          <h3 class="lv-sheet__section-title">توضیحات (اختیاری)</h3>
-          <textarea class="lv-sheet__textarea" name="message" rows="4"
-                    placeholder="پیام خود را برای فروشنده بنویسید..."></textarea>
-        </div>
-        <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
-        <div class="lv-sheet__section">
-          <label class="form-check" style="display:flex;align-items:flex-start;gap:8px;margin:0">
-            <input type="checkbox" name="as_group" value="1" class="form-check-input" style="margin-top:3px">
-            <span style="font-size:13px;line-height:1.6">این معامله به‌صورت <b>مبادله چندنفره</b> (۳ تا ۵ نفر) انجام شود</span>
-          </label>
+      <div id="lv-offer-item-section">
+        <?php if ($myListings): ?>
+        <select class="form-control lv-offer-select" name="offer_listing_id" id="offer-listing">
+          <option value="">یکی از کالاهای خود را انتخاب کنید</option>
+          <?php foreach ($myListings as $ml): ?>
+          <option value="<?= $ml['id'] ?>"<?= $isoFromListingId === (int)$ml['id'] ? ' selected' : '' ?>><?= h(mb_strimwidth($ml['title'], 0, 50, '…')) ?></option>
+          <?php endforeach; ?>
+        </select>
+        <?php else: ?>
+        <div class="alert alert-info mb-3">
+          <i class="bi bi-box-seam"></i> هنوز کالایی برای پیشنهاد ندارید.
+          <a href="<?= APP_URL ?>/listings/create" class="btn btn-primary btn-sm" style="margin-top:8px">ثبت کالا</a>
         </div>
         <?php endif; ?>
       </div>
 
-      <div class="lv-sheet__footer">
-        <button type="submit" class="lv-sheet__submit" <?= $myListings ? '' : 'disabled' ?>>
-          <i class="bi bi-send"></i> ارسال پیشنهاد
-        </button>
+      <?php if (!$mtListingRoom): ?>
+      <div class="form-group" id="lv-credit-group" style="margin-top:12px">
+        <label class="form-label" for="lv-credit-direction">اختلاف قیمت</label>
+        <select class="form-control lv-offer-select" name="credit_direction" id="lv-credit-direction">
+          <option value="none">بدون اختلاف قیمت</option>
+          <option value="pay">پرداخت می‌کنم</option>
+          <option value="receive">دریافت می‌کنم</option>
+        </select>
+        <input type="text" class="form-control lv-offer-select" name="credit_amount" id="lv-credit-amount"
+               inputmode="numeric" placeholder="مبلغ به تومان" autocomplete="off"
+               style="margin-top:8px;display:none">
       </div>
+      <?php endif; ?>
+
+      <div class="form-group" style="margin-top:12px">
+        <label class="form-label">پیام</label>
+        <textarea class="lv-offer-textarea" name="message" id="lv-offer-message" placeholder="در مورد پیشنهادتان کمی توضیح بدهید..."></textarea>
+      </div>
+
+      <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
+      <div class="form-check" style="margin:12px 0">
+        <input type="checkbox" name="as_group" value="1" id="lv-as-group" class="form-check-input">
+        <label class="form-check-label" for="lv-as-group" style="font-size:13px;">
+          این معامله به‌صورت <b>مبادله چندنفره</b> (۳ تا ۵ نفر) انجام شود
+        </label>
+      </div>
+      <?php endif; ?>
+
+      <button type="submit" class="lv-btn lv-btn--outline lv-btn--swap" data-trade-gate>
+        <i class="bi bi-send"></i> ارسال پیشنهاد
+      </button>
     </form>
+    <?php endif; ?>
   </div>
 </div>
+<?php endif; ?>
 
 <main id="main-content-desktop" class="lv-desktop">
   <div class="container">
@@ -1292,118 +1316,6 @@ render_navbar($user);
           <?php endif; ?>
         </section>
         <?php endif; ?>
-        <?php if (!$isStoreSwappable): ?>
-        <?php
-          $isoFromListingId = (int)($_GET['iso_from'] ?? 0);
-          $isoBannerShown = false;
-        ?>
-        <div class="lv-report-modal lv-offer-modal" id="lv-offer-modal" role="dialog" aria-modal="true" aria-labelledby="lv-offer-modal-title"<?= ((($_GET['iso_from'] ?? 0) > 0) || ($offerError && ($_POST['action'] ?? '') === 'make_offer')) ? ' data-auto-open' : '' ?>>
-          <div class="lv-report-modal__backdrop" data-offer-close></div>
-          <div class="lv-report-modal__panel">
-          <div class="lv-offer-modal__head">
-            <h3 class="lv-offer-title" id="lv-offer-modal-title"><i class="bi bi-send" style="color:var(--lv-gold)"></i> ارسال پیشنهاد</h3>
-            <button type="button" class="lv-report-modal__cancel lv-offer-modal__close" data-offer-close>بستن</button>
-          </div>
-
-          <?php if ($user && $isoFromListingId > 0): ?>
-            <?php
-              $isoBannerShown = true;
-              $isoFromOwned = false;
-              foreach ($myListings as $mlCheck) {
-                  if ((int)$mlCheck['id'] === $isoFromListingId) { $isoFromOwned = true; break; }
-              }
-            ?>
-            <?php if ($isoFromOwned): ?>
-            <div class="alert alert-success mb-4" style="margin-top:0">
-              <i class="bi bi-search-heart"></i>
-              شما از طریق یکی از نیازهایتان به این صفحه آمده‌اید. کالای مبدا شما به‌صورت خودکار در فرم پیشنهاد انتخاب شده است.
-            </div>
-            <?php endif; ?>
-          <?php endif; ?>
-
-          <?php if (!$user): ?>
-          <p class="fs-sm mb-4" style="color:var(--text-muted)">برای ارسال پیشنهاد وارد شوید.</p>
-          <button type="button" class="lv-btn lv-btn--outline lv-btn--swap" data-auth-gate data-trade-gate><i class="bi bi-box-arrow-in-left"></i> ورود برای پیشنهاد</button>
-          <?php else: ?>
-          <?php if ($offerError): ?>
-          <div class="alert alert-danger mb-4"><i class="bi bi-exclamation-circle"></i> <?= h($offerError) ?></div>
-          <?php endif; ?>
-          <?php if ($offerSuccess): ?>
-          <div class="alert alert-success mb-4"><i class="bi bi-check-circle"></i> <?= h($offerSuccess) ?></div>
-          <?php endif; ?>
-
-          <form method="POST" id="offer-form">
-            <?= csrf_field() ?>
-            <input type="hidden" name="action" value="<?= $mtListingRoom ? 'mt_join_request' : 'make_offer' ?>">
-            <?php if ($mtListingRoom): ?>
-              <input type="hidden" name="room_id" value="<?= (int)$mtListingRoom ?>">
-            <?php endif; ?>
-            <input type="hidden" name="offer_type" id="lv-offer-type-input" value="<?= ($mtListingRoom || $myListings) ? 'item' : 'message' ?>">
-
-            <?php if ($mtListingRoom): ?>
-            <div class="alert alert-info mb-4" style="font-size:13px; border:1px solid var(--lv-blue); background:rgba(0,102,255,.05);">
-              <i class="bi bi-people-fill"></i>
-              این کالا در یک <b>مبادله چندنفره</b> حضور دارد. با انتخاب کالای خود، درخواست پیوستن به این گروه را ارسال می‌کنید.
-            </div>
-            <?php endif; ?>
-
-            <?php if (!$mtListingRoom): ?>
-            <div class="lv-offer-types">
-              <button type="button" class="lv-offer-type<?= $myListings ? ' active' : '' ?>" data-type="item">
-                <div class="lv-offer-icon"><i class="bi bi-box-seam"></i></div>
-                <div class="lv-offer-type-info">
-                  <div class="lv-offer-type-title">کالا دارم</div>
-                  <p class="lv-offer-type-desc">یک کالای ثبت‌شده را برای معاوضه انتخاب کنید</p>
-                </div>
-              </button>
-              <button type="button" class="lv-offer-type<?= !$myListings ? ' active' : '' ?>" data-type="message">
-                <div class="lv-offer-icon"><i class="bi bi-chat-dots"></i></div>
-                <div class="lv-offer-type-info">
-                  <div class="lv-offer-type-title">کالا جهت معاوضه ندارم</div>
-                  <p class="lv-offer-type-desc">اگر کالایی ندارید، مستقیم پیام بگذارید</p>
-                </div>
-              </button>
-            </div>
-            <?php endif; ?>
-
-            <div id="lv-offer-item-section">
-              <?php if ($myListings): ?>
-              <select class="form-control lv-offer-select" name="offer_listing_id" id="offer-listing">
-                <option value="">یکی از کالاهای خود را انتخاب کنید</option>
-                <?php foreach ($myListings as $ml): ?>
-                <option value="<?= $ml['id'] ?>"<?= $isoFromListingId === (int)$ml['id'] ? ' selected' : '' ?>><?= h(mb_strimwidth($ml['title'], 0, 50, '…')) ?></option>
-                <?php endforeach; ?>
-              </select>
-              <?php else: ?>
-              <div class="alert alert-info mb-3">
-                <i class="bi bi-box-seam"></i> هنوز کالایی برای پیشنهاد ندارید.
-                <a href="<?= APP_URL ?>/listings/create" class="btn btn-primary btn-sm" style="margin-top:8px">ثبت کالا</a>
-              </div>
-              <?php endif; ?>
-            </div>
-
-            <div class="form-group" style="margin-top:12px">
-              <label class="form-label">پیام</label>
-              <textarea class="lv-offer-textarea" name="message" id="lv-offer-message" placeholder="در مورد پیشنهادتان کمی توضیح بدهید..."></textarea>
-            </div>
-
-            <?php if (!$mtListingRoom && multi_trade_enabled()): ?>
-            <div class="form-check" style="margin:12px 0">
-              <input type="checkbox" name="as_group" value="1" id="lv-as-group" class="form-check-input">
-              <label class="form-check-label" for="lv-as-group" style="font-size:13px;">
-                این معامله به‌صورت <b>مبادله چندنفره</b> (۳ تا ۵ نفر) انجام شود
-              </label>
-            </div>
-            <?php endif; ?>
-
-            <button type="submit" class="lv-btn lv-btn--outline lv-btn--swap" data-trade-gate>
-              <i class="bi bi-send"></i> ارسال پیشنهاد
-            </button>
-          </form>
-          <?php endif; ?>
-          </div>
-        </div>
-        <?php endif; ?>
         <?php endif; ?>
 
         <?php if ($showSwapSuggestions): ?>
@@ -1615,6 +1527,23 @@ $reportReasons = [
 const offerTypeInput = document.getElementById('lv-offer-type-input');
 const offerItemSection = document.getElementById('lv-offer-item-section');
 const offerTypeButtons = document.querySelectorAll('.lv-offer-type');
+const creditGroup = document.getElementById('lv-credit-group');
+const creditDir = document.getElementById('lv-credit-direction');
+const creditAmount = document.getElementById('lv-credit-amount');
+
+function lvNormalizeDigits(value) {
+  return String(value || '')
+    .replace(/[۰-۹]/g, d => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/[^\d]/g, '');
+}
+
+function lvSyncCredit() {
+  if (!creditDir || !creditAmount) return;
+  const show = creditDir.value === 'pay' || creditDir.value === 'receive';
+  creditAmount.style.display = show ? '' : 'none';
+  if (!show) creditAmount.value = '';
+}
 
 document.querySelectorAll('[data-navigate]').forEach(function (el) {
   el.addEventListener('click', function (e) {
@@ -1634,6 +1563,9 @@ function lvSetOfferType(type) {
   if (offerItemSection) {
     offerItemSection.style.display = type === 'item' ? '' : 'none';
   }
+  if (creditGroup) {
+    creditGroup.style.display = type === 'item' ? '' : 'none';
+  }
 }
 
 offerTypeButtons.forEach(function (button) {
@@ -1641,6 +1573,15 @@ offerTypeButtons.forEach(function (button) {
     lvSetOfferType(button.dataset.type || 'message');
   });
 });
+
+if (creditDir) creditDir.addEventListener('change', lvSyncCredit);
+if (creditAmount) {
+  creditAmount.addEventListener('input', function () {
+    creditAmount.value = lvNormalizeDigits(creditAmount.value);
+  });
+}
+
+lvSyncCredit();
 
 if (offerTypeInput) {
   lvSetOfferType(offerTypeInput.value || 'message');
@@ -1656,11 +1597,20 @@ document.getElementById('offer-form')?.addEventListener('submit', function (e) {
       showToast('لطفاً یکی از کالاهای خود را انتخاب کنید.', 'error');
       return;
     }
+    const dir = creditDir?.value;
+    if ((dir === 'pay' || dir === 'receive')
+        && !(parseInt(lvNormalizeDigits(creditAmount?.value), 10) > 0)) {
+      e.preventDefault();
+      showToast('لطفاً مبلغ اختلاف قیمت را وارد کنید.', 'error');
+      return;
+    }
   }
   if (type === 'message' && !message) {
     e.preventDefault();
     showToast('برای ارسال پیشنهاد بدون کالا، پیام لازم است.', 'error');
+    return;
   }
+  if (creditAmount) creditAmount.value = lvNormalizeDigits(creditAmount.value);
 });
 
 document.getElementById('share-listing-btn')?.addEventListener('click', function () {
@@ -1682,18 +1632,6 @@ document.querySelectorAll('.lv-specs__toggle').forEach(function (btn) {
   });
 });
 </script>
-<?php if ($offerError && ($_POST['action'] ?? '') === 'make_offer' && ($_POST['offer_type'] ?? '') === 'item'): ?>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  if (!window.matchMedia('(max-width: 768px)').matches) return;
-  var sheet = document.getElementById('lv-offer-sheet');
-  if (sheet) {
-    sheet.classList.add('is-open');
-    document.body.classList.add('lv-modal-open');
-  }
-});
-</script>
-<?php endif; ?>
 <!-- Trade disclaimer modal -->
 <div class="trade-note" id="trade-note" role="dialog" aria-modal="true" aria-labelledby="trade-note-title">
   <div class="trade-note__backdrop" data-trade-note-close></div>

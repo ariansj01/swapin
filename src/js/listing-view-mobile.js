@@ -1,4 +1,4 @@
-/* ── Listing View Mobile — gallery, sheet modal, offer form ─────────────── */
+/* ── Listing View Mobile — gallery, read-more, share/back actions ───────── */
 
 function manageListingDialog(panel, dismiss) {
   if (!panel) return;
@@ -36,7 +36,7 @@ function initListingViewMobile() {
   if (root) {
     initLvGallery(root);
     initLvReadMore(root);
-    initLvOfferSheet(root);
+    initLvActions(root);
   }
 
   const desktopRoot = document.querySelector('.lv-desktop');
@@ -194,218 +194,7 @@ function initLvReadMore(root) {
   measure();
 }
 
-function initLvOfferSheet(root) {
-  const sheet     = document.getElementById('lv-offer-sheet');
-  const openBtn   = document.getElementById('lv-open-offer');
-  const closeBtn  = sheet?.querySelector('.lv-sheet__close');
-  const backdrop  = sheet?.querySelector('.lv-sheet__backdrop');
-  const form      = document.getElementById('lv-offer-form');
-  const submitBtn = sheet?.querySelector('.lv-sheet__submit');
-
-  if (!sheet) return;
-  manageListingDialog(sheet, closeSheet);
-
-  const listingId = root.dataset.listingId || '';
-  const storageKey = `lv_offer_${listingId}`;
-
-  // باز شدن شیت یک ورودی به تاریخچه اضافه می‌کند تا دکمه Back مرورگر/گوشی
-  // به جای ترک صفحه اگهی، فقط شیت را ببندد.
-  let historyPushed = false;
-
-  function hideSheet() {
-    sheet.classList.remove('is-open');
-    document.body.classList.remove('lv-modal-open');
-  }
-
-  function pushSheetHistory() {
-    if (historyPushed) return;
-    history.pushState({ lvOfferSheet: true }, '', location.href);
-    historyPushed = true;
-  }
-
-  function openSheet() {
-    sheet.classList.add('is-open');
-    document.body.classList.add('lv-modal-open');
-    pushSheetHistory();
-    restoreFormState();
-    updateSubmitState();
-  }
-
-  function closeSheet() {
-    saveFormState();
-    if (historyPushed) {
-      history.back(); // popstate ورودی تاریخچه را برمی‌دارد و شیت را می‌بندد
-      return;
-    }
-    hideSheet();
-  }
-
-  window.addEventListener('popstate', () => {
-    historyPushed = false;
-    if (sheet.classList.contains('is-open')) hideSheet();
-  });
-
-  // شیت ممکن است قبل از init به صورت خودکار باز شده باشد (بازگشت با خطای اعتبارسنجی)
-  if (sheet.classList.contains('is-open')) pushSheetHistory();
-
-  openBtn?.addEventListener('click', (e) => {
-    e.preventDefault();
-    if (openBtn.hasAttribute('data-login-required')) {
-      const appUrl = document.querySelector('meta[name="app-url"]')?.content?.replace(/\/$/, '') || '';
-      window.location.href = appUrl + '/auth/login?redirect=' + encodeURIComponent(window.location.pathname + window.location.search);
-      return;
-    }
-    openSheet();
-  });
-
-  closeBtn?.addEventListener('click', closeSheet);
-  backdrop?.addEventListener('click', closeSheet);
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sheet.classList.contains('is-open')) closeSheet();
-  });
-
-  // Offer item selection
-  sheet.querySelectorAll('.lv-offer-item').forEach(item => {
-    item.addEventListener('click', (e) => {
-      if (e.target.matches('input[type="radio"]')) return;
-      const radio = item.querySelector('input[type="radio"]');
-      if (radio) {
-        radio.checked = true;
-        selectOfferItem(radio.value);
-      }
-    });
-  });
-
-  sheet.querySelectorAll('.lv-offer-item__radio').forEach(radio => {
-    radio.addEventListener('change', () => {
-      if (radio.checked) selectOfferItem(radio.value);
-    });
-  });
-
-  function selectOfferItem(id) {
-    sheet.querySelectorAll('.lv-offer-item').forEach(el => {
-      el.classList.toggle('is-selected', el.dataset.listingId === id);
-    });
-    updateSubmitState();
-    saveFormState();
-  }
-
-  // Credit direction
-  const creditRadios = sheet.querySelectorAll('input[name="credit_direction"]');
-  const creditWrap   = sheet.querySelector('.lv-credit-amount');
-  const creditInput  = sheet.querySelector('#lv-credit-amount');
-
-  creditRadios.forEach(radio => {
-    radio.addEventListener('change', () => {
-      const direction = sheet.querySelector('input[name="credit_direction"]:checked')?.value;
-      const show = direction === 'pay' || direction === 'receive';
-      creditWrap?.classList.toggle('is-visible', show);
-      if (!show && creditInput) creditInput.value = '';
-      updateSubmitState();
-      saveFormState();
-    });
-  });
-
-  if (creditInput) {
-    creditInput.addEventListener('input', () => {
-      formatTomanInput(creditInput);
-      updateSubmitState();
-      saveFormState();
-    });
-  }
-
-  // Initial submit state when first item is pre-selected
-  updateSubmitState();
-
-  const messageInput = sheet.querySelector('textarea[name="message"]');
-  messageInput?.addEventListener('input', saveFormState);
-
-  function updateSubmitState() {
-    if (!submitBtn) return;
-    const selected = sheet.querySelector('.lv-offer-item__radio:checked');
-    const direction = sheet.querySelector('input[name="credit_direction"]:checked')?.value;
-    const amountRaw = creditInput?.value.replace(/[^\d]/g, '') || '';
-
-    let valid = !!selected;
-    if (direction === 'pay' || direction === 'receive') {
-      valid = valid && parseInt(amountRaw, 10) > 0;
-    }
-    submitBtn.disabled = !valid;
-  }
-
-  function saveFormState() {
-    if (!listingId) return;
-    const selected = sheet.querySelector('.lv-offer-item__radio:checked');
-    const direction = sheet.querySelector('input[name="credit_direction"]:checked');
-    try {
-      sessionStorage.setItem(storageKey, JSON.stringify({
-        listingId: selected?.value || '',
-        creditDirection: direction?.value || 'none',
-        creditAmount: creditInput?.value || '',
-        message: messageInput?.value || '',
-      }));
-    } catch (_) { /* quota */ }
-  }
-
-  function restoreFormState() {
-    try {
-      const raw = sessionStorage.getItem(storageKey);
-      if (!raw) return;
-      const data = JSON.parse(raw);
-
-      if (data.listingId) {
-        const radio = sheet.querySelector(`.lv-offer-item__radio[value="${data.listingId}"]`);
-        if (radio) {
-          radio.checked = true;
-          selectOfferItem(data.listingId);
-        }
-      }
-
-      if (data.creditDirection) {
-        const dirRadio = sheet.querySelector(`input[name="credit_direction"][value="${data.creditDirection}"]`);
-        if (dirRadio) {
-          dirRadio.checked = true;
-          dirRadio.dispatchEvent(new Event('change'));
-        }
-      }
-
-      if (data.creditAmount && creditInput) {
-        creditInput.value = data.creditAmount;
-        formatTomanInput(creditInput);
-      }
-
-      if (data.message && messageInput) messageInput.value = data.message;
-    } catch (_) { /* ignore */ }
-
-    updateSubmitState();
-  }
-
-  form?.addEventListener('submit', (e) => {
-    const selected = sheet.querySelector('.lv-offer-item__radio:checked');
-    if (!selected) {
-      e.preventDefault();
-      showToast('لطفاً یکی از کالاهای خود را انتخاب کنید', 'error');
-      return;
-    }
-
-    const direction = sheet.querySelector('input[name="credit_direction"]:checked')?.value;
-    const amountRaw = creditInput?.value.replace(/[^\d]/g, '') || '';
-    if ((direction === 'pay' || direction === 'receive') && parseInt(amountRaw, 10) <= 0) {
-      e.preventDefault();
-      showToast('لطفاً مبلغ اختلاف قیمت را وارد کنید', 'error');
-      return;
-    }
-
-    if (creditInput) {
-      const hidden = form.querySelector('input[name="credit_amount"]');
-      if (hidden) hidden.value = amountRaw;
-    }
-
-    sessionStorage.removeItem(storageKey);
-    if (submitBtn) submitBtn.disabled = true;
-  });
-
+function initLvActions(root) {
   // Share button
   const shareBtn = root.querySelector('#lv-share-btn');
   shareBtn?.addEventListener('click', () => {
@@ -422,15 +211,6 @@ function initLvOfferSheet(root) {
     if (history.length > 1) history.back();
     else window.location.href = document.querySelector('meta[name="app-url"]')?.content || '/';
   });
-}
-
-function formatTomanInput(input) {
-  const digits = input.value.replace(/[^\d]/g, '');
-  if (!digits) {
-    input.value = '';
-    return;
-  }
-  input.value = parseInt(digits, 10).toLocaleString('fa-IR') + ' تومان';
 }
 
 function toPersianNum(n) {

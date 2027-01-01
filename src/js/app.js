@@ -1513,7 +1513,7 @@ function initMobileNav() {
   drawer.inert = true;
 
   function show(fromHistory = false) {
-    if (open || desktop.matches || document.querySelector('dialog[open],.modal.show,.lv-sheet.is-open,.filter-modal-overlay.open,.modal-overlay.show,.trade-note.is-open')) return;
+    if (open || desktop.matches || document.querySelector('dialog[open],.modal.show,.lv-offer-modal.is-open,.filter-modal-overlay.open,.modal-overlay.show,.trade-note.is-open')) return;
     if (!returning && !fromHistory) {
       history.pushState({ ...history.state, swaapinDrawer: true }, '');
     }
