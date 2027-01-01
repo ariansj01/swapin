@@ -197,6 +197,16 @@ $relatedTarget = function_exists('swaapin_listing_related_target') ? swaapin_lis
 // Handle offer submission
 $offerError   = '';
 $offerSuccess = '';
+require_once __DIR__ . '/../includes/listing_offer_input.php';
+$creditDigits = 0;
+if ($user && $myListings && !$mtListingRoom) {
+    try {
+        $creditColumn = DB::fetch("SHOW COLUMNS FROM trade_offers WHERE Field = 'offer_credit'");
+        $creditDigits = listing_credit_digits((string)($creditColumn['Type'] ?? ''));
+    } catch (Throwable) {
+        // Unverified precision blocks cash differences, not viewing or item-only offers.
+    }
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     csrf_verify_or_fail();
     rate_limit_ip_or_fail('listing_action', 40, 900);
@@ -211,16 +221,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         } elseif ($hasPendingOffer) {
             $offerError = 'شما از قبل یک پیشنهاد فعال برای این آگهی دارید.';
         } else {
-            $offerType = clean($_POST['offer_type'] ?? 'message');
-            $offerListingId = (int)($_POST['offer_listing_id'] ?? 0) ?: null;
-            $message        = clean($_POST['message'] ?? '');
-            $creditDirection = clean($_POST['credit_direction'] ?? 'none');
-            $creditAmount    = (float)preg_replace('/[^\d.]/', '', (string)($_POST['credit_amount'] ?? '0'));
-            $offerCredit     = 0.0;
-            if ($creditDirection === 'pay' && $creditAmount > 0) {
-                $offerCredit = $creditAmount;
-            } elseif ($creditDirection === 'receive' && $creditAmount > 0) {
-                $offerCredit = -$creditAmount;
+            $fields = listing_offer_fields($_POST, $creditDigits);
+            [$offerType, $offerListingId, $offerCredit] = $fields ?? [null, null, 0];
+            $message = clean($_POST['message'] ?? '');
+            if (!$fields) {
+                $offerError = 'نوع پیشنهاد، کالا یا مبلغ اختلاف قیمت معتبر نیست.';
             }
 
             if ($offerType === 'item') {
