@@ -3323,32 +3323,6 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/*  Mobile AI Dropdown Toggle  */
-function toggleMobileAiDropdown() {
-  const btn = document.getElementById('mobile-ai-dropdown-btn');
-  const submenu = document.getElementById('mobile-ai-submenu');
-  if (!btn || !submenu) return;
-  const expanded = btn.getAttribute('aria-expanded') === 'true';
-  if (expanded) {
-    btn.setAttribute('aria-expanded', 'false');
-    submenu.classList.remove('open');
-  } else {
-    btn.setAttribute('aria-expanded', 'true');
-    submenu.classList.add('open');
-  }
-}
-
-document.addEventListener('click', (e) => {
-  const wrapper = document.getElementById('mobile-ai-dropdown-wrapper');
-  const submenu = document.getElementById('mobile-ai-submenu');
-  const btn = document.getElementById('mobile-ai-dropdown-btn');
-  if (!wrapper || !submenu) return;
-  if (!wrapper.contains(e.target)) {
-    submenu.classList.remove('open');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  }
-});
-
 /* ── Filter Chips & Filter Bar Redirect ────────────────────────────── */
 (function () {
   function applyFilterAndRedirect(name, value, baseHref) {

@@ -8,7 +8,7 @@ markup = f'''<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8
 <meta name="viewport" content="width=device-width,initial-scale=1"><style>{css}</style></head>
 <body><nav class="mobile-bottom-nav" aria-label="ناوبری موبایل">
 <a class="mobile-bottom-nav__item" href="#">خانه</a>
-<button class="mobile-bottom-nav__btn" type="button">هوش مصنوعی</button>
+<a class="mobile-bottom-nav__item" href="#">دستیار هوشمند</a>
 <a class="mobile-bottom-nav__item" href="#">حساب من</a></nav>
 <div class="pwa-notify-hint"><div class="pwa-install-banner__inner">
 <p class="pwa-install-banner__text">راهنمای اعلان‌ها</p>
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
         assert bounds['hintBottom'] <= bounds['navTop'] + 1, (width, bounds)
         assert bounds['hintHeight'] <= height * .4 + 1, (width, bounds)
         assert not bounds['overflow'], (width, bounds)
-        page.locator('.mobile-bottom-nav__btn').click()
+        page.locator('.mobile-bottom-nav__item').first.click()
         print(f'PASS {banner_class} clears mobile navigation at {width}px')
         page.close()
     browser.close()

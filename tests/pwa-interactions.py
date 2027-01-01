@@ -104,14 +104,9 @@ with sync_playwright() as pw:
             search_modal.wait_for(state='hidden', timeout=5000)
             assert toggle.evaluate('(e) => document.activeElement === e')
 
-            ai_toggle = page.locator('#mobile-ai-dropdown-btn')
-            ai_menu = page.locator('#mobile-ai-submenu')
-            ai_toggle.click()
-            assert ai_toggle.get_attribute('aria-expanded') == 'true'
-            assert ai_menu.evaluate('(e) => e.classList.contains("open")')
-            ai_toggle.click()
-            assert ai_toggle.get_attribute('aria-expanded') == 'false'
-            assert not ai_menu.evaluate('(e) => e.classList.contains("open")')
+            ai_link = page.locator('.mobile-bottom-nav__item--ai')
+            assert ai_link.get_attribute('href').endswith('/ai/chat')
+            assert ai_link.locator('span').inner_text().strip() == 'دستیار هوشمند'
 
         city_button = page.locator('#city-select-btn')
         city_button.click()

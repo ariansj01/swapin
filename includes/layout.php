@@ -688,29 +688,15 @@ function render_mobile_bottom_nav(?array $user = null): void {
     <i class="bi bi-house"></i>
     <span>خانه</span>
   </a>
-  <div class="mobile-bottom-nav__item mobile-bottom-nav__item--dropdown" id="mobile-ai-dropdown-wrapper">
-    <button type="button" class="mobile-bottom-nav__btn" id="mobile-ai-dropdown-btn" aria-expanded="false" aria-controls="mobile-ai-submenu" onclick="toggleMobileAiDropdown()">
-      <i class="bi bi-stars"></i>
-      <span>دستیار هوشمند</span>
-      <i class="bi bi-chevron-up mobile-ai-chevron"></i>
-    </button>
-    <div class="mobile-ai-submenu" id="mobile-ai-submenu" role="menu">
-      <a href="{$url}/ai-assistant" class="mobile-ai-submenu__item" role="menuitem">
-        <i class="bi bi-info-circle-fill"></i>
-        <span>آشنایی با دستیار</span>
-      </a>
-      <a href="{$url}/search/ai" class="mobile-ai-submenu__item" role="menuitem">
-        <i class="bi bi-search-heart"></i>
-        <span>جستجوی هوشمند</span>
-      </a>
-      <a href="{$aiChat}" class="mobile-ai-submenu__item" role="menuitem">
-        <i class="bi bi-chat-dots-fill"></i>
-        <span>گفتگو با دستیار</span>
-      </a>
-    </div>
-  </div>
+  <a href="{$aiChat}" class="mobile-bottom-nav__item mobile-bottom-nav__item--ai">
+    <i class="bi bi-stars"></i>
+    <span>دستیار هوشمند</span>
+  </a>
   <a href="{$url}/listings/create" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab" aria-label="ثبت کالا">
-    <span class="mobile-bottom-nav__fab"><i class="bi bi-plus-lg"></i></span>
+    <span class="mobile-bottom-nav__fab">
+      <i class="bi bi-plus-lg"></i>
+      <span class="mobile-bottom-nav__fab-label">ثبت کالا</span>
+    </span>
   </a>
   <a href="{$trades}" class="mobile-bottom-nav__item">
     <i class="bi bi-shield-lock"></i>
