@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlparse
+from candidate_assets import serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -189,7 +190,7 @@ with sync_playwright() as pw:
                 return r.fulfill(body=CORE, content_type='application/javascript')
             if '/src/js/pwa/pwa-android.js' in url:
                 return r.fulfill(body=ANDROID, content_type='application/javascript')
-            return r.continue_()
+            return serve_candidate_asset(r)
 
         page.route('**/*', route)
         page.goto(BASE + '/', wait_until='domcontentloaded', timeout=45000)

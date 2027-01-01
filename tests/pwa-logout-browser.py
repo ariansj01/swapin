@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlparse
+from candidate_assets import serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -70,7 +71,7 @@ with sync_playwright() as pw:
             if path == '/src/css/dashboard.css': return r.fulfill(path='src/css/dashboard.css')
             if path == '/src/css/main.css': return r.fulfill(body=CSS, content_type='text/css')
             if path == '/src/js/app.js': return r.fulfill(body=APP, content_type='application/javascript')
-            return r.continue_()
+            return serve_candidate_asset(r)
 
         page.route('**/*', route)
         page.goto(BASE + '/', wait_until='domcontentloaded', timeout=45000)

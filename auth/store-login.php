@@ -58,13 +58,13 @@ render_head('ورود پنل فروشگاه | ' . APP_NAME, 'ورود مالکا
       <form method="POST" autocomplete="on">
         <?= csrf_field() ?>
         <div class="form-group">
-          <label class="form-label">نام کاربری فروشگاه</label>
-          <input type="text" class="form-control" name="login" dir="ltr" inputmode="latin"
+          <label class="form-label" for="store-login-name">نام کاربری فروشگاه</label>
+          <input type="text" class="form-control" name="login" id="store-login-name" autocomplete="username" dir="ltr" inputmode="latin"
                  value="<?= h($_POST['login'] ?? '') ?>" required autofocus autocapitalize="off" spellcheck="false">
         </div>
         <div class="form-group">
-          <label class="form-label">رمز عبور</label>
-          <input type="password" class="form-control" name="password" dir="ltr" required autocomplete="current-password">
+          <label class="form-label" for="store-login-password">رمز عبور</label>
+          <input type="password" class="form-control" name="password" id="store-login-password" dir="ltr" required autocomplete="current-password">
         </div>
         <button type="submit" class="btn btn-primary w-100 btn-lg">
           <i class="bi bi-box-arrow-in-right"></i> ورود به پنل فروشگاه

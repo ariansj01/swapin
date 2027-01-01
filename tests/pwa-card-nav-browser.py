@@ -4,6 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
+from candidate_assets import serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -84,7 +85,7 @@ with sync_playwright() as pw:
                 return r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="240" height="240" fill="#cad5e6"/></svg>',content_type='image/svg+xml')
             if path == '/src/css/main.css': return r.fulfill(body=CSS, content_type='text/css')
             if path == '/src/js/app.js': return r.fulfill(body=APP, content_type='application/javascript')
-            return r.continue_()
+            return serve_candidate_asset(r)
 
         page.route('**/*', route)
         response = page.goto(BASE + '/iran', wait_until='domcontentloaded', timeout=45000)

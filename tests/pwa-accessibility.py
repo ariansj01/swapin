@@ -1,6 +1,7 @@
 """Isolated Chrome gate. Zoom is browser zoom, text resizing is a separate stress test."""
 import json
 import math
+import re
 import os
 import subprocess
 import tempfile
@@ -254,5 +255,13 @@ with sync_playwright() as pw:
     }""")
     p.set_content(source("offline.html").replace("</head>", "<style>"+styles+"</style></head>"))
     assert p.locator(".offline__btn").evaluate(contrast) >= 4.5
+    form = source("auth/store-login.php").split('<form method="POST"', 1)[1].split('</form>', 1)[0]
+    p.set_content('<form method="POST"' + re.sub(r"<\?.*?\?>", "", form, flags=re.S) + "</form>")
+    for name in ("نام کاربری فروشگاه", "رمز عبور"):
+        field = p.get_by_label(name, exact=True)
+        assert field.count() == 1
+        p.locator("label", has_text=name).click()
+        assert field.evaluate("e => e === document.activeElement")
+    print("PASS store sign-in accessible names and label activation")
     b.close()
     print("PASS safe area, responsive reset, contrast and seven negative controls")
