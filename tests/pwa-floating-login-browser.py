@@ -202,6 +202,11 @@ with sync_playwright() as pw:
             raise AssertionError((width, errors, hits, page.evaluate("document.documentElement.style.cssText")))
         if mobile:
             page.evaluate('''() => {SwaapinPWAAndroid.showInstallBanner({force:true});SwaapinPWA.showNotifyHint();}''')
+            # Test immediately after insertion at the first paint, not only after animation.
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => resolve()))")
+            initial = geometry(page)
+            clear(12, initial['support'], initial['install'])
+            clear(12, initial['install'], initial['nav'])
             page.wait_for_timeout(350)
             g = geometry(page)
             assert g['install'] and not g['notify'], (width,g)

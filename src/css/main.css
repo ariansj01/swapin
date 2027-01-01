@@ -7018,6 +7018,8 @@ html body .categories-dropdown {
 }
 @media (max-width: 991px) {
   .support-widget {
+    /* Do not interpolate a measured offset, including under reduced motion. */
+    transition-property: none;
     bottom: calc(var(--pwa-stack-height) + var(--pwa-keyboard-height) + var(--pwa-float-gap) + var(--pwa-prompt-offset));
   }
   .support-chat {
@@ -7435,8 +7437,8 @@ html body .categories-dropdown {
 }
 
 @keyframes pwaBannerUp {
-  from { transform: translateY(-8px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (min-width: 769px) {
@@ -7519,10 +7521,15 @@ html body .categories-dropdown {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .pwa-install-banner, .pwa-notify-hint { animation: none; }
+}
+
 /* One measured offset for the nav, prompts, and support. Safe area is part of nav height. */
 @media (max-width: 991px) {
   .pwa-install-banner,
   .pwa-notify-hint {
+    transition-property: none;
     bottom: calc(var(--pwa-stack-height) + var(--pwa-float-gap));
     max-height: min(32dvh, 180px);
     overflow-y: auto;

@@ -2271,12 +2271,13 @@ function initPwaFloatingLayout() {
   for (const element of [nav, fab, actions]) {
     if (element) resizeObserver?.observe(element);
   }
+  // Measure inserted and dismissed prompts before the next paint, even on a busy page.
   const observer = new MutationObserver((records) => {
     if (records.some((record) => (record.type === 'attributes' &&
       (record.target === chat || record.target.matches('.pwa-install-banner, .pwa-notify-hint'))) ||
       Array.from(record.addedNodes).concat(Array.from(record.removedNodes))
       .some((node) => node.nodeType === 1 && (node.matches?.('.pwa-install-banner, .pwa-notify-hint') ||
-        node.querySelector?.('.pwa-install-banner, .pwa-notify-hint'))))) schedule();
+        node.querySelector?.('.pwa-install-banner, .pwa-notify-hint'))))) update();
   });
   observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('resize', schedule);
