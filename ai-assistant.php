@@ -137,7 +137,7 @@ render_navbar($user);
       <div style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent-dark));margin-bottom:var(--sp-5)">
         <i class="bi bi-stars" style="font-size:2rem;color:#fff"></i>
       </div>
-      <h1 style="font-size:2.25rem;margin:0 0 var(--sp-3);background:linear-gradient(135deg,var(--primary),var(--accent-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">دستیار هوشمند سواَپین</h1>
+      <h1 class="content-page-title" style="--desktop-title:2.25rem;background:linear-gradient(135deg,var(--primary),var(--accent-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">دستیار هوشمند سواَپین</h1>
       <p style="font-size:1.25rem;color:var(--text-secondary);max-width:640px;margin:0 auto;line-height:1.8;font-weight:500">
         معامله هوشمندتر با کمک هوش مصنوعی
       </p>
@@ -263,7 +263,7 @@ render_navbar($user);
           همین حالا مبادله‌ای هوشمند را تجربه کنید.
         </p>
         <div style="text-align:center;margin-top:var(--sp-6)">
-          <a href="<?= APP_URL ?>/ai/chat" class="btn btn-primary btn-lg" style="font-size:1.0625rem;padding:14px 32px;border-radius:16px">
+          <a href="<?= APP_URL ?>/ai/chat" class="btn btn-primary btn-lg" style="max-width:100%;white-space:normal;text-align:center;padding:var(--sp-3) var(--sp-4);border-radius:var(--radius-lg)">
             <i class="bi bi-stars"></i> شروع استفاده از دستیار هوشمند
           </a>
         </div>

@@ -14,7 +14,7 @@ OUT = Path(os.environ.get("VISUAL_OUTPUT", "tmp/visual-artifacts"))
 APPROVALS = json.loads(Path("tests/visual-approved-diffs.json").read_text(encoding="utf8"))
 WIDTHS = (320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440, 1920)
 STYLE_PATHS = ("src/css/main.css", "src/css/listing-wizard.css",
-               "src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css",
+               "src/css/listing-view-desktop-new.css", "src/css/listing-view-mobile.css",
                "src/css/fonts.css", "src/css/listing-card.css")
 CURRENT_STYLES = {path: Path(path).read_text(encoding="utf8") for path in STYLE_PATHS}
 BASE_STYLES = {}
@@ -22,7 +22,7 @@ for path in STYLE_PATHS:
     try:
         BASE_STYLES[path] = subprocess.check_output(["git", "show", f"{BASE}:{path}"], stderr=subprocess.DEVNULL).decode("utf8")
     except subprocess.CalledProcessError:
-        BASE_STYLES[path] = ""  # If file doesn't exist in base commit, treat as empty
+        raise RuntimeError(f"Missing approved base style {path} at {BASE}")
 CSS_DIGEST = hashlib.sha256("".join(CURRENT_STYLES[path] for path in STYLE_PATHS).encode("utf8")).hexdigest()
 FONT_CSS = "".join(
     "@font-face{font-family:IRANSansX;font-style:normal;font-display:block;"
@@ -33,7 +33,7 @@ FONT_CSS = "".join(
 )
 EXTRA_STYLES = {
     "wizard": ("src/css/listing-wizard.css",),
-    "listing_detail": ("src/css/listing-view-desktop.css", "src/css/listing-view-mobile.css"),
+    "listing_detail": ("src/css/listing-view-mobile.css", "src/css/listing-view-desktop-new.css"),
     "listings": ("src/css/listing-card.css",),
 }
 
@@ -52,18 +52,18 @@ FIXTURES = {
         <aside class='all-listings-sidebar'>فیلترهای آگهی</aside>
         <section class='all-listings-results'><h1>آگهی‌های تازه</h1>
           <div class='all-listings-grid'>
-            <article class='all-page-listing-card listing-card--v2'>
-              <div class='lc-media-wrapper fixture-image'>
-                <span class='lc-badges-row'><span class='lc-badge'>معاوضه</span>
-                  <span class='lc-badge'>VIP</span><span class='lc-badge'>ویژه</span></span>
+            <div class="all-page-listing-card"><article class="listing-card lc-uni">
+              <div class="lc-uni__media"><div class="lc-uni__placeholder">◆</div></div>
+              <div class="lc-uni__body">
+                <div class="lc-uni__badges"><span class="lc-uni__badge lc-uni__badge--swap">معاوضه</span>
+                <span class="lc-uni__badge lc-uni__badge--promo listing-promo-badge--vip">VIP</span></div>
+                <h3 class="lc-uni__title"><a href="/fixture">دوچرخه شهری سالم</a></h3>
+                <div class="lc-uni__info lc-uni__info--want"><span>معاوضه با کالای مشابه</span></div>
+                <div class="lc-uni__info lc-uni__info--price"><span class="lc-uni__price-label">ارزش تخمینی</span>
+                  <span class="lc-uni__price-amount">۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان</span></div>
+                <div class="lc-uni__meta">تهران · ۴ روز پیش</div>
               </div>
-              <div class='lc-content'><h3 class='lc-title'>دوچرخه شهری سالم</h3>
-                <div class='lc-want-box'><span class='lc-want-text'>معاوضه با کالای مشابه</span></div>
-                <div class='lc-value-row'><span class='lc-value-label'>قیمت:</span>
-                  <span class='lc-value-amount'>۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان</span></div>
-                <div class='lc-meta'>تهران · ۴ روز پیش</div>
-                <a class='lc-cta btn btn-primary'>مشاهده آگهی</a></div>
-            </article>
+            </article></div>
           </div>
         </section></div></main>
     """,
@@ -171,32 +171,9 @@ FIXTURES = {
     """,
 }
 
-BASE_FIXTURES = {
-    "login": """
-      <main style='min-height:calc(100vh - 130px);display:flex;align-items:center;padding:32px 0'>
-      <div class='container-sm' style='width:80vh'>
-        <div class='card' style='max-width:440px;margin:0 auto;min-height:520px'>
-          <div class='card-body'><div class='text-center mb-8'><strong>سواپین</strong></div>
-            <h1 class='text-center'>ورود / ثبت‌نام</h1>
-            <form><div class='form-group'><label class='form-label' for='login-phone'>شماره تلفن</label>
-              <input id='login-phone' class='form-control login-input-tall' type='tel' value=''></div>
-              <button class='btn btn-primary w-100 btn-lg' type='button'>ارسال کد</button></form>
-          </div></div></div></main>
-    """,
-    "login_otp": """
-      <main style='min-height:calc(100vh - 130px);display:flex;align-items:center;padding:32px 0'>
-      <div class='container-sm' style='width:80vh'>
-        <div class='card' style='max-width:440px;margin:0 auto;min-height:520px'>
-          <div class='card-body'><div class='text-center mb-8'><strong>سواپین</strong></div>
-            <h1 class='text-center'>ورود / ثبت‌نام</h1>
-            <form><div class='form-group'><label class='form-label'>کد تأیید</label>
-              <div class='otp-group'>""" +
-              "<input class='otp-group__digit' aria-label='رقم'>" * 6 +
-              """</div></div><button class='btn btn-primary w-100 btn-lg' type='button'>تأیید و ادامه</button>
-            </form>
-          </div></div></div></main>
-    """,
-}
+# Same current DOM on both sides. The retired 80vh auth form is no longer
+# deployed and caused an unrelated diff on every single run.
+BASE_FIXTURES = {}
 FIXTURE_DIGEST = hashlib.sha256(json.dumps(
     {"current": FIXTURES, "base": BASE_FIXTURES}, ensure_ascii=False,
     sort_keys=True).encode("utf8")).hexdigest()
@@ -227,7 +204,7 @@ failures = []
 with sync_playwright() as pw:
     channel = os.environ.get("VISUAL_BROWSER_CHANNEL")
     for name, markup in FIXTURES.items():
-        style_paths = ("src/css/main.css", "src/css/fonts.css") + EXTRA_STYLES.get(name, ())
+        style_paths = ("src/css/fonts.css", "src/css/main.css") + EXTRA_STYLES.get(name, ())
         base_css = "\n".join(BASE_STYLES[path] for path in style_paths)
         current_css = "\n".join(CURRENT_STYLES[path] for path in style_paths)
         # A fresh browser per fixture avoids retaining the large shared CSS
@@ -259,13 +236,13 @@ with sync_playwright() as pw:
                 bounds = page.evaluate("""() => {
                   const parent=document.querySelector('.all-listings-layout').getBoundingClientRect();
                   const card=document.querySelector('.all-page-listing-card').getBoundingClientRect();
-                  const parts=[...document.querySelectorAll('.all-page-listing-card .lc-title, .all-page-listing-card .lc-media-wrapper, .all-page-listing-card .lc-want-box, .all-page-listing-card .lc-value-row, .all-page-listing-card .lc-meta')]
+                  const parts=[...document.querySelectorAll('.lc-uni__title,.lc-uni__media,.lc-uni__info,.lc-uni__meta')]
                     .map(e=>({class:e.className,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right}));
                   return {parent:[parent.left,parent.right],card:[card.left,card.right],parts};
                 }""")
                 if bounds["card"][0] < bounds["parent"][0] - 1 or bounds["card"][1] > bounds["parent"][1] + 1:
                     failures.append(f"{key}: listing card extends beyond layout {bounds}")
-                if any(p["left"] < bounds["parent"][0] - 1 or p["right"] > bounds["parent"][1] + 1 for p in bounds["parts"]):
+                if not bounds["parts"] or any(p["left"] < bounds["parent"][0] - 1 or p["right"] > bounds["parent"][1] + 1 for p in bounds["parts"]):
                     failures.append(f"{key}: listing content extends beyond layout {bounds}")
             base = Image.open(OUT / f"{key}-base.png").convert("RGB")
             current = Image.open(OUT / f"{key}-candidate.png").convert("RGB")

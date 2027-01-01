@@ -17,7 +17,7 @@ render_navbar($user);
       <div style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--primary);margin-bottom:var(--sp-5)">
         <i class="bi bi-arrow-left-right" style="font-size:2rem;color:#fff"></i>
       </div>
-      <h1 style="font-size:2rem;margin:0 0 var(--sp-3)">درباره <?= APP_NAME ?></h1>
+      <h1 class="content-page-title" style="--desktop-title:2rem">درباره <?= APP_NAME ?></h1>
       <p style="font-size:1.125rem;color:var(--text-secondary);max-width:540px;margin:0 auto;line-height:1.7">
           بازار هوشمند مبادله که به مردم امکان می‌دهد کالا و خدمات را مستقیماً با هم معاوضه کنند - بدون نیاز به پول نقد.
         </p>

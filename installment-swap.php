@@ -144,7 +144,7 @@ render_navbar($user);
       <div style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--primary),#38b2ac);margin-bottom:var(--sp-5);box-shadow:0 8px 24px rgba(26,107,74,.18)">
         <i class="bi bi-calendar-check" style="font-size:2rem;color:#fff"></i>
       </div>
-      <h1 style="font-size:2.125rem;margin:0 0 var(--sp-3);background:linear-gradient(135deg,var(--primary),var(--accent-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+      <h1 class="content-page-title" style="--desktop-title:2.125rem;background:linear-gradient(135deg,var(--primary),var(--accent-dark));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
         مبادله قسطی در سواَپین
       </h1>
       <p style="font-size:1.125rem;color:var(--text-secondary);margin:0 auto;line-height:1.9;font-weight:500">

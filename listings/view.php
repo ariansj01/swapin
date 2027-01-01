@@ -737,8 +737,8 @@ render_navbar($user);
     <section class="lv-section">
       <h2 class="lv-section__title">درباره کالا</h2>
       <div class="lv-section__card">
-        <p class="lv-desc is-collapsed"><?= h(mask_contact_numbers((string)$listing['description'])) ?></p>
-        <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
+        <p class="lv-desc" id="description-mobile"><?= h(mask_contact_numbers((string)$listing['description'])) ?></p>
+        <button type="button" class="lv-read-more" hidden aria-controls="description-mobile" aria-expanded="false"><span>مشاهده کامل توضیحات</span> <i aria-hidden="true" class="bi bi-chevron-down"></i></button>
       </div>
     </section>
 
@@ -1097,8 +1097,8 @@ render_navbar($user);
 
           <div class="lv-divider"></div>
           <h3 class="lv-section-title">توضیحات</h3>
-          <div class="lv-description is-collapsed"><?= nl2br(h(mask_contact_numbers((string)$listing['description']))) ?></div>
-          <button type="button" class="lv-read-more">مشاهده بیشتر <i class="bi bi-chevron-down"></i></button>
+          <div class="lv-description" id="description-desktop"><?= h(mask_contact_numbers((string)$listing['description'])) ?></div>
+          <button type="button" class="lv-read-more" hidden aria-controls="description-desktop" aria-expanded="false"><span>مشاهده کامل توضیحات</span> <i aria-hidden="true" class="bi bi-chevron-down"></i></button>
 
           <?php 
           $wantText = $listing['want_in_return'] ?? '';
@@ -1646,7 +1646,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <p class="trade-note__text">
       سواَپین صرفاً بستر انتشار آگهی و ایجاد ارتباط میان کاربران است و در معاملات هیچ‌گونه دخالتی ندارد. مسئولیت صحت اطلاعات، شرایط تهاتر، ارزش‌گذاری و اجرای توافقات بر عهده کاربران می‌باشد. لطفاً پیش از هرگونه توافق، نسبت به بررسی دقیق آگهی، احراز هویت طرف مقابل و اطمینان از شرایط معامله اقدام نمایید. انجام معاملات آگاهانه و بررسی کامل، از بروز مشکلات احتمالی جلوگیری خواهد کرد.
     </p>
-    <button type="button" class="trade-note__ok" data-trade-note-close>متوجه شدم</button>
+    <button type="button" class="trade-note__cancel" data-trade-note-close>انصراف</button>
+    <button type="button" class="trade-note__ok" data-trade-note-confirm>متوجه شدم</button>
   </div>
 </div>
 

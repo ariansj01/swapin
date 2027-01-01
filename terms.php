@@ -16,7 +16,7 @@ render_navbar($user);
       <div style="display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--primary);margin-bottom:var(--sp-5)">
         <i class="bi bi-file-text" style="font-size:2rem;color:#fff"></i>
       </div>
-      <h1 style="font-size:2rem;margin:0 0 var(--sp-3)">قوانین و مقررات</h1>
+      <h1 class="content-page-title" style="--desktop-title:2rem">قوانین و مقررات</h1>
       <p style="font-size:1.125rem;color:var(--text-secondary);max-width:540px;margin:0 auto;line-height:1.7">
           آخرین بروزرسانی: ۱ تیر ۱۴۰۵
         </p>
