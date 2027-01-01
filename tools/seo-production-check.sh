@@ -492,15 +492,17 @@ info "Checking every URL emitted by Swaapin sitemaps..."
 
 cats_xml=$(inventory_xml categories) || exit 1
 locations_xml=$(inventory_xml locations) || exit 1
+brands_xml=$(inventory_xml brands) || exit 1
+shops_xml=$(inventory_xml shops) || exit 1
 [[ "$cats_xml" == *"<loc>"* && "$locations_xml" == *"<loc>"* ]] || exit 1
 mapfile -t sitemap_urls < <(
     {
         printf '%s\n' "$locations_xml"
         printf '%s\n' "$cats_xml"
-        curl -sS "$BASE/sitemap-brands.xml"
+        printf '%s\n' "$brands_xml"
         curl -sS "$BASE/sitemap-swap.xml"
         curl -sS "$BASE/sitemap-ads.xml"
-        curl -sS "$BASE/sitemap-shops.xml"
+        printf '%s\n' "$shops_xml"
         curl -sS "$BASE/sitemap-pages.xml"
     } |
     grep -oP '(?<=<loc>).*?(?=</loc>)' |

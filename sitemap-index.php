@@ -41,7 +41,11 @@ if ($total > SWAAPIN_SITEMAP_ADS_CHUNK) {
     $children[] = ['/sitemap-ads.xml', $listLast];
 }
 
-$children[] = ['/sitemap-shops.xml', $storeLast];
+// سایت‌مپ فروشگاه‌ها فقط وقتی معرفی می‌شود که حداقل یک URL واجد شرایط داشته باشد
+// (حداقل SWAAPIN_MIN_LISTINGS_FOR_INDEX آگهی فعال یا «ایندکس‌شده از تاریخ»).
+if (swaapin_sitemap_shop_paths() !== []) {
+    $children[] = ['/sitemap-shops.xml', $storeLast];
+}
 $children[] = ['/sitemap-pages.xml', $pageLast];
 
 swaapin_sitemap_open('sitemapindex');

@@ -339,3 +339,58 @@ function swaapin_sitemap_category_scopes(array $cats): array
     }
     return $scopes;
 }
+
+/** Share the same eligibility check between the index and the shop sitemap. */
+function swaapin_sitemap_shop_paths(): array
+{
+    $indexed = swaapin_sitemap_indexed_paths();
+    $paths = [];
+    $minIndex = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
+
+    $where = ['is_active = 1'];
+    if (db_has_column('users', 'seller_type')) {
+        $where[] = '(seller_type = "store" OR (store_name IS NOT NULL AND store_name != ""))';
+    } else {
+        $where[] = '(store_name IS NOT NULL AND store_name != "")';
+    }
+    $where[] = 'store_slug IS NOT NULL AND store_slug != ""';
+    $where[] = store_not_blocked_sql('store_slug');
+
+    try {
+        $rows = DB::fetchAll('SELECT id, store_slug FROM users WHERE ' . implode(' AND ', $where));
+    } catch (Throwable $e) {
+        if (swaapin_sitemap_preview()) { throw $e; }
+        swapin_debug_log('sitemap_shops_skip', ['msg' => $e->getMessage()]);
+        $rows = [];
+    }
+
+    // شمارش آگهی‌های «واقعی» هر فروشنده با یک کوئری تجمیعی بدون تکرار (قانون A11).
+    $countByUser = [];
+    try {
+        $key = swaapin_real_listing_dedup_key_sql('l');
+        $countRows = DB::fetchAll(
+            "SELECT l.user_id AS uid, COUNT(DISTINCT {$key}) AS n FROM listings l WHERE " . swaapin_real_listing_sql('l')
+            . ' AND l.user_id IS NOT NULL GROUP BY l.user_id'
+        );
+        foreach ($countRows as $r) {
+            $countByUser[(int) $r['uid']] = (int) $r['n'];
+        }
+    } catch (Throwable $e) {
+        if (swaapin_sitemap_preview()) { throw $e; }
+        swapin_debug_log('sitemap_shops_counts_skip', ['msg' => $e->getMessage()]);
+    }
+
+    foreach ($rows as $r) {
+        $slug = normalize_shop_slug((string) ($r['store_slug'] ?? ''));
+        if ($slug === '' || store_is_blocked_slug($slug)) {
+            continue;
+        }
+        $path  = '/shop/' . $slug;
+        $count = $countByUser[(int) ($r['id'] ?? 0)] ?? 0;
+        if (!swaapin_sitemap_has_inventory($count, $minIndex, isset($indexed[$path]), false)) {
+            continue;
+        }
+        $paths[$path] = '/shop/' . rawurlencode($slug);
+    }
+    return $paths;
+}
