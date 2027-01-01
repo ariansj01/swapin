@@ -199,7 +199,7 @@ render_user_panel_open($user, 'trades');
 .mt-member__badges { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
 .mt-badge { font-size:11px; padding:2px 8px; border-radius:999px; font-weight:700; }
 .mt-badge--ok { background:rgba(20,160,90,.12); color:#128a4d; }
-.mt-badge--wait { background:rgba(255,102,0,.12); color:#c25200; }
+.mt-badge--wait { background:rgba(255,102,0,.12); color:var(--warning-ink); }
 .mt-btn { display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; border-radius:12px; padding:10px 16px; font-weight:700; font-size:13px; }
 .mt-btn--primary { background:#071A33; color:#fff; }
 .mt-btn--gold { background:#FFC928; color:#071A33; }
@@ -237,7 +237,7 @@ render_user_panel_open($user, 'trades');
 .mt-alert { border-radius:12px; padding:12px 14px; font-size:13px; margin-bottom:14px; font-weight:600; }
 .mt-alert--success { background:rgba(20,160,90,.10); color:#128a4d; }
 .mt-alert--danger  { background:rgba(200,40,40,.10); color:#c0392b; }
-.mt-alert--warning { background:rgba(255,102,0,.12); color:#c25200; }
+.mt-alert--warning { background:rgba(255,102,0,.12); color:var(--warning-ink); }
 @media (max-width: 767px){
   .mt-room { padding: 12px; }
   .mt-track__flow { font-size:13px; }

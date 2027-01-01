@@ -85,14 +85,20 @@ hit = """el => {
  return r.width>=24 && r.height>=24 && [[.5,.5],[.25,.5],[.75,.5],[.5,.25],[.5,.75]]
     .every(([x,y])=>el.contains(document.elementFromPoint(r.left+x*r.width,r.top+y*r.height)));
 }"""
-contrast = """el => {
+contrast = r"""el => {
  function lum(rgb) {
-   const c=rgb.match(/[\\d.]+/g).map(Number);
+   const c=rgb.match(/[\d.]+/g).map(Number);
    if (c.length!==3) throw Error('Expected solid pair: '+rgb);
    return c.map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
        .reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
  }
- const s=getComputedStyle(el), x=lum(s.color), y=lum(s.backgroundColor);
+ const s=getComputedStyle(el);
+ let bg=s.backgroundColor;
+ if (el.closest('[data-white-surface]')) {
+    const [r,g,b,a=1]=bg.match(/[\d.]+/g).map(Number);
+    bg=[r,g,b].map(n => n*a+255*(1-a)).join(' ');
+ }
+ const x=lum(s.color), y=lum(bg);
  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
 }"""
 fits = """() => document.documentElement.scrollWidth <= innerWidth+1 &&
@@ -293,5 +299,25 @@ with sync_playwright() as pw:
         p.set_content("".join(tag + ("</select>" if tag.startswith("<select") else "") for tag in tags))
         assert p.get_by_role("combobox", name=re.compile(r"\S")).count() >= count, template
     print("PASS profile, needs, map, store and trade control names")
+    # Check rendered text tokens on the light surfaces used in forms and offer steps.
+    extra_styles = "".join(source("src/css/" + sheet + ".css") for sheet in (
+        "clubs-create", "clubs-club", "clubs-page", "exchange-flow", "listing-wizard"))
+    p.set_viewport_size({"width": 1440, "height": 900})
+    p.set_content('<!doctype html><html lang="fa" dir="rtl"><style>' + styles + extra_styles + """</style><body data-white-surface>
+      <span class="lv-chip lv-chip--gold">معاوضه</span>
+      <div class="listing-mode-option__copy"><small>راهنمای نوع آگهی</small></div>
+      <div class="club-field"><div class="form-hint">توضیحات</div></div>
+      <span class="club-privacy__desc">دسترسی</span><span class="clubp-chat__on">آنلاین</span>
+      <span class="clubs-rail__meta">زمان</span>
+      <div class="ex-step is-active"><div class="ex-step__circle">۱</div>
+      <div class="ex-step__label">تأیید</div></div>
+      <a class="ex-btn ex-btn--swap">معاوضه</a>""")
+    for selector in (".lv-chip--gold", "small", ".form-hint", ".club-privacy__desc",
+                     ".clubp-chat__on", ".clubs-rail__meta", ".ex-step__label",
+                     ".ex-step__circle", ".ex-btn--swap"):
+        field = p.locator(selector)
+        ratio = field.evaluate(contrast)
+        assert ratio >= 4.5, (selector, ratio)
+    print("PASS text ink on store, club, wizard and listing surfaces")
     b.close()
     print("PASS safe area, responsive reset, contrast and seven negative controls")

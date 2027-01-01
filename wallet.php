@@ -130,7 +130,7 @@ render_user_panel_open($user, 'wallet');
       <div class="card">
         <div class="card-body" style="text-align:center;padding:var(--sp-5)">
           <i class="bi bi-arrow-down-circle" style="font-size:1.5rem;color:var(--success);margin-bottom:var(--sp-2);display:block"></i>
-          <div style="font-size:1.25rem;font-weight:800;color:var(--success)"><?= persian_digits(number_format($totalEarned, 0)) ?></div>
+          <div style="font-size:1.25rem;font-weight:800;color:var(--success-ink)"><?= persian_digits(number_format($totalEarned, 0)) ?></div>
           <div class="fs-sm" style="color:var(--text-muted)">کل دریافتی</div>
         </div>
       </div>

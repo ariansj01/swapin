@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlparse
-from candidate_assets import serve_candidate_asset
+from candidate_assets import live_document, serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -46,9 +46,9 @@ with sync_playwright() as pw:
                     requests.append(path)
                 return r.fulfill(status=200, body='POST intercepted in isolated browser', content_type='text/plain')
             if parsed.netloc != 'swaapin.ir': return r.abort()
-            if path == '/':
+            if path == '/' and r.request.is_navigation_request():
                 if path not in shells:
-                    response = r.fetch(timeout=30000, max_redirects=0)
+                    response = live_document(r)
                     assert response.status == 200
                     shells[path] = response.text()
                 html = shells[path].replace('</head>', '<link rel="stylesheet" href="/src/css/dashboard.css"></head>')

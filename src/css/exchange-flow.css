@@ -213,13 +213,13 @@
 .ex-step.is-active .ex-step__circle {
   background: #fff;
   border-color: var(--ex-gold);
-  color: var(--ex-gold-dark);
+  color: var(--price-ink);
   box-shadow: 0 0 0 4px rgba(245, 184, 0, 0.15);
   transform: scale(1.05);
 }
 
 .ex-step.is-active .ex-step__label {
-  color: var(--ex-gold-dark);
+  color: var(--price-ink);
   font-weight: 700;
 }
 
@@ -752,7 +752,7 @@
 
 .ex-btn--swap {
   background: #fff;
-  color: var(--ex-gold-dark);
+  color: var(--price-ink);
   border-color: var(--ex-gold);
 }
 

@@ -166,7 +166,7 @@ render_navbar($user);
                 <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">کالا تا قبل از پرداخت آخرین قسط به امانت سواَپین است.</p>
               </div>
               <div style="padding:var(--sp-4);background:var(--bg);border-radius:14px;border:1px solid var(--border)">
-                <div style="font-weight:700;margin-bottom:6px;color:var(--accent-dark)"><i class="bi bi-piggy-bank"></i> بدون سود اضافی</div>
+                <div style="font-weight:700;margin-bottom:6px;color:var(--price-ink)"><i class="bi bi-piggy-bank"></i> بدون سود اضافی</div>
                 <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">فقط کمیسیون پلتفرم طبق دسته‌بندی کالا دریافت می‌شود.</p>
               </div>
             </div>

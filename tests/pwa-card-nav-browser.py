@@ -4,7 +4,7 @@ import json
 import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
-from candidate_assets import serve_candidate_asset
+from candidate_assets import live_document, serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -85,7 +85,7 @@ with sync_playwright() as pw:
                 # Keep the live HTML check per user-agent, not per screenshot size.
                 key = (mobile, path)
                 if key not in public_pages:
-                    doc = r.fetch(timeout=30000, max_redirects=0)
+                    doc = live_document(r)
                     assert doc.status == 200, (path, doc.status)
                     public_pages[key] = doc.body()
                 return r.fulfill(status=200, body=public_pages[key], content_type='text/html; charset=utf-8')

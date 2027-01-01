@@ -412,7 +412,7 @@ if ($category) {
         left: 50%;
         transform: translateX(-50%);
         z-index: 1000;
-        background: #e91e63;
+        background: var(--danger-ink);
         color: #fff;
         border: none;
         padding: 12px 25px;
@@ -660,7 +660,7 @@ if ($category) {
             margin-top: 4px;
             font-size: 0.72rem;
             font-weight: 600;
-            color: var(--accent);
+            color: var(--price-ink);
         }
 
         .map-view-listings-content {

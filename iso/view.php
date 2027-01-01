@@ -134,7 +134,7 @@ render_navbar($user);
         <?php endif; ?>
         <div style="display:flex;gap:var(--sp-4);margin-top:var(--sp-3);flex-wrap:wrap">
           <div><span style="font-weight:700;font-size:1.1rem;color:var(--primary)"><?= fmt_num(count($matches)) ?></span><span class="fs-sm" style="color:var(--text-muted);margin-inline-start:6px">پیشنهاد پیدا شده</span></div>
-          <div><span style="font-weight:700;font-size:1.1rem;color:var(--accent)"><?= fmt_num(count($excellent) + count($good)) ?></span><span class="fs-sm" style="color:var(--text-muted);margin-inline-start:6px">پیشنهاد خوب و عالی</span></div>
+          <div><span style="font-weight:700;font-size:1.1rem;color:var(--price-ink)"><?= fmt_num(count($excellent) + count($good)) ?></span><span class="fs-sm" style="color:var(--text-muted);margin-inline-start:6px">پیشنهاد خوب و عالی</span></div>
         </div>
       </div>
     </div>

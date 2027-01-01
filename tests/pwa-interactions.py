@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 from urllib.parse import urlparse
-from candidate_assets import serve_candidate_asset
+from candidate_assets import live_document, serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 CSS = Path('src/css/main.css').read_text(encoding='utf-8')
@@ -39,7 +39,7 @@ with sync_playwright() as pw:
             if request.request.is_navigation_request() and parsed.netloc == 'swaapin.ir' and parsed.path in ('/', '/iran'):
                 path = parsed.path
                 if path not in public_pages:
-                    response = request.fetch(timeout=30000)
+                    response = live_document(request)
                     assert response.status == 200, (path, response.status)
                     public_pages[path] = response.text()
                 html = public_pages[path]

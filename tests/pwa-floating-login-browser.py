@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlparse
-from candidate_assets import serve_candidate_asset
+from candidate_assets import live_document, serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -163,7 +163,7 @@ with sync_playwright() as pw:
             if r.request.is_navigation_request() and urlparse(url).netloc == 'swaapin.ir' and path in ('/', '/auth/login'):
                 key = (path, urlparse(url).query)
                 if key not in pages:
-                    response = r.fetch(timeout=30000)
+                    response = live_document(r, max_redirects=20)
                     assert response.status == 200, (key, response.status)
                     html = response.text()
                     if path == '/auth/login':
