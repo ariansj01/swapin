@@ -2196,6 +2196,8 @@ function initAiMatch() {
 function initPwaFloatingLayout() {
   const root = document.documentElement;
   const nav = document.querySelector('.mobile-bottom-nav');
+  const fab = nav?.querySelector('.mobile-bottom-nav__fab');
+  const actions = document.querySelector('.lv-mobile .lv-bottom-bar');
   const chat = document.getElementById('support-chat');
   let observedPrompt = null;
   let queued = false;
@@ -2223,7 +2225,12 @@ function initPwaFloatingLayout() {
     const chatOpen = !!(chat && !chat.hidden);
     const navRect = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
     // فاصلهٔ کف ویوپورت تا بالای نوار (شامل شکاف شناور پایین) تا محتوا/دکمه‌های شناور زیر نوار نروند.
-    const navHeight = !keyboardOpen && navRect ? Math.ceil(window.innerHeight - navRect.top) : 0;
+    // The central action protrudes above the nav and is itself a hit target.
+    const top = navRect && fab?.getClientRects().length
+      ? Math.min(navRect.top, fab.getBoundingClientRect().top) : navRect?.top;
+    const navHeight = !keyboardOpen && navRect ? Math.ceil(window.innerHeight - top) : 0;
+    const actionHeight = actions ? Math.ceil(actions.getBoundingClientRect().height) : 0;
+    setVar('--pwa-action-height', actionHeight + 'px');
     const prompt = keyboardOpen || chatOpen ? null : install || (notify && !notify.hidden ? notify : null);
     if (resizeObserver && observedPrompt !== prompt) {
       if (observedPrompt) resizeObserver.unobserve(observedPrompt);
@@ -2247,15 +2254,17 @@ function initPwaFloatingLayout() {
     requestAnimationFrame(() => { queued = false; update(); });
   }
 
-  if (nav && resizeObserver) resizeObserver.observe(nav);
+  for (const element of [nav, fab, actions]) {
+    if (element) resizeObserver?.observe(element);
+  }
   const observer = new MutationObserver((records) => {
-    if (records.some((record) => record.type === 'attributes' ||
+    if (records.some((record) => (record.type === 'attributes' &&
+      (record.target === chat || record.target.matches('.pwa-install-banner, .pwa-notify-hint'))) ||
       Array.from(record.addedNodes).concat(Array.from(record.removedNodes))
       .some((node) => node.nodeType === 1 && (node.matches?.('.pwa-install-banner, .pwa-notify-hint') ||
         node.querySelector?.('.pwa-install-banner, .pwa-notify-hint'))))) schedule();
   });
-  observer.observe(document.body, { childList: true, subtree: true });
-  if (chat) observer.observe(chat, { attributes: true, attributeFilter: ['hidden'] });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('resize', schedule);
   window.visualViewport?.addEventListener('resize', schedule);
   window.visualViewport?.addEventListener('scroll', schedule);

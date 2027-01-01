@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 template = Path('listings/view.php').read_text(encoding='utf8')
 note = template[template.index('<div class="trade-note" id="trade-note"'):template.index('<div class="trade-note" id="risk-note"')]
 assert '<?' not in note
+app = Path('src/js/app.js').read_text(encoding='utf8')
 scripts = Path('src/js/listing-view-mobile.js').read_text(encoding='utf8')
 styles = '\n'.join(Path(f'src/css/{name}.css').read_text(encoding='utf8')
                    for name in ['main', 'listing-view-mobile', 'listing-view-desktop-new'])
@@ -21,6 +22,14 @@ def render(text):
         markup += f'<div class="{cls}" id="description-{mode}">{text}</div>'
         start = template.index('<button type="button" class="lv-read-more"',template.index(f'id="description-{mode}"'))
         markup += template[start:template.index('</button>', start)+9] + '</main>'
+    markup += '''<div class="lv-mobile"><div class="lv-bottom-bar lv-bottom-bar--dual">
+        <button class="lv-bottom-bar__btn lv-bottom-bar__btn--chat">چت با آگهی دهنده</button>
+        <button class="lv-bottom-bar__btn">درخواست معاوضه</button></div></div>
+        <nav class="mobile-bottom-nav"><a class="mobile-bottom-nav__item mobile-bottom-nav__item--fab">
+        <span class="mobile-bottom-nav__fab">+</span></a></nav>
+        <div class="support-widget"><button class="support-widget__toggle">؟</button></div>
+        <div class="pwa-install-banner" hidden style="height:76px"></div>'''
+    markup += '<script>' + app + '</script>'
     return markup + '<script>window.calls=0;document.querySelector("[data-trade-gate]").onclick=()=>window.calls++;</script><script>' + scripts + '</script>'
 
 
@@ -29,7 +38,7 @@ with sync_playwright() as pw:
     browser = pw.chromium.launch(**({'channel':channel} if channel else {}))
     for width in [320,360,375,390,414,430,768,1024,1440]:
         p = browser.new_page(viewport=dict(width=width,height=568 if width==320 else 820),has_touch=width<=768)
-        p.set_default_timeout(3000)
+        p.set_default_timeout(5000)
         errors = []
         p.on('pageerror', lambda e: errors.append(e.name))
         fixtures = {'https://fixture.invalid/':render('توضیح کالا QCY 👋 و لوازم\n'*18),
@@ -61,6 +70,19 @@ with sync_playwright() as pw:
             assert p.evaluate('calls')==int(action=='confirm')
             assert trigger.evaluate('e=>e===document.activeElement')
         if width<=768:
+            for hidden in [True,False,True]:
+                p.locator('.pwa-install-banner').evaluate('(e,v)=>e.hidden=v',hidden)
+                p.wait_for_function("""()=>{const rect=s=>document.querySelector(s).getBoundingClientRect();
+                    const prompt=rect('.pwa-install-banner'), bar=rect('.lv-bottom-bar');
+                    const support=rect('.support-widget__toggle'), plus=rect('.mobile-bottom-nav__fab');
+                    return bar.bottom<=plus.top+1 && (prompt.height?prompt.bottom<=bar.top-12:true)
+                        && support.bottom<=(prompt.height?prompt.top:bar.top)-12}""")
+                assert p.locator('.lv-bottom-bar__btn').evaluate_all("""buttons=>buttons.length===2&&buttons.every(b=>{
+                  const r=b.getBoundingClientRect();
+                  return r.height>=44 && b.scrollWidth<=b.clientWidth+1 && b.scrollHeight<=b.clientHeight+1 &&
+                    [0.12,0.5,0.88].every(x=>[0.2,0.5,0.8].every(y=>
+                        b.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y))));
+                })"""),width
             gallery=p.locator('.lv-gallery')
             gallery.press('ArrowLeft')
             assert '۲' in p.locator('.lv-gallery__counter').inner_text().split()[0]

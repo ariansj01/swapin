@@ -116,6 +116,8 @@
   --pwa-nav-height: 0px;
   --pwa-float-gap: 14px;
   --pwa-prompt-offset: 0px;
+  --pwa-action-height: 0px;
+  --pwa-stack-height: calc(var(--pwa-nav-height) + var(--pwa-action-height));
   --pwa-keyboard-height: 0px;
   --pwa-visible-height: 100dvh;
 }
@@ -6936,10 +6938,10 @@ html body .categories-dropdown {
 }
 @media (max-width: 991px) {
   .support-widget {
-    bottom: calc(var(--pwa-nav-height) + var(--pwa-keyboard-height) + var(--pwa-float-gap) + var(--pwa-prompt-offset));
+    bottom: calc(var(--pwa-stack-height) + var(--pwa-keyboard-height) + var(--pwa-float-gap) + var(--pwa-prompt-offset));
   }
   .support-chat {
-    max-height: calc(var(--pwa-visible-height) - var(--pwa-nav-height) - var(--pwa-float-gap) * 2 - 68px);
+    max-height: calc(var(--pwa-visible-height) - var(--pwa-stack-height) - var(--pwa-float-gap) * 2 - 68px);
   }
   .support-chat__body { min-height: 0; max-height: none; }
 }
@@ -7441,7 +7443,7 @@ html body .categories-dropdown {
 @media (max-width: 991px) {
   .pwa-install-banner,
   .pwa-notify-hint {
-    bottom: calc(var(--pwa-nav-height) + var(--pwa-float-gap));
+    bottom: calc(var(--pwa-stack-height) + var(--pwa-float-gap));
     max-height: min(32dvh, 180px);
     overflow-y: auto;
   }
