@@ -196,8 +196,8 @@ render_user_panel_open($user, 'settings');
                   <?= csrf_field() ?>
                   <input type="hidden" name="action" value="send_otp">
                   <div class="form-group">
-                    <label class="form-label">شماره تلفن <span class="required">*</span></label>
-                    <input type="tel" name="phone" class="form-control <?= isset($errors['phone']) ? 'is-invalid' : '' ?>"
+                    <label for="profile-phone" class="form-label">شماره تلفن <span class="required">*</span></label>
+                    <input type="tel" id="profile-phone" name="phone" class="form-control <?= isset($errors['phone']) ? 'is-invalid' : '' ?>"
                            value="<?= h($_SESSION['otp_phone_raw'] ?? '') ?>" placeholder="مثال: 09123456789" autocomplete="tel" required>
                     <?php if (isset($errors['phone'])): ?><div class="invalid-feedback"><?= h($errors['phone']) ?></div><?php endif; ?>
                   </div>
@@ -208,8 +208,8 @@ render_user_panel_open($user, 'settings');
                   <?= csrf_field() ?>
                   <input type="hidden" name="action" value="verify_otp">
                   <div class="form-group">
-                    <label class="form-label">کد تأیید <span class="required">*</span></label>
-                    <input type="text" name="otp" class="form-control <?= isset($errors['otp']) ? 'is-invalid' : '' ?>"
+                    <label for="profile-otp" class="form-label">کد تأیید <span class="required">*</span></label>
+                    <input type="text" id="profile-otp" name="otp" class="form-control <?= isset($errors['otp']) ? 'is-invalid' : '' ?>"
                            placeholder="کد ۶ رقمی" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required>
                     <?php if (isset($errors['otp'])): ?><div class="invalid-feedback"><?= h($errors['otp']) ?></div><?php endif; ?>
                   </div>
@@ -232,8 +232,8 @@ render_user_panel_open($user, 'settings');
             <?php if ($safeRedirectUrl !== ''): ?><input type="hidden" name="redirect" value="<?= h($redirectTo) ?>"><?php endif; ?>
             <div class="settings-row-2">
               <div class="form-group">
-                <label class="form-label">نام کامل</label>
-                <input type="text" name="name" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
+                <label for="profile-name" class="form-label">نام کامل</label>
+                <input type="text" id="profile-name" name="name" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
                        value="<?= h($user['name']) ?>" required>
                 <?php if (isset($errors['name'])): ?><div class="invalid-feedback"><?= h($errors['name']) ?></div><?php endif; ?>
               </div>
@@ -284,22 +284,22 @@ render_user_panel_open($user, 'settings');
             <h4 class="settings-kyc-section-title">سطح ۱ — اطلاعات هویتی</h4>
             <div class="settings-kyc-grid">
               <div class="form-group">
-                <label class="form-label">نام و نام خانوادگی <span class="required">*</span></label>
-                <input type="text" name="name" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
+                <label for="profile-legal-name" class="form-label">نام و نام خانوادگی <span class="required">*</span></label>
+                <input type="text" id="profile-legal-name" name="name" class="form-control <?= isset($errors['name']) ? 'is-invalid' : '' ?>"
                        value="<?= h($user['name'] ?? '') ?>" required>
                 <?php if (isset($errors['name'])): ?><div class="invalid-feedback"><?= h($errors['name']) ?></div><?php endif; ?>
               </div>
 
               <div class="form-group">
-                <label class="form-label">کد ملی <span class="required">*</span></label>
-                <input type="text" name="national_id" class="form-control <?= isset($errors['national_id']) ? 'is-invalid' : '' ?>"
+                <label for="profile-national-id" class="form-label">کد ملی <span class="required">*</span></label>
+                <input type="text" id="profile-national-id" name="national_id" class="form-control <?= isset($errors['national_id']) ? 'is-invalid' : '' ?>"
                        value="<?= h($user['national_id'] ?? '') ?>" maxlength="10" pattern="\d{10}" placeholder="0123456789">
                 <?php if (isset($errors['national_id'])): ?><div class="invalid-feedback"><?= h($errors['national_id']) ?></div><?php endif; ?>
               </div>
 
               <div class="form-group">
-                <label class="form-label">تاریخ تولد (شمسی) <span class="required">*</span></label>
-                <input type="text" name="birth_date" class="form-control jalali-date-input <?= isset($errors['birth_date']) ? 'is-invalid' : '' ?>"
+                <label for="profile-birth-date" class="form-label">تاریخ تولد (شمسی) <span class="required">*</span></label>
+                <input type="text" id="profile-birth-date" name="birth_date" class="form-control jalali-date-input <?= isset($errors['birth_date']) ? 'is-invalid' : '' ?>"
                        value="<?= h($birthDateJalali) ?>" data-jdp data-jdp-only-date placeholder="۱۳۷۰/۰۱/۰۱" autocomplete="off">
                 <?php if (isset($errors['birth_date'])): ?><div class="invalid-feedback"><?= h($errors['birth_date']) ?></div><?php endif; ?>
               </div>
@@ -308,14 +308,14 @@ render_user_panel_open($user, 'settings');
             <h4 class="settings-kyc-section-title">اطلاعات فروش و تسویه</h4>
             <div class="settings-kyc-grid">
               <div class="form-group">
-                <label class="form-label">حساب بانکی / شبا <span class="required">*</span></label>
-                <input type="text" name="bank_account" class="form-control <?= isset($errors['bank_account']) ? 'is-invalid' : '' ?>"
+                <label for="profile-bank-account" class="form-label">حساب بانکی / شبا <span class="required">*</span></label>
+                <input type="text" id="profile-bank-account" name="bank_account" class="form-control <?= isset($errors['bank_account']) ? 'is-invalid' : '' ?>"
                        value="<?= h($user['bank_account'] ?? '') ?>" placeholder="IR120000000000000000000000">
                 <?php if (isset($errors['bank_account'])): ?><div class="invalid-feedback"><?= h($errors['bank_account']) ?></div><?php endif; ?>
               </div>
 
               <div class="form-group">
-                <label class="form-label">نوع فروشنده</label>
+                <label for="seller-type" class="form-label">نوع فروشنده</label>
                 <select name="seller_type" class="form-control" id="seller-type">
                   <option value="personal" <?= ($user['seller_type'] ?? 'personal') === 'personal' ? 'selected' : '' ?>>شخصی</option>
                   <option value="store" <?= ($user['seller_type'] ?? '') === 'store' ? 'selected' : '' ?>>فروشگاه / کسب‌وکار</option>
@@ -323,8 +323,8 @@ render_user_panel_open($user, 'settings');
               </div>
 
               <div class="form-group" id="store-name-group" style="<?= ($user['seller_type'] ?? '') === 'store' ? '' : 'display:none' ?>">
-                <label class="form-label">نام فروشگاه</label>
-                <input type="text" name="store_name" class="form-control" value="<?= h($user['store_name'] ?? '') ?>">
+                <label for="profile-store-name" class="form-label">نام فروشگاه</label>
+                <input type="text" id="profile-store-name" name="store_name" class="form-control" value="<?= h($user['store_name'] ?? '') ?>">
               </div>
             </div>
 
@@ -339,7 +339,7 @@ render_user_panel_open($user, 'settings');
             </div>
 
             <div class="form-group" style="width:100%">
-              <label class="form-label">تصویر مدرک انتخاب‌شده</label>
+              <label for="profile-kyc-document" class="form-label">تصویر مدرک انتخاب‌شده</label>
               <?php if (!empty($user['id_card_image'])): ?>
               <div class="mb-2">
                 <img src="<?= private_media_url((int) $user['id']) ?>" alt="کارت ملی" style="max-height:80px;border-radius:var(--radius-sm);border:1px solid var(--border)">
@@ -349,7 +349,7 @@ render_user_panel_open($user, 'settings');
                 <img src="<?= private_media_url((int) $user['id'], 'birth_cert') ?>" alt="شناسنامه" style="max-height:80px;border-radius:var(--radius-sm);border:1px solid var(--border)">
               </div>
               <?php endif; ?>
-              <input type="file" name="kyc_document" class="form-control" accept="image/*">
+              <input type="file" id="profile-kyc-document" name="kyc_document" class="form-control" accept="image/*">
             </div>
 
             <?php $kycLegacy = $user['kyc_status'] ?? 'none'; ?>

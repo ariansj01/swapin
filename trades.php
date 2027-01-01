@@ -648,8 +648,8 @@ render_navbar($user);
             <input type="hidden" name="user_rating" id="user_rating" value="0">
           </div>
           <div class="form-group">
-            <label class="form-label">نظر (اختیاری)</label>
-            <textarea class="form-control" name="comment" rows="3"></textarea>
+            <label for="review-comment" class="form-label">نظر (اختیاری)</label>
+            <textarea class="form-control" id="review-comment" name="comment" rows="3"></textarea>
           </div>
         </div>
         <div class="modal-footer">

@@ -738,8 +738,8 @@ if ($category) {
         <?php endif; ?>
 
         <div class="map-view-sidebar-section">
-            <div class="map-view-sidebar-title">محله</div>
-            <select class="form-control bg-white text-dark border-secondary fs-sm" 
+            <div id="neighborhood-label" class="map-view-sidebar-title">محله</div>
+            <select aria-labelledby="neighborhood-label" class="form-control bg-white text-dark border-secondary fs-sm"
                     onchange="location.href='?'+new URLSearchParams({...Object.fromEntries(new URLSearchParams(location.search)), neighborhood: this.value, page: 1}).toString()">
                 <option value="">انتخاب محله</option>
                 <?php foreach (iran_city_neighborhood_names($city) as $n): ?>

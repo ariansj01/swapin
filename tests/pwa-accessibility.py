@@ -263,5 +263,35 @@ with sync_playwright() as pw:
         p.locator("label", has_text=name).click()
         assert field.evaluate("e => e === document.activeElement")
     print("PASS store sign-in accessible names and label activation")
+    # Render the three store selects using the real helpers. No user or database access.
+    store = subprocess.check_output(["php", "-r", """
+        function h($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+        require 'includes/store.php';
+        echo render_provider_type_select('provider_type', 'normal_store', 'form-control', 'request-provider-type');
+        echo render_store_build_type_select('build_type', 'coded', 'form-control', 'request-build-type');
+        echo render_store_type_select('store_type', 'both');
+        if (str_contains(render_provider_type_select('provider_type'), ' id=')) exit(2);
+    """]).decode()
+    for template, prefix, minimum in [
+        ("iso/edit", "need-", 5), ("profile/edit", "profile-", 9),
+        ("store/request", "request-", 21), ("trades", "review-", 1)
+    ]:
+        html = re.sub(r"<\?.*?\?>", "", source(template + ".php"), flags=re.S)
+        # Keep form markup only, stripping scripts, actions and unrelated page content.
+        fields = re.findall(r"<label\b[^>]*>.*?</label>|<input\b[^>]*>|<(?:textarea|select)\b[^>]*>", html, re.S)
+        markup = "".join(tag + ("</select>" if tag.startswith("<select") else
+                               "</textarea>" if tag.startswith("<textarea") else "") for tag in fields)
+        p.set_content(markup + (store if template == "store/request" else ""))
+        labels = p.locator(f'label[for^="{prefix}"],label[for="seller-type"],label[for="store_type"]')
+        assert labels.count() >= minimum, template
+        assert labels.evaluate_all("""ls => ls.every(l => l.control && l.innerText.trim() &&
+            document.querySelectorAll('#' + CSS.escape(l.htmlFor)).length === 1)"""), template
+    for template, count in [("trades/view", 3), ("listings/map_view", 1)]:
+        html = re.sub(r"<\?.*?\?>", "", source(template + ".php"), flags=re.S)
+        tags = re.findall(r'<(?:div|h3) id="(?:room-[^"]+|neighborhood-label)"[^>]*>[^<]+</(?:div|h3)>'
+                          r'|<select aria-label(?:ledby)?="[^"]+"[^>]*>', html)
+        p.set_content("".join(tag + ("</select>" if tag.startswith("<select") else "") for tag in tags))
+        assert p.get_by_role("combobox", name=re.compile(r"\S")).count() >= count, template
+    print("PASS profile, needs, map, store and trade control names")
     b.close()
     print("PASS safe area, responsive reset, contrast and seven negative controls")

@@ -68,6 +68,7 @@ def metrics(page):
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **({'channel': os.environ['VISUAL_BROWSER_CHANNEL']} if os.environ.get('VISUAL_BROWSER_CHANNEL') else {}))
+    public_pages = {}
     for width in WIDTHS:
         mobile = width <= 768
         context = browser.new_context(viewport={'width': width, 'height': 375 if width == 667 else 844},
@@ -80,6 +81,14 @@ with sync_playwright() as pw:
         def route(r):
             if r.request.method != 'GET': return r.abort()
             path = urlparse(r.request.url).path
+            if r.request.is_navigation_request() and r.request.url in (BASE + '/', BASE + '/iran'):
+                # Keep the live HTML check per user-agent, not per screenshot size.
+                key = (mobile, path)
+                if key not in public_pages:
+                    doc = r.fetch(timeout=30000, max_redirects=0)
+                    assert doc.status == 200, (path, doc.status)
+                    public_pages[key] = doc.body()
+                return r.fulfill(status=200, body=public_pages[key], content_type='text/html; charset=utf-8')
             if path == '/src/css/listing-card.css': return r.fulfill(path='src/css/listing-card.css')
             if path == '/images/fixture.svg':
                 return r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="240" height="240" fill="#cad5e6"/></svg>',content_type='image/svg+xml')
