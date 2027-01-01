@@ -19,18 +19,29 @@ $base     = rtrim(APP_URL, '/');
 $indexed  = swaapin_sitemap_indexed_paths();
 $lastmod  = swaapin_sitemap_listing_lastmod();
 $cityCat  = swaapin_sitemap_city_category_counts();
+$usedCat  = swaapin_sitemap_city_category_used_counts();
 $allCities = array_keys($cityCat['city']);
 $minIndex = function_exists('swaapin_min_listings_for_index') ? swaapin_min_listings_for_index() : SWAAPIN_MIN_LISTINGS_FOR_INDEX;
 $newly    = [];
 
 try {
     $locs = DB::fetchAll('SELECT id, parent_id, level, name, slug FROM locations WHERE is_active = 1');
-    $cats = DB::fetchAll('SELECT id, slug FROM categories WHERE is_active = 1');
+    $cats = DB::fetchAll('SELECT id, slug, parent_id FROM categories WHERE is_active = 1');
 } catch (Throwable $e) {
     $locs = [];
     $cats = [];
 }
 $scopes = swaapin_sitemap_category_scopes($cats);
+
+// پیش‌محاسبهٔ دسته‌های «کالا» (نه خدمات/استخدام) برای لندینگ‌های /used — یک‌بار برای همهٔ مکان‌ها.
+$goodsCatIds = [];
+if (function_exists('swaapin_category_is_goods')) {
+    foreach ($cats as $c) {
+        if (swaapin_category_is_goods($c)) {
+            $goodsCatIds[(int) ($c['id'] ?? 0)] = true;
+        }
+    }
+}
 
 swaapin_sitemap_open();
 foreach ($locs as $loc) {
@@ -51,6 +62,30 @@ foreach ($locs as $loc) {
         }
         $path  = '/' . $locSlug . '/' . $catSlug;
         $count = swaapin_sitemap_sum_counts($cityCat, $cities, $scopes[$catId] ?? [$catId], $neighborhood);
+        // لندینگ «کارکرده» (سند — ساختار /{location}/{category}/used): فقط برای دسته‌های کالا
+        // (نه خدمات/استخدام) و در صورت واجد شرایط بودن طبق قواعد ایندکس (هم‌سو با seo_list_page_indexable).
+        // «نو» (/new) همیشه noindex است و هرگز وارد سایت‌مپ نمی‌شود.
+        if ($neighborhood === '' && isset($goodsCatIds[$catId])) {
+            $usedPath  = $path . '/used';
+            $usedCount = swaapin_sitemap_sum_counts($usedCat, $cities, $scopes[$catId] ?? [$catId]);
+            if (swaapin_sitemap_has_inventory($usedCount, $minIndex, isset($indexed[$usedPath]), false)) {
+                $usedBlocked = false;
+                if ((string) ($loc['level'] ?? '') === 'province' && !isset($indexed[$usedPath])
+                    && function_exists('swaapin_sitemap_province_city_counts')
+                    && function_exists('seo_province_duplicate_blocked')) {
+                    // مبنای تصمیم دقیقاً مانند صفحهٔ /used است: توزیع همهٔ آگهی‌های دسته در شهرهای استان
+                    // (صفحهٔ /used هم در محاسبهٔ seo_province_duplicate_blocked از همین توزیع استفاده می‌کند).
+                    $perCityUsed = swaapin_sitemap_province_city_counts($cityCat, $cities, $scopes[$catId] ?? [$catId]);
+                    $usedBlocked = seo_province_duplicate_blocked($perCityUsed);
+                }
+                if (!$usedBlocked) {
+                    swaapin_sitemap_url($base . $usedPath, '0.6', 'daily', $lastmod);
+                    if (!isset($indexed[$usedPath])) {
+                        $newly[] = $usedPath;
+                    }
+                }
+            }
+        }
         // مقصد تأییدشدهٔ نقشهٔ ۳۰۱ در سطح سراسری (‎/iran/{leaf}) مستقل از آستانه ایندکس‌پذیر است.
         $isLegacyDest = $locSlug === 'iran'
             && function_exists('swaapin_is_legacy_destination_slug')

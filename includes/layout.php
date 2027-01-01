@@ -353,6 +353,7 @@ function render_navbar(?array $user = null): void {
                 if ($navNodeVal !== '') { $navSearchAction .= '/' . rawurlencode($navNodeVal); }
             }
             if (clean((string) ($_GET['used'] ?? '')) === '1') { $navSearchAction .= '/used'; }
+            elseif (clean((string) ($_GET['new'] ?? '')) === '1') { $navSearchAction .= '/new'; }
         }
     }
 

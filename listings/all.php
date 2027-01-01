@@ -43,9 +43,12 @@ $pageRaw   = array_key_exists('page', $_GET) ? (is_scalar($_GET['page']) ? (stri
 $timeAgo   = in_array($_GET['time_ago'] ?? '', ['3h','12h','1d','3d','1w']) ? $_GET['time_ago'] : '';
 // دکمهٔ «فقط معاوضه» (کارت A16.2 — بند ۴): فیلتر پارامتری ?deal=swap برای لندینگ ثبت‌نشده
 $dealSwap  = (clean($_GET['deal'] ?? '') === 'swap');
-// لندینگ «کارکرده» (سند — ساختار /{location}/{category}/used): همهٔ آگهی‌های غیرنو.
+// لندینگ «کارکرده» (سند — ساختار /{location}/{category}/used): همهٔ وضعیت‌های کارکرده.
 // پرچم از روتر (category/index.php) ست می‌شود و آدرس تمیز مستقل (کانونیکال/ایندکس) دارد.
 $used      = (clean($_GET['used'] ?? '') === '1');
+// فیلتر «نو» (سند — ساختار /{location}/{category}/new): فقط آگهی‌های نو.
+// لندینگ مستقل سئو نیست: همیشه noindex,follow و بدون کانونیکال اختصاصی/سایت‌مپ.
+$newOnly   = !$used && (clean($_GET['new'] ?? '') === '1');
 // فیلتر «آگهی‌های ویژه» (دکمهٔ مشاهده همهٔ بخش ویژهٔ خانه): ?promo=featured
 $promoFilter = clean($_GET['promo'] ?? '');
 
@@ -254,9 +257,14 @@ if ($condition) {
     $whereClauses[] = 'l.condition = ?';
     $params[] = $condition;
 }
-// لندینگ «کارکرده»: همهٔ وضعیت‌های غیرنو (like_new/good/fair/poor) — سند بخش «همهٔ غیرنو»
+// لندینگ «کارکرده»: فقط وضعیت‌های کارکرده (like_new/good/fair/poor) — سند «وضعیت کالا».
+// وضعیت نامشخص (خالی/NULL) خودکار کارکرده حساب نمی‌شود و در این فهرست نیست.
 if ($used) {
-    $whereClauses[] = "l.condition <> 'new'";
+    $whereClauses[] = "l.condition IN ('like_new','good','fair','poor')";
+}
+// فیلتر «نو»: فقط آگهی‌های با وضعیت دقیقاً new.
+if ($newOnly) {
+    $whereClauses[] = "l.condition = 'new'";
 }
 // فیلتر قیمت روی «قیمت نمایشی» آگهی اعمال می‌شود: قیمت فروش (sell_price) در اولویت و در
 // غیر آن ارزش تخمینی (estimated_value) — همان منطقی که در کارت و صفحهٔ جزئیات نمایش داده می‌شود.
@@ -441,6 +449,48 @@ foreach ($catalogChain as $node) {
     $catChainCrumbs[] = ['name' => (string) $node['name'], 'url' => $catalogBaseUrl];
 }
 
+// ── فیلتر وضعیت کالا (سند): دو فیلتر «نو» و «کارکرده» — فقط برای دسته‌های کالا (نه خدمات) ──
+// مسیر پایهٔ وضعیت = /{location}/{category}[/{brand}[/{model}[/{trim}]]] (بدون /used و /new).
+// لندینگ /used فقط وقتی لینک داخلی می‌گیرد که طبق قواعد ایندکس واجد شرایط باشد؛ در غیر آن
+// لینک با rel=nofollow رندر می‌شود تا کراول‌پذیر نباشد (سند — وضعیت کالا).
+$statusBasePath       = '';
+$usedLandingUrl       = '';
+$newLandingUrl        = '';
+$usedLandingIndexable = false;
+if ($locRow && $category && !$swapInfo
+    && function_exists('swaapin_category_is_goods') && swaapin_category_is_goods($category)) {
+    $statusBasePath = rtrim($catalogBaseUrl, '/');
+    $usedLandingUrl = $statusBasePath . '/used';
+    $newLandingUrl  = $statusBasePath . '/new';
+    // فقط صفحهٔ بدون فیلترِ دیگر (نه /new) وضعیت ایندکس لندینگ /used را تعیین می‌کند تا
+    // ثبت «ایندکس‌شده» بر اساس شمارش ناقص (زیرمجموعهٔ فیلترشده) اشتباه نشود.
+    $statusFiltersClean = !($search || $cityFilter !== '' || $locMode === 'nearby' || $wantType || $condition
+        || $pmin > 0 || $pmax > 0 || $sort !== 'new' || $timeAgo !== '' || $dealSwap || $promoFilter !== '' || $newOnly);
+    if ($statusFiltersClean && function_exists('seo_list_page_indexable')) {
+        if ($used) {
+            $usedLandingIndexable = seo_list_page_indexable($usedLandingUrl, $realTotal);
+        } else {
+            // شمارش آگهی‌های کارکردهٔ همین دامنه (مکان × دسته × برند/مدل) برای تصمیم ایندکس/لینک.
+            // مبنای شمارش دقیقاً همان مبنای «موجودی واقعی» صفحه است ($whereClauses با شرط آگهی واقعی)
+            // تا تصمیم ایندکس/سایت‌مپ با چیزی که صفحه واقعاً نمایش می‌دهد یکی بماند.
+            $usedWhereClauses    = $whereClauses;
+            $usedWhereClauses[0] = swaapin_real_listing_sql('l');
+            $usedWhereClauses[]  = "l.condition IN ('like_new','good','fair','poor')";
+            try {
+                $usedCountRow = DB::fetch(
+                    'SELECT COUNT(DISTINCT ' . swaapin_real_listing_dedup_key_sql('l') . ') AS c
+                     FROM listings l JOIN categories c ON c.id = l.category_id WHERE ' . implode(' AND ', $usedWhereClauses),
+                    $params
+                );
+                $usedLandingCount = (int) ($usedCountRow['c'] ?? 0);
+            } catch (Throwable $e) {
+                $usedLandingCount = 0;
+            }
+            $usedLandingIndexable = seo_list_page_indexable($usedLandingUrl, $usedLandingCount);
+        }
+    }
+}
+
 // زنجیرهٔ نهاییِ بردکرامب: خانه › مکان › دسته‌ها › برند/مدل
 $breadcrumbItems = [['name' => 'خانه', 'url' => rtrim(APP_URL, '/') . '/']];
 if ($locRow && (string) ($locRow['level'] ?? '') !== 'country' && function_exists('swaapin_location_breadcrumb_trail')) {
@@ -459,6 +509,10 @@ foreach ($catChainCrumbs as $crumb) {
 // لندینگ «کارکرده»: افزودن قلم پایانی به بردکرامب (مقصد جاری، بدون لینک به خودش)
 if ($used) {
     $breadcrumbItems[] = ['name' => 'کارکرده', 'url' => null];
+}
+// فیلتر «نو»: قلم پایانی بردکرامب (فقط فیلتر نمایش، مقصد جاری و بدون لینک)
+if ($newOnly) {
+    $breadcrumbItems[] = ['name' => 'نو', 'url' => null];
 }
 
 // ── سئو: تایتل/H1/متا طبق شیت «قالب تایتل و H1» (کارت A15) ──
@@ -516,8 +570,10 @@ $title = '';
 $h1    = '';
 $desc  = '';
 $catSlugForTitle = $category ? (string) $category['slug'] : '';
-if ($used) {
-    // لندینگ «کارکرده» (ساختار /{location}/{category}/used): تایتل/H1 اختصاصی و ایندکس‌پذیر
+if ($used && $usedLandingIndexable) {
+    // لندینگ «کارکرده» واجد شرایط ایندکس (ساختار /{location}/{category}/used):
+    // تایتل/H1/متا/کانونیکال اختصاصی. لندینگ‌های /used فاقد شرایط، سئوی اختصاصی نمی‌گیرند
+    // (به تایتل/متای صفحهٔ پایهٔ دسته برمی‌گردند) و همیشه noindex می‌مانند.
     $usedSubject = trim(
         $catTitleName
         . ($brandNodeName !== '' ? ' ' . $brandNodeName : '')
@@ -654,9 +710,11 @@ if ($locRow) {
 } else {
     $baseCanonical = APP_URL . '/iran';
 }
-// فیلترهای پارامتری (sort/q/min_price/city/...) → noindex,follow و کانونیکال به صفحه بدون پارامتر
+// فیلترهای پارامتری (sort/q/min_price/city/...) → noindex,follow و کانونیکال به صفحه بدون پارامتر.
+// فیلتر «نو» (/new) همیشه فیلتر است: noindex,follow و کانونیکال به صفحهٔ پایه (صفحهٔ دسته).
 $hasOtherFilters = $search || $cityFilter !== '' || $locMode === 'nearby' || $wantType || $condition
-    || $pmin > 0 || $pmax > 0 || $sort !== 'new' || $timeAgo !== '' || $dealSwap || $promoFilter !== '';
+    || $pmin > 0 || $pmax > 0 || $sort !== 'new' || $timeAgo !== '' || $dealSwap || $promoFilter !== ''
+    || $newOnly;
 if (!$locRow && $category && !$hasOtherFilters && empty($catalogChain)) {
     $baseCanonical = category_url($category['slug']);
 }
@@ -670,6 +728,11 @@ if (!$hasOtherFilters && $page > 1) {
     // صفحه‌بندی Self-canonical: هر صفحه به خودش اشاره می‌کند، نه به صفحه اول
     $canonical = rtrim($baseCanonical, '/') . '?page=' . $page;
 }
+// لندینگ /used فاقد شرایط ایندکس: کانونیکال مستقل ندارد و به صفحهٔ پایهٔ دسته اشاره می‌کند
+// (همیشه noindex,follow؛ لینک داخلی کراول‌پذیر و ورود به سایت‌مپ هم ندارد).
+if ($used && !$usedLandingIndexable && $statusBasePath !== '') {
+    $canonical = $statusBasePath;
+}
 
 // مسیر تمیز جاری (بدون پارامتر) برای ساخت لینک‌های جستجو/فیلتر — طبق ساختار فاز ۲.
 // مکان و دسته از خودِ مسیر گرفته می‌شود؛ دیگر پارامتر ?city=/?cat= تولید نمی‌شود.
@@ -679,6 +742,7 @@ if ($locRow) {
     if ($category) { $cleanPath .= '/' . $category['slug']; }
     foreach ($catalogChain as $node) { $cleanPath .= '/' . $node['slug']; }
     if ($used) { $cleanPath .= '/used'; }
+    elseif ($newOnly) { $cleanPath .= '/new'; }
 } elseif ($category) {
     $cleanPath = category_url($category['slug']);
 }
@@ -772,7 +836,7 @@ render_navbar($user);
       <h1 class="all-listings-results__title">
         <?= h($h1 !== '' ? $h1 : $title) ?>
       </h1>
-      <span class="badge badge-primary"><?= fmt_num($total) ?> آگهی</span>
+      <!-- <span class="badge badge-primary"><?= fmt_num($total) ?> آگهی</span> -->
     </header>
     <div class="all-listings-map-toggle mb-4">
       <!-- Filter Button (Mobile & Tablet Only) — هم‌اندازهٔ دکمهٔ نقشه و سمت راست آن -->
@@ -862,7 +926,7 @@ render_navbar($user);
                 'price_max'     => $pmax > 0 ? $pmax : null,
                 'sort'          => $sort !== 'new' ? $sort : null,
                 'time_ago'      => $timeAgo,
-            ]);
+            ], $usedLandingIndexable);
         else:
             // حالت بدون دسته: جستجوهای مرتبط آماده
             $relatedKeywords = [
@@ -1019,6 +1083,18 @@ render_navbar($user);
           </div>
 
           <label class="fs-xs" for="condition">وضعیت کالا</label>
+          <?php if ($statusBasePath !== ''): ?>
+          <div class="mb-4" style="margin-top:10px;">
+            <div class="filter-chip-group">
+              <span class="filter-chip-group__label"><i class="bi bi-tag"></i> وضعیت کلی:</span>
+              <a href="<?= h($statusBasePath) ?>" class="filter-chip <?= (!$used && !$newOnly) ? 'is-active' : '' ?>">همه</a>
+              <?php // فیلتر «نو»: /new هیچ‌وقت لندینگ سئو نیست → بدون لینک داخلی کراول‌پذیر (nofollow) ?>
+              <a href="<?= h($newLandingUrl) ?>" class="filter-chip <?= $newOnly ? 'is-active' : '' ?>" rel="nofollow">نو</a>
+              <?php // لندینگ /used فقط در صورت واجد شرایط بودن لینک داخلی کراول‌پذیر می‌گیرد ?>
+              <a href="<?= h($usedLandingUrl) ?>" class="filter-chip <?= $used ? 'is-active' : '' ?>"<?= $usedLandingIndexable ? '' : ' rel="nofollow"' ?>>کارکرده</a>
+            </div>
+          </div>
+          <?php endif; ?>
           <select id="condition" name="condition" class="form-control">
             <option value="">همه</option>
             <?php foreach (['new','like_new','good','fair','poor'] as $c): ?>
@@ -1231,7 +1307,7 @@ render_navbar($user);
 
         $qs = $_GET;
 
-        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo, $used) {
+        $buildUrl = function($p) use ($qs, $categorySlugPath, $requestCanonicalPath, $hasOtherFilters, $locRow, $category, $catalogChain, $swapInfo, $used, $newOnly) {
             // پارامترهای فیلتر (مرتب‌سازی، جستجو، بازهٔ قیمت و ...) باید در همهٔ حالت‌های
             // صفحه‌بندی حفظ شوند؛ در غیر این صورت با رفتن به صفحهٔ ۲ مرتب‌سازی از دست می‌رفت.
             $keepKeys = ['q','want','want_category_id','condition','deal_type','price_min','price_max','sort','time_ago','deal','promo','loc','nearby_cities'];
@@ -1256,6 +1332,10 @@ render_navbar($user);
                 // لندینگ «کارکرده»: حفظ سگمنت /used در صفحه‌بندی
                 if ($used) {
                     $locBase .= '/used';
+                }
+                // فیلتر «نو»: حفظ سگمنت /new در صفحه‌بندی
+                if ($newOnly) {
+                    $locBase .= '/new';
                 }
                 return $locBase . '?' . http_build_query($extra);
             }

@@ -372,6 +372,34 @@ if (!function_exists('swaapin_category_slug_by_id')) {
     }
 }
 
+if (!function_exists('swaapin_category_is_goods')) {
+    /**
+     * آیا دستهٔ داده‌شده «کالا» است؟ (فیلتر وضعیت کالا: نو/کارکرده)
+     * دسته‌های خدمات و استخدام (و زیردرختشان) کالا نیستند و فیلتر نو/کارکرده نمی‌گیرند.
+     *
+     * @param array<string,mixed> $category ردیف دسته (حداقل slug و parent_id)
+     */
+    function swaapin_category_is_goods(array $category): bool {
+        $blocked = ['services', 'jobs'];
+        if (in_array((string) ($category['slug'] ?? ''), $blocked, true)) {
+            return false;
+        }
+        $parentId = (int) ($category['parent_id'] ?? 0);
+        $safety   = 10;
+        while ($parentId > 0 && $safety-- > 0) {
+            $row = DB::fetch('SELECT id, parent_id, slug FROM categories WHERE id = ? LIMIT 1', [$parentId]);
+            if (!$row) {
+                break;
+            }
+            if (in_array((string) $row['slug'], $blocked, true)) {
+                return false;
+            }
+            $parentId = (int) ($row['parent_id'] ?? 0);
+        }
+        return true;
+    }
+}
+
 if (!function_exists('category_detail_attrs_from_input')) {
     /**
      * استخراج و اعتبارسنجی فیلدهای جزئیات از ورودی فرم.

@@ -135,11 +135,19 @@ if ($_reqPath !== '') {
                 $_GET['loc_slug'] = $_firstSeg;
                 $_GET['cat']      = $catRow['slug'];
 
-                // لندینگ «کارکرده» (سند — همهٔ غیرنو): سگمنت پایانی /{location}/{category}[/…]/used
+                // فیلترهای وضعیت کالا: سگمنت پایانی /used (کارکرده) و /new (نو) — سند ساختار URL.
+                // این دو اسلاگ برای فیلتر وضعیت رزرو شده‌اند و هرگز به‌عنوان برند/مدل تفسیر نمی‌شوند.
+                // فقط برای دسته‌های کالا فعال‌اند (نه خدمات/استخدام)؛ در غیر آن‌ها ۴۰۴ می‌شوند.
                 $catalogSegs = array_slice($_segments, 2);
-                if (!empty($catalogSegs) && strtolower(rawurldecode((string) end($catalogSegs))) === 'used') {
-                    array_pop($catalogSegs);
-                    $_GET['used'] = '1';
+                if (!empty($catalogSegs)) {
+                    $tailSeg = strtolower(rawurldecode((string) end($catalogSegs)));
+                    $isGoodsCat = function_exists('swaapin_category_is_goods')
+                        ? swaapin_category_is_goods($catRow)
+                        : !in_array((string) $catRow['slug'], ['services', 'jobs'], true);
+                    if ($isGoodsCat && ($tailSeg === 'used' || $tailSeg === 'new')) {
+                        array_pop($catalogSegs);
+                        $_GET[$tailSeg] = '1';
+                    }
                 }
 
                 if (!empty($catalogSegs)) {

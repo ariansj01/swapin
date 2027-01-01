@@ -269,6 +269,39 @@ function swaapin_sitemap_city_category_counts(): array
     return $cache = $out;
 }
 
+/**
+ * شمارش آگهی‌های فعال «کارکرده» به تفکیک (شهر × دسته).
+ * «کارکرده» = وضعیت‌های like_new/good/fair/poor؛ وضعیت نامشخص خودکار کارکرده حساب نمی‌شود.
+ * خروجی: ['city' => [cityName => [catId => n]]]
+ */
+function swaapin_sitemap_city_category_used_counts(): array
+{
+    static $cache = null;
+    if ($cache !== null) {
+        return $cache;
+    }
+    $out = ['city' => []];
+    try {
+        $key  = swaapin_real_listing_dedup_key_sql('l');
+        $pub  = swaapin_real_listing_sql('l');
+        $leaf = swaapin_listing_leaf_id_sql('l');
+        $rows = DB::fetchAll(
+            "SELECT l.city AS c, {$leaf} AS cat, COUNT(DISTINCT {$key}) AS n
+             FROM listings l JOIN categories c ON c.id = l.category_id
+             WHERE {$pub} AND l.condition IN ('like_new','good','fair','poor')
+             GROUP BY l.city, {$leaf}"
+        );
+        foreach ($rows as $r) {
+            $out['city'][(string) $r['c']][(int) $r['cat']] = (int) $r['n'];
+        }
+    } catch (Throwable $e) {
+        if (function_exists('swapin_debug_log')) {
+            swapin_debug_log('sitemap_city_cat_used_counts_skip', ['msg' => $e->getMessage()]);
+        }
+    }
+    return $cache = $out;
+}
+
 /** فهرست نام شهرهای تحت پوشش یک مکان (سطح country همه شهرها را پوشش می‌دهد). */
 function swaapin_sitemap_location_cities(array $loc, array $allCities): array
 {

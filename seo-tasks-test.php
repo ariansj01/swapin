@@ -18,6 +18,7 @@
  *   LINK   — حذف لینک‌های داخلی به فروشگاه تستی (myket-test-store / test)
  *   CHIP   — چیپ‌های جستجو: لینک مستقیم مکان‌محور (بدون ?city=) + rel="nofollow"
  *   USED   — لندینگ «کارکرده» /{location}/{category}/used: کانونیکال/title + ساختار تمیز جستجو
+ *   NEW    — فیلتر «نو» /{location}/{category}/new: فیلتر نمایش و همیشه noindex,follow (نه لندینگ سئو)
  *   SCHEMA — اسکیمای Product فقط برای آگهی فروش/هر دو و همراه offers معتبر
  *
  * نکته امنیتی: بعد از تست، این فایل را از سرور حذف کن.
@@ -329,7 +330,8 @@ if ($pq2['code'] === 200) {
     check('USED', 'هیچ لینک جستجویی ?cat=/?city= تکراری تولید نمی‌کند', $badCombo === '', $badCombo ?: '');
 }
 
-// چیپ «کارکرده» (در صورت وجود) باید مقصد /used و بدون nofollow باشد
+// چیپ «کارکرده» (در صورت وجود): مقصد /used دارد و کراول‌پذیری‌اش با وضعیت ایندکس همان لندینگ همسو است.
+// سند: لندینگ /used فقط در صورت واجد شرایط بودن ایندکس لینک داخلی کراول‌پذیر می‌گیرد؛ در غیر آن nofollow.
 $usedChipHref = '';
 $usedChipNofollow = false;
 foreach (find_anchors($p1['body']) as $a) {
@@ -340,9 +342,32 @@ foreach (find_anchors($p1['body']) as $a) {
         break;
     }
 }
-check('USED', 'چیپ «کارکرده» (در صورت وجود) مقصد /used و قابل کراول است',
-    $usedChipHref === '' || !$usedChipNofollow,
+check('USED', 'چیپ «کارکرده» (در صورت وجود) مقصد /used دارد',
+    $usedChipHref === '' || (bool) preg_match('#/used(?:\?|$)#', $usedChipHref),
     $usedChipHref === '' ? '(چیپ کارکرده یافت نشد؛ بررسی انجام نشد)' : $usedChipHref);
+
+$usedLandingNoindex = false;
+if ($pu['code'] === 200 && preg_match('/<meta[^>]+name=["\']robots["\'][^>]*>/i', $pu['body'], $mRobots)) {
+    $usedLandingNoindex = stripos($mRobots[0], 'noindex') !== false;
+}
+check('USED', 'کراول‌پذیری چیپ «کارکرده» با ایندکس‌پذیری لندینگ /used همسو است',
+    $usedChipHref === '' || ($usedChipNofollow === $usedLandingNoindex),
+    $usedChipHref === '' ? '(چیپ کارکرده یافت نشد؛ بررسی انجام نشد)'
+        : 'nofollow چیپ=' . ($usedChipNofollow ? '1' : '0') . ' / noindex لندینگ=' . ($usedLandingNoindex ? '1' : '0'));
+
+// ══════════════════════════════════════════════════════════════════════════════
+// NEW — فیلتر «نو» /{location}/{category}/new: فیلتر نمایش، نه لندینگ سئو
+// ══════════════════════════════════════════════════════════════════════════════
+$newPath = $listPath . '/new';
+$pn = req(url($newPath), true);
+check('NEW', 'فیلتر نو ' . $newPath . ' ۲۰۰', $pn['code'] === 200, 'کد=' . $pn['code'] . req_err($pn));
+if ($pn['code'] === 200) {
+    $nRobots = '';
+    if (preg_match('/<meta[^>]+name=["\']robots["\'][^>]*>/i', $pn['body'], $mRn)) { $nRobots = $mRn[0]; }
+    check('NEW', 'صفحهٔ /new همیشه meta robots = noindex, follow',
+        stripos($nRobots, 'noindex') !== false && stripos($nRobots, 'follow') !== false,
+        $nRobots ?: '(بدون متای robots)');
+}
 
 // ══════════════════════════════════════════════════════════════════════════════
 // SCHEMA — اسکیمای Product (تست درون‌فرآیندی روی تابع)

@@ -350,11 +350,13 @@ function aick_is_used_keyword(string $kw): bool {
  * رندر بخش «جستجوی هوشمند» در سایدبار صفحه دسته‌بندی.
  * در هر صفحه‌ای که سایدبار دسته‌بندی دارد (همه‌ی آگهی‌ها، نقشه و …) قابل استفاده است.
  *
- * @param array<string,mixed> $category   ردیف دسته (حداقل id و slug)
- * @param string              $baseUrl    آدرس صفحه فعلی برای ساخت لینک جستجو
- * @param array<string,mixed> $baseParams پارامترهای فیلتر فعلی که باید در لینک حفظ شوند
+ * @param array<string,mixed> $category      ردیف دسته (حداقل id و slug)
+ * @param string              $baseUrl       آدرس صفحه فعلی برای ساخت لینک جستجو
+ * @param array<string,mixed> $baseParams    پارامترهای فیلتر فعلی که باید در لینک حفظ شوند
+ * @param bool                $usedIndexable آیا لندینگ /used همین دامنه واجد شرایط ایندکس است
+ *                                           (در غیر آن، چیپ «کارکرده» با rel=nofollow و غیرکراول‌پذیر رندر می‌شود)
  */
-function aick_render_sidebar(array $category, string $baseUrl, array $baseParams = []): void {
+function aick_render_sidebar(array $category, string $baseUrl, array $baseParams = [], bool $usedIndexable = true): void {
     $categoryId = (int)($category['id'] ?? 0);
     $catSlug    = trim((string)($category['slug'] ?? ''));
     if ($categoryId <= 0 || $catSlug === '') {
@@ -383,8 +385,16 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
     }
     $baseQuery  = http_build_query(array_filter($baseParams, $keep));
     $isUsedBase = $catInPath && str_ends_with($basePath, '/used');
+    $isNewBase  = $catInPath && str_ends_with($basePath, '/new');
+    // مسیر پایه بدون سگمنت وضعیت (used/new) — تا در صفحهٔ /new لینک نامعتبر /new/used ساخته نشود.
+    $baseNoStatus = $baseUrl;
+    if ($isUsedBase) {
+        $baseNoStatus = substr($baseUrl, 0, -strlen('/used'));
+    } elseif ($isNewBase) {
+        $baseNoStatus = substr($baseUrl, 0, -strlen('/new'));
+    }
     // چیپ «کارکرده» → لندینگ اختصاصی /{location}/{category}/used (نه جستجوی متنی ?q=)
-    $usedUrl    = ($catInPath && !$isUsedBase) ? $baseUrl . '/used' : '';
+    $usedUrl    = ($catInPath && !$isUsedBase) ? $baseNoStatus . '/used' : '';
 
     $buildSearchLink = static function (string $kw) use ($baseUrl, $baseQuery, $usedUrl, $isUsedBase): string {
         if ($usedUrl !== '' && !$isUsedBase && aick_is_used_keyword($kw)) {
@@ -400,7 +410,8 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
          data-endpoint="<?= h($endpoint) ?>"
          data-base-url="<?= h($baseUrl) ?>"
          data-base-query="<?= h($baseQuery) ?>"
-         data-used-url="<?= h($usedUrl) ?>">
+         data-used-url="<?= h($usedUrl) ?>"
+         data-used-indexable="<?= $usedIndexable ? '1' : '0' ?>">
       <p style="font-size:.9rem;font-weight:bold;color:#555;margin:0 0 6px;display:flex;align-items:center;gap:8px">
         <i class="bi bi-stars"></i> جستجوی هوشمند
       </p>
@@ -408,7 +419,8 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
       <div class="related-searches__chips" id="ai-cat-search-chips">
         <?php if ($keywords): ?>
           <?php foreach ($keywords as $kw): $kwIsUsed = !$isUsedBase && aick_is_used_keyword($kw); ?>
-          <a href="<?= h($buildSearchLink($kw)) ?>" class="filter-chip"<?= $kwIsUsed ? '' : ' rel="nofollow"' ?>><?= h($kw) ?></a>
+          <?php // چیپ «کارکرده» فقط وقتی لندینگ /used واجد شرایط ایندکس باشد قابل کراول است؛ در غیر آن nofollow ?>
+          <a href="<?= h($buildSearchLink($kw)) ?>" class="filter-chip"<?= ($kwIsUsed && $usedIndexable) ? '' : ' rel="nofollow"' ?>><?= h($kw) ?></a>
           <?php endforeach; ?>
         <?php else: ?>
           <span class="fs-xs text-muted"><i class="bi bi-arrow-repeat"></i> در حال آماده‌سازی کلیدواژه‌ها…</span>
@@ -434,6 +446,7 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
         var baseUrl   = box.getAttribute('data-base-url') || '';
         var baseQuery = box.getAttribute('data-base-query') || '';
         var usedUrl   = box.getAttribute('data-used-url') || '';
+        var usedIndexable = box.getAttribute('data-used-indexable') !== '0';
         var chips     = document.getElementById('ai-cat-search-chips');
         if (!slug || !endpoint || !chips) { return; }
 
@@ -458,8 +471,8 @@ function aick_render_sidebar(array $category, string $baseUrl, array $baseParams
             if (!kw) { return; }
             var a = document.createElement('a');
             a.className = 'filter-chip';
-            // چیپ «کارکرده» لندینگ اختصاصی دارد → قابل کراول؛ بقیه جستجوهای آزاد nofollow
-            if (!isUsedKeyword(kw)) { a.setAttribute('rel', 'nofollow'); }
+            // چیپ «کارکرده» لندینگ اختصاصی دارد → فقط در صورت واجد شرایط بودن ایندکس قابل کراول؛ بقیه nofollow
+            if (!(isUsedKeyword(kw) && usedUrl && usedIndexable)) { a.setAttribute('rel', 'nofollow'); }
             a.textContent = kw;
             a.setAttribute('href', keywordLink(kw));
             chips.appendChild(a);
