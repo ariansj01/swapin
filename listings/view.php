@@ -617,6 +617,7 @@ $headOpts = [
     'og_image'  => $ogImage,
     'og_title'  => $seoTitle,
     'keywords'  => implode(', ', array_filter([$listing['cat_name'], $listing['city'], 'معاوضه', 'مبادله کالا', APP_NAME])),
+    'body_class' => 'page-listing',
 ];
 // آگهی غیرفعال: ۲۰۰ با noindex در پنجرهٔ ۳۰روزه (رفع ریسک soft 404) و حذف Product schema.
 $headJsonLd = [];
@@ -787,7 +788,14 @@ render_navbar($user);
   <?php endif; ?>
 
   <!-- Bottom bar -->
-  <?php if ($canBuy && !$isOwner && $listing['status'] === 'active'): ?>
+  <?php
+  $lvViewerActive = !$isOwner && $listing['status'] === 'active';
+  $lvBuy  = (bool) ($canBuy && $lvViewerActive);
+  $lvSwap = (bool) ($isSwappable && $canOfferMobile);
+  $lvChat = (bool) $canOfferMobile;
+  ?>
+  <?php if ($lvBuy && $lvSwap): ?>
+  <!-- خرید نقدی + درخواست معاوضه -->
   <div class="lv-bottom-bar lv-bottom-bar--dual">
     <?php if ($user): ?>
     <a href="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-navigate="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>">
@@ -798,7 +806,6 @@ render_navbar($user);
       <i class="bi bi-cart-check"></i> ورود برای خرید
     </button>
     <?php endif; ?>
-    <?php if ($isSwappable && $canOfferMobile): ?>
     <?php if ($isStoreSwappable): ?>
     <?php if ($user): ?>
     <a href="<?= $storeSwapUrl ?>" class="lv-bottom-bar__btn" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
@@ -814,9 +821,9 @@ render_navbar($user);
       <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
     </button>
     <?php endif; ?>
-    <?php endif; ?>
   </div>
-  <?php elseif ($canOfferMobile): ?>
+  <?php elseif ($lvBuy && $lvChat): ?>
+  <!-- چت + خرید نقدی -->
   <div class="lv-bottom-bar lv-bottom-bar--dual">
     <?php if ($user): ?>
     <a href="<?= h($chatUrl) ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
@@ -827,8 +834,53 @@ render_navbar($user);
       <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
     </button>
     <?php endif; ?>
-    <?php if ($isSwappable): ?>
-    <?php if (!$user): ?>
+    <?php if ($user): ?>
+    <a href="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-navigate="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>">
+      <i class="bi bi-cart-check"></i> خرید نقدی
+    </a>
+    <?php else: ?>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-auth-gate>
+      <i class="bi bi-cart-check"></i> ورود برای خرید
+    </button>
+    <?php endif; ?>
+  </div>
+  <?php elseif ($lvBuy): ?>
+  <!-- فقط خرید نقدی -->
+  <div class="lv-bottom-bar">
+    <?php if ($user): ?>
+    <a href="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-navigate="<?= APP_URL ?>/orders/checkout?listing_id=<?= $id ?>">
+      <i class="bi bi-cart-check"></i> خرید نقدی
+    </a>
+    <?php else: ?>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--buy" data-auth-gate>
+      <i class="bi bi-cart-check"></i> ورود برای خرید
+    </button>
+    <?php endif; ?>
+  </div>
+  <?php elseif ($lvChat): ?>
+  <!-- چت + درخواست معاوضه -->
+  <div class="lv-bottom-bar<?= $lvSwap ? ' lv-bottom-bar--dual' : '' ?>">
+    <?php if ($user): ?>
+    <a href="<?= h($chatUrl) ?>" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-navigate="<?= h($chatUrl) ?>" data-trade-gate>
+      <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
+    </a>
+    <?php else: ?>
+    <button type="button" class="lv-bottom-bar__btn lv-bottom-bar__btn--chat" data-auth-gate data-trade-gate>
+      <i class="bi bi-chat-dots"></i> چت با آگهی دهنده
+    </button>
+    <?php endif; ?>
+    <?php if ($lvSwap): ?>
+    <?php if ($isStoreSwappable): ?>
+    <?php if ($user): ?>
+    <a href="<?= $storeSwapUrl ?>" class="lv-bottom-bar__btn" data-navigate="<?= $storeSwapUrl ?>" data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    </a>
+    <?php else: ?>
+    <button type="button" class="lv-bottom-bar__btn" data-auth-gate data-trade-gate>
+      <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
+    </button>
+    <?php endif; ?>
+    <?php elseif (!$user): ?>
     <button type="button" class="lv-bottom-bar__btn" id="lv-open-offer" data-login-required data-trade-gate>
       <i class="bi bi-arrow-left-right"></i> درخواست معاوضه
     </button>

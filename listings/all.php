@@ -838,19 +838,59 @@ render_navbar($user);
       </h1>
       <!-- <span class="badge badge-primary"><?= fmt_num($total) ?> آگهی</span> -->
     </header>
-    <div class="all-listings-map-toggle mb-4">
-      <!-- Filter Button (Mobile & Tablet Only) — هم‌اندازهٔ دکمهٔ نقشه و سمت راست آن -->
-      <button type="button" id="open-filter-modal" class="btn btn-outline d-lg-none">
-        <i class="bi bi-funnel"></i> فیلترها
-      </button>
-      <?php if (!empty($mapListings)): ?>
-      <!-- نمای نقشه (کارت Q19): لایهٔ نمایشی JS — آدرس صفحه تغییر نمی‌کند و پارامتر کراولی اضافه نمی‌شود -->
-      <button type="button" id="toggle-listings-map" class="btn btn-outline"
+    <?php if (!empty($mapListings)): ?>
+    <!-- نمای نقشه در دسکتاپ (کارت Q19): لایهٔ نمایشی JS — آدرس صفحه تغییر نمی‌کند و پارامتر کراولی اضافه نمی‌شود -->
+    <div class="all-listings-map-toggle d-none d-lg-flex mb-4">
+      <button type="button" class="js-toggle-listings-map btn btn-outline"
               aria-expanded="false" aria-controls="listings-map-wrap">
         <i class="bi bi-map"></i> نمایش روی نقشه
       </button>
-      <?php endif; ?>
     </div>
+    <?php endif; ?>
+
+    <!-- نوار ابزار موبایل: فیلترها | نمایش روی نقشه | مرتب‌سازی -->
+    <div class="all-listings-toolbar d-lg-none mb-4">
+      <button type="button" id="open-filter-modal" class="all-listings-toolbar__btn">
+        <i class="bi bi-funnel" aria-hidden="true"></i> فیلترها
+      </button>
+      <?php if (!empty($mapListings)): ?>
+      <button type="button" class="js-toggle-listings-map all-listings-toolbar__btn"
+              aria-expanded="false" aria-controls="listings-map-wrap">
+        <i class="bi bi-map" aria-hidden="true"></i> نمایش روی نقشه
+      </button>
+      <?php endif; ?>
+      <button type="button" id="open-sort-sheet" class="all-listings-toolbar__btn"
+              aria-expanded="false" aria-controls="sort-sheet" aria-haspopup="dialog">
+        <i class="bi bi-arrow-down-up" aria-hidden="true"></i> مرتب‌سازی
+      </button>
+    </div>
+  </div>
+
+  <!-- شیت مرتب‌سازی (موبایل) -->
+  <div id="sort-sheet-overlay" class="sort-sheet-overlay d-lg-none"></div>
+  <div id="sort-sheet" class="sort-sheet d-lg-none" aria-label="مرتب‌سازی">
+    <div class="sort-sheet__handle" aria-hidden="true"></div>
+    <p class="sort-sheet__title">مرتب‌سازی</p>
+    <?php
+    $sortOptions = ['new' => 'جدیدترین', 'old' => 'قدیمی‌ترین', 'value' => 'بالاترین ارزش'];
+    $sortBaseParams = array_filter([
+        'q'             => $search !== '' ? $search : null,
+        'loc'           => $locMode === 'nearby' ? 'nearby' : null,
+        'nearby_cities' => $locMode === 'nearby' && $nearbyCitiesRaw !== '' ? $nearbyCitiesRaw : null,
+        'want'          => $wantType !== '' ? $wantType : null,
+        'condition'     => $condition !== '' ? $condition : null,
+        'price_min'     => $pmin > 0 ? $pmin : null,
+        'price_max'     => $pmax > 0 ? $pmax : null,
+        'time_ago'      => $timeAgo !== '' ? $timeAgo : null,
+    ]);
+    foreach ($sortOptions as $sv => $sl):
+        $sp = $sortBaseParams;
+        if ($sv !== 'new') { $sp['sort'] = $sv; }
+        $sq = http_build_query($sp);
+    ?>
+    <a class="sort-sheet__option<?= $sort === $sv ? ' is-active' : '' ?>" rel="nofollow"
+       href="<?= h($cleanPath . ($sq !== '' ? '?' . $sq : '')) ?>"><?= h($sl) ?></a>
+    <?php endforeach; ?>
   </div>
 
   <?php if (!empty($mapListings)): ?>
@@ -1405,9 +1445,9 @@ render_navbar($user);
 <?php if (!empty($mapListings)): ?>
 <script>
 (function () {
-  var btn  = document.getElementById('toggle-listings-map');
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.js-toggle-listings-map'));
   var wrap = document.getElementById('listings-map-wrap');
-  if (!btn || !wrap) { return; }
+  if (!btns.length || !wrap) { return; }
   var data = <?= json_encode($mapListings, JSON_UNESCAPED_UNICODE) ?>;
   var map = null, loaded = false;
 
@@ -1449,21 +1489,32 @@ render_navbar($user);
     }
   }
 
-  btn.addEventListener('click', function () {
-    if (wrap.hasAttribute('hidden')) {
-      wrap.removeAttribute('hidden');
-      btn.setAttribute('aria-expanded', 'true');
-      btn.innerHTML = '<i class="bi bi-x-lg"></i> بستن نقشه';
-      if (!loaded) {
-        loadLeaflet(function () { loaded = true; initMap(); });
-      } else if (map) {
-        setTimeout(function () { map.invalidateSize(); }, 50);
+  function syncMapButtons(open) {
+    btns.forEach(function (b) {
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+      b.innerHTML = open
+        ? '<i class="bi bi-x-lg"></i> بستن نقشه'
+        : (b.classList.contains('all-listings-toolbar__btn')
+            ? '<i class="bi bi-map" aria-hidden="true"></i> نمایش روی نقشه'
+            : '<i class="bi bi-map"></i> نمایش روی نقشه');
+    });
+  }
+
+  btns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (wrap.hasAttribute('hidden')) {
+        wrap.removeAttribute('hidden');
+        syncMapButtons(true);
+        if (!loaded) {
+          loadLeaflet(function () { loaded = true; initMap(); });
+        } else if (map) {
+          setTimeout(function () { map.invalidateSize(); }, 50);
+        }
+      } else {
+        wrap.setAttribute('hidden', '');
+        syncMapButtons(false);
       }
-    } else {
-      wrap.setAttribute('hidden', '');
-      btn.setAttribute('aria-expanded', 'false');
-      btn.innerHTML = '<i class="bi bi-map"></i> نمایش روی نقشه';
-    }
+    });
   });
 })();
 </script>

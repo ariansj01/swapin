@@ -2905,6 +2905,82 @@ function initFilterModal() {
   });
 }
 
+function initSortSheet() {
+  const openBtn = document.getElementById('open-sort-sheet');
+  const sheet   = document.getElementById('sort-sheet');
+  const overlay = document.getElementById('sort-sheet-overlay');
+
+  if (!openBtn || !sheet || !overlay) return;
+
+  const compact = window.matchMedia('(max-width: 991px)');
+  const background = [];
+  let previousOverflow;
+  openBtn.setAttribute('aria-controls', sheet.id);
+  openBtn.setAttribute('aria-haspopup', 'dialog');
+
+  function focusables() {
+    return [...sheet.querySelectorAll('a[href], button, input, select, textarea, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+  }
+
+  function openSheet() {
+    if (!compact.matches || sheet.classList.contains('open')) return;
+    previousOverflow = document.body.style.overflow;
+    sheet.inert = false;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    openBtn.setAttribute('aria-expanded', 'true');
+    sheet.classList.add('open');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    for (let node = sheet; node && node !== document.body; node = node.parentElement) {
+      for (const sibling of node.parentElement.children) {
+        if (sibling === node || sibling.contains(overlay) || sibling.inert ||
+            sibling.matches('script, style, link')) continue;
+        sibling.inert = true;
+        background.push(sibling);
+      }
+    }
+    const first = focusables()[0];
+    if (first) first.focus({preventScroll: true});
+  }
+
+  function closeSheet() {
+    if (sheet.classList.contains('open')) {
+      for (const sibling of background.splice(0)) sibling.inert = false;
+      sheet.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = previousOverflow;
+      sheet.removeAttribute('role');
+      sheet.removeAttribute('aria-modal');
+      if (compact.matches) openBtn.focus();
+    }
+    sheet.inert = compact.matches;
+    openBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  compact.addEventListener('change', closeSheet);
+  closeSheet();
+  openBtn.addEventListener('click', openSheet);
+  overlay.addEventListener('click', closeSheet);
+  sheet.addEventListener('keydown', (event) => {
+    if (!sheet.classList.contains('open') || event.defaultPrevented) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeSheet();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = focusables();
+    if (!items.length) return;
+    if (document.activeElement === (event.shiftKey ? items[0] : items.at(-1))) {
+      event.preventDefault();
+      (event.shiftKey ? items.at(-1) : items[0]).focus();
+    }
+  });
+}
+
 function initListingsLocationFilter() {
   const form = document.getElementById('all-listings-filters');
   const locSelect = document.getElementById('loc-mode');
@@ -3303,6 +3379,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNewestListingsInfiniteScroll();
   initNewestListingsShowMore();
   initFilterModal();
+  initSortSheet();
   initListingsLocationFilter();
   initOtpInputs();
   initCatTreeToggles();
