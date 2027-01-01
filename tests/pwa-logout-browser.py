@@ -29,6 +29,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **({'channel': os.environ['VISUAL_BROWSER_CHANNEL']} if os.environ.get('VISUAL_BROWSER_CHANNEL') else {}))
+    # Capture the same public shell for all widths. Each test still runs in a fresh context.
+    shells = {}
     for width in (320, 390, 768, 1440):
         context = browser.new_context(viewport={'width': width, 'height': 844},
             locale='fa-IR', service_workers='block', reduced_motion='reduce')
@@ -44,8 +46,11 @@ with sync_playwright() as pw:
                 return r.fulfill(status=200, body='POST intercepted in isolated browser', content_type='text/plain')
             if parsed.netloc != 'swaapin.ir': return r.abort()
             if path == '/':
-                response = r.fetch(timeout=30000)
-                html = response.text().replace('</head>', '<link rel="stylesheet" href="/src/css/dashboard.css"></head>')
+                if path not in shells:
+                    response = r.fetch(timeout=30000, max_redirects=0)
+                    assert response.status == 200
+                    shells[path] = response.text()
+                html = shells[path].replace('</head>', '<link rel="stylesheet" href="/src/css/dashboard.css"></head>')
                 assert '</main>' in html
                 # Isolate the account controls from live marketplace lazy loading.
                 start = html.index('<main ')

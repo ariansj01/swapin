@@ -193,7 +193,35 @@ with sync_playwright() as pw:
     p.set_viewport_size({"width": 1024, "height": 768})
     p.wait_for_function("!document.querySelector('#filter-modal').inert && !document.getElementById('outside').closest('[inert]') && !document.body.style.overflow")
     assert not errors, errors
+    # Check actual parent bounds. Global overflow clipping can hide a wider child.
+    p.goto("about:blank")
+    p.set_content("""<!doctype html><html dir=rtl lang=fa><style>""" + styles + """</style>
+      <main id="main-content"><div class="container">
+        <div class="home-main-layout" id="home-sliders-area">
+          <div class="home-main-content"><section class="home-listings-section--newest">
+            <div class="listings-rows-container"><div class="listings-row-wrapper">
+              <div id="newest-listings-row" class="listings-scroll-row">
+                <div class="listings-scroll-card"><article class="listing-card lc-uni">عنوان آگهی</article></div>
+              </div></div></div>
+          </section></div></div>
+        <div class="all-listings-map-toggle">
+          <button class="btn btn-outline" id="open-filter-modal">فیلترها</button>
+          <button class="btn btn-outline" id="toggle-listings-map">نمایش روی نقشه</button>
+        </div>
+        <div class="lv-price-badge-row"><div class="lv-price-col">
+          <span class="lv-price">۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان</span></div></div>
+      </div></main>""")
+    p.set_viewport_size({"width": 320, "height": 568})
+    bounds = """() => [...document.querySelectorAll('.listing-card, #toggle-listings-map, .lv-price')].every(e=>{
+      const r=e.getBoundingClientRect();
+      return r.width>0 && r.left>=15 && r.right<=305 && e.scrollWidth<=e.clientWidth+1;
+    })"""
+    assert p.evaluate(bounds)
+    p.evaluate(scale)
+    assert p.evaluate(bounds)
+    rejected(p, ".home-main-content{min-width:126%!important}", lambda: p.evaluate(bounds))
+    rejected(p, ".lv-price{white-space:nowrap}", lambda: p.evaluate(bounds))
     p.set_content(source("offline.html").replace("</head>", "<style>"+styles+"</style></head>"))
     assert p.locator(".offline__btn").evaluate(contrast) >= 4.5
     b.close()
-    print("PASS safe area, responsive reset, contrast and five negative controls")
+    print("PASS safe area, responsive reset, contrast and seven negative controls")

@@ -261,13 +261,15 @@
   .lv-badge-swap.is-reserved { background: rgba(234, 179, 8, 0.15); color: #ca8a04; }
 
   .lv-price-col {
+    min-width: 0;
     text-align: right;
   }
   .lv-price {
     font-size: 1.5rem;
     font-weight: 800;
     color: var(--lv-navy);
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   /* ── مشخصات کالا (زیر قیمت) ─────────────────────────────────────────── */
