@@ -1,0 +1,270 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "electronics",
+    "run_id": "54ec22ed-1357-4e85-9c31-6c9704ed3a52",
+    "fetched_at": "2026-12-27T16:32:09+01:00",
+    "status": "succeeded",
+    "credits_charged": 20,
+    "item_count": 5,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8SY5Y",
+            "adId": "wax8SY5Y",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3500000,
+            "title": "قلم نوری هویون 420",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "قطعات و لوازم جانبی رایانه"
+                ],
+                "slug": null,
+                "nameFa": "قطعات و لوازم جانبی رایانه"
+            },
+            "currency": "IRT",
+            "district": "فلسطین (میدان انقلاب)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:53Z",
+            "location": {
+                "lat": 35.700998711873,
+                "lng": 51.391262603948
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:31:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:31:58.011332Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8SY5Y",
+            "attributes": {
+                "وضعیت": "کارکرده",
+                "نوع کالا": "سایر"
+            },
+            "imageCount": 3,
+            "description": "قلم نوری هویون 420\nقلم نوری به همراه دستکش مخصوص\nمحدود فعال ۱۱ در ۷ سانتی متر تقریبا\nفشار ۲۰۴۸\nخریداری شده از آلمان\nکم کارکرد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۱",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/walAeYJD",
+            "adId": "walAeYJD",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 8000000,
+            "title": "گوشی تلفن بی سیم پاناسونیک",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:31:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "تلفن رومیزی"
+                ],
+                "slug": null,
+                "nameFa": "تلفن رومیزی"
+            },
+            "currency": "IRT",
+            "district": "ستارخان",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:48Z",
+            "location": {
+                "lat": 35.721327131152094,
+                "lng": 51.349839282732766
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-19T01:39:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:31:58.012690Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/walAeYJD",
+            "attributes": {
+                "برند": "Panasonic",
+                "وضعیت": "کارکرده",
+                "نوع تلفن": "بی‌سیم",
+                "نوع نمایشگر": "LCD تک رنگ",
+                "تعداد گوشی‌ها (بی‌سیم)": 2
+            },
+            "imageCount": 7,
+            "description": "Panasonic KX-TG2361JXB\nنام کامل: Dual Handsets Digital Cordless Answering System\n\nساخت: ژاپن (Made in Japan) — نوشته روی برچسب پشت پایه کاملاً مشخص است.\n\nشرکت سازنده: Panasonic Communications Co., Ltd.\n\nنکات مثبت خاص این مدل\nنسخه اصل ژاپن است (بسیاری از مدل‌های مشابه در مالزی یا چین ساخته می‌شدند).\nتکنولوژی دیجیتال ۲.۴ گیگاهرتز GigaRange برد و امنیت خوبی دارد.\nTalking Caller ID و Voice Enhancer از امکانات پیشرفته آن دوره محسوب می‌شدند.\nسیستم پاسخگوی دیجیتال داخلی با کنترل کامل از پایه و گوشی‌ها.\nصفحه کلید کامل روی پایه هم وجود دارد.\n\nنوع اتصال\n\nویژگی‌ها\/امکانات",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۸ آذر ۱۴۰۵، ۰۵:۰۹",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waqsPgwD",
+            "adId": "waqsPgwD",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 14000000,
+            "title": "میکروفون استودیویی حرفه‌ای بویا BOYA K9 RGB",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:31:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "صوتی و تصویری"
+                ],
+                "slug": null,
+                "nameFa": "صوتی و تصویری"
+            },
+            "currency": "IRT",
+            "district": "بوستان چیتگر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:40Z",
+            "location": {
+                "lat": 35.73630673978787,
+                "lng": 51.20498626635694
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-22T23:27:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:31:58.013788Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waqsPgwD",
+            "attributes": {
+                "وضعیت": "در حد نو"
+            },
+            "imageCount": 3,
+            "description": "فروش میکروفون استودیویی و حرفه‌ای BOYA K9 با کیفیت ضبط صدای بالا، مناسب دوبله، گویندگی، خوانندگی، ضبط پادکست، تولید محتوا، استریم و گیمینگ.\n\n️ مشخصات و امکانات\n\n✅ میکروفون کاندنسر با دیافراگم ۱۴ میلی‌متری\n✅ کیفیت ضبط استودیویی 24bit\/48kHz\n✅ قابلیت کاهش هوشمند نویز محیط (ENC)\n✅ دارای سه حالت صدابرداری حرفه‌ای\n• تک‌جهته برای دوبله و گویندگی\n• دوجهته برای مصاحبه و پادکست دونفره\n• همه‌جهته برای ضبط گروهی\n✅ اتصال مستقیم Type-C بدون نیاز به کارت صدا\n✅ قابلیت اتصال به کامپیوتر، لپ‌تاپ و گوشی‌های سازگار\n✅ خروجی هدفون برای شنیدن هم‌زمان صدا بدون تاخیر\n✅ قابلیت تنظیم حساسیت میکروفون (Gain)\n✅ دکمه لمسی قطع و وصل صدا\n✅ نورپردازی RGB با ۹ رنگ و سه حالت مختلف\n✅ بدنه فلزی با طراحی حرفه‌ای\n✅ پاسخ فرکانسی ۲۰ تا ۲۰ هزار هرتز\n✅ بدون نیاز به نصب درایور\n\nگزینه‌ای عالی برای راه‌اندازی استودیوی خانگی و تولید محتوای حرفه‌ای.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲ دی ۱۴۰۵، ۰۲:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8ySXP",
+            "adId": "wax8ySXP",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1000000,
+            "title": "قاب ایفون ۱۷ مکس",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "لوازم جانبی موبایل و تبلت"
+                ],
+                "slug": null,
+                "nameFa": "لوازم جانبی موبایل و تبلت"
+            },
+            "currency": "IRT",
+            "district": "هاشمی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:31Z",
+            "location": {
+                "lat": 35.68746947650491,
+                "lng": 51.36388017719547
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:31:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:31:58.014768Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8ySXP",
+            "attributes": {
+                "رنگ": "مشکی",
+                "برند": "Apple",
+                "وضعیت": "در حد نو",
+                "نوع کالا": "قاب، گارد و کاور",
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 2,
+            "description": "سالم و تمیز",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۱",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8ySc8",
+            "adId": "wax8ySc8",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6200000,
+            "title": "فلش 128 دو سر تایپ c",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "قطعات و لوازم جانبی رایانه"
+                ],
+                "slug": null,
+                "nameFa": "قطعات و لوازم جانبی رایانه"
+            },
+            "currency": "IRT",
+            "district": "سبلان (لشگر)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:30Z",
+            "location": {
+                "lat": 35.73000976633986,
+                "lng": 51.463289090263636
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:31:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:31:58.015677Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8ySc8",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع کالا": "هارد و ابزار ذخیرهٔ اطلاعات"
+            },
+            "imageCount": 1,
+            "description": "فلش 128 گیگ کاملا سالم\nدو سر هستش به سر خود فلش یه سر تایپ\nسی جفتش کاملا سالم بدون هیچ مشکلی پول نیازم وگرنه اصلا قصد فروش نداشتم\nقیمت تو ارزون ترین فروشگاه 7 تومنه\n6 میفروشم چون پول نیازم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۱",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

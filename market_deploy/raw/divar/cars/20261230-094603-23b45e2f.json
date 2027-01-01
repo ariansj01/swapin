@@ -1,0 +1,508 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "cars",
+    "run_id": "23b45e2f-9111-4ec5-9f5c-f29dfb51511b",
+    "fetched_at": "2026-12-30T09:46:03+01:00",
+    "status": "succeeded",
+    "credits_charged": 23,
+    "item_count": 8,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wayIh1FL",
+            "adId": "wayIh1FL",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "اجاره خودرو سانتافه کرایه ماشین رنت santafe",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6ZZfsqs0qhi42x3T10fCPw\/392b9e1c-9729-4ce0-92de-c6916e555543.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6cxxRRCR2hXB4IC_A-OfKg\/7a603c24-50cc-4d3c-a3e8-431a62b558c0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5UqA4yjAd-mcSlcTLM5qPA\/2a2b349b-d128-4353-b0b3-8eb0020793b3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DpbZmL0xZ4HJAggok40pnQ\/b56b735e-0498-4857-a1e2-4d29bcdbbde6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Em-MiWVwN9f8sDJY47gL-g\/b2eaea7a-3791-4c7d-a017-d35e7b678658.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو اجاره‌ای"
+                ],
+                "slug": null,
+                "nameFa": "خودرو اجاره‌ای"
+            },
+            "currency": "IRT",
+            "district": "پونک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:42Z",
+            "location": {
+                "lat": 35.76250244071163,
+                "lng": 51.3301845461163
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T08:13:00Z",
+            "priceType": "placeholder",
+            "scrapedAt": "2026-12-30T08:45:48.785128Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayIh1FL",
+            "attributes": {
+                "نوع اجاره": "بدون راننده",
+                "برند و مدل": "هیوندای سانتافه ix 45",
+                "مبلغ اجاره": "۵,۰۰۰ تومان"
+            },
+            "imageCount": 5,
+            "description": "اجاره خودرو بهترین شرایط و قیمت مستقیم از مالک\nتحویل فوری ۲۴ ساعته بدون هزینه اضافی\nکارشناسی فنی و بدنه\nروزانه \/ هفتگی\/ماهانه\nکارواش شده بنزین فول\nبدون چک و سند شرایط کاملا آسان\nبرای اطلاع از شرایط تماس بگیرید.\n\nمناسب برای\n\nمدت زمان اجاره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۱:۴۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/04BxfHpWM2gZ5M4K9a-seA\/392b9e1c-9729-4ce0-92de-c6916e555543.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wazImtJH",
+            "adId": "wazImtJH",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2900000000,
+            "title": "۲۰۷ مدل ۴۰۲ پاناروما بدون رنگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_pcx72TgyF02iXYNlD0Rzw\/0da6b547-f903-4434-9bea-92a53415058d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/igDch5iHZiHui7wDKyreAQ\/1a1fb973-e2ea-4981-978a-ad087d6b852b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/I-aaW7aN2UwGoD14d6XhbA\/9d93157c-18fa-4567-af33-b28600eef97d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mMI0dXkdreLKch1lQQn7Og\/629f7442-927a-4649-8374-080cec22c87e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/K_leljSbN7jW8v6G1XsiZA\/6cf791a1-626b-42b0-9b00-a054c82780aa.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "207i",
+                    "دنده‌ای پانوراما TU5P"
+                ],
+                "slug": null,
+                "nameFa": "دنده‌ای پانوراما TU5P"
+            },
+            "currency": "IRT",
+            "district": "نیروی هوایی (پیروزی)",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:41Z",
+            "location": {
+                "lat": 35.705422929649,
+                "lng": 51.48760635352
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-29T07:36:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:48.787463Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wazImtJH",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 60000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 207i دنده‌ای پانوراما TU5P",
+                "مدل (سال تولید)": "۱۴۰۲ - ۲۰۲۳",
+                "امکان خرید قسطی": "بله"
+            },
+            "imageCount": 5,
+            "description": "۲۰۷ مدل ۴۰۲ پانا\nبدون رنگ و لیسه\nبرگه کارشناسی عکس اخر\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۱۱:۰۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/7RtOCnkySvcsddKQk2Y0Qg\/0da6b547-f903-4434-9bea-92a53415058d.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waHE9NSV",
+            "adId": "waHE9NSV",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3260000000,
+            "title": "دنا ۶ دنده ef7 پلاس مدل۱۴۰۵تحویل فوری",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/GPVKC4QrcbwTK9B0paulEw\/82882e6b-a3e0-498d-95ea-cf68612ca944.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "دنا",
+                    "پلاس",
+                    "6 دنده دستی EF7P"
+                ],
+                "slug": null,
+                "nameFa": "6 دنده دستی EF7P"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:40Z",
+            "location": {
+                "lat": 35.72132018809,
+                "lng": 51.347191077422
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-26T06:27:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:48.790924Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waHE9NSV",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "دنا پلاس 6 دنده دستی EF7P",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 1,
+            "description": "رسا خودرو | مرکز فروش خودروهای صفر کیلومتر\nکد ثبت انحصاری: 59257\n\nعرضه و فروش انواع خودروهای داخلی، مونتاژی و وارداتی.\n\nدر رسا خودرو تلاش می‌کنیم با ارائه اطلاعات شفاف، قیمت‌گذاری به‌روز و معرفی گزینه‌های متنوع، تجربه‌ای مطمئن و آسان از خرید خودرو برای شما فراهم کنیم.\n\n• تنوع خودرو در مدل‌ها و برندهای مختلف\n• امکان خرید نقدی و اقساطی\n•امکان معاوضه با خودروهای کارکرده\n• اعلام شرایط و جزئیات کامل پیش از خرید\n• مشاوره تخصصی برای انتخاب متناسب با بودجه\n• پیگیری مراحل خرید تا زمان تحویل خودرو\n\nبرای اطلاع از موجودی، قیمت روز و شرایط فروش با ما در ارتباط باشید.\n\nرسا خودرو؛ انتخاب آگاهانه، خرید مطمئن.\nکارشناس فروش: سرکار خانم یوسفی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ آذر ۱۴۰۵، ۰۹:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/zMq7XaCraWBiOAMjixzvlg\/82882e6b-a3e0-498d-95ea-cf68612ca944.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wacIeyam",
+            "adId": "wacIeyam",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4600000000,
+            "title": "اینوی \/ هبیریدی‌\/ صفر خشک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/u_u3or--lBGCtONJgkHiWw\/9f2933e8-58a5-4170-95cd-6cd8ebdd5cb7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1TbBlXp0gHVajTgbe8-wDA\/bd31a1d4-c8be-462a-80ab-91c50c1513aa.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "اینوی Envoy",
+                    "HEV"
+                ],
+                "slug": null,
+                "nameFa": "HEV"
+            },
+            "currency": "IRT",
+            "district": "ستارخان",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:40Z",
+            "location": {
+                "lat": 35.719793438636,
+                "lng": 51.358692479196
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-12T07:01:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:48.793061Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wacIeyam",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "هیبرید",
+                "برند و مدل": "اینوی Envoy HEV",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 2,
+            "description": "هلدینگ مانی خودرو\nفروش انواع خودروهای ایرانی و خارجی\n\n✅عضو رسمی اتحادیه\n✅کدثبتی :119671\n✅با بیش از 20سال سابقه درخشان و ۲شعبه فعال\n\nتحویل فوری\nاول بازدید بعد خرید\n۲۴ساعت مهلت کارشناسی\nتسویه خودرو بعد از رویت و کارشناسی\n۷۰درصد تخفیف بیمه بدنه\nسند آزاد قابل انتقال\nتخفیف ویژه در قرارداد\nبدون هزینه اضافی\nخرید مستقیم بدون واسطه\n\n(امکان فروش به تمامی شرکت ها و ارگان های دولتی\nامکان فروش خودرو با دلار و طلا وپوند به قیمت روز\nامکان معاوضه خودرو کار کرده با صفر )\n\n⤵️برای کسب اطلاعات بیشتر با کارشناس ما در ارتباط باشید\n☎️خانم فاتح ☎️\n\nمانی خودرو در برنامه بلد ثبت شده است",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۱ آذر ۱۴۰۵، ۱۰:۳۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/nkHd7JweOQ-vzPVBytt_2A\/9f2933e8-58a5-4170-95cd-6cd8ebdd5cb7.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0QsqHK",
+            "adId": "wa0QsqHK",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2050000000,
+            "title": "206sd مدل ۹۸",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/MbetonLVXvlOfCBLwkSEJg\/cd888503-4cb4-4a90-8c13-7ac5f05cd46e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wyZHPf4y4489CAfMGIoTvg\/ad096031-50f3-430b-a197-0224daded558.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S3a1vGez343UNAKUCLwf5A\/b4904320-b4c0-4d88-825d-0982f070ab45.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LSmeZHoUV8O-dN5D-3ph6A\/16625a52-eedb-4cad-ab62-dad4437513e0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "206",
+                    "SD",
+                    "V8"
+                ],
+                "slug": null,
+                "nameFa": "V8"
+            },
+            "currency": "IRT",
+            "district": "گلستان (شهرک راه آهن)",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:39Z",
+            "location": {
+                "lat": 35.755826363357826,
+                "lng": 51.24630257672957
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:48.794709Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0QsqHK",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 157000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 206 SD V8",
+                "مدل (سال تولید)": "۱۳۹۸ - ۲۰۱۹",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 4,
+            "description": "فنی به شرط کارشناسی سالم سر گلگیر جلو و سر کاپوت لیسه و ابرنگ سر شاسی راست جلو ضربه جزئی مانیتور دزدگیر تصویری ۴ حلقه لاستیک رینگ المینیومی ماشین خونگی\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/qcF71SQlEkTgLgdmTXWiNA\/cd888503-4cb4-4a90-8c13-7ac5f05cd46e.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0QcpaM",
+            "adId": "wa0QcpaM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7130000000,
+            "title": "فروش اقساطی - لوکانو ال8 - مدل ۲۰۲۵",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1cxMJRq_1pejSM40hxu9vA\/fe1c18fd-9ec2-4e90-8150-ee5c0ee003d9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6tvhNOJboP7Ss2iVvPiyWg\/a3fa6068-1638-4b57-9fc1-092e88d79c0c.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "لوکانو",
+                    "ال 8 2.0 لیتر توربو"
+                ],
+                "slug": null,
+                "nameFa": "ال 8 2.0 لیتر توربو"
+            },
+            "currency": "IRT",
+            "district": "آسمان",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:37Z",
+            "location": {
+                "lat": 35.780049988091,
+                "lng": 51.356349615056
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:48.796623Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0QcpaM",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "لوکانو ال 8 2.0 لیتر توربو",
+                "مدل (سال تولید)": 2025,
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 2,
+            "description": "⭐ساره خودرو⭐\n✅✅فروش اقساطی کلیه محصولات ماموت خودرو\n\nپیش پرداخت: 7,130,000,000 تومان\nاقساط 24 ماهه: 519,895,833 تومان\n✔عضو رسمی اتاق بازرگانی\n✔بازپرداخت از۶ الی ۲۴ ماه\n✔ سند و پلاک خودرو به نام خریدار\n✔ بدون نیاز به ضامن\n✔ در صورت نداشتن دسته‌چک، امکان ارائه و دریافت چک شخص ثالث نیز امکان‌پذیر است\n✔بدون دریافت کمیسیون\n✔ خودرو به همراه بیمه ثالث و گارانتی\n✔بیمه بدنه از روز اول\n✔ضمانت کارشناسی بدنه و رنگ خودرو\n✔ امکان اخذ نوبت نمایندگی جهت سرویس های دوره ای\n✔ ارسال خودرو به سراسر کشور با خودرو بر تا درب منزل\n\n⚜️ شعبات شرکت ساره خودرو با بیش از ۲۰ سال سابقه درخشان در فروش اقساطی انواع خودرو داخلی و وارداتی\n✅جهت کسب اطلاعات بیشتر با شعب فروش تماس حاصل فرمایید.\n⏰ساعت کاری : همه روزه از ساعت ۸:۳۰ الی ۱۸:۰۰ به جز ایام تعطیل ۵شنبه ها از ساعت ۸:۳۰ الی ۱۳:۰۰\n⌖شعبه سعادت آباد: آسمان ها ، نبش آسمان پنجم شرقی ، پلاک ۳۵\nنمایشگاه ساره خودرو\nبرای ارائه خدمات بهتر حضورا مراجعه فرمایید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/oxHrjUhaLBxgD6m0UXYaBg\/fe1c18fd-9ec2-4e90-8150-ee5c0ee003d9.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Q8UL6",
+            "adId": "wa0Q8UL6",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 390000000,
+            "title": "حواله تویوتا رافور ۲۰۲۶ دولیتر لاکچری هیبرید",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/C-Vaj1BiX9JMNp9-PnOQ5A\/84b7fc83-daae-4b65-9d03-bd57755e55fe.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تویوتا",
+                    "راوفور هیبرید ۲ لیتر تک دیفرانسیل"
+                ],
+                "slug": null,
+                "nameFa": "راوفور هیبرید ۲ لیتر تک دیفرانسیل"
+            },
+            "currency": "IRT",
+            "district": "استقلال",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:32Z",
+            "location": {
+                "lat": 35.758485707421,
+                "lng": 51.520031857581
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:48.798327Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Q8UL6",
+            "attributes": {
+                "رنگ": "سفید",
+                "حواله": "بله",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "هیبرید",
+                "برند و مدل": "تویوتا راوفور هیبرید ۲ لیتر تک دیفرانسیل",
+                "مدل (سال تولید)": 2026
+            },
+            "imageCount": 1,
+            "description": "حواله تویوتا رافور ۲۰۲۶ هیبرید ۲ لیتر لاکچری تک دف،قیمت قطعی واریزی شرکت ۱۶۵۰۰\nتحویل ۹۰ روز کاری\nبا استعلام از شرکت ماشین وارد شده و فقط منتظر ترخیص از گمرک هستند\nقیمت حواله ۳۹۰\nبنده خودم کارمند رسمی هستم و حواله به اسم خودمه،واسطه نیستم\nهرگونه تضمین هم لازم باشه انجام میدم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/DoIF1VJGmGjoymKAZFOdtQ\/84b7fc83-daae-4b65-9d03-bd57755e55fe.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayEBJN2",
+            "adId": "wayEBJN2",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "سانتافه2014",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HPYTJUrt6_tFuY6gObzPTA\/9a4e7ca1-9d45-44aa-b378-bafaf4f207be.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "هیوندای",
+                    "سانتافه ix 45",
+                    "2400cc"
+                ],
+                "slug": null,
+                "nameFa": "2400cc"
+            },
+            "currency": "IRT",
+            "district": "ایران",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:32Z",
+            "location": {
+                "lat": 35.685764886677,
+                "lng": 51.440917125784
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T07:35:00Z",
+            "priceType": "placeholder",
+            "scrapedAt": "2026-12-30T08:45:48.799942Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayEBJN2",
+            "attributes": {
+                "رنگ": "قهوه‌ای",
+                "کارکرد": 225000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "هیوندای سانتافه ix 45 2400cc",
+                "مدل (سال تولید)": 2014
+            },
+            "imageCount": 1,
+            "description": "هیوندا سانتافه\nمدل2014\nبدون رنگ با لیسه\nکارکر225000",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۱:۰۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/fxyUYp_EozdFzwuca7n5uA\/9a4e7ca1-9d45-44aa-b378-bafaf4f207be.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

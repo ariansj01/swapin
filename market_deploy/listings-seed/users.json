@@ -1,0 +1,55 @@
+{
+    "generated_at": "2026-12-05T21:23:15+01:00",
+    "password": "Swaapin@1404",
+    "users": [
+        {
+            "name": "آرش محمدی",
+            "email": "arash.mohammadi@swaapin.ir",
+            "phone": "09121234501",
+            "city": "تهران",
+            "bio": "خرید و فروش کالای دیجیتال و موبایل"
+        },
+        {
+            "name": "مریم حسینی",
+            "email": "maryam.hosseini@swaapin.ir",
+            "phone": "09121234502",
+            "city": "تهران",
+            "bio": "علاقه‌مند به معاوضه و املاک"
+        },
+        {
+            "name": "رضا کریمی",
+            "email": "reza.karimi@swaapin.ir",
+            "phone": "09121234503",
+            "city": "تهران",
+            "bio": "مشاور املاک"
+        },
+        {
+            "name": "سارا نوری",
+            "email": "sara.nouri@swaapin.ir",
+            "phone": "09121234504",
+            "city": "کرج",
+            "bio": "خرید و فروش گوشی موبایل"
+        },
+        {
+            "name": "امیر رستمی",
+            "email": "amir.rostami@swaapin.ir",
+            "phone": "09121234505",
+            "city": "مشهد",
+            "bio": "معاوضه کالا و خدمات"
+        },
+        {
+            "name": "نگار شریفی",
+            "email": "negar.sharifi@swaapin.ir",
+            "phone": "09121234506",
+            "city": "اصفهان",
+            "bio": "آپارتمان و خانه"
+        },
+        {
+            "name": "حمید طاهری",
+            "email": "hamid.taheri@swaapin.ir",
+            "phone": "09121234507",
+            "city": "تهران",
+            "bio": "موبایل، تبلت و لوازم جانبی"
+        }
+    ]
+}

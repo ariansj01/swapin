@@ -1,0 +1,394 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "real-estate",
+    "run_id": "0b32ba50-b998-45bb-ab69-20f066962f96",
+    "fetched_at": "2026-12-30T09:49:06+01:00",
+    "status": "succeeded",
+    "credits_charged": 21,
+    "item_count": 6,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wav4tWiN",
+            "adId": "wav4tWiN",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 205000000000,
+            "title": "۲۵۰ متر دروس ۳ خواب مستر ۳ پارکینگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AxXC6AyzvLvsHaQJolOJlQ\/602ea326-75f8-4d69-9123-5d4d690188c4.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:48:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "دروس",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:48:48Z",
+            "location": {
+                "lat": 35.77988895056998,
+                "lng": 51.46278945322621
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T15:54:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:48:51.386453Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wav4tWiN",
+            "attributes": {
+                "اتاق": 3,
+                "ساخت": 1399,
+                "طبقه": 1,
+                "متراژ": 250,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد حمام": 3,
+                "قابل معاوضه": "هست",
+                "تعداد پارکینگ": 3,
+                "تعداد واحد در طبقه": 1,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "به نام خدا\n۲۵۰ متر\nتک واحدی\nسه خواب هر سه مستر\nبالکن قابل چیدمان\n۸ متر انباری\nسرایدار مقیم\nلابی شیک\n۷ساله\nبه قیمت\nتخفیف ویژه برای پرداختی نقد\nقابل تهاتر با یک یا دوواحد کوچکتر در منطقه\nجهت اطلاعات بیشتر تماس بگیرید\nمشاور شما خاکی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۱۹:۲۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/CkOny85UEjRWcvFNmf5Taw\/602ea326-75f8-4d69-9123-5d4d690188c4.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0UMB1l",
+            "adId": "wa0UMB1l",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 35000000000,
+            "title": "۹۵متر۲خواب\/تهاطرباواحدکوچکتر\/سرمایه گذاری\/اباذر\/",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vuQlnFdnTESbphrn2xRWYw\/dbf9818d-06e4-48fc-ba28-53bace9e0ecb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eSPBfcUcllNDklkDf2UaOw\/9e2dd833-fdd4-475d-bfc0-4b1be4fd0c7a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ra7h8BEG-CxbN8U4M1RZbA\/fc0b9cf6-d47a-44a8-a57f-8be5876dfd94.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Qz6srnedMHYclxSrOTvbQA\/601eb836-85b2-4c22-b6df-26ea77157fbb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_kcAhAKJd8Pi0VmJHcvXZg\/77e91f70-a8d0-412e-b793-278bf7a34f10.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SqvDe2c3Z47dheO0peJCAQ\/f82abac7-8c92-4764-ac5e-4a2680e39512.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KX6DlWVrP7XNuLmPV0jTtg\/cecc1f1c-7338-48bf-8497-9c3be24d38e1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "اباذر",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:48:47Z",
+            "location": {
+                "lat": 35.73226069640387,
+                "lng": 51.32657150375863
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:48:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:48:51.388185Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0UMB1l",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1388,
+                "طبقه": 1,
+                "متراژ": 95,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "قابل معاوضه": "هست",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 7,
+            "description": "«وَلِلَّهِ عَاقِبَهُ الْاُمُورِ»\n\n……. هو الرزاق …..\n\n( با آرزوی خانه دار شدن تمام مردم کشورم )\n\n……. فروش و تهاطر فقط در منطقه ۵ ، ۲ ……..\n\n________________________________________\nفایل شخصی !!!!!!!\n\nآپارتمان ۹۵ متر \/ ۲خواب \/ تاپ لوکیشن اباذر\n\nمناسب سرمایه گذاری \/ بسیار خوش نقشه\n\nاملاک تماس نگیرد با تشکر !!!!!!\n\nمالک فروشنده واقعی !!!!!!\n\n________________________________________\n\nبرای بازدید و اطلاعات بیشتر تماس بگیرید ☎️\n\nمُـشاور تَـخصُصی مَــنطقِه\nشاهان هستم ☀️\n\n▪️“ 1% OPALL DEPARTMENT- \" SHAHAN\"▪️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/pft5DpeWRHGd-SezITuNKQ\/dbf9818d-06e4-48fc-ba28-53bace9e0ecb.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0UsY9z",
+            "adId": "wa0UsY9z",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "۱۰۲متر\/دو خوابه \/جلفا",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/W7zBehQN9UAZr_pam1V30g\/73d773e2-66cb-411c-97c6-1883937c04ef.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": 300000000,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ مسکونی",
+                    "اجارهٔ آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "سید خندان (جلفا)",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:48:47Z",
+            "location": {
+                "lat": 35.75061052329593,
+                "lng": 51.44367531874053
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:48:00Z",
+            "priceType": "rent",
+            "scrapedAt": "2026-12-30T08:48:51.390038Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0UsY9z",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1375,
+                "طبقه": "۲ از ۴",
+                "متراژ": 102,
+                "انباری": true,
+                "پارکینگ": true,
+                "جهت ساختمان": "شمالی",
+                "نوع آشپزخانه": "اپن",
+                "آسانسور ندارد": true,
+                "اجارهٔ ماهانه": "۸۰,۰۰۰,۰۰۰ تومان",
+                "تعداد واحد در طبقه": 1,
+                "تعداد کل طبقات ساختمان": 4,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "واحد تخلیه و آماده تحویل\n\nمحله آرام و خلوت\n\nساختمان کم تردد و کم جمعیت\n\nواحد پر نور و خوش نقشه\n\nاین موارد و موارد دیگر فقط با یک تماس:\n\nمشاور شما: ساجدی مسکن شهر\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/BtNhEOXcVN-eaFmwSfpuRA\/73d773e2-66cb-411c-97c6-1883937c04ef.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0s7iPB",
+            "adId": "wa0s7iPB",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 12500000000,
+            "title": "سلمان\/35 متر\/فول\/نورگیر\/زیر فی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7zdqxS1OGzSRsLHQMbgvaw\/75be4845-54e8-4910-808e-e94474c3c000.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xcH4h1sJ0bf0tH_cpos6OQ\/dd6f6f40-9213-460e-b651-ffc30d17cb75.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DDIobw1iYnKJnaBLdr2lZg\/03b0fdfd-108e-4b6c-9ca5-5a31f5dbf916.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lAjgcdlyXlqtZNy19EZKUQ\/054c0d8b-d829-4f7f-99d2-d12539368f85.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KnrRrE1pA4GYGj8oTyj_5A\/7915c315-51f7-4f2a-88e3-6f074df645cc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/41tmxI2MW_I_Q2kJ4vg7qQ\/52f673bc-edc7-4d06-8405-a3b2c67ddd26.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-KAR3e9us-1RNhrpBpstJA\/852940db-4dd8-416e-9d7b-a152320371df.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "خواجه نظام الملک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:48:45Z",
+            "location": {
+                "lat": 35.7128271943503,
+                "lng": 51.44929601439088
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:48:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:48:51.392113Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0s7iPB",
+            "attributes": {
+                "اتاق": 1,
+                "ساخت": 1405,
+                "طبقه": "۴ از ۴",
+                "متراژ": 35,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد پارکینگ": 1,
+                "تعداد واحد در طبقه": 1,
+                "تعداد کل طبقات ساختمان": 4,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 7,
+            "description": "اگر قرار است برای خرید ملک هزینه کنید،\nقبل از قیمت، موقعیت و ارزش واقعی فایل را بررسی کنید.\n\n[35] متر | [1] خواب\n[پارکینگ سندی\/آسانسور\/انباری]\n\n[گرگان\/سلمان فارسی\/...]\n✔️ [نوساز با بهترین متریال]\n✔️ [فول امکانات]\n✔️ [نورگیر خوب و نقشه قابل چیدمان]\n\n[12500]\n\nکارشناس امور ملکی سیاوش",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/DZzATNa85wfe5FmTzzJ-Iw\/75be4845-54e8-4910-808e-e94474c3c000.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0QsFn2",
+            "adId": "wa0QsFn2",
+            "city": "تهران",
+            "rent": 1000,
+            "phone": null,
+            "price": null,
+            "title": "۲۰۰متر فرشته\/۲ پارکینگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vTTh0IVlQ8iUp0QWf5asHw\/140456c8-517a-43db-9bb4-3ed5e87b9a01.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": 29000000000,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ مسکونی",
+                    "اجارهٔ آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "الهیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:48:45Z",
+            "location": {
+                "lat": 35.79053806639095,
+                "lng": 51.424732092870215
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:48:00Z",
+            "priceType": "rent",
+            "scrapedAt": "2026-12-30T08:48:51.393848Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0QsFn2",
+            "attributes": {
+                "اتاق": 3,
+                "ساخت": 1398,
+                "طبقه": 2,
+                "متراژ": 200,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "نوع آشپزخانه": "نیمه اپن",
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "imageCount": 3,
+            "description": "۲۰۰متر فرشته\nلوکیشن خوب\nدسترسی سریع به اتوبان و خیابان اصلی\nنئوکلاسیک\nپلان تفکیکی\nآشپزخانه نیمه فرنیش\n۳ خواب\/یک مستر\n________________________\nوروردی از لابی\nسرایدار مقیم\nمشاعات فعال\n۲ پارکینگ\n________________________\nقرارداد قابل تمدید\nمبلغ قرارداد تا بخشی قابل تبدیل\n________________________\nکارشناس خیابانی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/7Kn4I93ZWJLOj2-vOArtzg\/140456c8-517a-43db-9bb4-3ed5e87b9a01.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0UMYvg",
+            "adId": "wa0UMYvg",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 35000000000,
+            "title": "آپارتمان ۸۵متر \/فول امکانات \/ستارخان",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cWo4kkufP0k44H9YnPR63Q\/5cafcf98-555f-4351-a8a5-e31779a085ed.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "توحید",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:48:45Z",
+            "location": {
+                "lat": 35.70882678461547,
+                "lng": 51.3737788097351
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:48:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:48:51.395808Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0UMYvg",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "اتاق": 2,
+                "ساخت": 1397,
+                "طبقه": 2,
+                "متراژ": 85,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد واحد در طبقه": 2,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "زنـدگی\nخانه ای برای امروز ، آرامشی برای فردا\n\nدرود فراوان\n\n✅️آپارتمان ۸۵متری‌ واقع در بهترین فرعی منطقه\n✅️ستارخان _ توحید\n\n✅️فول امکانات\n✅️ پارکینگ _ انباری _ آسانسور _ بالکن\n✅️ بسیار خوش نقشه و خوش ساخت\n✅️پذیرایی دلباز با چیدمان عالی مبلمان\n✅️۲ خواب جادار و استاندارد با کمد دیواری فراوان\n✅️پرده خور رو به آفتاب\n✅️ نورگیر عالی\n✅️بسیار شیک تمیز بدون یک ریال خرج\n✅️ساختمان بسیار شیک و تمیز با همسایگان عالی\n✅️ بدون دیوار مشترک\n✅️محلیت فوق العاده دنج و خلوت با گذر پهن\n✅️دسترسی فوق العاده محلی و تجاری\n\n✅️سند تک برگ آماده انتقال\n\n☎️برای اطلاعات بیشتر و زمان بازدید تماس بگیرید ☎️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/deVrPk7ivdIIdprVjDjeZw\/5cafcf98-555f-4351-a8a5-e31779a085ed.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

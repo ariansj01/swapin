@@ -1,0 +1,536 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "cars",
+    "run_id": "374602d9-88c2-4be3-b176-7fef0777dd10",
+    "fetched_at": "2026-12-30T09:47:02+01:00",
+    "status": "succeeded",
+    "credits_charged": 23,
+    "item_count": 8,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0QM5jq",
+            "adId": "wa0QM5jq",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2420000000,
+            "title": "رانا پلاس 1403 فروش فوری",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/otUhlFELwKKHGQqXbsevIQ\/ce8903b2-2717-4096-9f63-7da70af78f9f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/04z402bRTtdzCkqYcdjDvw\/6bc2c06f-56aa-41e1-b39d-952f0e289646.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/L0E5uLCMOdtOtN1e3IRO5Q\/593eeded-d047-4082-8bbc-e457c218b827.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/N8e3-V2PaWtl2kW_u2AuUw\/d6c3c779-a534-48e3-88b3-1cf623ca0d73.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_Rs3iIij99lewUaLgp5Rsg\/f30f1c34-cd3e-43ac-8f3b-8c750591f456.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eMmaPo-CDeNq24vmvA2-Gw\/7021e3c5-7873-45ce-9011-c4686c12fca4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8GllSQhkRjLK99HHRpWBtw\/9fc2c72c-2beb-4959-b5ac-11f1321f8b8a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IhPaBkpHbJr86Oov09H3-A\/859a076c-c06c-4023-940d-077278e438b2.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "رانا",
+                    "پلاس TU5"
+                ],
+                "slug": null,
+                "nameFa": "پلاس TU5"
+            },
+            "currency": "IRT",
+            "district": "شهرک خرازی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:44Z",
+            "location": {
+                "lat": 35.75510426626759,
+                "lng": 51.16425240821502
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:46:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.441744Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0QM5jq",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 60000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "رانا پلاس TU5",
+                "معاینه فنی": "۹ ماه",
+                "مدل (سال تولید)": "۱۴۰۳ - ۲۰۲۴",
+                "مهلت بیمهٔ شخص ثالث": "۸ ماه"
+            },
+            "imageCount": 8,
+            "description": "سلام\nرانا پلاس 1403\n60هزار تا کار\nماشین بی رنگ ، بدون توضیح\nبسیار تمیز\nبرای بازدید تماس بگیرید\n«فروش فوری»\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hdUzYh-gOZQNsJSEdBLSjA\/ce8903b2-2717-4096-9f63-7da70af78f9f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waXYO8j_",
+            "adId": "waXYO8j_",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6650000000,
+            "title": "دیگنیتی پرایم",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/GhNtRVQzgN6E5NhD9BUCmg\/3fea9936-9996-4488-bc62-f57e65d73791.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bB3AiUEj4VxzBLJZi13Naw\/7ae14a48-b929-427b-91e2-ac1a13f01e0e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8sYQtClkQH5xYriR1hW4qQ\/d3d88d5b-334b-4772-b9ad-b8c2e73793b6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/o6yf0Tf64X_H1aB_qHry_Q\/50838784-7752-4fa8-ba7c-907139812efb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VHd7Q7lPka_4zEfMv80bqg\/3fa33b06-140e-4193-880f-167e5cefed37.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/V__HsGLGgQog3bqKKclP6Q\/7a7ccfd5-19aa-4652-899e-4ccb089eff42.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6KA85IsDIPGKTmlOPSqw1Q\/918741e9-e0b9-4435-97ce-f7282f33279c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QvfmkWdVaWXeOxZs5Apedg\/16b7c0c8-bfaf-4a58-8c3f-54678238c51f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:46:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "دیگنیتی",
+                    "پرایم"
+                ],
+                "slug": null,
+                "nameFa": "پرایم"
+            },
+            "currency": "IRT",
+            "district": "سنائی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:44Z",
+            "location": {
+                "lat": 35.726957795466,
+                "lng": 51.421929393824
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-08T11:16:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.444743Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waXYO8j_",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 5000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "دیگنیتی پرایم",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "مهلت بیمهٔ شخص ثالث": "۴ ماه"
+            },
+            "imageCount": 8,
+            "description": "دیگنیتی پرایم\nگارانتی فعال\nماشین بدون خط خش بدون رنگ\nداخل مشکی\nماشین خانگی کم کار\nآگهی شخصی\nتخفیف پای معامله",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۷ آذر ۱۴۰۵، ۱۴:۴۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/J63Zj8X8KXcw9F3WP1A68g\/3fea9936-9996-4488-bc62-f57e65d73791.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wag4t0Ji",
+            "adId": "wag4t0Ji",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1850000000,
+            "title": "سهندs\/صفر\/۱۴۰۵",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/v6OlOZCqg17cuCrnfVXZ1A\/446b3daa-daa2-4dac-81e7-d2d846123a51.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:46:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "سایپا",
+                    "سهند",
+                    "S بنزینی معمولی"
+                ],
+                "slug": null,
+                "nameFa": "S بنزینی معمولی"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:40Z",
+            "location": {
+                "lat": 35.720266961948,
+                "lng": 51.346735262643
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-15T06:32:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.447826Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wag4t0Ji",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "سایپا سهند S بنزینی معمولی",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶"
+            },
+            "imageCount": 1,
+            "description": "⚜️هلدینگ میشا صنعت خودرو⚜️\n\n⚜️عاملیت مجاز با کد ثبت ۶۱۶۶۸۶⚜️\n\nفروش تمامی خودرو های صفر موجود در بازار\n\nفروش نقدی و تحویل فوری\n\nامکان معامله با طلا،دلار و سکه\n\nخودرو ها موجود در شوروم و قابل بازدید\n\nامکان معاوضه با خودروهای صفر و کارکرده شما\n\nرویت خودرو توسط شما قبل از هرگونه واریزی\n\nحمل خودرو ها توسط خودرو بر مجموعه\n\n⚠️بدون هیچ نگرانی خرید کنید چون در تمامی مراحل همکاران بنده همراه شما هستند⚠️\n\n❗️برای اطلاعات بیشتر و دریافت قیمت لحظه ایی\nخودرو، لطفاً باکارشناس فروش تماس بگرید❗️\n\nکارشناس شما: پارسا",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۴ آذر ۱۴۰۵، ۱۰:۰۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/GJ44hcIrbnqYk9tn8DIu8A\/446b3daa-daa2-4dac-81e7-d2d846123a51.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0QMpTX",
+            "adId": "wa0QMpTX",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7700000000,
+            "title": "تیگو7پرو پریمیوم مدل۱۴۰۴",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hLHSj6s2xfevtUdMF3pKXg\/9034ba0f-3900-4ac7-b7ad-dbdf6926dd52.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9HxHBusOc_AN2W0TPDUWQg\/1632a7a3-15b7-4933-967d-7e5bc24c0a5e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/P4BbJmFkUsMym3mA6jqymQ\/228e16a5-e2a3-4200-b421-59cea18bd510.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6gzMsVMVuA6MnRU62q8nrQ\/9a0d4270-75be-4f35-9c55-2d1513fd8e75.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "فونیکس",
+                    "تیگو 7 پرو پریمیوم"
+                ],
+                "slug": null,
+                "nameFa": "تیگو 7 پرو پریمیوم"
+            },
+            "currency": "IRT",
+            "district": "علم و صنعت",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:35Z",
+            "location": {
+                "lat": 35.74260192382,
+                "lng": 51.500892578208
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:46:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.450610Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0QMpTX",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 11000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "فونیکس تیگو 7 پرو پریمیوم",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۴ ماه"
+            },
+            "imageCount": 4,
+            "description": "⚜️اتو گالری کمیجانی⚜️\nسالم وبیرنگ\nکم کارکرد،به شرط کارشناسی شما\nگارانتی فعال\nاقساط هم میکنیم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/R8NtXt_E_qJToMogFdy1Lg\/9034ba0f-3900-4ac7-b7ad-dbdf6926dd52.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Qc2mh",
+            "adId": "wa0Qc2mh",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 650000000,
+            "title": "وانت 88",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wKCwzb5fwjlLI5-24VcYxg\/d044f1ba-e71c-4253-bace-da768b21c7c9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KevyMnNAK4caw8V2ZsWfrw\/a26865cf-48e5-44a2-ae07-35f7a1601de3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6yaTMleJQMjX6TXhVY_b0w\/6d3fabf7-1197-47aa-9c5e-63dbff472536.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پیکان",
+                    "وانت",
+                    "بنزینی"
+                ],
+                "slug": null,
+                "nameFa": "بنزینی"
+            },
+            "currency": "IRT",
+            "district": "پرستار",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:28Z",
+            "location": {
+                "lat": 35.687425317515,
+                "lng": 51.490550220115
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:46:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.452469Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Qc2mh",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 318000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پیکان وانت بنزینی",
+                "مدل (سال تولید)": "۱۳۸۸ - ۲۰۰۹",
+                "مهلت بیمهٔ شخص ثالث": "۱۰ ماه"
+            },
+            "imageCount": 3,
+            "description": "وانت مدل 88\nبیمه 10 ماه\nیه گلگیر رنگ\nفنی سالم\nشاسی جلو یه طرف جوش\nمعاینه فنی تا برج 5",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ji_dlr7RHATEOaZw19z2LQ\/d044f1ba-e71c-4253-bace-da768b21c7c9.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Qs2VW",
+            "adId": "wa0Qs2VW",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 370000000,
+            "title": "پراید مدل ۷۹",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/C-h12olK3vYGSWhxrS7bOA\/e2eec7aa-bf7e-448c-80b5-728568e16390.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "صندوق‌دار",
+                    "بنزینی"
+                ],
+                "slug": null,
+                "nameFa": "بنزینی"
+            },
+            "currency": "IRT",
+            "district": "ولنجک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:28Z",
+            "location": {
+                "lat": 35.804851091265,
+                "lng": 51.397834547358
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:46:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.453935Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Qs2VW",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 1000000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پراید صندوق‌دار بنزینی",
+                "مدل (سال تولید)": "۱۳۷۹ - ۲۰۰۰",
+                "مهلت بیمهٔ شخص ثالث": "۱۱ ماه"
+            },
+            "imageCount": 1,
+            "description": "پراید مدل ۷۹\nفنی سالم\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/nGSveVxJP4RMqa1JgA8Ljg\/e2eec7aa-bf7e-448c-80b5-728568e16390.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wawgfNyT",
+            "adId": "wawgfNyT",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 9000000000,
+            "title": "پرادو ۲۰۰۵",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9fYq_X7dFVQo3miZC555nQ\/127130a9-cfdd-4c74-aeb5-f388b5ae312b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/U0yddnqRYizI4Zu48lk4rg\/e62cbafa-0e41-4d68-a509-394d7a477b5d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/fD6nhbJsdJd9TCGdcxX86A\/3510b74a-6003-40aa-a9e0-59997fde3d8c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_s9ms0YSsvQ1Sz7nNc8MgQ\/73fe8c14-cbf6-4daf-9df6-6a11a4168a02.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lIcY5g0iuwG5oKrAzfbFbw\/99b19961-835b-4d2a-841f-27e907a08ddc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rXDdHbwD0lywAfKlR6Nntw\/28092201-553c-4453-95dd-85ac8cd7ff92.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZgtTP78PxkwoSgFdlFKAZw\/0d727bdc-06f3-4c19-aac2-5a183a5cd5f9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/WaXXOJpOSUAnCNxwTUtE3Q\/3b0f1b1e-c13c-4a1b-8b12-502d7a966d6d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SO8ISZSefDVR8D_imtnl4A\/3473d792-7649-4b54-bccc-4351a273ff9b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Dotf1L-AK9m25l1F0GgSFw\/47d01dc7-2c64-4825-aef5-d62dc97842de.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wxUppM1XtvUSnvqSnnMySQ\/69649fc7-77b5-4bea-bbbd-a78e0c6677f6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RgT4chwPoMD3Zxncm0owQQ\/16989e9f-dca1-4daa-8b05-dc7a8d0d117e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZGXZ9g-IF7h2Yp8MHbdhIA\/323ae3ed-0958-423c-97db-244b1ce65ab0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:46:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تویوتا",
+                    "پرادو ۴ در",
+                    "۴ سلیندر"
+                ],
+                "slug": null,
+                "nameFa": "۴ سلیندر"
+            },
+            "currency": "IRT",
+            "district": "مرزداران",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:27Z",
+            "location": {
+                "lat": 35.73986008771,
+                "lng": 51.336014368217
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T11:37:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.455609Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wawgfNyT",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "کارکرد": 400000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "تویوتا پرادو ۴ در ۴ سلیندر",
+                "مدل (سال تولید)": 2005,
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 13,
+            "description": "خودرو از لحاظ فنی سالم و بدون عیب و نقص\nیک لکه رنگ صندوق مابقی بدون رنگ\nکیلس استارت دارد خودم گذاشتم\nباطری نو میباشد\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۵:۰۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/2Z4fuSIBqyDyPdtKi2s60g\/127130a9-cfdd-4c74-aeb5-f388b5ae312b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Q8yxt",
+            "adId": "wa0Q8yxt",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2280000000,
+            "title": "سمند سورنxu7p",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/p_BW8MxbHAloGuIZp78PKw\/8a9641c6-c37a-4379-bc18-9ce65ab05841.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lR7AQjMyumRPgcsB8bl2-A\/395e1e68-ef5e-48f9-b096-5a6c0c667c84.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_HefB63mFpyotgN2m80WNA\/cc2d2e44-2c0a-4c8d-a007-bf80b11cc9c7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1Xhl6-AWdma_vfwnpD9EDA\/9d2ad7e3-16a6-4502-87f7-73305a389f24.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/htVg2eDQuwhaZXiLjBSfsw\/af04e8d1-9c96-4829-8017-c44e6456de92.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/x12PMKYIxiNzC0_Ec7VfnA\/d5de93ee-e5c0-4150-9db7-38ddaedc8499.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Kaa6xakUJgoquxRfzCTwvw\/1d5a952e-b475-48d2-bc65-c457736d3d81.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "سمند",
+                    "سورن",
+                    "پلاس",
+                    "XU7P بنزینی"
+                ],
+                "slug": null,
+                "nameFa": "XU7P بنزینی"
+            },
+            "currency": "IRT",
+            "district": "المهدی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:46:25Z",
+            "location": {
+                "lat": 35.775219584932,
+                "lng": 51.335349581003
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:46:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:46:48.457242Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Q8yxt",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 38000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "سمند سورن پلاس XU7P بنزینی",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "مهلت بیمهٔ شخص ثالث": "۸ ماه"
+            },
+            "imageCount": 7,
+            "description": "خودرو مالیدگی دو طرف داشته pdr شده کارشناسی همراه مکانیک دولکه لیسه گیری دارد در عکس کارشناس همراه مکانیک نشان داده بیمه بدنه برج 10امسال بیمه شخص ثالث برج 5سال 1406 دریچه گاز سیمی روکش صندلی دارد تصادف عقب و جلو ندارد سرویسها در نمایندگی انجام شده گارانتی فعال است\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/-boEgNnbL5oq2vRudjL_QQ\/8a9641c6-c37a-4379-bc18-9ce65ab05841.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

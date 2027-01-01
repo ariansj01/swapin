@@ -1,0 +1,142 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "mobile-phones",
+    "run_id": "e632406f-e4c5-4fb2-9916-30debc70d161",
+    "fetched_at": "2026-12-27T16:46:01+01:00",
+    "status": "succeeded",
+    "credits_charged": 17,
+    "item_count": 2,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waxIznEP",
+            "adId": "waxIznEP",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 130000000,
+            "title": "سامسونگ S23 FE ۲۵۶ گیگابایت",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VsChkKImPnyrYNET3IZlkg\/76c02091-81f4-4623-bf25-e381091fc41b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wwuME4YznU2PRhrbta6EgQ\/4385f65f-ac54-47f2-a9ab-9f1704f30e0c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kt8TVyMtKikW6pN44AHz3Q\/659b0649-22c3-4c50-85dc-1e767b89d46f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/U8ocimK79DfE5iR2kQkp_Q\/8ec42b45-8c9d-44d2-8ae1-85f1689e1144.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kVv3D0a8pBfrC-Z7EtGnJg\/91f869b7-3c7d-456a-9cc9-46e6c28a4e2d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XAt4-07W835bwJEP_29I6g\/ec42ce3e-645c-4ae4-89bb-3c89ce6dc087.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/3GBM2zL_81uTSrQKDetSdQ\/10167249-9cbf-4841-9a98-596ca76d5284.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2o2uY3Pj9feRvBaAUGl37A\/9b93bf69-2b33-427c-b39b-0db9c34e5073.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy s23 fe"
+                ],
+                "slug": null,
+                "nameFa": "samsung galaxy s23 fe"
+            },
+            "currency": "IRT",
+            "district": "نیروی هوایی (پیروزی)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:45:47Z",
+            "location": {
+                "lat": 35.698365753004,
+                "lng": 51.481156958257
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:45:49.573658Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxIznEP",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "سامسونگ Galaxy S23 FE",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 8,
+            "description": "حافظهٔ داخلی ۲۵۶ گیگابایت، رم ۸ گیگابایت، دو سیم‌کارته، اصل و در حد نو، رنگ خاکستری، بدنه بدون خط‌وخش\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Z5P8LsLtIhmgRc1ucbwYhA\/76c02091-81f4-4623-bf25-e381091fc41b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxIDjRN",
+            "adId": "waxIDjRN",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 52000000,
+            "title": "آیفون xs",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iE-GptmIRyJ0mBalli5vZA\/43bea969-af4b-4948-847f-cfbd9a2786b0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone xs"
+                ],
+                "slug": null,
+                "nameFa": "apple iphone xs"
+            },
+            "currency": "IRT",
+            "district": "پرستار",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:45:24Z",
+            "location": {
+                "lat": 35.692653820566385,
+                "lng": 51.48956786962599
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:45:49.575490Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxIDjRN",
+            "attributes": {
+                "رنگ": "طلایی",
+                "وضعیت": "کارکرده",
+                "مقدار رم": "۴ گیگابایت",
+                "برند و مدل": "اپل iPhone XS",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "اندازه صفحه‌نمایش": "5.8 اینچ"
+            },
+            "imageCount": 1,
+            "description": "ایفون xs 256 سالم و اصلی از سری m\nبدون فیس ایدی و ریپک\nرنگ طلایی\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ONIi9dW3ZSftDaOgoscsKA\/43bea969-af4b-4948-847f-cfbd9a2786b0.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

@@ -1,0 +1,520 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "cars",
+    "run_id": "cfdcf6da-49f6-408d-8af8-9aaef3427e2e",
+    "fetched_at": "2026-12-30T09:48:01+01:00",
+    "status": "succeeded",
+    "credits_charged": 23,
+    "item_count": 8,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/gayvMo_3",
+            "adId": "gayvMo_3",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2800000000,
+            "title": "تارا v1 صفر و آماده تحویل",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CK98l3bKIN5sy7_gJfq5Sw\/af4a1f72-de7d-4067-9c47-97977f00b1c8.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تارا",
+                    "دنده‌ای V1"
+                ],
+                "slug": null,
+                "nameFa": "دنده‌ای V1"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:40Z",
+            "location": {
+                "lat": 35.721977155986,
+                "lng": 51.336582850965
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-10T07:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.405916Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gayvMo_3",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "تارا دنده‌ای V1",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 1,
+            "description": "تارا V1 دنده‌ای | صفر کیلومتر\n\n✨ خودرویی خوش‌ساخت با طراحی جذاب و امکانات کاربردی\n\nامکانات و مشخصات:\n▪️ موتور TU5P\n▪️ گیربکس ۵ سرعته دستی\n▪️ کروز کنترل\n▪️ فرمان برقی\n▪️ نمایشگر لمسی\n▪️ دوربین و سنسور عقب\n▪️ تهویه مطبوع\n▪️ آینه‌های جانبی برقی\n▪️ چراغ روشنایی روز\n▪️ ترمز ABS و EBD\n▪️ کیسه هوای راننده و سرنشین\n\nشرایط فروش در فرزاد خودرو:\n\n✅ خودرو صفر کیلومتر\n✅ تحویل فوری\n✅ امکان بازدید خودرو پیش از خرید\n✅ امکان کارشناسی قبل از پرداخت\n✅ ۲۴ ساعت مهلت تست و کارشناسی\n\nبرای دریافت اطلاعات بیشتر و استعلام قیمت تماس بگیرید.\n\nخانم افشار | کارشناس فروش فرزاد خودرو\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۹ آبان ۱۴۰۵، ۱۱:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/w-L0Nei5nXKL_W2s2KcmAQ\/af4a1f72-de7d-4067-9c47-97977f00b1c8.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaVf9KEV",
+            "adId": "gaVf9KEV",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3500000000,
+            "title": "فردا موتور 511 FMC صفر تحویل روز",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RDZaKc6tfgBw9XqdrDiNLQ\/d63dfb77-2cbb-4c6f-b41a-842f703240b1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "فردا",
+                    "511"
+                ],
+                "slug": null,
+                "nameFa": "511"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:40Z",
+            "location": {
+                "lat": 35.721456935846,
+                "lng": 51.348009934194
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-19T08:57:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.409701Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaVf9KEV",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "فردا 511",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 1,
+            "description": "✨️خودرو لند نمایندگی رسمی خودرو های صفر کیلومتر✨️\n✅ ۱۵ سال سابقه درخشان در زمینه خودرو\n✅️تحویل خودرو با کفی ایمن و مطمئن\n✅ دارای دو شعبه فعال در غرب\n✅ تحویل خودرو در کوتاه‌ترین زمان\n✅ فروش نقدی\n✅ تنوع رنگ\n✅امکان نصب هر گونه اپشن سفارشی\n✅امکان فروش تعداد برای شرکتها وارگان های دولتی وجود دارد\n\n❌امکان معاوضه با طلا، دلار، سکه و….❌\n❌امکان معاوضه با خودرو کارکرده و صفر❌\n✅ امکان بازدید و کارشناسی خودرو قبل از تسویه\n✅️بدون کمسیون و کارمزد\n\n⚜️مزایای خرید:\nبیمه شخص ثالث معتبر رایگان گارانتی فعال شرکتی ۷۰ درصد تخفیف بیمه بدنه 24ساعت حق کارشناسی مجدد\n⚜️کارشناس فروش:خانم سالمی\nجهت دریافت قیمت روز خودرو و مشاوره رایگان تماس بگیرید☎️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۷ مهر ۱۴۰۵، ۱۲:۲۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/e467snuo_vEwBWVRThIVhQ\/d63dfb77-2cbb-4c6f-b41a-842f703240b1.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/watgRa_G",
+            "adId": "watgRa_G",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2700000000,
+            "title": "207دستی پانامدل1400",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uP2VruydcRCopEoTd0dnjg\/6a6271d8-5624-4779-bbeb-34be27bc47de.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FA_90IMc8zZpp_CT3ZneVA\/2789a6e4-b827-459b-9447-eff277725bd5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6rydUKMmMHX-hxXR7Wo3pw\/1f84dd9d-6ea3-4e85-ab78-63a51d48918d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/fqccdD5m8gHgTQ0P_o0Sog\/6e4c81f7-9d5f-4425-93b7-ee755edf90de.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/U_psvGt3Jj46DX2yrX1j2Q\/ed621abc-06c8-4896-a5de-0a3c8670f295.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SA8BPAgTRo6qiB1bhGPvuw\/dde99a46-ee61-41a9-8995-8d366814d576.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/L7TU7oOncSEeqc4UaUAHFw\/e93c5457-a2e7-4f2a-b191-c6fbfbdbabc5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zg2vln_kpTqMjiPaMEKC1A\/a6e580c8-b508-44a3-a388-4ae8b0beeece.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8a2QvIVvxxA6Kodf2QV8bg\/10460017-bdee-4c71-9288-e08a7555eabc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XDasqKZWbXAXQFaPdXxx4Q\/717bc272-4a85-49d9-a30e-182f3ea9a2bf.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DQQIJsfPArIDL9-VeYoAbQ\/b9280c27-68d4-403e-8d58-85219051b0b9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/gTbYvJFyw_KiRmaf8SUN5Q\/6a6f7699-c2c5-490f-aa79-3f0ae6e5bdad.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "207i",
+                    "پانوراما دنده‌ای TU5"
+                ],
+                "slug": null,
+                "nameFa": "پانوراما دنده‌ای TU5"
+            },
+            "currency": "IRT",
+            "district": "شهرک ابوذر",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:36Z",
+            "location": {
+                "lat": 35.622312843356,
+                "lng": 51.358914787974
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-24T13:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.413566Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/watgRa_G",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 86000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 207i پانوراما دنده‌ای TU5",
+                "مدل (سال تولید)": "۱۴۰۰ - ۲۰۲۱",
+                "مهلت بیمهٔ شخص ثالث": "۲ ماه"
+            },
+            "imageCount": 12,
+            "description": "ماشین از اول دست خودم بوده\nگلگیر سمت راننده اندازه یه کف دست رنگه به دلیل مالیدن به جدول بدون تصادف میباشد و کاملا سالم\nکارکرد ماشین واقعی به شرط کارشناسی\nبیمه تا برج ۱۱ دارد\n۴حلقه لاستیک ۲۰۵ خارجی ۴ ماهه انداختم\nهدلایت برای چراغ های جلو(کوچک_نور پایین_نور بالا)\nسقف داخل نورپردازی شده طبق عکس\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ دی ۱۴۰۵، ۱۶:۳۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/kRhDaoo8oupCVYP8ibYtFA\/6a6271d8-5624-4779-bbeb-34be27bc47de.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxoARxN",
+            "adId": "waxoARxN",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 9660000000,
+            "title": "فروش اقساطی - کمری هیبرید چین - مدل ۲۰۲۶",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/koSPdeYMhr1v6Saf8r6fZA\/4c4a69e2-560b-42ff-8f5d-295092b87d14.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bH2UlIU5CT2cNkyukVIwBA\/70dc54c3-16d3-4517-9785-cd4238449d61.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تویوتا",
+                    "کمری",
+                    "y hybrid Se 2.5L"
+                ],
+                "slug": null,
+                "nameFa": "y hybrid Se 2.5L"
+            },
+            "currency": "IRT",
+            "district": "آسمان",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:35Z",
+            "location": {
+                "lat": 35.780038478267,
+                "lng": 51.356356708808
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T12:53:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.417559Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxoARxN",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "هیبرید",
+                "برند و مدل": "تویوتا Camry hybrid Se 2.5L",
+                "مدل (سال تولید)": 2026,
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 2,
+            "description": "⭐ساره خودرو⭐\n✅✅فروش اقساطی کلیه محصولات تویوتا\n\nپیش پرداخت: 9,660,000,000 تومان\nاقساط 24 ماهه: 704,375,000 تومان\n✔عضو رسمی اتاق بازرگانی\n✔بازپرداخت از۶ الی ۲۴ ماه\n✔ سند و پلاک خودرو به نام خریدار\n✔ بدون نیاز به ضامن\n✔ در صورت نداشتن دسته‌چک، امکان ارائه و دریافت چک شخص ثالث نیز امکان‌پذیر است\n✔بدون دریافت کمیسیون\n✔ خودرو به همراه بیمه ثالث و گارانتی\n✔بیمه بدنه از روز اول\n✔ضمانت کارشناسی بدنه و رنگ خودرو\n✔ امکان اخذ نوبت نمایندگی جهت سرویس های دوره ای\n✔ ارسال خودرو به سراسر کشور با خودرو بر تا درب منزل\n\n⚜️ شعبات شرکت ساره خودرو با بیش از ۲۰ سال سابقه درخشان در فروش اقساطی انواع خودرو داخلی و وارداتی\n✅جهت کسب اطلاعات بیشتر با شعب فروش تماس حاصل فرمایید.\n⏰ساعت کاری : همه روزه از ساعت ۸:۳۰ الی ۱۸:۰۰ به جز ایام تعطیل ۵شنبه ها از ساعت ۸:۳۰ الی ۱۳:۰۰\n⌖شعبه سعادت آباد: آسمان ها ، نبش آسمان پنجم شرقی ، پلاک ۳۵\nنمایشگاه ساره خودرو\nبرای ارائه خدمات بهتر حضورا مراجعه فرمایید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۶:۲۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/g01Q_2ypUV-8Lbil2kDyrw\/4c4a69e2-560b-42ff-8f5d-295092b87d14.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayUAS3l",
+            "adId": "wayUAS3l",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6670000000,
+            "title": "هایما s7 پرو مدل ۱۴۰۴",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UkU4dBPyBBA6HgrvNFDwrw\/50fd72c6-2fbc-4b71-9856-2de2da5fd842.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/WB2i_3Ewu-hPF1OHnrnINg\/cc7d3baa-7070-47b7-9868-4466b65542c7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UwRpwgkJ3dLqr6LFzS1TdQ\/c05044e0-5fce-464b-af38-40c5f782bbb8.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "هایما",
+                    "S7",
+                    "Pro 1.5 لیتر توربو"
+                ],
+                "slug": null,
+                "nameFa": "Pro 1.5 لیتر توربو"
+            },
+            "currency": "IRT",
+            "district": "مرزداران",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:34Z",
+            "location": {
+                "lat": 35.735836046085105,
+                "lng": 51.33616666055252
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T06:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.420070Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayUAS3l",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 19000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "هایما S7 Pro 1.5 لیتر توربو",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 3,
+            "description": "خودرو بیرنگ و خط خش\nگارانتی فعال\nکف پایی ۳ بعدی\nبه نام خودم هستش\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ دی ۱۴۰۵، ۱۰:۱۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/HD19BJfbBA5faL-YYCkZZg\/50fd72c6-2fbc-4b71-9856-2de2da5fd842.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0MMKqz",
+            "adId": "wa0MMKqz",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6200000000,
+            "title": "بدون رنگ سالم سالم",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/h6EA3cMHl4hAjUIHVEidpQ\/22f4ec91-2ffe-4150-97cb-ff1f4741aead.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dJrqQOTHK1ufwn6t3nZMjA\/44a48b43-781f-426a-8ae7-dcfa41141854.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rExt_EnwmwjIwXNpxRUKWg\/80b95cb4-6d6a-4607-a95d-d9d3ee29f6c4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/yrI-fPL9zzytaC2ZDQmaNQ\/a55d1ca5-1148-4326-8e12-7564474345c9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/n3jKYR2qdz8BXuf0rVG0lg\/94290c75-721d-49fe-9e11-248de095360c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AR19DGqRpYoBuJs0X19R-Q\/69c52e27-d093-46af-ada1-e4a5384d0d90.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "کی‌ام‌سی",
+                    "K7"
+                ],
+                "slug": null,
+                "nameFa": "K7"
+            },
+            "currency": "IRT",
+            "district": "نارمک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:33Z",
+            "location": {
+                "lat": 35.73811940112,
+                "lng": 51.493699368713
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.421777Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0MMKqz",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 23000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "کی‌ام‌سی K7",
+                "مدل (سال تولید)": "۱۴۰۲ - ۲۰۲۳"
+            },
+            "imageCount": 6,
+            "description": "کی ام سی\nبدون رنگ\nکم کارکرد\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/eQNm87dIXWyAwC4WjUOjUQ\/22f4ec91-2ffe-4150-97cb-ff1f4741aead.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga5fVuaC",
+            "adId": "ga5fVuaC",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 11800000000,
+            "title": "تیگو 8 پرومکس دو دیفرانسیل .. مدل 1405 صفر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/g0jIFHtLLj5XwcXk0-IQEw\/182b23ec-f8a3-46d7-91d4-f8cb40352a2b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "فونیکس",
+                    "تیگو 8 پرو مکس آی ای (F8 PRO MAX IE)"
+                ],
+                "slug": null,
+                "nameFa": "تیگو 8 پرو مکس آی ای (F8 PRO MAX IE)"
+            },
+            "currency": "IRT",
+            "district": "تهران‌ویلا",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:31Z",
+            "location": {
+                "lat": 35.7197938,
+                "lng": 51.363094
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-15T06:57:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.423626Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga5fVuaC",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "فونیکس تیگو 8 پرو مکس آی ای (F8 PRO MAX IE)",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": 2026,
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 1,
+            "description": "فونیکس تیگو ۸ پرومکس IE مدل ۱۴۰۵\n\n⚙️ موتور ۲ لیتری توربو، ۲۵۴ اسب‌بخار، گشتاور ۳۹۰ نیوتن‌متر، گیربکس ۷ سرعته دوکلاچه، دو دیفرانسیل و ۷ نفره.\n\n✨ امکانات: سقف پانوراما، نمایشگرهای دیجیتال، صندلی گرم‌کن و سردکن، دوربین ۳۶۰، صندوق برقی، کروز تطبیقی و رادارهای ایمنی.\n\nنمایشگاه اتومبیل کاسپین\n\nنمایندگی سایپا، ایران‌خودرو، مدیران خودرو و بهمن موتور\n\n✅ تحویل فوری | سند آزاد | گارانتی کامل\n✅ بازدید قبل از پرداخت | بدون کمیسیون\n✅ یک سال بیمه شخص ثالث و ۷۰٪ تخفیف بیمه بدنه\n\nستارخان، سه‌راه تهران‌ویلا، پلاک ۱",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۴ آبان ۱۴۰۵، ۱۰:۲۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/WBS0zwZmR8aZa-_hPAslZA\/182b23ec-f8a3-46d7-91d4-f8cb40352a2b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Qc2jT",
+            "adId": "wa0Qc2jT",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 9550000000,
+            "title": "النترا 2025 نسخه فول وارداتی شرکت کرمان موتور KTL",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/w35WjMFGKri_q677df6Vfw\/c0b62b85-829a-466e-bf70-9e553e393bed.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TbmoK6wjy2eaRm7nI-AFKw\/eea30a49-79d3-4b49-9b9a-c83aed901bc8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/lAfLjFCo9Xt99QSYR5tI2Q\/d409ef4a-bcc1-4e25-849f-92e7acd5f09b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/s-YAA5hzVU2X4kq7EtutvA\/ba8f9234-a9ec-42d6-b46f-6e0ce5d1be34.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QayfHcrH9JkZRVGtPOEnSQ\/f5d5cb5f-0137-4405-be31-e9be31f46e9e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PBo88KCuU7_2U0ansvudKA\/079ec360-32ce-4fd5-aa3d-49409cb6a0e7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "هیوندای",
+                    "النترا",
+                    "1500cc"
+                ],
+                "slug": null,
+                "nameFa": "1500cc"
+            },
+            "currency": "IRT",
+            "district": "اکباتان",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:31Z",
+            "location": {
+                "lat": 35.7077434488899,
+                "lng": 51.31142442495472
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:47.425332Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Qc2jT",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 14600,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "هیوندای النترا 1500cc",
+                "مدل (سال تولید)": 2026
+            },
+            "imageCount": 6,
+            "description": "النترا نسخه فول مدل 2025 ,مشابه صفر گارانتی فعال\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/6X8EPbfqIQIKEu67yiHuMQ\/c0b62b85-829a-466e-bf70-9e553e393bed.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

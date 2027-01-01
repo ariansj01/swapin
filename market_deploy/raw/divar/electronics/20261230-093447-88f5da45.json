@@ -1,0 +1,1454 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "electronics",
+    "run_id": "88f5da45-acc0-4439-b66e-c6b2febad62f",
+    "fetched_at": "2026-12-30T09:34:47+01:00",
+    "status": "succeeded",
+    "credits_charged": 41,
+    "item_count": 25,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Es1Ul",
+            "adId": "wa0Es1Ul",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 73000000,
+            "title": "ایفون ۱۳ پرو مکس اقساط iphone 13 promax",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_hw64LdDe-6FpewKZ1auIw\/a48b8a23-3cb4-4830-ba06-55f0584bec2d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Sq-SHb__HmPM-RnY87R8Mw\/a6bc1508-9321-4fbb-9b90-2b8dcb0bdd9d.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 13 pro max"
+                ],
+                "slug": null,
+                "nameFa": "apple iphone 13 pro max"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:24Z",
+            "location": {
+                "lat": 35.722172877367,
+                "lng": 51.340770145101
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.749198Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Es1Ul",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "مطرح نیست",
+                "فروش قسطی": "بله",
+                "برند و مدل": "اپل iPhone 13 Pro Max",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۸۱ درصد",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 2,
+            "description": "سلاو دوست عزیز ۱۳ مکسzaa dاوردم برات که نه باز شدگی نه تعمیر ۲ ماه مهلت تست فروشگاه و داره و من فاکتور سر برگ دار بهت میدم تازه طرح تعویض و شرایط اقساط هم داریم اطلاعات بیشتر میخوای تماس بگیر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ULXywe2BJKjkilGY7LpwpA\/a48b8a23-3cb4-4830-ba06-55f0584bec2d.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wYKAQ-i4",
+            "adId": "wYKAQ-i4",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5000,
+            "title": "برد تلویزیون ال ای دی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/WXJ19AyhK7y_59CpFIfgcQ\/2b8df4f9-f1a4-4e0e-a329-64ee28d0ebd7.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/zRCJa99FlBhmyywtRp6-VA\/bb0116e3-b4fc-4c15-9029-8ea4639857fa.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/rkIKR7bFraKpnaCr4bsW0w\/9e925951-e2c9-45a9-965f-6c428eeb890d.jpg.jpg"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "صوتی و تصویری",
+                    "تلویزیون و پروژکتور"
+                ],
+                "slug": null,
+                "nameFa": "تلویزیون و پروژکتور"
+            },
+            "currency": "IRT",
+            "district": "امین حضور",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:24Z",
+            "location": null,
+            "platform": "divar",
+            "postedAt": "2022-08-27T11:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.751410Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wYKAQ-i4",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع کالا": "تلویزیون"
+            },
+            "imageCount": 3,
+            "description": "انواع قطعات و برد های تلویزیون انواع برندها با نصب وضمانت وارسال درب منزل",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ شهریور ۱۴۰۱، ۱۵:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/webp_thumbnail\/bpFHSbuC6grCwEml3rB99Q\/2b8df4f9-f1a4-4e0e-a329-64ee28d0ebd7.jpg.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaYLX2WG",
+            "adId": "gaYLX2WG",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3900000,
+            "title": "دوربین\/دزدگیر\/یو پی اس\/تمام رزولوشن",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cHLlSELbcmd5lTKyr7ydZw\/4f02da0c-c71a-4609-abae-ee677ef2b2bf.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8inv9Q9B_l9RT4wSoYhWgA\/ee34059f-893c-49c4-a900-bf5ebbe570e9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jVQaUqj-IQQDBAoAQLIaKA\/7962b694-3bd6-44d9-8f88-1bc94aef0987.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QgK5d_U5Okwn0EJcuKLa0g\/c7970889-9923-4fd8-be67-4c163d604d18.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "صوتی و تصویری",
+                    "دوربین مداربسته"
+                ],
+                "slug": null,
+                "nameFa": "دوربین مداربسته"
+            },
+            "currency": "IRT",
+            "district": "نارمک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:24Z",
+            "location": {
+                "lat": 35.73607953425594,
+                "lng": 51.49763192466399
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-21T08:09:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.754579Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaYLX2WG",
+            "attributes": {
+                "برند": "سایر",
+                "وضعیت": "نو",
+                "نوع دوربین": "بولت",
+                "نوع دید در شب": "دید در شب رنگی"
+            },
+            "imageCount": 4,
+            "description": "♻️دوربین مداربسته♻️دزدگیراماکن♻️یو پی اس\n\n1️⃣پک دوربین های فول اچ دی\n(برند معتبر، بدون افت تصویر ،دید در شب رنگی)\n\n2️⃣پک دوربین های ۵مگا پیکسلی\n(تصویر شفاف،قابلیت زوم قوی تر،دید در شب رنگی)\n\n3️⃣پک دوربین های 4K, IP\n(کیفیت تصویر عالی،پلاک خوان روز و شب،دید در شب رنگی)\n\n1️⃣\n☑پک ۲ دوربین قیمت 28\/200\/000\n☑پک ۳ دوربین قیمت 33\/700\/000\n☑پک ۴ دوربین قیمت 38\/200\/000\n☑پک ۸ دوربین قیمت 70\/800\/000\n\n2️⃣\n☑پک ۲ دوربین قیمت 29\/700\/000\n☑پک ۳ دوربین قیمت 36\/200\/000\n☑پک ۴ دوربین قیمت 41\/300\/000\n☑پک ۸ دوربین قیمت 77\/200\/000\n\n3️⃣\n☑پک ۲ دوربین قیمت 40\/200\/000\n☑پک ۳ دوربین قیمت 48\/800\/000\n☑پک ۴ دوربین قیمت 56\/600\/000\n☑پک ۸ دوربین قیمت 99\/400\/000\n\n✅پک دزدگیر اماکن سیم کارتی 28\/000\/000\n\n✅پک یو پی اس برق اضطراری 13\/700\/000\n\n✳️ کلیه پک ها شامل\nدوربین دید در شب رنگی ▪️دستگاه ضبط سری هوشمند ▪️ هارد ▪️ اتصالات ▪️ پاور ▪️ آداپتور ▪️ نصب رایگان ▪️ انتقال تصویر▪️ کابل ▪️ میباشد.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ مهر ۱۴۰۵، ۱۱:۳۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/OYaoR7nxQGdM77cRLAcCUA\/4f02da0c-c71a-4609-abae-ee677ef2b2bf.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0IsA4P",
+            "adId": "wa0IsA4P",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 80000000,
+            "title": "lg xboom on9",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RG14z8G1ADBiVOatTY-BJg\/1e0c8f33-bdb7-4a37-8bb2-bb6aeed6ab00.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "صوتی و تصویری",
+                    "سیستم صوتی خانگی"
+                ],
+                "slug": null,
+                "nameFa": "سیستم صوتی خانگی"
+            },
+            "currency": "IRT",
+            "district": "امام حسین",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:20Z",
+            "location": {
+                "lat": 35.700019664809,
+                "lng": 51.447701378287
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.756926Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0IsA4P",
+            "attributes": {
+                "برند": "LG",
+                "وضعیت": "نو",
+                "نوع کالا": "اسپیکر خانگی"
+            },
+            "imageCount": 1,
+            "description": "اسپیکر ال جی دارای دو وفر ۸ اینچی بلوتوث رقص نور و امکانات دیجی\nکاملاً نو نو و سالم و تعمیر نشده\n\nقابلیت‌های اتصال",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/cyDox9bKSEHhaEjpPIAV1w\/1e0c8f33-bdb7-4a37-8bb2-bb6aeed6ab00.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wazU_A-P",
+            "adId": "wazU_A-P",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 130000000,
+            "title": "Ipad mini 7 2024 (سایکل ۲۹ و باتری ۱۰۰)",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uM1gwd7Q_EvRakbPw16sYA\/6fd41c3a-98f1-4cba-aefa-631d5f99f070.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IC2-tpqUaWMR7BMTYjQNsQ\/8feca438-a651-4721-bc80-9de05bb448cb.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "تبلت"
+                ],
+                "slug": null,
+                "nameFa": "تبلت"
+            },
+            "currency": "IRT",
+            "district": "میرداماد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:18Z",
+            "location": {
+                "lat": 35.754047898929,
+                "lng": 51.44138711531
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-29T17:59:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.759735Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wazU_A-P",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "وضعیت": "در حد نو",
+                "سازنده": "Apple - اپل",
+                "مقدار رم": "۸ گیگابایت",
+                "سیستم عامل": "iOS - iPadOS",
+                "وضعیت بدنه": "بدون خط و خش",
+                "اندازهٔ صفحه": "۸ تا ۱۰ اینچ",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت"
+            },
+            "imageCount": 2,
+            "description": "در حد نو‌.بدون خط و خش.دارای گلس و قاب.سایکل شارژ ۲۹.یعنی با نو فرقی ندارد.باتری هلث ۱۰۰٪",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۲۱:۲۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/QJ0vN6SM9wktkkWdnaL8rA\/6fd41c3a-98f1-4cba-aefa-631d5f99f070.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaU15aDp",
+            "adId": "gaU15aDp",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 72000000,
+            "title": "کیس گیمینگ گرافیک ۸ گیگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/qq-qAvLAkABsHPmLNVBnhw\/7421fca6-345e-4bbc-965e-bf0730bb7c96.jpg.jpg"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "رایانه رومیزی"
+                ],
+                "slug": null,
+                "nameFa": "رایانه رومیزی"
+            },
+            "currency": "IRT",
+            "district": "فاطمی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:17Z",
+            "location": null,
+            "platform": "divar",
+            "postedAt": "2026-07-13T08:10:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.761506Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaU15aDp",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع سیستم": "کیس کامل",
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 1,
+            "description": "برای مشاهده همه ی سیستم ها پیام ارسال فرمایید\n\nH310\nI5 9400 f\nFan\nRam 8g\nSsd 120\nRx 580\nCase\nPower",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۲ تیر ۱۴۰۵، ۱۱:۴۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/fgLNj6_zSV0e4BlfYPIyow\/7421fca6-345e-4bbc-965e-bf0730bb7c96.jpg.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0E8v6k",
+            "adId": "wa0E8v6k",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 8000000,
+            "title": "کنسول بازی Game Stick Pro 4K دو دسته بی‌سیم",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/a0fe7c79-1c76-4ffa-97ad-837c5b91e192.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FLrbJ3Rv7D7X9LzzRrjlRQ\/3fc3765a-a3d7-43b4-87ea-0a6ab2370de6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nE3V8Lyoce4tMPZhAYIp1Q\/52ce2c16-a773-492e-9220-1f3d54f059ec.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xHrGM6hqhVK4w18x3OyeBw\/28b0a38b-ee15-4a37-840a-559150f17bdb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/khA7HLr1s9GGy_MwPHNZAw\/7f9f94dc-77a0-4e9c-99cc-ff7e5b8ac095.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OnoimpU0q04u9y-Hqro1Fg\/b61587db-0558-4354-b530-0f9c5433ea81.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "نارمک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:15Z",
+            "location": {
+                "lat": 35.733650973791256,
+                "lng": 51.51411341183822
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.764004Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0E8v6k",
+            "attributes": {
+                "مدل": "سایر",
+                "جعبه": "دارد",
+                "وضعیت": "نو",
+                "سازنده": "سایر",
+                "نوع کالا": "کنسول",
+                "حافظهٔ داخلی": "سایر",
+                "تعداد دستهٔ همراه": "۲ دسته"
+            },
+            "imageCount": 6,
+            "description": "دستگاه کاملاً سالم دارای دو عدد دسته بی‌سیم ۲.۴ گیگاهرتزی خوش‌دست (شبیه دسته‌های پلی‌استیشن)، دانگل اتصال، کابل تغذیه و دفترچه راهنما. قابلیت اتصال مستقیم به پورت HDMI تلویزیون و اجرای هزاران بازی خاطره‌انگیز و کلاسیک (آرکید، میکرو، سگا و…). کیفیت تصویر 4K مناسب برای سرگرمی و دورهمی\nکلا 2 بار استفاده شده میتونید همه چیز رو داخل تصویر مشاهده کنید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Xmw2BZKAR0JMkPtShZ4AFA\/3fc3765a-a3d7-43b4-87ea-0a6ab2370de6.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wap8FQvl",
+            "adId": "wap8FQvl",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 55000000,
+            "title": "لپتاپ hp 745 g5 سیمکارتخور",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ez5YVUcfmu3qfizTbng9jw\/c241e20b-f709-43eb-b3c6-a9e4ad2b0eb9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pwQBw1emtP0jmzjucvbTSA\/a0f170e5-da68-4996-9ad4-2c5edec4d868.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xU5OGoofkkKnsomGb66lwg\/b221ef01-80ef-4fba-b9bd-cfb4251f7102.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/WIKMHLJj-jgyE2C_rAqI1A\/4a582350-2b9c-4c24-be77-fd78ee907099.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/U07lL80zA8my6aI6SCetJw\/d48b10f0-e015-4382-9c1d-4a781826b824.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dWTPZlMvxnvMDl1wwHj7FA\/e2656bb6-c3ae-4c66-b8d7-acaf53d822ed.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pRK1n24FkaSDH4J5xflKkw\/c9dc5931-3191-4f18-bb5d-9102ae960672.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CPEsr8glzxF_mDxXPxLBJA\/8eb5474f-7fb1-49b1-aecc-26697ce0eaa7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "رایانه همراه"
+                ],
+                "slug": null,
+                "nameFa": "رایانه همراه"
+            },
+            "currency": "IRT",
+            "district": "مجیدآباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:14Z",
+            "location": {
+                "lat": 35.765197117854,
+                "lng": 51.54098486778
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-21T17:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.766690Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wap8FQvl",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "برند": "HP - اچ‌پی",
+                "وضعیت": "کارکرده",
+                "مقدار رم": "۱۲ گیگابایت",
+                "پردازنده": "Ryzen 3",
+                "سیستم عامل": "Windows 11",
+                "حافظه داخلی": "۲۵۶ گیگابایت",
+                "اندازهٔ صفحه": "۱۴ اینچ تا ۱۶ اینچ",
+                "نوع حافظه ذخیره‌سازی": "SSD"
+            },
+            "imageCount": 8,
+            "description": "با سلام\nلپتاپ ۴هسته ای گرافیک ۱گیگ\nاثر انگشت فعال\nمودم سیمکارتی داخلی ۴g فعال\n12گیگ رم ddr4\nssd m2 240\nکیفیت تصویر ips مات\nباطری کاملا سالم\nبدون هیچ مشکلی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳۰ آذر ۱۴۰۵، ۲۰:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/41VJV_W8_PuSD-ytnlIZbg\/c241e20b-f709-43eb-b3c6-a9e4ad2b0eb9.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wafEgktT",
+            "adId": "wafEgktT",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 130000000,
+            "title": "موتورولا رازر ۴۰ اولترا ۲۵۶ گیگ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/c4ae8jWuOhB9Rf8vvSlfZg\/697f5f82-45f8-41f1-bab1-d9d3c2126105.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/HxKuJ1tjahFW2guadMt4_w\/2437a4ba-c71a-4368-8242-3c546f16f738.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "motorola",
+                    "motorola razr 40 ultra"
+                ],
+                "slug": null,
+                "nameFa": "motorola razr 40 ultra"
+            },
+            "currency": "IRT",
+            "district": "سعادت‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:14Z",
+            "location": {
+                "lat": 35.781203139492,
+                "lng": 51.366108048108
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-13T20:35:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.768236Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wafEgktT",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "موتورولا Razr 40 Ultra",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 1,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 2,
+            "description": "موتورولا تاشو رازر ۴۰ ۲۵۶ گیگ رام ۸\nبسیار قدرتمند تو ایران فقط ۳ ۴ تا هست ازش\nموتورولا باز باشی میخریش\nنو نو بدون خط و خش سالم سالم\nبدون ریجستری",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۳ آذر ۱۴۰۵، ۰۰:۰۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/2kdWN-YGpns7cjb_n_zIgw\/697f5f82-45f8-41f1-bab1-d9d3c2126105.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/watIsaRw",
+            "adId": "watIsaRw",
+            "city": "فردیس",
+            "rent": null,
+            "phone": null,
+            "price": 40000000,
+            "title": "فروش روتر حرفه‌ای MikroTik RB2011UiAS-RM",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/THMJWO_1S5nASL9NLy-AYA\/f304779e-06ea-4dd7-b3f4-90d485465e6b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qpkJEod5WyFTI_r6cIpXzQ\/c50733bf-ed6f-42d8-b8a4-fdf63d729063.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/MFlmirUg8s2w9NobtkmLqw\/4106c23d-2a41-418c-a8e2-af03316a6303.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cyvELDswiW5TWlZGrQfu0Q\/20e70fe5-3fa9-4f2b-a63a-8bc2ccc9f2e3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ABFkxWoeZvZqAMO1ZHsDKg\/c7b71dcd-8369-4a47-980f-ad931bed3f31.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TGIagSTH1EPWKdY6bcR6fA\/efd5f9fc-7567-4a51-965f-e1d1fcf5de69.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/wyanX6RGcEC88NO9lRyibQ\/92715018-0a82-40d9-80dd-704ad72ee070.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "مودم و تجهیزات شبکه"
+                ],
+                "slug": null,
+                "nameFa": "مودم و تجهیزات شبکه"
+            },
+            "currency": "IRT",
+            "district": "شهرک ناز",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:10Z",
+            "location": {
+                "lat": 35.72922709999999,
+                "lng": 50.95866270000002
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-25T01:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.769848Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/watIsaRw",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "سازنده": "میکروتیک - Mikrotik",
+                "پورت USB": "دارد",
+                "نوع کالا": "مودم و روتر",
+                "تعداد پورت LAN": "بیشتر از ۴ پورت",
+                "تعداد پورت WAN": 10,
+                "سرعت پورت‌های LAN": "Gigabit Ethernet"
+            },
+            "imageCount": 7,
+            "description": "مناسب برای استفاده در شبکه‌های اداری، شرکت‌ها، مراکز مخابراتی و مدیریت شبکه. ( به همراه یک عدد آداپتور )\n\nمسیریابی، فایروال، NAT، مدیریت پهنای باند، PPPoE، DHCP، VLAN، VPN، Hotspot، Load Balancing و Failover.\n\nاستانداردهای پشتیبانی شده\n\nویژگی‌ها \/ امکانات\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.\n\nآگهی‌گذار، این آگهی را در محدوده‌های زیر نیز به نمایش گذاشته است:\n۱. تهران",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۴ دی ۱۴۰۵، ۰۴:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/8RW1u_XZg_ql7PWmo0PdkA\/f304779e-06ea-4dd7-b3f4-90d485465e6b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waaUo6l8",
+            "adId": "waaUo6l8",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7000000,
+            "title": "پرینتر رنگی جوهر افشان",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PwoBGpv7Uxp9OwyAIchNrw\/94db1841-26eb-4b80-acef-7644924e9b10.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9ofILpItspT-cjJcQANgxQ\/67e82c80-2780-4566-833e-bcc716bf12a9.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "پرینتر، اسکنر، کپی، فکس"
+                ],
+                "slug": null,
+                "nameFa": "پرینتر، اسکنر، کپی، فکس"
+            },
+            "currency": "IRT",
+            "district": "تهرانپارس غربی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:09Z",
+            "location": {
+                "lat": 35.745154030773,
+                "lng": 51.534889305948
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-10T10:58:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.770759Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waaUo6l8",
+            "attributes": {
+                "برند": "Canon",
+                "وضعیت": "نیاز به تعمیر",
+                "نوع چاپ": "رنگی",
+                "نوع دستگاه": "پرینتر",
+                "تکنولوژی چاپ": "جوهرافشان"
+            },
+            "imageCount": 2,
+            "description": "پپرینتر جوهرافشان رنگی کنون",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۹ آذر ۱۴۰۵، ۱۴:۲۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/2NAK2VPpm-Icd4-zWt4R5Q\/94db1841-26eb-4b80-acef-7644924e9b10.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Ec9d7",
+            "adId": "wa0Ec9d7",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 28000000,
+            "title": "سوییچ گت وی گرنداستریمHT818",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/gOdVKAEQqh0id8yBxPSa-g\/12d608ea-75d3-4dc1-83d8-f3dc51fd241f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FBbCcAh5vDy5RaPxNn78oQ\/94a7f154-05ce-436e-af43-ed4647526784.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Vwnl32cVtFXnIBVfktN7aA\/f91cba49-3080-4121-9cdb-b06185482d5e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QjjeR1SZd61WL1OEKBACJg\/ec9b3024-1cb1-437f-a325-8d708ae04e59.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/84hilWWMinoOrU3DjvOseQ\/fcad5ac8-1b90-406c-83e1-b3166bac0557.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "مودم و تجهیزات شبکه"
+                ],
+                "slug": null,
+                "nameFa": "مودم و تجهیزات شبکه"
+            },
+            "currency": "IRT",
+            "district": "ونک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:06Z",
+            "location": {
+                "lat": 35.763459404894505,
+                "lng": 51.40063233824403
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.771857Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Ec9d7",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع کالا": "کارت شبکه و اتصالات"
+            },
+            "imageCount": 5,
+            "description": "دارای هشت پورت FXS\nپشتیبانی از پروتکل SIP\nپشتیبانی از FAX\n\nدرحد نو\nکلا ۲۰ روز استفاده نشده\nهمه متعلقات موجود و بدون خط خش\nیک خط هم روش نیست\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/4t2WpDwz5z7RZeX6Ay7VYA\/12d608ea-75d3-4dc1-83d8-f3dc51fd241f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0EM95X",
+            "adId": "wa0EM95X",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7000000,
+            "title": "نصب بازی gta جی تی ای فقط ۷میلیون همراه با گارانتی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/vOr0ACHoqB6hgH7sipXWxw\/865a90e1-6161-4d79-b7b1-4e6f161ea047.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1AfvGrCsIe8BfOCQeNXE4Q\/1ef43c27-0263-483d-bf43-1b72ce3df5a5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/gI2jgs0jlwl9X_ZN9wb8NA\/d8de61b7-dc5c-46b1-ad6f-6df357ab4fbd.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "دردشت",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:06Z",
+            "location": {
+                "lat": 35.73074716957,
+                "lng": 51.50141354047
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.772887Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0EM95X",
+            "attributes": {
+                "مدل": "Playstation 5",
+                "وضعیت": "نو",
+                "نوع کالا": "بازی"
+            },
+            "imageCount": 3,
+            "description": "با سلام خدمات نصب بازی جی تی ای روی کنسول های ایکس باکس سری اس و سری ایکی\nوps5\nما مغازه هستیم کاسب محل خیال راهت با مبلغ فقط ۷ میلیون بازی رو اجرا کن بدون مشکل",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/7LuHhCcLPIo_XPONcmUFnQ\/865a90e1-6161-4d79-b7b1-4e6f161ea047.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gauDfurE",
+            "adId": "gauDfurE",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 64500000,
+            "title": "Xfx rx 5700 xt 3fan گرافیک قدرتمند",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BwqeRHEmcVGG-JW4RIAPaw\/0c0320dd-8502-4ad6-998c-7aa6c385cd1b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "قطعات و لوازم جانبی رایانه"
+                ],
+                "slug": null,
+                "nameFa": "قطعات و لوازم جانبی رایانه"
+            },
+            "currency": "IRT",
+            "district": "جهاد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:06Z",
+            "location": {
+                "lat": 35.72037112679017,
+                "lng": 51.4066370512553
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-07T09:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.773860Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gauDfurE",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع کالا": "پردازنده و کارت گرافیک",
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 1,
+            "description": "گرافیک قدرتمند\nبا مهلت تست\nفروش معاوضه با گرافیک\nXfx rx 5700 xt",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۶ آبان ۱۴۰۵، ۱۳:۰۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/b8MU5jAFT_WshgcIbmSnqQ\/0c0320dd-8502-4ad6-998c-7aa6c385cd1b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waUUGqqn",
+            "adId": "waUUGqqn",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 500000,
+            "title": "نصب بازی پلی استیشن PS4",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eWUhJZ2Z923hctFDDZnQgA\/27786be2-1ee5-43d4-92f3-566e4bbbee78.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IDaffdIVpPtrcoo7erNLZw\/6536cc5a-6d13-4044-9028-a0b12f39fac6.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "سلسبیل شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:03Z",
+            "location": {
+                "lat": 35.696258114739,
+                "lng": 51.375006980236
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-05T19:27:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.775250Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waUUGqqn",
+            "attributes": {
+                "مدل": "Playstation 4",
+                "وضعیت": "نو",
+                "نوع کالا": "بازی"
+            },
+            "imageCount": 2,
+            "description": "نصب بازی پلی استیشن PS4\n\nجدیدترین بازی‌ها را روی کنسول خود داشته باشید!\n\n✅ نصب بازی‌های PS4\n✅ نصب بازی اکانتی (ظرفیتی)\n✅ نصب بازی کپی‌خور PS4\n✅ نصب و انتقال بازی‌های جدید و محبوب\n✅ آرشیو کامل بازی‌های ورزشی، اکشن، ماجراجویی و کودکانه\n✅ انجام خدمات نرم‌افزاری و آماده‌سازی کنسول\n\nمناسب برای کسانی که می‌خواهند با هزینه کمتر، تعداد زیادی بازی روی دستگاه خود داشته باشند.\n\nنصب سریع و مطمئن\nانتخاب بازی طبق سلیقه شما\nپشتیبانی و راهنمایی قبل و بعد از نصب\n\nآدرس : خیابان آذربایجان نرسیده به خیابان رودکی جنب کباب سرای داوری پاساژ فجر طبقه همکف واحد ۳ فروشگاه عموجانبی\nبرای اطلاع از لیست بازی‌ها و قیمت تماس بگیرد.\n\nژانر بازی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۴ آذر ۱۴۰۵، ۲۲:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ZZDxxmKelmylHtXN03YuxA\/27786be2-1ee5-43d4-92f3-566e4bbbee78.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wayUMwlZ",
+            "adId": "wayUMwlZ",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 27500000,
+            "title": "ویدیو پروژکتور هیتاچی سری 1080 جمع و جور قابل حمل",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SiDT2AF9pcHzkRPfwVOCSQ\/a7eb956e-217f-4194-b885-84e39ced051b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IcqNBvo_muI3ZYUrzhUqxw\/82ec9a91-50cd-4371-84bd-ed354ca944ed.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Dys9ZfvPcDPqWW8pNXzLHg\/44a91e50-062d-4ea6-a2e5-867635888fcd.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LujWuoLEkYHR33-tso7rRg\/9d38d49d-2844-4215-93e9-26ac95884790.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "صوتی و تصویری",
+                    "تلویزیون و پروژکتور"
+                ],
+                "slug": null,
+                "nameFa": "تلویزیون و پروژکتور"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:02Z",
+            "location": {
+                "lat": 35.724069306774,
+                "lng": 51.340207974751
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-28T20:32:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.776538Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wayUMwlZ",
+            "attributes": {
+                "وضعیت": "نو",
+                "سازنده": "هیتاچی - Hitachi",
+                "رزولوشن": "سایر",
+                "روشنایی": "۳,۳۰۰ انسی لومن",
+                "نوع کالا": "پروژکتور",
+                "تکنولوژی پروژکتور": "LCD"
+            },
+            "imageCount": 4,
+            "description": "فروش انواع ویدئو پروژکتور | خانگی، آموزشی و حرفه‌ای\n\nفروش انواع ویدئو پروژکتور از برندهای معتبر ایرانی و خارجی با تنوع مدل و قیمت.\n\nمناسب برای:\n\n- استفاده خانگی و سینمایی\n- جایگزین تلویزیون\n- مدارس و مراکز آموزشی\n- سالن جلسات و محیط‌های اداری\n- کافه‌ها و سالن‌های نمایش\n\n✅ تنوع مدل‌های نو و استوک\n✅ امکان مشاوره و انتخاب دستگاه متناسب با بودجه شما\n✅ تست و بررسی دستگاه قبل از خرید\n✅ ارائه ضمانت طبق شرایط هر دستگاه\n✅ ارسال به سراسر کشور\n\nبرای اطلاع از قیمت روز، موجودی و مشاوره خرید پیام دهید یا تماس بگیرید.\n\nخرید مطمئن و مستقیم انواع ویدئو پروژکتور",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۰۰:۰۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ZoiOE6ICKFGCuZCBn3xQmQ\/a7eb956e-217f-4194-b885-84e39ced051b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wavQvR5-",
+            "adId": "wavQvR5-",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 85900000,
+            "title": "لپ‌تاپ Dell Latitude 5520 و Precision 3550",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/idfWDtUQa6TKIeVKB8cm1Q\/a3363d7c-151e-44ec-8da8-d2bc8aca2a17.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/yT-_vlaVoGWbScPnVa-q9A\/d7d6c426-caf2-401e-bbc6-ac3cc65d00d9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/gMeSYEh9kw8MKVdIVbuGqA\/5a43d612-bf52-4e7f-bb4d-1936465e785a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FsUoA4IX5VCIcSD2p31cRw\/123c796d-5b4a-4317-b26f-fe3a375a45c4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/gd6b2zHRn8vt7sO8HFZuPQ\/ec42aecc-4216-4f83-bb86-ab7b90a7be32.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:34:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "رایانه همراه"
+                ],
+                "slug": null,
+                "nameFa": "رایانه همراه"
+            },
+            "currency": "IRT",
+            "district": "میدان ولیعصر",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:34:01Z",
+            "location": {
+                "lat": 35.707816395511,
+                "lng": 51.407739214981
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T17:07:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.778297Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wavQvR5-",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "برند": "Dell - دل",
+                "وضعیت": "در حد نو",
+                "وب‌کم": "دارد",
+                "مقدار رم": "۸ گیگابایت",
+                "پردازنده": "Core i5",
+                "سیستم عامل": "Windows 10",
+                "شارژر اصلی": "دارد",
+                "حافظه داخلی": "۲۵۶ گیگابایت",
+                "اندازهٔ صفحه": "۱۴ اینچ تا ۱۶ اینچ",
+                "وضوح صفحه‌نمایش": "Full HD",
+                "نوع حافظه ذخیره‌سازی": "SSD"
+            },
+            "imageCount": 5,
+            "description": "**فروش ویژه لپ‌تاپ‌های Dell Latitude 5520 و Precision 3550**\nدو مدل خوش‌ساخت از لپ‌تاپ‌های تجاری دل، مناسب استفاده اداری، شرکتی، دانشجویی و کارهای روزمره.\n** مدل اول: Dell Latitude 5520**\n- پردازنده: Intel Core i5 نسل 11\n- رم: 8GB\n- حافظه: SSD 256GB\n- گرافیک: Intel\n**قیمت مصرف‌کننده: 85,900,000 تومان**\n\n** مدل دوم: Dell Precision 3550**\n- پردازنده: Intel Core i5 نسل 10\n- رم: 8GB\n- حافظه: SSD 256GB\n- گرافیک: Intel\n**قیمت مصرف‌کننده: ۷۷,۵۰۰,۰۰۰ تومان**\n\n**چرا از پیشتازان تکنولوژی خرید کنید؟**\n✅ سه ماه ضمانت رایگان\n✅ تست کامل دستگاه پیش از تحویل\n✅ موجودی آماده تحویل\n✅ امکان خرید حضوری و غیرحضوری\n✅ فروش تکی و عمده\n** شرایط ویژه همکاران و خریداران عمده**\n- قیمت ویژه برای خرید تعداد\n- امکان تامین سفارش‌های سازمانی\n- شرایط اختصاصی همکاری با فروشگاه‌داران و همکاران بازار کامپیوتر\nبرای استعلام موجودی و قیمت همکاری تماس بگیرید.\n**پیشتازان تکنولوژی**\nتامین‌کننده لپ‌تاپ و تجهیزات کامپیوتری نو و استوک",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۲۰:۳۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/DnGj5b0JVJyTuQAuOJjGxA\/a3363d7c-151e-44ec-8da8-d2bc8aca2a17.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waVwQQLG",
+            "adId": "waVwQQLG",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 11000000,
+            "title": "پرینتر تک کاره لیزری ۲۲۵۰ سامسونگ بسیار تمیز",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KTXAvZqxMlxZpICyFoISlA\/d9896e05-10f4-4d16-aec2-964299db7425.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/T_b6Qnof3TyYbpEx2llT6Q\/50b4d9a3-843e-456c-b61d-18b13ece71c1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Qp5mfRv2pU_aidZRchfJWQ\/05dee435-46d1-434b-aedb-56a5b119d22f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:33:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "پرینتر، اسکنر، کپی، فکس"
+                ],
+                "slug": null,
+                "nameFa": "پرینتر، اسکنر، کپی، فکس"
+            },
+            "currency": "IRT",
+            "district": "ایرانشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:53Z",
+            "location": {
+                "lat": 35.705696261259,
+                "lng": 51.424077021159
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-06T07:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.779395Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waVwQQLG",
+            "attributes": {
+                "برند": "Samsung",
+                "وضعیت": "در حد نو",
+                "نوع چاپ": "سیاه و سفید",
+                "نوع دستگاه": "پرینتر",
+                "تکنولوژی چاپ": "لیزری"
+            },
+            "imageCount": 3,
+            "description": "✓پرینتر فوق کاملا سالم و سرویس شده و آماده به کاره)\n✓ همراه با کاتریج فول شارژ )\n✓ قابلیت نصب رو تمامی ویندوزها تا ویندوز ۱۱)\n✓ قابلیت پرینت با موبایل توسط کابل otg)\n✓ پرینتر تا سه ماه گارانتی و مهلت تست داره)\n✓ ارسال به تمامی نقاط کشور)\n\nاتصالات\n\nکارکردها",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۵ آذر ۱۴۰۵، ۱۰:۴۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ogmO6mrb4Sfg-mYARIULRw\/d9896e05-10f4-4d16-aec2-964299db7425.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wavMYTAm",
+            "adId": "wavMYTAm",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 15000000,
+            "title": "Ati rx 580 8g",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cCYRs2HYWMs6CwlDqwCaCg\/f0aabd14-40bc-43a0-b0b6-8f1f36457c25.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:33:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "قطعات و لوازم جانبی رایانه"
+                ],
+                "slug": null,
+                "nameFa": "قطعات و لوازم جانبی رایانه"
+            },
+            "currency": "IRT",
+            "district": "جهاد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:53Z",
+            "location": {
+                "lat": 35.72041993975682,
+                "lng": 51.40610215412622
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T09:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.780276Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wavMYTAm",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع کالا": "پردازنده و کارت گرافیک",
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 1,
+            "description": "Ati rx 580 8g 2048\nبا مهلت تست",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۱۲:۳۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/gQ-YhB7xchdhf0C3S7UphQ\/f0aabd14-40bc-43a0-b0b6-8f1f36457c25.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga6PP6ps",
+            "adId": "ga6PP6ps",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 95000,
+            "title": "فروش باتری کهنه و خراب ups خریدار یو پی اس",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Mh75zVfeI5t6OWn_WoH8iA\/add6ea74-563a-4a1d-ab77-16979f9d3c47.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:33:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "قطعات و لوازم جانبی رایانه"
+                ],
+                "slug": null,
+                "nameFa": "قطعات و لوازم جانبی رایانه"
+            },
+            "currency": "IRT",
+            "district": "میرداماد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:46Z",
+            "location": {
+                "lat": 35.758790593196,
+                "lng": 51.443716578786
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-16T12:35:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.781344Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga6PP6ps",
+            "attributes": {
+                "وضعیت": "کارکرده",
+                "نوع کالا": "سایر"
+            },
+            "imageCount": 1,
+            "description": "باتری یو پی اس UPS\n\nبرای فروش انواع مدل های باطری یو پی اس تماس حاصل فرمایید.\n\nقیمت روز ....\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۵ آبان ۱۴۰۵، ۱۶:۰۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/XfKO5-Ck_fq1n-v1ToUCrg\/add6ea74-563a-4a1d-ab77-16979f9d3c47.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/Qa5XIYsq",
+            "adId": "Qa5XIYsq",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2000000,
+            "title": "مانیتور مناسب دوربین",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-Gg_lVYD2dGWj9B8_h1F4g\/3d25e388-463f-419e-b41e-c813dc597b0c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hiB3wyZhcS5qmtCA4pFNPg\/b260c9a1-c20a-494c-9fa5-b52d23e7fad6.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:33:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "قطعات و لوازم جانبی رایانه"
+                ],
+                "slug": null,
+                "nameFa": "قطعات و لوازم جانبی رایانه"
+            },
+            "currency": "IRT",
+            "district": "صفا",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:44Z",
+            "location": {
+                "lat": 35.693558515332,
+                "lng": 51.452267067988
+            },
+            "platform": "divar",
+            "postedAt": "2026-05-05T06:42:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.782258Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/Qa5XIYsq",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع کالا": "مانیتور"
+            },
+            "imageCount": 2,
+            "description": "مانیتور ال سی دی\nکیفیت تصویرHD\nvgaساپورت\nدارای ضمانت ۳۰روزه\nبدون پیکسل\nمناسب دوربین ،سیستم ،و کارهای اداری",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۵ اردیبهشت ۱۴۰۵، ۱۰:۱۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/gHDTJ7mG3Kw0iBT6mAjKeg\/3d25e388-463f-419e-b41e-c813dc597b0c.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waZYxSDx",
+            "adId": "waZYxSDx",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1000,
+            "title": "نصب بازی برای ps5 gta آلتیمیت کاملا انتخابی شما",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nR0YOEftC_MGdEzsUcyt3g\/3a438081-b240-4ce2-9b58-7c1b8f5f8776.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iWVFgCepN-G9Di2oaXO_Xg\/a7be9a86-1ebd-4722-9f4e-b8e603d35892.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/o3SVxiQOyianimkK3MyA1g\/856db812-83f6-4ffe-8bc7-8569e30d7e1f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:33:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "کنسول، بازی ویدئویی و آنلاین"
+                ],
+                "slug": null,
+                "nameFa": "کنسول، بازی ویدئویی و آنلاین"
+            },
+            "currency": "IRT",
+            "district": "نیروی هوایی (پیروزی)",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:41Z",
+            "location": {
+                "lat": 35.69247032706545,
+                "lng": 51.48027030526812
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-09T08:51:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.783386Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waZYxSDx",
+            "attributes": {
+                "مدل": "Playstation 5",
+                "وضعیت": "نو",
+                "سازنده": "سونی - Sony",
+                "نوع کالا": "تجهیزات بازی",
+                "نوع تجهیزات بازی": "سایر"
+            },
+            "imageCount": 3,
+            "description": "با سلام\nنصب بازی و کپی خور کردن در سریع ترین زمان داخل فروشگاه\n\nآدرس فروشگاه:پیروزی . چهار راه کوکا کولا ، پاساژ پانوراما ، طبقه منفی۲ ، پلاک B231\n\nتا ورژن ۱۴.۴۲ بدون نیاز داشتن به هات اسپات\nبا کمترین قیمت\n\nفول بازی همه به انتخاب مشتری فقط ۲ میلیون تومان\nهمه ی بازی ها موجود میباشد با زیرنوس",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۸ آذر ۱۴۰۵، ۱۲:۲۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/EHosjdaM6xCN5R5qFNgbJg\/3a438081-b240-4ce2-9b58-7c1b8f5f8776.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wadYBD1L",
+            "adId": "wadYBD1L",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 52500000,
+            "title": "Ram 32 g 3200 crusial فروش معاوضه",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ihD2xr5E8AB63bU9Uks9Cg\/aafe7f84-310d-4f47-a86b-e803087ba8fa.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:33:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "رایانه",
+                    "قطعات و لوازم جانبی رایانه"
+                ],
+                "slug": null,
+                "nameFa": "قطعات و لوازم جانبی رایانه"
+            },
+            "currency": "IRT",
+            "district": "جهاد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:40Z",
+            "location": {
+                "lat": 35.72042650070612,
+                "lng": 51.40655423865334
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-12T09:38:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.784282Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wadYBD1L",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع کالا": "هارد و ابزار ذخیرهٔ اطلاعات",
+                "مایل به معاوضه": "هستم"
+            },
+            "imageCount": 1,
+            "description": "رم در حد\n32g 3200\nبا مهلت تست",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۱ آذر ۱۴۰۵، ۱۳:۰۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/HNXDAuv-j_A5DcfWDrbhOA\/aafe7f84-310d-4f47-a86b-e803087ba8fa.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Es2NW",
+            "adId": "wa0Es2NW",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1900000,
+            "title": "تلفن رومیزی تکنوتل TF-5022D",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BKhufLypSkEzfGPtNg-Dug\/1619bd68-ddec-45cb-a0c2-3b2e9d890af5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/l1s8LsB2LNIrj8Ut29QxYw\/c2dd5de6-c8dd-4c31-a05b-fabdf87519ed.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "تلفن رومیزی"
+                ],
+                "slug": null,
+                "nameFa": "تلفن رومیزی"
+            },
+            "currency": "IRT",
+            "district": "فاطمی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:38Z",
+            "location": {
+                "lat": 35.720233381324,
+                "lng": 51.403845476637
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:33:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.785316Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Es2NW",
+            "attributes": {
+                "برند": "سایر",
+                "وضعیت": "کارکرده",
+                "نوع تلفن": "باسیم",
+                "نوع نمایشگر": "LCD تک رنگ"
+            },
+            "imageCount": 2,
+            "description": "تلفن و بلندگو و گوشی تلفن سالم\nحافظه دار\n\nنوع اتصال\n\nویژگی‌ها\/امکانات",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/GmXqwwZk3an8-x8Hsm6prQ\/1619bd68-ddec-45cb-a0c2-3b2e9d890af5.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0E81Ad",
+            "adId": "wa0E81Ad",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 60000000,
+            "title": "خط تلفن چراغ برق",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XojJSW814QWQwccV7ms5sw\/fbdd9ee1-e384-453d-aec9-834eac72810b.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "تلفن رومیزی"
+                ],
+                "slug": null,
+                "nameFa": "تلفن رومیزی"
+            },
+            "currency": "IRT",
+            "district": "بهارستان",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:33:34Z",
+            "location": {
+                "lat": 35.688249021756995,
+                "lng": 51.42559013125674
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:33:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:34:32.786127Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0E81Ad",
+            "attributes": {
+                "برند": "سایر",
+                "وضعیت": "کارکرده",
+                "نوع تلفن": "سایر"
+            },
+            "imageCount": 1,
+            "description": "۲ عدد خط تلفن لوازم یدکی\nویژه چراغ برق فیبر نوری\nشماره رند و پشت هم\nبه صورت یکجا فروخته میشه هردو باهم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/1VmPNEiWDSCoSIsDWz-OYg\/fbdd9ee1-e384-453d-aec9-834eac72810b.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

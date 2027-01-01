@@ -1,0 +1,1177 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "mobile-phones",
+    "run_id": "579c9416-78f4-4ebb-b8c4-25c69dddd1b8",
+    "fetched_at": "2026-12-04T10:23:31+01:00",
+    "status": "succeeded",
+    "credits_charged": 35,
+    "item_count": 20,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/ga-zKXpr",
+            "adId": "ga-zKXpr",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 580000000,
+            "title": "ایفون ۱۷ پرومکس نقره ای سفید ۲۵۶ رجیستر گارانتی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:22:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 17 pro max"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 17 pro max"
+            },
+            "currency": "IRT",
+            "district": "فردوس",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:22:39Z",
+            "location": {
+                "lat": 35.718306212819265,
+                "lng": 51.334415968264906
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-19T08:00:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.827759Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga-zKXpr",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "وضعیت": "در حد نو",
+                "گارانتی": "دارد",
+                "برند و مدل": "اپل iPhone 17 Pro Max",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 12,
+            "description": "از اول دست خودم بوده\nبرج ۷ ۲۰۲۶ اولین استفاده بوده و تا برج ۷ ۲۰۲۷ وارانتی داره\nباتری ۱۰۰ سایکل ۱۰۰\nنقطه روش نیس بدون خط و خش با نو فرقی نداره\nبدون هیچ عیب و ایراد\nگارانتی صدرتل ۱۴ ماه از گارانتیش مونده\nریجستر شده شرکتی\nپیام جواب نمیدم فقط زنگ",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۸ آبان ۱۴۰۵، ۱۱:۳۰",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSYoURX",
+            "adId": "waSYoURX",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 170000000,
+            "title": "iphone 13 normal zda",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 13"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 13"
+            },
+            "currency": "IRT",
+            "district": "مشیریه",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:22:34Z",
+            "location": {
+                "lat": 35.61870035314613,
+                "lng": 51.47751576133117
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:22:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.830918Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSYoURX",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "نو",
+                "مقدار رم": "مطرح نیست",
+                "برند و مدل": "اپل iPhone 13",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۱۰۰ درصد",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 1,
+            "description": "13 نرمال پارت نامبر zda از هلند رسیده دستم فقط باز شده رجیستر‌نشده باتریش ۱۰۰ سیم کارت داخلش نرفته",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۲",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waOw9GWm",
+            "adId": "waOw9GWm",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 50000000,
+            "title": "آیفون ۱۵ نرمال صورتی اقساط آسان و ویژه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:22:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 15"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 15"
+            },
+            "currency": "IRT",
+            "district": "شهرک غرب",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:22:26Z",
+            "location": {
+                "lat": 35.75371920566533,
+                "lng": 51.36306130519314
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-01T14:39:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.833969Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waOw9GWm",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "اپل iPhone 15",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 1,
+            "description": "فروشگاه دیا همراه مرجع تخصصی محصولات اپل✅\n〽️Iphone 15 Normal〽️\n‼️مبلغ فوق پیش پرداخت با چک هستش⁉️\n❌فروش محصولات اپل به صورت نقد و اقساط\n❌❗️با چک ۲۰٪ پیش پرداخت❗️\n❌❗️با سفته ۳۰٪ پیش پرداخت❗️\n❌شما در فروشگاه دیا همراه میتوانید تمامی محصولات اپل را ۴ تا ۱۲ ماه اقساط کنید❌\n✅بدون نیاز به چک یا حتی ضامن✅\n✅خریدار گوشی شما به بالاترین قیمت✅\nساعت پاسخگویی تا ۱۲ شب❗️\n‼️Whats App هم پاسخگو هستیم〽️\n\n✅مشاور فروش شما:آیدین✅\nآدرس فروشگاه:〽️\nشهرک غرب-پاساژ میلاد نور-ورودی درب پارکینگ-درب سوم-طبقه همکف دوم-جنب بانک سپه-واحد1-فروشگاه Dia.Hamrah❤️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۰ آذر ۱۴۰۵، ۱۸:۰۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga-vqWmz",
+            "adId": "ga-vqWmz",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 30000000,
+            "title": "آیفون ۱۳ نرمال ۱۲۸ گیگ اقساط آسان و ویژه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:22:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 13"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 13"
+            },
+            "currency": "IRT",
+            "district": "شهرک غرب",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:22:12Z",
+            "location": {
+                "lat": 35.75379309608242,
+                "lng": 51.362879082583305
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-19T09:15:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.836895Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga-vqWmz",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "اپل iPhone 13",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 1,
+            "description": "فروشگاه دیا همراه مرجع تخصصی محصولات اپل✅\n〽️Iphone 13 Normal〽️\n‼️مبلغ فوق پیش پرداخت با چک هستش⁉️\n❌فروش محصولات اپل به صورت نقد و اقساط\n❌❗️با چک ۲۰٪ پیش پرداخت❗️\n❌❗️با سفته ۳۰٪ پیش پرداخت❗️\n❌شما در فروشگاه دیا همراه میتوانید تمامی محصولات اپل را ۴ تا ۱۲ ماه اقساط کنید❌\n✅بدون نیاز به چک یا حتی ضامن✅\n✅خریدار گوشی شما به بالاترین قیمت✅\nساعت پاسخگویی تا ۱۲ شب❗️\n‼️Whats App هم پاسخگو هستیم〽️\n\n✅مشاور فروش شما:آیدین✅\nآدرس فروشگاه:〽️\nشهرک غرب-پاساژ میلاد نور-ورودی درب پارکینگ-درب سوم-طبقه همکف دوم-جنب بانک سپه-واحد1-فروشگاه Dia.Hamrah❤️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۸ آبان ۱۴۰۵، ۱۲:۴۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waQU2WcD",
+            "adId": "waQU2WcD",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 270000000,
+            "title": "ایفون ۱۶پرومکس",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:22:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 16 pro max"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 16 pro max"
+            },
+            "currency": "IRT",
+            "district": "شهران جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:22:06Z",
+            "location": {
+                "lat": 35.763023944992,
+                "lng": 51.293184132896
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-02T18:37:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.840487Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waQU2WcD",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۱۲ گیگابایت",
+                "برند و مدل": "اپل iPhone 16 Pro Max",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۹۵ درصد",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 1,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 2,
+            "description": "کاملا سالم بدون خط و خش\nباطری 95\nسایکل ۲۸۲\nZaa\nرنگ مشکی\nبدون ریجستر\nقیمت پایین گذاشتم زودتر فروش بره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۱ آذر ۱۴۰۵، ۲۲:۰۷",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSY4LgE",
+            "adId": "waSY4LgE",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 200000000,
+            "title": "ایفون ۱۳ پرو",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 13 pro"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 13 pro"
+            },
+            "currency": "IRT",
+            "district": "شهران جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:22:06Z",
+            "location": {
+                "lat": 35.757305070057015,
+                "lng": 51.29202866383838
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:22:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.843523Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSY4LgE",
+            "attributes": {
+                "رنگ": "سبز",
+                "وضعیت": "در حد نو",
+                "برند و مدل": "اپل iPhone 13 Pro",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۷۳ درصد",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 3,
+            "description": "ایفون ۱۳ پرو ۲۵۶ گیگ رجیستر شده\n۲ سیم کارت\nZAA\nسلامت باتری ۷۳\nپک اصلی سری m\nبدون نقطه ای در بدنه ، تصویر ، دوربین\nبدون قطعه ای تعویض شدگی\nکارتن هم داره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۲",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga-v7Aze",
+            "adId": "ga-v7Aze",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 21000000,
+            "title": "آیفون ۱۱ نرمال ۱۲۸ گیگ اقساط آسان و ویژه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:21:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 11"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 11"
+            },
+            "currency": "IRT",
+            "district": "شهرک غرب",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:21:59Z",
+            "location": {
+                "lat": 35.7537712182928,
+                "lng": 51.3629010398121
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-19T09:25:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.846605Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga-v7Aze",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "اپل iPhone 11",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 1,
+            "description": "فروشگاه دیا همراه مرجع تخصصی محصولات اپل✅\n〽️Iphone 11 Normal〽️\n‼️مبلغ فوق پیش پرداخت با چک هستش⁉️\n❌فروش محصولات اپل به صورت نقد و اقساط\n❌❗️با چک ۲۰٪ پیش پرداخت❗️\n❌❗️با سفته ۳۰٪ پیش پرداخت❗️\n❌شما در فروشگاه دیا همراه میتوانید تمامی محصولات اپل را ۴ تا ۱۲ ماه اقساط کنید❌\n✅بدون نیاز به چک یا حتی ضامن✅\n✅خریدار گوشی شما به بالاترین قیمت✅\n❗️ساعت پاسخگویی ۱۲ شب ❌\n‼️Whats App هم پاسخگو هستیم〽️\n\n✅مشاور فروش شما:آیدین✅\nآدرس فروشگاه:〽️\nشهرک غرب-پاساژ میلاد نور-ورودی درب پارکینگ-درب سوم-طبقه همکف دوم-جنب بانک سپه-واحد1-فروشگاه Dia.Hamrah❤️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۸ آبان ۱۴۰۵، ۱۲:۵۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSYYGnu",
+            "adId": "waSYYGnu",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 15000000,
+            "title": "گوشی اننفینکس هات ده تی ۱۲۸ گیگ",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "infinix",
+                    "infinix hot 10"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "infinix hot 10"
+            },
+            "currency": "IRT",
+            "district": "سلیمانی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:21:46Z",
+            "location": {
+                "lat": 35.677523984432,
+                "lng": 51.362947499581
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:21:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.849813Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSYYGnu",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "کارکرده",
+                "مقدار رم": "۴ گیگابایت",
+                "برند و مدل": "اینفینیکس Hot 10",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "ضربه‌خورده یا ترک‌دار",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 4,
+            "description": "گوشی هات ده تی ۱۲۸ گیگ رم ۴ شیشه السیدی چندتا ترک داره ولی ال‌سی‌دی گوشی سالمه کار میکنه\nدر صورت خرید پیام بدید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۱",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSYoCYM",
+            "adId": "waSYoCYM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 180000000,
+            "title": "۱۳ پرومکس ۲۵۶",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 13 pro max"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 13 pro max"
+            },
+            "currency": "IRT",
+            "district": "آسمان",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:21:28Z",
+            "location": {
+                "lat": 35.780651708179,
+                "lng": 51.360721405633
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:21:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.852333Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSYoCYM",
+            "attributes": {
+                "وضعیت": "کارکرده",
+                "برند و مدل": "اپل iPhone 13 Pro Max",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 4,
+            "description": "۱۳ پرومکس دو سیمکارت بدون باز شدگی با کارتن و ریستجری سالم مقطوع بدون معاوضه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۱",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSY4BRx",
+            "adId": "waSY4BRx",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 34000000,
+            "title": "ایفون ۱۷پرومکس فول کپی درجه یک",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 17 pro max"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 17 pro max"
+            },
+            "currency": "IRT",
+            "district": "امام خمینی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:21:22Z",
+            "location": {
+                "lat": 35.6870356,
+                "lng": 51.4203014
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:21:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.855511Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSY4BRx",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "وضعیت": "نو",
+                "کابل شارژ": "دارد",
+                "برند و مدل": "اپل iPhone 17 Pro Max",
+                "اصالت برند": "غیر اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۱۰۰ درصد",
+                "حافظهٔ داخلی": "۱ ترابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 2,
+            "description": "ایفون ۱۷پرومکس فول کپی ۱ ترابایت\nدوربین جلو عقب حرفه ای\nبا کارتن و شارژر\nاین گوشی نوعه نوعه استفاده نشده اصلا\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۱",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSU467G",
+            "adId": "waSU467G",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 58000000,
+            "title": "گوشی موبایل Poco X4 Pro 5G",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi poco x4 pro 5g"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi poco x4 pro 5g"
+            },
+            "currency": "IRT",
+            "district": "تهرانسر شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:21:03Z",
+            "location": {
+                "lat": 35.70002908222338,
+                "lng": 51.261880499117765
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:21:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.859121Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSU467G",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "کارکرده",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "شیائومی پوکو X4 پرو 5G",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 9,
+            "description": "گوشی موبایل Poco X4 Pro 5G\n\nگوشی کاملا سالم بدون هیچ ایراد از اول دست خودم بوده نسخه سیستم عاملش Hyper OS\nحافظه ۲۵۶ گیگ\nرم ۸. انتقال مالکیت داره\n\nقاب و گلسم سرش هست\nبه مشتری واقعی تخفیف هم میدم\nفقط ال سی دیش تعویض گوریلا گلسشم همینطور ولی خب جفتش هیچ ایرادی نداره و کاملاً سالمه\nمشتری باشین تخفیف هم میدم\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۱",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/galY1AWF",
+            "adId": "galY1AWF",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 50000000,
+            "title": "آیفون ۱۷ نرمال نقدو اقساط بدون چک و ضامن",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:20:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 17"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 17"
+            },
+            "currency": "IRT",
+            "district": "هروی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:20:55Z",
+            "location": {
+                "lat": 35.7659657,
+                "lng": 51.480128
+            },
+            "platform": "divar",
+            "postedAt": "2026-06-07T11:29:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.862594Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/galY1AWF",
+            "attributes": {
+                "وضعیت": "نو",
+                "مقدار رم": "مطرح نیست",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "اپل iPhone 17",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 1,
+            "description": "‼️جشنواره فروش اقساطی ویژه‼️\n\n❌️تمامی محصولات آیفون ( از x تا 17)❌️\n\n✅️شرایط اقساط:\n\n✅️چک صیادی و چک دیجیتال: ۲۰درصد پیش پرداخت و سود ۲\/۵درصد\n✅️بدون چک: ۲۰ الی ۳۰ درصد پیش پرداخت و سود ۳\/۵درصد\n\n✅️تست کامل گوشی قبل از خرید در حضور مشتری\n\n✅️ضمانت سلامت و اصل بودن دستگاه\n\n✅️۷ روز مهلت تست که در صورت بروز ایرادات فنی، دستگاه تعویض یا بازگشت وجه انجام می شود\n\n✅️طرح معاوضه هم داریم که دستگاه شمارو به بالاترین قیمت برمیداریم\n\n✅️راه اندازی کامل دستگاه، انتقال اطلاعات شما و نصب برنامه های مورد نیاز شما\n\n✅️دارای ۶ شعبه فعال در تهران\n\n✅️تحویل آنی کالا\n\n✅️مشاوره رایگان قبل از خرید\n\n✅️شرایط اقساطی بدون نیاز به چک و ضامن",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۷ خرداد ۱۴۰۵، ۱۴:۵۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waDQ-4N5",
+            "adId": "waDQ-4N5",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 75000000,
+            "title": "11نرمال ۶۴",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:20:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 11"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 11"
+            },
+            "currency": "IRT",
+            "district": "یاخجی آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:20:18Z",
+            "location": {
+                "lat": 35.630672963684404,
+                "lng": 51.400548626670115
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-23T07:02:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.866174Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waDQ-4N5",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "نو",
+                "آداپتور": "دارد",
+                "گارانتی": "دارد",
+                "مقدار رم": "۴ گیگابایت",
+                "کابل شارژ": "دارد",
+                "برند و مدل": "اپل iPhone 11",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۷۰ درصد",
+                "حافظهٔ داخلی": "۶۴ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 1,
+            "description": "گوشی بسیار سالم هست بدون تعویضی هست پیچ به پیچ فابریک هست اصلا دست به گوشی نخورده بدون خط خش بدون رد قاب ۱۱نرمال مشکی کمیابه بدون خط خش به شرط کارشناسی پارت نامبر ch هلث باطری۷۰\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲ آذر ۱۴۰۵، ۱۰:۳۲",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSUIjGP",
+            "adId": "waSUIjGP",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 125000000,
+            "title": "۱۳ نرمال خیلی تمیز",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 13"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 13"
+            },
+            "currency": "IRT",
+            "district": "اسکندری",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:20:09Z",
+            "location": {
+                "lat": 35.693210124055,
+                "lng": 51.383368304675
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.868995Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSUIjGP",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "در حد نو",
+                "برند و مدل": "اپل iPhone 13",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۱۰۰ درصد",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 6,
+            "description": "۱۳ نرمال\nرنگ سفید تمیز\nباتری ۱۰۰\n۱۲۸ گیگ\nCh دوسیم\nفوق العاده تمیز",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۰",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSUothF",
+            "adId": "waSUothF",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 37500000,
+            "title": "شیائومی ردمیa5",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi redmi 5a"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi redmi 5a"
+            },
+            "currency": "IRT",
+            "district": "مسعودیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:20:04Z",
+            "location": {
+                "lat": 35.626091143194,
+                "lng": 51.495678761829
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.870539Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSUothF",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۴ گیگابایت",
+                "برند و مدل": "شیائومی Redmi 5A",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۶۴ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 7,
+            "description": "موبایل فوق‌العاده عملکرد خب و اندروید بالا برنامه ها رو از ایرانی تا خارجی برات مثل آب خوردن رزرو می‌کنه همه چی داره کلگی و شارژ و قاب و گلس و کارتون هم داره خیلی کم کار بوده",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۵۰",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSUoq3i",
+            "adId": "waSUoq3i",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 100000,
+            "title": "گوشی موبایل",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy s duos s7562"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy s duos s7562"
+            },
+            "currency": "IRT",
+            "district": "جنت‌آباد شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:19:59Z",
+            "location": {
+                "lat": 35.774510203721,
+                "lng": 51.302995863324
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.871736Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSUoq3i",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "نیاز به تعمیر",
+                "برند و مدل": "سامسونگ Galaxy S Duos S7562",
+                "اصالت برند": "اصل",
+                "تعداد سیم‌کارت": 1
+            },
+            "imageCount": 2,
+            "description": "۴ عدد گوشی\nمزایده ای هستن\nآنتن دارد\nجعبه و انتقال و لوازم ندارد\nبرگه مزایده هم پیوست کردم ولی دیوار حذف کرد. توی چت براتون ارسال میکنم\nهر۴تا یکجا فروخته میشود\nسوالی بود در خدمتم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۴۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaxTaN8N",
+            "adId": "gaxTaN8N",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 60000000,
+            "title": "14پرومکس اقساط بدون چک و ضامن",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T09:19:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 14 pro max"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 14 pro max"
+            },
+            "currency": "IRT",
+            "district": "هروی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:19:50Z",
+            "location": {
+                "lat": 35.7658629,
+                "lng": 51.4798986
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-09T10:45:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.873343Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaxTaN8N",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "نو",
+                "مقدار رم": "مطرح نیست",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "اپل iphone 14 Pro Max",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 1,
+            "description": "‼️فروش نقدی و اقساطی تمامی مدل های آیفون‼️\n\n⭕️شرایط خرید اقساطی⭕️\n\n✅️با چک: ۲۰ درصد پیش پرداخت\n✅️با سفته :۳۰درصد پیش پرداخت\n✅️باز پرداخت منعطف تا سقف ۱۲ ماه\n\n✅️همه دستگاه ها مهلت تست دارند و درضورت بروز هرگونه ایراد فنی، مرجوع یا تعویض یا مرجوع میشوند\n\n✅️تست سلامت دستگاه در حضور مشتری\n\n✅️طرح معاوضه هم داریم که دستگاه شما رو به بالاترین قیمت ممکن برمیداریم\n\n✅️راه اندازی کامل دستگاه ، انتقال اطلاعات و نصب برنامه های مورد نیاز شما\n\nمنتظر حضور گرمتون هستیم❤️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۸ آبان ۱۴۰۵، ۱۴:۱۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSU4n52",
+            "adId": "waSU4n52",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 28000000,
+            "title": "ردمی نوت ۱۱",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi redmi note 11s"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi redmi note 11s"
+            },
+            "currency": "IRT",
+            "district": "فیروزآبادی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:19:44Z",
+            "location": {
+                "lat": 35.59292976193,
+                "lng": 51.434515140273
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.874904Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSU4n52",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "شیائومی Redmi Note 11S",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 6,
+            "description": "با سلام\nیک عدد گوشی\nلوازم کامل\nبدون نقطه\nتمیز",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۴۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSUokDc",
+            "adId": "waSUokDc",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 298000000,
+            "title": "آیفون ۱۶ پرومکس بدون رجیستر سفید کم یاب",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 16 pro max"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 16 pro max"
+            },
+            "currency": "IRT",
+            "district": "سازمان آب",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:19:28Z",
+            "location": {
+                "lat": 35.73487585222,
+                "lng": 51.288441373597
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.876729Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSUokDc",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "نو",
+                "گارانتی": "دارد",
+                "مقدار رم": "۱۲ گیگابایت",
+                "کابل شارژ": "دارد",
+                "برند و مدل": "اپل iPhone 16 Pro Max",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۱۰۰ درصد",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 1,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 3,
+            "description": "فقط نقدی معاوضه با چیزی ندارم\n***تخفیف ندارد***\nسیم کارت انداخته نشده ۲ ماه انتن داره\n۱۶پرومکس سفید تیتانیوم کم یاب ۲۵۶ گیگ\nاز المان خریداری شده\nپارت ZD\/A سری M\nتک‌ سیم کارت +esim\nگوشی نو هست تاریخ فعال سازی مشخصه\nبدون خط خش نقطه\nجعبه اصلی کابل اصلی\n۱ سال گارانتی اپل داره\nفقط حضوری درب منزل بنده\nبا احترام پول به حساب بشینه گوشی تقدیم خریدار می شود\nحساب سامان،ملت،بلو\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۴۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSUYh3j",
+            "adId": "waSUYh3j",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3500000,
+            "title": "گوشی کاملانو",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy a05s"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy a05s"
+            },
+            "currency": "IRT",
+            "district": "شیخ هادی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T09:19:13Z",
+            "location": {
+                "lat": 35.693918743788885,
+                "lng": 51.410763203555845
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T09:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T09:23:28.878040Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSUYh3j",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "نو",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "سامسونگ Galaxy A05s",
+                "اصالت برند": "اصل",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 1,
+            "description": "اگه میخای با چهار قسط گوشی بخری این متنو تا اخر بخون دوست عزیز\nانواع گوشی های سامسونگ که اصلا استفاده نشده مستقیم از تولیدی میاد رو با کمترین هزینه میخای\nقسطی فقط و فقط یک میلیون صد تومان هست\nانواع گوشی ها از سه میلیون و پونصد داریم تا پنج میلیون و دویست\nتازه پرداخت درب منزل هم داریم خیالتون بابت این موضوع کاملا راحت باشه دوست عزیز",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۲:۴۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        }
+    ]
+}

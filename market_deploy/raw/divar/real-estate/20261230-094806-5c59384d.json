@@ -1,0 +1,399 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "real-estate",
+    "run_id": "5c59384d-80e4-4479-a5ad-8ff1d882e1af",
+    "fetched_at": "2026-12-30T09:48:06+01:00",
+    "status": "succeeded",
+    "credits_charged": 21,
+    "item_count": 6,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0UsKVe",
+            "adId": "wa0UsKVe",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 66000000000,
+            "title": "امیرآباد 112متر رو به آفتاب",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9altUrRQwTUGlysmlQDcfg\/b2e57ba0-7a93-4433-9940-f1d2e60ddd1e.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "قزل قلعه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:48Z",
+            "location": {
+                "lat": 35.72642463823113,
+                "lng": 51.38893291664873
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:51.392945Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0UsKVe",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1398,
+                "طبقه": 5,
+                "متراژ": 112,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد واحد در طبقه": 1,
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "imageCount": 1,
+            "description": "⚜️⚜️⚜️املاک بلوک کردستان⚜️⚜️⚜️\n\n✅ 112 متر 2 خواب\n✅تک واحدی\n✅فول امکانات\n\n✅مشاعات بسیار شیک\n✅دسترسی فوق العاده\n✅فروش قطعی\n\nکارشناس :\n⚜️⚜️⚜️محمدرضا میرزاخانی⚜️⚜️⚜️\nآدرس ما :\n✅بلوار آزادگان نبش 26 غربی املاک بلوک کردستان✅",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/jiSuVRmPrMjbAGzdRCsg1g\/b2e57ba0-7a93-4433-9940-f1d2e60ddd1e.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/watolExk",
+            "adId": "watolExk",
+            "city": "تهران",
+            "rent": 3200000,
+            "phone": null,
+            "price": null,
+            "title": "اجاره انبار لوازم منزل داخل سوله ای مسقف",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eDny0Yu3JsuwMzfDZbb4Lg\/214c5e3a-163c-4f5a-a520-abd73a5c15c9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5UJjwtiQLYNSL6THvsgi7A\/6e5a47ef-1d60-4c30-b4c8-44fd6a1b5a69.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jIC424AtbkvDj11SA1BqNg\/68274c49-2091-4564-befb-d55f794ece68.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6XIACQCvOY1RMDxmbKghOQ\/47b1d71f-c738-4063-ac28-4013b8ed7aa3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nDP743cLEe1B73MzFM-YBA\/93e6df4c-cff9-4dfd-904f-492ac8791cda.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1mZmlBqqop9Mhy9Up66UsA\/2c139d55-203f-4e9a-8f90-ea59df95b615.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CloXPkuQS6g1OiLJAg6__g\/04b49f1b-757b-41e4-b268-415cdddbc0c4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/q5i6WMAbLDg0vark_mDrGQ\/81f0c109-b907-4285-9ff6-9fec603ff90f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9lFPnfXHo0Ya1g8VAcCzJA\/3ef3b3bb-4bee-4376-a7b4-99860138cc0f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZDG-kDLIbEJjWsQa8EOP5A\/517e59c1-671d-469f-8b94-7957cc0238b3.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ دفتر اداری و تجاری",
+                    "اجارهٔ دفتر صنعتی، کشاورزی، تجاری"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ دفتر صنعتی، کشاورزی، تجاری"
+            },
+            "currency": "IRT",
+            "district": "شادمان",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:47Z",
+            "location": {
+                "lat": 35.711413486483856,
+                "lng": 51.36078280465169
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-24T17:51:00Z",
+            "priceType": "free",
+            "scrapedAt": "2026-12-30T08:47:51.394875Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/watolExk",
+            "attributes": {
+                "اتاق": 1,
+                "ساخت": 1405,
+                "متراژ": 14,
+                "نوع ملک": "انبار",
+                "نگهبانی": "دارد",
+                "دیوارکشی": "دارد",
+                "ارتفاع سقف": "230.0 متر",
+                "اجارهٔ ماهانه": "۳,۲۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 10,
+            "description": "اجاره انبار کانتینری و کانکسی داخل سوله جهت نگهداری لوازم منزل اداری و تجاری....در ابعاد مختلف ۱۵فوت ۲۰فوت و۴۰فوت داخل مجموعه نگهبانی ۲۴ساعته دوربین مداربسته و قفل و پلمپ اختصاصی عایق رطوبتی و گرمایشی دارای بیمه آتش سوزی سرقت وحوادث بازدید از انبار قبل از بستن قرارداد دارای پرسنل و ماشین مخصوص جهت بسته بندی حرفه ای وحمل ونقل به انبار",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ دی ۱۴۰۵، ۲۱:۲۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/WEhFFMVY4N_D2oCkQsr75g\/214c5e3a-163c-4f5a-a520-abd73a5c15c9.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waz8solm",
+            "adId": "waz8solm",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 72000000000,
+            "title": "۱۰۰ متر ویو طهران در شهرک لاله سوهانک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/qq94o2KLX2GAY3E20ZBQeA\/461ce2af-3b6a-42c2-93bc-a544b1f8a375.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "سوهانک",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:46Z",
+            "location": {
+                "lat": 35.797470317065,
+                "lng": 51.535370550749
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:51.397560Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waz8solm",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "اتاق": 2,
+                "ساخت": 1405,
+                "طبقه": "۱۱ از ۱۱",
+                "جکوزی": "دارد",
+                "متراژ": 100,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد حمام": 1,
+                "جهت ساختمان": "جنوبی",
+                "وضعیت سکونت": "تخلیه",
+                "نمای ساختمان": "ترکیبی",
+                "نوع آشپزخانه": "جزیره",
+                "تعداد پارکینگ": 1,
+                "تعداد واحد در طبقه": 4,
+                "تعداد سرویس بهداشتی": 2,
+                "تعداد کل طبقات ساختمان": 11,
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "imageCount": 6,
+            "description": "سلام ارادت\nوهاب افشار هستم مشاور شما با ۸ سال سابقه در زمینه فروش در منطقه یک طهران\n\nاین برج واقع در شهرک لاله با مشاعات نظیر سالن اجتماعات ۱۵۰ نفره با ارتفاع سقف ۷ متر\nلابی شیک مبله با لابی من ۲۴ ساعته\nو سرایدار تمام وقت\nسند تکبرگ شخصی متریال درجه یک\nدو لاین اسانسور هلی پد در روف گاردن\nویو کل تهران با تراس کار بردی\nقیمت استثنائی\nبازدید آزاد\n\nفقط تماس پاسخ گو هستم\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/RufSQhx2K5S4a8HKUkgagA\/461ce2af-3b6a-42c2-93bc-a544b1f8a375.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaFqdM5b",
+            "adId": "gaFqdM5b",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 398000,
+            "title": "خوابگاه آقایان اجاره روزانه\/هفتگی\/ماهانه",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/_YmK-xN8ajPB3HIJNTNjrA\/b4ab70b0-e6a2-413c-bab9-f11152f6b466.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/Giyg_qBfY1QU5FztUYzqqQ\/6e1f2a7e-e7af-4a07-8dff-130b3b14cf4e.jpg.jpg"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:47:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ کوتاه‌مدت",
+                    "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+                ],
+                "slug": null,
+                "nameFa": "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:45Z",
+            "location": {
+                "lat": 35.724071335652,
+                "lng": 51.335176904601
+            },
+            "platform": "divar",
+            "postedAt": "2026-08-22T13:48:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:51.399590Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaFqdM5b",
+            "attributes": {
+                "اتاق": "+۴",
+                "متراژ": 260,
+                "آخر هفته": "۳۹۸,۰۰۰ تومان \/ شب",
+                "ظرفیت اضافه": "۸ نفر",
+                "نوع اقامتگاه": "خوابگاه یا پانسیون",
+                "ظرفیت استاندارد": "۲۱ نفر",
+                "هزینهٔ هر نفر اضافه": "۳۹۸,۰۰۰ تومان \/ شب",
+                "تعطیلات و مناسبت‌ها": "۳۹۸,۰۰۰ تومان \/ شب",
+                "تصویر‌ها برای همین ملک است؟": "بله",
+                "روزهای عادی (شنبه تا سه‌شنبه)": "۳۹۸,۰۰۰ تومان \/ شب"
+            },
+            "imageCount": 2,
+            "description": "✳️دارای اتاق های۲تخته ۴ تخته ۶ تخته ۸ تخته\n\n✳️به صورت ماهانه\nهفتگی\nشبانه\n\n✅میهمان شب پذیرفته می شود.\n\n✅اتاق ها دارای یخچال،کمد شخصی،حمام،لباسشویی و آشپزخانه و ... می باشد.\n\n❇️پذیرش کارمندان دانشجویان آموزشگاها و رانندگان انجام می شود.\n\nاز پذیرش افراد معتاد نامرتب مورددار معذوریم\nاز پذیرش افرادی که ظاهر خوبی ندارند خر و پف میکنند معذوریم.\n\n✅همراه داشتن اصل کارت شناسایی کارت ملی یا شناسنامه الزامی است.\n\n❇️فاصله خوابگاه به سوپر مارکت،نانوایی،میوه فروشی، درمانگاه،داروخانه،ایستگاه اتوبوس،ایستگاه تاکسی فقط یک دقیقه است.\n\n✳️پذیرش از ساعت ۸ صبح تا ۱۲ شب\n\n✅عدم پاسخ پیام بگذارید.\n\n✅دسترسی به مترو ایستگاه صادقیه و مرزداران\n\n✅مجهز به دوربین مداربسته\n\n✅دارای پارکینگ موتور",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳۱ مرداد ۱۴۰۵، ۱۷:۱۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/5bOe3yZnGCjLmmohach0Dw\/b4ab70b0-e6a2-413c-bab9-f11152f6b466.jpg.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Q87jM",
+            "adId": "wa0Q87jM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 17500000000,
+            "title": "۹۹متر فول امکانات \/گذر پهن",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AjJX1NEX277YedCRWcXujw\/c19718a8-b1ae-4c0b-a048-6abb5cd9847d.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "فلاح",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:45Z",
+            "location": {
+                "lat": 35.657469895133715,
+                "lng": 51.36261778770624
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:51.401240Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Q87jM",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "وام": "دارد",
+                "اتاق": 2,
+                "ساخت": 1400,
+                "طبقه": 3,
+                "متراژ": 99,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد پارکینگ": 1,
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "imageCount": 1,
+            "description": "✅مناسب سرمایه گذاری\n\n✅گذر پهن \/ ۱۲متری\n\n✅دسترسی عالی\n\n✅خوش نقشه\n\n✅پارکینگ سندی غیرمزاحم جداگانه محاسبه میشود\n\n✅قابلیت دریافت وام تا سقف ۲میلیارد و ۴۰۰میلیون به عهده ما و بدون دوندگی\n\n✅برای بازدید و فایلهای مشابه تماس بگیرید\n\n✅مشاور تخصصی منطقه حامدمحمدی✅",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/AWbGHWlMOxqvgvY_e_a2mw\/c19718a8-b1ae-4c0b-a048-6abb5cd9847d.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0QshDn",
+            "adId": "wa0QshDn",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 29500000000,
+            "title": "۷۰ متر دوخواب پونک کم‌واحد خوش نقشه",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/y1QAvHIHuqdnozlb9Blr1g\/c27a0d57-ca47-404e-9afa-49eecf67cb31.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/EyqS6T3slCp_RHjMMBChPw\/6aca68b7-7442-4539-bf41-d456d1e74e40.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZHfp_9MRamNOM8cBwSwRaw\/d2fd4fc5-bf49-4c19-8da2-81117563c87f.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": null,
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "باغ فیض",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:47:43Z",
+            "location": {
+                "lat": 35.75020554389405,
+                "lng": 51.3174951333608
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:47:51.402874Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0QshDn",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "اتاق": 2,
+                "ساخت": 1388,
+                "طبقه": 2,
+                "متراژ": 70,
+                "انباری": true,
+                "پارکینگ": true,
+                "نوع آشپزخانه": "جزیره",
+                "آسانسور ندارد": true,
+                "تعداد واحد در طبقه": 1,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 3,
+            "description": ". آگهی کاملا واقعی\n. مالک فروشنده ۱۰۰درصد\n\n⚜️ تاپ لوکیشن پونک\n⚜️ خوش نقشه بدون ۱ سانت پرتی\n⚜️ سالن پرده خور رو به آفتاب\n⚜️ آشپزخانه سرتاسر کابینت MDF\n\n⚜️ دو خواب بزرگ رو به جنوب\n⚜️ تخلیه کامل اماده تحویل\n⚜️ سند ۶دانگ تک برگ آماده انتقال\n⚜️ بهترین جای پارکینگ و انباری\n\n✅ پارکینگ ✅ انباری\n✅ بالکن\n\n. برای اطلاعات دقیق تر تماس بگیرید\n\nمشاور شما : محمد رضایی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/WHgaaSa58ZQTVwj7X_GXtw\/c27a0d57-ca47-404e-9afa-49eecf67cb31.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

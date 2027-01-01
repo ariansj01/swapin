@@ -1,0 +1,448 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "jobs-services",
+    "run_id": "22703d28-9e11-4a88-9840-4eae8f0d8e86",
+    "fetched_at": "2026-12-30T09:43:35+01:00",
+    "status": "succeeded",
+    "credits_charged": 23,
+    "item_count": 8,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/gaYBaK8m",
+            "adId": "gaYBaK8m",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "اتوبار نیسان بار حمل ساید کارگر خالی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QTsv8tsGh1cMmdU-4X1_ng\/76fd988e-3734-488e-9f51-9d8b83fa633c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Yz43zgo9AOR7M7kLqkWTLA\/7195a1f5-5bbb-43a8-b16a-1c7e4b2e4df9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/tV5AGRKi7chnb0qgoY4wqg\/7e4c9fa7-f437-4002-b65a-52f2c2f3e61e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/de1jtuTTSsTfTBW-OaZCyQ\/f6108714-0c77-46e4-9c08-33a8abbbb88f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/H9cn5x8hqic-WR5cWhFm7Q\/29e48eae-0eb9-4d40-9fe6-af4bf82f5faa.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:43:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات حمل و نقل"
+                ],
+                "slug": null,
+                "nameFa": "خدمات حمل و نقل"
+            },
+            "currency": null,
+            "district": "منیریه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:43:12Z",
+            "location": {
+                "lat": 35.681382011619,
+                "lng": 51.401623308758
+            },
+            "platform": "divar",
+            "postedAt": "2026-07-16T09:12:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-30T08:43:20.684546Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaYBaK8m",
+            "attributes": [],
+            "imageCount": 5,
+            "description": "اتوبار باربری تهران و حومه تهران✅\n\nشبانه روزی بدون تعطیلی☑\n\nمتخصص جا به جایی اسباب منزل و حمل یخچال ساید☑\n\nارسال کارگران حرفه ای و مخصوص اسباب منزل برای بارگیری و تخلیه بار شهرستان و.......✅\n\nخاور ایسوزو نیسان وانت☑\n\nاسباب‌کشی آسان را با ما تجربه کنید✅\n\nاسباب کشی و باربری، کارگر جا به جایی\n\nهر روز شبانه‌روزی «حتی در روزهای تعطیل»\n\nنوع وسیله نقلیه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۵ تیر ۱۴۰۵، ۱۲:۴۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/hnabdgucCsT1FzC1vLUMYg\/76fd988e-3734-488e-9f51-9d8b83fa633c.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/Qas_45Zr",
+            "adId": "Qas_45Zr",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "جوشکاری سیارآهنگر نرده حفاظ سقف شیروانی پاسیو پله",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jBAC6vscNQzJr0Sf0YOSDg\/666e7ab7-5d4c-4773-b62f-ae8bf3834724.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/T419vxvG3-je9mVNHOVs_Q\/d371153c-b29d-43b2-a1bd-d3321b86ed38.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/fgwU-Gw-mtC5fb9wVLMI-A\/78fafde6-0c09-4042-9c3d-341363a11a4c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RgecdZ16b5WuMTLNw-3uQw\/8cb506f6-e923-4b89-afcd-fd4714f6417c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RXZB1zK4ehnxlpwEtE7hdA\/245e6952-94ac-4a9f-af03-64f127e9e00c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Nz-Oben6lL_8D-xBbG9JSg\/8a900555-ff70-4cd7-86f5-5b4ceb1224ef.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XUISlbF0lvwnGW6KuieVBg\/7e9c6eea-2663-4393-8e5d-d769331f1b71.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/H2wtzLK4AkcoILV-VhopyQ\/b8f6b259-f8b0-4b25-a477-24059853189c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XmFNLQhu7JBxf6o-Apu7Zg\/ddaa9576-f9c1-43b3-a562-5295addf71e5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jnug4T6xYKYpaMGggdWUFg\/5458e5a2-108e-4111-832b-ddbb1fbc1587.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UNYWKDps7tHyTr0DkNt6EQ\/a6995798-395b-4a09-95b3-b63adf5c4f0f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/N74bSzuUpPQVMs-IZm8XgQ\/48b0db48-8c67-48df-b484-67d8f82cce68.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Kq8ubB5Kcwjm6tYmmv7THw\/14f77dda-508e-4bf8-8c3f-8023c32a770c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-EcN1Ykcnfm8gz7NHVb9kg\/245cd43e-267b-42c0-9a51-2f4743a8cfdc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/XoWVMS2gMMeVlnZ0nuJqFg\/e8321afa-1563-46ba-b399-def8087a4098.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/huWZXKlY2OWC_5MmXIIwnA\/4b346bb1-91b0-421c-9c69-b79ed8d54bc8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/j1h584uNv4MiQxHnkSMeDA\/e3548c71-547e-4642-9b26-9ee393cbf88a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LdBwDr2yvhKoK_ummAVGow\/f66a8de1-333a-4beb-b0c0-fbe1bf1f02ce.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xZZBT2z0d0u-E_qUPjUekQ\/29a7d276-09e7-4fff-a186-1ae86d2e4420.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zNpQOTWDNrJbO14YLdlLMQ\/9d344509-6edc-4e7b-b888-13fe73dcfc4d.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:43:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات پیشه و مهارت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات پیشه و مهارت"
+            },
+            "currency": null,
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:43:11Z",
+            "location": {
+                "lat": 35.719387,
+                "lng": 51.342903
+            },
+            "platform": "divar",
+            "postedAt": "2026-04-25T09:57:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-30T08:43:20.687207Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/Qas_45Zr",
+            "attributes": [],
+            "imageCount": 20,
+            "description": "*بنام‌ داور بر حق* (گروه صنعتی کاوه)با بیش از ۲۰سال سابقه آهنگری در همه مناطق تهران در خدمت شما عزیزان می باشد.انجام کلیه امور آهنگری و جوشکاری بصورت کاملا حرفه ای با تجربه بالا و ابزار کامل وجوش های نفوذی و مهندسی( co2)ساخت و نصب کلیه سازه های فلزی اعم از درب و پنجره نرده انواع حفاظ با پروفیل ضخیم و رنگ کوره ای.آکاردئونی ضد سرقت.نصب جای قفل ضد برش.شاخ گوزنی.سرنیزه.cnc.پل و رمپ.میز.انواع سقف و شیروانی.بالکن مغازه.سوله و نیم طبقه.انباری و خرپا ستون.پلی کربنات پاسیو. دیگر مصنوعات فلزی مطابق سلیقه شما.خرده کاری و تعمیرات فوری در محل\n\nساخت و نصب درب آهنی، نرده و حفاظ",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ اردیبهشت ۱۴۰۵، ۱۳:۲۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/9mxZbWgGdoH4Hs9RFJKLVw\/666e7ab7-5d4c-4773-b62f-ae8bf3834724.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waz0kA-v",
+            "adId": "waz0kA-v",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "طراحی سایت",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/a7uKhs-i4mTrWfbqhqwkMA\/7fd8f06e-2b63-497f-8fba-4de51bad04a7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:43:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات آموزشی"
+                ],
+                "slug": null,
+                "nameFa": "خدمات آموزشی"
+            },
+            "currency": null,
+            "district": "سعادت‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:43:04Z",
+            "location": {
+                "lat": 35.78094633520554,
+                "lng": 51.376170083803515
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-29T06:11:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-30T08:43:20.689942Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waz0kA-v",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "اگر دوست داری با مهارت‌های کاربردی دنیای فناوری آشنا شوی و بتوانی از این مهارت‌ها در مسیر فعالیت خودت استفاده کنی، این فرصت را بررسی کن.\nدر این مجموعه، امکان آموزش و آشنایی با ابزارها و خدمات متنوع دیجیتال فراهم شده است.\nمهارت‌هایی که می‌توانی یاد بگیری:\nطراحی کارت ویزیت الکترونیکی و هوشمند (EBC)\nطراحی رزومه سایت و صفحات معرفی اشخاص و مشاغل\nآشنایی با کدهای دستوری USSD و کاربردهای تجاری آن\nشناخت راهکارهای دیجیتال برای توسعه کسب‌وکارها\nآشنایی با نحوه ارائه خدمات آنلاین به مشتریان\nفرصت همکاری در کنار آموزش:\n✅ امکان فعالیت غیرحضوری\n✅ همکاری در معرفی و فروش خدمات دیجیتال\n✅ دریافت پورسانت متناسب با فروش\n✅ آموزش نحوه معرفی و ارائه خدمات\n✅ برخورداری از راهنمایی و پشتیبانی\nاین فرصت برای چه افرادی مناسب است؟\nافراد علاقه‌مند به فناوری، یادگیری مهارت‌های جدید، فعالیت مستقل و کسب تجربه در حوزه خدمات دیجیتال.\nبرای شروع نیازی به تخصص قبلی نیست؛ علاقه، یادگیری و پشتکار اهمیت دارد.\nالبته اول باید پکیج بخرید بعد همون رو یاد میگیرید اموزش میبینید و میفروشید\nفقط تماس لطفا پیام ندید\n\nآموزش برنامه نویسی\n\nنوع خدمت آموزشی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۰۹:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/6Mjv5YzUJMtxXPZEW0HWRA\/7fd8f06e-2b63-497f-8fba-4de51bad04a7.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wazcZOzJ",
+            "adId": "wazcZOzJ",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "خدمات دندان پزشکی به صورت اقساط",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/95TJAGUWTwP3OnWrF7rMLA\/3882cbed-5908-4598-8d6a-421ad84a240f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/m66lqwxkSagZvl-88akMsw\/5c98bfac-ea0a-491f-a397-9712221e2f26.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_O55gMJH5AlhQvgQd3lBAg\/5a98c374-0a69-44de-b8ad-19715dcc05f9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PUh5AxFKhBHJUiW08AMeRw\/5a0306b9-e408-465d-9381-578c35b336d3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mDXawBtrks0BTcJ7mewTDA\/e6147260-1010-4552-a89b-f76542e8afb4.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:43:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات زیبایی و سلامت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات زیبایی و سلامت"
+            },
+            "currency": null,
+            "district": "قیطریه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:43:02Z",
+            "location": {
+                "lat": 35.79425823086045,
+                "lng": 51.43850628548928
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-29T11:21:00Z",
+            "priceType": "placeholder",
+            "scrapedAt": "2026-12-30T08:43:20.692745Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wazcZOzJ",
+            "attributes": [],
+            "imageCount": 5,
+            "description": "در مجموعه‌ی نورا تمامی خدمات زیبایی و درمانی دندان انجام میشود ✨\nتمامی مواد و متریال به ضمانت اصل بودن است و جای هیچ نگرانی نیست\nاعتماد شما اعتبار ماست ✨\nتعرفه‌های کامپوزیت:\n✨ اپالیس هر ۸ واحد ۱۲ میلیون\n✨ سوفیل انگلیس هر ۸ واحد ۱۶ میلیون\nلونا استرالیا هر ۸ واحد ۱۷ میلیون\n✨ سارمکو سوئیس هر ۸ واحد ۲۳ میلیون\nشوفو ژاپن هر ۸ واحد ۱۸ میلیون\n✨ زینت آلمان هر ۸ واحد ۲۴ میلیون\nکاریزمای آلمان هر ۸ واحد ۲۵ میلیون\nآی پی اس آمریکا فکی ۵۰ میلیون ✅\nتمامی خدمات دارای ضمانت چند ساله است.\nجرمگیری، قرینه‌سازی و پالیش در حین زدن کامپوزیت رایگان می‌باشد ✅✨\nخدمات عصب‌کشی کانالی فقط و فقط دو میلیون تومان ✨\nایمپلنت با روکش در نورا انجام می‌شود\n✨ روکش زیرکونیا ۱۱ میلیون\nپی اف ام ۹ میلیون\n✨️ارتودنسی هر فک ۴۰میلیون\nایمپلنت ۱۹ میلیون\n✨ تمامی خدمات این کلینیک با بهترین مواد و تجهیزات انجام می‌شود.\nدر صورت مشاوره و انجام خدمات در چت دیوار شماره تلفن بفرستید یا تماس بگیرید\n\nسلامت و زیبایی دندان\n\nهر روز از ساعت ۱۰ تا ۱۹ «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۱۴:۵۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/_Nfhp9osknTTOqFBUs8Psw\/3882cbed-5908-4598-8d6a-421ad84a240f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0McHPi",
+            "adId": "wa0McHPi",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "آموزش زبان آنلاین خصوصی و نیمه خصوصی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5bh3gtbQf9YOTQPvkEkhNQ\/440f22f2-9612-403e-b3e0-be762da32bc0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات آموزشی"
+                ],
+                "slug": null,
+                "nameFa": "خدمات آموزشی"
+            },
+            "currency": null,
+            "district": "گلستان (شهرک راه آهن)",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:42:43Z",
+            "location": {
+                "lat": 35.755393239778336,
+                "lng": 51.244723119905814
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:42:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-30T08:43:20.694915Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0McHPi",
+            "attributes": {
+                "زمینه آموزش": "زبان انگلیسی",
+                "سابقهٔ تدریس": "۸ سال",
+                "محل برگزاری کلاس": "آنلاین"
+            },
+            "imageCount": 1,
+            "description": "باسلام\n\nتدریس خصوصی و نیمه خصوصی آنلاین زبان انگلیسی برای کودکان، نوجوانان و بزرگسالان.\n\nتقویت زبان در تمامی زمینه ها (Reading, writing, listening و به ویژه speaking)\n\nیادگیری از سطح مبتدی تا فوق پیشرفته\n\nتدریس زبان مدرسه هفتم تا دوازدهم همراه با تمرینات و سوالات امتحانی.\n\nبرگذاری کلاس‌ها در Google Meet\n\nجلسه اول جهت تعیین سطح و آشنایی بهتر شما رایگان میباشد.\n\nهر روز از ساعت ۷ صبح تا ۹ شب.\n\n- - - - - - - - - - - - - - - - - - - - - - - -\n\nبرای رزرو جلسه یا دریافت اطلاعات بیشتر پیام دهید.\n\nآموزش زبان های خارجی\n\nهر روز از ساعت ۷ تا ۲۱ «حتی در روزهای تعطیل»\n\nسطح آموزشی\n\nرده سنی مخاطب\n\nنوع خدمت آموزشی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۲",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/qnznk44BJ_WvAUH1vlEtiQ\/440f22f2-9612-403e-b3e0-be762da32bc0.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga7O3ucE",
+            "adId": "ga7O3ucE",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "مکانیک و باتری ساز تعمیر خودرو درب محل(سیار)",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ah2ss5aiO3zUH1gugma-iQ\/5df81b8b-e171-4e63-8118-0f4a3819fc13.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/STv88XI29j854w65smsyvA\/c0e70877-defa-48b0-849d-a5eaf299591e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pw9Y9CCx8X6f6Te7wil8kg\/718e46d9-42a1-4e35-a9a6-0e0d4dc0a7e6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/usd4GcmTZlZqOTuE45WB3A\/53ca2246-7d1a-40f8-9790-0f73b9880132.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Ne0YOajqjKL47j9hTC32ag\/2fdfb8a5-98fb-486e-a0a3-1596545d0c3c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ylN7cFzEQkNBi98igTZPQQ\/13df2320-9947-43c4-875a-1643629dcbc0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/IVogq_6x_45gIW6VmjjxLQ\/e477fcd4-c3ac-4159-bd31-08174340d851.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:42:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات خودرو و موتورسیکلت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات خودرو و موتورسیکلت"
+            },
+            "currency": null,
+            "district": "هروی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:42:40Z",
+            "location": {
+                "lat": 35.7606246865532,
+                "lng": 51.47439442703972
+            },
+            "platform": "divar",
+            "postedAt": "2026-09-29T08:17:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-30T08:43:20.696813Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga7O3ucE",
+            "attributes": {
+                "خدمات گارانتی": "بله",
+                "امکان اعزام کارشناس\/تعمیرکار": "دارد"
+            },
+            "imageCount": 7,
+            "description": "مکانیکی و باتری‌سازی به صورت (سیار) در حضور مشتری\n\nکارشناسی فنی قبل خرید خودرو در محل\n\nکلیه مناطق تهران\n\nدر صورت نیاز، حمل خودرو با جرثقیل و اعزام به تعمیرگاه\n\n️ کلیه خدمات و لوازم یدکی با ۶ ماه ضمانت کتبی\n\n• تعویض تسمه دینام و تسمه تایم در کمترین زمان\n• تعویض بلبرینگ‌های تایم، دینام و غیره\n• رفع نشتی آب با ضمانت ۱۲ ماهه\n• رفع روغن‌ریزی و روغن‌سوزی با ضمانت ۱۲ ماهه\n• تنظیم موتور جهت دریافت معاینه فنی برتر\n• میزان فرمان و تعمیر جلوبندی\n• تعویض دیسک و صفحه\n• عیب‌یابی و رفع ایراد کلیه ادوات برقی و مکانیکی\n• تعویض روغن و لنت در محل مشتری\n• تعمیر سانروف\n• تعمیر شیشه‌بالابر\n• تعمیر و رفع نشتی مدار کولر\n• شارژ گاز کولر\n• تعویض و تعمیر باتری خودرو\n• تست دینام، استارت و سیستم برق خودرو\n• عیب‌یابی سیستم برق و رفع اتصالی\n• تعمیر سیستم خنک‌کننده و تعویض ترموستات\n• تعویض شیلنگ‌ها و رفع نشتی رادیاتور\n• تعویض واترپمپ و تعمیر سیستم آب‌رسانی\n• تعویض فیلتر هوا، روغن و بنزین\n• تعویض شمع و وایر خودرو\n• تعمیر و تعویض قفل مرکزی\n• تعمیر سیستم تهویه و بخاری خودرو\n• امداد خودرو و روشن‌کردن خودرو\n\nتعمیر موتور خودرو، تعمیر گیربکس، تعمیر و تعویض جلوبندی، تعویض باتری، تعمیر دینام، تعمیر کولر و شارژ گاز کولر خودرو، تعمیر و تعویض سیم کشی خودرو، تعمیر و تعویض اکسل، امداد خودرو، تعویض تسمه، تعویض و تعمیر ترمز و ای بی اس، تعویض و تعمیر دیسک و صفحه، تعمیر و تعویض فن و رادیاتور، تعویض شمع و وایر و انژکتور خودرو، تعویض و تعمیر پمپ بنزین، تعمیر ایسیو و ایربگ، تعویض روغن و فیلتر، تعمیر هیدرولیک خودرو\n\nهر روز از ساعت ۸ تا ۲۰ «حتی در روزهای تعطیل»\n\nبرندهای تحت پوشش\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ مهر ۱۴۰۵، ۱۱:۴۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/km9V118FvVdBKwV95UUBvA\/5df81b8b-e171-4e63-8118-0f4a3819fc13.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gae7_OpA",
+            "adId": "gae7_OpA",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "شرکت خدماتی به سرتاسرتهران",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/WOiIXvSK-0bHXmBuRgmATw\/f891590d-adc3-4f36-94d6-1116344ea965.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/CZLfEdsjCIHSlqxsn3ltVg\/f4bcc679-7fe9-4323-9581-646c5cdfd7e8.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/fGHC4e1asnFEWiCORl9txQ\/fdf109a7-7b31-4a28-be60-fc994c250459.jpg.jpg"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:42:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات نظافت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات نظافت"
+            },
+            "currency": null,
+            "district": "فردوس",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:42:35Z",
+            "location": {
+                "lat": 35.723067259522,
+                "lng": 51.318526194776
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-26T07:17:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-30T08:43:20.697988Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gae7_OpA",
+            "attributes": [],
+            "imageCount": 3,
+            "description": "باسلام خدمت مشتریان عزیز\nشرکت خدماتی باسابقه ای درخشان ونیروهای عالی\nنظافتچی های منزل تخلیه.منزل مبله.راه پله ومشاعات\nمحل کارها.بوفها.شرکتها.راباخیال راحت به کادری باتجربه بسپارید\nاعزام نیروهای کاربلداقاوخانم بابت نظافت\nاعزام نیروهای کاربلداقاوخانم بابت پذیرایی\nاعزام نیروهای کاربلداقاوخانم بابت چیدمان\nاعزام نیروهای کاربلداقابابت پذیرایی وجابجایی\nاعزام نیروهای کاربلدبه سرتاسرتهران درکمترازیک ساعت\nنیروهای خدماتی زیرنظر شرکت تضمین شده هستندچه ازلحاظ کاری چه ازلحاظ امنیت\nنظافت مدارس.دانشگاهها.شرکتها.بوفها.سولها.اشپزخانهاو....\nنیروهای شرکت بامعرفی نامه.فاکتورومهرشرکت ثبت شده خدمت شماعزیزان می‌رسند\nباتشکر\n\nنظافت واحد اداری و تجاری، نظافت ویلا و باغ، نظافت منزل، نظافت راه‌پله و مشاعات، نظافت و شستشوی استخر، نماشویی\n\nشبانه‌روزی «به‌جز روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۴ آبان ۱۴۰۵، ۱۰:۴۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/iC_tCqsiBQKOJ9fZCaSmGQ\/f891590d-adc3-4f36-94d6-1116344ea965.jpg.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wazAk4id",
+            "adId": "wazAk4id",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "خدمات ماساژ",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/tU7p_HI11c1bMcmjBI9yLg\/9315d0ed-a938-4c3c-8476-b06c523efa22.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:42:00Z",
+            "category": {
+                "path": [
+                    "خدمات",
+                    "خدمات زیبایی و سلامت"
+                ],
+                "slug": null,
+                "nameFa": "خدمات زیبایی و سلامت"
+            },
+            "currency": null,
+            "district": "الهیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:42:34Z",
+            "location": {
+                "lat": 35.790244647093,
+                "lng": 51.426381750016
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-29T05:11:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-30T08:43:20.698924Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wazAk4id",
+            "attributes": {
+                "ارائه خدمات در محل مشتری": "بله"
+            },
+            "imageCount": 1,
+            "description": "خدمات ماساژ در تکنیک های ریلکسی، سوئدی، تایلندی\nهماهنگی\nتل mass021021\nروبیکا @h_a_d_i_1818\nبله mas3030\nهوم ویزیت\n\nماساژ\n\nهر روز شبانه‌روزی «حتی در روزهای تعطیل»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۰۸:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/XMKKdbEHEsUndZys3EgnRw\/9315d0ed-a938-4c3c-8476-b06c523efa22.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

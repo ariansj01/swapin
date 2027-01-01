@@ -1,0 +1,1248 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "cars",
+    "run_id": "615dfe52-bac1-4ad0-9b0d-a2f252d11ef5",
+    "fetched_at": "2026-12-27T16:29:33+01:00",
+    "status": "succeeded",
+    "credits_charged": 36,
+    "item_count": 21,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wau0I_1A",
+            "adId": "wau0I_1A",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4050000000,
+            "title": "دنا آپشنال",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:29:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "دنا",
+                    "پلاس",
+                    "EF7 اتوماتیک توربو آپشنال"
+                ],
+                "slug": null,
+                "nameFa": "EF7 اتوماتیک توربو آپشنال"
+            },
+            "currency": "IRT",
+            "district": "تهرانپارس غربی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:29:15Z",
+            "location": {
+                "lat": 35.740536772442,
+                "lng": 51.535340272985
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-25T15:38:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.566133Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wau0I_1A",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 35000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "دنا پلاس EF7 اتوماتیک توربو آپشنال",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "مهلت بیمهٔ شخص ثالث": "۷ ماه"
+            },
+            "imageCount": 4,
+            "description": "دنا آپشنال اتوماتیک\nفرمان D\nسرویس به تازگی درنمایندگی انجام شده\nگارانتی فعال\n۳۵هزارتاکارکرد\nبدون خط وخش\nبدون توضیح\nبیمه ۷ماه\nبیمه بدنه ۲ماه انجام شده\nمایل به معاوضه نیستم\nهمه چی مرتب\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۴ دی ۱۴۰۵، ۱۹:۰۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax4ioGh",
+            "adId": "wax4ioGh",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 6250000000,
+            "title": "کی ام سی جی سون ۱۴۰۳ سفید",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "کی‌ام‌سی",
+                    "J7"
+                ],
+                "slug": null,
+                "nameFa": "J7"
+            },
+            "currency": "IRT",
+            "district": "فاطمی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:29:11Z",
+            "location": {
+                "lat": 35.72051610482409,
+                "lng": 51.38291203434111
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:29:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.570397Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax4ioGh",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 31000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "کی‌ام‌سی J7",
+                "مدل (سال تولید)": "۱۴۰۳ - ۲۰۲۴"
+            },
+            "imageCount": 5,
+            "description": "۳۱ کارکرد\nسرویس ۳۰هزارتا تازه انجام شده\nتمام شیشه ها دودی می باشد\nشیشه جلو یو وی\nکفی زیرپایی\nباتری به تازگی تعویض شده\nبدون رنگ\nمقداری لیسه\n\n*فروش فوری*\n\nآپشن‌ها و لوازم اضافی\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۹",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waq4sOQz",
+            "adId": "waq4sOQz",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1550000000,
+            "title": "فروشی پژو۲۰۶ وی۸",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:29:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "206",
+                    "تیپ ۵"
+                ],
+                "slug": null,
+                "nameFa": "تیپ ۵"
+            },
+            "currency": "IRT",
+            "district": "استخر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:29:01Z",
+            "location": {
+                "lat": 35.752574640148,
+                "lng": 51.557487702134
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-22T19:24:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.575028Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waq4sOQz",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 280000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 206 تیپ ۵",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۳۹۰ - ۲۰۱۱",
+                "مهلت بیمهٔ شخص ثالث": "۱ ماه"
+            },
+            "imageCount": 8,
+            "description": "سالم درهد فنی خوب درزگیر دارد لاستیک ۹۰ درصد سوتی خوب",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱ دی ۱۴۰۵، ۲۲:۵۴",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax4Csba",
+            "adId": "wax4Csba",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 860000000,
+            "title": "پراید 131",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "131",
+                    "SE"
+                ],
+                "slug": null,
+                "nameFa": "SE"
+            },
+            "currency": "IRT",
+            "district": "هوانیروز",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:58Z",
+            "location": {
+                "lat": 35.745588992662476,
+                "lng": 51.236446078594
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.579813Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax4Csba",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 298000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پراید 131 SE",
+                "مدل (سال تولید)": "۱۳۹۴ - ۲۰۱۵",
+                "مهلت بیمهٔ شخص ثالث": "۱ ماه"
+            },
+            "imageCount": 6,
+            "description": "پراید 131\nشاسی جلو ضربه خورده\nدور رنگ\nفنی سالم\nشیشه عقب تازه تعویض\nیه مقدار خورده خرج داره که موقع معامله کسر میشه\n***به همراه یک جفت چراغ جلو نو . زه بغل نو.***\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax4imM7",
+            "adId": "wax4imM7",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 823000000,
+            "title": "سالم به شرط",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "131",
+                    "EX"
+                ],
+                "slug": null,
+                "nameFa": "EX"
+            },
+            "currency": "IRT",
+            "district": "ائمه اطهار",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:50Z",
+            "location": {
+                "lat": 35.683556718893,
+                "lng": 51.486857444247
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.581893Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax4imM7",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 300000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پراید 131 EX",
+                "مدل (سال تولید)": "۱۳۹۲ - ۲۰۱۳",
+                "مهلت بیمهٔ شخص ثالث": "۲ ماه"
+            },
+            "imageCount": 2,
+            "description": "پراید مدل 92 تازه تعمیرشده برگه کارشناسی گذاشته شده",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax4ioML",
+            "adId": "wax4ioML",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 860000000,
+            "title": "پرشیا تصادفی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "پارس",
+                    "سال"
+                ],
+                "slug": null,
+                "nameFa": "سال"
+            },
+            "currency": "IRT",
+            "district": "ویلاشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:46Z",
+            "location": {
+                "lat": 35.722044226217,
+                "lng": 51.178570925721
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.583468Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax4ioML",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "کارکرد": 190000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو پارس سال",
+                "مدل (سال تولید)": "۱۳۸۸ - ۲۰۰۹",
+                "تخفیف بیمهٔ ثالث": "۱۴ سال",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 9,
+            "description": "مدل 1388 سند دسته اول هفده سال تخفیف بیمه بدونه رنگ سوختگی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wavIb8xz",
+            "adId": "wavIb8xz",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1295000000,
+            "title": "پراید وانت1400کاکرد15هزار",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:28:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "وانت 151",
+                    "SE"
+                ],
+                "slug": null,
+                "nameFa": "SE"
+            },
+            "currency": "IRT",
+            "district": "سهروردی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:42Z",
+            "location": {
+                "lat": 35.723691045944,
+                "lng": 51.442120896791
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T12:29:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.585123Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wavIb8xz",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 15000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پراید وانت 151 SE",
+                "مدل (سال تولید)": "۱۴۰۰ - ۲۰۲۱",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 4,
+            "description": "فقـط چـت دیوار پاسخگو هستم - وانــت پراید مدل 1400-مشکی فــقط15 هزار تا کارکـرد- کیــلومتر صد در صد واقعی- بسیار تمیز بشــرط نقــطه ندارد هیچ رنگ شدگی ندارد داخل پارکینگ خواب بوده بهمراه باند رینگ اسپرت باربند - کارت سوخت مدارک کامل معاینه فنی بــرتر _ بیمـه شش ماه دارد - بازدید دقیقا\": خیابان مطهری لوکیشن دیوار- لطفا\" با کارشناس تشریف بیارید\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۱۵:۵۹",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxExL79",
+            "adId": "waxExL79",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3070000000,
+            "title": "آریزو۵ ie مدل ۹۷",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "چری",
+                    "آریزو 5",
+                    "اتوماتیک اکسلنت"
+                ],
+                "slug": null,
+                "nameFa": "اتوماتیک اکسلنت"
+            },
+            "currency": "IRT",
+            "district": "فردوس",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:40Z",
+            "location": {
+                "lat": 35.725586780943,
+                "lng": 51.322882313592
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.586841Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxExL79",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 170000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "چری آریزو 5 اتوماتیک اکسلنت",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۳۹۷ - ۲۰۱۸",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۱ ماه"
+            },
+            "imageCount": 5,
+            "description": "آریزو۵ ie\nمشکی\nمدل۹۷\nماشین بسیار خانگی\nسینی عقب خودرو خیلی جزئی خودتی دارد\nمعاوضه هم دارم با خودرو\nنقدواقساط از ۱ ماه تا ۱۴ ماه\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax4im0S",
+            "adId": "wax4im0S",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2900000000,
+            "title": "دنا پلاس اتومات",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "دنا",
+                    "پلاس",
+                    "EF7 اتوماتیک توربو آپشنال"
+                ],
+                "slug": null,
+                "nameFa": "EF7 اتوماتیک توربو آپشنال"
+            },
+            "currency": "IRT",
+            "district": "تهرانپارس شرقی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:35Z",
+            "location": {
+                "lat": 35.733100031631714,
+                "lng": 51.538318055083536
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.588384Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax4im0S",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 109000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "دنا پلاس EF7 اتوماتیک توربو آپشنال",
+                "مدل (سال تولید)": "۱۴۰۰ - ۲۰۲۱",
+                "مهلت بیمهٔ شخص ثالث": "۱ ماه"
+            },
+            "imageCount": 7,
+            "description": "اتومات شش دنده آپشنال\nمدل ۱۴۰۰\nمصرفی تاز عوص شده\nروغن گیربکس و خنک کن گیربکس عوض کردم\nدوعدد لاستیک جلو نو انداختم\nروی کاپوت اندازه ۲ کف دست و روی گلگیر ۲ کف دست رنگ داره\nسرشاسی سمت شاگرد خوردگی جزئی داره\nبیمه ۱ ماه\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxgxBCt",
+            "adId": "waxgxBCt",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5890000000,
+            "title": "هایما S7 پلاس نقد و اقساط معاوضه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "هایما",
+                    "S7",
+                    "پلاس 1.8 لیتر توربو"
+                ],
+                "slug": null,
+                "nameFa": "پلاس 1.8 لیتر توربو"
+            },
+            "currency": "IRT",
+            "district": "فردوس",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:33Z",
+            "location": {
+                "lat": 35.725635912177,
+                "lng": 51.322706038126
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.590037Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxgxBCt",
+            "attributes": {
+                "رنگ": "ذغالی",
+                "کارکرد": 50000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "هایما S7 پلاس 1.8 لیتر توربو",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۱ - ۲۰۲۲",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 3,
+            "description": "هایما s7 پلاس درجه یک\nفروش ویژه هایما S7 پلاس\n\nخرید آسان با شرایط ویژه در ماسینا خودرو\n\n✅ فروش نقدی با قیمت مناسب\n✅ فروش اقساطی کوتاه‌مدت و بلندمدت\n✅ امکان معاوضه با خودروی شما\n✅ معاوضه با خودروی بالاتر\n✅ امکان پرداخت با ۵۰٪ پیش‌پرداخت\n✅ اقساط ۶ ماهه، یک‌ساله و بلندمدت تا ۵ سال\n✅ خودرو دارای برگ کارشناسی\n⚜️ ماسینا خودرو | maCina KHODRO\nبرای اطلاع از قیمت روز و شرایط اقساط تماس بگیرید.\nخرید مطمئن، شرایط پرداخت متنوع\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga_SvIUW",
+            "adId": "ga_SvIUW",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3400000000,
+            "title": "دنا پلاس توربو اتوماتیک آپشنال 1404",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:28:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "دنا",
+                    "پلاس",
+                    "اتوماتیک"
+                ],
+                "slug": null,
+                "nameFa": "اتوماتیک"
+            },
+            "currency": "IRT",
+            "district": "خانی آباد نو شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:32Z",
+            "location": {
+                "lat": 35.628103411523,
+                "lng": 51.390964268988
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-02T18:13:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.591454Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga_SvIUW",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 10000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "دنا پلاس اتوماتیک",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵"
+            },
+            "imageCount": 4,
+            "description": "ماشین دنا اتوماتیک 1404بدون ضعف کارکردده هزارتا\nبدون گارانتی سمت راست ضربه درحد شکستن چراغ بوده عکس قبلش هم موجوده تحویل برج دو 1405بوده ولی کاپوت وگلکیر جلو رو تعویض کردم عکس قبل درست کردن هم موجوده شاسی ها سالم وپلمپ",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۰ مهر ۱۴۰۵، ۲۱:۴۳",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waL8e8M9",
+            "adId": "waL8e8M9",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 30000000000,
+            "title": "مرسدس بنز Cls 350 مدل ۲۰۱۲",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:28:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "بنز",
+                    "کلاس CLS",
+                    "CLS350"
+                ],
+                "slug": null,
+                "nameFa": "CLS350"
+            },
+            "currency": "IRT",
+            "district": "عباس‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:31Z",
+            "location": {
+                "lat": 35.73132614900352,
+                "lng": 51.44277247847826
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-29T09:55:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.592970Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waL8e8M9",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 90000,
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "بنز کلاس CLS CLS350",
+                "مدل (سال تولید)": 2012
+            },
+            "imageCount": 7,
+            "description": "⚜️اتو گالری شیخ ⚜️\n\nمجموعه اتو شیخ با بیش از یک دهه سابقه درخشان با کارشناسان مجرب در خدمت شما بزرگواران میباشد.\nمرسدس بنز cls350 خیلی نو\nفولترین نمونه بدون کسری اپشن\nرادار جلو\nنایت ویژن و.....\nبدون رنگ و لیسه\n۹۰ هزار کیلومتر\nجهت اطلاعات بیشتر از آپشن ها تماس حاصل فرمایید\n\nساعت پاسخ گویی ۱۰ الی ۲۳\nمدیریت : مومنی - آیینی\nامکان خرید و معاوضه با خودروی شما عزیزان به بهترین قیمت.\n«لکسوس.تویوتا.پورشه.بنز.بی ام و.هیوندا.کیا»",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ آذر ۱۴۰۵، ۱۳:۲۵",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waxMRTE-",
+            "adId": "waxMRTE-",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7250000000,
+            "title": "تیگو‌۸ پرو مدل ۱۴۰۱",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "فونیکس",
+                    "تیگو 8 پرو"
+                ],
+                "slug": null,
+                "nameFa": "تیگو 8 پرو"
+            },
+            "currency": "IRT",
+            "district": "فردوس",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:28Z",
+            "location": {
+                "lat": 35.725602582124,
+                "lng": 51.322806609405
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.594568Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxMRTE-",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "کارکرد": 100000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "فونیکس تیگو 8 پرو",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۱ - ۲۰۲۲",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 5,
+            "description": "تیگو ۸ پرو\nمدل ۱۴۰۱\nبدون رنک\n۱۰۰هزارتا کار واقعی\nبدون رنگ\nگارانتی فعال\nرنگ خاکستری\nنفد و اقساط بدون ضامن\n۶تا۱۴ ماه با ۶۰٪ پبش پرداخت\nمعاوضه با خودرو ارزن تر شما انجام میشود\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax4SbAB",
+            "adId": "wax4SbAB",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 14350000000,
+            "title": "راوفور ۲۰۲۵‌‌ مشکی فول صفر خشک",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تویوتا",
+                    "راوفور 2.0 لیتر تک دیفرانسیل"
+                ],
+                "slug": null,
+                "nameFa": "راوفور 2.0 لیتر تک دیفرانسیل"
+            },
+            "currency": "IRT",
+            "district": "سعادت‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:22Z",
+            "location": {
+                "lat": 35.790237715866,
+                "lng": 51.37661620562
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.596076Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax4SbAB",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "تویوتا راوفور 2.0 لیتر تک دیفرانسیل",
+                "مدل (سال تولید)": 2025
+            },
+            "imageCount": 8,
+            "description": "رافور ۲۰۲۵ بنزینی تک دف صفر خشک\nآپشنال\nکیلس\nصندوق برقی\nصندلی چرم\nمانیتور\nاپل کاری پلی\nرادارها فول\nفول - سند مدارک و پلاک آماده انتقال\nگارانتی راساموتور\n\nفایل شخصی است --- لطفا و لطفا فقط مصرف کننده تماس بگیره!!!!!\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax0i0kC",
+            "adId": "wax0i0kC",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 29000000000,
+            "title": "کشنده اکسورمدل ۹۵ استثنایی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سنگین"
+                ],
+                "slug": null,
+                "nameFa": "خودرو سنگین"
+            },
+            "currency": "IRT",
+            "district": "آذربایجان",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:19Z",
+            "location": {
+                "lat": 35.689533080954,
+                "lng": 51.395046560067
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.597346Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax0i0kC",
+            "attributes": {
+                "کارکرد": 1650,
+                "گیربکس": "دنده‌ای",
+                "سال ساخت": 1395,
+                "وضعیت بدنه": "بدون رنگ",
+                "بیمه شخص ثالث": "۸ ماه",
+                "نوع وسیلهٔ نقلیه": "کامیون یا کامیونت",
+                "وضعیت لاستیک‌ها": "۹۰ درصد",
+                "وضعیت فنی موتور و گیربکس": "سالم و پلمپ"
+            },
+            "imageCount": 8,
+            "description": "کشنده اکسور مدل ۹۵ بدونه رنگ استثنایی گیربکس دف درجه یک موتور بدونه کم کردن روغن کارکرد وروغن ریزی۱۶۵۰ کسی خواست باسروته بفروش می رسه جدا هم فروخته میشه،بدونه ریالی خرج فوق العاده تمیز کف هم یک سال کار کرده در حد نو تمیز وباسلیقه نگهداری شده قیمت توافقی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waKUJ9OB",
+            "adId": "waKUJ9OB",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 18500000000,
+            "title": "ex 30 دو موتوره",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:28:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "ولوو",
+                    "EX30"
+                ],
+                "slug": null,
+                "nameFa": "EX30"
+            },
+            "currency": "IRT",
+            "district": "عباس‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:18Z",
+            "location": {
+                "lat": 35.73132291794,
+                "lng": 51.44217301279
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-28T09:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.599860Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waKUJ9OB",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "کارکرد": 0,
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "ولوو EX30",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": 2026
+            },
+            "imageCount": 5,
+            "description": "⚜️اتو گالری شیخ ⚜️\n\nمجموعه اتو شیخ با بیش از یک دهه سابقه درخشان با کارشناسان مجرب در خدمت شما بزرگواران میباشد.\n\nولوو ex30\nاولترا ۲ موتوره\n\n0km\n\nجهت اطلاعات بیشتر از آپشن ها تماس حاصل فرمایید\n\nساعت پاسخ گویی ۱۰ الی ۲۳\nمدیریت : مومنی - آیینی\nمشاور شما :ایلیا مجیدی\nامکان خرید و معاوضه با خودروی شما عزیزان به بهترین قیمت.\n\nمعاوضه با خودروهای سواری، لوکس، شاسی‌بلند و خودروهای سنگین\nتویوتا لندکروزر | تویوتا پرادو | تویوتا راو۴ | تویوتا کمری | تویوتا آریون | لکسوس RX | لکسوس NX | لکسوس ES | لکسوس GS | کیا تلوراید | کیا سورنتو | کیا موهاوی | هیوندای پالیسید | هیوندای سانتافه | هیوندای توسان | کیا اسپورتیج | کیا K8 | کیا K5 | کیا اپتیما | جنسیس G80 | جنسیس GV80 | ولوو XC90 | ولوو XC60 | بی‌ام‌و X3 | بی‌ام‌و X4 | بی‌ام‌و X5 | بی‌ام‌و سری 5 | بنز C200 | بنز E200 | بنز E250 | بنز GLA | بنز GLC | آئودی Q5 | آئودی Q7 | پورشه ماکان | پورشه کاین",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ آذر ۱۴۰۵، ۱۳:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaiHET_O",
+            "adId": "gaiHET_O",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "لوکانو ال۷ \/نقد ، اقساطی بانکی\/ تحویل فوری",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:28:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "لوکانو",
+                    "ال 7 1.6 لیتر توربو"
+                ],
+                "slug": null,
+                "nameFa": "ال 7 1.6 لیتر توربو"
+            },
+            "currency": "IRT",
+            "district": "قبا",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:17Z",
+            "location": {
+                "lat": 35.7658184,
+                "lng": 51.442967225062
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-28T18:39:00Z",
+            "priceType": "placeholder",
+            "scrapedAt": "2026-12-27T15:29:21.601462Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaiHET_O",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "لوکانو ال 7 1.6 لیتر توربو",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": 2026,
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 9,
+            "description": "⚜️اتومدیران⚜️\nانتخابی مطمئن ,فردای‌ بهتر\nلوکانو ال ۷مدل ۴۰۴ و ۴۰۵\n⚡ تحویل فوری\nپر فروش ترین خودروی چینی در بازار جهانی\n✅ فروش نقد و اقساط\n✅ اقساط از ۱ تا ۶۰ ماه (بدون نیاز مدارک شغلی)\n✅ سند ۶ دانگ به نام خریدار\n✅ مدارک کامل و آماده انتقال\n✅ گارانتی تا ۵ سال\n✅خودرو موجود و قابله رویت\n✅رنگ بندی کامل\nکارشناسی رایگان قبل از تحویل\nبازدید خودرو قبل از پرداخت\nامکان تعویض خودرو کارکرده شما با صفر\nخودروبر رایگان\nبرای استعلام قیمت روز و شرایط ویژه همین خودرو تماس بگیرید.\nتنوع خودرو+۳۰۰دستگاه (وارداتی.چینی.ایرانی)\nشعبه مرکزی مجموعه خودرویی اتو مدیران\nمشاور خرید شما عامری",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ آبان ۱۴۰۵، ۲۲:۰۹",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waLQOUq4",
+            "adId": "waLQOUq4",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 12800000000,
+            "title": "مزدا ۳ پریمیوم",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:28:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "مزدا",
+                    "3",
+                    "پریمیوم وارداتی"
+                ],
+                "slug": null,
+                "nameFa": "پریمیوم وارداتی"
+            },
+            "currency": "IRT",
+            "district": "نیلوفر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:02Z",
+            "location": {
+                "lat": 35.732013219818,
+                "lng": 51.442099261666
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-29T09:55:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.603106Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waLQOUq4",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 15000,
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "مزدا 3 پریمیوم وارداتی",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": 2025
+            },
+            "imageCount": 8,
+            "description": "⚜️اتو گالری شیخ ⚜️\n\nمجموعه اتو شیخ با بیش از یک دهه سابقه درخشان با کارشناسان مجرب در خدمت شما بزرگواران میباشد.\n\nبهمن\nبدونه ۳۶۰\n15.000km\n\nجهت اطلاعات بیشتر از آپشن ها تماس حاصل فرمایید\n\nساعت پاسخ گویی ۱۰ الی ۲۳\nمدیریت : مومنی - آیینی\nمشاور شما :ایلیا مجیدی\nامکان خرید و معاوضه با خودروی شما عزیزان به بهترین قیمت.\n\nمعاوضه با خودروهای سواری، لوکس، شاسی‌بلند و خودروهای سنگین\nتویوتا لندکروزر | تویوتا پرادو | تویوتا راو۴ | تویوتا کمری | تویوتا آریون | لکسوس RX | لکسوس NX | لکسوس ES | لکسوس GS | کیا تلوراید | کیا سورنتو | کیا موهاوی | هیوندای پالیسید | هیوندای سانتافه | هیوندای توسان | کیا اسپورتیج | کیا K8 | کیا K5 | کیا اپتیما | جنسیس G80 | جنسیس GV80 | ولوو XC90 | ولوو XC60 | بی‌ام‌و X3 | بی‌ام‌و X4 | بی‌ام‌و X5 | بی‌ام‌و سری 5 | بنز C200 | بنز E200 | بنز E250 | بنز GLA | بنز GLC | آئودی Q5 | آئودی Q7 | پورشه ماکان | پورشه کاین",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ آذر ۱۴۰۵، ۱۳:۲۵",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wasI_7Ym",
+            "adId": "wasI_7Ym",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1900000000,
+            "title": "206 مدل 99 بیرنگ",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:27:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "206",
+                    "تیپ ۲"
+                ],
+                "slug": null,
+                "nameFa": "تیپ ۲"
+            },
+            "currency": "IRT",
+            "district": "یاخجی آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:27:46Z",
+            "location": {
+                "lat": 35.628635461898,
+                "lng": 51.398995173817
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-24T10:25:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.606704Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wasI_7Ym",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 110000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 206 تیپ ۲",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۳۹۹ - ۲۰۲۰",
+                "مهلت بیمهٔ شخص ثالث": "۲ ماه"
+            },
+            "imageCount": 7,
+            "description": "206 مدل 99 بیرنگ سالم و سلامت بیمه ۲ ماه\nفنی به شرط کم کار واقعی\nهمه لوازم فابریک از بکسل بند یه فشار کوچولو داره به چش‌دیده نمیشه چهار عدد لاستیک نو",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳ دی ۱۴۰۵، ۱۳:۵۵",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waLYvFo2",
+            "adId": "waLYvFo2",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 32000000000,
+            "title": "بنز cl500",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-27T15:27:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "بنز",
+                    "کلاس CL",
+                    "CL500"
+                ],
+                "slug": null,
+                "nameFa": "CL500"
+            },
+            "currency": "IRT",
+            "district": "نیلوفر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:27:43Z",
+            "location": {
+                "lat": 35.731530252948716,
+                "lng": 51.444027369479144
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-29T09:55:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.610238Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waLYvFo2",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 80000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "بنز کلاس CL CL500",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": 2010
+            },
+            "imageCount": 4,
+            "description": "Cl 500\n2010\nفول ترین حالت ممکن\nتنظیم ارتفاع\nگرم کن سرد کن\nنایت ویژن",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ آذر ۱۴۰۵، ۱۳:۲۵",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax0Cx2A",
+            "adId": "wax0Cx2A",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 375000000,
+            "title": "خودرو فرسوده اسقاطی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پیکان",
+                    "وانت",
+                    "بنزینی"
+                ],
+                "slug": null,
+                "nameFa": "بنزینی"
+            },
+            "currency": "IRT",
+            "district": "نیروی هوایی (پیروزی)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:27:39Z",
+            "location": {
+                "lat": 35.69449006041,
+                "lng": 51.487357320875
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:27:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:29:21.614290Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax0Cx2A",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 4848,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پیکان وانت بنزینی",
+                "مدل (سال تولید)": "۱۳۸۲ - ۲۰۰۳",
+                "مهلت بیمهٔ شخص ثالث": "۸ ماه"
+            },
+            "imageCount": 2,
+            "description": "اسقاطی اوارقی فرسوده\nدرهر وضیعت\nحمل رایگان",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۷",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

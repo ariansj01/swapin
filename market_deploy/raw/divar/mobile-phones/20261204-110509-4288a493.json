@@ -1,0 +1,1190 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "mobile-phones",
+    "run_id": "4288a493-9d5c-4695-89cd-1f6a19b5280b",
+    "fetched_at": "2026-12-04T11:05:09+01:00",
+    "status": "succeeded",
+    "credits_charged": 34,
+    "item_count": 20,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waSApNn5",
+            "adId": "waSApNn5",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 90000000,
+            "title": "گوشی اقساطی 24 ماهه با یک فقره چک سود ماهانه 4%",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi redmi note 15 4g"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi redmi note 15 4g"
+            },
+            "currency": "IRT",
+            "district": "شریعتی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:58Z",
+            "location": {
+                "lat": 38.073371379803,
+                "lng": 46.28680239996
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.194396Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSApNn5",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "نو",
+                "مقدار رم": "۸ گیگابایت",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "شیائومی redmi note 15 4g",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 2,
+            "description": "گوشی دلخواهت رو همین الان بخر، هزینه‌ش رو در طول زمان پرداخت کن!\n\nفروش اقساطی انواع گوشی موبایل، لپ تاپ و کنسول بازی با شرایط ویژه:\n\n✅ اقساط ۱۲ ماهه و ۲۴ ماهه\n✅ فقط با یک فقره چک\n✅ سود ماهانه ۴ درصد\n\n✔️ شرایط اقساط 12 ماهه: رتبه اعتباری تا B3 و یک فقره چک\n✔️ شرایط اقساط 24 ماهه: رتبه اعتباری تا A1 و A2 و یک فقره چک\n\nدیگه لازم نیست برای خرید گوشی مورد علاقت منتظر بمونی!\n\nبرای اطلاع از قیمت محصولات و محاسبه اقساط تماس بگیرید یا به صورت حضوری به فروشگاه ما مراجعه کنید\n\nتبریز شریعتی جنوبی (شهناز) پاساژ کریستال زیرهمکف پلاک 30",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga9XZsnf",
+            "adId": "ga9XZsnf",
+            "city": "چالوس",
+            "rent": null,
+            "phone": null,
+            "price": 20000000,
+            "title": "گوشی سامسونگ j6",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy j6"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy j6"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:57Z",
+            "location": {
+                "lat": 36.684621248486,
+                "lng": 51.384857076162
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-18T12:10:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.197599Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga9XZsnf",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "کارکرده",
+                "برند و مدل": "سامسونگ Galaxy J6",
+                "اصالت برند": "اصل",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 4,
+            "description": "من دو ماه هست که خریدم. سالمه. ولی میخوام مدل بالاتر بخرم.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۷ آبان ۱۴۰۵، ۱۵:۴۰",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gajbFJeC",
+            "adId": "gajbFJeC",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 80000000,
+            "title": "گوشی داریا باند ۲ حافظه ۵۱۲ رم ۱۲",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "daria",
+                    "daria bond ii"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "daria bond ii"
+            },
+            "currency": "IRT",
+            "district": "یاغچیان",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:55Z",
+            "location": {
+                "lat": 38.028663524585,
+                "lng": 46.375727079134
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-29T14:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.202837Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gajbFJeC",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "در حد نو",
+                "هندزفری": "دارد",
+                "گارانتی": "دارد",
+                "مقدار رم": "۱۲ گیگابایت",
+                "کابل شارژ": "دارد",
+                "برند و مدل": "داریا bond ii",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۵۱۲ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 8,
+            "description": "گوشی داریا باند ۲\n\nحافظه ۵۱۲ رم ۱۲\nدارای دوربین تله فوتو ۳ برابری\n\nابعاد نمایشگر\n6.67 اینچ\nنوع نمایشگر\nAMOLED\nحداکثر نرخ نوسازی (Refresh Rate)\n120 هرتز\nرزولوشن\n1220 در 2712 پیکسل\nتراکم پیکسلی\n~388 پیکسل در اینچ\n\nمدل تراشه\nMediaTek Dimensity 8350\n\n1 هسته 3.35 گیگاهرتز Cortex A715 و 3 هسته 3.20 گیگاهرتز Cortex A715 و 4 هسته 2.20 گیگاهرتز A510\nپردازنده گرافیکی\nMali-G615 MC6\n\nرنگ سفید\nگارانتی ۱۰ ماه مانده\n\nبدون خط و خش و پلمپ بدون ایراد\nجعبه و محتویات تکمیل\n\nانتقال مالکیت به نام و همون لحظه\n\nیدونه لک تو شیشه بیرونی دوربین پشتی هست که تو کیفیت دوربین هیچ تاثیری نداره با این حال من پول اونو کم کردم به نمایندگی بدین رایگان هم بدون اینکه گوشی از پلمپی دربیاد عوض میکنن در کیفیت دوربین ها هیچ تاثیری نداره\nدوربین ها کاملا سالم\nبه دلیل نیاز مالی فروخته میشود\n\nقیمت پایین گذاشته شده نوعش ۱۳۰ میلیون تومان است در دیجیکالا\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ آبان ۱۴۰۵، ۱۷:۵۰",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waPo7aDN",
+            "adId": "waPo7aDN",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 185000000,
+            "title": "آیفون 16 نرمال دوسیم درحد نو",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 16"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 16"
+            },
+            "currency": "IRT",
+            "district": "چیتگر جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:49Z",
+            "location": {
+                "lat": 35.706122705572,
+                "lng": 51.175293781239
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-02T06:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.206113Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waPo7aDN",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "در حد نو",
+                "برند و مدل": "اپل iPhone 16",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۸۲ درصد",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 3,
+            "description": "آیفون 16 نرمال\nدرحد نو\n128 گیگ\nپارت نامبر CH\/A\nدوسیم کارت\nدرحد نو ، بدون خط و خش\nبدون رج\nمهلت سیمکارت هر دو سیم دارد\nفاقد کابل\nپک اصلی\nباتری 82%\nمعاوضه ندارم\nقیمت مقطوع\nبازدید و خرید اندیشه فاز1",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۱ آذر ۱۴۰۵، ۰۹:۵۸",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSApMzQ",
+            "adId": "waSApMzQ",
+            "city": "شیروان (خراسان)",
+            "rent": null,
+            "phone": null,
+            "price": 77000000,
+            "title": "شیائومی نوت 14",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi redmi note 14"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi redmi note 14"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:46Z",
+            "location": {
+                "lat": 37.394951640877,
+                "lng": 57.930227311737
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.208593Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSApMzQ",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "برند و مدل": "شیائومی Redmi Note 14",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 1,
+            "description": "سلام .\nگوشی رو کمتر از یکسال هست خریدم . کاملا سالم و کم کار . به شرط تست . گوشی دوم بوده و کارمندم همیشه خونه بی استفاده بوده . بدلیل خرید ماشین به پولش نیاز دارم . خریدار واقعی چت دیوار پیام بزارع . کارتن و شارژر اصلی و.. موجوده .",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8I609",
+            "adId": "waS8I609",
+            "city": "زنجان",
+            "rent": null,
+            "phone": null,
+            "price": 130000000,
+            "title": "سامسونگ S23 Fe حافظه ۲۵۶ رام ۸ بدون خط و خش",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy s23 fe"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy s23 fe"
+            },
+            "currency": "IRT",
+            "district": "سعدی وسط",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:40Z",
+            "location": {
+                "lat": 36.6721287,
+                "lng": 48.4839878
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.212048Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8I609",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "سامسونگ Galaxy S23 FE",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 3,
+            "description": "☆موبایل آینده☆\n\n⬅️ فروش ویژه انواع برند های تلفن همراه\n⬅️ ساعت هوشمند\n⬅️ ایرپاد\n⬅️ لوازم جانبی\n\n✅️گوشی سامسونگ Galaxy S23 Fe\n✅️رنگ مشکی\n✅️ ۲۵۶ گیگ حافظه داخلی رام ۸\n\n✔️گوشی پلمپ و بدون خط و خش در حد نو می باشد\n\n☑️قیمت با توجه به نوسان قیمت ارز و رنگ بندی محصول به طور لحظه ای متغیر می باشد\nجهت استعلام به روز قیمت ها با ما تماس بگیرید یا حضوری به فروشگاه تشریف بیارید\n\n✅قابل معاوضه با گوشی شما✅\n\nبا احترام فروش فقط بصورت “نقدی” میباشد\n\nسعدی وسط.بالاتر از خیابان هفت تیر.روبروی فروشگاه تمنا.موبایل آینده",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSA5I4u",
+            "adId": "waSA5I4u",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 63000000,
+            "title": "پوکو c85",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi poco c85 4g"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi poco c85 4g"
+            },
+            "currency": "IRT",
+            "district": "شهرک ولیعصر جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:36Z",
+            "location": {
+                "lat": 35.647264863054,
+                "lng": 51.345166516453
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.215048Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSA5I4u",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "شیائومی poco c85 4g",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 1,
+            "description": "آکبند تخفیف هم داره\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSA5F0F",
+            "adId": "waSA5F0F",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 35000000,
+            "title": "گوشی سامسونگ a13",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy a13"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy a13"
+            },
+            "currency": "IRT",
+            "district": "پادادشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:20Z",
+            "location": {
+                "lat": 31.3124667,
+                "lng": 48.6936005
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.217050Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSA5F0F",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "سامسونگ گلکسی A13",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 4,
+            "description": "گوشی به عنوان گوشی دومم بوده و نو نو هست فقط مشتری واقعی پیام بده لطفاحافظه ۱۲۸ رم ۸کاملا سالم و بدون خط و خش",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSA5FhX",
+            "adId": "waSA5FhX",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 108000000,
+            "title": "ایفون ۱۲ پرو",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 12 pro"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 12 pro"
+            },
+            "currency": "IRT",
+            "district": "ولیعصر",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:18Z",
+            "location": {
+                "lat": 38.053471659592255,
+                "lng": 46.36945075186131
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.218607Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSA5FhX",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "وضعیت": "کارکرده",
+                "مقدار رم": "۶ گیگابایت",
+                "برند و مدل": "اپل iPhone 12 Pro",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 2,
+                "اندازه صفحه‌نمایش": "6.1 اینچ"
+            },
+            "imageCount": 2,
+            "description": "2 سیم کارت\nپارت نامبر zaa\n256\nفیس ایدیش از کار افتاده\nگوشه ی ال سی دی یه ذره شکسته\nباطری ۱۰۰ درصد تازه عوض شده\nفروش نقدی ویا معاوضه با ایفون ۱۳ یا ۱۴ دوسیم کارت\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSApFA5",
+            "adId": "waSApFA5",
+            "city": "کرمان",
+            "rent": null,
+            "phone": null,
+            "price": 98000000,
+            "title": "A55",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy a55"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy a55"
+            },
+            "currency": "IRT",
+            "district": "مالک اشتر شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:14Z",
+            "location": {
+                "lat": 30.270856814825,
+                "lng": 57.059187507143
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.219964Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSApFA5",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۸ گیگابایت",
+                "فروش قسطی": "دارد",
+                "برند و مدل": "سامسونگ Galaxy A55",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2
+            },
+            "imageCount": 1,
+            "description": "256\n8\nدرحد نو",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSA5ARG",
+            "adId": "waSA5ARG",
+            "city": "خاش",
+            "rent": null,
+            "phone": null,
+            "price": 20000000,
+            "title": "گوشی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "vocal",
+                    "vocal v11"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "vocal v11"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:08Z",
+            "location": {
+                "lat": 28.255472665854,
+                "lng": 61.201089892502
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.221412Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSA5ARG",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "کارکرده",
+                "مقدار رم": "۴ گیگابایت",
+                "برند و مدل": "وکال v11",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۶۴ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 1,
+                "وضعیت جعبه دستگاه": "ندارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 2,
+            "description": "باسلام خدمت همشهریان عزیز یک عدگوشی ویکال سالم حافظه ۶۴و رم ۴ کارتن ندارد ضمانتی میدم دم خونه میدم قیمت اخرش ۲۰میلیون هستش فقط تماس جوابگو هستم لطفاً الکی مزاحم نشید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS84-F2",
+            "adId": "waS84-F2",
+            "city": "یزد",
+            "rent": null,
+            "phone": null,
+            "price": 30000000,
+            "title": "موبایل",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy a71"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy a71"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:54Z",
+            "location": {
+                "lat": 31.873987600109,
+                "lng": 54.353300377896
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.222849Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS84-F2",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۶ گیگابایت",
+                "برند و مدل": "سامسونگ Galaxy A71",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 4,
+            "description": "گوشی سامسونگ a71حافظه ۱۲۸ رم ۶ گوشی سالم سالم کارتن دارد شارژر ندارد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8o9le",
+            "adId": "waS8o9le",
+            "city": "شهرضا",
+            "rent": null,
+            "phone": null,
+            "price": 215000000,
+            "title": "16نرمال باریجستر سفید",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 16"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 16"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:51Z",
+            "location": {
+                "lat": 31.890918994962,
+                "lng": 51.849618389401
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.224337Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8o9le",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۱۸ گیگابایت",
+                "برند و مدل": "اپل iPhone 16",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۹۰ درصد",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "دارای پیکسل سوخته"
+            },
+            "imageCount": 6,
+            "description": "گوشی ۱۶نرمال\nباریجستر\nباطری ۹۰\nبدون هیچ خط خشی\nدر حد نو\nفقط ی پیکسل سوختگی داره داخل عکس مشخصه\nهزینه ال سی دی کم کردم از گوشی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8I8tV",
+            "adId": "waS8I8tV",
+            "city": "همدان",
+            "rent": null,
+            "phone": null,
+            "price": 52000000,
+            "title": "فروش گوشی A06",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy a06"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy a06"
+            },
+            "currency": "IRT",
+            "district": "شهرک فرهنگیان",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:49Z",
+            "location": {
+                "lat": 34.83122387846903,
+                "lng": 48.507952178279936
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.225807Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8I8tV",
+            "attributes": {
+                "رنگ": "سرمه‌ای",
+                "وضعیت": "در حد نو",
+                "گارانتی": "دارد",
+                "برند و مدل": "سامسونگ Galaxy A06",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 3,
+            "description": "گوشی یک سال و نه ماه خرید میباشد\nسالم سالم کم استفاده شده\nب علت این ک دو عدد گوشی داشتم استفاده نشده سری شارژر دارد\nکارتون هم دارد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS848z0",
+            "adId": "waS848z0",
+            "city": "شیراز",
+            "rent": null,
+            "phone": null,
+            "price": 30000000,
+            "title": "هواوی Y7P",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "huawei",
+                    "huawei y7p"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "huawei y7p"
+            },
+            "currency": "IRT",
+            "district": "پودنک",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:48Z",
+            "location": {
+                "lat": 29.579379480174,
+                "lng": 52.597160301462
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.227275Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS848z0",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "نو",
+                "مقدار رم": "۴ گیگابایت",
+                "برند و مدل": "هواوی Y7p",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۶۴ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 3,
+            "description": "نونو ریجستری داری کلیه وسایل به همراه یک رم ۸\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8o5zW",
+            "adId": "waS8o5zW",
+            "city": "نقده",
+            "rent": null,
+            "phone": null,
+            "price": 65000000,
+            "title": "گوشی ردمی نوت ۱۴ شیائومی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi redmi note 14"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi redmi note 14"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:34Z",
+            "location": {
+                "lat": 36.928280701905,
+                "lng": 45.36764237398
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.228689Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8o5zW",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "شیائومی Redmi Note 14",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 4,
+            "description": "سلام گوشی ردمی نوت ۱۴ شیائومی تمیز باکارکرد۳ماه از هرلحاظ عالی بدون خط وخش آکبند",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8o2E1",
+            "adId": "waS8o2E1",
+            "city": "مشهد",
+            "rent": null,
+            "phone": null,
+            "price": 40000000,
+            "title": "آیفون ۷ پلاس ۲۵۶ گیگ",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "apple",
+                    "apple iphone 7 plus"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "apple iphone 7 plus"
+            },
+            "currency": "IRT",
+            "district": "احمدآباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:30Z",
+            "location": {
+                "lat": 36.29429242550674,
+                "lng": 59.57869996291806
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.230455Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8o2E1",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "آداپتور": "دارد",
+                "کابل شارژ": "دارد",
+                "برند و مدل": "اپل iPhone 7 Plus",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "سلامت باتری": "۱۰۰ درصد",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "انتقال مالکیت": "بله",
+                "مایل به معاوضه": "هستم",
+                "تعداد سیم‌کارت": 1,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 17,
+            "description": "سلام\n\n✅️انتقال دارد\n\n✅️کارتن و... تکمیل\n\nباتری ۱۰۰\n\nعلت تعویض (معلم هستم و بابت شاد و... سیستم عامل اندروید نیاز دارم)\n\n✅️همه چی سالم و بدون مشکل\n\n✳️معاوضه دارم ( بیشتر با سامسونگ، اگه گوشیتون بیشتر هم فی خورد سر میدم)✳️\n\nباتشکر\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8o56u",
+            "adId": "waS8o56u",
+            "city": "سبزوار",
+            "rent": null,
+            "phone": null,
+            "price": 35000000,
+            "title": "گوشی هانر",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "honor",
+                    "honor 10"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "honor 10"
+            },
+            "currency": "IRT",
+            "district": "پاسداران",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:30Z",
+            "location": {
+                "lat": 36.222094487697,
+                "lng": 57.678517166727
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.231987Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8o56u",
+            "attributes": {
+                "رنگ": "مشکی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۶ گیگابایت",
+                "برند و مدل": "آنر 10",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 3,
+            "description": "هانر 10 لایت تمیز تمیز بدون هیچ ایرادی و مشکی\nبدون هیچ بازشدگی و عوض شدنی\nکاملا نو همراه با قاب شارژر کارتن گوشی و هندزفری\nقیمت 35 میلیون",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS4YEyy",
+            "adId": "waS4YEyy",
+            "city": "سلامی",
+            "rent": null,
+            "phone": null,
+            "price": 63000000,
+            "title": "پوکوx4.",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "xiaomi",
+                    "xiaomi poco x4 pro 5g"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "xiaomi poco x4 pro 5g"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:27Z",
+            "location": {
+                "lat": 34.739854918603,
+                "lng": 59.977388708505
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.233591Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS4YEyy",
+            "attributes": {
+                "رنگ": "آبی",
+                "وضعیت": "در حد نو",
+                "مقدار رم": "۶ گیگابایت",
+                "برند و مدل": "شیائومی پوکو X4 پرو 5G",
+                "اصالت برند": "اصل",
+                "وضعیت بدنه": "بدون خط و خش",
+                "حافظهٔ داخلی": "۱۲۸ گیگابایت",
+                "وضعیت دوربین": "کاملا سالم",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد",
+                "وضعیت صفحه‌نمایش": "سالم و بدون مشکل"
+            },
+            "imageCount": 2,
+            "description": "یک عدد گوشی سالم بدون تعویض\nباضمانت\nحافظه 128\nرم6\nاینترنت پرسرعت 5G\nمدارک کامل شارژر کارتون\nفروش فوری\n\nپشتیبانی شبکه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waLwQ9fY",
+            "adId": "waLwQ9fY",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 133000000,
+            "title": "A37 VIETNAM 256GB",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:03:00Z",
+            "category": {
+                "path": [
+                    "کالای دیجیتال",
+                    "موبایل و تبلت",
+                    "موبایل",
+                    "samsung",
+                    "samsung galaxy a37 5g"
+                ],
+                "slug": "mobile-phones",
+                "nameFa": "samsung galaxy a37 5g"
+            },
+            "currency": "IRT",
+            "district": "علایین",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:03:14Z",
+            "location": {
+                "lat": 35.585292370476,
+                "lng": 51.458079218971
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-28T17:19:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:06.235093Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waLwQ9fY",
+            "attributes": {
+                "رنگ": "سایر",
+                "وضعیت": "نو",
+                "مقدار رم": "۸ گیگابایت",
+                "برند و مدل": "سامسونگ Galaxy A37 5G",
+                "اصالت برند": "اصل",
+                "حافظهٔ داخلی": "۲۵۶ گیگابایت",
+                "تعداد سیم‌کارت": 2,
+                "وضعیت جعبه دستگاه": "دارد"
+            },
+            "imageCount": 2,
+            "description": "پلمپ نات اکتیو ۱۸ ماه گارانتی\nقیمت مقطوع تعویض ندارم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ آذر ۱۴۰۵، ۲۰:۴۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        }
+    ]
+}

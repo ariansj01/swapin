@@ -1,0 +1,275 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "personal-items",
+    "run_id": "dc6d6df1-49be-430c-a46e-dbf5defe5585",
+    "fetched_at": "2026-12-27T16:32:26+01:00",
+    "status": "succeeded",
+    "credits_charged": 21,
+    "item_count": 5,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wax4SnyB",
+            "adId": "wax4SnyB",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5000000,
+            "title": "سگ بزرگ عروسکی خارجی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "سبلان (لشگر)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:28:39Z",
+            "location": {
+                "lat": 35.725585413534,
+                "lng": 51.461930355157
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:28:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:14.877834Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax4SnyB",
+            "attributes": {
+                "جنس": "پارچه\/پولیش",
+                "وضعیت": "کارکرده",
+                "نوع اسباب‌بازی": "عروسک"
+            },
+            "imageCount": 4,
+            "description": "سگ بزرگ عروسکی برای دکور و بازی بچه ها",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۸",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax0i8fV",
+            "adId": "wax0i8fV",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 3000000,
+            "title": "تاب کودک",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "قنات‌کوثر",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:25:47Z",
+            "location": {
+                "lat": 35.75341026124945,
+                "lng": 51.52625182148347
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:25:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:14.880619Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax0i8fV",
+            "attributes": {
+                "جنس": "پارچه\/پولیش",
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 1,
+            "description": "تاب برند الا در حد نو بسیار تمییز با کیف تحمل وزن ۳۰ کیلو\nابعاد حدودی تشک نشیمن:38*50 سانتی‌متر\nجنس:کتان‌نخ ترک، 100% پنبه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۵",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax0i2zY",
+            "adId": "wax0i2zY",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4200000,
+            "title": "ماشین شارژی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "خانی آباد نو شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:25:22Z",
+            "location": {
+                "lat": 35.632570474588,
+                "lng": 51.387309884903
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:25:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:14.883257Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax0i2zY",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "کارکرده",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 4,
+            "description": "سلام وعرض ادب ماشین شارژی پرقدرت همه چی سالم فقط چون استفاده نشده باطری خوابیده",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۵",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax0iVSW",
+            "adId": "wax0iVSW",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 31500000,
+            "title": "موتورشارژی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "شهرک رضویه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:23:11Z",
+            "location": {
+                "lat": 35.6139934,
+                "lng": 51.4954232
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:23:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:14.886046Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax0iVSW",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "در حد نو",
+                "باتری اضافه": "دارد",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 5,
+            "description": "موتورشارژی درحدنوفقط داخل منزل استفاده شده باطری نو بدون خط وخش",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax0CTg0",
+            "adId": "wax0CTg0",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2600000,
+            "title": "اسباب بازی و پازل کودک",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "سید خندان (جلفا)",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:23:02Z",
+            "location": {
+                "lat": 35.750975781492,
+                "lng": 51.44901849228
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:23:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:14.888584Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax0CTg0",
+            "attributes": {
+                "جنس": "چوب",
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "پازل"
+            },
+            "imageCount": 5,
+            "description": "چوبی، خارجی، آموزشی، کاملا سالم و تمیز در حد نو، بسیار کارآمد برای سرگرمی و آموزش\nوسایل نقلیه، آبزیان، حیوانات، هر صفحه ۵۰۰ تومان\nقورباغه ۶۰۰ تومان\nکاتامینو میوه ای ۵۰۰\nاگر کسی همه رو با هم بخواد تخفیف هم دارد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۳",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

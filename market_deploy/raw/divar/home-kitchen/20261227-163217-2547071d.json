@@ -1,0 +1,279 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "home-kitchen",
+    "run_id": "2547071d-79d6-4d7b-8280-78110d167b6a",
+    "fetched_at": "2026-12-27T16:32:17+01:00",
+    "status": "succeeded",
+    "credits_charged": 20,
+    "item_count": 5,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8SFXM",
+            "adId": "wax8SFXM",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 78000000,
+            "title": "فروش ماشین ظرفشویی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "لوازم خانگی برقی",
+                    "ماشین ظرفشویی"
+                ],
+                "slug": null,
+                "nameFa": "ماشین ظرفشویی"
+            },
+            "currency": "IRT",
+            "district": "جنت‌آباد شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:32:02Z",
+            "location": {
+                "lat": 35.7667797,
+                "lng": 51.3014432
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:32:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:06.113260Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8SFXM",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "نوع": "توکار",
+                "وضعیت": "نو",
+                "سازنده": "مجیک - Magic"
+            },
+            "imageCount": 2,
+            "description": "ماشین ظرفشویی ۸ نفره مجیک خیلی کم استفاده شده با نو فرقی نداره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۲",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8yZ6-",
+            "adId": "wax8yZ6-",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5000,
+            "title": "اسمان تخت و کمد نوجوان چوب",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "تخت و سرویس خواب"
+                ],
+                "slug": null,
+                "nameFa": "تخت و سرویس خواب"
+            },
+            "currency": "IRT",
+            "district": "بهداشت",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:32:01Z",
+            "location": {
+                "lat": 35.657645911563,
+                "lng": 51.339185210373
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:32:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:06.115933Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8yZ6-",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع کالا": "سرویس خواب تک نفره"
+            },
+            "imageCount": 1,
+            "description": "اسمان تخت و کمد نوجوان چوب\n\n✴️اگر به دنبال یک سرویس زیبا و متفاوت هستید\n\nاقساط چند ماهه\n\n✴️محصولات مارا ببنید\n\n✴️تولید انواع تخت وکمدنوجوان یک نفره چوب\n\nشیک پسندان و کسانی که به دکوراسیون اهمیت میدهند\n✴️بدون واسطه خرید مستقیم از تولیدی\n\nخرید به صورت نقد و اقساط\n♊️ اقساط مناسب جیب شما\n\nبا خرید از ما میلیون ها سود کنید\n\n♦️برای ارسال بیش از ۴۰۰مدل سرویس خواب شماره خود را در چت دیوار بگذارید که از روبیکا عکس و قیمت مدل ها را براتون ارسال کنیم♦️\n\nاجزاء سرویس خواب",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۲",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8SV6k",
+            "adId": "wax8SV6k",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7990000,
+            "title": "میز+میزتحریر+میزکامپیوتر+میز مدل1515+میزاداری",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "میز تحریر و کامپیوتر"
+                ],
+                "slug": null,
+                "nameFa": "میز تحریر و کامپیوتر"
+            },
+            "currency": "IRT",
+            "district": "زعفرانیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:55Z",
+            "location": {
+                "lat": 35.806672867936,
+                "lng": 51.419724375811
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:31:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:06.118752Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8SV6k",
+            "attributes": {
+                "طول": "۱۲۰ سانتی‌متر",
+                "عرض": "۶۰ سانتی‌متر",
+                "وضعیت": "نو",
+                "ارتفاع": "۷۵ سانتی‌متر",
+                "جنس صفحه": "لترون",
+                "جنس پایه": "فلز پروفیل",
+                "کتابخانه\/قفسه": "دارد"
+            },
+            "imageCount": 3,
+            "description": "به نام خدا\nقیمت=8 ملیون\nابعاد = 120*60 و ارتفاع 75تا82 قابل تنظیم\nانواع میز تحریر و میز گیمینگ میز کار\nارسال دوساعته برای ابعاد استاندارد\nخرید مستقیم از تولید کننده\nبا کیفیت بالا و قیمت مناسب\nرنگ فلز کوره ای سوپر مات مشکی و سفید\nامکان بازدید حضوری از تولیدی همه روزه از 9صبح تا 9 شب\n\nبرای دیدن سایر مدل ها مثبت سفارش چت دیوار پیام دهید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۱",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8SYma",
+            "adId": "wax8SYma",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 20000000,
+            "title": "فروش قابلمه ی قدیمی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "ظروف و لوازم آشپزخانه",
+                    "ظروف پخت‌وپز"
+                ],
+                "slug": null,
+                "nameFa": "ظروف پخت‌وپز"
+            },
+            "currency": "IRT",
+            "district": "مرزداران",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:54Z",
+            "location": {
+                "lat": 35.73044253802936,
+                "lng": 51.346865406959296
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:31:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:06.121257Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8SYma",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "جنس درب": "فلزی",
+                "جنس بدنه": "آلومینیوم دایکاست",
+                "نوع کالا": "قابلمه تک",
+                "نوع پوشش داخلی": "بدون روکش"
+            },
+            "imageCount": 4,
+            "description": "قابلمه ی کوچیک قدیمی ساخت دست طرح پهلوی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۱",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wax8CYsD",
+            "adId": "wax8CYsD",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 15000000,
+            "title": "باکس تشک رویا روکش پارچه 2 نفره",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "تخت و سرویس خواب"
+                ],
+                "slug": null,
+                "nameFa": "تخت و سرویس خواب"
+            },
+            "currency": "IRT",
+            "district": "حبیب الله",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:31:54Z",
+            "location": {
+                "lat": 35.719299767881616,
+                "lng": 51.362784232964046
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:31:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:32:06.123983Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wax8CYsD",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "کفی تخت": "بله",
+                "نوع کالا": "سایر",
+                "ابعاد تخت (مناسب تشک سایز ...)": "۱۸۰x۲۰۰"
+            },
+            "imageCount": 2,
+            "description": "باکس تشک برند رویا\nپارچه بسیار تمیز و نو\nکاملا مشابه نو\n180*200",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۹:۰۱",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

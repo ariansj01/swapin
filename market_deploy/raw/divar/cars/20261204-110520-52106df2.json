@@ -1,0 +1,1152 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "cars",
+    "run_id": "52106df2-2d04-470a-8ea8-1274abe21df3",
+    "fetched_at": "2026-12-04T11:05:20+01:00",
+    "status": "succeeded",
+    "credits_charged": 34,
+    "item_count": 20,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waS0osee",
+            "adId": "waS0osee",
+            "city": "مشهد",
+            "rent": null,
+            "phone": null,
+            "price": 1370000000,
+            "title": "206اس دی v8 استثنایی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "206",
+                    "SD",
+                    "V8"
+                ],
+                "slug": "light",
+                "nameFa": "V8"
+            },
+            "currency": "IRT",
+            "district": "امیریه",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:09Z",
+            "location": {
+                "lat": 36.387805568427,
+                "lng": 59.479236551595
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.226005Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS0osee",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 290000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 206 SD V8",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۳۸۸ - ۲۰۰۹",
+                "مهلت بیمهٔ شخص ثالث": "۲ ماه"
+            },
+            "imageCount": 10,
+            "description": "206اس دی v8\nموتور تیوفایو\nاستثنایی\nرویت در حد 1400\nکروز کنترل\n\nروکش صندلی چرم\nکف پوش\nپشت آمپر~207\nآیینه وسط 207\nپخش بلوتوث دار\nباندسونی\nچراغهای عقب اسپرت\nزنون\n\nقفل دربها کامل ضد سرقت شده\nلاستیک هانو\nکولر بخاری سالم\n\nوضعیت رنگ شدگی: سه تیکه اطراف رنگ جهت زیبایی\nوضعیت شاسی ها: سالم\n\nموتوری و فتی سالم بدون موچکترین ایراد\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaU3fm7Q",
+            "adId": "gaU3fm7Q",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 1150000000,
+            "title": "پراید97 ۱۳۱ SE عتیقه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:05:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "131",
+                    "SE"
+                ],
+                "slug": "light",
+                "nameFa": "SE"
+            },
+            "currency": "IRT",
+            "district": "یاغچیان",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:09Z",
+            "location": {
+                "lat": 38.03162861104002,
+                "lng": 46.370587084725926
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-18T17:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.230012Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaU3fm7Q",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 160000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پراید 131 SE",
+                "مدل (سال تولید)": "۱۳۹۷ - ۲۰۱۸",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 6,
+            "description": "خودرو فوق دو لکه رنگ در بغل ولی به پول دو رنگ میدم\nجلو و عقب و کاپوت پلمپ بدون رنگ\nشاسی بدون جوش ترک\nلوازم مصرفی به موقع تعویض شده\nفنی عالی\nلاستیک بالای ۷۰ درصد\nشاسی بند سه تیکه نصب کردم\nتسمه تایم و تسمه دینام و کولر تازه عوض کردم\nخودرو بی دردسری و فوق العاده هست\nخریدار واقعی تخفیف جزیی پای معامله\nلطفاً پشت تلفن درخواست تخفیف نفرمایید",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ مهر ۱۴۰۵، ۲۰:۴۱",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaYznTvD",
+            "adId": "gaYznTvD",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 10500000000,
+            "title": "بی ام و 730iشش سیلندر",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:05:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "بی‌ام‌و",
+                    "سری 7",
+                    "730i"
+                ],
+                "slug": "light",
+                "nameFa": "730i"
+            },
+            "currency": "IRT",
+            "district": "کیانشهر",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:07Z",
+            "location": {
+                "lat": 35.644556519458,
+                "lng": 51.448461764212
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-21T08:48:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.234090Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaYznTvD",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 380000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "بی‌ام‌و سری 7 730i",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": 2008,
+                "مهلت بیمهٔ شخص ثالث": "۵ ماه"
+            },
+            "imageCount": 9,
+            "description": "خودرو در وضعیت عالی قرار دارد کاملا بیرنگ فقط انتهای کاپوت به اندازه کف دست آبرنگ برگه کارشناسی عبادی به روز گذاشتم موتور سال 1400نو گذاشته شده و در برگه سبز ثبت شده از نظر ظاهری و داخل کابین بسیار تمیز می‌باشد تمام سرویس‌ها به موقع انجام شده با خودرو پایینتر هم معاوضه دارم ملک و زمین معاوضه ندارم\nدرضمن ماشین شیش سیلندره",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ مهر ۱۴۰۵، ۱۲:۱۸",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waPwuIWE",
+            "adId": "waPwuIWE",
+            "city": "شاهین‌شهر",
+            "rent": null,
+            "phone": null,
+            "price": 705000000,
+            "title": "پراید 86دوگانه کارخانه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:05:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "صندوق‌دار",
+                    "CNG"
+                ],
+                "slug": "light",
+                "nameFa": "CNG"
+            },
+            "currency": "IRT",
+            "district": "گرگاب",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:07Z",
+            "location": {
+                "lat": 32.858759883168,
+                "lng": 51.589545984216
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-02T10:00:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.237164Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waPwuIWE",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "کارکرد": 350000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "دوگانه‌سوز شرکتی",
+                "برند و مدل": "پراید صندوق‌دار CNG",
+                "مدل (سال تولید)": "۱۳۸۶ - ۲۰۰۷",
+                "مهلت بیمهٔ شخص ثالث": "۴ ماه"
+            },
+            "imageCount": 4,
+            "description": "با سلام پراید مدل 86دوگانه کارخانه فنی سالم کولر بخاری عالی تک برگ سند بدون رنگ خطو خش داره کف صندوق ضربه خورده شاسی عقب سمت راننده خوردگی داره کشیدنش ظاهرو باطن با تشکر\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۱ آذر ۱۴۰۵، ۱۳:۳۰",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSAJQJA",
+            "adId": "waSAJQJA",
+            "city": "اهواز",
+            "rent": null,
+            "phone": null,
+            "price": 720000000,
+            "title": "سمندLX",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "سمند",
+                    "LX",
+                    "ساده"
+                ],
+                "slug": "light",
+                "nameFa": "ساده"
+            },
+            "currency": "IRT",
+            "district": "کوی مهدیس",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:05Z",
+            "location": {
+                "lat": 31.2639044,
+                "lng": 48.6989398
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.239944Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSAJQJA",
+            "attributes": {
+                "رنگ": "نقره‌ای",
+                "کارکرد": 320000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "سمند LX ساده",
+                "مدل (سال تولید)": "۱۳۸۳ - ۲۰۰۴",
+                "مهلت بیمهٔ شخص ثالث": "۹ ماه"
+            },
+            "imageCount": 5,
+            "description": "سمند دور رنگ سقف فابریک کمی آفتاب سوختگی در سقف\nشاسیا سالم\nبدون روغن ریزی وروغن سوزی\nباتری نو\nموتور تعویض شده مدل ۹۳ قید شده بطور قانونی در سند\nتمام مدارک بنام خودم هست آماده انتقال\nماشین خانگی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waPgknFo",
+            "adId": "waPgknFo",
+            "city": "مسجد سلیمان",
+            "rent": null,
+            "phone": null,
+            "price": 395000000,
+            "title": "پراید‌131مدل‌81",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "131",
+                    "EX"
+                ],
+                "slug": "light",
+                "nameFa": "EX"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:04Z",
+            "location": {
+                "lat": 31.9864468,
+                "lng": 49.2627592
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.242889Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waPgknFo",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 500000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پراید 131 EX",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۳۸۱ - ۲۰۰۲",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 8,
+            "description": "ماشین از‌نظر‌موتوری‌‌‌اوکیع‌کولر‌دارد‌بخاری‌‌داره‌\nچهار‌لاستیک‌۸۰‌صدرد‌رینگ‌اسپرت‌‌‌کمک‌ها‌نو‌روکش‌نو‌‌‌ماشین‌نصبت‌به‌‌مدلش‌تمیز‌تره‌‌‌شاسیا‌سالمن",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga-H5bv2",
+            "adId": "ga-H5bv2",
+            "city": "لاهیجان",
+            "rent": null,
+            "phone": null,
+            "price": 5760000000,
+            "title": "پاجرو گذر 2018 سند تکبرگ از عمان بدون توضیح",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:05:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "میتسوبیشی",
+                    "پاجرو 4 در",
+                    "6 سیلندر"
+                ],
+                "slug": "light",
+                "nameFa": "6 سیلندر"
+            },
+            "currency": "IRT",
+            "district": "رجایی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:02Z",
+            "location": {
+                "lat": 37.202561262354,
+                "lng": 50.017488161639
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-19T06:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.245098Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga-H5bv2",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 214000,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "میتسوبیشی پاجرو 4 در 6 سیلندر",
+                "مدل (سال تولید)": 2018,
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 16,
+            "description": "گذر موقت منطقه\nبدنه خودرو واقعا بدون توضیح\nفنی سلامت بدون نیاز به چک\nموتور 3500\nGLX\nدو دیفرانسیل\nدف لاک کاملا سالم\nسند تکبرگ ( توضیح به اینکه مالک خودرو در عمان مرد مسنی بوده و هفت سال سوار بوده)\n۷ سرنشین\nآفرود نرفته\nآینه برقی و تاشو\nبیمه یکسال\nدریچه کولر تمام سرنشین ها\nصندلی برقی\nکول باکس\nضبط و مانیتور\nبی شک بهترین پاجرو وارد شده\nنسبت به شرایط خودرو قیمت مناسب گذاشتم خریدار هم خیر ببینه\nتقاضای غیرمتعارف نکنید\nمعاوضه معقول انجام میشه\nفقط تماس\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۸ آبان ۱۴۰۵، ۰۹:۳۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8obZM",
+            "adId": "waS8obZM",
+            "city": "ایلام",
+            "rent": null,
+            "phone": null,
+            "price": 2000000000,
+            "title": "حواله دی ماه 405",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "سمند",
+                    "سورن",
+                    "پلاس",
+                    "TU5P بنزینی"
+                ],
+                "slug": "light",
+                "nameFa": "TU5P بنزینی"
+            },
+            "currency": "IRT",
+            "district": "فارابی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:02Z",
+            "location": {
+                "lat": 33.64227490605701,
+                "lng": 46.41294539488496
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.246469Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8obZM",
+            "attributes": {
+                "رنگ": "سفید",
+                "حواله": "دارد",
+                "کارکرد": 0,
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "سمند سورن پلاس TU5P بنزینی",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶"
+            },
+            "imageCount": 1,
+            "description": "سورن تیوفایو\nتحویل 30 دی\nنقد یا معاوضه\nچت دیوار",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSA5N23",
+            "adId": "waSA5N23",
+            "city": "مشهد",
+            "rent": null,
+            "phone": null,
+            "price": 1550000000,
+            "title": "خودرو 206تیپ 2",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "206",
+                    "تیپ ۲"
+                ],
+                "slug": "light",
+                "nameFa": "تیپ ۲"
+            },
+            "currency": "IRT",
+            "district": "فرهنگ",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:05:00Z",
+            "location": {
+                "lat": 36.327032483715,
+                "lng": 59.525965136278
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:05:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.248050Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSA5N23",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 159000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 206 تیپ ۲",
+                "مدل (سال تولید)": "۱۳۹۵ - ۲۰۱۶",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 6,
+            "description": "ماشین 206تیپ 2مدل1395ماشین دومم هست کارمند هستم کم کار 12ماه بیمه داره لاستیک 100درصد باتری و رادیات نو گذاشتم دیسک صفحه یک روزه عوض کردم ماشین سالم آماده مصرف کارکرد 159000برگه کارشناسی یک روزه گرفتم توضیحات کامل در برگه کارشناسی هست لطفا خریدار واقعی تماس بگیره فروش فقط نقد .",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSAZNdM",
+            "adId": "waSAZNdM",
+            "city": "محمدشهر",
+            "rent": null,
+            "phone": null,
+            "price": 950000000,
+            "title": "تیبا صندوقدار مدل ۹۴",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تیبا",
+                    "صندوق‌دار",
+                    "SX"
+                ],
+                "slug": "light",
+                "nameFa": "SX"
+            },
+            "currency": "IRT",
+            "district": "همایون ویلا",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:59Z",
+            "location": {
+                "lat": 35.7519269,
+                "lng": 50.8966397
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.249650Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSAZNdM",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 156000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "تیبا صندوق‌دار SX",
+                "معاینه فنی": "۱۲ ماه",
+                "مدل (سال تولید)": "۱۳۹۴ - ۲۰۱۵"
+            },
+            "imageCount": 1,
+            "description": "سلام\nتیبا ۱ صندوقدار\n156 هزار تا کار\nدور رنگ\nدارای روکش صندلی ،\nباطری نو ،\nجلو بندی تازه عوض شده،\nسرویس دوره ای تازه انجام شده\nکولر بخاری روشن\nمعاینه فنی یک ساله\nلاستیکاش هم ۷۰ درصد\nبیمه تا آخر ۹\nفنی کاملا سالم\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSA5CD1",
+            "adId": "waSA5CD1",
+            "city": "ایلام",
+            "rent": null,
+            "phone": null,
+            "price": 75000000,
+            "title": "۲۰۶\/معاوضه فقط با تصادفی و چپی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "206",
+                    "تیپ ۲"
+                ],
+                "slug": "light",
+                "nameFa": "تیپ ۲"
+            },
+            "currency": "IRT",
+            "district": "بان برز",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:56Z",
+            "location": {
+                "lat": 33.623264309915,
+                "lng": 46.424259487774
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.251220Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSA5CD1",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 65000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 206 تیپ ۲",
+                "مدل (سال تولید)": "۱۳۹۸ - ۲۰۱۹",
+                "مهلت بیمهٔ شخص ثالث": "۵ ماه"
+            },
+            "imageCount": 1,
+            "description": "۲۰۶\nمعاوضه فقط با تصادفی و چپی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaM_HUE9",
+            "adId": "gaM_HUE9",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2990000000,
+            "title": "۲۰۷ دنده پانوراما صفر ۴۰۵ و ۴۰۴ تحویل در لحظه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "207i",
+                    "پانوراما دنده‌ای"
+                ],
+                "slug": "light",
+                "nameFa": "پانوراما دنده‌ای"
+            },
+            "currency": "IRT",
+            "district": "توحید",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:55Z",
+            "location": {
+                "lat": 35.711774004303,
+                "lng": 51.370616981014
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-12T06:34:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.253470Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaM_HUE9",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 207i پانوراما دنده‌ای",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶"
+            },
+            "imageCount": 2,
+            "description": "اتو گالری مسلم\n\n۱۶ سال سابقه درخشان در خدمت رسانی و فروش به مشتریان عزیز\n\nفروش نقدی تمام خودروهای داخلی و مونتاژی تحویل همزمان با پرداخت وجه\n\nخودروها موجود\nهمراه با گارانتی فعال ویکسال بیمه ثالث برج روز میباشد\n\nامکان کارشناسی خودرو شما قبل از تسویه\n\nقطعا اولین و آخرین انتخاب شما مشتری عزیزمان هستیم وظیفه ما رضایت شماست\n\nکارشناس فروش:سلمانی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۰ مهر ۱۴۰۵، ۱۰:۰۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8I7VY",
+            "adId": "waS8I7VY",
+            "city": "مرودشت",
+            "rent": null,
+            "phone": null,
+            "price": 3000000000,
+            "title": "سلام نیسان ابی صفر کیلومتر مدل ۱۴۰۴ بیمه یکسال",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "زامیاد",
+                    "Z 24",
+                    "دوگانه سوز آپشنال"
+                ],
+                "slug": "light",
+                "nameFa": "دوگانه سوز آپشنال"
+            },
+            "currency": "IRT",
+            "district": "نقش رستم",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:55Z",
+            "location": {
+                "lat": 30.05959187324,
+                "lng": 52.830331827182
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.255252Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8I7VY",
+            "attributes": {
+                "رنگ": "آبی",
+                "کارکرد": 9000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "دوگانه‌سوز شرکتی",
+                "برند و مدل": "زامیاد Z 24 دوگانه سوز آپشنال",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 10,
+            "description": "سلام نیسان ابی صفر کیلومتر مدل ۱۴۰۴ با اتاق و کفی وبیمه شخص ثالث به قیمت ۲۷۰۰۰۰۰۰ ملیون تومان بیمه فول و یکسال تمام",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSAJNvE",
+            "adId": "waSAJNvE",
+            "city": "فردیس",
+            "rent": null,
+            "phone": null,
+            "price": 2100000000,
+            "title": "لیفان x60 مدل 93",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "لیفان",
+                    "X60",
+                    "دنده‌ای"
+                ],
+                "slug": "light",
+                "nameFa": "دنده‌ای"
+            },
+            "currency": "IRT",
+            "district": "فردیس",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:54Z",
+            "location": {
+                "lat": 35.7100517,
+                "lng": 50.9913717
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.257252Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSAJNvE",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 160000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "لیفان X60 دنده‌ای",
+                "مدل (سال تولید)": "۱۳۹۳ - ۲۰۱۴"
+            },
+            "imageCount": 7,
+            "description": "کار کرد واقعی\nرنگ شدگی یک کف دست دور طوق عقب\nبدون کوچکترین آفتاب سوختگی\nبدنه سرامیک شده\nلاستیک‌ها پهن خارجی 90 در صد\nزاپاس هنوز نونو زیر ماشین نرفته\nمانیتور حرفه ای , باند میدرنج, امپیلی\nتودوزی کل ماشین چرم درجه یک سفارشی کار شده\nکف پایی با کف صندق پنج یهودی\nسویچ کی ل س\nسانروف سه حالته\nچراغ جلو و عقب اس ام وی جدید هایلایت\nگارد کامل\nفنی و ادوات برقی بسیار سالم بدون نقص\nماشین دوم بوده اصلا استفاده نشده و با حساسیت کامل نگهداری شده و چند ساله من دارم فقط خواب بوده به همین علت با صفر فرقی نمیکنه\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSApOAQ",
+            "adId": "waSApOAQ",
+            "city": "گرگان",
+            "rent": null,
+            "phone": null,
+            "price": 1420000000,
+            "title": "۲۰۶ تیپ۲",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "206",
+                    "تیپ ۲"
+                ],
+                "slug": "light",
+                "nameFa": "تیپ ۲"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:53Z",
+            "location": {
+                "lat": 36.830530865487,
+                "lng": 54.4259271
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.258729Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSApOAQ",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 300000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 206 تیپ ۲",
+                "مدل (سال تولید)": "۱۳۹۰ - ۲۰۱۱",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 3,
+            "description": "Sd\nتیپ ۲\nتمیز و بی نقص",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS84_Vj",
+            "adId": "waS84_Vj",
+            "city": "سیرجان",
+            "rent": null,
+            "phone": null,
+            "price": 760000000,
+            "title": "پراید مدل ۹۲ تمیز آس",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پراید",
+                    "131",
+                    "SE"
+                ],
+                "slug": "light",
+                "nameFa": "SE"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:50Z",
+            "location": {
+                "lat": 29.44890560249,
+                "lng": 55.698980674065
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.260093Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS84_Vj",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 280000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پراید 131 SE",
+                "مدل (سال تولید)": "۱۳۹۲ - ۲۰۱۳",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 4,
+            "description": "تشخیص رنگ ندارند\nرینگ لاستیک اسپرت\nتودوزی تر تمیز\nزیرپا عالی جلوبندی عقب بندی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSAZNgw",
+            "adId": "waSAZNgw",
+            "city": "نیشابور",
+            "rent": null,
+            "phone": null,
+            "price": 2450000000,
+            "title": "ساینا دوگانه GX صفر ۱۴۰۵",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "ساینا",
+                    "GX"
+                ],
+                "slug": "light",
+                "nameFa": "GX"
+            },
+            "currency": "IRT",
+            "district": "مدرس",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:50Z",
+            "location": {
+                "lat": 36.201427719864185,
+                "lng": 58.80641534474202
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.261414Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSAZNgw",
+            "attributes": {
+                "رنگ": "سفید صدفی",
+                "کارکرد": 0,
+                "نوع سوخت": "دوگانه‌سوز شرکتی",
+                "برند و مدل": "ساینا GX",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶"
+            },
+            "imageCount": 4,
+            "description": "ساینا GXصفر مدل ۱۴۰۵\nفروش نقدی\nمعاوضه ندارم\nبرای اطلاعات بیشتر پیام بدین شماره تماس ارسال کنم...",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8IjUb",
+            "adId": "waS8IjUb",
+            "city": "بناب",
+            "rent": null,
+            "phone": null,
+            "price": 1200000000,
+            "title": "سمندمدل۹۰الیکس",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "سمند",
+                    "LX",
+                    "ساده"
+                ],
+                "slug": "light",
+                "nameFa": "ساده"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:49Z",
+            "location": {
+                "lat": 37.340012593482,
+                "lng": 46.059138577881
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.262972Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8IjUb",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 100000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "دوگانه‌سوز شرکتی",
+                "برند و مدل": "سمند LX ساده",
+                "مدل (سال تولید)": "۱۳۹۰ - ۲۰۱۱",
+                "مهلت بیمهٔ شخص ثالث": "۱۱ ماه"
+            },
+            "imageCount": 10,
+            "description": "سمندایلکس‌مدل‌۹۰✅\nدروره‌رنگ✅\nجلوعقب‌پلمپ✅\nسقف‌بدون‌آفتاب‌سوختگی✅\nدوگانه‌سوز شرکتی✅\nرینگ‌اسپرت‌سایز۲۰۵,\/15✅\ncncفعال\nسنسوردنده‌عقب‌فعال✅\nتخفیف‌برای‌مشتری‌واقعی✅\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8Ytvf",
+            "adId": "waS8Ytvf",
+            "city": "گلستان (تهران)",
+            "rent": null,
+            "phone": null,
+            "price": 3080000000,
+            "title": "دنا پلاس شش دنده توربو",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "دنا",
+                    "پلاس",
+                    "6 دنده توربو"
+                ],
+                "slug": "light",
+                "nameFa": "6 دنده توربو"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:48Z",
+            "location": {
+                "lat": 35.521214358714,
+                "lng": 51.176500617349
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.264257Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8Ytvf",
+            "attributes": {
+                "رنگ": "خاکستری",
+                "کارکرد": 100000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "دنا پلاس 6 دنده توربو",
+                "مدل (سال تولید)": "۱۴۰۲ - ۲۰۲۳",
+                "مهلت بیمهٔ شخص ثالث": "۹ ماه"
+            },
+            "imageCount": 2,
+            "description": "بی رنگ\nلاستیک نو\nبیمه نه ماه\nشیشه دودی\nسیستم صوتی پایونر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waRIYUWv",
+            "adId": "waRIYUWv",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1930000000000,
+            "title": "کوییک R ۱۴۰۴ بیرنگ",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "کوییک",
+                    "دنده‌ای",
+                    "G"
+                ],
+                "slug": "light",
+                "nameFa": "G"
+            },
+            "currency": "IRT",
+            "district": "جنت‌آباد شمالی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:47Z",
+            "location": {
+                "lat": 35.77808914769433,
+                "lng": 51.30716356116275
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-03T14:58:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:05:17.265849Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waRIYUWv",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 8600,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "کوییک دنده‌ای G",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "مهلت بیمهٔ شخص ثالث": "۱۰ ماه"
+            },
+            "imageCount": 4,
+            "description": "کوییک R در حد صفر بدون ایراد مناسب کاسب و مصرف کننده کم کار کرد قیمت مناسب",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۲ آذر ۱۴۰۵، ۱۸:۲۸",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        }
+    ]
+}

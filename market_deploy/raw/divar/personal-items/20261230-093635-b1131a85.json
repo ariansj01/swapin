@@ -1,0 +1,482 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "personal-items",
+    "run_id": "b1131a85-437d-42ee-8f83-0787aaf250ea",
+    "fetched_at": "2026-12-30T09:36:35+01:00",
+    "status": "succeeded",
+    "credits_charged": 24,
+    "item_count": 8,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0I8X1e",
+            "adId": "wa0I8X1e",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 900000,
+            "title": "اسباب بازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/86962642-0490-496e-b3c9-d4ff67d04b4b.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SAzcmEb1YSaIYbxsmJCPxw\/3a3e45ca-b8bc-4261-8456-e1a1f7b91352.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Dy6RtZeLU_nngxcZ8wWkEQ\/df12668d-032a-46b4-9fbc-12ef17a76cbe.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Z75yr2MQTZoTMuD_QCXMPw\/386a60a1-7990-4742-a8e8-1d14f3df5005.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6DTGxBnNJYUCKlg4uWnxBg\/613dc2ce-185f-4eea-beb2-4f5cf52da08f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/31PdUC7BEo3L68u3HsBc0w\/e54dd8c6-235d-46c7-b5b0-44608473f609.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xzkip7aPuxWQyVZKw611Uw\/481f03e4-aab0-4cd3-ad22-566617a9e2e6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/WYjen95abJZAWw37rWkjpg\/a9137788-bd11-4cd7-881d-fb3940d2c1e7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "شهید بهشتی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:36:07Z",
+            "location": {
+                "lat": 35.58807667361983,
+                "lng": 51.414614691291355
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:36:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.472983Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0I8X1e",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 8,
+            "description": "سلام یک عدد اسباب بازی پلاستیکی فقط صندوق یک مشکل کوچیک داره ارتفاع میخوره سیستم داره و کارتون داره و قیمت مقطوع هستش خدانگهدار",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/iW7F6UFbCWfX1gAVHBEHDQ\/3a3e45ca-b8bc-4261-8456-e1a1f7b91352.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0IcSSR",
+            "adId": "wa0IcSSR",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 290000,
+            "title": "اسباب بازی آموزشی جغجغه ای کرم ابریشم بازیگوش",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/BvZg4-oU_MY0cCKTQyb37Q\/32a91661-53be-48b1-85cd-22c4120c2a82.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ZetW1Ig72WlPnlA_pIEDNA\/777bc997-8433-45a4-a4f8-5aa19bbdef5a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/d_OeX5sEPNvwO4a914p2Rg\/9a1a42ca-060c-42b7-a7e1-1a0e85d4e076.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "ارامنه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:30Z",
+            "location": {
+                "lat": 35.721755793637755,
+                "lng": 51.45854082594967
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:35:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.475376Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0IcSSR",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "کارکرده",
+                "نوع اسباب‌بازی": "بازی فکری و آموزشی"
+            },
+            "imageCount": 3,
+            "description": "کاملا سالم\nامکان ارسال به همه شهرها با هزینه خودتون دارم، امکان تحویل حضوری فقط درب منزلم دارم(مترو نمیارم)\nفقط چت دیوار پاسخگو هستم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/GYhacTKYdhFqF3N1M4xc0g\/32a91661-53be-48b1-85cd-22c4120c2a82.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0E8Ayo",
+            "adId": "wa0E8Ayo",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4000000,
+            "title": "لسکیت و توپ و عروسک و کلاه و رورواک و کریر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6fgoeit3IuMnyvU2IX9q3A\/4ba86cab-8157-4156-8344-0a134e85f394.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "والفجر (افسریه)",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:30:06Z",
+            "location": {
+                "lat": 35.639404432464,
+                "lng": 51.49504912169
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:30:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.477687Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0E8Ayo",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 1,
+            "description": "همه اینها با هم ۴میلیون به فروش میرسد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/_F82rcgfHOLfo1Ap6VXH-Q\/4ba86cab-8157-4156-8344-0a134e85f394.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0AM5rG",
+            "adId": "wa0AM5rG",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 40000000,
+            "title": "آشپزخانه کودک ایکیا در حد نو",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8qsxa7TC8U3DnpxAvYJNBg\/9397f7ac-cfbe-4a2e-81b6-a57dc18485cb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/UhOBTg0__ZXzX3URMANF2Q\/4199fd6d-4d1e-405f-a10c-f8d74aa85f3d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/w6JJdJ0OnHdUW4ZPcDJN5A\/0dc0de51-75ac-40c6-b268-df6ebcd4c248.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TlQb1LybEwGVOpwE2BxX9g\/c32c4274-688e-41d0-ab64-7841e5a51041.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "ایران",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:29:43Z",
+            "location": {
+                "lat": 35.6910133626928,
+                "lng": 51.444236177417395
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:29:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.480002Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0AM5rG",
+            "attributes": {
+                "جنس": "چوب",
+                "وضعیت": "در حد نو",
+                "نوع اسباب‌بازی": "لوازم نقش آفرینی"
+            },
+            "imageCount": 4,
+            "description": "آشپزخانه مارک ایکیا در حد نو و بسیار تمیز .همراه با لوازم اضافه سبد سبزیجات.ست کفگیر ملاقه وست قابلمه و ماهیتابه .",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۱:۵۹",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/f4eV011GSBH6-zFp5-pZxA\/9397f7ac-cfbe-4a2e-81b6-a57dc18485cb.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wavMJUX-",
+            "adId": "wavMJUX-",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 20000000,
+            "title": "موتور شارژی r118rt",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/yzQSxiUUBbzaFt9KB0seyQ\/3687c927-9098-413b-aab1-bcaf8c6d3d9f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bsZYAf3zv48hwYbsTmsHZg\/cf5dbf91-a0d5-4df9-8958-29fbff7a9d91.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ycOgJeTgO271FnOOh5sonw\/c2b2892a-7636-41de-85d3-220d24da7c03.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4ofak0KFC8koVrMCLkvCfg\/ceae573c-249c-4a0b-95ef-7a886970b40f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_9qxTPfYT9ZFb8ERQdsDWg\/4796a2d1-c1bd-4b8a-bcf8-be2297dd5895.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:27:00Z",
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "مینابی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:27:09Z",
+            "location": {
+                "lat": 35.646152921016,
+                "lng": 51.455495993052
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-26T10:14:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.482747Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wavMJUX-",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "کارکرده",
+                "قطعات کامل": "هست",
+                "باتری اضافه": "دارد",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 5,
+            "description": "موتور سالم لاستیک بادی جنس عالی همراه با شارژر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۵ دی ۱۴۰۵، ۱۳:۴۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/VFU3DEpXd1eAUkPP7QniEw\/3687c927-9098-413b-aab1-bcaf8c6d3d9f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0A8OSP",
+            "adId": "wa0A8OSP",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 57000000,
+            "title": "قطار اسباب بازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/6SSXo1I6_9kceGKhQlnE-A\/958d17ea-7e96-4ca6-972e-f4df88b424ef.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ko1Qc5uwutLp9ZWBRZfxjQ\/c6faaa15-f12d-4bdc-8f49-87b131e42ff7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "شهید فکوری",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:26:43Z",
+            "location": {
+                "lat": 35.699756640046,
+                "lng": 51.329711506721
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:26:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.485193Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0A8OSP",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "نیاز به باتری": "بله",
+                "نوع اسباب‌بازی": "ماشین\/قطار\/هواپیما"
+            },
+            "imageCount": 2,
+            "description": "قطار اسباب بازی ، کنترلی است هم جلو میره هم عقب هدیه آوردن برامون ،قیمتش در دیجی کالا هفت و هفتصد هست.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۱:۵۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/94R-rh4retYv1PN8BiA9pg\/958d17ea-7e96-4ca6-972e-f4df88b424ef.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa08r1hX",
+            "adId": "wa08r1hX",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 10000000,
+            "title": "فروشگاه اسباب بازی ،کالاهای نوزاد و کودک،زمین بازی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kbmoMgCQDs7Vt-4bcyQXSg\/9ec45cfc-92d6-4700-b665-71c795fc27a3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ykZ_dwCNNtHrPpUgCF66Iw\/e5ff3be5-41f2-43c8-a529-a05c565e94d1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_AXjwJyGt5Qihcsab3xa6g\/dc38b355-5937-4f32-b49f-037da107a5be.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/eBOIr1vJMhAhAR2uhtMmig\/c3215b1c-f605-4aaf-8ccc-3274e2f6f7a4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/o7t8zzZwn7XD6ZJ0dCe-QQ\/c96b4e43-d303-4344-ac40-457991989f6b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/WDNpGSuUfKdKmU92xHKdZw\/3db3122b-c457-4333-95f5-d4fb988b444f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xerwZy98aJezYTsSL55VJw\/64d36a23-d925-491f-be4a-7c5bffa51426.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/jfkI4xvwlFS8kozQB22cVA\/caf899b7-2000-4ccf-bc90-e958ecac8826.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/RiRUnjXd8LP111QDiAj8jw\/2b590991-9250-4a26-898f-446df87dc86f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xBuMnqLtmSN1PCPGUtGmQg\/34e8fc7d-9db8-4aef-8394-7cec5d434e27.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/uNpJkgige24QZO3r4n3Bug\/c4f1608f-664a-412f-bf3b-439eb8c368b9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mYaTumbJrq6fjF2SrsHVGw\/736b6a42-eb97-4e5b-9b07-bc0dfe5c4d37.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/l7V2jUiL4W4JWwq7aQLtiQ\/697bdc75-8625-48ee-bc97-04581c1766b6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pfKkV_3XbpI4fBtFzwxqcw\/6df67fd3-baf3-4044-9f4a-e7bd7f16929e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/G3o7VKpJZXfn0ceA1d0HAg\/193760e6-9d07-4e0c-a2ae-4eec45171a0c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5iA2D20wEHslOVlK3SB5Xw\/38791d2c-06a0-48e4-be17-968c6387e022.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:26:06Z",
+            "location": {
+                "lat": 35.721579893703,
+                "lng": 51.345904804526
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:26:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.487782Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa08r1hX",
+            "attributes": {
+                "جنس": "پلاستیک",
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "سایر"
+            },
+            "imageCount": 16,
+            "description": "اولین تجهیز کننده ی خانه های اسباب بازی در خاورمیانه ،بامشاوره رایگان وطراحی ۳بعدی☺️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۱:۵۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/YJKqGZ0miyrwJvarBVthHw\/9ec45cfc-92d6-4700-b665-71c795fc27a3.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa04b87M",
+            "adId": "wa04b87M",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 8000000,
+            "title": "عروسک",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/y-RjQWFG-RNJbybQo4lfIA\/b5649640-50d3-4009-94e2-722859ca44a9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/26wqDQ2lvWX3B-yTSrgrhQ\/edf0535e-6aa2-448d-b7fa-efd60a2d1fd3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/D6fDDXSBxm3lziF9Rq49ag\/e6ecc121-b4c1-4326-9519-c10b760c1218.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل شخصی",
+                    "وسایل بچه و اسباب‌بازی",
+                    "اسباب‌بازی بچه"
+                ],
+                "slug": null,
+                "nameFa": "اسباب‌بازی بچه"
+            },
+            "currency": "IRT",
+            "district": "تولید دارو",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:21:12Z",
+            "location": {
+                "lat": 35.664307658834,
+                "lng": 51.335233897279
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:21:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:36:20.490209Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa04b87M",
+            "attributes": {
+                "جنس": "پارچه\/پولیش",
+                "وضعیت": "نو",
+                "نوع اسباب‌بازی": "عروسک"
+            },
+            "imageCount": 3,
+            "description": "کاملا نو بدون کثیفی بدوندپارگی عروسک طرح رز\nمناسب سیسمونی مناسب هدیه دادن",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۱:۵۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Lgc08qBEz-Utgxcp8DOVaw\/b5649640-50d3-4009-94e2-722859ca44a9.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

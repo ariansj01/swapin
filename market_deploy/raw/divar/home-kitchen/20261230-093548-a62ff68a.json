@@ -1,0 +1,495 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "home-kitchen",
+    "run_id": "a62ff68a-6e80-4dba-8838-2b77292740a5",
+    "fetched_at": "2026-12-30T09:35:48+01:00",
+    "status": "succeeded",
+    "credits_charged": 23,
+    "item_count": 8,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/ga833uR-",
+            "adId": "ga833uR-",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 8500000,
+            "title": "بخاری برقی فن هیتر رومیزی Sh2000pپارس خزر",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/videos\/thumbnails\/thumbnail\/4b6ca24f-321d-4fa2-81bc-982ed691d434.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mfmmfe9QJN6SUpJWqqlboA\/ae506a2c-44ac-4fa1-aef2-3e0d81f25cc7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:35:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "تهویه، سرمایش، گرمایش",
+                    "بخاری، هیتر، شومینه"
+                ],
+                "slug": null,
+                "nameFa": "بخاری، هیتر، شومینه"
+            },
+            "currency": "IRT",
+            "district": "جنت‌آباد مرکزی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:28Z",
+            "location": {
+                "lat": 35.7631438,
+                "lng": 51.3085165
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-17T16:16:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.406330Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga833uR-",
+            "attributes": {
+                "رنگ": "سفید",
+                "وضعیت": "نو",
+                "نوع دستگاه": "بخاری برقی فن‌دار",
+                "قابلیت تنظیم حرارت": "دارد"
+            },
+            "imageCount": 2,
+            "description": "❤فروشگاه شاهین مرکز پخش انواع بخاری برقی هیتر فندار در تهران و حومه❤\n✅مجهز به فن\n✅رده انرژی A\n✅قابلیت تنظیم دما\n✅قابل نصب روی میز\n✅مجهز به ترموستات\n\n❤️فروشگاه شاهین نمایندگی پخش انواع بخاری ،اجاق و هیتر برقی و کرسی در تهران و حومه❤️\n✅️فروش به صورت حضوری و آنلاین\n✅️ارسال به تمام نقاط تهران و شهرستان ها\n✅️بهترین قیمت ها و کیفیت ها را از ما بخواهید\n\nآدرس فروشگاه\nجنت آباد مرکزی،۳۵متری مخبری،انتهای ۱۶متری دوم شمالی،نبش لاله یکم،پلاک 57\n\n❤️صداقت در کار شعار ماست❤️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ آبان ۱۴۰۵، ۱۹:۴۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/p-ciFbLdyY_aaxpaRQGHAw\/ae506a2c-44ac-4fa1-aef2-3e0d81f25cc7.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/garyJaFo",
+            "adId": "garyJaFo",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 240000,
+            "title": "لامپ \/لامپ 30وات\/لامپ ۵۰وات\/لامپ کممصرف\/زیر قیمت",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/u7C3_rCrVZklezlqyxiFbw\/508ed722-9be8-4466-a6c7-4693cfe4a3fb.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nEnAPjN9i5tLomFIqCl83A\/2819c69e-c51a-4342-9b4a-1ebd3d6ac28c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/X6MtQScdnWfPoEWxbkMNCw\/96e55681-d90c-486e-9fe0-7a0bee6b03b1.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:35:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "نور و روشنایی",
+                    "لامپ و چراغ"
+                ],
+                "slug": null,
+                "nameFa": "لامپ و چراغ"
+            },
+            "currency": "IRT",
+            "district": "لاله زار",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:27Z",
+            "location": {
+                "lat": 35.686572547229,
+                "lng": 51.421399180101
+            },
+            "platform": "divar",
+            "postedAt": "2026-09-17T08:00:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.408275Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/garyJaFo",
+            "attributes": {
+                "وضعیت": "نو",
+                "رنگ نور": "سفید",
+                "شار نوری": "۵,۹۰۰ لومن",
+                "نوع لامپ": "لامپ LED حبابی",
+                "نوع سرپیچ": "E27",
+                "توان مصرفی": "۳۰ وات"
+            },
+            "imageCount": 3,
+            "description": "✅فروش لامپ 30وات باقیمتی فوق العاده استثنایی\n.\n✅پرتاب نوری فوق العاده تا پرتاب 5900لومن نوری\n.\n✅طول عمر 2500ساعت دائم کار\n.\n✅کیفیت خارق العاده\n.\n✅تعداد محدود\n.\n✅ارسال به تمام نقاط ایران\n.\n✅اولیت با اولین سفارش\n.\n✅جهت اطلاعات بیشتر تماس حاصل فرمایید ممنون",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۶ شهریور ۱۴۰۵، ۱۱:۳۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/S3iCH07aNHYgwb84XslVeg\/508ed722-9be8-4466-a6c7-4693cfe4a3fb.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/AZflGM8k",
+            "adId": "AZflGM8k",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1100000,
+            "title": "کفی تخت. سرویس تشک شرکتی.پلاستیکی.پلیمری.زیر تختی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/F-eSf5yu-tlLFs6WFxCDtQ\/5d8e8363-873b-482a-8303-637103d0994a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iEhs1SlS5SeoxtxEJoAelA\/42b3de48-306c-46cf-b82a-c00ec8160c34.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/gi4IzbRJ4wvGg5C4-Qdo_Q\/6367fa07-4223-41f2-a875-1aea8313441a.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/afra\/post\/VgWsCotQuD7gN2od8W3A2g\/4e81ffb9-2656-4c31-a139-d498f3a5f35f.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/post\/_7odOlM18T6ePsridLuBdw\/207e863f-8525-4323-b5da-7193784748b9.jpg.jpg",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/YegA62qjC1OrFlKX1KMSCw\/9676fe54-d638-4723-8f61-a715983d497c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0-MDKaW3unoJj38dOquGtQ\/f3139ea8-882e-4797-a097-53ab3546a3e5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/JVrkTC2k4yT3DxzBI9u72g\/3dc5b7bd-a575-450f-b357-16d8e953e659.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AEik32ebtEhwBkxEkYgv8A\/4d85c158-83d4-47f9-90e3-ed219b9f2110.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/viN4ZL9wD2-avGmectgkpQ\/55f09a1a-4f2c-4ec1-ab9c-98c9f1bbd3a3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LWiEdiEJbuBjpB0L_3BXfg\/038a4d4b-5064-4c6b-b445-62ca21d38c56.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5WCXFUYwjjJfdy22-CT55Q\/a7d6e312-2fb6-49c1-b940-5e8fdb08a4ec.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/hpqA2-h9ZqohkIPP13kLpg\/84681d0a-314d-43c5-873b-adb54e9dc371.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CkXl9xFSth09kGCQCBlkxg\/d15c679e-1935-49a4-a4d5-c7c759d00d9a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Wf9qIO-lVtUa-GeepInB7A\/148a15df-4654-44bb-9098-d7355da5a3f3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/zHIuwx2CELj6fW5F2aJCcw\/237bae04-8b8a-4fa5-851b-33753124b265.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mOcveOVmUuCB5STfC3MaVg\/6ff0e987-b39f-4da0-88f6-42bd8d8cba3b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bV6J9DObWdUsh7AOfg4FRA\/fe32a5b9-6259-4a0c-b039-ba7a9462d041.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:35:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "تخت و سرویس خواب"
+                ],
+                "slug": null,
+                "nameFa": "تخت و سرویس خواب"
+            },
+            "currency": "IRT",
+            "district": "نعمت‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:26Z",
+            "location": null,
+            "platform": "divar",
+            "postedAt": "2023-05-13T11:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.411190Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/AZflGM8k",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع کالا": "تخت دو نفره"
+            },
+            "imageCount": 18,
+            "description": "باسلام\n❌کفی تخت درتمامی ابعاد تشک\n❌خرید بی واسطه=مستقیم از تولید کننده\n❌تحمل وزن بالا\n❌با بهترین ورق\n❌قطر پایه 6در 8پایه روس\n❌تحویل در همان لحظه\n❌تک فروش۱۳۰۰تومان\nجنس فشرده ۱۵۰۰تومان\n\n✔️✔️✔️✔️برای مشاهده محصولات بیشتر\n✔️✔️✔️✔️واتساپ پیام بدهید با تشکر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۳ اردیبهشت ۱۴۰۲، ۱۴:۵۰",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/DyLee6WZ-JI3N064kXV7rg\/5d8e8363-873b-482a-8303-637103d0994a.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waYU2Q0i",
+            "adId": "waYU2Q0i",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 18000,
+            "title": "شمع لاله امام زاده ای ، عمده",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2VuIQtptQzeA4vm26hMW5Q\/400bf09b-4352-4a45-9312-0700c58c33c7.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Rxp_RWyEFJL5ynsR6dqEaQ\/0b23393f-5eda-4d48-a529-419a89bd3c3c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Oxod5cngoanjynFpXrvp8w\/0d90682f-666a-43d8-a581-59e88e98ebbd.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:35:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "لوازم دکوری و تزئینی",
+                    "صنایع دستی و سایر لوازم تزئینی"
+                ],
+                "slug": null,
+                "nameFa": "صنایع دستی و سایر لوازم تزئینی"
+            },
+            "currency": "IRT",
+            "district": "شهرک استقلال",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:26Z",
+            "location": {
+                "lat": 35.691731694439,
+                "lng": 51.224088400179
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-08T20:15:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.412818Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waYU2Q0i",
+            "attributes": {
+                "وضعیت": "نو",
+                "کاربرد": "مصرفی",
+                "جنس اصلی": "پارافین"
+            },
+            "imageCount": 3,
+            "description": "شمع لاله هر بسته ۶تای در کارتن ۴۲۰بستع\n\n۹ونیم سانتی و ۱۰ونیم سانتی،",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۷ آذر ۱۴۰۵، ۲۳:۴۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/gqt2rLrm1yqFRiFwW9rTbQ\/400bf09b-4352-4a45-9312-0700c58c33c7.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gZXxI7Rx",
+            "adId": "gZXxI7Rx",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 10700000,
+            "title": "جاکفشی داشبوردی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/yhccJqPJuJahUhrqQr9Csw\/cb2a2b24-9984-40ed-9978-60b1b6c2a14a.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_eMer4Q487xPJHjxn6MF6Q\/a4963699-27c6-4803-9681-aa92e7cb4454.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/cW93ZQu4QWWly34eMX-GeQ\/4df3aeab-128b-47e3-a6bd-2fc88f4e8fd3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QOM1Nlq6BwJC-wX_gBms1Q\/cb1fbebe-3d88-4db5-a151-fb393723b8b3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SghkmRyRRlgpeWM5o0jdgw\/83907887-3306-4d84-bd49-152e529a3d96.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bXQKZTeTiBnJB29aUiGDjA\/7ba306d8-0125-4013-a93f-6d5297b00b40.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5rr7LtlSvcSJ9s1FCZDlSg\/33cf59e7-9bfa-4fd5-80fe-8bc635b0c1c5.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/mcpCnbVX8R8QlRqaAa63iw\/63d831b6-ab11-40ac-b916-c5045d17463c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/8UaDnBpcgrf6Ew3G6swCjw\/d0fe2ef0-187d-4803-9fe2-46eaa429c89b.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4Kv9VF-PWqCLE_ZWLc2POw\/c7f9c125-b119-4f98-b84a-a2ec2d015a96.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:35:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "جاکفشی، کمد، دراور"
+                ],
+                "slug": null,
+                "nameFa": "جاکفشی، کمد، دراور"
+            },
+            "currency": "IRT",
+            "district": "اتحاد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:26Z",
+            "location": {
+                "lat": 35.73629428832,
+                "lng": 51.570380744675
+            },
+            "platform": "divar",
+            "postedAt": "2024-05-29T20:15:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.414671Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gZXxI7Rx",
+            "attributes": {
+                "وضعیت": "نو",
+                "نوع کالا": "جاکفشی"
+            },
+            "imageCount": 10,
+            "description": "تولید انواع جاکفشی . میز tv . میز آرایش . میز تحریر . کمد لباس . آینه کنسول و … (با لمس گزینه ی همه آگهی های کسب و کار در پایین همین صفحه از دیگر محصولات اوژن دکور بازدید بفرمایید)\nمتریال:\nورق ضد آب و ضد خش شرکت پویا\nیراق داشبوردی مسان\nتولید در ۸ رنگ ( سفید و مشکی و ۶ رنگ طرح چوب )\nامکان خرید حضوری در کارگاه\nفروش به صورت تک و عمده\nفروش تکی هم امکان تغیر رنگ و سایز دارد\nقیمت درج شده در آگهی برای جاکفشی سه درب میباشد\nبرای توضیحات بیشتر از طریق تماس تلفنی در خدمتتون هستم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ خرداد ۱۴۰۳، ۲۳:۴۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/Us6SIk7bX6NcJSRO4jCJ_g\/cb2a2b24-9984-40ed-9978-60b1b6c2a14a.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0IcRdz",
+            "adId": "wa0IcRdz",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 26000000,
+            "title": "تخت یک نفره",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SgpjE5Zus25YOm2RUfZCBA\/d0173e74-4416-4913-8240-99fd3caacc07.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "تخت و سرویس خواب"
+                ],
+                "slug": null,
+                "nameFa": "تخت و سرویس خواب"
+            },
+            "currency": "IRT",
+            "district": "تختی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:26Z",
+            "location": {
+                "lat": 35.632333928797,
+                "lng": 51.412076357642
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:35:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.416244Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0IcRdz",
+            "attributes": {
+                "وضعیت": "در حد نو",
+                "شامل تشک": "بله",
+                "نوع کالا": "تخت تک نفره"
+            },
+            "imageCount": 1,
+            "description": "سلام.تخت و تشک یک نفره خیلی تمیز و سالم در حد نو کمتر از ۲ ماه استفاده شده به علت جا به جایی برای فروش گذاشته شده",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۰۵",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/bL3LOC-AnYcfZE4q4nHhww\/d0173e74-4416-4913-8240-99fd3caacc07.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wazof6fQ",
+            "adId": "wazof6fQ",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 20000000,
+            "title": "کمد.دراور ۳درب ۲درب تولید و پخش",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9SZ0EGK65VTyfPmki348Jw\/7b98a631-ccf2-4d84-abda-b1504791d940.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AgjxehaiTrdyVBCX5AYQsQ\/69e72195-0f62-416e-a729-08fc3f52b6db.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rEQBBGA1O4Fybf3Hhjqoiw\/c32d028e-ff1b-473d-984d-eab36e815750.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7jiea5a2s2Ib4Io_F0GTUA\/39648cbf-afa9-4d45-8f2b-2c74f2150766.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/-K_0fop5z-xOpR_mhfn9Kw\/2dd8d4a3-c670-49fa-a25b-59c2f4192fd3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/xv-xhvuc36Poe47-0x0m0w\/74c1ffe5-fd12-4c4e-b046-94cac549796d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4ae4PHy56bIyX3mdCV_C1Q\/a1ec3a37-a8c6-414b-83b7-e94859fee3dd.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/AmSF37LBWTcwEqMYF2hoAg\/ab7adfa0-09dc-4fbf-8e75-535eadcb5a2f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/ES3DOhBNSRooHT6JLyZ0Sg\/ce565df0-ce0c-4177-a051-15d1532d8d03.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:35:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "جاکفشی، کمد، دراور"
+                ],
+                "slug": null,
+                "nameFa": "جاکفشی، کمد، دراور"
+            },
+            "currency": "IRT",
+            "district": "شهید رجایی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:25Z",
+            "location": {
+                "lat": 35.625727471661,
+                "lng": 51.326789156963
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-29T18:24:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.418164Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wazof6fQ",
+            "attributes": {
+                "جنس": "MDF",
+                "آینه": "دارد",
+                "وضعیت": "نو",
+                "نوع کالا": "کمد لباس"
+            },
+            "imageCount": 9,
+            "description": "سلام.\nدرود خدمت همشهریان عزیز\nفروش ویژه انواع محصولات چوبی\nبا بهترین کیفیت و متریال\nخرید مستقیم از تولیدی بدونه واسطه\nانواع کمد\nعرض ۱۲۰\nعرض ۱۰۵\nعرض ۸۰\nدربها ام دی اف فوق العاده سوپر\nروکش وکیوم ۳دهم frp آلمان وارداتی\nلولا آرامبند پمپ بزرگ با کیفیت\nبه شرط تضمینی\nآماده همکاری با نمایشگاه داران و خریداران تیراژبالا\nوتخیف ویژه به این عزیزان\nارسال درکمترین ممکن زمان\nتسویه درب منزل\nیاعلی مدد",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۲۱:۵۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/MqGOru5sUE39bsljrbn4WA\/7b98a631-ccf2-4d84-abda-b1504791d940.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waLUxGO9",
+            "adId": "waLUxGO9",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1150000,
+            "title": "تولید و پخش رگال کریمی",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/nVQFOROraCDo022yy-mvKA\/7644f8e2-d4c0-4f82-97ba-beed4163ee26.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/KizGtd7-UoavbKiTq56xxg\/e2420417-7b1f-4ce4-b91c-7adb1742d9e0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/5Xj1pHb4BHp6JEHXMK8Knw\/964da706-fd51-4068-b0e1-e1e746c50197.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/yWdV08qo8O4Fs9FC_gSzqg\/b1a51a9b-2987-440c-8c6f-58d600bb4ef1.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/y_wPSS7Zdoj7uJid3YlPuw\/69022621-60bc-4ec5-aaa6-2a2e182722e4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CoQPUYwYbqhIw3u1DSgcXg\/1f918d24-1d60-4d2f-85ce-0aa4a0db212e.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rcrBuAs6RRjl7GpCvgOaTg\/74e73bba-2772-46ad-a982-173da8c3afce.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/v2Xq5zoOCElmPXMDRqevNw\/342389b1-154d-4c3e-b093-ee2193250455.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/QAHBTxQOM5gHbZtHDivNlA\/a813db49-0d40-4c04-adf4-37e22fefbfb0.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/OPKnfKoYEzDo45xZYgB4vg\/18fef49f-72c8-41b3-9747-21c8cb074c8d.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/Z1B83vwBZy-vVI4nCrCUuQ\/029fecb9-4c28-4fb1-8658-3b30782d0461.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/4KulvHiW9CGNJxPHCNDE2Q\/713b1373-72f3-4967-87c5-6c1e1e503ec7.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:35:00Z",
+            "category": {
+                "path": [
+                    "خانه و آشپزخانه",
+                    "مبلمان و صنایع چوب",
+                    "جاکفشی، کمد، دراور"
+                ],
+                "slug": null,
+                "nameFa": "جاکفشی، کمد، دراور"
+            },
+            "currency": "IRT",
+            "district": "نعمت‌آباد",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:35:24Z",
+            "location": {
+                "lat": 35.631318888366,
+                "lng": 51.357213857238
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-28T17:53:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:35:34.420225Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waLUxGO9",
+            "attributes": {
+                "جنس": "فلز",
+                "رنگ": "مشکی",
+                "وضعیت": "نو",
+                "نوع کالا": "کمد لباس"
+            },
+            "imageCount": 12,
+            "description": "باسلام خدمت تمام عزیزان\n\nتولید و پخش کننده انواع رگال\n\nدر ابعاد و طرح دلخواه شما عزیزان\n\nبا بهترین کیفت و نازلترین قیمت\n\nبدون واسطه از تولیدی خرید کنید\n\nخرید آنلاین تسویه درب منزل\n\nتحویل سفارش در کمتر از ۱ساعت\n\nبسته بندی شده با حمل آسان\n\nبا تشکر از شما کریمی هستم\n\nدر پرداخت امن تومن، مبلغ پرداختی نزد تومن به امانت باقی می‌ماند و پس از ارسال کالا و تایید کالا، مبلغ به حساب فروشنده واریز می‌شود.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۷ آذر ۱۴۰۵، ۲۱:۲۳",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/_HzH95qja4I4kLoiGsXE4Q\/7644f8e2-d4c0-4f82-97ba-beed4163ee26.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

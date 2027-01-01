@@ -1,0 +1,1133 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "real-estate",
+    "run_id": "4c21d3ec-fa3c-4c20-8b9b-75589ebad7ed",
+    "fetched_at": "2026-12-04T11:04:29+01:00",
+    "status": "succeeded",
+    "credits_charged": 34,
+    "item_count": 20,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8ovou",
+            "adId": "waS8ovou",
+            "city": "مشهد",
+            "rent": null,
+            "phone": null,
+            "price": 3300000000,
+            "title": "۸۵متر طبقه اول پارکینگ دار دوخواب اول توس۹۱",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": "apartment-sell",
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "شهید بصیر",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:21Z",
+            "location": {
+                "lat": 36.392983275216,
+                "lng": 59.520575795326
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.018151Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8ovou",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1391,
+                "طبقه": 1,
+                "متراژ": 85,
+                "انباری": true,
+                "پارکینگ": true,
+                "جهت ساختمان": "شمالی",
+                "نوع آشپزخانه": "جزیره",
+                "آسانسور ندارد": true,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 4,
+            "description": "عرض سلام\n،اپارتمان طبقه اول با پشت بام اختصاصی ۸۰متر بنا پشت بام بدون اجازه ساخت فقط انباری و صحن حیاط ملک خودش حیاط داره\nدوخواب\nپارکینگ سرپوشیده اختصاصی\nحیاط شمالی\nکناف کاری ونورپردازی لوستر\nامتیاز کامل\nکلا دوطبقه همکف و اول\nطبقه اول۸۵متر دوخواب اشپزخانه جزیره\nسرویس بهداشتی داخل تراس\nحاشیه بصیر شیش ابتدا ی ورودی بصیر۶\nحیاط کامل موازیک شده و درب ضد سرقت کابینت ام دی اف بهتزین متریال بروز با هود وسینک تو کار گاز رومیزی و لوستر\nفضای پارکینگ موزایک سقف کناف بدنه سفید\nبرای هماهنگی . به ادرس توس ۸۷ رروبرو نارنجیان ۷ املاک مهدوی مراجعه فرمایید\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waC0rY09",
+            "adId": "waC0rY09",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 359000000000,
+            "title": "زعفرانیه ۲۰۰ متر مدرن فول مشاعات",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": "apartment-sell",
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "زعفرانیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:21Z",
+            "location": null,
+            "platform": "divar",
+            "postedAt": "2026-11-22T11:03:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.022994Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waC0rY09",
+            "attributes": {
+                "اتاق": 3,
+                "ساخت": 1405,
+                "طبقه": 4,
+                "متراژ": 200,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد واحد در طبقه": 2,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 11,
+            "description": "املاک NADALI فرشته\n\nزعفرانیه | موقعیت ممتاز\n✦ فایل شخصی و انحصاری ✦\n\n۲۰۰ متر لوکس زعفرانیه | زیر قیمت سازنده\nفرصتی ویژه برای خرید یک واحد خاص در یکی از بهترین لوکیشن‌های زعفرانیه؛ ترکیبی از معماری مدرن، متریال ممتاز و امکانات رفاهی در سطح پروژه‌های لوکس.\n\nمشخصات ملک:\n▪️ ۲۰۰ متر زیربنا\n▪️ ۳ خواب مستر\n▪️ پروژه خاص و کم‌واحد، تنها ۲ واحد در هر طبقه\n▪️ فول مشاعات با استاندارد هتلینگ\n▪️ استفاده از متریال برندهای معتبر اروپایی\n▪️ آشپزخانه مجهز به تجهیزات وارداتی BOSCH\n▪️ نورگیری فوق‌العاده و فضای داخلی غرق نور\n▪️ تراس‌های کاربردی و قابل چیدمان\n▪️ پلان مهندسی‌شده و بدون فضای پرت\n▪️ کیفیت ساخت ممتاز و جزئیات اجرایی خاص\n\nمزیت ویژه خرید:\nقیمت پیشنهادی پایین‌تر از قیمت سازنده؛ فرصتی جذاب برای خرید در یکی از ارزشمندترین مناطق شمال تهران.\n\nاملاک NADALI فرشته\n\nجهت دریافت اطلاعات تکمیلی و هماهنگی بازدید تماس بگیرید.\nامید فتحی\n\n(همراهی ماندگار)",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱ آذر ۱۴۰۵، ۱۴:۳۳",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gameG7Az",
+            "adId": "gameG7Az",
+            "city": "سرخرود",
+            "rent": null,
+            "phone": null,
+            "price": 4000000,
+            "title": "استخردار نزدیک ساحل",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ کوتاه‌مدت",
+                    "اجارهٔ کوتاه‌مدت ویلا و باغ"
+                ],
+                "slug": "villa",
+                "nameFa": "اجارهٔ کوتاه‌مدت ویلا و باغ"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:20Z",
+            "location": {
+                "lat": 36.66623134980537,
+                "lng": 52.42200069522194
+            },
+            "platform": "divar",
+            "postedAt": "2026-09-16T08:49:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.026480Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gameG7Az",
+            "attributes": {
+                "اتاق": 3,
+                "استخر": "دارد",
+                "آخر هفته": "۶,۰۰۰,۰۰۰ تومان \/ شب",
+                "باربیکیو": "دارد",
+                "متراژ زمین": "۱۹۰ متر مربع",
+                "متراژ ویلا": 330,
+                "روزهای عادی": "۴,۰۰۰,۰۰۰ تومان \/ شب",
+                "ظرفیت اضافه": "۱ نفر",
+                "تعداد پارکینگ": 1,
+                "ظرفیت استاندارد": "۶ نفر",
+                "حیوان خانگی مجاز": "بله",
+                "هزینهٔ هر نفر اضافه": "۲۰۰,۰۰۰ تومان \/ شب",
+                "تصویر‌ها برای همین ملک است؟": "بله",
+                "روزهای خاص (تعطیلات و مناسبت‌ها)": "۸,۰۰۰,۰۰۰ تومان \/ شب"
+            },
+            "imageCount": 12,
+            "description": "ویلا سه خواب استخردار دوبلکس نزدیک ساحل با استخر سیستم صوتی باربیکیو حیاط خلوت بزرگ فوتبال دستی ماهواره یه خواب پایین دوخواب طبقه بالا\n\nنوع استخر",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۵ شهریور ۱۴۰۵، ۱۲:۱۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waM8wjQL",
+            "adId": "waM8wjQL",
+            "city": "قزوین",
+            "rent": null,
+            "phone": null,
+            "price": 8500000000,
+            "title": "آپارتمان دو خواب شیک مالکانه",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": "apartment-sell",
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "شهرک مینودر",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:20Z",
+            "location": {
+                "lat": 36.327638696106,
+                "lng": 49.991001172758
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-29T11:42:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.029411Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waM8wjQL",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1394,
+                "طبقه": 3,
+                "متراژ": 65,
+                "انباری": true,
+                "پارکینگ": true,
+                "وضعیت سکونت": "تخلیه",
+                "آسانسور ندارد": true,
+                "تعداد واحد در طبقه": 6,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 8,
+            "description": "واحد ۶۵ متری ۲ خواب ،\nبحر خیابان سردار\n۶ واحدی طبقه سوم\nپارکینگ مسقف، انباری ،بدون آسانسور ،واحد تمیز ،کاغذ دیواری\nمحیط ساکت،همسایگان آرام",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ آذر ۱۴۰۵، ۱۵:۱۲",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waSAJFeQ",
+            "adId": "waSAJFeQ",
+            "city": "راین",
+            "rent": null,
+            "phone": null,
+            "price": 1000000000,
+            "title": "ساختمان شنارژی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش خانه و ویلا"
+                ],
+                "slug": "house-villa-sell",
+                "nameFa": "فروش خانه و ویلا"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:19Z",
+            "location": {
+                "lat": 29.3566927,
+                "lng": 57.4961425
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.031764Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waSAJFeQ",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1390,
+                "متراژ": 45,
+                "نوع بنا": "ویلایی مستقل",
+                "متراژ زمین": "۱,۰۰۰ متر مربع",
+                "انباری ندارد": true,
+                "پارکینگ ندارد": true,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 3,
+            "description": "فروشی اتاق مسکونی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waR476v8",
+            "adId": "waR476v8",
+            "city": "درگهان",
+            "rent": null,
+            "phone": null,
+            "price": 1500000000,
+            "title": "زمین شهرک کوویی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش زمین و ملک کلنگی"
+                ],
+                "slug": "plot-old",
+                "nameFa": "فروش زمین و ملک کلنگی"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:19Z",
+            "location": {
+                "lat": 26.948204528519838,
+                "lng": 56.007364854321295
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.033756Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waR476v8",
+            "attributes": {
+                "متراژ": "۲۳۰ متر مربع",
+                "کاربری ملک": "مسکونی",
+                "قیمت کل ملک": "۱,۵۰۰,۰۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "imageCount": 1,
+            "description": "موقعیت مکانی مناسب دسترسی به تمام امکانات\nزمین مسکونی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaybqhnA",
+            "adId": "gaybqhnA",
+            "city": "زاهدان",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "فروش شش دانگ بلوک S انتظامی در سیادک",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش زمین و ملک کلنگی"
+                ],
+                "slug": "plot-old",
+                "nameFa": "فروش زمین و ملک کلنگی"
+            },
+            "currency": "IRT",
+            "district": "سیادک",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:19Z",
+            "location": {
+                "lat": 29.485372466052,
+                "lng": 60.786451818869
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-10T05:08:00Z",
+            "priceType": "placeholder",
+            "scrapedAt": "2026-12-04T10:04:27.036177Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaybqhnA",
+            "attributes": {
+                "متراژ": "۲۰۰ متر مربع",
+                "جهت ملک": "شمالی",
+                "عرض ملک": "۱۲ متر",
+                "عرض گذر": "۴۰ متر",
+                "قیمت کل ملک": "۱۳,۰۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "خیر"
+            },
+            "imageCount": 1,
+            "description": "**فروش زمین ۲۰۰ متری در منطقه سیادک**\n\nزمین واگذاری انتظامی، با موقعیت شمالی و واقع در میلان ۱۲ متری؛ تنها سه قطعه فاصله تا بلوار ۴۰ متری.\n\n✅ هزینه‌های مربوط به سند به‌طور کامل پرداخت شده\n✅ آماده اقدام برای دریافت پروانه ساخت\n✅ ساخت‌وساز در اطراف زمین انجام شده\n✅ لوله‌کشی آب و گاز انجام شده و برق تا پای زمین موجود است\n✅ دسترسی آسان به مدرسه، مراکز درمانی و خیابان اصلی\n\n**موقعیتی مناسب برای ساخت‌وساز و سرمایه‌گذاری**\nبرای کسب اطلاعات بیشتر و هماهنگی بازدید تماس بگیرید.\n\nمناسب برای",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۹ آبان ۱۴۰۵، ۰۸:۳۸",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8I33s",
+            "adId": "waS8I33s",
+            "city": "تهران",
+            "rent": 50000000,
+            "phone": null,
+            "price": null,
+            "title": "اجاره آپارتمان ۸۸متر۲خواب\/فول\/شربیانی شهرزیبا",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": 500000000,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ مسکونی",
+                    "اجارهٔ آپارتمان"
+                ],
+                "slug": "apartment-rent",
+                "nameFa": "اجارهٔ آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "سازمان آب",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:19Z",
+            "location": {
+                "lat": 35.74136242789564,
+                "lng": 51.28551844775345
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "rent",
+            "scrapedAt": "2026-12-04T10:04:27.037464Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8I33s",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1398,
+                "طبقه": 1,
+                "متراژ": 88,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "اجارهٔ ماهانه": "۵۰,۰۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "اجاره آپارتمان ۸۸متر ۲خواب\nفول امکانات\nپارکینگ آسانسور انباری\nنور و نقشه عالی\nلوکیشن و دسترسی عالی\nنما ومشاعات لوکس\nطبقه اول\nتخلیه ۲۵آذر\nبازدید با هماهنگی\nکارشناس امور ملکی آریا\nاملاک تهران",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waDIFndq",
+            "adId": "waDIFndq",
+            "city": "اندیشه",
+            "rent": null,
+            "phone": null,
+            "price": 8200000000,
+            "title": "پنت هاوس ۱۲۵متری+۵۰متر حیاط اختصاصی\/کم واحد",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": "apartment-sell",
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": "اندیشه فاز ۱",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:18Z",
+            "location": {
+                "lat": 35.679836218133,
+                "lng": 51.013201869402
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-22T20:38:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.039081Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waDIFndq",
+            "attributes": {
+                "اتاق": 2,
+                "ساخت": 1402,
+                "طبقه": 5,
+                "متراژ": 125,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 12,
+            "description": "✨بـه نام روزی دهنده یکتا ✨\n\n✔️دپارتمان بزرگ پـنـاه با داشتن تیمی توانمند و حرفه‌ای و مدیریتی مسلط به قوانین و امور ملکی✔️\nدرخدمت شماست ❗\n\n⚜️توضیحات آپارتمان\n\n♻️۱۲۵ متر سرتاسر نور\n♻️۲ خواب تخت خور\n♻️۵۰متر حیاط اختصاصی\n♻️شخصی ساز و کم واحد\n♻️پارکینگ اختصاصی\n♻️آسانسور\n\n✔️بازدید همه روزه حتی ایام تعطیل\n\nپاسخگویی 24ساعتـه\nمشاور وهمراه شما:خانـم بیات",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲ آذر ۱۴۰۵، ۰۰:۰۸",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/ga5X9FHH",
+            "adId": "ga5X9FHH",
+            "city": "ارومیه",
+            "rent": null,
+            "phone": null,
+            "price": 750000,
+            "title": "اجاره سوییت",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ کوتاه‌مدت",
+                    "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+                ],
+                "slug": "suite-apartment",
+                "nameFa": "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+            },
+            "currency": "IRT",
+            "district": "وکیلی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:18Z",
+            "location": {
+                "lat": 37.554666331238,
+                "lng": 45.04618796598
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-15T15:51:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.040471Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/ga5X9FHH",
+            "attributes": {
+                "اتاق": 2,
+                "متراژ": 120,
+                "آخر هفته": "۱,۰۰۰,۰۰۰ تومان \/ شب",
+                "ظرفیت اضافه": "بدون نفرات اضافه",
+                "نوع اقامتگاه": "آپارتمان",
+                "ظرفیت استاندارد": "۵ نفر",
+                "هزینهٔ هر نفر اضافه": "۷۵۰,۰۰۰ تومان \/ شب",
+                "تعطیلات و مناسبت‌ها": "۷۵۰,۰۰۰ تومان \/ شب",
+                "تصویر‌ها برای همین ملک است؟": "بله",
+                "روزهای عادی (شنبه تا سه‌شنبه)": "۷۵۰,۰۰۰ تومان \/ شب"
+            },
+            "imageCount": 2,
+            "description": "باسلام\n\nاجاره سوییت تمیز، مرتب و امن بدون مزاحم\nنظافت روزانه\nتک خوابه و دوخوابه پارکینگ دار\nمبله تخت خواب دار ،یخچال ، بخاری ،حمام و سرویس بهداشتی\nدر بهترین نقطه شهر\nدرخدمت شما عزیزان هستیم",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۴ آبان ۱۴۰۵، ۱۹:۲۱",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8IJzY",
+            "adId": "waS8IJzY",
+            "city": "هشتگرد",
+            "rent": null,
+            "phone": null,
+            "price": 28000000000,
+            "title": "فروش مغازه تجاری در مهستان",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش دفتر اداری و تجاری",
+                    "فروش مغازه و غرفه"
+                ],
+                "slug": "shop-sell",
+                "nameFa": "فروش مغازه و غرفه"
+            },
+            "currency": "IRT",
+            "district": "فاز ۱ مهستان",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:16Z",
+            "location": {
+                "lat": 35.982131652449,
+                "lng": 50.739903494903
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.041806Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8IJzY",
+            "attributes": {
+                "اتاق": "بدون اتاق",
+                "ساخت": 1388,
+                "متراژ": 66,
+                "وضعیت فعلی": "فعال",
+                "موقعیت مکانی": "بر خیابان اصلی",
+                "وضعیت مالکیت سرقفلی": "مالکیت کامل",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "فروش مغازه دو نبش به متراژ ۶۶متر\nدر بهترین نقطه فاز۱ سر۴ راه اصلی\nبه قیمت مناسب مخصوص سرمایه گذاری و کاسبی\nمبلغ ۳۰۰میلیون ودیعه و ۸۰میلیون کرایه تا بهار در رهن مستاجر میباشد\nقابل معاوضه نیز می‌باشد\nبرای کسب اطلاعات بیشتر تماس بگیرید\nفایلهای مشابه خرید زمین ویلا آپارتمان متناسب با شرایط و بودجه و سلیقه شما عزیزان در شهرجدید هشتگرد فشند موجود میباشد\n\nنوع کاربری ملک",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gagWEORB",
+            "adId": "gagWEORB",
+            "city": "کیش",
+            "rent": null,
+            "phone": null,
+            "price": 87500000000,
+            "title": "برج های طلایی ۱۲۵متری ۲خواب",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": "apartment-sell",
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:16Z",
+            "location": {
+                "lat": 26.525192236193,
+                "lng": 54.033476226823
+            },
+            "platform": "divar",
+            "postedAt": "2026-09-08T17:26:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.043377Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gagWEORB",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "اتاق": 2,
+                "ساخت": 1397,
+                "سونا": "دارد",
+                "طبقه": "+۳۰",
+                "استخر": "دارد",
+                "جکوزی": "دارد",
+                "متراژ": 125,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "وضعیت سکونت": "تخلیه",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 2,
+            "description": "✅خوش نقشه\n✅فرنیش آشپزخانه\n✅استخر سونا و جیم\n✅دسترسی عالی به ساحل مرجان\n✅تخلیه \/سند دار\n\n✨جهت دریافت اطلاعات بیشتر و هماهنگی تماس بگیرید\n\n⚜️املاک کیش تاور\/اسدی⚜️",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۷ شهریور ۱۴۰۵، ۲۰:۵۶",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/AaG3e1B-",
+            "adId": "AaG3e1B-",
+            "city": "رودهن",
+            "rent": null,
+            "phone": null,
+            "price": 110000000000,
+            "title": "باغ ویلا 1100 متر 700بنا در مهرآباد رودهن",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش خانه و ویلا"
+                ],
+                "slug": "house-villa-sell",
+                "nameFa": "فروش خانه و ویلا"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:16Z",
+            "location": {
+                "lat": 35.7125372,
+                "lng": 51.9155305
+            },
+            "platform": "divar",
+            "postedAt": "2025-09-14T16:32:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.045514Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/AaG3e1B-",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "اتاق": 4,
+                "حیاط": "دارد",
+                "ساخت": 1400,
+                "سونا": "دارد",
+                "استخر": "دارد",
+                "جکوزی": "دارد",
+                "متراژ": 700,
+                "چاه آب": "دارد",
+                "انباری": true,
+                "نوع بنا": "تریبلکس",
+                "پارکینگ": true,
+                "نوع استخر": "سرپوشیده",
+                "متراژ زمین": "۱,۱۰۰ متر مربع",
+                "جهت ساختمان": "جنوبی",
+                "فضای سبز\/باغچه": "دارد",
+                "تعداد طبقات بنا": 3,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 11,
+            "description": "⭐✨دپارتمان بزرگ مهدی پور✨⭐\n\n✅MEHDIPOUR✅\n☑️REAL ESTATE☑️\n\n✅ ویلایی 1100 متر با بنای 700 متری\n✅سند تک برگ\n✅ چهار خواب چهار خواب مستر\n✅دارای استخر سونا داخلی چهار فصل\n✅بسیار خوش نقشه\n✅ لوکیشن عالی\n✅انشعابات برق و گاز\n✅دارای چاه آب\n✅ویو عالی و بی نظیر\n✅با قیمت کارشناسی شده\n✅ تخفیف پای معامله\n✅عکس ها متعلق به آگهی می باشد.\n\nکد ۰۵۲۸\n\n✨بهترین ها رو با ما تجربه کنید✨\n\n⚜️زمین های سند دار از 4تا 25 میلیون\n\n⚜️ویلا سند دار از 3 تا 120میلیارد\n\n⚜️واحد سند شیش دانگ از 2تا 15 میلیارد\n\n⚜️واحد مسکن مهر از 1250تا 1850میلیارد\n\n⭐با اعتماد به ما صاحب ملک شوید⭐\n✨15 سال سابقه درخشان نتیجه اعتماد شماست✨\n\n☎️برای توضیحات بیشتر و خدمات بهتر همین حالا تماس بگیرید.☎️\n️بزرگترین فایلینگ منطقه\nفایل های مناسب با بودجه شما عزیزان\nمشاور و کار شناس شما آقای سجادیان\nآدرس: رودهن. مهرآباد. بلوار اصلی. دپارتمان املاک بزرگ مهدی پور",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۳ شهریور ۱۴۰۴، ۲۰:۰۲",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waQISsYR",
+            "adId": "waQISsYR",
+            "city": "امامزاده عبدالله",
+            "rent": null,
+            "phone": null,
+            "price": 5150000000,
+            "title": "باغچه ویلاباشه امامال خودت باشه\/لوکیشن برند\/مبله",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش خانه و ویلا"
+                ],
+                "slug": "house-villa-sell",
+                "nameFa": "فروش خانه و ویلا"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:16Z",
+            "location": {
+                "lat": 36.405867543215024,
+                "lng": 52.29807847630413
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-02T13:52:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.046884Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waQISsYR",
+            "attributes": {
+                "اتاق": 3,
+                "حیاط": "دارد",
+                "ساخت": 1403,
+                "متراژ": 140,
+                "انباری": true,
+                "پارکینگ": true,
+                "متراژ زمین": "۲۰۰ متر مربع",
+                "فضای سبز\/باغچه": "دارد",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 3,
+            "description": "باغچه ویلا ۲۰۰متری\nمدارک کامل ۳کنتور نصب\nنصبیجات نصب+مبله کامل+۳خواب\nشهرک بااصالت قدیمی نزدیک جاده اصلی\nحیاط سرسبز بدون مشرف\nبرای اطلاعات بیشتر تماس",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۱ آذر ۱۴۰۵، ۱۷:۲۲",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waEImckL",
+            "adId": "waEImckL",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1800000,
+            "title": "اجاره واحد روزانه پاره وقت",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ کوتاه‌مدت",
+                    "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+                ],
+                "slug": "suite-apartment",
+                "nameFa": "اجارهٔ کوتاه‌مدت آپارتمان و سوئیت"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:16Z",
+            "location": {
+                "lat": 35.72091812465896,
+                "lng": 51.3412035907142
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-23T15:59:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.048392Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waEImckL",
+            "attributes": {
+                "اتاق": 2,
+                "متراژ": 60,
+                "آخر هفته": "۲,۰۰۰,۰۰۰ تومان \/ شب",
+                "ظرفیت اضافه": "۴ نفر",
+                "نوع اقامتگاه": "آپارتمان",
+                "ظرفیت استاندارد": "۲ نفر",
+                "حیوان خانگی مجاز": "خیر",
+                "هزینهٔ هر نفر اضافه": "۲,۰۰۰,۰۰۰ تومان \/ شب",
+                "تعطیلات و مناسبت‌ها": "۲,۰۰۰,۰۰۰ تومان \/ شب",
+                "تصویر‌ها برای همین ملک است؟": "بله",
+                "روزهای عادی (شنبه تا سه‌شنبه)": "۱,۸۰۰,۰۰۰ تومان \/ شب"
+            },
+            "imageCount": 5,
+            "description": "اجاره واحد تمیز هتلی\nدسترسی عالی به اتوبانها و مراکز خرید و درمانی\nامنیت بالا\nپاره وقت روزانه ماهانه\nمستقیم از مالک\n\nباتشکر از سایت دیوار\n\nدوره اجاره\n\nامکانات رفاهی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲ آذر ۱۴۰۵، ۱۹:۲۹",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaEjqSYt",
+            "adId": "gaEjqSYt",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": null,
+            "title": "پیش فروش واحد ۱۱۰ متری فاز ۲ شهرک خرازی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "business"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "پروژه‌های ساخت‌وساز",
+                    "پیش‌فروش املاک"
+                ],
+                "slug": "presell",
+                "nameFa": "پیش‌فروش املاک"
+            },
+            "currency": null,
+            "district": "شهرک خرازی",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:15Z",
+            "location": {
+                "lat": 35.753356864596,
+                "lng": 51.159737090005
+            },
+            "platform": "divar",
+            "postedAt": "2026-10-06T12:48:00Z",
+            "priceType": "agreement",
+            "scrapedAt": "2026-12-04T10:04:27.049785Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaEjqSYt",
+            "attributes": {
+                "سال تحویل": 1405,
+                "وضعیت سند": "ندارد",
+                "تعداد اتاق": 2,
+                "کمترین متراژ": 110,
+                "تعداد کل طبقات": 25,
+                "وضعیت فعلی پروژه": "گچ‌کاری و نازک‌کاری داخلی",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 3,
+            "description": "✨️با سلام ✨️\n⚜️ پیش فروش واحد۱۱۰ متری ۲خوابه ⚜️\n\n✅تعاونی رزمنده خوش‌نام در منطقه ۲۲✅\n\n✅پروژه ۷۰۰واحدی ۲۵طبقه مسکونی ۳طبقه منفی یک طبقه لابی ✅\n\n✅در متراژهای مختلف ✅\n\n✅لوکیشن فوق العاده تحویل۱۴۰۵✅\n\n✅واریزی دو میلیارد اقساط هر ۳ماه یکبار✅\n\n✅بعلاوه حق‌عضویت ؟✅\n\n-———————————‐‐———————————————\nپروژه مطمئن مناسب سلیقه و بودجه شما موجود می باشد .\nآماده دریافت فایل های شما و خرید و فروش بصورت تخصصی می باشیم .\nجهت اطلاعات بیشتر و مشاوره توسط کارشناسان ما با ما در تماس بگیرید .\n\n☆★☆★☆★☆★☆★☆★☆★☆★☆★☆★☆★☆\n★☆★\n\nاملاک مهر با کادری مجرب در شهرک خرازی\n\nنوع واحدها",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۴ مهر ۱۴۰۵، ۱۶:۱۸",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waQsRcjx",
+            "adId": "waQsRcjx",
+            "city": "بجنورد",
+            "rent": 25000000,
+            "phone": null,
+            "price": null,
+            "title": "واگذاری کافه کتاب ایران مخابرات",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": 100000000,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "اجارهٔ دفتر اداری و تجاری",
+                    "اجارهٔ مغازه و غرفه"
+                ],
+                "slug": "shop-rent",
+                "nameFa": "اجارهٔ مغازه و غرفه"
+            },
+            "currency": "IRT",
+            "district": "مخابرات",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:14Z",
+            "location": {
+                "lat": 37.477007815564,
+                "lng": 57.330134593739
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-02T13:22:00Z",
+            "priceType": "rent",
+            "scrapedAt": "2026-12-04T10:04:27.050817Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waQsRcjx",
+            "attributes": {
+                "اتاق": "بدون اتاق",
+                "ساخت": 1395,
+                "متراژ": 25,
+                "اجارهٔ ماهانه": "۲۵,۰۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 9,
+            "description": "کافه کتاب ایران مابین مخابرات و شهید جنب پاساژ میان آبادی واگذار می‌شود",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۱ آذر ۱۴۰۵، ۱۶:۵۲",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waS8I3pn",
+            "adId": "waS8I3pn",
+            "city": "سهند",
+            "rent": null,
+            "phone": null,
+            "price": 3950000000,
+            "title": "آپارتمان مسکن مهر سهند فاز4 91متر(معاوضه با خودرو)",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش آپارتمان"
+                ],
+                "slug": "apartment-sell",
+                "nameFa": "فروش آپارتمان"
+            },
+            "currency": "IRT",
+            "district": null,
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:13Z",
+            "location": {
+                "lat": 37.94778012424676,
+                "lng": 46.093090470732434
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-04T10:04:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.052788Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waS8I3pn",
+            "attributes": {
+                "سند": "تک‌برگ",
+                "اتاق": 2,
+                "ساخت": 1397,
+                "طبقه": "همکف از ۴",
+                "متراژ": 91,
+                "انباری": true,
+                "آسانسور": true,
+                "پارکینگ": true,
+                "تعداد حمام": 1,
+                "قابل معاوضه": "دارد",
+                "وضعیت سکونت": "تخلیه",
+                "نمای ساختمان": "سیمان",
+                "نوع آشپزخانه": "اپن",
+                "بازسازی‌ شده": "هست",
+                "تعداد واحد در طبقه": 2,
+                "تعداد سرویس بهداشتی": 1,
+                "تعداد کل طبقات ساختمان": 4,
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 7,
+            "description": "باسلام.\nفروش یک واحد آپارتمان دو کله متراژ ۹۱ متر مفید درج شده در سند‌.\nوام تسویه شده.\nبا سند ششدانگ بنام و تنظیم سند قطعی بنام خریدار.\nواقع در همکف (عدم نیاز به استفاده از آسانسور در زمان قطعی برق و فشار آب قوی بدون نیاز به پمپ آب) و با راه روی مجزا ( که زیر پای سایر واحد ها نیست ).\nدارای نصبیات کامل ، دو کمد دیواری مجزا، کابینت آشپزخانه، پکیج، رادیات و با پذیرایی بزرگ و دلباز.\nکل واحد کف سرامیک و همچنین کل واحد کاغذ دیواری لوکس.\nدارای تراس مسقف .\nواقع در مجتمع ستایش ۲ یکی از بهترین مجتمع های فاز ۴ سهند که نزدیک به ورودی فاز یک، و با مجموعا ۳ بلوک در محوطه .\nمحیط مجتمع کاملا دنج و آرام و ساکنین با فرهنگ و مدیریت عالی با ورودی ریموت دار.\nدارای انباری و پارکینگ محوطه.\nواحد در حال حاضر خالی می باشد و امکان بازدید وجود دارد.\n❌در صورت معاوضه ، فقط و فقط با خودرو انجام می شود❌\n\nجنس کابینت",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۳ آذر ۱۴۰۵، ۱۳:۳۴",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gauHwMDt",
+            "adId": "gauHwMDt",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 16000000000,
+            "title": "فروش ملک کلنگی",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش زمین و ملک کلنگی"
+                ],
+                "slug": "plot-old",
+                "nameFa": "فروش زمین و ملک کلنگی"
+            },
+            "currency": "IRT",
+            "district": "کوثر",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:13Z",
+            "location": {
+                "lat": 35.660258818535,
+                "lng": 51.434867419253
+            },
+            "platform": "divar",
+            "postedAt": "2026-11-06T16:35:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.053841Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gauHwMDt",
+            "attributes": {
+                "متراژ": "۹۴ متر مربع",
+                "بنای کلنگی": "دارد",
+                "قیمت کل ملک": "۱۶,۰۰۰,۰۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 1,
+            "description": "ملک کلنگی با زمینی به مساحت ۹۴ متر مربع با سازمان قدیمی ۴ طبقه",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۵ آبان ۱۴۰۵، ۲۰:۰۵",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waOgpSXf",
+            "adId": "waOgpSXf",
+            "city": "تبریز",
+            "rent": null,
+            "phone": null,
+            "price": 350000000,
+            "title": "زمین حصار شده در باغ معروف",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-04T10:04:00Z",
+            "category": {
+                "path": [
+                    "املاک",
+                    "فروش مسکونی",
+                    "فروش زمین و ملک کلنگی"
+                ],
+                "slug": "plot-old",
+                "nameFa": "فروش زمین و ملک کلنگی"
+            },
+            "currency": "IRT",
+            "district": "باغ معروف",
+            "itemType": "ad",
+            "listedAt": "2026-12-04T10:04:12Z",
+            "location": {
+                "lat": 38.041170546399,
+                "lng": 46.098988218356
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-01T09:50:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-04T10:04:27.055247Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waOgpSXf",
+            "attributes": {
+                "متراژ": "۵۲ متر مربع",
+                "عرض گذر": "۱۰ متر",
+                "قیمت کل ملک": "۳۵۰,۰۰۰,۰۰۰ تومان",
+                "تصویر‌ها برای همین ملک است؟": "بله"
+            },
+            "imageCount": 5,
+            "description": "زمین حصار شده در باغ معروف\nبا اجر حصار شده\nامتیازاش جلویه زمین\n52 متر کوچه 10 متری\nیه درب تازه هم داره که میندازم روش\nمعاوضه با پراید\nکوی انقلاب بغل مسجد محمد رسول الله",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۱۰ آذر ۱۴۰۵، ۱۳:۲۰",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail"
+        }
+    ]
+}

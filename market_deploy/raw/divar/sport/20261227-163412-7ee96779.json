@@ -1,0 +1,60 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "sport",
+    "run_id": "7ee96779-64a4-4249-b362-0334f7b9fa1c",
+    "fetched_at": "2026-12-27T16:34:12+01:00",
+    "status": "succeeded",
+    "credits_charged": 16,
+    "item_count": 1,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/waxwyn_x",
+            "adId": "waxwyn_x",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 650000,
+            "title": "بلیط استخر",
+            "images": [],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "سرگرمی و فراغت",
+                    "بلیت",
+                    "بلیت ورزشی"
+                ],
+                "slug": null,
+                "nameFa": "بلیت ورزشی"
+            },
+            "currency": "IRT",
+            "district": "شاهین",
+            "itemType": "ad",
+            "listedAt": "2026-12-27T15:20:09Z",
+            "location": {
+                "lat": 35.763272749019,
+                "lng": 51.316599269327
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-27T15:20:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-27T15:34:00.701524Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waxwyn_x",
+            "attributes": [],
+            "imageCount": 1,
+            "description": "10عدد بلیط استخر آریا جنت آباد مرکزی هرعدد 650.000تومان اعتبار تا 1اسفند1405",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ دی ۱۴۰۵، ۱۸:۵۰",
+            "statusReason": "active",
+            "thumbnailUrl": null,
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}

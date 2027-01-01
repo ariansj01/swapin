@@ -1,0 +1,527 @@
+{
+    "source": "divar",
+    "actor": "divar-scraper",
+    "category": "cars",
+    "run_id": "cb2263d4-e9e1-4137-a8c0-9641aa66bf67",
+    "fetched_at": "2026-12-30T09:45:28+01:00",
+    "status": "succeeded",
+    "credits_charged": 23,
+    "item_count": 8,
+    "dataset": [
+        {
+            "url": "https:\/\/divar.ir\/v\/wazYHZYd",
+            "adId": "wazYHZYd",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 8350000000,
+            "title": "بی وای دی دیسترویر BYD DESTROYERصفر2025 تحویل فوری",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/htv8p-Ibr9MGMcVGv-6XZQ\/12599398-f184-40c2-9c67-55b6d85d6c71.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/papdt-sDk2EVYe-2xPnNIQ\/7da19888-907b-4ad9-813e-e39d5a1022d3.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "بی‌وای‌دی",
+                    "دیسترویر 05",
+                    "1.5 لیتر پلاگین هیبرید"
+                ],
+                "slug": null,
+                "nameFa": "1.5 لیتر پلاگین هیبرید"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:09Z",
+            "location": {
+                "lat": 35.721293123542,
+                "lng": 51.347188680576
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-29T09:18:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.318587Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wazYHZYd",
+            "attributes": {
+                "رنگ": "سفید صدفی",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "پلاگین هیبرید",
+                "برند و مدل": "بی‌وای‌دی دیسترویر 05 1.5 لیتر پلاگین هیبرید",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": 2026,
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 2,
+            "description": "رسا خودرو | مرکز فروش خودروهای صفر کیلومتر کد ثبت انحصاری ۵۹۲۵۸\n\nعرضه و فروش انواع خودروهای داخلی، مونتاژی و وارداتی.\n\nدر رسا خودرو تلاش می‌کنیم با ارائه اطلاعات شفاف، قیمت‌گذاری به‌روز و معرفی گزینه‌های متنوع، تجربه‌ای مطمئن و آسان از خرید خودرو برای شما فراهم کنیم.\n\n• تنوع خودرو در مدل‌ها و برندهای مختلف\n• امکان خرید نقدی و اقساطی\n•امکان معاوضه با خودروهای کارکرده\n• اعلام شرایط و جزئیات کامل پیش از خرید\n• مشاوره تخصصی برای انتخاب متناسب با بودجه\n• پیگیری مراحل خرید تا زمان تحویل خودرو\n\nبرای اطلاع از موجودی، قیمت روز و شرایط فروش با ما در ارتباط باشید.\n\nرسا خودرو؛ انتخاب آگاهانه، خرید مطمئن.\nکارشناس فروش:خانم حسینی\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۸ دی ۱۴۰۵، ۱۲:۴۸",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/jB4lxJtdsdRLQqeFXhisVQ\/12599398-f184-40c2-9c67-55b6d85d6c71.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/waoQ9MLU",
+            "adId": "waoQ9MLU",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 2390000000,
+            "title": "207دنده فلز\/پانا TU5\/TU3تحویل فوری",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/aGfuPyb0o71kcUdq8rSP-g\/f2f36834-a45a-43db-8762-6cf49135178f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/FSpfC1i4Y-Bhx9yvrwrqOw\/4ed2cb2b-9d9e-4214-955b-c4026a33c849.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DOo0Tdfu61YG0-ReHNghCg\/1102d091-ef2b-49de-aded-41abdde9a3a0.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "207i",
+                    "دنده‌ای پانوراما TU5P"
+                ],
+                "slug": null,
+                "nameFa": "دنده‌ای پانوراما TU5P"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:05Z",
+            "location": {
+                "lat": 35.7217163,
+                "lng": 51.3463346
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-21T07:26:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.322952Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/waoQ9MLU",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 0,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو 207i دنده‌ای پانوراما TU5P",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 3,
+            "description": "صنعت خودرو جباری\n⭐️ بیش از ۱۵ سال سابقه درخشان در فروش خودرو ⭐️\n\n☆☆☆☆☆☆☆☆☆☆☆☆☆☆\n\nشرایط ویژه فروش:\n\n☑ فروش نقدی و تحویل فوری\n✅ امکان پرداخت با طلا به قیمت روز بازار\n✅ امکان معاوضه با خودروهای صفر و کارکرده\n✅ ۲۴ ساعت مهلت کارشناسی و رویت خودرو قبل از تسویه\n✅ تسویه پس از تحویل خودرو و تایید کارشناس شما\n✅ تمامی خودروها دارای یک سال بیمه شخص ثالث\n✅ ۸۰ درصد تخفیف بیمه بدنه\n✅ سند آزاد\n✅ هزینه انتقال سند بر عهده نمایندگی\n✅ بدون واسطه؛ خریدی مطمئن و شفاف\n\n(کد تخفیف ویژه: JABBARI۳۶)\nبا اعلام این کد هنگام تماس یا مراجعه حضوری، از تخفیف ویژه مشتریان این آگهی بهره‌مند شوید.\n\n☆☆☆☆☆☆☆☆☆☆☆☆☆☆\n\nقیمت لحظه‌ای و واقعی را از ما بخواهید\n\nکارشناس فروش: خانم نیک\n\nدر صورت مشغول بودن خطوط، می‌توانید حضوری به مجموعه مراجعه فرمایید.",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۳۰ آذر ۱۴۰۵، ۱۰:۵۶",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/YYG-1s2dAByHBCVMvqnQ4A\/f2f36834-a45a-43db-8762-6cf49135178f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wam8U5UG",
+            "adId": "wam8U5UG",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 4200000000,
+            "title": "اینوی اینووی هیبرید ENVOY مدل 1405 صفر تحویل روز",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/CXht4yOgvHlikSF6ytbKAw\/c7f69485-a36c-4c4b-8845-aadd55c38496.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/PAVnZXjq2kedeiweJwIwGw\/71a055e9-2bee-4451-a3ac-2766e4fa0092.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:45:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "اینوی Envoy",
+                    "HEV"
+                ],
+                "slug": null,
+                "nameFa": "HEV"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:45:00Z",
+            "location": {
+                "lat": 35.7216941,
+                "lng": 51.3448001
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-20T08:47:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.327337Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wam8U5UG",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "هیبرید",
+                "برند و مدل": "اینوی Envoy HEV",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 2,
+            "description": "◽◽◽کارا خودرو◽◽◽\nنمایندگی مجاز با کد ۶۰۳۶۴۲\n\n✨فروش نقدی محصولات مونتاژی، داخلی و خارجی\n✨سایپا، ایران‌خودرو، مدیران، بهمن و کرمان موتور\n\n✅تمامی رنگ‌ها موجود می‌باشد\n✅تحویل فوری واقعی در کمترین زمان ممکن\n✅گارانتی فعال با بیمه شخص ثالث ۱۲ ماهه\n✅سند آزاد آماده انتقال مالکیت\n✅با ۷۰٪ تخفیف بیمه بدنه\n✅بازدید و رویت خودرو قبل از پرداخت وجه\n✅۲۴ مهلت کارشناسی خودرو\n✅طرح تعویض خودرو کارکرده با صفر\n✅بدون هزینه اضافی اعم از کمیسیون و کارمزد و....\n✅مناسب ترین قیمت بازار و تخفیف ویژه\n\n⭕کارشناس فروش شما ✔️خانم وزیری⭕\n\nصادقیه خیابان ستارخان بین چهار راه اسدی و خسرو\nروبروی پاساژ مرجان پلاک ۶۱۹ ______ کارا خودرو\n\nاینووی اینوی هیبرید صفر ترخیص روز\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۲۹ آذر ۱۴۰۵، ۱۲:۱۷",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/oWkHLygTo1QDgynqbnIdLw\/c7f69485-a36c-4c4b-8845-aadd55c38496.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Q8W-L",
+            "adId": "wa0Q8W-L",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 21000000000,
+            "title": "رافور ۲۰۰۰ هیبرید تک دف ۲۰۲۶",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/bpKYXFh_rQZGWF514jPF2Q\/ba089404-ff71-4fc2-b434-b58fd23468e9.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/kEdTIDpAqiqo9nN1P9_-JQ\/a8bebaa1-2204-4242-9f8a-c1b2f385306d.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "تویوتا",
+                    "راوفور هیبرید ۲ لیتر تک دیفرانسیل"
+                ],
+                "slug": null,
+                "nameFa": "راوفور هیبرید ۲ لیتر تک دیفرانسیل"
+            },
+            "currency": "IRT",
+            "district": "دزاشیب",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:44:59Z",
+            "location": {
+                "lat": 35.812049557739,
+                "lng": 51.457883256159
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:44:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.330782Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Q8W-L",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "هیبرید",
+                "برند و مدل": "تویوتا راوفور هیبرید ۲ لیتر تک دیفرانسیل",
+                "مدل (سال تولید)": 2026
+            },
+            "imageCount": 2,
+            "description": "سلام\nفروش رافور\nتک دف\n۲۰۰۰ CC\nنیوفیس\nمدل ۲۰۲۶\nبا پلاک و مدارک\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/icrxwpuHH9vobIwp2oFU0w\/ba089404-ff71-4fc2-b434-b58fd23468e9.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/gaRe3Vy0",
+            "adId": "gaRe3Vy0",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 7300000000,
+            "title": "فونیکس fx\/صفر تحویل درجا خشک *",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/pqvnggs992mroX6q5TIKkQ\/9017f9fb-c6fa-4fab-b191-7b0030fa3c24.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": "2026-12-30T08:44:00Z",
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "فونیکس",
+                    "FX",
+                    "پرمیوم دو دیفرانسیل"
+                ],
+                "slug": null,
+                "nameFa": "پرمیوم دو دیفرانسیل"
+            },
+            "currency": "IRT",
+            "district": "صادقیه",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:44:59Z",
+            "location": {
+                "lat": 35.721158925392,
+                "lng": 51.348373639526
+            },
+            "platform": "divar",
+            "postedAt": "2026-08-28T12:11:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.334391Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/gaRe3Vy0",
+            "attributes": {
+                "رنگ": "مشکی",
+                "کارکرد": 0,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "فونیکس FX پرمیوم دو دیفرانسیل",
+                "مایل به معاوضه": "هستم",
+                "مدل (سال تولید)": "۱۴۰۵ - ۲۰۲۶",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۱۲ ماه"
+            },
+            "imageCount": 1,
+            "description": "****تیام خودروپاسارگاد****\n\"عضو رسمی اتحادیه\"\nکد انحصاری 556413\n《فروش محصولات ایران خودرو،سایپا،پارس خودرو،بهمن موتور،مدیران،کرمان موتور و ...》\n●○کارشناس فروش: خانم مالکی○●\n✔️۳شعبه فعال در غرب تهران✔️\n✅ضمانت سلامت برگ کارشناسی pds\n✅تحویل فقط به صورت نقدی و فوری\n✅ سند آزاد ،قابل انتقال ، صفر خشک\n✅حق کارشناسی تمامی تجهیزات خودرو قبل از تحویل و تسویه\n✅️ 24 ساعت مهلت کارشناسی خودرو\n✅️ بدون هزینه اضافی\n✅تنوع رنگ ها در تمامی خودرو ها\n✅امکان نصب کلیه آپشن های آپکویی با گارانتی ۲ ساله\n✅امکان عقد قرارداد با کلیه ارگان ها و شرکت های دولتی و خصوصی به صورت تک و تعداد با نازل ترین قیمت\n✅تخفیف ویژه پای قرارداد\n✅خرید مستقیم بدون واسطه\n\n⤵️برای کسب اطلاعات بیشتر با کارشناسان ما در ارتباط باشید\n\n☎️ خانم مالکی\nتهران،ستارخان،بین چهارراه خسرو و پل یادگار،\nپلاک 900\n{تیام خودرو پاسارگاد}",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۶ شهریور ۱۴۰۵، ۱۵:۴۱",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/h_OAa1NlSrG0fqtlmURIWA\/9017f9fb-c6fa-4fab-b191-7b0030fa3c24.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0MM2qK",
+            "adId": "wa0MM2qK",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1345000000,
+            "title": "پژو پارس",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/TAD9YjdmfCfGcYa5G3PNnw\/edb1eea2-cc0d-4c5c-8f98-8a9e43e6b652.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/S7jsmt425Gw_qsmUbJFl_w\/d98dc258-5736-47ad-8bc5-73dc68d25480.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/iU_6f0Usk2IYwj0aD1Od-Q\/a7e33a56-c600-4cc2-a71e-82b1e6e7f038.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/dJAo1SzOtBwV8NcovD_wgQ\/01a5143b-e82c-4197-aee7-ea4a600be760.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/koHoOpxFEjgY0QcIKkJUbw\/edb175df-d791-4291-8ffb-34246f1a2d60.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "پژو",
+                    "پارس",
+                    "ساده"
+                ],
+                "slug": null,
+                "nameFa": "ساده"
+            },
+            "currency": "IRT",
+            "district": "دولتخواه جنوبی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:44:59Z",
+            "location": {
+                "lat": 35.617982032705,
+                "lng": 51.33753524011
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:44:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.337437Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0MM2qK",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 210000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "پژو پارس ساده",
+                "معاینه فنی": "۱۲ ماه",
+                "مدل (سال تولید)": "۱۳۸۹ - ۲۰۱۰",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 5,
+            "description": "با سلام پژو پارس مدل ۸۹\nشاسی های سالم بدون کوچکترین ضربه ترافیکی\nبدنه تمیز بدون خط و خش\nلاستیک ها مرتب\nمعاینه ۱سال\nبیمه ۶ماه\nموتوری سالم گیربکس سالم بدون روغن ریزی بدون دود\nماشین تک برگ سند\nداخل ماشین تمیز به پارگی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/gzFa19fSDqt_BitiTU1HMQ\/edb1eea2-cc0d-4c5c-8f98-8a9e43e6b652.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0Q8LYK",
+            "adId": "wa0Q8LYK",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 5650000000,
+            "title": "جک S5 مدل 1402",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/7kNgytQaKmmsbiO7_6IPzQ\/0528464a-b815-4d21-8b0b-b9a81e97200f.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/DFAhZ625NuKNtzcMmD4ZVQ\/fd1984f2-161b-42ed-8c38-981734a000b6.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/0lg3MdA6yjZTo4CAbD-unQ\/9ffd0efb-acd6-44d4-9121-fb23711fbca3.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/LSEuohF11GuX3PkxqwmNxg\/21561f39-f1f7-4d8f-b6da-70b16273ea93.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/VtwTqz97FHR8Fa9R3CM8vA\/26f30a72-04bb-4b6b-8e95-8581212b57ce.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/SAtrf8IEk-lJ4_DbcJWaIw\/d4985c26-5ad1-41b0-9db0-f82a25619166.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "جک",
+                    "S5",
+                    "نیوفیس"
+                ],
+                "slug": null,
+                "nameFa": "نیوفیس"
+            },
+            "currency": "IRT",
+            "district": "نبی اکرم",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:44:57Z",
+            "location": {
+                "lat": 35.683386885434,
+                "lng": 51.478348956775
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:44:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.340510Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0Q8LYK",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 4500,
+                "گیربکس": "اتوماتیک",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "جک S5 نیوفیس",
+                "مدل (سال تولید)": "۱۴۰۲ - ۲۰۲۳",
+                "تخفیف بیمهٔ ثالث": "۳ سال",
+                "مهلت بیمهٔ شخص ثالث": "۶ ماه"
+            },
+            "imageCount": 6,
+            "description": "جک s5 نیوفیس مدل 1402 کارکرد 4500 کیلومتر خودرو از لحاظ بدنه و فنی سالم میباشد خودرو دوم بوده بسیار تمیز و در پارکینگ مسقف نگهداری میشه گارانتی فعال بدون خط وخش به خریدار واقعی تخفیف میدم\n\nآپشن‌ها و لوازم اضافی",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/dC7sgpvMdKSXdJHwF6YPNA\/0528464a-b815-4d21-8b0b-b9a81e97200f.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        },
+        {
+            "url": "https:\/\/divar.ir\/v\/wa0QMcGD",
+            "adId": "wa0QMcGD",
+            "city": "تهران",
+            "rent": null,
+            "phone": null,
+            "price": 1900000000,
+            "title": "سایپا ساینا مدلS ESP 1404",
+            "images": [
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/L6_h9y6JYnzmGG9sibIGmg\/e98f102d-b7be-4c2d-9ef6-ccf77d109104.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/9dfpYLU_zy8mpXY0KE68VA\/332227c4-4767-4559-b22d-5c02497ee3c8.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/2vnCFnpEoTVfOnAflkEPNQ\/683cd19a-0157-4e64-a81e-cc6cae213aa4.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/_AOhReNzxe6haQSkvBJulw\/8436542c-6ef5-4538-9ca3-3093e35df3cc.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/rhodHzHt3ERs4W52i_ZEiA\/b6966930-6d08-4b5a-9fb0-5cdaf93a0d9c.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/1_6mOjnpah4tNnmVfTKnow\/3999b64f-829f-41d2-a6f7-aa009f04b838.webp",
+                "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_post\/P6n6-D6RvifJbBtAtBA52g\/df53014d-a611-4d81-bff2-f2e13165d218.webp"
+            ],
+            "phones": null,
+            "seller": {
+                "name": null,
+                "type": "personal"
+            },
+            "deposit": null,
+            "bumpedAt": null,
+            "category": {
+                "path": [
+                    "وسایل نقلیه",
+                    "خودرو",
+                    "خودرو سواری و وانت",
+                    "ساینا",
+                    "دنده‌ای",
+                    "S معمولی"
+                ],
+                "slug": null,
+                "nameFa": "S معمولی"
+            },
+            "currency": "IRT",
+            "district": "تهرانپارس شرقی",
+            "itemType": "ad",
+            "listedAt": "2026-12-30T08:44:56Z",
+            "location": {
+                "lat": 35.741335063091135,
+                "lng": 51.545973093678306
+            },
+            "platform": "divar",
+            "postedAt": "2026-12-30T08:44:00Z",
+            "priceType": "fixed",
+            "scrapedAt": "2026-12-30T08:45:13.343243Z",
+            "sourceUrl": "https:\/\/divar.ir\/v\/wa0QMcGD",
+            "attributes": {
+                "رنگ": "سفید",
+                "کارکرد": 29000,
+                "گیربکس": "دنده‌ای",
+                "نوع سوخت": "بنزین",
+                "برند و مدل": "ساینا دنده‌ای S معمولی",
+                "مدل (سال تولید)": "۱۴۰۴ - ۲۰۲۵",
+                "امکان خرید قسطی": "بله",
+                "مهلت بیمهٔ شخص ثالث": "۹ ماه"
+            },
+            "imageCount": 7,
+            "description": "خودرو: ساینا s\nکیلومتر: 29.000\nبسیار مناسب برای مصرف کننده\nوضعیت فنی :سالم\nوضعیت بدنه :سالم و بدون رنگ\nخودرو دارای برگه کارشناسی معتبر و با ضمانت کارشناسی میباشد .",
+            "phoneStatus": "not_requested",
+            "postedAtText": "۹ دی ۱۴۰۵، ۱۲:۱۴",
+            "statusReason": "active",
+            "thumbnailUrl": "https:\/\/s100.divarcdn.com\/static\/photo\/neda\/webp_thumbnail\/ZMUXsXuGXyjfkXbl6lYlCg\/e98f102d-b7be-4c2d-9ef6-ccf77d109104.webp",
+            "postedAtSource": "detail",
+            "sourceHttpStatus": 200
+        }
+    ]
+}
