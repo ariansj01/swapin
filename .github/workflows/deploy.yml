@@ -23,6 +23,11 @@ jobs:
           persist-credentials: false
       - run: |
           node --check src/js/app.js
+          node --check src/js/listing-view-mobile.js
+          php -l ai-assistant.php
+          php -l installment-swap.php
+          php -l includes/banners.php
+          bash tests/storage-preflight.sh
           node --check src/js/pwa/pwa-ios.js
           node --check src/js/behavior.js
           node tools/analytics-search-click-test.js
@@ -68,6 +73,8 @@ jobs:
         env:
           VISUAL_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: python tests/visual-regression.py
+      - name: Accessibility contract, browser zoom and negative controls
+        run: python tests/pwa-accessibility.py
       - name: Test listing wizard with isolated browser data
         run: python tests/wizard-browser.py
       - name: Test public PWA menus and popups with candidate CSS
@@ -167,6 +174,8 @@ jobs:
             candidate=$(mktemp -d)
             trap 'rm -rf "$candidate"' EXIT
             git archive origin/main | tar -x -C "$candidate"
+            # Inspect metadata as the runtime user before the first deployment write.
+            bash "$candidate/tools/storage-preflight.sh"
             APP_DIR="$candidate" bash "$candidate/tools/seo-static-deploy-gate.sh"
             bash "$candidate/tools/monitoring-deploy-gate.sh" pre
             "$candidate/tools/seo-production-check.sh" --candidate

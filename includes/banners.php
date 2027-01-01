@@ -103,7 +103,7 @@ function banners_render_slider(): void {
             <?php if (count($banners) > 1): ?>
             <div class="banner-slider__dots">
                 <?php foreach ($banners as $index => $b): ?>
-                <button class="banner-dot <?= $index === 0 ? 'active' : '' ?>" data-index="<?= $index ?>" aria-label="Go to slide <?= $index + 1 ?>"></button>
+                <button class="banner-dot <?= $index === 0 ? 'active' : '' ?>" data-index="<?= $index ?>" type="button" aria-label="بنر <?= $index + 1 ?>"></button>
                 <?php endforeach; ?>
             </div>
             <?php endif; ?>
@@ -119,35 +119,21 @@ function banners_render_slider(): void {
         const slides = slider.querySelectorAll('.banner-slide');
         const dots = slider.querySelectorAll('.banner-dot');
         let current = 0;
-        let interval;
-
         function showSlide(index) {
-            dots.forEach(d => d.classList.remove('active'));
-            
+            slides.forEach((slide, i) => {
+                slide.inert = i !== index;
+                slide.classList.toggle('active', i === index);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+                dot.setAttribute('aria-current', String(i === index));
+            });
             wrapper.style.transform = `translateX(${index * 100}%)`;
-            if (dots[index]) dots[index].classList.add('active');
             current = index;
         }
 
-        function nextSlide() {
-            showSlide((current + 1) % slides.length);
-        }
-
-        function startAutoPlay() {
-            stopAutoPlay();
-            interval = setInterval(nextSlide, 5000);
-        }
-
-        function stopAutoPlay() {
-            if (interval) clearInterval(interval);
-        }
-
-        dots.forEach(dot => {
-            dot.addEventListener('click', () => {
-                showSlide(parseInt(dot.dataset.index));
-                startAutoPlay();
-            });
-        });
+        dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+        showSlide(0);
 
         // Touch sliding support
         let touchStartX = 0;
@@ -155,13 +141,11 @@ function banners_render_slider(): void {
 
         slider.addEventListener('touchstart', (e) => {
             touchStartX = e.changedTouches[0].screenX;
-            stopAutoPlay();
         }, { passive: true });
 
         slider.addEventListener('touchend', (e) => {
             touchEndX = e.changedTouches[0].screenX;
             handleSwipe();
-            startAutoPlay();
         }, { passive: true });
 
         function handleSwipe() {
@@ -179,12 +163,6 @@ function banners_render_slider(): void {
             }
         }
 
-        slider.addEventListener('mouseenter', stopAutoPlay);
-        slider.addEventListener('mouseleave', startAutoPlay);
-
-        if (slides.length > 1) {
-            startAutoPlay();
-        }
     });
     </script>
     <?php

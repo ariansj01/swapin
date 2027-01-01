@@ -82,13 +82,7 @@ render_navbar($user);
   transition: background .15s, color .15s, border-color .15s;
 }
 .ai-fade-nav__btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-.ai-fade-dots { display: inline-flex; align-items: center; gap: 6px; }
-.ai-fade-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--border); border: 0; padding: 0; cursor: pointer;
-  transition: background .2s, width .2s;
-}
-.ai-fade-dot.is-active { background: var(--primary); width: 18px; border-radius: 4px; }
+
 
 @media (max-width: 767px) {
   .ai-features-slider.is-mobile { grid-template-columns: 1fr !important; }
@@ -419,39 +413,29 @@ function toggleFaq(itemId, btnId, panelId) {
       d.type = 'button';
       d.className = 'ai-fade-dot';
       d.setAttribute('aria-label', 'رفتن به کارت ' + (i + 1));
-      d.addEventListener('click', function () { go(i); startAuto(); });
+      d.addEventListener('click', function () { go(i); });
       dotsWrap.appendChild(d);
       return d;
     });
 
     var idx = 0;
-    var timer = null;
 
     function render() {
-      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
-      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); s.inert = i !== idx; });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); d.setAttribute('aria-current', String(i === idx)); });
     }
     function go(i) { idx = (i + slides.length) % slides.length; render(); }
-    function stopAuto() { if (timer) { clearInterval(timer); timer = null; } }
-    function startAuto() {
-      stopAuto();
-      if (!mq.matches) return;
-      timer = setInterval(function () { if (!document.hidden) { go(idx + 1); } }, 4000);
-    }
-
-    prevBtn.addEventListener('click', function () { go(idx - 1); startAuto(); });
-    nextBtn.addEventListener('click', function () { go(idx + 1); startAuto(); });
+    prevBtn.addEventListener('click', function () { go(idx - 1); });
+    nextBtn.addEventListener('click', function () { go(idx + 1); });
 
     function onMq() {
       if (mq.matches) {
         slider.classList.add('is-mobile');
         idx = 0;
         render();
-        startAuto();
       } else {
-        stopAuto();
         slider.classList.remove('is-mobile');
-        slides.forEach(function (s) { s.classList.remove('is-active'); });
+        slides.forEach(function (s) { s.classList.remove('is-active'); s.inert = false; });
         dots.forEach(function (d) { d.classList.remove('is-active'); });
       }
     }

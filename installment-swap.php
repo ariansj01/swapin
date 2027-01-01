@@ -82,13 +82,7 @@ render_navbar($user);
   transition: background .15s, color .15s, border-color .15s;
 }
 .inst-fade-nav__btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-.inst-fade-dots { display: inline-flex; align-items: center; gap: 6px; }
-.inst-fade-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--border); border: 0; padding: 0; cursor: pointer;
-  transition: background .2s, width .2s;
-}
-.inst-fade-dot.is-active { background: var(--primary); width: 18px; border-radius: 4px; }
+
 
 .inst-fee-table { display: none; width: 100%; border-collapse: collapse; font-size: .95rem; }
 .inst-fee-table td { padding: 11px 4px; }
@@ -356,6 +350,7 @@ render_navbar($user);
             'jobs-services'   => ['bi-person-gear',    'warning'],
             ''                => ['bi-collection',     'primary'],
         ];
+        $feeInk = ['warning' => 'warning-ink', 'success' => 'success-ink', 'accent-dark' => 'price-ink'];
         $fees = [];
         foreach (commission_public_table() as $cm) {
             [$icon, $color] = $feeMeta[$cm['slug']] ?? ['bi-collection', 'primary'];
@@ -366,10 +361,10 @@ render_navbar($user);
           <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
           <div style="padding:var(--sp-4);border-radius:14px;background:var(--bg);text-align:center;border:1px solid var(--border)">
             <div style="width:44px;height:44px;border-radius:12px;background:rgba(26,107,74,.08);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-3)">
-              <i class="bi <?= $icon ?>" style="font-size:1.125rem;color:var(--<?= $color ?>)"></i>
+              <i class="bi <?= $icon ?>" style="font-size:1.125rem;color:var(--<?= $feeInk[$color] ?? $color ?>)"></i>
             </div>
             <div style="font-weight:600;margin-bottom:4px"><?= h((string) $label) ?></div>
-            <div style="font-size:1.5rem;font-weight:800;color:var(--<?= $color ?>)"><?= $pct ?></div>
+            <div style="font-size:1.5rem;font-weight:800;color:var(--<?= $feeInk[$color] ?? $color ?>)"><?= $pct ?></div>
             <div class="fs-xs" style="color:var(--text-muted);margin-top:4px">کارمزد هر طرف</div>
           </div>
           <?php endforeach; ?>
@@ -378,8 +373,8 @@ render_navbar($user);
           <tbody>
             <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
             <tr>
-              <td class="inst-fee-table__cell"><i class="bi <?= $icon ?>" style="color:var(--<?= $color ?>)"></i> <?= h((string) $label) ?></td>
-              <td class="inst-fee-table__pct" style="color:var(--<?= $color ?>)"><?= $pct ?></td>
+              <td class="inst-fee-table__cell"><i class="bi <?= $icon ?>" style="color:var(--<?= $feeInk[$color] ?? $color ?>)"></i> <?= h((string) $label) ?></td>
+              <td class="inst-fee-table__pct" style="color:var(--<?= $feeInk[$color] ?? $color ?>)"><?= $pct ?></td>
             </tr>
             <?php endforeach; ?>
           </tbody>
@@ -534,44 +529,30 @@ function toggleFaq(itemId, btnId, panelId) {
       d.type = 'button';
       d.className = 'inst-fade-dot';
       d.setAttribute('aria-label', 'رفتن به مورد ' + (i + 1));
-      d.addEventListener('click', function () { go(i); startAuto(); });
+      d.addEventListener('click', function () { go(i); });
       dotsWrap.appendChild(d);
       return d;
     });
 
     var idx = 0;
-    var timer = null;
 
     function render() {
-      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
-      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); s.inert = i !== idx; });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); d.setAttribute('aria-current', String(i === idx)); });
     }
     function go(i) { idx = (i + slides.length) % slides.length; render(); }
 
-    function stopAuto() {
-      if (timer) { clearInterval(timer); timer = null; }
-    }
-    function startAuto() {
-      stopAuto();
-      if (!mq.matches) return;
-      timer = setInterval(function () {
-        if (!document.hidden) { go(idx + 1); }
-      }, 4500);
-    }
-
-    prevBtn.addEventListener('click', function () { go(idx - 1); startAuto(); });
-    nextBtn.addEventListener('click', function () { go(idx + 1); startAuto(); });
+    prevBtn.addEventListener('click', function () { go(idx - 1); });
+    nextBtn.addEventListener('click', function () { go(idx + 1); });
 
     function onMq() {
       if (mq.matches) {
         slider.classList.add('is-mobile');
         idx = 0;
         render();
-        startAuto();
       } else {
-        stopAuto();
         slider.classList.remove('is-mobile');
-        slides.forEach(function (s) { s.classList.remove('is-active'); });
+        slides.forEach(function (s) { s.classList.remove('is-active'); s.inert = false; });
         dots.forEach(function (d) { d.classList.remove('is-active'); });
       }
     }

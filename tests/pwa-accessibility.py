@@ -1,0 +1,199 @@
+"""Isolated Chrome gate. Zoom is browser zoom, text resizing is a separate stress test."""
+import json
+import math
+import os
+import tempfile
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+
+def source(path):
+    return Path(path).read_text(encoding="utf-8")
+
+
+styles = "\n".join(source(f"src/css/{sheet}.css") for sheet in (
+    "main", "listing-card", "listing-view-mobile", "listing-view-desktop-new"))
+app = source("src/js/app.js")
+detail = source("src/js/listing-view-mobile.js")
+banner = source("includes/banners.php").split("<script>")[-1].split("</script>")[0]
+assert "setInterval" not in banner
+for path in ("ai-assistant.php", "installment-swap.php"):
+    assert "startAuto" not in source(path)
+
+fixture = """<!doctype html><html dir=rtl lang=fa><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<style>""" + styles + """</style><body>
+<header><div class="navbar-top"><button id="outside">خانه</button></div></header>
+<main id="main-content" class="lv-mobile">
+ <div class="lv-gallery">
+  <div class="lv-gallery__toolbar"><button class="lv-gallery__btn">قبل</button></div>
+  <div class="lv-gallery__track">
+   <div class="lv-gallery__slide"><img width=400 alt="یک"></div>
+   <div class="lv-gallery__slide"><img width=400 alt="دو"></div>
+  </div><span class="lv-gallery__counter"></span>
+ </div>
+ <div class="lv-bottom-bar lv-bottom-bar--dual">
+  <button class="lv-bottom-bar__btn">درخواست معاوضه</button>
+  <button class="lv-bottom-bar__btn">چت با آگهی دهنده</button>
+ </div>
+</main>
+<button id="open-filter-modal">فیلتر</button>
+<div><div id="filter-modal-overlay" class="filter-modal-overlay"></div>
+<aside id="filter-modal" aria-label="فیلترها">
+ <button id="close-filter-modal">بستن</button><input id="last" aria-label="شهر">
+</aside></div>
+<div class="mobile-bottom-nav">
+ <a href="#home" class="mobile-bottom-nav__item"><span>خانه</span></a>
+ <div class="mobile-bottom-nav__item"><button class="mobile-bottom-nav__btn"><span>دستیار هوشمند</span></button></div>
+ <a href="#new" class="mobile-bottom-nav__item mobile-bottom-nav__item--fab"><span class="mobile-bottom-nav__fab">+</span></a>
+ <a href="#chat" class="mobile-bottom-nav__item"><span>اتاق گفتگو</span></a>
+ <a href="#user" class="mobile-bottom-nav__item"><span>پروفایل</span></a>
+</div>
+<div class="support-widget" id="support-widget"><button class="support-widget__toggle">؟</button></div>
+<section style="width:75%;margin:auto">
+ <div class="banner-slider" id="bannerSlider">
+  <div class="banner-slider__wrapper"><div class="banner-slide"><a href="#a">۱</a></div>
+    <div class="banner-slide"><a href="#b">۲</a></div></div>
+  <div class="banner-slider__dots"><button class="banner-dot"> </button><button class="banner-dot"> </button></div>
+ </div>
+</section>
+<div class="ai-fade-dots"><button class="ai-fade-dot"></button></div>
+<div class="inst-fade-dots"><button class="inst-fade-dot"></button></div>
+<span class="lc-uni__badge lc-uni__badge--sell">فروش</span>
+<span class="badge-warning">هشدار</span><span class="badge-success">موفق</span>
+<span class="badge-danger">خطا</span>
+<div style="height:600px"></div>
+""" + "".join("<script>" + js + "</script>" for js in (app, detail, banner))
+
+hit = """el => {
+ const r=el.getBoundingClientRect();
+ return r.width>=24 && r.height>=24 && [[.5,.5],[.25,.5],[.75,.5],[.5,.25],[.5,.75]]
+    .every(([x,y])=>el.contains(document.elementFromPoint(r.left+x*r.width,r.top+y*r.height)));
+}"""
+contrast = """el => {
+ function lum(rgb) {
+   const c=rgb.match(/[\\d.]+/g).map(Number);
+   if (c.length!==3) throw Error('Expected solid pair: '+rgb);
+   return c.map(n=>n/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4)
+       .reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+ }
+ const s=getComputedStyle(el), x=lum(s.color), y=lum(s.backgroundColor);
+ return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);
+}"""
+fits = """() => document.documentElement.scrollWidth <= innerWidth+1 &&
+ [...document.querySelectorAll('.mobile-bottom-nav__item,.mobile-bottom-nav__btn')].every(e=>{
+ const n=e.closest('.mobile-bottom-nav').getBoundingClientRect(), r=e.getBoundingClientRect();
+ return r.top>=n.top-1 && r.bottom<=n.bottom+1 && e.scrollWidth<=e.clientWidth+1;
+ })"""
+scale = """() => {
+ const sizes=[...document.querySelectorAll('body *')].map(e=>[e,parseFloat(getComputedStyle(e).fontSize)]);
+ for(const [el,px] of sizes) el.style.setProperty('font-size',px*2+'px','important');
+}"""
+
+
+def rejected(page, css, check):
+    style = page.add_style_tag(content=css)
+    page.evaluate("document.getAnimations().filter(a=>a instanceof CSSTransition).forEach(a=>a.finish())")
+    assert not check(), f"Undetected regression: {css}"
+    style.evaluate("e=>e.remove()")
+
+
+def load(page):
+    page.goto("about:blank")
+    page.set_content(fixture)
+    page.wait_for_function("document.documentElement.style.getPropertyValue('--pwa-visible-height')")
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+
+
+def check_controls(p):
+    for sel in (".lv-gallery__btn", ".lv-gallery__step--next", ".lv-gallery__step--prev",
+                ".lv-bottom-bar__btn", ".banner-dot"):
+        for button in p.locator(sel).all():
+            button.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            assert button.evaluate(hit), (sel, button.bounding_box())
+    p.locator(".lv-gallery__step--next").click()
+    assert p.locator(".lv-gallery__counter").inner_text().startswith("۲")
+    p.locator(".lv-gallery__step--prev").press("Enter")
+    assert p.locator(".lv-gallery__counter").inner_text().startswith("۱")
+    assert p.locator(".lv-gallery__slide").first.evaluate("s=>s.offsetWidth===s.closest('.lv-gallery').clientWidth")
+    p.locator(".banner-dot").last.click()
+    assert p.locator(".banner-slide").first.evaluate("e=>e.inert")
+    assert p.locator(".banner-dot").last.get_attribute("aria-current") == "true"
+
+
+with sync_playwright() as pw:
+    channel = os.environ.get("VISUAL_BROWSER_CHANNEL", "chrome")
+    for zoom in (2, 4):
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+            prefs = Path(profile, "Default", "Preferences")
+            prefs.parent.mkdir()
+            prefs.write_text(json.dumps({"partition": {"default_zoom_level": {"x": math.log(zoom, 1.2)}}}))
+            ctx = pw.chromium.launch_persistent_context(profile, channel=channel, no_viewport=True,
+                args=["--window-size=1280,1024"], reduced_motion="reduce")
+            p = ctx.new_page()
+            p.route("**/*", lambda route: route.abort())
+            load(p)
+            dimensions = p.evaluate("[innerWidth,innerHeight,devicePixelRatio]")
+            assert dimensions[2] == zoom and dimensions[0] <= 1280 / zoom + 1, dimensions
+            check_controls(p)
+            assert p.evaluate(fits)
+            print("PASS browser zoom", dimensions)
+            ctx.close()
+
+    b = pw.chromium.launch(channel=channel)
+    p = b.new_page(reduced_motion="reduce", has_touch=True)
+    p.set_default_timeout(4500)
+    p.route("**/*", lambda route: route.abort())
+    errors = []
+    p.on("pageerror", lambda e: errors.append(e.name))
+    for w, h in ((320, 240), (320, 256), (320, 568), (360, 800), (390, 844), (768, 1024)):
+        p.set_viewport_size({"width": w, "height": h})
+        load(p)
+        check_controls(p)
+        assert p.locator("#filter-modal").evaluate("e=>e.inert")
+        p.locator("#open-filter-modal").click()
+        p.keyboard.press("Shift+Tab")
+        assert p.evaluate("document.activeElement.id==='last' && document.getElementById('outside').closest('[inert]')")
+        p.keyboard.press("Tab")
+        assert p.evaluate("document.activeElement.id==='close-filter-modal'")
+        p.keyboard.press("Escape")
+        assert p.evaluate("document.activeElement.id==='open-filter-modal' && !document.getElementById('outside').closest('[inert]')")
+        p.add_style_tag(content="*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-block-end:2em!important}")
+        assert p.evaluate(fits), (w, h)
+        load(p)
+        p.evaluate(scale)
+        p.wait_for_timeout(150)
+        assert p.evaluate(fits), (w, h)
+        if w == 320 and h == 568:
+            rejected(p, ".mobile-bottom-nav{height:45px}", lambda: p.evaluate(fits))
+        print("PASS reflow, dialog, text and navigation", w, h)
+
+    p.set_viewport_size({"width": 320, "height": 568})
+    load(p)
+    cdp = p.context.new_cdp_session(p)
+    cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"bottom": 34}})
+    p.wait_for_function("""() => {
+      const r=s=>document.querySelector(s).getBoundingClientRect();
+      return r('.mobile-bottom-nav').bottom<=525 &&
+             r('.lv-bottom-bar').bottom<=r('.mobile-bottom-nav__fab').top+1;
+    }""")
+    back = p.locator(".lv-gallery__btn")
+    assert back.evaluate(hit)
+    rejected(p, ".lv-gallery__toolbar{display:none}", lambda: back.evaluate(hit))
+    rejected(p, ".navbar-top{height:200px!important;z-index:9999}", lambda: back.evaluate(hit))
+    dots = p.locator(".banner-dot,.ai-fade-dot,.inst-fade-dot")
+    def targets():
+        return dots.evaluate_all("a=>a.length===4 && a.every(e=>e.offsetWidth>=24 && e.offsetHeight>=24)")
+    assert targets()
+    rejected(p, ".banner-dot{width:10px}", targets)
+    for selector in (".lc-uni__badge--sell", ".badge-success", ".badge-danger", ".badge-warning"):
+        assert p.locator(selector).evaluate(contrast) >= 4.5, selector
+    rejected(p, ".badge-success{color:#fff}", lambda: p.locator(".badge-success").evaluate(contrast) >= 4.5)
+    p.locator("#open-filter-modal").click()
+    p.set_viewport_size({"width": 1024, "height": 768})
+    p.wait_for_function("!document.querySelector('#filter-modal').inert && !document.getElementById('outside').closest('[inert]') && !document.body.style.overflow")
+    assert not errors, errors
+    p.set_content(source("offline.html").replace("</head>", "<style>"+styles+"</style></head>"))
+    assert p.locator(".offline__btn").evaluate(contrast) >= 4.5
+    b.close()
+    print("PASS safe area, responsive reset, contrast and five negative controls")

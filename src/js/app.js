@@ -2228,8 +2228,14 @@ function initPwaFloatingLayout() {
     // The central action protrudes above the nav and is itself a hit target.
     const top = navRect && fab?.getClientRects().length
       ? Math.min(navRect.top, fab.getBoundingClientRect().top) : navRect?.top;
-    const navHeight = !keyboardOpen && navRect ? Math.ceil(window.innerHeight - top) : 0;
-    const actionHeight = actions ? Math.ceil(actions.getBoundingClientRect().height) : 0;
+    // Base pressure on intrinsic sizes so entering document flow cannot oscillate.
+    const short = !!navRect && (window.innerHeight <= 360 ||
+      window.innerHeight - navRect.height - (actions?.offsetHeight || 0) - inset.offsetHeight < 280);
+    const changed = short !== root.classList.contains('pwa-short');
+    root.classList.toggle('pwa-short', short);
+    if (changed) schedule();
+    const navHeight = !short && !keyboardOpen && navRect ? Math.max(0, Math.ceil(window.innerHeight - top)) : 0;
+    const actionHeight = actions && !short ? Math.ceil(actions.getBoundingClientRect().height) : 0;
     setVar('--pwa-action-height', actionHeight + 'px');
     const prompt = keyboardOpen || chatOpen ? null : install || (notify && !notify.hidden ? notify : null);
     if (resizeObserver && observedPrompt !== prompt) {
@@ -2254,6 +2260,14 @@ function initPwaFloatingLayout() {
     requestAnimationFrame(() => { queued = false; update(); });
   }
 
+  // A change in the bottom inset moves a fixed bar without resizing it.
+  const inset = document.createElement('span');
+  if (nav && resizeObserver) {
+    inset.className = 'pwa-inset-probe';
+    inset.setAttribute('aria-hidden', 'true');
+    document.body.append(inset);
+    resizeObserver.observe(inset);
+  }
   for (const element of [nav, fab, actions]) {
     if (element) resizeObserver?.observe(element);
   }
@@ -2825,25 +2839,68 @@ function initFilterModal() {
 
   if (!openBtn || !closeBtn || !modal || !overlay) return;
 
+  const compact = window.matchMedia('(max-width: 991px)');
+  const background = [];
+  let previousOverflow;
+  openBtn.setAttribute('aria-controls', modal.id);
+  openBtn.setAttribute('aria-haspopup', 'dialog');
+
   function openModal() {
+    if (!compact.matches || modal.classList.contains('open')) return;
+    previousOverflow = document.body.style.overflow;
+    modal.inert = false;
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    openBtn.setAttribute('aria-expanded', 'true');
     modal.classList.add('open');
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
-    closeBtn.focus();
+    for (let node = modal; node && node !== document.body; node = node.parentElement) {
+      for (const sibling of node.parentElement.children) {
+        if (sibling === node || sibling.contains(overlay) || sibling.inert ||
+            sibling.matches('script, style, link')) continue;
+        sibling.inert = true;
+        background.push(sibling);
+      }
+    }
+    modal.scrollTop = 0;
+    closeBtn.focus({preventScroll: true});
   }
 
   function closeModal() {
-    modal.classList.remove('open');
-    overlay.classList.remove('open');
-    document.body.style.overflow = '';
-    if (modal.contains(document.activeElement)) openBtn.focus();
+    if (modal.classList.contains('open')) {
+      for (const sibling of background.splice(0)) sibling.inert = false;
+      modal.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = previousOverflow;
+      modal.removeAttribute('role');
+      modal.removeAttribute('aria-modal');
+      if (compact.matches) openBtn.focus();
+    }
+    if (compact.matches && modal.contains(document.activeElement)) openBtn.focus();
+    modal.inert = compact.matches;
+    openBtn.setAttribute('aria-expanded', 'false');
   }
 
+  compact.addEventListener('change', closeModal);
+  closeModal();
   openBtn.addEventListener('click', openModal);
   closeBtn.addEventListener('click', closeModal);
   overlay.addEventListener('click', closeModal);
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  modal.addEventListener('keydown', (event) => {
+    if (!modal.classList.contains('open') || event.defaultPrevented) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+    }
+    if (event.key !== 'Tab') return;
+    const items = [...modal.querySelectorAll('button, a[href], input, select, textarea, [tabindex]')]
+      .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') &&
+        el.getClientRects().length && getComputedStyle(el).visibility === 'visible');
+    if (document.activeElement === (event.shiftKey ? items[0] : items.at(-1))) {
+      event.preventDefault();
+      (event.shiftKey ? items.at(-1) : items[0]).focus();
+    }
   });
 }
 
