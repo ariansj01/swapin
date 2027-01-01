@@ -84,12 +84,12 @@ render_navbar($user);
 .inst-fade-nav__btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
 
 
-.inst-fee-table { display: none; width: 100%; border-collapse: collapse; font-size: .95rem; }
+.inst-fee-table { overflow-wrap: anywhere; display: none; width: 100%; border-collapse: collapse; font-size: .95rem; }
 .inst-fee-table td { padding: 11px 4px; }
 .inst-fee-table tr + tr td { border-top: 1px solid var(--border); }
 .inst-fee-table__cell { text-align: right; font-weight: 600; color: var(--text); }
 .inst-fee-table__cell i { margin-inline-end: 8px; font-size: 1.05rem; }
-.inst-fee-table__pct { text-align: left; font-weight: 800; font-size: 1.1rem; }
+.inst-fee-table__pct { white-space: nowrap; text-align: left; font-weight: 800; font-size: 1.1rem; }
 
 @media (max-width: 767px) {
   /* بخش «مبادله قسطی چیست؟» — چیدمان عمودی کامل */
@@ -125,6 +125,7 @@ render_navbar($user);
   /* هزینه‌ها — جدول فشرده */
   .inst-fee-grid { display: none !important; }
   .inst-fee-table { display: table !important; }
+  .card-body:has(.inst-fee-table) { --fee-padding: var(--sp-4); }
 }
 </style>
 <div class="installment-swap-hero-image" style="width: 100%; text-align: center; margin-bottom: var(--sp-6);">
@@ -322,7 +323,7 @@ render_navbar($user);
 
     <!-- Commission Info -->
     <div class="card mb-6" style="border-left:4px solid var(--accent-dark)">
-      <div class="card-body" style="padding:var(--sp-10)">
+      <div class="card-body" style="padding:var(--fee-padding, var(--sp-10))">
         <h2 style="font-size:1.375rem;margin-bottom:var(--sp-4)">
           <i class="bi bi-cash-stack" style="color:var(--accent-dark)"></i> هزینه مبادله قسطی در سواَپین
         </h2>

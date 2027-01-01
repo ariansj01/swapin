@@ -222,6 +222,7 @@ with sync_playwright() as pw:
           <button class="btn btn-outline" id="open-filter-modal">فیلترها</button>
           <button class="btn btn-outline" id="toggle-listings-map">نمایش روی نقشه</button>
         </div>
+        <nav class="pagination"><a href="#2" class="page-link">۲</a></nav>
         <div class="lv-price-badge-row"><div class="lv-price-col">
           <span class="lv-price">۱۲۵٬۰۰۰٬۰۰۰٬۰۰۰ تومان</span></div></div>
       </div></main>""")
@@ -233,8 +234,24 @@ with sync_playwright() as pw:
     assert p.evaluate(bounds)
     p.evaluate(scale)
     assert p.evaluate(bounds)
+    assert p.locator(".page-link").evaluate("e=>e.scrollHeight<=e.clientHeight+1 && e.offsetHeight>=44")
     rejected(p, ".home-main-content{min-width:126%!important}", lambda: p.evaluate(bounds))
     rejected(p, ".lv-price{white-space:nowrap}", lambda: p.evaluate(bounds))
+    fees = source("installment-swap.php")
+    fee_css = fees.split("<style>", 1)[1].split("</style>", 1)[0]
+    assert "padding:var(--fee-padding, var(--sp-10))" in fees
+    p.set_content('<html dir=rtl><style>' + styles + fee_css + '</style>' + """
+       <div class="container-md"><section class="card">
+       <div class="card-body" style="padding:var(--fee-padding, var(--sp-10))">
+       <table class="inst-fee-table"><tbody><tr>
+       <td class="inst-fee-table__cell">وسایل نقلیه (خودرو، موتورسیکلت)</td>
+       <td class="inst-fee-table__pct">۱٫۲۵٪</td>
+       </tr></tbody></table></div></section></div></html>""")
+    p.evaluate(scale)
+    assert p.locator(".inst-fee-table__pct").evaluate("""e=>{
+       const b=e.getBoundingClientRect(), c=e.closest('.card').getBoundingClientRect();
+       return b.width>0 && b.left>=c.left && b.right<=c.right && getComputedStyle(e).whiteSpace==='nowrap'
+    }""")
     p.set_content(source("offline.html").replace("</head>", "<style>"+styles+"</style></head>"))
     assert p.locator(".offline__btn").evaluate(contrast) >= 4.5
     b.close()
