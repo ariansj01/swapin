@@ -57,8 +57,11 @@ with sync_playwright() as pw:
         assert metrics['iconBg'] == 'rgb(255, 255, 255)', metrics
         assert metrics['icon']['width'] >= 48, metrics
         assert metrics['cardCount'] == 4, metrics
-        assert metrics['card']['width'] >= (180 if width <= 768 else 120), metrics
-        assert metrics['trackOverflow'] == (width <= 768), metrics
+        assert metrics['card']['width'] >= 115, metrics
+        assert not metrics['trackOverflow'] and metrics['trackDisplay']=='grid', metrics
+        boxes=page.locator('.step-card--compact').evaluate_all('els=>els.map(e=>e.getBoundingClientRect().toJSON())')
+        assert boxes[0]['x']>boxes[1]['x'] and boxes[0]['top']==boxes[1]['top']
+        assert (boxes[2]['top']>boxes[0]['top']) == (width<=768)
         assert metrics['iconColor'] != 'rgb(255, 255, 255)', metrics
         assert metrics['scrollWidth'] <= metrics['clientWidth'] + 1, metrics
         if width in (390, 1440):

@@ -1,5 +1,36 @@
 /* ── Listing View Mobile — gallery, sheet modal, offer form ─────────────── */
 
+function manageListingDialog(panel, dismiss) {
+  if (!panel) return;
+  let returnTo;
+  const controls = () => [...panel.querySelectorAll('button:not(:disabled), a[href], input:not(:disabled), textarea, select')]
+    .filter(el => el.getClientRects().length > 0 && el.tabIndex >= 0);
+  function check() {
+    if (panel.classList.contains('is-open')) {
+      returnTo = document.activeElement;
+      controls()[0]?.focus({preventScroll:true});
+    } else {
+      returnTo?.focus({preventScroll:true});
+      returnTo = null;
+    }
+  }
+  new MutationObserver(check).observe(panel, {attributes:true, attributeFilter:['class']});
+  if (panel.classList.contains('is-open')) check();
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopPropagation();
+      dismiss();
+    }
+    if (e.key !== 'Tab') return;
+    const items = controls();
+    if (document.activeElement === (e.shiftKey ? items[0] : items.at(-1))) {
+      e.preventDefault();
+      (e.shiftKey ? items.at(-1) : items[0])?.focus();
+    }
+  });
+}
+
 function initListingViewMobile() {
   const root = document.querySelector('.lv-mobile');
   if (root) {
@@ -69,27 +100,60 @@ function initLvGallery(root) {
   gallery.addEventListener('touchstart', onTouchStart, { passive: true });
   gallery.addEventListener('touchmove', onTouchMove, { passive: true });
   gallery.addEventListener('touchend', onTouchEnd);
+  gallery.addEventListener('touchcancel', () => {
+    dragging = false;
+    track.style.transition = '';
+    setIndex(index);
+  });
+  gallery.tabIndex = 0;
+  gallery.setAttribute('aria-label', 'تصاویر آگهی');
+  counter?.setAttribute('aria-live', 'polite');
+  gallery.addEventListener('keydown', e => {
+    if (e.target !== gallery || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    setIndex(index + (e.key === 'ArrowLeft' ? 1 : -1));
+  });
 
   updateCounter();
 }
 
+let lvExpanded = false;
 function initLvReadMore(root) {
   const desc = root.querySelector('.lv-desc, .lv-description');
-  const btn  = root.querySelector('.lv-read-more');
+  const btn = root.querySelector('.lv-read-more');
   if (!desc || !btn) return;
-
-  if (desc.scrollHeight <= desc.offsetHeight + 4) {
-    btn.style.display = 'none';
-    desc.classList.remove('is-collapsed');
-    return;
+  const label = btn.querySelector('span');
+  let needsToggle = false;
+  function render() {
+    desc.classList.toggle('is-collapsed', needsToggle && !lvExpanded);
+    btn.hidden = !needsToggle;
+    btn.setAttribute('aria-expanded', String(lvExpanded && needsToggle));
+    (label || btn).textContent = lvExpanded ? 'نمایش کمتر' : 'مشاهده کامل توضیحات';
   }
-
+  function measure() {
+    if (!desc.clientWidth) return;
+    // Measure the actual preview after layout, excluding blank paragraph gaps.
+    desc.classList.add('is-collapsed');
+    needsToggle = desc.scrollHeight > desc.clientHeight + 1;
+    render();
+  }
   btn.addEventListener('click', () => {
-    const collapsed = desc.classList.toggle('is-collapsed');
-    btn.innerHTML = collapsed
-      ? 'مشاهده بیشتر <i class="bi bi-chevron-down"></i>'
-      : 'بستن <i class="bi bi-chevron-up"></i>';
+    const before = btn.getBoundingClientRect().top;
+    lvExpanded = !lvExpanded;
+    render();
+    // Keep the control under the finger when a long explanation folds away.
+    if (!lvExpanded && btn.getBoundingClientRect().top < before - 1) {
+      window.scrollBy({top: btn.getBoundingClientRect().top - before, behavior: 'instant'});
+    }
   });
+  let lastWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === lastWidth) return;
+    lastWidth = entry.contentRect.width;
+    measure();
+  }).observe(desc);
+  document.fonts.ready.then(measure);
+  measure();
 }
 
 function initLvOfferSheet(root) {
@@ -101,6 +165,7 @@ function initLvOfferSheet(root) {
   const submitBtn = sheet?.querySelector('.lv-sheet__submit');
 
   if (!sheet) return;
+  manageListingDialog(sheet, closeSheet);
 
   const listingId = root.dataset.listingId || '';
   const storageKey = `lv_offer_${listingId}`;
@@ -338,19 +403,22 @@ function toPersianNum(n) {
 const TRADE_NOTE_KEY = 'swapin_trade_note_ack';
 let tradeNoteCallback = null;
 
+let acknowledgedForPage = false;
 function tradeNoteAcknowledged() {
-  try { return localStorage.getItem(TRADE_NOTE_KEY) === '1'; } catch (_) { return true; }
+  if (acknowledgedForPage) return true;
+  try { return localStorage.getItem(TRADE_NOTE_KEY) === '1'; } catch (_) { return false; }
 }
 
 function openTradeNote(onAck) {
   const modal = document.getElementById('trade-note');
-  if (!modal) { if (typeof onAck === 'function') onAck(); return; }
+  if (!modal || modal.classList.contains('is-open')) return;
   tradeNoteCallback = typeof onAck === 'function' ? onAck : null;
   modal.classList.add('is-open');
   document.body.classList.add('lv-modal-open');
 }
 
 function closeTradeNote() {
+  tradeNoteCallback = null;
   const modal = document.getElementById('trade-note');
   if (!modal) return;
   modal.classList.remove('is-open');
@@ -361,13 +429,16 @@ function initTradeNote() {
   const modal = document.getElementById('trade-note');
   if (!modal) return;
 
-  // بستن مودال (پس‌زمینه یا دکمه «متوجه شدم»)
+  manageListingDialog(modal, closeTradeNote);
+  window.addEventListener('pagehide', closeTradeNote);
   modal.addEventListener('click', (e) => {
-    if (!e.target.closest('[data-trade-note-close]')) return;
+    if (!modal.classList.contains('is-open')) return;
+    if (e.target.closest('[data-trade-note-close]')) return closeTradeNote();
+    if (!e.target.closest('[data-trade-note-confirm]')) return;
     const cb = tradeNoteCallback;
-    tradeNoteCallback = null;
     closeTradeNote();
     if (cb) {
+      acknowledgedForPage = true;
       try { localStorage.setItem(TRADE_NOTE_KEY, '1'); } catch (_) {}
       cb();
     }
@@ -423,6 +494,7 @@ function initRiskNote() {
   const modal = document.getElementById('risk-note');
   if (!modal) return;
 
+  manageListingDialog(modal, closeRiskNote);
   document.querySelectorAll('[data-risk-open]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();

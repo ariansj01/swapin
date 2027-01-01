@@ -305,6 +305,9 @@ body.sw-story-open { overflow: hidden; }
     el.addEventListener('click', close);
   });
 
+  root.querySelector('[data-story-next]')?.addEventListener('click', next);
+  root.querySelector('[data-story-prev]')?.addEventListener('click', prev);
+  stage.addEventListener('touchcancel', function () { touchStart = null; });
   stage.addEventListener('touchstart', function (event) {
     if (event.touches.length !== 1) return;
     touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };

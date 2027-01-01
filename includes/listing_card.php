@@ -14,6 +14,7 @@ if ($listingMode === '') {
     $listingMode = 'swap';
 }
 $dealType = trim((string)($l['deal_type'] ?? $listingMode));
+if ($listingMode === 'sell') $dealType = 'sell';
 if ($dealType === '') {
     $dealType = 'swap';
 }
@@ -29,18 +30,18 @@ $currentUser = $currentUser ?? auth_user();
 // متن «مبادله با ...»
 $wantText = $l['want_in_return'] ?? '';
 if (!empty($l['want_cat_name'])) {
-    $wantText = $l['want_cat_name'] . (!empty($l['want_in_return']) ? ' (' . $l['want_in_return'] . ')' : '');
+    $wantText = $l['want_cat_name'];
 }
 
 // مبلغ نمایشی (قیمت فروش یا ارزش تخمینی)
 $cardPrice = 0.0;
-if (!empty($l['sell_price']) && (float)$l['sell_price'] > 0) {
+if ($listingMode !== 'swap' && !empty($l['sell_price']) && (float)$l['sell_price'] > 0) {
     $cardPrice = (float)$l['sell_price'];
 } elseif (!empty($l['estimated_value']) && (float)$l['estimated_value'] > 0) {
     $cardPrice = (float)$l['estimated_value'];
 }
 ?>
-<article class="listing-card lc-uni <?= h($promotionClass) ?>" style="cursor: pointer;" data-navigate="<?= $cardHref ?>" data-listing-id="<?= (int)$l['id'] ?>" data-category-id="<?= (int)($l['category_id'] ?? 0) ?>"<?= !empty($l['recommendation_log_id']) ? ' data-recommendation-log-id="' . (int)$l['recommendation_log_id'] . '"' : '' ?>>
+<article class="listing-card lc-uni <?= h($promotionClass) ?>" style="cursor: pointer;" data-navigate="<?= h($cardHref) ?>" data-listing-id="<?= (int)$l['id'] ?>" data-category-id="<?= (int)($l['category_id'] ?? 0) ?>"<?= !empty($l['recommendation_log_id']) ? ' data-recommendation-log-id="' . (int)$l['recommendation_log_id'] . '"' : '' ?>>
 
   <!-- ========== IMAGE (LEFT) ========== -->
   <div class="lc-uni__media">
@@ -90,18 +91,18 @@ if (!empty($l['sell_price']) && (float)$l['sell_price'] > 0) {
       <?php endif; ?>
     </div>
 
-    <!-- Title -->
-    <h3 class="lc-uni__title"><?= h($l['title']) ?></h3>
+    <h3 class="lc-uni__title"><a href="<?= h($cardHref) ?>"><?= h($l['title']) ?></a></h3>
 
-    <!-- Price OR Swap row -->
-    <?php if ($wantText !== ''): ?>
+
+    <?php if ($dealType !== 'sell' && trim($wantText) !== ''): ?>
     <div class="lc-uni__info lc-uni__info--want">
       <i class="bi bi-arrow-left-right"></i>
       <span>مبادله با <?= h($wantText) ?></span>
     </div>
-    <?php elseif ($cardPrice > 0): ?>
+    <?php endif; ?>
+    <?php if ($cardPrice > 0): ?>
     <div class="lc-uni__info lc-uni__info--price">
-      <span class="lc-uni__price-label">قیمت:</span>
+      <span class="lc-uni__price-label"><?= $listingMode !== 'swap' && (float)($l['sell_price'] ?? 0) > 0 ? 'قیمت' : 'ارزش تخمینی' ?></span>
       <span class="lc-uni__price-amount"><?= fmt_credit($cardPrice) ?></span>
     </div>
     <?php endif; ?>

@@ -5,27 +5,28 @@
    CARD ROOT
    ========================================================= */
 .listing-card.lc-uni {
-  display: flex !important;
-  flex-direction: row-reverse !important;   /* تصویر (فرزند اول) در RTL سمت چپ */
-  align-items: center !important;
-  gap: 10px !important;
+  container-type: inline-size;
+  min-width: 0;
+  display: flex;
+  flex-direction: row-reverse;   /* تصویر (فرزند اول) در RTL سمت چپ */
+  align-items: center;
+  gap: 10px;
   width: 100%;
-  padding: 10px !important;
-  background: #ffffff !important;
-  border: 1px solid #e8edf3 !important;
-  border-radius: 14px !important;
-  box-shadow: 0 2px 10px rgba(7, 26, 51, 0.05) !important;
-  overflow: hidden !important;
+  padding: var(--sp-3);
+  background: var(--surface);
+  border: 1px solid #e8edf3;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 10px rgba(7, 26, 51, 0.05);
   text-decoration: none;
   color: inherit;
-  height: 100% !important;
-  min-height: 0 !important;
-  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease !important;
+  height: 100%;
+  min-height: 0;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 .listing-card.lc-uni:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 10px 26px -12px rgba(7, 26, 51, 0.22) !important;
-  border-color: #dbe3ec !important;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px -12px rgba(7, 26, 51, 0.22);
+  border-color: #dbe3ec;
 }
 
 /* =========================================================
@@ -33,19 +34,20 @@
    ========================================================= */
 .lc-uni__media {
   position: relative;
-  flex: 0 0 auto !important;
-  width: clamp(84px, 24vw, 104px);
-  height: clamp(84px, 24vw, 104px);
+  flex: 0 0 auto;
+  width: 32%;
+  max-width: 124px;
+  aspect-ratio: 1;
   border-radius: 12px;
   overflow: hidden;
   background: #f1f5f9;
 }
 .lc-uni__img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center center !important;
-  display: block !important;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
 }
 .lc-uni__placeholder {
   width: 100%;
@@ -61,31 +63,32 @@
    CONTENT
    ========================================================= */
 .lc-uni__body {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 6px !important;
-  text-align: right !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
 }
 
 /* ---------- Badges ---------- */
 .lc-uni__badges {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 6px !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .lc-uni__badge {
-  display: inline-flex !important;
-  align-items: center !important;
+  display: inline-flex;
+  align-items: center;
   gap: 4px;
   padding: 4px 9px;
   border-radius: 999px;
-  font-size: 0.68rem;
+  font-size: .75rem;
   font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   text-decoration: none;
   border: 1px solid transparent;
 }
@@ -147,40 +150,44 @@
 
 /* ---------- Title ---------- */
 .lc-uni__title {
-  margin: 0 !important;
-  font-size: 0.95rem;
+  margin: 0;
+  font-size: var(--type-card);
   font-weight: 800;
   color: #071A33;
   line-height: 1.5;
   text-align: right;
-  display: -webkit-box !important;
+  display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  overflow: hidden !important;
-  word-break: break-word;
+  overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Price / Swap row ---------- */
 .lc-uni__info {
-  display: flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  min-width: 0 !important;
-  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: .875rem;
 }
-.lc-uni__info--price { gap: 5px !important; }
+.lc-uni__info--price { flex-wrap: wrap; gap: 0 var(--sp-2); }
 .lc-uni__price-label {
   color: #6B7280;
   font-weight: 600;
 }
 .lc-uni__price-amount {
-  color: #F59E0B;
-  font-weight: 900;
+  color: var(--price-ink);
+  font-size: var(--type-price);
+  line-height: var(--leading-fa);
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+  font-weight: 800;
 }
 .lc-uni__info--want {
   color: #334155;
   font-weight: 700;
-  align-items: flex-start !important;
+  align-items: flex-start;
 }
 .lc-uni__info--want i {
   color: #F59E0B;
@@ -189,6 +196,7 @@
   margin-top: 2px;
 }
 .lc-uni__info--want span {
+  overflow-wrap: anywhere;
   min-width: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -200,16 +208,18 @@
 
 /* ---------- Meta ---------- */
 .lc-uni__meta {
-  margin-top: auto !important;
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 6px 16px !important;
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
   color: #6B7280;
-  font-size: 0.78rem;
+  font-size: var(--type-meta);
   font-weight: 600;
 }
 .lc-uni__meta span {
+  overflow-wrap: anywhere;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -222,15 +232,18 @@
 /* =========================================================
    RESPONSIVE TWEAKS
    ========================================================= */
-@media (max-width: 400px) {
-  .listing-card.lc-uni { padding: 8px !important; gap: 8px !important; }
-  .lc-uni__media {
-    width: clamp(72px, 22vw, 88px);
-    height: clamp(72px, 22vw, 88px);
-  }
-  .lc-uni__title { font-size: 0.88rem; }
-  .lc-uni__price-amount { font-size: 0.88rem; }
-  .lc-uni__meta { font-size: 0.72rem; gap: 5px 12px !important; }
+/* Use available column width, including related and storefront grids. */
+.lc-uni__title a { color: inherit; text-decoration: none; }
+.lc-uni:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.lc-uni:has(.lc-uni__badge--promo) { border-color: #eac162; }
+.lc-uni:has(.listing-promo-badge--vip) { border-color: #b8a4ec; }
+@container (max-width: 245px) {
+  .lc-uni__media { width: 30%; }
+  .lc-uni__meta { gap: 2px 8px; }
+  .lc-uni__badge { padding-inline: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listing-card.lc-uni:hover { transform: none; }
 }
 
 /* =========================================================
@@ -260,8 +273,8 @@
   box-shadow: 0 1px 4px rgba(7, 26, 51, 0.18);
 }
 .lc-badge-q i {
-  font-size: 8px !important;
-  color: #071A33 !important;
+  font-size: 8px;
+  color: #071A33;
   line-height: 1;
 }
 .lc-badge-tip {

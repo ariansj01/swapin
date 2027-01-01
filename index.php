@@ -451,7 +451,7 @@ render_navbar($user);
 
       <!-- 4 Steps Cards — چطور معامله کنیم (عرض کامل) -->
     <section class="home-steps home-steps--compact mb-8" id="home-steps" aria-label="چطور معامله کنیم">
-      <div class="steps-grid steps-grid--compact" tabindex="0" aria-label="مراحل معامله در سواپین">
+      <div class="steps-grid steps-grid--compact" aria-label="مراحل معامله در سواپین">
         <?php
         $steps = [
           ['۱', 'ثبت آگهی', 'عکس بگیرید و ثبت کنید.', 'bi-camera'],
@@ -644,10 +644,10 @@ render_navbar($user);
           </div>
           <div class="listings-rows-container">
             <div class="listings-row-wrapper">
-              <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="featured-listings-row" aria-label="آگهی بعدی">
+              <button type="button" class="listings-slider-arrow listings-slider-arrow--prev" data-target="featured-listings-row" aria-label="آگهی قبلی">
                 <i class="bi bi-chevron-right"></i>
               </button>
-              <div class="listings-scroll-row" id="featured-listings-row">
+              <div class="listings-scroll-row" id="featured-listings-row" tabindex="0" role="group" aria-label="پیمایش آگهی‌های ویژه">
                 <?php foreach (array_slice($premiumListings, 0, 40) as $l): ?>
                 <div class="listings-scroll-card">
                   <?php
@@ -658,7 +658,7 @@ render_navbar($user);
                 </div>
                 <?php endforeach; ?>
               </div>
-              <button type="button" class="listings-slider-arrow listings-slider-arrow--prev" data-target="featured-listings-row" aria-label="آگهی قبلی">
+              <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="featured-listings-row" aria-label="آگهی بعدی">
                 <i class="bi bi-chevron-left"></i>
               </button>
             </div>
@@ -782,10 +782,10 @@ render_navbar($user);
           </div>
           <div class="listings-rows-container">
             <div class="listings-row-wrapper listings-row-wrapper-shop">
-              <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="home-stores-row" aria-label="فروشگاه بعدی">
+              <button type="button" class="listings-slider-arrow listings-slider-arrow--prev" data-target="home-stores-row" aria-label="فروشگاه قبلی">
                 <i class="bi bi-chevron-right"></i>
               </button>
-              <div class="listings-scroll-row listings-scroll-row-shop" id="home-stores-row">
+              <div class="listings-scroll-row listings-scroll-row-shop" id="home-stores-row" tabindex="0" role="group" aria-label="پیمایش فروشگاه‌ها">
                 <?php foreach ($featuredStores as $store):
                   $name = $store['store_name'] ?: $store['name'];
                   $slug = $store['store_slug'];
@@ -847,7 +847,7 @@ render_navbar($user);
                 </div>
                 <?php endforeach; ?>
               </div>
-              <button type="button" class="listings-slider-arrow listings-slider-arrow--prev" data-target="home-stores-row" aria-label="فروشگاه قبلی">
+              <button type="button" class="listings-slider-arrow listings-slider-arrow--next" data-target="home-stores-row" aria-label="فروشگاه بعدی">
                 <i class="bi bi-chevron-left"></i>
               </button>
             </div>

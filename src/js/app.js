@@ -1032,7 +1032,7 @@ function initSmoothAnchors() {
 
   document.querySelectorAll('a[href*="#"]').forEach(link => {
     const hash = resolveSamePageHash(link.getAttribute('href') || '');
-    if (!hash) return;
+    if (!hash || link.closest('#mobile-drawer')) return;
     link.addEventListener('click', e => {
       const target = document.querySelector(hash);
       if (target) {
@@ -1497,42 +1497,108 @@ function initMobileNav() {
   const closeBtn  = document.getElementById('nav-hamburger-close');
   const drawer    = document.getElementById('mobile-drawer');
   const overlay   = document.getElementById('mobile-nav-overlay');
-  if (!hamburger || !drawer || !overlay) return;
-
+  if (!hamburger || !closeBtn || !drawer || !overlay || drawer.dataset.bound) return;
+  drawer.dataset.bound = '1';
+  const desktop = matchMedia('(min-width: 992px)');
+  const root = document.documentElement;
+  const background = new Set();
+  let open = false;
+  let returning = false;
+  let pendingLink = '';
   hamburger.setAttribute('aria-controls', drawer.id);
   hamburger.setAttribute('aria-expanded', 'false');
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
+  drawer.setAttribute('aria-label', 'منو');
   drawer.inert = true;
-  let previousOverflow = '';
-  const open  = () => {
-    if (!drawer.inert) return;
-    previousOverflow = document.body.style.overflow;
+
+  function show(fromHistory = false) {
+    if (open || desktop.matches || document.querySelector('dialog[open],.modal.show,.lv-sheet.is-open,.filter-modal-overlay.open,.modal-overlay.show,.trade-note.is-open')) return;
+    if (!returning && !fromHistory) {
+      history.pushState({ ...history.state, swaapinDrawer: true }, '');
+    }
+    open = true;
+    for (const child of drawer.parentElement.children) {
+      if (child === drawer || child === overlay || child.inert || child.matches('script,style,link')) continue;
+      child.inert = true;
+      background.add(child);
+    }
     drawer.inert = false;
     hamburger.setAttribute('aria-expanded', 'true');
+    // Cancel an in-flight smooth scroll before locking the document.
+    window.scrollTo({top:window.scrollY, behavior:'instant'});
+    root.classList.add('drawer-open');
     drawer.classList.add('is-open');
-    closeBtn?.focus({preventScroll:true});
     overlay.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  };
-  const close = () => {
-    if (drawer.inert) return;
+    drawer.querySelector('nav').scrollTop = 0;
+    closeBtn.focus({preventScroll:true});
+  }
+  function hide() {
+    if (!open) return;
+    open = false;
     drawer.classList.remove('is-open');
     overlay.classList.remove('is-open');
-    document.body.style.overflow = previousOverflow;
-    hamburger.setAttribute('aria-expanded', 'false');
+    root.classList.remove('drawer-open');
+    background.forEach(node => { node.inert = false; });
+    background.clear();
     drawer.inert = true;
+    hamburger.setAttribute('aria-expanded', 'false');
     hamburger.focus({preventScroll:true});
-  };
-
+  }
+  function dismiss() {
+    if (!open) return;
+    hide();
+    if (!returning && history.state?.swaapinDrawer) {
+      returning = true;
+      history.back();
+    }
+  }
+  window.addEventListener('popstate', () => {
+    if (!returning) {
+      if (history.state?.swaapinDrawer) show(true);
+      else hide();
+      return;
+    }
+    returning = false;
+    if (pendingLink) {
+      const url = pendingLink;
+      pendingLink = '';
+      location.assign(url);
+    } else if (open) {
+      // A second tap can open the menu before the preceding back() completes.
+      history.pushState({ ...history.state, swaapinDrawer: true }, '');
+    }
+  });
+  window.addEventListener('pagehide', () => { hide(); returning = false; pendingLink = ''; });
+  window.addEventListener('pageshow', () => { if (history.state?.swaapinDrawer) show(true); });
   document.addEventListener('keydown', e => {
-    if (!drawer.inert && e.key === 'Escape') close();
+    if (!open || document.querySelector('dialog[open]')) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      dismiss();
+    } else if (e.key === 'Tab') {
+      const items = [...drawer.querySelectorAll('button:enabled,a[href]')].filter(el => el.getClientRects().length);
+      if (document.activeElement === (e.shiftKey ? items[0] : items.at(-1))) {
+        e.preventDefault();
+        (e.shiftKey ? items.at(-1) : items[0]).focus();
+      }
+    }
   });
-  window.matchMedia('(min-width: 992px)').addEventListener('change', e => {
-    if (e.matches) close();
+  desktop.addEventListener('change', e => { if (e.matches) dismiss(); });
+  hamburger.addEventListener('click', () => show());
+  closeBtn.addEventListener('click', dismiss);
+  overlay.addEventListener('click', dismiss);
+  drawer.addEventListener('click', e => {
+    const link = e.target.closest('a[href]');
+    if (!link || !open || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey ||
+        e.altKey || link.target || link.hasAttribute('download')) return;
+    // Remove only our history entry before following the actual menu link.
+    if (returning || history.state?.swaapinDrawer) {
+      e.preventDefault();
+      pendingLink = link.href;
+    }
+    dismiss();
   });
-  hamburger.addEventListener('click', open);
-  if (closeBtn) closeBtn.addEventListener('click', close);
-  overlay.addEventListener('click', close);
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
 
 }
 
@@ -2130,6 +2196,8 @@ function initAiMatch() {
 function initPwaFloatingLayout() {
   const root = document.documentElement;
   const nav = document.querySelector('.mobile-bottom-nav');
+  const fab = nav?.querySelector('.mobile-bottom-nav__fab');
+  const actions = document.querySelector('.lv-mobile .lv-bottom-bar');
   const chat = document.getElementById('support-chat');
   let observedPrompt = null;
   let queued = false;
@@ -2157,7 +2225,12 @@ function initPwaFloatingLayout() {
     const chatOpen = !!(chat && !chat.hidden);
     const navRect = nav && getComputedStyle(nav).display !== 'none' ? nav.getBoundingClientRect() : null;
     // فاصلهٔ کف ویوپورت تا بالای نوار (شامل شکاف شناور پایین) تا محتوا/دکمه‌های شناور زیر نوار نروند.
-    const navHeight = !keyboardOpen && navRect ? Math.ceil(window.innerHeight - navRect.top) : 0;
+    // The central action protrudes above the nav and is itself a hit target.
+    const top = navRect && fab?.getClientRects().length
+      ? Math.min(navRect.top, fab.getBoundingClientRect().top) : navRect?.top;
+    const navHeight = !keyboardOpen && navRect ? Math.ceil(window.innerHeight - top) : 0;
+    const actionHeight = actions ? Math.ceil(actions.getBoundingClientRect().height) : 0;
+    setVar('--pwa-action-height', actionHeight + 'px');
     const prompt = keyboardOpen || chatOpen ? null : install || (notify && !notify.hidden ? notify : null);
     if (resizeObserver && observedPrompt !== prompt) {
       if (observedPrompt) resizeObserver.unobserve(observedPrompt);
@@ -2181,15 +2254,17 @@ function initPwaFloatingLayout() {
     requestAnimationFrame(() => { queued = false; update(); });
   }
 
-  if (nav && resizeObserver) resizeObserver.observe(nav);
+  for (const element of [nav, fab, actions]) {
+    if (element) resizeObserver?.observe(element);
+  }
   const observer = new MutationObserver((records) => {
-    if (records.some((record) => record.type === 'attributes' ||
+    if (records.some((record) => (record.type === 'attributes' &&
+      (record.target === chat || record.target.matches('.pwa-install-banner, .pwa-notify-hint'))) ||
       Array.from(record.addedNodes).concat(Array.from(record.removedNodes))
       .some((node) => node.nodeType === 1 && (node.matches?.('.pwa-install-banner, .pwa-notify-hint') ||
         node.querySelector?.('.pwa-install-banner, .pwa-notify-hint'))))) schedule();
   });
-  observer.observe(document.body, { childList: true, subtree: true });
-  if (chat) observer.observe(chat, { attributes: true, attributeFilter: ['hidden'] });
+  observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   window.addEventListener('resize', schedule);
   window.visualViewport?.addEventListener('resize', schedule);
   window.visualViewport?.addEventListener('scroll', schedule);
@@ -2517,108 +2592,99 @@ function initStepsReveal() {
 }
 
 function initListingsSliderArrows() {
-  const arrows = document.querySelectorAll('.listings-slider-arrow');
-  if (!arrows.length) return;
-
-  arrows.forEach((arrow) => {
-    arrow.addEventListener('click', () => {
-      const targetId = arrow.getAttribute('data-target');
-      const row = targetId ? document.getElementById(targetId) : null;
-      if (!row) return;
-
-      const firstCard = row.querySelector('.listings-scroll-card') || row.querySelector('.home-stores-card');
-      const scrollStep = firstCard
-        ? firstCard.getBoundingClientRect().width + 20
-        : Math.max(row.clientWidth * 0.75, 280);
-      const direction = arrow.classList.contains('listings-slider-arrow--prev') ? -1 : 1;
-
-      row.scrollBy({
-        left: direction * scrollStep,
-        behavior: 'smooth',
-      });
-    });
-  });
-}
-
-/* اسلایدر «آگهی‌های ویژه» در موبایل: یک کارت در هر اسلاید با نقاط نشانگر وسط‌چین.
-   نقاط با موقعیت اسکرول هم‌گام می‌شوند و پخش خودکار فعال است. */
-function initFeaturedListingsDots() {
-  const section = document.querySelector('.home-listings-section--yellow');
-  const dotsWrap = section && section.querySelector('.featured-slider-dots');
-  const row = section && section.querySelector('.listings-scroll-row');
-  const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll('.featured-slider-dot')) : [];
-  if (!section || !dotsWrap || !row || !dots.length) return;
-
-  const mq = window.matchMedia('(max-width: 768px)');
-  const cards = () => Array.from(row.querySelectorAll('.listings-scroll-card'));
-  let timer = null;
-  let current = 0;
-  let raf = null;
-
-  const setActive = (i) => {
-    current = i;
-    dots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
-  };
-
-  const syncFromScroll = () => {
-    const list = cards();
-    if (!list.length) return;
-    const rowRect = row.getBoundingClientRect();
-    const rowCenter = rowRect.left + rowRect.width / 2;
-    let best = 0;
-    let bestDist = Infinity;
-    list.forEach((card, i) => {
-      const r = card.getBoundingClientRect();
-      const dist = Math.abs((r.left + r.width / 2) - rowCenter);
-      if (dist < bestDist) { bestDist = dist; best = i; }
-    });
-    setActive(best);
-  };
-
-  const goTo = (i) => {
-    const list = cards();
-    if (!list.length) return;
-    const idx = ((i % list.length) + list.length) % list.length;
-    list[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    setActive(idx);
-  };
-
-  const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
-  const start = () => {
-    stop();
-    if (mq.matches && cards().length > 1) {
-      timer = setInterval(() => goTo(current + 1), 5000);
+  document.querySelectorAll('.listings-scroll-row[id]').forEach(row => {
+    if (row.id === 'newest-listings-row') return; // Static grid with load-more, not a carousel.
+    const controls = row.parentElement.querySelectorAll('.listings-slider-arrow');
+    if (!controls.length || row.dataset.sliderBound) return;
+    row.dataset.sliderBound = '1';
+    const rtl = getComputedStyle(row).direction === 'rtl';
+    const sign = rtl ? -1 : 1;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const buttons = new Map();
+    const dots = row.id === 'featured-listings-row'
+      ? [...(row.closest('section') || row.parentElement).querySelectorAll('[data-featured-dots] button')] : [];
+    const shift = delta => row.scrollBy({left: sign * delta, behavior: reduced.matches ? 'instant' : 'smooth'});
+    dots.forEach((dot, i) => dot.addEventListener('click', () => {
+      const card = row.children[i];
+      if (card) shift(bounds().offset(card.getBoundingClientRect()));
+    }));
+    function bounds() {
+      const rect = row.getBoundingClientRect();
+      // Compare physical edges, independent of the browser's RTL scrollLeft origin.
+      const offset = el => sign * (rtl ? el.right - rect.right : el.left - rect.left);
+      return {offset, width: rect.width};
     }
-  };
-
-  dots.forEach((dot) => {
-    dot.addEventListener('click', () => {
-      goTo(parseInt(dot.dataset.index, 10) || 0);
-      start();
+    function sync() {
+      const {offset, width} = bounds();
+      const first = row.firstElementChild?.getBoundingClientRect();
+      const last = row.lastElementChild?.getBoundingClientRect();
+      const scrollable = first && last && row.scrollWidth > row.clientWidth + 1;
+      if (first && width && dots.length && dots[0].offsetWidth) {
+        const second = row.children[1]?.getBoundingClientRect();
+        const stride = second ? Math.abs(second.right - first.right) : width;
+        const atEnd = scrollable && offset(last) + last.width <= width + 1;
+        const i = atEnd ? row.children.length - 1 : Math.round(-offset(first) / (stride || width));
+        dots.forEach((dot, n) => {
+          dot.classList.toggle('is-active', n === i);
+          dot.setAttribute('aria-current', String(n === i));
+        });
+      }
+      for (const [step, btn] of buttons) {
+        btn.disabled = !scrollable || (step < 0 ? offset(first) >= -1 : offset(last) + last.width <= width + 1);
+      }
+    }
+    function move(step) {
+      if (buttons.get(step)?.disabled) return;
+      const {offset} = bounds();
+      const edges = [...row.children].map(card => offset(card.getBoundingClientRect()));
+      const delta = step > 0 ? edges.find(x => x > 1) : edges.reverse().find(x => x < -1);
+      if (delta != null) shift(delta);
+    }
+    controls.forEach(btn => {
+      if (btn.dataset.target !== row.id) return;
+      // A cached template may still label the right chevron as 'next'.
+      const step = btn.querySelector('.bi-chevron-left') ? 1 : -1;
+      const noun = row.id === 'home-stores-row' ? 'فروشگاه' : 'آگهی';
+      btn.setAttribute('aria-label', noun + (step > 0 ? ' بعدی' : ' قبلی'));
+      buttons.set(step, btn);
+      btn.setAttribute('aria-controls', row.id);
+      btn.addEventListener('click', () => move(step));
     });
+    row.addEventListener('keydown', e => {
+      if (e.target !== row || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      move((e.key === 'ArrowLeft' ? -1 : 1) * sign);
+    });
+    row.addEventListener('scroll', sync, {passive:true});
+    const observer = new ResizeObserver(sync);
+    observer.observe(row);
+    if (row.firstElementChild) observer.observe(row.firstElementChild);
+    new MutationObserver(sync).observe(row, {childList:true});
+    sync();
+
+    // Preserve native pan and taps. Suppress only the click from a dragged pointer.
+    let start;
+    let dragged = false;
+    row.addEventListener('pointerdown', e => {
+      if (!e.isPrimary) return;
+      start = e;
+      dragged = false;
+    });
+    row.addEventListener('pointermove', e => {
+      if (start?.pointerId === e.pointerId && Math.abs(e.clientX - start.clientX) > 8) dragged = true;
+    });
+    row.addEventListener('pointercancel', () => { start = null; });
+    row.addEventListener('pointerup', () => { start = null; });
+    row.addEventListener('click', e => {
+      if (dragged && e.detail) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+      dragged = false;
+    }, true);
   });
-
-  row.addEventListener('scroll', () => {
-    if (raf) return;
-    raf = requestAnimationFrame(() => { raf = null; syncFromScroll(); });
-  }, { passive: true });
-
-  row.addEventListener('touchstart', stop, { passive: true });
-  row.addEventListener('touchend', start, { passive: true });
-  row.addEventListener('mouseenter', stop);
-  row.addEventListener('mouseleave', start);
-
-  const onMqChange = () => {
-    if (mq.matches) { start(); } else { stop(); }
-  };
-  if (mq.addEventListener) mq.addEventListener('change', onMqChange);
-  else if (mq.addListener) mq.addListener(onMqChange);
-
-  onMqChange();
 }
 
-/* واکشی دستهٔ بعدی کارت‌های «جدیدترین آگهی‌ها» از سرور (offset/limit).
-   برای اسکرول بی‌نهایت موبایل و دکمهٔ «نمایش بیشتر» دسکتاپ استفاده می‌شود. */
 async function fetchNewestListingsPage(offset, limit) {
   const params = new URLSearchParams(window.location.search);
   params.set('partial', 'newest');
@@ -3176,7 +3242,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSupportWidget();
   initStepsReveal();
   initListingsSliderArrows();
-  initFeaturedListingsDots();
   initNewestListingsInfiniteScroll();
   initNewestListingsShowMore();
   initFilterModal();

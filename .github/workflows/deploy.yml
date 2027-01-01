@@ -50,9 +50,6 @@ jobs:
           python3 tests/monitor_health_test.py
 
   visual:
-    # Temporarily disabled: re-enable by removing this `if: false` and restoring
-    # `visual` in the deploy job's `needs` below.
-    if: false
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -87,6 +84,10 @@ jobs:
         run: python tests/login-otp-browser.py
       - name: Test listing prices and persistent bottom navigation
         run: python tests/pwa-card-nav-browser.py
+      - name: Verify drawer, RTL gestures and shared listing component
+        run: python tests/pwa-market-browser.py
+      - name: Verify responsive descriptions and explicit trade acknowledgement
+        run: python tests/pwa-detail-browser.py
       - name: Require explicit logout confirmation
         run: python tests/pwa-logout-browser.py
       - name: Verify PHP sessions, worker privacy and Back after logout on loopback
@@ -108,7 +109,7 @@ jobs:
           retention-days: 7
 
   deploy:
-    needs: [verify]
+    needs: [verify, visual]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 

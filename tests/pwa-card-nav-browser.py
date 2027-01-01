@@ -1,5 +1,7 @@
 """Read-only public-page regression with candidate CSS and isolated price fixtures."""
 import os
+import json
+import subprocess
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
@@ -7,6 +9,7 @@ from playwright.sync_api import sync_playwright
 BASE = 'https://swaapin.ir'
 CSS = Path('src/css/main.css').read_text(encoding='utf-8')
 APP = Path('src/js/app.js').read_text(encoding='utf-8')
+CARDS = json.loads(subprocess.check_output(['php','tests/pwa-market-fixture.php']))
 OUT = Path('tmp/visual-artifacts')
 OUT.mkdir(parents=True, exist_ok=True)
 PRICES = ('۸٬۴۰۰٬۰۰۰ تومان', '۱۴۵٬۰۰۰٬۰۰۰ تومان',
@@ -19,7 +22,7 @@ UA = ('Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 '
 
 def metrics(page):
     return page.evaluate('''() => {
-      const card = document.querySelector('.listing-card--v2:has(.lc-value-row), .lc-uni:has(.lc-uni__info--price)');
+      const card = document.querySelector('.all-listings-grid .lc-uni:has(.lc-uni__info--price)');
       if (!card) throw new Error('Public listing card missing');
       const r = s => card.querySelector(s)?.getBoundingClientRect() || {left:0,right:0,top:0,bottom:0,width:0,height:0};
       const p = card.querySelector('.lc-value-row, .lc-uni__info--price').getBoundingClientRect();
@@ -29,10 +32,10 @@ def metrics(page):
       const c = card.getBoundingClientRect();
       const nav=document.querySelector('.mobile-bottom-nav');
       const badgeRows=[...document.querySelectorAll('.all-listings-grid .listing-card--v2 .lc-badges-row, .all-listings-grid .lc-uni .lc-uni__badges')];
-      const badgesInsideImage=badgeRows.every(row=>{
+      const badgesInsideContent=badgeRows.every(row=>{
         const badge=row.getBoundingClientRect();
-        const media=(row.closest('.lc-media-wrapper') || row.closest('.lc-uni__media'))?.getBoundingClientRect();
-        if (!media) return true; // badges might not be inside image in new layout
+        const media=(row.closest('.lc-media-wrapper') || row.closest('.lc-uni__body'))?.getBoundingClientRect();
+        if (!media) return false;
         return badge.left>=media.left-1 && badge.right<=media.right+1 &&
           badge.top>=media.top-1 && badge.bottom<=media.bottom+1 &&
           row.scrollWidth<=row.clientWidth+1 && [...row.querySelectorAll('.lc-badge, .lc-uni__badge')].every(item=>{
@@ -44,7 +47,7 @@ def metrics(page):
           });
       });
       const badgeFavClear=badgeRows.every(row=>{
-        const fav=(row.closest('.lc-media-wrapper') || row.closest('.lc-uni'))?.querySelector('.lc-fav-btn, .lc-uni__fav-btn');
+        const fav=(row.closest('.lc-uni__media') || row.closest('.lc-uni'))?.querySelector('.lc-fav-btn, .lc-uni__fav-btn');
         if (!fav) return true;
         const a=row.getBoundingClientRect(),b=fav.getBoundingClientRect();
         return a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top;
@@ -56,9 +59,9 @@ def metrics(page):
       return {viewport:innerWidth,card:{left:c.left,right:c.right,width:c.width},
         price:{left:p.left,right:p.right,top:p.top,bottom:p.bottom,height:p.height},
         amount:{left:a.left,right:a.right,top:a.top,bottom:a.bottom},
-        media:{top:m.top,bottom:m.bottom},image:{top:i.top,bottom:i.bottom},
+        media:{left:m.left,right:m.right,top:m.top,bottom:m.bottom},image:{top:i.top,bottom:i.bottom},
         overflow:document.documentElement.scrollWidth>innerWidth+1,
-        badgeCount:badgeRows.length,badgesInsideImage,badgeFavClear,items};
+        badgeCount:badgeRows.length,badgesInsideContent,badgeFavClear,items};
     }''')
 
 
@@ -76,6 +79,9 @@ with sync_playwright() as pw:
         def route(r):
             if r.request.method != 'GET': return r.abort()
             path = urlparse(r.request.url).path
+            if path == '/src/css/listing-card.css': return r.fulfill(path='src/css/listing-card.css')
+            if path == '/images/fixture.svg':
+                return r.fulfill(body='<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><rect width="240" height="240" fill="#cad5e6"/></svg>',content_type='image/svg+xml')
             if path == '/src/css/main.css': return r.fulfill(body=CSS, content_type='text/css')
             if path == '/src/js/app.js': return r.fulfill(body=APP, content_type='application/javascript')
             return r.continue_()
@@ -83,8 +89,16 @@ with sync_playwright() as pw:
         page.route('**/*', route)
         response = page.goto(BASE + '/iran', wait_until='domcontentloaded', timeout=45000)
         assert response.status == 200, response.status
-        page.wait_for_selector('.listing-card--v2:has(.lc-value-row), .lc-uni:has(.lc-uni__info--price)')
-        card = page.locator('.listing-card--v2:has(.lc-value-row), .lc-uni:has(.lc-uni__info--price)').first
+        grid=page.locator('.all-listings-grid').first
+        grid.wait_for()
+        grid.evaluate('(e,html)=>e.innerHTML=html',CARDS['vertical'])
+        page.evaluate('document.fonts.ready')
+        assert grid.locator('.lc-uni__title a').count()==7
+        assert grid.locator('[data-listing-id="2"] .lc-uni__price-amount').inner_text()=='12,000 تومان'
+        assert grid.locator('.lc-uni:has(.lc-uni__badge--sell) .lc-uni__info--want').count()==0
+        assert grid.locator('[data-listing-id="1"] .lc-uni__info--want').is_visible()
+        assert grid.locator('[data-listing-id="1"] .lc-uni__price-amount').is_visible()
+        card = grid.locator('.lc-uni').first
         original_title = card.locator('.lc-title, .lc-uni__title').inner_text()
         for price in PRICES:
             for title in ('کالا', 'عنوان آگهی طولانی با چند سطر برای بررسی قیمت و تصویر'):
@@ -94,18 +108,19 @@ with sync_playwright() as pw:
                 assert not g['overflow'], (width, price, g)
                 if 992 <= width <= 1376:
                     assert g['card']['width'] >= 220, (width,price,g)
-                assert g['badgeCount'] and g['badgesInsideImage'] and g['badgeFavClear'], (width,price,g)
+                assert g['badgeCount'] and g['badgesInsideContent'] and g['badgeFavClear'], (width,price,g)
                 assert g['price']['left'] >= g['card']['left'] - 1 and g['price']['right'] <= g['card']['right'] + 1, (width,price,g)
                 assert g['amount']['left'] >= g['price']['left'] - 1 and g['amount']['right'] <= g['price']['right'] + 1, (width,price,g)
                 assert g['image']['bottom'] <= g['media']['bottom'] + 1, (width,price,g)
-                if width <= 1024:
-                    assert g['price']['top'] >= g['media']['bottom'] - 1, (width,price,g)
+                assert g['card']['left']>=0 and g['card']['right']<=width+1, (width,g)
+                assert g['price']['top'] >= g['media']['bottom'] - 1 or g['price']['left']>=g['media']['right']-1, (width,price,g)
         if width in (390, 1024):
-            card.locator('.lc-value-amount').evaluate('(e,v)=>e.textContent=v', PRICES[-1])
+            card.locator('.lc-value-amount, .lc-uni__price-amount').evaluate('(e,v)=>e.textContent=v', PRICES[-1])
             page.screenshot(path=str(OUT/f'listing-price-{width}.png'))
         if width in (320, 390):
             badge_rich = page.locator('.all-listings-grid .listing-card--v2, .all-listings-grid .lc-uni').filter(
                 has=page.locator('.lc-badges-row .lc-badge--promo, .lc-uni__badges .lc-uni__badge--promo')).first
+            if not badge_rich.count(): badge_rich = card
             badge_rich.scroll_into_view_if_needed()
             badge_rich.screenshot(path=str(OUT/f'listing-badges-{width}.png'))
         if width > 1376:
@@ -124,7 +139,7 @@ with sync_playwright() as pw:
             page.evaluate("document.fonts.ready.then(() => true)")
             page.wait_for_function("() => !document.querySelector('.all-listings-grid .lc-fav-btn, .all-listings-grid .lc-uni__fav-btn')?.getAnimations().length")
             fixture = metrics(page)
-            assert fixture['badgesInsideImage'] and fixture['badgeFavClear'], (width,fixture)
+            assert fixture['badgesInsideContent'] and fixture['badgeFavClear'], (width,fixture)
             if width == 1440:
                 card.screenshot(path=str(OUT/'listing-favorite-1440.png'))
         if width <= 768:
@@ -138,8 +153,8 @@ with sync_playwright() as pw:
               }
             }''')
             fixture = metrics(page)
-            assert fixture['badgesInsideImage'] and fixture['badgeFavClear'], (width, fixture)
-        card.locator('.lc-title').evaluate('(e,v)=>e.textContent=v', original_title)
+            assert fixture['badgesInsideContent'] and fixture['badgeFavClear'], (width, fixture)
+        card.locator('.lc-title, .lc-uni__title').evaluate('(e,v)=>e.textContent=v', original_title)
         if width <= 768:
             items = page.locator('.mobile-bottom-nav > a, .mobile-bottom-nav > div > button')
             assert items.count() == 5
@@ -160,27 +175,28 @@ with sync_playwright() as pw:
         if width <= 1024:
             home = page.goto(BASE + '/', wait_until='domcontentloaded', timeout=45000)
             assert home.status == 200, home.status
-            home_card = page.locator('.listings-scroll-card .listing-card--premium-horizontal').first
+            page.locator('#featured-listings-row').evaluate('(e,html)=>e.innerHTML=html',CARDS['premium-horizontal'])
+            home_card = page.locator('#featured-listings-row .lc-uni').first
             home_card.wait_for()
-            home_card.locator('.lc-badges-row').evaluate('''row => {
-              row.innerHTML = '<span class="lc-badge lc-badge--deal">معاوضه یا فروش</span>' +
-                '<span class="lc-badge lc-badge--promo">VIP</span>' +
-                '<span class="lc-badge lc-badge--promo">ویژه</span>';
+            home_card.locator('.lc-uni__badges').evaluate('''row => {
+              row.innerHTML = '<span class="lc-uni__badge lc-uni__badge--deal">معاوضه یا فروش</span>' +
+                '<span class="lc-uni__badge lc-uni__badge--promo">VIP</span>' +
+                '<span class="lc-uni__badge lc-uni__badge--promo">ویژه</span>';
             }''')
             if width in (768, 1024):
-                home_card.locator('.lc-media-wrapper').evaluate('''media => {
+                home_card.locator('.lc-uni__media').evaluate('''media => {
                   media.style.setProperty('width', '99px', 'important');
                   media.style.setProperty('flex', '0 0 99px', 'important');
                 }''')
             home_badges = home_card.evaluate('''card => {
-              const media=card.querySelector('.lc-media-wrapper').getBoundingClientRect();
-              const row=card.querySelector('.lc-badges-row');
-              const badges=[...row.querySelectorAll('.lc-badge')];
+              const media=card.querySelector('.lc-uni__body').getBoundingClientRect();
+              const row=card.querySelector('.lc-uni__badges');
+              const badges=[...row.querySelectorAll('.lc-uni__badge')];
               const fav=card.querySelector('.lc-fav-btn')?.getBoundingClientRect();
               const rects=badges.map(b=>b.getBoundingClientRect());
               return {
                 count:badges.length,
-                imageWidth:media.width,
+                imageWidth:card.querySelector('.lc-uni__media').getBoundingClientRect().width,
                 inside:rects.every(r=>r.left>=media.left-1 && r.right<=media.right+1 &&
                   r.top>=media.top-1 && r.bottom<=media.bottom+1),
                 readable:badges.every(b=>parseFloat(getComputedStyle(b).fontSize)>=12),
@@ -198,15 +214,15 @@ with sync_playwright() as pw:
             if width in (768, 1024):
                 assert home_badges['imageWidth'] <= 102, (width, home_badges)
             home_badge_violations = page.evaluate('''() => [...document.querySelectorAll(
-              '.listings-scroll-card .listing-card--premium-horizontal')].flatMap((card, index) => {
-                const media=card.querySelector('.lc-media-wrapper')?.getBoundingClientRect();
+              '#featured-listings-row .lc-uni')].flatMap((card, index) => {
+                const media=card.querySelector('.lc-uni__body')?.getBoundingClientRect();
                 if (!media) return [];
-                return [...card.querySelectorAll('.lc-badge')].flatMap(badge => {
+                return [...card.querySelectorAll('.lc-uni__badge')].flatMap(badge => {
                   const r=badge.getBoundingClientRect();
                   const inside=r.left>=media.left-1 && r.right<=media.right+1 &&
                     r.top>=media.top-1 && r.bottom<=media.bottom+1 &&
                     badge.scrollWidth<=badge.clientWidth+1;
-                  return inside ? [] : [{index, imageWidth:media.width,
+                  return inside ? [] : [{index, imageWidth:card.querySelector('.lc-uni__media').getBoundingClientRect().width,
                     badgeWidth:r.width, clientWidth:badge.clientWidth,
                     scrollWidth:badge.scrollWidth, whiteSpace:getComputedStyle(badge).whiteSpace}];
                 });

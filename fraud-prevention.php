@@ -17,7 +17,7 @@ render_navbar($user);
       <div style="display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#d97706);margin-bottom:var(--sp-4)">
         <i class="bi bi-shield-exclamation" style="font-size:1.75rem;color:#fff"></i>
       </div>
-      <h1 style="font-size:1.875rem;margin:0 0 var(--sp-3)">پیشگیری از کلاهبرداری</h1>
+      <h1 class="content-page-title" style="--desktop-title:1.875rem">پیشگیری از کلاهبرداری</h1>
       <p style="color:var(--text-muted);max-width:540px;margin:0 auto">معامله امن نیاز به هوشیاری دارد. این راهنما به شما کمک می‌کند کلاهبرداران را بشناسید و از خودتان محافظت کنید.</p>
     </div>
 
