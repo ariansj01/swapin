@@ -61,6 +61,7 @@ render_head($metaTitle, $metaDesc, [
     'og_image'  => $ogImage,
     'og_type'   => 'website',
     'json_ld'   => [$jsonLd, $faqJsonLd],
+    'body_class' => 'page-ai',
 ]);
 render_navbar($user);
 ?>

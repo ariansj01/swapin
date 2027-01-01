@@ -42,6 +42,7 @@ if ($need && mb_strlen($need) >= 3) {
 render_head('جستجوی هوشمند AI | ' . APP_NAME, 'نیاز خود را بنویسید — AI بهترین آگهی‌های معاوضه را پیدا می‌کند', [
     'canonical' => APP_URL . '/search/ai',
     'robots'    => 'noindex, nofollow',
+    'body_class' => 'page-ai',
 ]);
 render_navbar($user);
 ?>

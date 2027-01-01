@@ -132,7 +132,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render_head('ویرایش پروفایل و KYC');
+render_head('ویرایش پروفایل و KYC', '', ['body_class' => 'page-profile']);
 render_panel_styles();
 render_navbar($user);
 render_user_panel_open($user, 'settings');

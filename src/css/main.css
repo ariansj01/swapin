@@ -6479,6 +6479,27 @@ html body .categories-dropdown {
   body.page-listings .site-footer {
     display: none !important;
   }
+
+  /* ویزارد ثبت/ویرایش آگهی، پروفایل و دستیار هوش مصنوعی در موبایل:
+     فوتر و نوار ناوبری پایین برداشته می‌شود تا تمرکز روی محتوا بماند
+     (نوار بالای سایت برای ناوبری و مسیر خروج باقی می‌ماند). */
+  body.page-listing-wizard .site-footer,
+  body.page-profile .site-footer,
+  body.page-ai .site-footer {
+    display: none !important;
+  }
+
+  body.page-listing-wizard .mobile-bottom-nav,
+  body.page-profile .mobile-bottom-nav,
+  body.page-ai .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  body.page-listing-wizard,
+  body.page-profile,
+  body.page-ai {
+    padding-bottom: 0;
+  }
 }
 
 @media (max-width: 992px) {

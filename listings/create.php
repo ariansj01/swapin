@@ -369,7 +369,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-render_head('ثبت آگهی جدید');
+render_head('ثبت آگهی جدید', '', ['body_class' => 'page-listing-wizard']);
 render_navbar($user);
 
 // تعیین هدف آگهی برای نمایش اولیه (فروشگاه‌ها در پنل خود همیشه «فروش یا معاوضه»)

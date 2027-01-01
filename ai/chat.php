@@ -8,6 +8,7 @@ $url  = APP_URL;
 render_head('دستیار هوش مصنوعی | سواَپین', 'مشاوره معاوضه، ارزش‌گذاری و پیشنهاد هوشمند در سواَپین', [
     'canonical' => APP_URL . '/ai/chat',
     'robots'    => 'noindex, nofollow',
+    'body_class' => 'page-ai',
 ]);
 render_navbar($user);
 ?>

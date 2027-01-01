@@ -189,7 +189,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     );
 }
 
-render_head('ویرایش آگهی — ' . $listing['title']);
+render_head('ویرایش آگهی — ' . $listing['title'], '', ['body_class' => 'page-listing-wizard']);
 render_navbar($user);
 ?>
 

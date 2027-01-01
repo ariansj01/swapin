@@ -16,7 +16,7 @@ if ($backClubId > 0) {
     }
 }
 
-render_head('آگهی شما منتشر شد', '', ['robots' => 'noindex']);
+render_head('آگهی شما منتشر شد', '', ['robots' => 'noindex', 'body_class' => 'page-listing-wizard']);
 render_navbar($user);
 ?>
 

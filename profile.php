@@ -75,6 +75,7 @@ $profileUrl = APP_URL . '/profile?id=' . $profileId;
 render_head(h($profile['name']) . ' — پروفایل', '', [
     'robots'    => 'noindex, follow',
     'canonical' => $profileUrl,
+    'body_class' => 'page-profile',
 ]);
 render_panel_styles();
 render_navbar($currentUser);
