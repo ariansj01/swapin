@@ -951,7 +951,7 @@ render_user_panel_open($user, 'trades');
     <div class="trade-room__hero-right">
       <!-- Trade Selector Dropdown -->
       <div class="trade-room__dropdown">
-        <select class="trade-room__select" onchange="window.location.href='?id='+this.value">
+        <select aria-label="انتخاب معامله" class="trade-room__select" onchange="window.location.href='?id='+this.value">
           <?php foreach ($allTrades as $t):
             $otherName = ((int)$t['user_a_id'] === $uid) ? $t['user_b_name'] : $t['user_a_name'];
             $listingTitle = ((int)$t['user_a_id'] === $uid) ? $t['listing_a_title'] : $t['listing_b_title'];
@@ -1974,8 +1974,8 @@ render_user_panel_open($user, 'trades');
     <form method="POST" class="pay-metod" id="paymentMethodForm" <?= !$canChangePayment ? 'data-disabled="true"' : '' ?>>
       <input type="hidden" name="action" value="select_payment_method">
       <?= csrf_field() ?>
-      <h3 class="box-trade-room__title">تسویه اختلاف قیمت</h3>
-      <select name="payment_method" class="form-control" <?= !$canChangePayment ? 'disabled' : '' ?>>
+      <h3 id="room-payment-title" class="box-trade-room__title">تسویه اختلاف قیمت</h3>
+      <select aria-labelledby="room-payment-title" name="payment_method" class="form-control" <?= !$canChangePayment ? 'disabled' : '' ?>>
         <option value="in_person" <?= $currentPaymentMethod === 'in_person' ? 'selected' : '' ?>>پرداخت در محل — هنگام تحویل کالا</option>
         <option value="bnpl" <?= $currentPaymentMethod === 'bnpl' ? 'selected' : '' ?>>پرداخت اقساط BNPL — پرداخت در ۴ قسط</option>
         <option value="cash" <?= $currentPaymentMethod === 'cash' ? 'selected' : '' ?>>پرداخت نقدی — کم کردن از کیف پول</option>
@@ -1984,8 +1984,8 @@ render_user_panel_open($user, 'trades');
     <form method="POST" class="send-metod" id="shippingMethodForm" <?= !$canChangeShipping ? 'data-disabled="true"' : '' ?>>
       <input type="hidden" name="action" value="select_shipping_method">
       <?= csrf_field() ?>
-      <h3 class="box-trade-room__title">روش ارسال</h3>
-      <select name="shipping_method" class="form-control" <?= !$canChangeShipping ? 'disabled' : '' ?>>
+      <h3 id="room-shipping-title" class="box-trade-room__title">روش ارسال</h3>
+      <select aria-labelledby="room-shipping-title" name="shipping_method" class="form-control" <?= !$canChangeShipping ? 'disabled' : '' ?>>
         <option value="courier" <?= $currentShippingMethod === 'courier' ? 'selected' : '' ?>>پیک فوری — ارسال سریع درون شهری</option>
         <option value="post" <?= $currentShippingMethod === 'post' ? 'selected' : '' ?>>پست پیشتاز — ارسال به سراسر کشور</option>
         <option value="swapin_secure" <?= $currentShippingMethod === 'swapin_secure' ? 'selected' : '' ?>>تحویل حضوری — ارسال در محل</option>

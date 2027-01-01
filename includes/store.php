@@ -60,8 +60,9 @@ function normalize_store_build_type(?string $type): string {
     return isset($labels[$type ?? '']) ? (string)$type : 'coded';
 }
 
-function render_store_build_type_select(string $name, string $selected = 'coded', string $inputClass = 'form-control'): string {
-    $html = '<select name="' . h($name) . '" class="' . h($inputClass) . '" required>';
+function render_store_build_type_select(string $name, string $selected = 'coded', string $inputClass = 'form-control', ?string $id = null): string {
+    $idAttr = $id === null ? '' : ' id="' . h($id) . '"';
+    $html = '<select' . $idAttr . ' name="' . h($name) . '" class="' . h($inputClass) . '" required>';
     foreach (store_build_type_labels() as $value => $label) {
         $html .= '<option value="' . h($value) . '"' . ($selected === $value ? ' selected' : '') . '>' . h($label) . '</option>';
     }
@@ -277,8 +278,9 @@ function render_listing_type_fields(string $providerType, array $values = [], st
     return $html;
 }
 
-function render_provider_type_select(string $name, string $selected = 'normal_store', string $inputClass = 'form-control'): string {
-    $html = '<select name="' . h($name) . '" class="' . h($inputClass) . '" required>';
+function render_provider_type_select(string $name, string $selected = 'normal_store', string $inputClass = 'form-control', ?string $id = null): string {
+    $idAttr = $id === null ? '' : ' id="' . h($id) . '"';
+    $html = '<select' . $idAttr . ' name="' . h($name) . '" class="' . h($inputClass) . '" required>';
     foreach (provider_type_labels() as $value => $label) {
         $html .= '<option value="' . h($value) . '"' . ($selected === $value ? ' selected' : '') . '>' . h($label) . '</option>';
     }

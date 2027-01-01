@@ -97,7 +97,7 @@
 /* نوع معامله */
 .lc-uni__badge--sell {
   background: #FFF3E9;
-  color: #E2661B;
+  color: var(--price-ink);
   border-color: #FBD9BE;
 }
 .lc-uni__badge--sell i { color: #F97316; }

@@ -98,8 +98,8 @@ listing_location_enqueue_assets();
         <?= csrf_input() ?>
 
         <div class="form-group">
-          <label class="form-label">وضعیت نیاز</label>
-          <select name="status" class="form-control">
+          <label for="need-status" class="form-label">وضعیت نیاز</label>
+          <select id="need-status" name="status" class="form-control">
             <option value="active" <?= $vals['status'] === 'active' ? 'selected' : '' ?>>فعال — در حال جستجو</option>
             <option value="paused" <?= $vals['status'] === 'paused' ? 'selected' : '' ?>>متوقف — موقتاً غیرفعال</option>
             <option value="completed" <?= $vals['status'] === 'completed' ? 'selected' : '' ?>>تکمیل‌شده — پیدا شد</option>
@@ -107,8 +107,8 @@ listing_location_enqueue_assets();
         </div>
 
         <div class="form-group">
-          <label class="form-label">کالایی که دارید (نیاز به این آگهی وصل است)</label>
-          <select name="listing_id" class="form-control" required>
+          <label for="need-listing-id" class="form-label">کالایی که دارید (نیاز به این آگهی وصل است)</label>
+          <select id="need-listing-id" name="listing_id" class="form-control" required>
           <?php foreach ($myActiveListings as $l): ?>
             <option value="<?= (int)$l['id'] ?>" <?= $vals['listing_id'] === (int)$l['id'] ? 'selected' : '' ?>>
               <?= h($l['title']) ?> · <?= h($l['cat_name']) ?><?php if (!empty($l['estimated_value'])): ?> · <?= fmt_num($l['estimated_value']) ?><?php endif; ?>
@@ -118,19 +118,19 @@ listing_location_enqueue_assets();
         </div>
 
         <div class="form-group">
-          <label class="form-label">عنوان چیزی که دنبالش هستید *</label>
-          <input type="text" name="title" class="form-control" value="<?= h($vals['title']) ?>" required minlength="3" maxlength="191">
+          <label for="need-title" class="form-label">عنوان چیزی که دنبالش هستید *</label>
+          <input type="text" id="need-title" name="title" class="form-control" value="<?= h($vals['title']) ?>" required minlength="3" maxlength="191">
           <?php if (!empty($errors['title'])): ?><div class="form-error" style="color:var(--danger);font-size:.85rem;margin-top:6px"><i class="bi bi-exclamation-circle"></i> <?= h($errors['title']) ?></div><?php endif; ?>
         </div>
 
         <div class="form-group">
-          <label class="form-label">توضیحات بیشتر</label>
-          <textarea name="description" class="form-control" rows="4"><?= h($vals['description']) ?></textarea>
+          <label for="need-description" class="form-label">توضیحات بیشتر</label>
+          <textarea id="need-description" name="description" class="form-control" rows="4"><?= h($vals['description']) ?></textarea>
         </div>
 
         <div class="form-group">
-          <label class="form-label">دسته‌بندی کالای موردنظر *</label>
-          <select name="category_id" class="form-control" required>
+          <label for="need-category-id" class="form-label">دسته‌بندی کالای موردنظر *</label>
+          <select id="need-category-id" name="category_id" class="form-control" required>
             <option value="">انتخاب کنید...</option>
             <?php
               $lastParent = null;

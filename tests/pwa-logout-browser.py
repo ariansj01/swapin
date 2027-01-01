@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlparse
+from candidate_assets import live_document, serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -29,6 +30,8 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(headless=True, **({'channel': os.environ['VISUAL_BROWSER_CHANNEL']} if os.environ.get('VISUAL_BROWSER_CHANNEL') else {}))
+    # Capture the same public shell for all widths. Each test still runs in a fresh context.
+    shells = {}
     for width in (320, 390, 768, 1440):
         context = browser.new_context(viewport={'width': width, 'height': 844},
             locale='fa-IR', service_workers='block', reduced_motion='reduce')
@@ -43,9 +46,12 @@ with sync_playwright() as pw:
                     requests.append(path)
                 return r.fulfill(status=200, body='POST intercepted in isolated browser', content_type='text/plain')
             if parsed.netloc != 'swaapin.ir': return r.abort()
-            if path == '/':
-                response = r.fetch(timeout=30000)
-                html = response.text().replace('</head>', '<link rel="stylesheet" href="/src/css/dashboard.css"></head>')
+            if path == '/' and r.request.is_navigation_request():
+                if path not in shells:
+                    response = live_document(r)
+                    assert response.status == 200
+                    shells[path] = response.text()
+                html = shells[path].replace('</head>', '<link rel="stylesheet" href="/src/css/dashboard.css"></head>')
                 assert '</main>' in html
                 # Isolate the account controls from live marketplace lazy loading.
                 start = html.index('<main ')
@@ -65,7 +71,7 @@ with sync_playwright() as pw:
             if path == '/src/css/dashboard.css': return r.fulfill(path='src/css/dashboard.css')
             if path == '/src/css/main.css': return r.fulfill(body=CSS, content_type='text/css')
             if path == '/src/js/app.js': return r.fulfill(body=APP, content_type='application/javascript')
-            return r.continue_()
+            return serve_candidate_asset(r)
 
         page.route('**/*', route)
         page.goto(BASE + '/', wait_until='domcontentloaded', timeout=45000)

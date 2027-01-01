@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 from urllib.parse import urlparse
+from candidate_assets import live_document, serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 BASE = 'https://swaapin.ir'
@@ -162,7 +163,7 @@ with sync_playwright() as pw:
             if r.request.is_navigation_request() and urlparse(url).netloc == 'swaapin.ir' and path in ('/', '/auth/login'):
                 key = (path, urlparse(url).query)
                 if key not in pages:
-                    response = r.fetch(timeout=30000)
+                    response = live_document(r, max_redirects=20)
                     assert response.status == 200, (key, response.status)
                     html = response.text()
                     if path == '/auth/login':
@@ -189,7 +190,7 @@ with sync_playwright() as pw:
                 return r.fulfill(body=CORE, content_type='application/javascript')
             if '/src/js/pwa/pwa-android.js' in url:
                 return r.fulfill(body=ANDROID, content_type='application/javascript')
-            return r.continue_()
+            return serve_candidate_asset(r)
 
         page.route('**/*', route)
         page.goto(BASE + '/', wait_until='domcontentloaded', timeout=45000)
@@ -201,6 +202,11 @@ with sync_playwright() as pw:
             raise AssertionError((width, errors, hits, page.evaluate("document.documentElement.style.cssText")))
         if mobile:
             page.evaluate('''() => {SwaapinPWAAndroid.showInstallBanner({force:true});SwaapinPWA.showNotifyHint();}''')
+            # Test immediately after insertion at the first paint, not only after animation.
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => resolve()))")
+            initial = geometry(page)
+            clear(12, initial['support'], initial['install'])
+            clear(12, initial['install'], initial['nav'])
             page.wait_for_timeout(350)
             g = geometry(page)
             assert g['install'] and not g['notify'], (width,g)

@@ -82,20 +82,14 @@ render_navbar($user);
   transition: background .15s, color .15s, border-color .15s;
 }
 .inst-fade-nav__btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-.inst-fade-dots { display: inline-flex; align-items: center; gap: 6px; }
-.inst-fade-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--border); border: 0; padding: 0; cursor: pointer;
-  transition: background .2s, width .2s;
-}
-.inst-fade-dot.is-active { background: var(--primary); width: 18px; border-radius: 4px; }
 
-.inst-fee-table { display: none; width: 100%; border-collapse: collapse; font-size: .95rem; }
+
+.inst-fee-table { overflow-wrap: anywhere; display: none; width: 100%; border-collapse: collapse; font-size: .95rem; }
 .inst-fee-table td { padding: 11px 4px; }
 .inst-fee-table tr + tr td { border-top: 1px solid var(--border); }
 .inst-fee-table__cell { text-align: right; font-weight: 600; color: var(--text); }
 .inst-fee-table__cell i { margin-inline-end: 8px; font-size: 1.05rem; }
-.inst-fee-table__pct { text-align: left; font-weight: 800; font-size: 1.1rem; }
+.inst-fee-table__pct { white-space: nowrap; text-align: left; font-weight: 800; font-size: 1.1rem; }
 
 @media (max-width: 767px) {
   /* بخش «مبادله قسطی چیست؟» — چیدمان عمودی کامل */
@@ -131,6 +125,7 @@ render_navbar($user);
   /* هزینه‌ها — جدول فشرده */
   .inst-fee-grid { display: none !important; }
   .inst-fee-table { display: table !important; }
+  .card-body:has(.inst-fee-table) { --fee-padding: var(--sp-4); }
 }
 </style>
 <div class="installment-swap-hero-image" style="width: 100%; text-align: center; margin-bottom: var(--sp-6);">
@@ -171,7 +166,7 @@ render_navbar($user);
                 <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">کالا تا قبل از پرداخت آخرین قسط به امانت سواَپین است.</p>
               </div>
               <div style="padding:var(--sp-4);background:var(--bg);border-radius:14px;border:1px solid var(--border)">
-                <div style="font-weight:700;margin-bottom:6px;color:var(--accent-dark)"><i class="bi bi-piggy-bank"></i> بدون سود اضافی</div>
+                <div style="font-weight:700;margin-bottom:6px;color:var(--price-ink)"><i class="bi bi-piggy-bank"></i> بدون سود اضافی</div>
                 <p class="fs-sm" style="color:var(--text-muted);margin:0;line-height:1.7">فقط کمیسیون پلتفرم طبق دسته‌بندی کالا دریافت می‌شود.</p>
               </div>
             </div>
@@ -328,7 +323,7 @@ render_navbar($user);
 
     <!-- Commission Info -->
     <div class="card mb-6" style="border-left:4px solid var(--accent-dark)">
-      <div class="card-body" style="padding:var(--sp-10)">
+      <div class="card-body" style="padding:var(--fee-padding, var(--sp-10))">
         <h2 style="font-size:1.375rem;margin-bottom:var(--sp-4)">
           <i class="bi bi-cash-stack" style="color:var(--accent-dark)"></i> هزینه مبادله قسطی در سواَپین
         </h2>
@@ -356,6 +351,7 @@ render_navbar($user);
             'jobs-services'   => ['bi-person-gear',    'warning'],
             ''                => ['bi-collection',     'primary'],
         ];
+        $feeInk = ['warning' => 'warning-ink', 'success' => 'success-ink', 'accent-dark' => 'price-ink'];
         $fees = [];
         foreach (commission_public_table() as $cm) {
             [$icon, $color] = $feeMeta[$cm['slug']] ?? ['bi-collection', 'primary'];
@@ -366,10 +362,10 @@ render_navbar($user);
           <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
           <div style="padding:var(--sp-4);border-radius:14px;background:var(--bg);text-align:center;border:1px solid var(--border)">
             <div style="width:44px;height:44px;border-radius:12px;background:rgba(26,107,74,.08);display:flex;align-items:center;justify-content:center;margin:0 auto var(--sp-3)">
-              <i class="bi <?= $icon ?>" style="font-size:1.125rem;color:var(--<?= $color ?>)"></i>
+              <i class="bi <?= $icon ?>" style="font-size:1.125rem;color:var(--<?= $feeInk[$color] ?? $color ?>)"></i>
             </div>
             <div style="font-weight:600;margin-bottom:4px"><?= h((string) $label) ?></div>
-            <div style="font-size:1.5rem;font-weight:800;color:var(--<?= $color ?>)"><?= $pct ?></div>
+            <div style="font-size:1.5rem;font-weight:800;color:var(--<?= $feeInk[$color] ?? $color ?>)"><?= $pct ?></div>
             <div class="fs-xs" style="color:var(--text-muted);margin-top:4px">کارمزد هر طرف</div>
           </div>
           <?php endforeach; ?>
@@ -378,8 +374,8 @@ render_navbar($user);
           <tbody>
             <?php foreach ($fees as [$k, $label, $pct, $icon, $color]): ?>
             <tr>
-              <td class="inst-fee-table__cell"><i class="bi <?= $icon ?>" style="color:var(--<?= $color ?>)"></i> <?= h((string) $label) ?></td>
-              <td class="inst-fee-table__pct" style="color:var(--<?= $color ?>)"><?= $pct ?></td>
+              <td class="inst-fee-table__cell"><i class="bi <?= $icon ?>" style="color:var(--<?= $feeInk[$color] ?? $color ?>)"></i> <?= h((string) $label) ?></td>
+              <td class="inst-fee-table__pct" style="color:var(--<?= $feeInk[$color] ?? $color ?>)"><?= $pct ?></td>
             </tr>
             <?php endforeach; ?>
           </tbody>
@@ -534,44 +530,30 @@ function toggleFaq(itemId, btnId, panelId) {
       d.type = 'button';
       d.className = 'inst-fade-dot';
       d.setAttribute('aria-label', 'رفتن به مورد ' + (i + 1));
-      d.addEventListener('click', function () { go(i); startAuto(); });
+      d.addEventListener('click', function () { go(i); });
       dotsWrap.appendChild(d);
       return d;
     });
 
     var idx = 0;
-    var timer = null;
 
     function render() {
-      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
-      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+      slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); s.inert = i !== idx; });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); d.setAttribute('aria-current', String(i === idx)); });
     }
     function go(i) { idx = (i + slides.length) % slides.length; render(); }
 
-    function stopAuto() {
-      if (timer) { clearInterval(timer); timer = null; }
-    }
-    function startAuto() {
-      stopAuto();
-      if (!mq.matches) return;
-      timer = setInterval(function () {
-        if (!document.hidden) { go(idx + 1); }
-      }, 4500);
-    }
-
-    prevBtn.addEventListener('click', function () { go(idx - 1); startAuto(); });
-    nextBtn.addEventListener('click', function () { go(idx + 1); startAuto(); });
+    prevBtn.addEventListener('click', function () { go(idx - 1); });
+    nextBtn.addEventListener('click', function () { go(idx + 1); });
 
     function onMq() {
       if (mq.matches) {
         slider.classList.add('is-mobile');
         idx = 0;
         render();
-        startAuto();
       } else {
-        stopAuto();
         slider.classList.remove('is-mobile');
-        slides.forEach(function (s) { s.classList.remove('is-active'); });
+        slides.forEach(function (s) { s.classList.remove('is-active'); s.inert = false; });
         dots.forEach(function (d) { d.classList.remove('is-active'); });
       }
     }

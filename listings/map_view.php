@@ -412,7 +412,7 @@ if ($category) {
         left: 50%;
         transform: translateX(-50%);
         z-index: 1000;
-        background: #e91e63;
+        background: var(--danger-ink);
         color: #fff;
         border: none;
         padding: 12px 25px;
@@ -660,7 +660,7 @@ if ($category) {
             margin-top: 4px;
             font-size: 0.72rem;
             font-weight: 600;
-            color: var(--accent);
+            color: var(--price-ink);
         }
 
         .map-view-listings-content {
@@ -738,8 +738,8 @@ if ($category) {
         <?php endif; ?>
 
         <div class="map-view-sidebar-section">
-            <div class="map-view-sidebar-title">محله</div>
-            <select class="form-control bg-white text-dark border-secondary fs-sm" 
+            <div id="neighborhood-label" class="map-view-sidebar-title">محله</div>
+            <select aria-labelledby="neighborhood-label" class="form-control bg-white text-dark border-secondary fs-sm"
                     onchange="location.href='?'+new URLSearchParams({...Object.fromEntries(new URLSearchParams(location.search)), neighborhood: this.value, page: 1}).toString()">
                 <option value="">انتخاب محله</option>
                 <?php foreach (iran_city_neighborhood_names($city) as $n): ?>

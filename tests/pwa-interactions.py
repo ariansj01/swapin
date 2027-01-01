@@ -6,6 +6,7 @@ import os
 import re
 from pathlib import Path
 from urllib.parse import urlparse
+from candidate_assets import live_document, serve_candidate_asset
 from playwright.sync_api import sync_playwright
 
 CSS = Path('src/css/main.css').read_text(encoding='utf-8')
@@ -38,7 +39,7 @@ with sync_playwright() as pw:
             if request.request.is_navigation_request() and parsed.netloc == 'swaapin.ir' and parsed.path in ('/', '/iran'):
                 path = parsed.path
                 if path not in public_pages:
-                    response = request.fetch(timeout=30000)
+                    response = live_document(request)
                     assert response.status == 200, (path, response.status)
                     public_pages[path] = response.text()
                 html = public_pages[path]
@@ -52,7 +53,7 @@ with sync_playwright() as pw:
             if '/src/js/app.js' in request.request.url:
                 js_hits.append(request.request.url)
                 return request.fulfill(body=APP_JS, content_type='application/javascript')
-            return request.continue_()
+            return serve_candidate_asset(request)
 
         page.route('**/*', route)
         page.goto('https://swaapin.ir/', wait_until='domcontentloaded', timeout=30000)
@@ -147,6 +148,9 @@ with sync_playwright() as pw:
             assert filter_panel.evaluate('(e) => e.classList.contains("open")')
             assert page.evaluate('document.body.style.overflow') == 'hidden'
             filter_close = page.locator('#close-filter-modal')
+            # Wait for the transformed drawer to settle before measuring CSS pixels.
+            filter_panel.evaluate("e => Promise.all(e.getAnimations().map(a=>a.finished))")
+            assert filter_close.evaluate("e=>e===document.activeElement")
             close_target = filter_close.bounding_box()
             assert close_target['width'] >= 44 and close_target['height'] >= 44, close_target
             page.locator('#close-filter-modal').press('Escape')

@@ -78,7 +78,7 @@
 }
 .clubp-chat__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .clubp-chat__head h2 { margin: 0; font-size: .95rem; font-weight: 800; }
-.clubp-chat__on { font-size: 12px; color: #059669; font-weight: 700; }
+.clubp-chat__on { font-size: 12px; color: var(--success-ink); font-weight: 700; }
 .clubp-chat__on i { font-size: 8px; }
 .clubp-chat__list { display: flex; flex-direction: column; gap: 12px; flex: 1; overflow: auto; max-height: 340px; }
 .clubp-chat__row { display: flex; gap: 8px; }
@@ -157,7 +157,7 @@
     display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; background: #fff; white-space: nowrap;
   }
   .clubp-mtabs a {
-    flex: 0 0 auto; padding: 8px 10px; color: #9ca3af; font-weight: 800; font-size: 13px; text-decoration: none;
+    flex: 0 0 auto; padding: 8px 10px; color: var(--text-secondary); font-weight: 800; font-size: 13px; text-decoration: none;
     border-bottom: 2px solid transparent;
   }
   .clubp-mtabs a.is-on { color: #071A33; border-bottom-color: #ffc928; }

@@ -44,6 +44,8 @@
     position: relative;
     width: 100%;
     height: 300px;
+    touch-action: pan-y pinch-zoom;
+    overscroll-behavior-x: contain;
     overflow: hidden;
     border-radius: 0 0 var(--lv-radius) var(--lv-radius);
     background: var(--lv-navy);
@@ -57,7 +59,29 @@
     will-change: transform;
   }
 
+  .lv-gallery__step {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: var(--touch-size);
+    height: var(--touch-size);
+    border-radius: 50%;
+    border: 1px solid white;
+    background: var(--lv-navy);
+    color: white;
+    cursor: pointer;
+  }
+  .lv-gallery__step:focus-visible { outline: 3px solid var(--lv-gold); }
+  .lv-gallery__step[aria-disabled="true"] { opacity: .55; cursor: default; }
+  .lv-gallery__step--next { left: var(--sp-2); }
+  .lv-gallery__step--prev { right: var(--sp-2); }
+  @media (prefers-reduced-motion: reduce) {
+    .lv-gallery__track { transition: none; }
+  }
+
   .lv-gallery__slide {
+    min-width: 0;
     flex: 0 0 100%;
     height: 100%;
   }
@@ -126,6 +150,8 @@
     transition: transform 0.15s ease, background 0.15s ease;
   }
 
+  .lv-gallery__btn i { font-size: min(1.125rem, 24px); }
+  .lv-gallery__slide img { color: white; }
   .lv-gallery__btn:active { transform: scale(0.94); }
 
   .lv-gallery__btn--saved,
@@ -235,13 +261,15 @@
   .lv-badge-swap.is-reserved { background: rgba(234, 179, 8, 0.15); color: #ca8a04; }
 
   .lv-price-col {
+    min-width: 0;
     text-align: right;
   }
   .lv-price {
     font-size: 1.5rem;
     font-weight: 800;
     color: var(--lv-navy);
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   /* ── مشخصات کالا (زیر قیمت) ─────────────────────────────────────────── */
@@ -462,6 +490,7 @@
     border-top: 1px solid var(--border);
     box-shadow: 0 -4px 20px rgba(8, 27, 69, 0.08);
   }
+  .pwa-short .lv-bottom-bar { position: relative; bottom: auto; }
   html.pwa-keyboard-open .lv-bottom-bar {
     display: none;
   }

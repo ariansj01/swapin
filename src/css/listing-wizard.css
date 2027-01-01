@@ -968,7 +968,7 @@
 }
 
 .listing-mode-option__copy small {
-  color: #748094;
+  color: var(--text-secondary);
   font-size: 0.76rem;
   line-height: 1.5;
 }

@@ -59,7 +59,26 @@ function initLvGallery(root) {
 
   const total = slides.length;
 
+  function step(direction, label, icon, delta) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'lv-gallery__step lv-gallery__step--' + direction;
+    button.setAttribute('aria-label', label);
+    const arrow = document.createElement('i');
+    arrow.className = 'bi bi-chevron-' + icon;
+    arrow.setAttribute('aria-hidden', 'true');
+    button.append(arrow);
+    button.addEventListener('click', () => setIndex(index + delta));
+    gallery.append(button);
+    return button;
+  }
+  const prev = step('prev', 'تصویر قبلی', 'right', -1);
+  const next = step('next', 'تصویر بعدی', 'left', 1);
+
   function updateCounter() {
+    prev.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === total - 1));
+    slides.forEach((slide, i) => { slide.inert = i !== index; });
     if (counter) {
       counter.textContent = `${toPersianNum(index + 1)} از ${toPersianNum(total)}`;
     }
@@ -72,6 +91,12 @@ function initLvGallery(root) {
   }
 
   function onTouchStart(e) {
+    if (e.touches.length !== 1 || e.target.closest('button')) {
+      dragging = false;
+      track.style.transition = '';
+      setIndex(index);
+      return;
+    }
     startX = e.touches[0].clientX;
     currentX = startX;
     dragging = true;
@@ -106,6 +131,19 @@ function initLvGallery(root) {
     setIndex(index);
   });
   gallery.tabIndex = 0;
+  gallery.setAttribute('role', 'group');
+  slides.forEach((slide, i) => {
+    if (!slide.hasAttribute('onclick')) return;
+    slide.tabIndex = 0;
+    slide.setAttribute('role', 'button');
+    slide.setAttribute('aria-label', 'بزرگ‌نمایی تصویر ' + toPersianNum(i + 1));
+    slide.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        slide.click();
+      }
+    });
+  });
   gallery.setAttribute('aria-label', 'تصاویر آگهی');
   counter?.setAttribute('aria-live', 'polite');
   gallery.addEventListener('keydown', e => {

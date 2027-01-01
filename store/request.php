@@ -180,84 +180,84 @@ render_navbar($user);
         <input type="hidden" name="form_step" value="step1">
 
         <div class="form-group">
-          <label class="form-label">نوع کسب‌وکار <span style="color:var(--danger)">*</span></label>
-          <?= render_provider_type_select('provider_type', $fields['provider_type'] ?? 'normal_store') ?>
+          <label for="request-provider-type" class="form-label">نوع کسب‌وکار <span style="color:var(--danger)">*</span></label>
+          <?= render_provider_type_select('provider_type', $fields['provider_type'] ?? 'normal_store', 'form-control', 'request-provider-type') ?>
         </div>
 
         <div class="form-group">
-          <label class="form-label">نوع فروشگاه <span style="color:var(--danger)">*</span></label>
-          <?= render_store_build_type_select('build_type', $fields['build_type'] ?? 'coded') ?>
+          <label for="request-build-type" class="form-label">نوع فروشگاه <span style="color:var(--danger)">*</span></label>
+          <?= render_store_build_type_select('build_type', $fields['build_type'] ?? 'coded', 'form-control', 'request-build-type') ?>
           <small class="fs-sm text-muted">فروشگاه شما به‌صورت کدنویسی اختصاصی ساخته می‌شود یا بر پایه وردپرس؟</small>
         </div>
 
         <div class="form-group">
-          <label class="form-label">حالت فروشگاه <span style="color:var(--danger)">*</span></label>
+          <label for="store_type" class="form-label">حالت فروشگاه <span style="color:var(--danger)">*</span></label>
           <?= render_store_type_select('store_type', $fields['store_type'] ?? 'both') ?>
           <small class="fs-sm text-muted">حضوری: فروشگاه فیزیکی دارد / آنلاین: فقط اینترنتی / هر دو: هر دو حالت فعال است</small>
         </div>
 
         <div class="form-group">
-          <label class="form-label">نام فروشگاه <span style="color:var(--danger)">*</span></label>
-          <input type="text" class="form-control" name="store_name" required maxlength="120"
+          <label for="request-store-name" class="form-label">نام فروشگاه <span style="color:var(--danger)">*</span></label>
+          <input type="text" class="form-control" id="request-store-name" name="store_name" required maxlength="120"
                  value="<?= h($fields['store_name']) ?>">
         </div>
 
         <div class="form-group">
-          <label class="form-label">توضیحات فروشگاه</label>
-          <textarea class="form-control" name="store_description" rows="4"><?= h($fields['store_description']) ?></textarea>
+          <label for="request-store-description" class="form-label">توضیحات فروشگاه</label>
+          <textarea class="form-control" id="request-store-description" name="store_description" rows="4"><?= h($fields['store_description']) ?></textarea>
         </div>
 
         <div class="form-group">
-          <label class="form-label">بنر فروشگاه</label>
-          <input type="file" class="form-control" name="store_banner" accept="image/*">
+          <label for="request-store-banner" class="form-label">بنر فروشگاه</label>
+          <input type="file" class="form-control" id="request-store-banner" name="store_banner" accept="image/*">
           <small class="fs-sm text-muted">JPG, PNG, WebP — حداکثر ۵ مگابایت</small>
         </div>
 
         <div class="form-group">
-          <label class="form-label">آدرس فروشگاه</label>
-          <input type="text" class="form-control" name="store_address" value="<?= h($fields['store_address']) ?>">
+          <label for="request-store-address" class="form-label">آدرس فروشگاه</label>
+          <input type="text" class="form-control" id="request-store-address" name="store_address" value="<?= h($fields['store_address']) ?>">
         </div>
 
         <div class="form-group">
-          <label class="form-label">تلفن فروشگاه <span style="color:var(--danger)">*</span></label>
-          <input type="tel" class="form-control" name="store_phone" required dir="ltr"
+          <label for="request-store-phone" class="form-label">تلفن فروشگاه <span style="color:var(--danger)">*</span></label>
+          <input type="tel" class="form-control" id="request-store-phone" name="store_phone" required dir="ltr"
                  placeholder="09123456789" value="<?= h($fields['store_phone']) ?>">
         </div>
 
         <div class="form-group">
-          <label class="form-label">وب‌سایت</label>
-          <input type="url" class="form-control" name="store_website" dir="ltr" placeholder="https://example.com"
+          <label for="request-store-website" class="form-label">وب‌سایت</label>
+          <input type="url" class="form-control" id="request-store-website" name="store_website" dir="ltr" placeholder="https://example.com"
                  value="<?= h($fields['store_website']) ?>">
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)">
           <div class="form-group">
-            <label class="form-label">اینستاگرام</label>
-            <input type="text" class="form-control" name="store_instagram" placeholder="@username"
+            <label for="request-store-instagram" class="form-label">اینستاگرام</label>
+            <input type="text" class="form-control" id="request-store-instagram" name="store_instagram" placeholder="@username"
                    value="<?= h($fields['store_instagram']) ?>">
           </div>
           <div class="form-group">
-            <label class="form-label">تلگرام</label>
-            <input type="text" class="form-control" name="store_telegram" placeholder="@username"
+            <label for="request-store-telegram" class="form-label">تلگرام</label>
+            <input type="text" class="form-control" id="request-store-telegram" name="store_telegram" placeholder="@username"
                    value="<?= h($fields['store_telegram']) ?>">
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label">ساعات کاری</label>
-          <input type="text" class="form-control" name="store_opening_hours" placeholder="شنبه تا پنجشنبه ۹ تا ۱۸"
+          <label for="request-store-opening-hours" class="form-label">ساعات کاری</label>
+          <input type="text" class="form-control" id="request-store-opening-hours" name="store_opening_hours" placeholder="شنبه تا پنجشنبه ۹ تا ۱۸"
                  value="<?= h($fields['store_opening_hours']) ?>">
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)">
           <div class="form-group">
-            <label class="form-label">عرض جغرافیایی</label>
-            <input type="text" class="form-control" name="store_lat" dir="ltr" placeholder="35.6892"
+            <label for="request-store-lat" class="form-label">عرض جغرافیایی</label>
+            <input type="text" class="form-control" id="request-store-lat" name="store_lat" dir="ltr" placeholder="35.6892"
                    value="<?= h($fields['store_lat']) ?>">
           </div>
           <div class="form-group">
-            <label class="form-label">طول جغرافیایی</label>
-            <input type="text" class="form-control" name="store_lng" dir="ltr" placeholder="51.3890"
+            <label for="request-store-lng" class="form-label">طول جغرافیایی</label>
+            <input type="text" class="form-control" id="request-store-lng" name="store_lng" dir="ltr" placeholder="51.3890"
                    value="<?= h($fields['store_lng']) ?>">
           </div>
         </div>
@@ -288,66 +288,66 @@ render_navbar($user);
         <?php endif; ?>
 
         <div class="form-group">
-          <label class="form-label">کد ملی <span style="color:var(--danger)">*</span></label>
-          <input type="text" class="form-control" name="seller_national_id" required dir="ltr"
+          <label for="request-seller-national-id" class="form-label">کد ملی <span style="color:var(--danger)">*</span></label>
+          <input type="text" class="form-control" id="request-seller-national-id" name="seller_national_id" required dir="ltr"
                  inputmode="numeric" maxlength="10" pattern="\d{10}" placeholder="0123456789"
                  value="<?= h($docsFields['seller_national_id']) ?>">
         </div>
 
         <div class="form-group">
-          <label class="form-label">تصویر کارت ملی <span style="color:var(--danger)">*</span></label>
+          <label for="request-national-card" class="form-label">تصویر کارت ملی <span style="color:var(--danger)">*</span></label>
           <?php if (!empty($latestRequest['seller_national_card'])): ?>
           <div class="mb-2">
             <img src="<?= h(store_request_doc_url((int)$latestRequest['id'], 'national_card')) ?>" alt="کارت ملی"
                  style="max-height:90px;border-radius:var(--radius-sm);border:1px solid var(--border)">
           </div>
           <?php endif; ?>
-          <input type="file" class="form-control" name="national_card" accept="image/*"
+          <input type="file" class="form-control" id="request-national-card" name="national_card" accept="image/*"
                  <?= empty($latestRequest['seller_national_card']) ? 'required' : '' ?>>
           <small class="fs-sm text-muted">JPG, PNG, WebP — حداکثر ۵ مگابایت</small>
         </div>
 
         <div class="form-group">
-          <label class="form-label">تصویر شناسنامه <span style="color:var(--danger)">*</span></label>
+          <label for="request-birth-cert" class="form-label">تصویر شناسنامه <span style="color:var(--danger)">*</span></label>
           <?php if (!empty($latestRequest['seller_birth_cert'])): ?>
           <div class="mb-2">
             <img src="<?= h(store_request_doc_url((int)$latestRequest['id'], 'birth_cert')) ?>" alt="شناسنامه"
                  style="max-height:90px;border-radius:var(--radius-sm);border:1px solid var(--border)">
           </div>
           <?php endif; ?>
-          <input type="file" class="form-control" name="birth_cert" accept="image/*"
+          <input type="file" class="form-control" id="request-birth-cert" name="birth_cert" accept="image/*"
                  <?= empty($latestRequest['seller_birth_cert']) ? 'required' : '' ?>>
         </div>
 
         <div class="form-group">
-          <label class="form-label">آدرس <span style="color:var(--danger)">*</span></label>
-          <input type="text" class="form-control" name="seller_address" required maxlength="255"
+          <label for="request-seller-address" class="form-label">آدرس <span style="color:var(--danger)">*</span></label>
+          <input type="text" class="form-control" id="request-seller-address" name="seller_address" required maxlength="255"
                  value="<?= h($docsFields['seller_address']) ?>">
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)">
           <div class="form-group">
-            <label class="form-label">تلفن همراه <span style="color:var(--danger)">*</span></label>
-            <input type="tel" class="form-control" name="seller_phone" required dir="ltr"
+            <label for="request-seller-phone" class="form-label">تلفن همراه <span style="color:var(--danger)">*</span></label>
+            <input type="tel" class="form-control" id="request-seller-phone" name="seller_phone" required dir="ltr"
                    placeholder="09123456789" value="<?= h($docsFields['seller_phone']) ?>">
           </div>
           <div class="form-group">
-            <label class="form-label">تلفن ثابت</label>
-            <input type="tel" class="form-control" name="seller_landline" dir="ltr"
+            <label for="request-seller-landline" class="form-label">تلفن ثابت</label>
+            <input type="tel" class="form-control" id="request-seller-landline" name="seller_landline" dir="ltr"
                    placeholder="02112345678" value="<?= h($docsFields['seller_landline']) ?>">
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)">
           <div class="form-group">
-            <label class="form-label">کد پستی</label>
-            <input type="text" class="form-control" name="seller_postal_code" dir="ltr"
+            <label for="request-seller-postal-code" class="form-label">کد پستی</label>
+            <input type="text" class="form-control" id="request-seller-postal-code" name="seller_postal_code" dir="ltr"
                    inputmode="numeric" maxlength="10" placeholder="1234567890"
                    value="<?= h($docsFields['seller_postal_code']) ?>">
           </div>
           <div class="form-group">
-            <label class="form-label">شماره شبا / حساب بانکی</label>
-            <input type="text" class="form-control" name="seller_bank_account" dir="ltr"
+            <label for="request-seller-bank-account" class="form-label">شماره شبا / حساب بانکی</label>
+            <input type="text" class="form-control" id="request-seller-bank-account" name="seller_bank_account" dir="ltr"
                    placeholder="IR120000000000000000000000" value="<?= h($docsFields['seller_bank_account']) ?>">
           </div>
         </div>
