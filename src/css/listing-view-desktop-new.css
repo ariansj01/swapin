@@ -681,14 +681,14 @@
   background: #0052CC;
 }
 .lv-row-btn--swap {
-  background: #0066FF;
+  background: var(--lv-navy);
   color: #fff;
 }
 .lv-row-btn--swap i {
   color: #FFD666;
 }
 .lv-row-btn--swap:hover {
-  background: #0052CC;
+  background: #0A2358;
 }
 .lv-row-btn--outline {
   background: #fff;

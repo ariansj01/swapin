@@ -520,13 +520,12 @@ if (!function_exists('listing_spec_groups')) {
             $primary[] = ['label' => 'وضعیت', 'value' => $cond];
         }
 
-        // ۴) قیمت (فروش یا ارزش تقریبی)
+        // ۴) قیمت — از جدول مشخصات حذف شده (قیمت بالای صفحه نمایش داده می‌شود) اما برای
+        // جلوگیری از تکرار کلیدهای قیمتی در «سایر ویژگی‌ها» تشخیص داده می‌شود.
         $hasPriceRow = false;
         if (($listing['listing_mode'] ?? 'swap') === 'sell' && !empty($listing['sell_price'])) {
-            $primary[] = ['label' => 'قیمت', 'value' => fmt_credit((float)$listing['sell_price'])];
             $hasPriceRow = true;
         } elseif (!empty($listing['estimated_value']) && (float)$listing['estimated_value'] > 0) {
-            $primary[] = ['label' => 'قیمت', 'value' => fmt_credit((float)$listing['estimated_value'])];
             $hasPriceRow = true;
         }
 

@@ -537,12 +537,18 @@
     transition: transform 0.15s ease, opacity 0.15s ease;
   }
 
-  /* خرید نقدی و درخواست معامله — آبی همسان با دسکتاپ */
-  .lv-bottom-bar__btn--buy,
-  .lv-bottom-bar__btn--swap {
+  /* خرید نقدی — آبی همسان با دسکتاپ */
+  .lv-bottom-bar__btn--buy {
     background: #0066FF;
     color: #fff;
     box-shadow: 0 4px 14px rgba(0, 102, 255, 0.28);
+  }
+
+  /* درخواست معامله — سرمه‌ای */
+  .lv-bottom-bar__btn--swap {
+    background: var(--lv-navy);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(8, 27, 69, 0.28);
   }
 
   .lv-bottom-bar__btn--swap i {
