@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import subprocess
 import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -19,6 +20,25 @@ banner = source("includes/banners.php").split("<script>")[-1].split("</script>")
 assert "setInterval" not in banner
 for path in ("ai-assistant.php", "installment-swap.php"):
     assert "startAuto" not in source(path)
+
+# Render the real banner template with a read-only in-memory data source.
+banner_html = subprocess.check_output(["php", "-r", """
+    define('UPLOAD_URL','/uploads/');
+    function h($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+    function db_has_table($name) { return true; }
+    class DB {
+      static function fetchAll($sql) {
+        return [
+          ['title'=>'پیوند <اول>', 'image'=>'one.png', 'link_url'=>'/about'],
+          ['title'=>'', 'subtitle'=>'دوم', 'image'=>'two.png', 'link_url'=>'']
+        ];
+      }
+    }
+    require 'includes/banners.php';
+    banners_render_slider();
+"""]).decode()
+assert 'alt="پیوند &lt;اول&gt;"' in banner_html and 'alt="دوم"' in banner_html
+assert banner_html.count('<a href=') == 1 and 'javascript:void' not in banner_html
 
 fixture = """<!doctype html><html dir=rtl lang=fa><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
@@ -50,20 +70,14 @@ fixture = """<!doctype html><html dir=rtl lang=fa><meta charset=utf-8>
  <a href="#user" class="mobile-bottom-nav__item"><span>پروفایل</span></a>
 </div>
 <div class="support-widget" id="support-widget"><button class="support-widget__toggle">؟</button></div>
-<section style="width:75%;margin:auto">
- <div class="banner-slider" id="bannerSlider">
-  <div class="banner-slider__wrapper"><div class="banner-slide"><a href="#a">۱</a></div>
-    <div class="banner-slide"><a href="#b">۲</a></div></div>
-  <div class="banner-slider__dots"><button class="banner-dot"> </button><button class="banner-dot"> </button></div>
- </div>
-</section>
+<div style="width:75%;margin:auto">""" + banner_html + """</div>
 <div class="ai-fade-dots"><button class="ai-fade-dot"></button></div>
 <div class="inst-fade-dots"><button class="inst-fade-dot"></button></div>
 <span class="lc-uni__badge lc-uni__badge--sell">فروش</span>
 <span class="badge-warning">هشدار</span><span class="badge-success">موفق</span>
 <span class="badge-danger">خطا</span>
 <div style="height:600px"></div>
-""" + "".join("<script>" + js + "</script>" for js in (app, detail, banner))
+""" + "".join("<script>" + js + "</script>" for js in (app, detail))
 
 hit = """el => {
  const r=el.getBoundingClientRect();

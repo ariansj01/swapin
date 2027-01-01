@@ -92,11 +92,20 @@ function banners_render_slider(): void {
             <div class="banner-slider__wrapper">
                 <?php foreach ($banners as $index => $b): ?>
                 <div class="banner-slide <?= $index === 0 ? 'active' : '' ?>" data-index="<?= $index ?>">
-                    <a href="<?= h($b['link_url'] ?: 'javascript:void(0)') ?>" class="banner-card">
+                    <?php
+                    $href = trim((string) $b['link_url']);
+                    $caption = trim((string) ($b['title'] ?? '')) ?: trim((string) ($b['subtitle'] ?? ''));
+                    $alt = $caption !== '' ? $caption : 'بنر ' . ($index + 1);
+                    ?>
+                    <?php if ($href !== ''): ?>
+                    <a href="<?= h($href) ?>" class="banner-card">
+                    <?php else: ?>
+                    <div class="banner-card">
+                    <?php endif; ?>
                         <div class="banner-card__image">
-                            <img src="<?= UPLOAD_URL . h($b['image']) ?>" alt="بنر" loading="lazy" decoding="async">
+                            <img src="<?= UPLOAD_URL . h($b['image']) ?>" alt="<?= h($alt) ?>" loading="lazy" decoding="async">
                         </div>
-                    </a>
+                    <?php if ($href !== ''): ?></a><?php else: ?></div><?php endif; ?>
                 </div>
                 <?php endforeach; ?>
             </div>

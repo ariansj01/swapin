@@ -147,6 +147,9 @@ with sync_playwright() as pw:
             assert filter_panel.evaluate('(e) => e.classList.contains("open")')
             assert page.evaluate('document.body.style.overflow') == 'hidden'
             filter_close = page.locator('#close-filter-modal')
+            # Wait for the transformed drawer to settle before measuring CSS pixels.
+            filter_panel.evaluate("e => Promise.all(e.getAnimations().map(a=>a.finished))")
+            assert filter_close.evaluate("e=>e===document.activeElement")
             close_target = filter_close.bounding_box()
             assert close_target['width'] >= 44 and close_target['height'] >= 44, close_target
             page.locator('#close-filter-modal').press('Escape')
