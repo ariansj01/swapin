@@ -831,7 +831,7 @@ render_navbar($user);
 
 <main class="section-sm">
   <!-- H1 بالای همه سکشن‌ها (الزام سئو — اولین هدینگ صفحه) -->
-  <div class="container">
+  <div class="container filter-allpage-container">
     <header class="all-listings-results__header d-flex align-center mb-5">
       <h1 class="all-listings-results__title">
         <?= h($h1 !== '' ? $h1 : $title) ?>
@@ -840,12 +840,12 @@ render_navbar($user);
     </header>
     <?php if (!empty($mapListings)): ?>
     <!-- نمای نقشه در دسکتاپ (کارت Q19): لایهٔ نمایشی JS — آدرس صفحه تغییر نمی‌کند و پارامتر کراولی اضافه نمی‌شود -->
-    <div class="all-listings-map-toggle d-none d-lg-flex mb-4">
+    <!-- <div class="all-listings-map-toggle d-none d-lg-flex mb-4">
       <button type="button" class="js-toggle-listings-map btn btn-outline"
               aria-expanded="false" aria-controls="listings-map-wrap">
         <i class="bi bi-map"></i> نمایش روی نقشه
       </button>
-    </div>
+    </div> -->
     <?php endif; ?>
 
     <!-- نوار ابزار موبایل: فیلترها | نمایش روی نقشه | مرتب‌سازی -->

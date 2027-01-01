@@ -1510,7 +1510,7 @@ textarea.form-control { resize: vertical; min-height: 100px; }
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin: 5px 0;
+  margin: 10px 0 0 0;
   width: 100%;
 }
 .home-section-heading-stores{
@@ -3766,6 +3766,9 @@ html body .categories-dropdown {
     margin-right: 6%;
     width: 90%;
   }
+  .newest-home-section-heading{
+    width: 100%;
+  }
   .listings-row-wrapper{
     max-width: 100% !important;
     min-width: 0;
@@ -3824,6 +3827,9 @@ html body .categories-dropdown {
   .home-filter-bar .home-filter-search {
     flex: 1 1 100%;
     min-width: 0;
+  }
+  .filter-allpage-container{
+    margin-left: 15%;
   }
   .home-filter-bar .home-filter-control {
     flex: 1 1 0;
@@ -4069,7 +4075,7 @@ html body .categories-dropdown {
   transition: background-color .15s ease;
 }
 .all-listings-toolbar__btn + .all-listings-toolbar__btn {
-  border-inline-start: 1px solid var(--border);
+  /* border-inline-start: 1px solid var(--border); */
 }
 .all-listings-toolbar__btn:active {
   background: #f4f5f7;
